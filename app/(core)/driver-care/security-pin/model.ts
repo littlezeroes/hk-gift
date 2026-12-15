@@ -1,0 +1,30 @@
+/** Source nodes from the handoff sections (Nhập mã PIN 3196:8465, Quên mã PIN 3001:43212, Sắp hết hạn mật khẩu 3007:7008, Consent 3009:14428), in reading order. */
+export const pinScreens = {
+  "pin-entry": { node: "3196:9504", flow: "pin", title: "Nhập mã PIN" },
+  "pin-typing": { node: "3196:9565", flow: "pin", title: "Nhập PIN · đang nhập" },
+  "pin-wrong-3": { node: "3196:9822", flow: "pin", title: "PIN sai · còn 3 lần" },
+  "pin-wrong-2": { node: "3196:9908", flow: "pin", title: "PIN sai · còn 2 lần" },
+  "pin-locked": { node: "3196:9991", flow: "pin", title: "Tài khoản tạm khóa" },
+  "pin-deleted": { node: "3196:9990", flow: "pin", title: "Tài khoản đã bị xóa" },
+  "forgot-entry": { node: "3009:3085", flow: "forgot", title: "Quên PIN · Bắt đầu" },
+  "otp-kyc": { node: "3009:3148", flow: "forgot", title: "OTP · đã KYC" },
+  "otp-kyc-typing": { node: "3009:3589", flow: "forgot", title: "OTP · đang nhập · đã KYC" },
+  "otp-no-kyc": { node: "3009:3744", flow: "forgot", title: "OTP · chưa KYC" },
+  "otp-no-kyc-typing": { node: "3009:3745", flow: "forgot", title: "OTP · đang nhập · chưa KYC" },
+  "face-align": { node: "3009:3921", flow: "forgot", title: "Khuôn mặt · chưa đúng khung" },
+  "face-match": { node: "3009:4417", flow: "forgot", title: "Khuôn mặt · đúng khung" },
+  "new-pin": { node: "3009:5049", flow: "forgot", title: "Thiết lập PIN mới" },
+  "new-pin-retry": { node: "3009:5361", flow: "forgot", title: "Thiết lập PIN · nhập lại" },
+  "new-pin-mismatch": { node: "3009:5237", flow: "forgot", title: "PIN nhập lại không khớp" },
+  "new-pin-ready": { node: "3001:49100", flow: "forgot", title: "PIN mới · xác nhận" },
+  "reset-success": { node: "3001:49009", flow: "forgot", title: "Thiết lập PIN thành công" },
+  "reset-failed": { node: "3001:50007", flow: "forgot", title: "Thiết lập PIN thất bại" },
+  "otp-retry": { node: "3009:5716", flow: "forgot", title: "Thiết lập lại · xác thực OTP" },
+  "expiry-soon": { node: "3007:7027", flow: "expiry", title: "Mật khẩu sắp hết hạn" },
+  "expiry-expired": { node: "3007:7028", flow: "expiry", title: "Mật khẩu đã hết hạn" },
+  "consent": { node: "3009:13969", flow: "consent", title: "Cập nhật chính sách · chưa đồng ý" },
+  "consent-checked": { node: "3009:13970", flow: "consent", title: "Cập nhật chính sách · đã đồng ý" },
+  "consent-logout": { node: "40018488:6153", flow: "consent", title: "Cập nhật chính sách · bắt buộc (Đăng xuất)" },
+} as const
+export type PinScreen = keyof typeof pinScreens
+export function isPinScreen(value: string | null): value is PinScreen { return !!value && value in pinScreens }

@@ -1,0 +1,12 @@
+[data-slot="bank-logo"] {
+  flex-shrink: 0;
+  width: var(--vp-size-product-bank-icon);
+  height: var(--vp-size-product-bank-icon);
+  object-fit: contain;
+}
+[data-slot="bank-logo"][data-fit="intrinsic"] { height: auto; }
+[data-slot="bank-logo"][data-issuer="vietinbank"] { transform: rotate(90deg); }
+[data-slot="bank-logo-fallback"][data-tone="muted"] {
+  flex-shrink: 0;
+  color: var(--vp-color-foreground-tertiary);
+}

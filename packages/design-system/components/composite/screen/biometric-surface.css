@@ -1,0 +1,43 @@
+[data-slot="screen-face-alignment"] img { width:100%; height:100%; border:4px solid var(--border-tertiary); border-radius:var(--vp-x-screen-face-alignment-mask-radius); object-fit:cover; object-position:72% 40%; transition:object-position var(--vp-motion-surface-enter-duration) var(--vp-motion-surface-animation-easing); }
+[data-slot="screen-face-alignment"][data-aligned] img { object-position:50% 40%; }
+/* Animation xác thực khuôn mặt (Huy 10/12 "animation xác thực khuôn mặt nào cháy hơn"): tham khảo đăng ký Face ID iOS. */
+@property --screen-face-progress { syntax:"<percentage>"; inherits:false; initial-value:0%; }
+@property --screen-face-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+[data-slot="screen-face-alignment"] { --screen-face-accent:var(--vp-color-foreground-success); --screen-face-ring:4px; }
+[data-slot="screen-face-alignment"] > [data-part] { position:absolute; pointer-events:none; }
+/* searching: vệt sáng quét dọc trong khung ảnh */
+[data-slot="screen-face-alignment"] > [data-part="scan"] { z-index:1; inset:12px; overflow:hidden; border-radius:var(--vp-x-screen-face-alignment-mask-radius); opacity:0; transition:opacity var(--vp-motion-surface-exit-duration) var(--vp-motion-surface-animation-easing); }
+[data-slot="screen-face-alignment"] > [data-part="scan"]::before { content:""; position:absolute; inset-inline:0; top:0; height:28%; background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--vp-color-background-surface-primary) 45%,transparent) 70%,color-mix(in srgb,var(--vp-color-background-surface-primary) 80%,transparent) 88%,transparent); animation:screen-face-scan var(--vp-motion-surface-pulse-duration) var(--vp-motion-toggle-easing) infinite; }
+[data-slot="screen-face-alignment"][data-state="searching"] > [data-part="scan"] { opacity:.7; }
+@keyframes screen-face-scan { from { transform:translateY(-100%); } to { transform:translateY(360%); } }
+/* searching: cung sáng chạy quanh viền khung */
+[data-slot="screen-face-alignment"] > [data-part="comet"],
+[data-slot="screen-face-alignment"] > [data-part="ring"] { z-index:3; inset:calc(var(--screen-face-ring) * -1); border-radius:inherit; padding:var(--screen-face-ring); -webkit-mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0); mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0); }
+[data-slot="screen-face-alignment"] > [data-part="comet"] { background:conic-gradient(from var(--screen-face-angle),transparent 0 62%,color-mix(in srgb,var(--vp-color-background-surface-primary) 90%,transparent) 96%,transparent 100%); animation:screen-face-orbit var(--vp-motion-surface-pulse-duration) var(--vp-motion-button-spin-easing) infinite; transition:opacity var(--vp-motion-surface-exit-duration) var(--vp-motion-surface-animation-easing); }
+[data-slot="screen-face-alignment"]:not([data-state="searching"]) > [data-part="comet"] { opacity:0; }
+@keyframes screen-face-orbit { to { --screen-face-angle:360deg; } }
+/* holding: lưới điểm khuôn mặt mờ (vùng oval giữa ảnh), nhấp nháy nhẹ */
+[data-slot="screen-face-alignment"] > [data-part="mesh"] { z-index:2; inset:12px; border-radius:var(--vp-x-screen-face-alignment-mask-radius); background:radial-gradient(circle,color-mix(in srgb,var(--vp-color-background-surface-primary) 85%,transparent) 1.2px,transparent 1.8px) 0 0/11px 11px; -webkit-mask:radial-gradient(34% 30% at 50% 44%,black 55%,transparent 100%); mask:radial-gradient(34% 30% at 50% 44%,black 55%,transparent 100%); opacity:0; transition:opacity var(--vp-motion-surface-enter-duration) var(--vp-motion-surface-animation-easing); }
+[data-slot="screen-face-alignment"][data-state="holding"] > [data-part="mesh"] { opacity:.75; animation:screen-face-mesh var(--vp-motion-surface-pulse-duration) var(--vp-motion-surface-pulse-easing) infinite; }
+@keyframes screen-face-mesh { 50% { opacity:.35; } }
+/* holding → done: vòng tiến trình chạy quanh viền */
+[data-slot="screen-face-alignment"] > [data-part="ring"] { background:conic-gradient(var(--screen-face-accent) var(--screen-face-progress),transparent 0); }
+[data-slot="screen-face-alignment"][data-state="holding"] > [data-part="ring"] { animation:screen-face-progress var(--screen-face-hold) var(--vp-motion-toggle-easing) forwards; }
+[data-slot="screen-face-alignment"][data-state="done"] > [data-part="ring"] { --screen-face-progress:100%; }
+@keyframes screen-face-progress { to { --screen-face-progress:100%; } }
+/* done: ảnh phủ trắng mờ, dấu check xanh vẽ ra */
+[data-slot="screen-face-alignment"] > [data-part="done"] { z-index:2; inset:12px; display:grid; place-items:center; border-radius:var(--vp-x-screen-face-alignment-mask-radius); background:color-mix(in srgb,var(--vp-color-background-surface-primary) 60%,transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); opacity:0; transition:opacity var(--vp-motion-surface-exit-duration) var(--vp-motion-surface-animation-easing); }
+[data-slot="screen-face-alignment"] > [data-part="done"] svg { width:var(--vp-size-surface-feedback-icon); height:var(--vp-size-surface-feedback-icon); padding:var(--vp-space-inline-md); border-radius:var(--vp-radius-control-round); background:var(--screen-face-accent); color:var(--vp-color-background-surface-primary); transform:scale(.4); transition:transform var(--vp-motion-surface-enter-duration) var(--vp-motion-product-digit-enter-easing); }
+[data-slot="screen-face-alignment"] > [data-part="done"] path { stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset var(--vp-motion-surface-exit-duration) var(--vp-motion-button-press-easing) var(--vp-motion-surface-tab-duration); }
+[data-slot="screen-face-alignment"][data-state="done"] > [data-part="done"] { opacity:1; }
+[data-slot="screen-face-alignment"][data-state="done"] > [data-part="done"] svg { transform:none; }
+[data-slot="screen-face-alignment"][data-state="done"] > [data-part="done"] path { stroke-dashoffset:0; }
+@media (prefers-reduced-motion:reduce) {
+  [data-slot="screen-face-alignment"] img, [data-slot="screen-face-alignment"] > [data-part], [data-slot="screen-face-alignment"] > [data-part] svg, [data-slot="screen-face-alignment"] > [data-part] path { transition:none; }
+  [data-slot="screen-face-alignment"] > [data-part="scan"], [data-slot="screen-face-alignment"] > [data-part="comet"] { display:none; }
+  [data-slot="screen-face-alignment"] > [data-part]::before, [data-slot="screen-face-alignment"][data-state] > [data-part="mesh"] { animation:none; }
+  [data-slot="screen-face-alignment"][data-state="holding"] > [data-part="ring"] { animation:none; --screen-face-progress:100%; }
+}
+[data-slot="screen-face-alignment"]::after { content:""; position:absolute; inset:12px; border-radius:var(--vp-x-screen-face-alignment-mask-radius); background:color-mix(in srgb,var(--danger-subtle) 40%,transparent); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); transition:opacity 240ms ease; }
+[role="status"] [data-slot="screen-biometric-hud"] { margin-top:var(--vp-space-item-gap-compact); width:132px; height:132px; padding-top:var(--vp-space-section-group-gap); border-radius:var(--vp-x-screen-biometric-hud-radius); }
+[data-slot="screen-biometric-prompt"] { border-radius: var(--vp-x-screen-biometric-preview-radius); }

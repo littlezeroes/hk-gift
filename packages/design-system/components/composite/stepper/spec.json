@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "stepper",
+  "name": "Stepper",
+  "tier": "composite",
+  "purpose": "Show read-only progress through a sequence of steps.",
+  "props": {
+    "steps": {
+      "type": "array",
+      "description": "Labels for the ordered progress steps."
+    },
+    "current": {
+      "type": "number",
+      "description": "Zero-based index of the active step, clamped to the list."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "numbers",
+        "labeled"
+      ],
+      "default": "labeled",
+      "description": "Shows only numbers or markers with labels."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    }
+  },
+  "states": [
+    "upcoming",
+    "current",
+    "done",
+    "numbers",
+    "labeled",
+    "bottom",
+    "numbers-current"
+  ],
+  "tokens": {
+    "root.padding-inline": "space-screen-inset",
+    "root.padding-block": "space-inline-xs",
+    "root.padding-block@bottom": "space-stack-md",
+    "root.text-color": "color-foreground-primary",
+    "item.gap": "space-inline-xs",
+    "item.padding-inline": "space-stack-lg",
+    "item.width": "x-stepper-connector-inset",
+    "item.height": "x-stepper-stroke",
+    "item.fill": "color-border-primary",
+    "item.fill@done": "color-background-contextual-inverse",
+    "item.padding-block": "space-stack-md",
+    "marker.size": "x-stepper-marker-size",
+    "marker.radius": "radius-indicator-round",
+    "marker.fill": "color-background-surface-secondary",
+    "marker.text-color": "color-foreground-tertiary",
+    "marker.text": "type-inputnative-caption-m",
+    "marker.fill@current": "color-background-contextual-inverse",
+    "marker.text-color@current": "color-foreground-white",
+    "marker.stroke-width@numbers": "x-stepper-stroke",
+    "marker.stroke@numbers": "color-border-primary",
+    "marker.fill@numbers": "color-background-surface-primary",
+    "marker.stroke@numbers-current": "color-background-contextual-inverse",
+    "marker.text-color@numbers-current": "color-foreground-primary",
+    "complete-glyph.icon-size": "x-stepper-check-size",
+    "complete-glyph.stroke-width": "x-stepper-check-stroke",
+    "label.text": "type-inputnative-caption-m",
+    "label.text-color": "color-foreground-tertiary",
+    "label.text-color@current": "color-foreground-primary",
+    "list.width@numbers": "x-stepper-numbers-width"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge ↔ stepper",
+      "level": 4,
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "root top ↔ markers",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "markers ↔ labels",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stepper ↔ following content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "marker ↔ connector",
+      "level": 3,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "list",
+      "required": true
+    },
+    {
+      "slot": "item",
+      "required": true
+    },
+    {
+      "slot": "marker",
+      "required": true
+    },
+    {
+      "slot": "complete-glyph",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    }
+  ],
+  "componentRules": [
+    {
+      "code": "stepper.phan-biet-7ea2c8",
+      "rule": "Báo tiến độ theo bước thì dùng stepper, không dùng pagination hay breadcrumb.",
+      "type": "phan-biet",
+      "related": [
+        "breadcrumb"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/pagination/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/breadcrumb/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/pagination/"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/breadcrumbs/"
+        }
+      ]
+    },
+    {
+      "code": "stepper.trang-thai-e3352e",
+      "rule": "Stepper cập nhật mỗi bước, hiện đang ở bước nào; bước có lỗi thì hiện trạng thái lỗi.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/question-pages/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+import "./compare.css";
+const screens=[{title:"V14 · Home mới",href:"/vinclub-home/visual-10?visual=V14&layout=2",src:"/vinclub-home/visual-10?visual=V14&layout=2&launch=0"},{title:"Home gốc · Hạng Vàng",href:"/vinclub-home?tier=V%C3%A0ng&tierBg=0",src:"/vinclub-home?tier=V%C3%A0ng&tierBg=0&embedded=1&launch=0&user=member"}];
+export default function CompareHome(){return <main className="gold-compare"><header><h1>VinClub Home</h1><p>Hai bản cùng kích thước 390 × 844.</p></header><div className="gold-compare-screens">{screens.map(screen=><section key={screen.title}><a href={screen.href} target="_blank" rel="noreferrer">{screen.title} ↗</a><div className="gold-compare-device"><iframe title={screen.title} src={screen.src}/></div></section>)}</div></main>}

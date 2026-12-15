@@ -1,0 +1,730 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "button",
+  "name": "Button",
+  "tier": "base",
+  "purpose": "Trigger one user action with consistent intent, size and busy feedback.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "background",
+      "required": false
+    },
+    {
+      "slot": "spinner",
+      "required": false
+    },
+    {
+      "slot": "icon",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "default": "primary",
+      "enum": [
+        "primary",
+        "secondary",
+        "surface"
+      ],
+      "description": "Selects primary, secondary or surface treatment; null uses primary."
+    },
+    "intent": {
+      "type": "enum",
+      "default": "default",
+      "enum": [
+        "default",
+        "danger",
+        "outlined"
+      ],
+      "description": "Selects default, danger or outlined intent; null uses default."
+    },
+    "size": {
+      "type": "enum",
+      "default": "48",
+      "enum": [
+        "48",
+        "40",
+        "32"
+      ],
+      "description": "Selects large, regular or compact content; null uses large."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Replaces content with a spinner and disables activation."
+    },
+    "leftIcon": {
+      "type": "object",
+      "description": "Optional React icon node."
+    },
+    "pressed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Previews the active surface inset."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables activation and applies disabled colors."
+    },
+    "type": {
+      "type": "enum",
+      "default": "button",
+      "enum": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "description": "Selects the native button action."
+    },
+    "onClick": {
+      "type": "object",
+      "description": "Inherited button click callback."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility class hook; new callers must not override component spacing or color."
+    },
+    "style": {
+      "type": "object",
+      "description": "Inherited DOM compatibility only; new callers use semantic contracts."
+    },
+    "children": {
+      "type": "object",
+      "description": "React content; strings and React nodes are accepted."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible name when visible text does not provide one."
+    },
+    "motion": {
+      "type": "enum",
+      "default": "none",
+      "enum": [
+        "auto",
+        "none",
+        "glow",
+        "pulse"
+      ],
+      "description": "Opts into the wallet perimeter glow or pulse."
+    },
+    "presentation": {
+      "type": "enum",
+      "default": "default",
+      "enum": [
+        "default",
+        "club",
+        "payment"
+      ],
+      "description": "Chooses canonical, Club or payment DOM and presentation; ClubButton and PaymentButton select their corresponding presentation."
+    },
+    "loadingIcon": {
+      "type": "object",
+      "description": "Optional loading icon component for Club and payment presentations."
+    },
+    "tone": {
+      "type": "enum",
+      "default": "default",
+      "enum": [
+        "default",
+        "white"
+      ],
+      "description": "White background and black text for actions on dark surfaces."
+    }
+  },
+  "states": [
+    "default",
+    "disabled",
+    "loading",
+    "pressed",
+    "focus-visible",
+    "danger",
+    "outlined",
+    "secondary",
+    "surface",
+    "compact",
+    "regular",
+    "gsm",
+    "motion-auto",
+    "motion-none",
+    "motion-glow",
+    "motion-pulse",
+    "reduced-motion",
+    "transparent-fill",
+    "danger-secondary",
+    "light-surface",
+    "outlined-disabled",
+    "compact-pressed",
+    "opacity-hidden",
+    "opacity-visible",
+    "pulse-opacity-start",
+    "pulse-opacity-end",
+    "reduced-glow-opacity",
+    "reduced-pulse-opacity",
+    "pulse-scale-start",
+    "pulse-scale-end",
+    "spin-turn",
+    "club",
+    "payment",
+    "club-danger-secondary",
+    "club-danger-secondary-dark"
+  ],
+  "tokens": {
+    "root.radius": "radius-button-primary",
+    "root.radius@secondary": "radius-button-secondary",
+    "root.padding-inline": "space-button-padding-lg-inline",
+    "root.padding-block": "space-button-padding-lg-block",
+    "root.padding-inline@regular": "space-button-padding-md-inline",
+    "root.padding-block@regular": "space-button-padding-md-block",
+    "root.padding-inline@compact": "space-button-padding-sm-inline",
+    "root.padding-block@compact": "space-button-padding-sm-block",
+    "root.gap": "space-inline-sm",
+    "root.gap@compact": "space-inline-xs",
+    "root.text": "type-button-s",
+    "root.text@compact": "type-button-xs",
+    "root.text-color": "color-button-primary-foreground",
+    "root.text-color@secondary": "color-button-secondary-foreground",
+    "root.text-color@danger": "color-foreground-white",
+    "root.text-color@danger-secondary": "color-foreground-danger",
+    "root.text-color@disabled": "color-disabled-foreground",
+    "root.text-color@light-surface": "color-foreground-primary",
+    "root.stroke@focus-visible": "color-foreground-primary",
+    "root.stroke-width@focus-visible": "size-focus-ring",
+    "root.gap@focus-visible": "size-focus-offset",
+    "background.fill": "color-button-primary-background",
+    "background.stroke": "color-button-primary-border-color",
+    "background.stroke-width": "size-button-border-primary",
+    "background.fill@secondary": "color-button-secondary-background",
+    "background.stroke@secondary": "color-button-secondary-outline",
+    "background.stroke-width@secondary": "size-button-border-secondary",
+    "background.fill@danger": "color-background-contextual-danger",
+    "background.fill@danger-secondary": "color-background-contextual-danger-subtle",
+    "background.fill@disabled": "color-disabled-background",
+    "background.fill@outlined-disabled": "color-button-outlined-disabled-background",
+    "background.fill@light-surface": "color-background-contextual-white",
+    "background.shadow": "elevation-button-drop",
+    "background.shadow@primary": "elevation-button-inner",
+    "background.size": "size-button-backdrop-blur",
+    "background.motion": "motion-button-press-duration",
+    "background.motion@pressed": "motion-button-press-easing",
+    "background.padding-inline@pressed": "space-button-press-inline",
+    "background.padding-block@pressed": "space-button-press-block",
+    "background.padding-inline@compact-pressed": "space-button-press-sm-inline",
+    "spinner.size": "size-icon-lg",
+    "spinner.size@compact": "size-icon-md",
+    "spinner.stroke": "color-background-surface-primary",
+    "spinner.icon-color": "color-foreground-primary",
+    "spinner.stroke-width": "size-button-stroke",
+    "spinner.motion": "motion-button-spin-duration",
+    "spinner.motion@loading": "motion-button-spin-easing",
+    "icon.size": "size-button-icon-lg",
+    "icon.size@regular": "size-icon-md",
+    "icon.size@compact": "size-icon-sm",
+    "label.gap": "space-inline-xs",
+    "root.stroke@motion-glow": "color-foreground-brand-secondary",
+    "root.stroke-width@motion-glow": "x-button-glow-inset",
+    "root.padding-inline@motion-pulse": "x-button-pulse-inset",
+    "root.shadow@motion-glow": "x-button-glow-blur",
+    "root.motion@motion-glow": "x-button-glow-duration",
+    "root.motion@motion-pulse": "x-button-pulse-duration",
+    "root.motion@motion-auto": "x-button-motion-easing",
+    "root.opacity@opacity-hidden": "x-button-opacity-hidden",
+    "root.opacity@opacity-visible": "x-button-opacity-visible",
+    "root.opacity@pulse-opacity-start": "x-button-pulse-opacity-start",
+    "root.opacity@pulse-opacity-end": "x-button-pulse-opacity-end",
+    "root.opacity@reduced-glow-opacity": "x-button-reduced-glow-opacity",
+    "root.opacity@reduced-pulse-opacity": "x-button-reduced-pulse-opacity",
+    "root.motion@pulse-scale-start": "x-button-pulse-scale-start",
+    "root.motion@pulse-scale-end": "x-button-pulse-scale-end",
+    "root.motion@spin-turn": "x-button-spin-turn",
+    "root.gap@loading": "x-button-loading-gap",
+    "background.fill@club-danger-secondary": "x-button-club-danger-fill",
+    "background.fill@club-danger-secondary-dark": "x-button-club-danger-fill-dark",
+    "root.text-color@club-danger-secondary-dark": "x-button-club-danger-ink-dark",
+    "root.text-color@white": "color-foreground-black",
+    "background.fill@white": "color-background-contextual-white"
+  },
+  "spacing": [
+    {
+      "relation": "large label ↔ button edge",
+      "level": 2,
+      "token": "space-button-padding-lg-block"
+    },
+    {
+      "relation": "regular label ↔ button edge",
+      "level": 1,
+      "token": "space-button-padding-md-block"
+    },
+    {
+      "relation": "compact label ↔ button edge",
+      "level": 1,
+      "token": "space-button-padding-sm-block"
+    },
+    {
+      "relation": "large content ↔ inline edge",
+      "level": 3,
+      "token": "space-button-padding-lg-inline"
+    },
+    {
+      "relation": "regular content ↔ inline edge",
+      "level": 3,
+      "token": "space-button-padding-md-inline"
+    },
+    {
+      "relation": "compact content ↔ inline edge",
+      "level": 2,
+      "token": "space-button-padding-sm-inline"
+    },
+    {
+      "relation": "icon ↔ label",
+      "level": 0,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "compact icon ↔ label",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "label child ↔ child",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "pressed surface ↔ horizontal edge",
+      "level": 0,
+      "token": "space-button-press-inline"
+    },
+    {
+      "relation": "pressed surface ↔ vertical edge",
+      "level": 0,
+      "token": "space-button-press-block"
+    },
+    {
+      "relation": "compact pressed surface ↔ horizontal edge",
+      "level": 0,
+      "token": "space-button-press-sm-inline"
+    }
+  ],
+  "hierarchy": [
+    [
+      "icon ↔ label",
+      "<=",
+      "large label ↔ button edge"
+    ],
+    [
+      "icon ↔ label",
+      "<=",
+      "regular label ↔ button edge"
+    ],
+    [
+      "compact icon ↔ label",
+      "<=",
+      "compact label ↔ button edge"
+    ]
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-scale",
+    "R-spacing-proximity",
+    "R-touch-target",
+    "R-one-primary"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Caller supplies accessible names for icon-only actions.",
+    "contrast": "Semantic foreground/background pairs follow the active mode.",
+    "compactControls": "Intrinsic sizes are size-control-sm/md/lg; callers must provide sufficient touch area for compact/regular controls. Loading keeps the button accessible name and aria-busy.",
+    "prototypeAdapter": "ClubButton and PaymentButton select the documented surface presentation."
+  },
+  "componentRules": [
+    {
+      "code": "button.ghep-5beb33",
+      "rule": "Nút chính dành cho việc chính của bước; mỗi màn chỉ có một nút chính.",
+      "type": "ghep",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 23/23 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F20,F21,F22,F24,F25,F26"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-c9d76d",
+      "rule": "Nút chốt bước đặt ở vùng đáy cố định, là nút chính cỡ 48, rộng hết màn.",
+      "type": "ghep",
+      "related": [
+        "fixed-bottom"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 18/18 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F25,F26"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/form.mdx"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-0a63fa",
+      "rule": "Hai nút nằm ngang thì nút phụ bên trái, nút chính bên phải.",
+      "type": "ghep",
+      "related": [
+        "button-group"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F13,F20,F21,F22,F24"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-3feae4",
+      "rule": "Nút cỡ 32 chỉ dùng trong nội dung (dòng, thẻ, thân sheet), kiểu nút phụ; không đặt ở đáy màn.",
+      "type": "ghep",
+      "related": [
+        "fixed-bottom",
+        "item-list",
+        "card",
+        "bottom-sheet"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 10/10 · F06,F08,F09,F13,F14,F19,F25"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 9/10 · F06,F08,F13,F14,F19,F26"
+        }
+      ]
+    },
+    {
+      "code": "button.trang-thai-ed6681",
+      "rule": "Khi hệ thống đang kiểm tra, nút giữ nguyên chỗ và hiện trạng thái loading, không bị thay bằng thứ khác.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/5 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F25,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/progress-indicators/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "button.noi-dung-b4a813",
+      "rule": "Nhãn nút viết hoa chữ đầu, bắt đầu bằng động từ, không có dấu chấm cuối.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds ~55/57 static labels"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        }
+      ]
+    },
+    {
+      "code": "button.noi-dung-5997d6",
+      "rule": "Nhãn nút ngắn (1–3 từ), nói đúng việc sẽ xảy ra và không bị cắt chữ.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/check-answers/"
+        }
+      ]
+    },
+    {
+      "code": "button.khi-dung-d12e2c",
+      "rule": "Nút đỏ chỉ cho việc xoá, huỷ không hoàn tác được, và luôn hỏi lại bằng dialog.",
+      "type": "khi-dung",
+      "related": [
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F26"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-d49293",
+      "rule": "Một cụm không quá 3 nút; việc ít quan trọng đưa vào menu hoặc tách sang màn khác.",
+      "type": "ghep",
+      "related": [
+        "dropdown-menu",
+        "button-group"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/chips/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-118bcb",
+      "rule": "Hai nút xếp dọc thì nút chính ở trên, nút phụ ở dưới.",
+      "type": "ghep",
+      "related": [
+        "button-group"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F08,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "button.trang-thai-15b1ae",
+      "rule": "Việc chưa làm được thì nút vẫn hiện ở trạng thái tắt, không ẩn đi.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/120850"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 10/13 · F01,F03,F05,F06,F07,F13,F18,F24,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/entering-data"
+        }
+      ]
+    },
+    {
+      "code": "button.ghep-7c4df1",
+      "rule": "Sheet chỉ để xem thông tin kết thúc bằng một nút phụ 'Đóng' rộng hết sheet.",
+      "type": "ghep",
+      "related": [
+        "bottom-sheet"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/8 · F01,F10,F17,F19,F26"
+        }
+      ]
+    },
+    {
+      "code": "button.noi-dung-964e89",
+      "rule": "Nút ở màn nhập số tiền ghi tên giao dịch ('Nạp tiền', 'Chuyển tiền'), không ghi số tiền.",
+      "type": "noi-dung",
+      "related": [
+        "payment-amount"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        }
+      ]
+    },
+    {
+      "code": "button.trang-thai-8b6de2",
+      "rule": "Màn ngắn (nhập số tiền, OTP, đặt mật khẩu) được tắt nút chính tới khi đủ điều kiện, và phải thấy rõ còn thiếu gì; form dài thì để nút bật, bấm mới báo lỗi tại ô.",
+      "type": "trang-thai",
+      "related": [
+        "text-field",
+        "payment-amount"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-05"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/7 error types · F01–F19 (payment-amount); holds 2/2 · F26 (terms)"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/73733"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/9790"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/76306"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-02",
+    "DS-20261123-06",
+    "DS-20261123-09"
+  ]
+}

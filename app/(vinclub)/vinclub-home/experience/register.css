@@ -1,0 +1,43 @@
+/* Form đăng ký giai đoạn 1 (Mua sắm) · redesign 2026-11-12 theo muasam-ui-rules: trang sáng, lề 22, thẻ --secondary bo 14, chỉ token ngữ nghĩa. */
+/* Trang sáng như Hub: nền cuộn của tab (Key Black của Home) đổi sang --background khi màn form đang mở. */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xg-light),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xg-light) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xg-light) .vk-scroll { background: var(--background) !important; }
+/* Màn con ẩn thanh tab → bỏ khoảng chừa 104px của tab bar để CTA đáy dính sát mép dưới (không lộ nội dung dưới nút). */
+.vk-phone[data-tab=events]:has(.xg-light) .vk-scroll { padding-bottom: 0; }
+.xs-inline:has(.xg-light) > .xs-bottom { padding-bottom: 28px; }
+/* Màn ngắn (kết quả): nội dung giãn để CTA nằm ở đáy màn, không lơ lửng giữa trang. */
+.xs-inline:has(.xg-light) > .xs-content { flex: 1 0 auto; }
+
+/* Header: large title cùng hệ tiêu đề Hub (24/32 w500 ls -0.6), mô tả 14/20 phụ. */
+.xg-head p.text-xl { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.6px; }
+.xg-head p.text-md { font-size: 14px; line-height: 20px; color: var(--foreground-secondary); text-wrap: pretty; }
+.xg-form .xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+
+.xg-stack { display: flex; flex-direction: column; gap: 16px; }
+.xg-field { display: flex; flex-direction: column; gap: 8px; }
+.xg-label { margin: 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+/* Danh sách radio: 1 thẻ --secondary bo 14, dòng 52, chữ x=34 (inset 12), radio phải. */
+.xg-light .xg-options, .xg-options.xg-light { display: flex; flex-direction: column; padding: 0 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xg-options[data-error] { box-shadow: inset 0 0 0 1px var(--danger); }
+.xg-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 14px 0; cursor: pointer; font-size: 16px; line-height: 22px; color: var(--foreground); }
+.xg-option + .xg-option { border-top: 1px solid var(--border); }
+.xg-option[data-on] { font-weight: 600; }
+.xg-error { margin: 0; padding-left: 14px; font-size: 13px; line-height: 18px; color: var(--danger); }
+.xg-consent { display: flex; align-items: flex-start; gap: 12px; padding: 24px 22px 0; }
+.xg-consent label { font-size: 14px; line-height: 20px; color: var(--foreground); }
+.xg-consent > button { flex-shrink: 0; margin-top: -2px; }
+.xg-spin { animation: xg-spin 900ms linear infinite; }
+@keyframes xg-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .xg-spin { animation: none; } }
+
+/* Kết quả: dấu trạng thái 64 tròn + FeedbackState, rồi thẻ tóm tắt yêu cầu. */
+.xg-result { display: flex; flex-direction: column; }
+.xg-result > div:first-child { padding: 32px 0 24px; }
+.xg-result h3 { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.2px; }
+.xg-result h3 + p { color: var(--foreground-secondary); text-wrap: pretty; }
+.xg-light .xg-mark, .xg-mark.xg-light { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 999px; corner-shape: round; }
+.xg-mark[data-tone="success"] { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+.xg-mark[data-tone="neutral"] { background: var(--secondary); color: var(--foreground); }
+/* Tóm tắt: InfoRows (bề mặt + dòng ở flow.css), ở đây chỉ đặt lề 22. */
+.xg-result .xg-summary { margin: 0 22px; }

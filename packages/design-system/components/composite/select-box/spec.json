@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "select-box",
+  "name": "SelectBox",
+  "tier": "composite",
+  "purpose": "Toggle a card-shaped option with caller-owned content.",
+  "props": {
+    "selected": {
+      "type": "boolean",
+      "description": "Controlled selected state."
+    },
+    "defaultSelected": {
+      "type": "boolean",
+      "description": "Initial selected state when uncontrolled.",
+      "default": false
+    },
+    "onSelectedChange": {
+      "type": "object",
+      "description": "Receives the toggled selected state."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "card",
+        "seat"
+      ],
+      "default": "card",
+      "description": "Seat maps use a numbered square with selected outline and a filled unavailable state."
+    },
+    "density": {
+      "type": "enum",
+      "enum": [
+        "regular",
+        "compact"
+      ],
+      "default": "regular",
+      "description": "compact fills its grid cell with the small inline padding, for option grids (denominations, data packages)."
+    }
+  },
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "selected-disabled",
+    "focus-visible",
+    "focus",
+    "indicator",
+    "seat",
+    "seat-selected",
+    "seat-unavailable",
+    "compact"
+  ],
+  "tokens": {
+    "root.width": "x-select-box-width",
+    "root.padding-inline": "space-section-gap",
+    "root.padding-block": "space-stack-md",
+    "root.radius": "radius-surface-inset",
+    "root.stroke-width": "x-select-box-stroke",
+    "root.stroke": "color-border-primary",
+    "root.fill": "color-background-surface-primary-muted",
+    "root.text-color": "color-foreground-primary",
+    "root.stroke@selected": "color-background-contextual-inverse",
+    "root.fill@selected": "color-background-surface-primary",
+    "root.stroke@disabled": "color-disabled-border",
+    "root.fill@disabled": "color-disabled-background",
+    "root.text-color@disabled": "color-disabled-foreground",
+    "root.stroke-width@focus": "x-select-box-focus-stroke",
+    "root.stroke@focus": "color-border-focus-ring",
+    "root.shadow@focus": "color-foreground-white",
+    "content.width@indicator": "size-icon-md",
+    "content.height@indicator": "size-icon-sm",
+    "content.radius@indicator": "radius-input-key",
+    "content.fill@indicator": "color-background-contextual-inverse",
+    "content.fill@disabled": "color-disabled-foreground",
+    "root.size@seat": "size-touch-target",
+    "root.radius@seat": "radius-surface-compact",
+    "content.text@seat": "type-control-seat-label",
+    "root.stroke@seat-selected": "color-foreground-primary",
+    "root.fill@seat-unavailable": "color-border-primary",
+    "root.stroke-width@seat-selected": "size-focus-ring",
+    "root.padding-inline@compact": "space-stack-xs",
+    "root.padding-block@compact": "space-stack-lg",
+    "root.radius@compact": "radius-field"
+  },
+  "spacing": [
+    {
+      "relation": "box edge ↔ content",
+      "level": 4,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "box top/bottom ↔ content",
+      "level": 2,
+      "token": "space-stack-md"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "content",
+      "required": true
+    },
+    {
+      "slot": "check-glyph",
+      "required": false
+    }
+  ],
+  "componentRules": [
+    {
+      "code": "select-box.trang-thai-9a811b",
+      "rule": "Lựa chọn lọc xếp thành lưới ô; lựa chọn chưa có dữ liệu thì hiện mờ, không ẩn đi.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 groups, 1 screen · F24"
+        }
+      ]
+    },
+    {
+      "code": "select-box.khi-dung-compact",
+      "rule": "Lưới chọn mệnh giá hoặc gói cố định không dùng ô chọn dạng thẻ; dùng ô chọn mệnh giá.",
+      "type": "thay-bang",
+      "related": ["amount-option"],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-12-01",
+        "quote": "cái này nên define component khác — màu xanh dương đậm và có shadow để primary hơn cái nguồn tiền"
+      }
+    }
+  ]
+}

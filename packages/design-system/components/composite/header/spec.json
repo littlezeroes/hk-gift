@@ -1,0 +1,645 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "header",
+  "name": "Header",
+  "tier": "composite",
+  "purpose": "Present status, navigation, expanded title, optional search and tabs at the top of a screen.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "status-bar",
+      "required": false
+    },
+    {
+      "slot": "status-time",
+      "required": false
+    },
+    {
+      "slot": "status-icons",
+      "required": false
+    },
+    {
+      "slot": "status-signal",
+      "required": false
+    },
+    {
+      "slot": "status-wifi",
+      "required": false
+    },
+    {
+      "slot": "status-battery",
+      "required": false
+    },
+    {
+      "slot": "status-battery-frame",
+      "required": false
+    },
+    {
+      "slot": "status-battery-fill",
+      "required": false
+    },
+    {
+      "slot": "status-battery-cap",
+      "required": false
+    },
+    {
+      "slot": "row",
+      "required": false
+    },
+    {
+      "slot": "leading",
+      "required": false,
+      "component": "icon-button",
+      "max": 1
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "title-text",
+      "required": false
+    },
+    {
+      "slot": "trailing",
+      "required": false,
+      "component": "icon-button",
+      "max": 1
+    },
+    {
+      "slot": "large-title",
+      "required": false
+    },
+    {
+      "slot": "heading",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    },
+    {
+      "slot": "search",
+      "required": false
+    },
+    {
+      "slot": "search-field",
+      "required": false
+    },
+    {
+      "slot": "search-icon",
+      "required": false
+    },
+    {
+      "slot": "search-input",
+      "required": false
+    },
+    {
+      "slot": "search-action",
+      "required": false
+    },
+    {
+      "slot": "tabs",
+      "required": false,
+      "component": "tab",
+      "max": 1
+    },
+    {
+      "slot": "center-control",
+      "required": false
+    },
+    {
+      "slot": "navigation-button",
+      "required": false
+    },
+    {
+      "slot": "preview-status",
+      "required": false
+    }
+  ],
+  "props": {
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "club",
+        "payment"
+      ],
+      "description": "StatusBar or named surface header preset supplies its native inset, title and tab treatment."
+    },
+    "variant": {
+      "type": "enum",
+      "default": "default",
+      "enum": [
+        "default",
+        "large-title",
+        "large-title-28",
+        "only-title",
+        "vp-header"
+      ],
+      "description": "Selects the navigation and expanded-title arrangement."
+    },
+    "background": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the standard surface in the default text theme."
+    },
+    "showNavigationBar": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the navigation row."
+    },
+    "textTheme": {
+      "type": "enum",
+      "default": "default",
+      "enum": [
+        "default",
+        "white"
+      ],
+      "description": "Selects default or white foregrounds."
+    },
+    "title": {
+      "type": "string",
+      "description": "Sets the centered navigation title."
+    },
+    "largeTitle": {
+      "type": "object",
+      "description": "React node for expanded title."
+    },
+    "description": {
+      "type": "object",
+      "description": "React node below expanded title."
+    },
+    "leading": {
+      "type": "object",
+      "description": "Caller-owned accessible back control; minimum size-touch-target."
+    },
+    "trailing": {
+      "type": "object",
+      "description": "Caller-owned trailing action control."
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the embedded search field."
+    },
+    "searchProps": {
+      "type": "object",
+      "description": "Inherited input props plus wrapperClassName, actionLabel and onAction."
+    },
+    "tabs": {
+      "type": "array",
+      "description": "Items with label and value."
+    },
+    "activeTab": {
+      "type": "string",
+      "description": "activeTab"
+    },
+    "onTabChange": {
+      "type": "object",
+      "description": "Callback receiving selected value."
+    },
+    "showStatusBar": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the decorative system status bar."
+    },
+    "hostTypography": {
+      "type": "boolean",
+      "default": false,
+      "description": "Compatibility typography selection; prototype defaults true."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility class hook; new callers must not override component spacing or color."
+    },
+    "style": {
+      "type": "object",
+      "description": "Inherited DOM compatibility only; new callers use semantic contracts."
+    },
+    "children": {
+      "type": "object",
+      "description": "React content; strings and React nodes are accepted."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible name when visible text does not provide one."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "SearchBar only: optional trailing action label."
+    },
+    "onAction": {
+      "type": "object",
+      "description": "SearchBar only: called when the action is pressed."
+    },
+    "wrapperClassName": {
+      "type": "string",
+      "description": "SearchBar only: compatibility wrapper class hook."
+    },
+    "centerControl": {
+      "type": "object",
+      "description": "Control centered between the leading and trailing actions of the payment header."
+    },
+    "onBack": {
+      "type": "object",
+      "description": "Callback for the VinClub navigation row; selects its left-aligned title layout."
+    },
+    "backLabel": {
+      "type": "string",
+      "default": "Quay lại",
+      "description": "Accessible name for the navigation button."
+    },
+    "icon": {
+      "type": "enum",
+      "enum": [
+        "back",
+        "close"
+      ],
+      "default": "back",
+      "description": "Navigation button glyph."
+    },
+    "backIcon": {
+      "type": "object",
+      "description": "Optional caller-provided navigation glyph."
+    },
+    "statusChrome": {
+      "type": "object",
+      "description": "Optional preview status chrome placed before the navigation row."
+    },
+    "assetBase": {
+      "type": "string",
+      "description": "HeaderStatusChrome only: base URL for preview status artwork."
+    }
+  },
+  "states": [
+    "club",
+    "payment",
+    "default",
+    "large-title",
+    "large-title-28",
+    "only-title",
+    "vp-header",
+    "white",
+    "transparent",
+    "without-status-bar",
+    "without-navigation",
+    "search",
+    "tabs",
+    "description",
+    "centered",
+    "plain",
+    "centered-plain",
+    "embedded",
+    "trailing",
+    "placeholder",
+    "large-title-twenty-eight",
+    "host-default",
+    "host-large-title-twenty-eight",
+    "vinclub"
+  ],
+  "tokens": {
+    "heading.text@club": "x-header-club-heading-tracking",
+    "tabs.stroke-width@club": "x-header-club-tab-stroke-scale",
+    "root.fill": "color-background-surface-primary",
+    "root.text-color": "color-foreground-primary",
+    "root.text-color@white": "color-foreground-white",
+    "status-bar.height": "layout-status-bar",
+    "status-bar.padding-inline": "space-stack-lg",
+    "status-time.text": "type-header-status-time",
+    "status-icons.gap": "space-header-back-inset",
+    "status-signal.width": "size-status-signal-width",
+    "status-signal.height": "size-status-glyph-height",
+    "status-wifi.width": "size-status-wifi-width",
+    "status-wifi.height": "size-status-glyph-height",
+    "status-battery.gap": "size-status-battery-stroke",
+    "status-battery-frame.width": "size-status-battery-width",
+    "status-battery-frame.height": "size-status-battery-height",
+    "status-battery-frame.radius": "size-status-battery-radius",
+    "status-battery-frame.stroke-width": "size-status-battery-stroke",
+    "status-battery-frame.padding-inline": "size-status-battery-stroke",
+    "status-battery-cap.width": "size-status-battery-stroke",
+    "status-battery-cap.height": "size-status-battery-cap-height",
+    "status-battery-cap.radius": "radius-indicator-round",
+    "status-battery-cap.opacity": "x-header-battery-cap-opacity",
+    "row.height": "layout-nav-bar",
+    "row.gap": "space-stack-sm",
+    "row.padding-inline": "space-screen-inset",
+    "row.padding-inline@centered": "space-header-back-inset",
+    "row.min-width@centered": "size-touch-target",
+    "leading.gap": "space-header-close-offset",
+    "title.height": "size-control-md",
+    "trailing.gap@centered": "space-stack-lg",
+    "trailing.gap@plain": "space-header-trailing-offset",
+    "trailing.gap@centered-plain": "space-header-back-inset",
+    "large-title.gap": "space-stack-sm",
+    "large-title.padding-inline": "space-screen-inset",
+    "large-title.padding-block": "space-stack-sm",
+    "search.gap": "space-stack-md",
+    "search.padding-inline": "space-header-trailing-offset",
+    "search.padding-inline@embedded": "space-screen-inset",
+    "search.padding-block": "space-stack-sm",
+    "search-field.gap": "space-stack-md",
+    "search-field.fill": "color-background-surface-secondary",
+    "search-field.radius": "radius-chip",
+    "search-field.padding-inline": "space-header-search-leading",
+    "search-field.padding-inline@trailing": "space-stack-md",
+    "search-field.padding-block": "space-stack-sm",
+    "search-icon.size": "size-icon-lg",
+    "search-icon.icon-color": "color-foreground-secondary",
+    "search-input.text-color": "color-foreground-primary",
+    "search-input.text-color@placeholder": "color-foreground-secondary",
+    "title-text.text@default": "type-header-title-m",
+    "title-text.text@host-default": "type-title-m",
+    "search-input.text@default": "type-header-title-xs-subtle",
+    "search-input.text@host-default": "type-title-xs-subtle",
+    "heading.text@default": "type-header-title-l",
+    "heading.text@host-default": "type-title-l",
+    "heading.text@large-title-twenty-eight": "type-header-title-xl",
+    "heading.text@host-large-title-twenty-eight": "type-title-xl",
+    "description.text@default": "type-header-body-m",
+    "description.text@host-default": "type-body-m",
+    "status-bar.padding-inline@club": "space-section-gap",
+    "row.padding-inline@payment": "space-card-padding",
+    "row.padding-inline@club": "space-inline-md",
+    "tabs.padding-inline@club": "space-surface-block-inset",
+    "tabs.padding-block@club": "space-card-padding-compact",
+    "tabs.gap@club": "space-item-gap",
+    "tabs.gap@label": "space-inline-xs",
+    "tabs.motion@club": "motion-button-press-duration",
+    "tabs.stroke@club": "color-border-primary",
+    "tabs.stroke-width@divider": "size-divider-stroke",
+    "navigation-button.size@vinclub": "size-touch-target",
+    "navigation-button.icon-size@vinclub": "size-icon-lg",
+    "navigation-button.fill@pressed": "color-background-contextual-overlay-btn",
+    "preview-status.height@vinclub": "size-touch-target",
+    "row.gap@vinclub": "space-inline-md",
+    "title-text.text@vinclub": "type-title-m"
+  },
+  "spacing": [
+    {
+      "relation": "navigation row edge ↔ content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "navigation row ↔ back target",
+      "level": 0,
+      "token": "space-header-back-inset"
+    },
+    {
+      "relation": "navigation children",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "expanded heading ↔ description",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "search field ↔ action",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "search icon ↔ input",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "search field leading edge ↔ icon",
+      "level": 0,
+      "token": "space-header-search-leading"
+    }
+  ],
+  "hierarchy": [
+    [
+      "expanded heading ↔ description",
+      "<=",
+      "navigation row edge ↔ content"
+    ],
+    [
+      "navigation children",
+      "<=",
+      "navigation row edge ↔ content"
+    ]
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-scale",
+    "R-spacing-proximity",
+    "R-no-back-and-close",
+    "R-title-left",
+    "R-touch-target"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Caller supplies accessible names for icon-only actions.",
+    "contrast": "Semantic foreground/background pairs follow the active mode."
+  },
+  "componentRules": [
+    {
+      "code": "header.ink-alignment",
+      "rule": "Current app Header is the visual source; preserve 22px ink alignment.",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261120-06"
+      }
+    },
+    {
+      "code": "header.title-centred",
+      "rule": "The header title is centred, for every brand.",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-23",
+        "quote": "header có title căn giữa (mọi brand)"
+      }
+    },
+    {
+      "code": "header.back-icon",
+      "rule": "Back is the Hugeicons ArrowLeft02Icon.",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-23",
+        "quote": "back = Hugeicons `ArrowLeft02Icon`"
+      }
+    },
+    {
+      "code": "header.ghep-e4fc30",
+      "rule": "Màn kết quả không có nút back hay X trên header; người dùng rời màn bằng nút ở cuối.",
+      "type": "ghep",
+      "related": [
+        "template-result",
+        "fixed-bottom"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F20,F22,F26"
+        }
+      ]
+    },
+    {
+      "code": "header.khi-dung-f30ea3",
+      "rule": "Màn chọn người nhận chuyển tiền dùng header tiêu đề lớn 'Chuyển tiền' + nơi nhận, back ở đầu.",
+      "type": "khi-dung",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F06,F07,F08,F09"
+        }
+      ]
+    },
+    {
+      "code": "header.ghep-866547",
+      "rule": "Màn mở ra như lối rẽ (webview, hướng dẫn, bộ lọc, mã toàn màn) dùng X; màn là một bước của luồng dùng back.",
+      "type": "ghep",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/7 · F01,F03,F14,F24,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "header.khi-dung-0ae82e",
+      "rule": "Màn xác thực (OTP, PIN, mã ngân hàng, chờ ngân hàng) chỉ có back, không có tiêu đề trên header; tên màn là tiêu đề lớn kèm mô tả.",
+      "type": "khi-dung",
+      "related": [
+        "pin-input"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 8/9 · F01,F03,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "header.khi-dung-68920b",
+      "rule": "Màn nhập số tiền dùng chung header đen, giữa là người nhận hoặc tab Nạp/Rút, không đặt tiêu đề riêng theo luồng.",
+      "type": "khi-dung",
+      "related": [
+        "payment-amount",
+        "tab"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 shared screen (14 flows) · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        }
+      ]
+    },
+    {
+      "code": "header.noi-dung-c5aa6e",
+      "rule": "Tiêu đề header ngắn (dưới 15 ký tự), không phải tên app, không bị cắt; dài thì dùng tiêu đề lớn.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/app-bars/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "header.ghep-58a4c7",
+      "rule": "Nút đầu header chỉ để điều hướng (back hoặc X), dùng icon chuẩn, không ghi chữ 'Quay lại'.",
+      "type": "ghep",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/app-bars/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "header.ghep-db273b",
+      "rule": "Header có một nút hành động bên phải, nhiều nhất hai; không đặt nhiều nút nền đặc.",
+      "type": "ghep",
+      "related": [
+        "icon-button",
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/app-bars/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-02",
+    "DS-20261123-06",
+    "DS-20261123-09",
+    "DS-20261124-header-status-time"
+  ]
+}

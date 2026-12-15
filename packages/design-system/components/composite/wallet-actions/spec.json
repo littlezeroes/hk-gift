@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "wallet-actions",
+  "name": "WalletActions",
+  "tier": "composite",
+  "purpose": "Render wallet shortcuts, the compact VinClub balance action, and the full-width membership CTA.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "button",
+      "required": false
+    },
+    {
+      "slot": "strong",
+      "required": false
+    },
+    {
+      "slot": "small",
+      "required": false
+    },
+    {
+      "slot": "membership-action",
+      "required": false
+    },
+    {
+      "slot": "membership-balance",
+      "required": false
+    },
+    {
+      "slot": "balance-label",
+      "required": false
+    },
+    {
+      "slot": "balance-value",
+      "required": false
+    },
+    {
+      "slot": "pocket-button",
+      "required": false
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "array",
+      "description": "Existing TypeScript signature: WalletAction[]."
+    },
+    "label": {
+      "type": "string",
+      "description": "MembershipWalletButton caption, such as VinPay or Ví VinClub."
+    },
+    "balance": {
+      "type": "string",
+      "description": "Localized balance in MembershipWalletButton."
+    },
+    "trailingIcon": {
+      "type": "object",
+      "description": "MembershipWalletButton icon slot, rendered at size-product-small-icon."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Native availability of the membership action."
+    },
+    "variant": {
+      "type": "enum",
+      "description": "MembershipActionButton layout, type and height.",
+      "enum": [
+        "primary",
+        "reward",
+        "inline",
+        "claim"
+      ]
+    },
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "pocket",
+        "home"
+      ],
+      "default": "pocket",
+      "description": "WalletRoundAction selects the pocket label or the home shortcut label."
+    },
+    "locked": {
+      "type": "boolean",
+      "description": "WalletRoundAction: unavailable but tappable (greyed, aria-disabled); onPress explains why, e.g. wallet maintenance dialog."
+    },
+    "glass": {
+      "type": "boolean",
+      "description": "WalletRoundAction: GlassBar liquid-glass material (useLiquidGlass refraction, soft rim, frosted fallback). Use on dark wallet cards."
+    }
+  },
+  "states": [
+    "default",
+    "membership-default",
+    "membership-disabled",
+    "membership-poster",
+    "membership-balance",
+    "pocket-action",
+    "pocket-action-locked",
+    "pocket-action-glass",
+    "home-action"
+  ],
+  "tokens": {
+    "membership-action.height": "size-control-lg",
+    "membership-action.radius": "radius-action-feature",
+    "membership-action.text": "type-home-membership-action",
+    "membership-action.fill": "color-background-contextual-black",
+    "membership-action.text-color": "color-foreground-white",
+    "membership-action.fill@poster": "color-background-contextual-white",
+    "membership-action.text-color@poster": "color-component-vinclub-home-ink",
+    "membership-balance.fill": "color-background-surface-primary",
+    "membership-balance.radius": "radius-card-compact",
+    "membership-balance.gap": "space-detail-gap",
+    "membership-balance.padding-block": "space-detail-stack",
+    "membership-balance.padding-inline@leading": "space-inline-lg",
+    "membership-balance.padding-inline@trailing": "space-inline-md",
+    "balance-label.text": "type-home-wallet-label",
+    "balance-label.text-color": "color-foreground-tertiary",
+    "balance-value.text": "type-home-wallet-balance",
+    "membership-balance.shadow@offset": "x-wallet-actions-shadow-offset",
+    "membership-balance.shadow@blur": "x-wallet-actions-shadow-blur",
+    "membership-balance.shadow@ink": "color-component-vinclub-home-shadow",
+    "membership-action.height@reward": "size-touch-target",
+    "membership-action.height@inline": "size-chip-md",
+    "membership-action.radius@reward": "radius-action-panel",
+    "membership-action.radius@inline": "radius-action-tile",
+    "membership-action.fill@claim": "color-component-vinclub-membership-gold-accent",
+    "membership-action.fill@dark": "color-component-vinclub-home-ink-surface",
+    "membership-action.text@reward": "type-home-reward-action",
+    "membership-action.text@inline": "type-home-inline-action",
+    "membership-action.gap@claim": "space-item-content-gap",
+    "membership-action.gap@reward": "space-stack-md",
+    "membership-action.padding-inline@inline": "space-card-padding"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

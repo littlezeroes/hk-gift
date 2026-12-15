@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "separator",
+  "name": "Separator",
+  "tier": "base",
+  "purpose": "Provide a decorative or semantic content boundary.",
+  "anatomy": [],
+  "props": {
+    "orientation": {
+      "type": "enum",
+      "enum": ["horizontal", "vertical"],
+      "default": "horizontal"
+    },
+    "decorative": {
+      "type": "boolean",
+      "default": true
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    }
+  },
+  "states": ["horizontal", "vertical", "decorative", "semantic"],
+  "tokens": {
+    "color-border-primary": "color-border-primary",
+    "size-divider-stroke": "size-divider-stroke"
+  },
+  "spacing": [],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "labels": "Radix owns separator semantics; decorative controls whether it appears in the accessibility tree.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

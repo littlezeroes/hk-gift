@@ -1,0 +1,25 @@
+{
+ "id": "color2-screens-2",
+ "title": "colour: app/(core)/(vsp)/core-wallet/flows/quick-transfer.module.css, app/(core)/(vsp)/driver-home/home.module.css",
+ "prompt": "Colour packet color2-screens-2. Replace colour literals and palette refs (var(--vp-palette-*)) with DLS colour tokens in:\n- app/(core)/(vsp)/core-wallet/flows/quick-transfer.module.css\n- app/(core)/(vsp)/driver-home/home.module.css\n(104 uses). A previous round left these because no Semantic token fitted; the color.extra layer now exists for that.\nToken rules: docs/dls/ARCHITECTURE.md §3.2–3.3. Choose by MEANING. Use a Semantic token (--vp-color-{foreground|background|border|decor}-*) when its role and description fit. If none fits but the role is clear (text, surface, border), add a token to packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose} (published --vp-color-extra-…), named by purpose, $value = palette primitive in every mode (vp-light, vp-dark, gsm), $description = what + where used; reuse an existing extra token with the same purpose and value. Missing palette value → add the primitive on the standard grid step, never a near colour. Never change a rendered value. Gradients/shadows: replace each colour stop that has a clear role, else leave it and note it in docs/ui/token-questions/<packet id>.md. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/quick-transfer.module.css",
+  "app/(core)/(vsp)/driver-home/home.module.css"
+ ],
+ "minDrop": 52,
+ "uses": 104,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/flows/quick-transfer.module.css",
+  "app/(core)/(vsp)/driver-home/home.module.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/quick-transfer.module.css",
+  "app/(core)/(vsp)/driver-home/home.module.css"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "receipt-status",
+  "name": "ReceiptStatus",
+  "tier": "composite",
+  "purpose": "Render the existing status glyph, supplied receipt title and amount.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "span",
+      "required": false
+    },
+    {
+      "slot": "p",
+      "required": false
+    },
+    {
+      "slot": "small",
+      "required": false
+    }
+  ],
+  "props": {
+    "status": {
+      "type": "enum",
+      "enum": [
+        "success",
+        "pending",
+        "failed"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "default": "đ"
+    },
+    "background": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    }
+  },
+  "states": [
+    "success",
+    "pending",
+    "failed"
+  ],
+  "tokens": {
+    "color-foreground-danger": "color-foreground-danger",
+    "color-foreground-info": "color-foreground-info",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-success": "color-foreground-success",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "radius-field": "radius-field",
+    "size-product-receipt-status": "size-product-receipt-status",
+    "size-product-source-logo": "size-product-source-logo",
+    "size-product-stroke": "size-product-stroke",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "type-heading-l": "type-heading-l",
+    "type-heading-m": "type-heading-m",
+    "type-inputnative-heading-m": "type-inputnative-heading-m",
+    "type-title-l": "type-title-l",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": ".vp-product-inline-receipt-status-1: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".vp-product-inline-receipt-status-1: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".vp-product-inline-receipt-status-1: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-surface-block-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

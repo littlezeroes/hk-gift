@@ -1,0 +1,15 @@
+/* Date wheel slots and selection motion; contract: ./spec.json (ARCHITECTURE §4). */
+@import '../../../../tokens/generated/number.css';
+.vp-wheel { position: relative; display: flex; width: 100%; height: var(--vp-size-wheel-height); overflow: hidden; }
+.vp-wheel-col { flex: 1; height: 100%; overflow: hidden; text-align: center; outline: none; }
+.vp-wheel-track {
+  transform: translateY(calc(var(--vp-size-wheel-row) * var(--vp-x-date-wheel-track-position)));
+  transition: transform var(--vp-motion-input-tab-duration) var(--vp-motion-button-press-easing);
+}
+.vp-wheel-item {
+  display: block; width: 100%; height: var(--vp-size-wheel-row); border: 0; padding: 0; background: transparent;
+  cursor: pointer; white-space: nowrap; color: var(--vp-color-foreground-tertiary);
+  font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size);
+  line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight);
+}
+.vp-wheel-item[aria-selected=true] { color: var(--vp-color-foreground-primary); font-weight: var(--vp-type-title-s-weight); }

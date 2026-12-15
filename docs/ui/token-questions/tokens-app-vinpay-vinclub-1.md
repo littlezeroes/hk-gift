@@ -1,0 +1,21 @@
+# tokens-app-vinpay-vinclub-1
+
+- app/(vinpay)/vinclub/theme.css:11 var(--vp-palette-vinclub-layout-preview-selected-surface) — Lacquer concept brand colour shared with 3D artwork — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:13 var(--vp-palette-vinclub-layout-preview-selected-surface) — Lacquer concept brand-coloured text — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:14 var(--vp-palette-vinclub-theme-brand-secondary) — Lacquer secondary brand accent — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:23 var(--vp-palette-vinclub-theme-brand-secondary) — Lacquer brand-accent border — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:25 var(--vp-palette-vinclub-layout-preview-selected-surface) — Lacquer brand focus ring — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:41 var(--vp-palette-vinclub-layout-preview-ink) — Lacquer dark artwork and surface colour — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:42 var(--vp-palette-vinclub-modes-border-bold-2) — Lacquer raised dark artwork colour — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:43 var(--vp-palette-vinclub-layout-preview-sidebar) — Lacquer foreground on its dark artwork — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:44 var(--vp-palette-vinclub-theme-on-dark-secondary) — Lacquer secondary foreground on its dark artwork — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:45 var(--vp-palette-vinclub-theme-gold) — Lacquer gold material and accent — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:46 var(--vp-palette-vinclub-theme-gold-light) — Lacquer light gold material and lighting — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:47 var(--vp-palette-vinclub-theme-grid) — Lacquer decorative grid — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:48 var(--vp-palette-vinclub-theme-stone) — Lacquer stone material — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:49 var(--vp-palette-vinclub-theme-teal) — Lacquer teal material — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:59 var(--vp-palette-vinclub-theme-brand) — Lacquer concept brand colour shared with 3D artwork — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:60 var(--vp-palette-vinclub-layout-preview-ink) — foreground on the Lacquer-specific brand surface — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:61 var(--vp-palette-vinclub-theme-gold-light) — Lacquer concept brand-coloured text — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:65 var(--vp-palette-vinclub-theme-gold-light) — Lacquer brand focus ring — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.
+- app/(vinpay)/vinclub/theme.css:76 var(--vp-palette-vinclub-theme-tertiary-2) — Lacquer decorative grid — no Semantic token describes the concept-specific colour while retaining the Lacquer palette.

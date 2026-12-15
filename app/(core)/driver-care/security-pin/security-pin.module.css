@@ -1,0 +1,38 @@
+/* UI composition on the Core Wallet rail: DLS Header (back ink x 22, large title 22), content inset 22. */
+/* VinPay security screens are brand-neutral (black primary), same as the eKYC activation scope. */
+.screen { --brand: var(--foreground); --btn-primary-bg: var(--foreground); --btn-primary-fg: var(--background); position: relative; display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; background: var(--background); color: var(--foreground); isolation: isolate; }
+.header { flex-shrink: 0; }
+.body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--vp-space-card-padding) var(--vp-space-screen-inset) calc(var(--pin-bottom-height, var(--vp-layout-empty-inset)) + var(--vp-space-section-gap)); }
+/* CodeField (OTP) carries its own 22 rail. */
+.body[data-otp] { padding-inline: 0; }
+.fields { position: relative; width: 100%; }
+.pinField { width: 100%; }
+.resendRow { display: flex; padding: var(--vp-space-stack-md) var(--vp-space-screen-inset) 0; }
+.reveal { margin-top: var(--vp-space-section-gap); }
+.forgot { display: flex; margin-top: calc(2 * var(--vp-space-section-break)); }
+.newGroup { display: flex; flex-direction: column; gap: var(--vp-space-stack-md); }
+.newGroup + .newGroup { margin-top: var(--vp-space-section-gap); }
+.notes { padding: var(--vp-space-stack-md) var(--vp-space-card-padding); border-radius: var(--vp-radius-card-compact); background: var(--sub-primary, var(--secondary)); margin-top: var(--vp-space-section-break); }
+.notes p { margin: 0 0 var(--vp-space-stack-sm); }
+.notes ul { list-style: disc; padding-left: var(--vp-space-card-padding-spacious); margin: 0; }
+.notes, .notes li { font-size: 14px; line-height: 20px; }
+.footer { width: 100%; }
+.faceCapture { display: flex; flex-direction: column; align-items: center; height: 100%; overflow-y: auto; }
+.faceCapture > :first-child { width: 100%; flex-shrink: 0; }
+.faceTitle { text-align: center; margin-top: var(--vp-space-stack-xl); }
+.faceTitle p + p { margin-top: var(--vp-space-stack-sm); }
+.faceFrame { position: relative; flex-shrink: 0; width: 276px; height: 376px; min-height: 376px; margin-top: var(--vp-space-section-break); padding: var(--vp-space-inline-xs); overflow: hidden; border: 4px solid var(--danger); border-radius: var(--vp-radius-chip); background: var(--background); }
+.faceFrame > span:first-child { display: none; }
+.faceFrame > span:last-child { width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+.faceFrame img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: inherit; transform: scale(1.12) translateX(92px); }
+.faceCapture[data-aligned="true"] .faceFrame { border-color: var(--foreground-success); }
+.faceCapture[data-aligned="true"] .faceFrame img { object-position: center; transform: none; }
+.faceStatus { margin: var(--vp-space-section-gap) var(--vp-space-screen-inset); text-align: center; color: var(--foreground-danger); }
+.faceCapture[data-aligned="true"] .faceStatus { color: var(--foreground); }
+.faceHomeIndicator { flex-shrink: 0; width: 139px; height: 5px; margin: auto auto var(--vp-space-stack-sm); border-radius: var(--vp-radius-indicator-round); background: var(--foreground); }
+.resultActions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); }
+.result { flex: 1; display: flex; align-items: center; justify-content: center; padding-bottom: calc(var(--vp-layout-tab-bar) + var(--vp-space-section-group-gap)); }
+.consent { display: flex; flex-direction: column; gap: var(--vp-space-stack-md); width: 100%; min-height: 0; max-height: calc(100dvh - 44px - 21px - 24px); overflow-y: auto; padding: var(--vp-space-stack-lg) 0 var(--vp-space-stack-sm); } /* BottomSheet slot already carries the 22 inset */
+.consentList { display: flex; flex-direction: column; gap: var(--vp-space-stack-md); margin-top: var(--vp-space-stack-md); padding: var(--vp-space-stack-md) var(--vp-space-card-padding); border-radius: var(--vp-radius-card-compact); background: var(--sub-primary, var(--secondary)); }
+.consentItem { display: flex; align-items: flex-start; gap: var(--vp-space-inline-lg); }
+.consentActions { display: flex; flex-direction: column; gap: var(--vp-space-stack-md); margin-top: var(--vp-space-stack-xl); }

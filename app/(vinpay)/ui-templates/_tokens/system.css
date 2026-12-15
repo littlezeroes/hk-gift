@@ -1,0 +1,103 @@
+/* One VSP component system. Product composition and original artwork stay local. */
+.uit-token-scope {
+  --uit-system-light-surface:var(--vp-palette-grey-150);
+  --uit-system-light-foreground:var(--vp-palette-grey-1000);
+  --uit-system-light-secondary:var(--vp-palette-grey-600);
+  --uit-system-dark-surface:var(--vp-palette-grey-800);
+  --uit-system-dark-foreground:var(--vp-palette-grey-25);
+  --uit-system-dark-secondary:var(--vp-palette-qr-preview-phone-rim);
+  --uit-system-light-disabled:var(--vp-palette-grey-300);
+  --uit-system-dark-disabled:var(--vp-palette-grey-700);
+  --uit-system-light-danger:var(--vp-palette-reference-tokens-system-light-danger);
+  --uit-system-dark-danger:var(--vp-palette-reference-tokens-system-dark-danger);
+  --uit-system-white:var(--vp-color-foreground-white);
+  --uit-system-black:var(--vp-color-foreground-black);
+  --uit-system-radius-card:var(--vp-radius-card);
+  --uit-system-radius-field:var(--vp-radius-input);
+  --uit-system-radius-control:var(--vp-radius-button-primary);
+  --uit-system-control-height:var(--vp-size-control-lg);
+  --uit-system-control-height-small:var(--vp-size-control-sm);
+}
+:root [data-ui-system="vsp"] :is(.ca-screen,.fam-screen,.fam-modal-screen,.ph-screen,.rev-theme) {
+  --uit-system-surface:var(--uit-system-light-surface);
+  --uit-system-foreground:var(--uit-system-light-foreground);
+  --uit-system-secondary:var(--uit-system-light-secondary);
+  --uit-system-primary:var(--uit-system-black);
+  --uit-system-on-primary:var(--uit-system-white);
+  --uit-system-disabled:var(--uit-system-light-disabled);
+  --uit-system-danger:var(--uit-system-light-danger);
+  --uit-system-on-danger:var(--uit-system-white);
+}
+:root [data-ui-system="vsp"][data-ui-mode="dark"] :is(.ca-screen,.fam-screen,.fam-modal-screen,.ph-screen,.rev-theme),
+:root [data-ui-system="vsp"][data-ui-mode="native"] :is(.ph-screen,.rev-theme,.ca-dark) {
+  --uit-system-surface:var(--uit-system-dark-surface);
+  --uit-system-foreground:var(--uit-system-dark-foreground);
+  --uit-system-secondary:var(--uit-system-dark-secondary);
+  --uit-system-primary:var(--uit-system-white);
+  --uit-system-on-primary:var(--uit-system-black);
+  --uit-system-disabled:var(--uit-system-dark-disabled);
+  --uit-system-danger:var(--uit-system-dark-danger);
+  --uit-system-on-danger:var(--uit-system-black);
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"] {
+  --uit-control-bg:var(--uit-system-primary);
+  --uit-control-fg:var(--uit-system-on-primary);
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--uit-system-control-height);height:var(--uit-system-control-height)!important;
+  padding:var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-lg-inline)!important;
+  gap:var(--vp-space-inline-sm)!important;
+  font-family:var(--vp-type-button-s-family)!important;
+  font-size:var(--vp-type-button-s-size)!important;line-height:var(--vp-type-button-s-line-height)!important;
+  font-weight:var(--vp-type-button-s-weight)!important;letter-spacing:var(--vp-type-button-s-letter-spacing);
+  border:0!important;border-radius:var(--uit-system-radius-control)!important;
+  background:transparent!important;color:var(--uit-control-fg)!important;box-shadow:none!important;
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"][data-ui-variant="secondary"],
+:root [data-ui-system="vsp"] [data-ui-component="button"][data-ui-variant="surface"] {
+  --uit-control-bg:var(--uit-system-surface);--uit-control-fg:var(--uit-system-foreground);
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"][data-ui-intent="danger"] {
+  --uit-control-bg:var(--uit-system-danger);--uit-control-fg:var(--uit-system-on-danger);
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"][data-ui-size="32"] {
+  height:var(--uit-system-control-height-small)!important;min-height:var(--uit-system-control-height-small);
+  padding:var(--vp-space-button-padding-sm-block) var(--vp-space-button-padding-sm-inline)!important;
+  font-size:var(--vp-type-button-xs-size)!important;line-height:var(--vp-type-button-xs-line-height)!important;
+  font-weight:var(--vp-type-button-xs-weight)!important;letter-spacing:var(--vp-type-button-xs-letter-spacing);
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"]:disabled {
+  --uit-control-bg:var(--uit-system-disabled);--uit-control-fg:var(--uit-system-secondary);opacity:1;
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"]>span:first-child[aria-hidden="true"] {
+  background:var(--uit-control-bg)!important;border:0!important;
+  border-radius:var(--uit-system-radius-control)!important;box-shadow:none!important;
+}
+:root [data-ui-system="vsp"] [data-ui-component="button"]:focus-visible {
+  outline:var(--vp-size-focus-ring) solid var(--uit-system-foreground)!important;
+  outline-offset:var(--vp-size-focus-offset);box-shadow:none!important;
+}
+:root [data-ui-system="vsp"] :is([data-ui-component="card"],.ca-tile,.ca-saving-card,.ca-summary-card,.ca-pool-card,.fam-group,.ph-card,.ph-cash,.ph-swap-card,.ph-settings-group,.ph-settings-profile,.ph-address,.ph-trending-card,.ph-perps-funds,.ph-stacked .ph-row,.rev-card) {
+  border-radius:var(--uit-system-radius-card)!important;
+  background:var(--uit-system-surface)!important;color:var(--uit-system-foreground);
+  box-shadow:none;
+}
+:root [data-ui-system="vsp"] .uit-card { padding:0; }
+:root [data-ui-system="vsp"] .uit-card[data-ui-padding="default"] { padding:var(--vp-space-card-padding); }
+:root [data-ui-system="vsp"] :is(.ph-sheet,.fam-logout-sheet) {
+  border-top-left-radius:var(--uit-system-radius-card)!important;border-top-right-radius:var(--uit-system-radius-card)!important;
+}
+/* Product semantic aliases share foreground hierarchy on common components. */
+:root [data-ui-system="vsp"] :is(.ca-screen,.fam-screen,.fam-modal-screen,.ph-screen,.rev-theme) {
+  --ca-ink:var(--uit-system-foreground);
+  --fam-fg:var(--uit-system-foreground);
+  --fam-muted:var(--uit-system-secondary);
+  --rev-danger:var(--uit-system-danger);
+}
+:root [data-ui-system="vsp"] :is(.ca-tile,.ca-saving-card,.ca-summary-card,.ca-pool-card) {
+  --ca-muted:var(--uit-system-secondary);--ca-ink:var(--uit-system-foreground);
+}
+:root [data-ui-system="vsp"] .rev-theme { --rev-red:var(--uit-system-danger); }
+:root [data-ui-system="vsp"] [data-ui-component="button"][data-ui-size="40"] {
+  height:var(--vp-size-control-md)!important;min-height:var(--vp-size-control-md);
+  padding:var(--vp-space-button-padding-md-block) var(--vp-space-button-padding-md-inline)!important;
+}

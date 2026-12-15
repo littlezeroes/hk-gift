@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-vas-components-vas-css-1",
+ "title": "DLS final: app/(core)/(vsp)/vas/_components/vas.css part 1",
+ "prompt": "DLS packet final-app-core-vsp-vas-components-vas-css-1. In `app/(core)/(vsp)/vas/_components/vas.css` replace EVERY literal on these lines (18 uses) with DLS tokens:\n- 100 [color]: `.vas-paper{--ink:var(--vp-color-foreground-primary);position:relative;display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-car`\n- 106 [color]: `.vas-paper-head small{font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);color:color-mix(in srgb,var(--ink) 55%,transparent)}`\n- 107 [color]: `.vas-paper .vas-bill-slot,.vas-paper-rule{display:block;height:0;border-top:1.5px dotted color-mix(in srgb,var(--ink) 30%,transparent)}`\n- 108 [color]: `.vas-paper .vas-bill-line>span:first-child,.vas-paper .vas-bill-total>span:first-child{color:color-mix(in srgb,var(--ink) 55%,transparent)}`\n- 110 [color]: `.vas-paper-barcode{display:block;height:14px;opacity:.55;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,tran`\n- 161 [color]: `.vas-slip-paper{display:flex;flex-direction:column;padding:var(--vp-space-section-gap) var(--vp-space-card-padding) var(--vp-space-card-padding-spacious);backgr`\n- 167 [color]: `.vas-slip-rule{display:block;height:0;margin:var(--vp-space-item-gap-compact) 0;border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-vas-components-vas-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/vas/_components/vas.css"
+ ],
+ "uses": 18,
+ "minDrop": 15,
+ "allowedPaths": [
+  "app/(core)/(vsp)/vas/_components/vas.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/vas/_components/vas.css"
+ ]
+}

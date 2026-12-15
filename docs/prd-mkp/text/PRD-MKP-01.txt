@@ -1,0 +1,628 @@
+
+## 0. Document Setting
+Product Name | VinClub Mua sắm: tab Mua sắm (hub, gian hàng, gợi ý và thông báo)
+Version | v0.3
+Author(s) | Khue Tran
+Last Updated | 2026-11-11
+Status | BẢN NHÁP
+Bộ tài liệu | VCL-WS3-Marketplace · PRD-MKP-01 đến PRD-MKP-07. PRD này mô tả bố cục tab, nơi chứa lối vào của PRD-MKP-02 đến 05; phần cấu hình thuộc PRD-MKP-06.
+### Table of Contents
+[TOC]
+## 1. Executive Summary
+Tab Mua sắm là nơi khách VinClub tìm sự kiện, ưu đãi và dịch vụ của Vingroup. PRD này mô tả màn đầu của tab (hub): header, các section, Gian hàng, khối gợi ý, khối Trải nghiệm, hai rail Sự kiện và ưu đãi, chuông và thông báo của tab.
+Mỗi lần chạm đưa khách thẳng tới đích. Ô chưa mở ghi "Sắp có"; từ giai đoạn sau, lịch hẹn vừa gửi không được trình bày như đã xác nhận; section không có dữ liệu thì ẩn; một section lỗi không làm mất section khác.
+Ở giai đoạn 1, khách hàng gửi yêu cầu đăng ký xem nhà mẫu hoặc đăng ký lái thử qua form thu lead của Loyalty VX. Hub chỉ dẫn khách hàng tới form và không hiển thị trạng thái của yêu cầu đăng ký. Trạng thái lịch hẹn trên hub và thông báo lịch hẹn áp dụng từ giai đoạn sau (quyết định ngày 11/11/2026).
+### Phạm vi sản phẩm (Product Scope)
+  - Bố cục tab: header, thứ tự section theo cấu hình, trạng thái tải, rỗng, lỗi, deep link, đo lường cấp tab.
+  - Các section: Nổi bật, Gian hàng, VinClub chọn cho bạn, Trải nghiệm trước khi mua (bố cục và lối vào), rail Sự kiện và Tất cả ưu đãi (bố cục).
+  - Thông báo của tab: chuông, danh sách bốn loại thông báo, mở đúng đích. Thông báo lịch hẹn áp dụng từ giai đoạn sau.
+### Ngoài phạm vi (Out of Scope)
+  - Sau khi chạm một sự kiện: PRD-MKP-02. Màn Ưu đãi, đổi và dùng, nội dung poster ưu đãi: PRD-MKP-03. Form đăng ký xem nhà mẫu và form đăng ký lái thử (giai đoạn 1), hành trình đặt lịch (giai đoạn sau): PRD-MKP-04, 05. Màn cấu hình: PRD-MKP-06. Màn của Merchant: PRD-MKP-07.
+  - Luồng Vinpearl × VinWonders (ô Khách sạn, Vui chơi), nội dung sa bàn 3D, nhóm "Dịch vụ thiết yếu" và ô "Đặt lịch khám" (đang Sắp có), ô AI (đã chuyển sang Trang chủ), VinPay, hệ thống voucher, VPoint, hạng của Loyalty VX.
+### Mục tiêu sản phẩm (Product Goals)
+  - Khách tới sự kiện, ưu đãi hoặc lối vào của dịch vụ xem nhà mẫu, lái thử bằng một lần chạm từ hub.
+  - Mọi nhãn trạng thái, giá và lý do gợi ý trên hub đúng với dữ liệu thật.
+  - Nhân sự vận hành đổi được nội dung hub mà không cần phát hành App.
+### Mục tiêu kinh doanh (Business Goals)
+  - Có điểm vào chung để Sự kiện, Ưu đãi và giai đoạn 1 của đăng ký xem nhà mẫu, đăng ký lái thử go-live ngày 31/12/2026.
+  - Tăng số khách tới sản phẩm, dịch vụ của các PnL từ App VinClub.
+## 2. The Customer Problem
+### 2.1 Problem Statement
+Sản phẩm và dịch vụ của Vingroup nằm ở nhiều PnL. Khách cần một nơi để biết hiện có gì, cái nào dùng được ngay và chạm vào thì tới đâu.
+  - Vào tab: thấy các loại gian hàng và biết gian hàng nào chưa mở.
+  - Nhận gợi ý: biết vì sao một nội dung được gợi ý; lý do sai làm mất tin vào cả khối.
+  - Việc đang dở: thấy trạng thái lịch hẹn, vé và tới thẳng đó từ thông báo.
+### 2.2 Customer Evidence
+Căn cứ: prototype tab Mua sắm (nhánh mua-sam-review), quyết định của chủ sản phẩm trong REWORK-PLAN.md (§11 bỏ ô AI, đặt tên tab; §13-14 hub sáu section; §25 gộp ô, nhãn "Sắp có", chip Loại ưu đãi) và dữ liệu 8 sự kiện của team sự kiện (06/11/2026). Chưa có nghiên cứu trên khách thật và chưa có số liệu sử dụng.
+Insight: Phản hồi qua các vòng duyệt tập trung vào ô nào mở được và dẫn tới đâu. Hub phải nói đúng trạng thái của từng phần tử mà hub hiển thị.
+## 3. Target Customers
+### 3.1 Primary Persona
+Các chân dung dưới đây minh họa nhu cầu sử dụng, chưa phải kết quả nghiên cứu trên khách hàng thật.
+Name & Role | Chị Lan, thành viên hạng Gold, hay đổi VPoint lấy ưu đãi và theo dõi sự kiện âm nhạc
+Goals | Biết sự kiện nào sắp mở bán, tìm ưu đãi theo nhu cầu, xem lại lịch hẹn và vé.
+Frustrations | Chạm một ô rồi gặp màn trống; không rõ lịch hẹn đã được xác nhận chưa; gợi ý không liên quan.
+Tech Savviness | Trung bình đến cao.
+### 3.2 Customer Journey
+#### UF_MHUB: Khám phá và điều hướng trong tab Mua sắm
+  - Khách mở tab Mua sắm từ thanh điều hướng hoặc từ liên kết.
+  - Khách xem các section và chạm một poster, ô, thẻ hoặc "Xem tất cả" để tới màn của PRD-MKP-02 đến 05.
+  - Khách quay lại hub ở đúng chỗ đang xem.
+  - Khi có thông báo, khách mở chuông và tới thẳng đích.
+## 4. Solution Overview
+### 4.1 Product Vision
+Hub là một trang cuộn dọc, mỗi phần tử là một lối vào. Nội dung do nhân sự vận hành cấu hình và được lọc theo trạng thái, lịch và đối tượng lúc hiển thị. Hub không xử lý giao dịch; hub chỉ đưa khách tới đúng màn hình và phản ánh lại trạng thái.
+### 4.2 Key Benefits (Customer Value)
+  - Một lần chạm tới đích: poster, ô, thẻ và thông báo mở thẳng màn liên quan.
+  - Trạng thái đúng: nhãn mở bán, "Sắp có", "Chờ xác nhận" (từ giai đoạn sau), giá và lý do gợi ý chỉ hiện khi có dữ liệu thật.
+  - Không màn trống: section không có dữ liệu bị ẩn hẳn; section lỗi có nút thử lại.
+## 5. User Stories & Requirements
+### 5.1 Must-Have (MVP)
+#### 5.1.1 Epic 1 - Bố cục tab và điều hướng
+Khách mở tab, thấy các section theo cấu hình và đi lại giữa hub với màn con mà không mất vị trí. Các quy tắc trạng thái chung nằm ở EP_MHUB.US01.
+Mã Epic: UF_MHUB.EP_MHUB
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MHUB.US01 | Là khách hàng, tôi muốn mở tab Mua sắm và thấy các section đang có nội dung để chọn nhanh thứ mình cần. | P0 | M
+EP_MHUB.US02 | Là khách hàng, tôi muốn mở thẳng tab hoặc một section từ liên kết và quay lại đúng chỗ đang xem để không phải tìm lại. | P0 | M
+#### US Detail
+##### EP_MHUB.US01 - Mở tab Mua sắm và xem hub
+Mục | Nội dung
+Mã US | EP_MHUB.US01
+Tên US | Mở tab Mua sắm và xem hub
+Mục tiêu của User | Là khách hàng, tôi muốn mở tab Mua sắm và thấy các section đang có nội dung để chọn nhanh thứ mình cần.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub.
+  - [Giả định] Khách đã đăng nhập (EP_IAUT, Loyalty VX PRD01). Cấu hình hub đã xuất bản ở EP_AHUB (PRD-MKP-06).
+Post-condition | 
+  - Hub hiển thị header và các section đang bật, có nội dung hợp lệ với khách, theo thứ tự cấu hình.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm tab Mua sắm.
+  - App tải cấu hình hub và dữ liệu từng section.
+  - App dựng header và các section theo thứ tự, bỏ qua section tắt hoặc không có dữ liệu.
+Design/Mockup | Prototype tab Mua sắm › Hub (experience/hub.tsx, events.tsx). Prototype chưa có trạng thái đang tải và lỗi.
+Acceptance Criteria | AC 01: Header có tiêu đề "Mua sắm", mô tả "Chợ VinClub · chọn đúng cho bạn" và nút chuông (EP_MNTF.US01). Hub không có nút hành động chính cố định.
+    AC 02: Thứ tự mặc định: Nổi bật → Gian hàng → VinClub chọn cho bạn → Trải nghiệm trước khi mua → Sự kiện → Tất cả ưu đãi. App theo đúng thứ tự và trạng thái bật/tắt của bản đã xuất bản; bản nháp không hiển thị cho khách.
+    AC 03: Trong lúc tải, header dùng được ngay. [Giả định] Trước khi có cấu hình hub, App hiển thị một trạng thái đang tải chung cho phần nội dung dưới header; khi đã có cấu hình, mỗi section hiển thị trạng thái đang tải đúng kích thước. Nếu quá thời gian chờ [TBU], section chuyển sang trạng thái lỗi.
+    AC 04: Mọi phần tử (poster, ô, thẻ) được lọc theo trạng thái, lịch và đối tượng lúc hiển thị, như EP_NHOME.US01 AC 03-05 và EP_NHOME.US02 AC 01-02 (Loyalty VX PRD01); thiếu thuộc tính khách mà điều kiện cần thì ẩn phần tử. Sau khi tải xong, section không còn phần tử thì ẩn hẳn, không để lại tiêu đề, khoảng trống hay trạng thái đang tải.
+    AC 05: Khi một section tải lỗi, chỉ section đó hiển thị lỗi kèm nút thử lại; các section khác vẫn dùng được. Không tải được cấu hình hub: [Giả định] nếu trong phiên đã có bản tải trước đó thì giữ bản đó và hiện thông báo kèm thử lại, không che nội dung; nếu chưa có thì lỗi toàn màn kèm thử lại. Lỗi không được trình bày như "không có nội dung" (EP_NHOME.US01 AC 06).
+    AC 06: Phần tử có đích hết hiệu lực thì không hiển thị. Khi khách chạm một phần tử có đích vừa hết hiệu lực, có hai trường hợp: nếu đích đã bị gỡ hoặc không xem được, App hiển thị thông báo và giữ nguyên màn hình, không mở màn trắng, không chuyển sang đích khác; nếu đích còn xem được nhưng không còn mua được, App mở đích với trạng thái hiện tại. Màn hình đích là nơi kiểm tra. Nếu đích tải lỗi lúc khách chạm, App báo lỗi và giữ khách ở hub. Nếu ảnh lỗi, App dùng ảnh thay thế đã duyệt hoặc bỏ phần tử.
+    AC 07: Quay lại tab từ tab khác, hoặc đưa App từ nền lên: hub làm mới chấm chưa đọc, trạng thái lịch hẹn và dữ liệu section; không tạo section trùng và giữ vị trí cuộn. Mở App sau khi đã đóng hẳn: hub ở đầu trang.
+    AC 08: Khi phiên hết hạn, khách đăng nhập lại theo EP_IAUT.US02 rồi trở về tab.
+Logic xử lý | 
+  - Hub = cấu hình đã xuất bản + dữ liệu từng section, tải độc lập. Cấu hình mới áp dụng ở lần làm mới kế tiếp.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: phiên đăng nhập, hạng, cấu hình hub.
+  - Đầu ra: section hiển thị và trạng thái từng section (đang tải, có dữ liệu, ẩn, lỗi).
+Corner Cases | 
+  - Mọi section không có dữ liệu hoặc đã tắt → hub chỉ còn header và trạng thái không có dữ liệu; nội dung [TBU].
+##### EP_MHUB.US02 - Deep link và quay lại đúng vị trí
+Mục | Nội dung
+Mã US | EP_MHUB.US02
+Tên US | Deep link và quay lại đúng vị trí
+Mục tiêu của User | Là khách hàng, tôi muốn mở thẳng tab hoặc một section từ liên kết và quay lại đúng chỗ đang xem để không phải tìm lại.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub; liên kết từ Trang chủ, banner, thông báo hoặc ngoài App.
+Post-condition | 
+  - Khách ở đúng đích; khi quay lại, hub giữ vị trí cuộn và lựa chọn trước đó.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm liên kết hoặc một phần tử trên hub.
+  - App kiểm tra đăng nhập và đích rồi mở tab, section hoặc màn con.
+  - Khách quay lại; App trả hub về vị trí trước đó.
+Design/Mockup | Prototype tab Mua sắm › Hub (events.tsx › EventsPage); liên kết thử tab=events.
+Acceptance Criteria | AC 01: Liên kết tới tab mở hub ở đầu trang; liên kết tới một trong sáu section mở hub và cuộn tới section đó. Nếu section đích đang ẩn, App mở hub ở đầu trang và không báo lỗi. Định dạng liên kết [TBU - thiết kế kỹ thuật].
+    AC 02: Nếu khách chưa đăng nhập hoặc phiên hết hạn, App chỉ tiếp tục tới đích sau khi khách đăng nhập xong; không lộ dữ liệu cá nhân trước đó.
+    AC 03: Khi khách mở màn con rồi quay lại, hub giữ vị trí cuộn dọc, vị trí cuộn ngang của rail vừa chạm và chip Loại ưu đãi đang chọn (như EP_NDIS.US03 AC 05, Loyalty VX PRD01). Prototype đưa về đầu trang; yêu cầu này thay hành vi đó.
+    AC 04: [Giả định] Khi khách chạm lại tab lúc đang ở hub, hub cuộn về đầu; khi đang ở màn con của tab, App đưa khách về hub.
+    AC 05: Nếu liên kết sai tham số, hoặc đích đã bị gỡ hoặc không xem được, App mở hub ở đầu trang kèm thông báo; không mở màn trắng, không tự chọn đích khác. Nếu đích còn xem được nhưng không còn mua được, App mở đích với trạng thái hiện tại, theo EP_MHUB.US01 AC 06.
+Logic xử lý | 
+  - Tab công bố danh mục đích (tab, sáu section, màn con của PRD-MKP-02 đến 05) để gắn vào banner và mẫu thông báo (EP_CTHB, EP_MDLK, Loyalty VX PRD06). Đích của luồng Vinpearl × VinWonders (ô Khách sạn, ô Vui chơi) chưa có trong danh mục; hai ô này ở Sắp có cho tới khi đích của chúng có trong danh mục.
+  - Vị trí cuộn và chip chỉ giữ trong phiên App.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã màn hình đích, tham số, trạng thái đăng nhập.
+  - Đầu ra: màn đích; vị trí cuộn và chip được khôi phục.
+Corner Cases | 
+  - Section đang xem bị ẩn khi khách ở màn con → về vị trí gần nhất còn tồn tại.
+  - Liên kết tới khi khách đang có lượt giữ chỗ đang mở hoặc đang thanh toán vé → rời luồng không trả lại chỗ; màn hình chi tiết sự kiện và Chọn khu vực hiển thị "Tiếp tục thanh toán · mm:ss" dẫn tới giỏ hàng (EP_ESEL.US03, PRD-MKP-02).
+#### 5.1.2 Epic 2 - Nổi bật
+Rail poster đầu trang: ưu đãi của thương hiệu, sa bàn ảo, sự kiện HOT.
+Mã Epic: UF_MHUB.EP_MFEA
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MFEA.US01 | Là khách hàng, tôi muốn thấy nội dung nổi bật ở đầu tab để mở ngay ưu đãi, sa bàn hoặc sự kiện đang được quan tâm. | P0 | M
+#### US Detail
+##### EP_MFEA.US01 - Xem rail Nổi bật và mở đích
+Mục | Nội dung
+Mã US | EP_MFEA.US01
+Tên US | Xem rail Nổi bật và mở đích
+Mục tiêu của User | Là khách hàng, tôi muốn thấy nội dung nổi bật ở đầu tab để mở ngay ưu đãi, sa bàn hoặc sự kiện đang được quan tâm.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Nổi bật (rail đầu trang, không có tiêu đề).
+Post-condition | 
+  - Khách thấy poster hợp lệ theo thứ tự cấu hình; chạm mở đúng đích.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App lấy và lọc poster.
+  - Khách vuốt ngang.
+  - Khách chạm poster; App mở đích theo loại.
+Design/Mockup | Prototype tab Mua sắm › Hub › Nổi bật (experience/hub.tsx; experience/ui.tsx › Poster).
+Acceptance Criteria | AC 01: Có ba loại poster gồm: ưu đãi/flash sale của thương hiệu, sa bàn ảo, sự kiện HOT. Thứ tự, lịch và đối tượng của từng poster do nhân sự vận hành đặt ở EP_AHUB (PRD-MKP-06); prototype xếp theo thứ tự vừa nêu.
+    AC 02: Poster gồm ảnh 16:9, nhãn loại (ví dụ "SA BÀN ẢO"), tiêu đề, dòng mô tả nếu có, phần cuối poster có logo, tên thương hiệu và nhãn hành động ("Xem ưu đãi", "Khám phá 3D", "Chọn khu vực"). Cả poster là một vùng chạm.
+    AC 03: Poster ưu đãi/flash sale có nội dung, huy hiệu "FLASH SALE", dòng mô tả (giờ mở bán khi chưa mở; số ngày còn lại và hạng áp dụng khi đang mở) và đích theo EP_OPRM (PRD-MKP-03).
+    AC 04: Poster sa bàn mở sa bàn 3D ở chế độ toàn màn hình có nút đóng; khi đóng, khách về hub đúng vị trí. Việc đi từ sa bàn tới đặt lịch theo EP_BSAB (PRD-MKP-04). Nút đặt lịch trên Sa bàn bị ẩn cho tới khi có PRD Sa bàn.
+    AC 05: Poster sự kiện HOT có huy hiệu "HOT" (thêm "presale hội viên" khi có presale), lịch diễn ra, giá "Từ …" chỉ khi có giá thật; thiếu giá thì ghi "Giá chưa cập nhật". Khi khách chạm, App mở chi tiết sự kiện (EP_EDIS, PRD-MKP-02).
+Logic xử lý | 
+  - Lọc, không có dữ liệu, đích hết hiệu lực, ảnh lỗi: theo EP_MHUB.US01 AC 04-06. Sự kiện HOT do nhân sự vận hành gắn nhãn (EP_AEVT).
+  - Hệ thống ghi lượt xem khi poster thật sự xuất hiện và ghi lượt chạm khi khách chạm; lỗi ghi nhận không chặn việc mở đích (EP_NHOME.US02 AC 05-06).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: poster (loại, ảnh, nhãn loại, tiêu đề, dòng mô tả, logo, thương hiệu, nhãn hành động, đích, lịch, đối tượng, thứ tự).
+  - Đầu ra: rail poster; lượt xem, lượt chạm theo poster.
+Corner Cases | 
+  - Số poster tối đa [TBU] (prototype: 4, cần chốt). Giá "Từ 1.500.000 ₫" của 8Wonder trong prototype là minh họa.
+#### 5.1.3 Epic 3 - Gian hàng
+Lưới ô theo nhóm; mỗi ô là lối vào một loại sản phẩm hoặc dịch vụ.
+Mã Epic: UF_MHUB.EP_MSTO
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MSTO.US01 | Là khách hàng, tôi muốn thấy các gian hàng theo nhóm để vào đúng loại sản phẩm, dịch vụ mình cần. | P0 | M
+EP_MSTO.US02 | Là khách hàng, tôi muốn biết gian hàng nào chưa mở để không chờ một màn chưa có. | P0 | S
+#### US Detail
+##### EP_MSTO.US01 - Xem Gian hàng theo nhóm và mở gian hàng
+Mục | Nội dung
+Mã US | EP_MSTO.US01
+Tên US | Xem Gian hàng theo nhóm và mở gian hàng
+Mục tiêu của User | Là khách hàng, tôi muốn thấy các gian hàng theo nhóm để vào đúng loại sản phẩm, dịch vụ mình cần.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Gian hàng.
+Post-condition | 
+  - Khách ở màn đích của ô đã chạm.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App lấy nhóm và ô từ cấu hình EP_ASTO (PRD-MKP-06).
+  - App hiển thị tên nhóm và lưới ô.
+  - Khách chạm ô Hoạt động; App mở đích.
+Design/Mockup | Prototype tab Mua sắm › Hub › Gian hàng (experience/hub.tsx; events.tsx › STORE_GROUPS, goStore).
+Acceptance Criteria | AC 01: Tiêu đề "Gian hàng"; mỗi nhóm có tên và lưới 4 cột; ô gồm icon và nhãn, nhãn tối đa 2 dòng, không cắt chữ.
+    AC 02: Hiện tại: nhóm "Sản phẩm & Dịch vụ Vingroup" (Sự kiện, Ưu đãi, Khách sạn, Vui chơi, Sa bàn ảo, Dự án BĐS, Xe điện, Đặt lịch khám) và nhóm "Dịch vụ thiết yếu" (Thời trang, Tiêu dùng, Điện tử, Vé máy bay).
+    AC 03: Trạng thái của ô gồm: Hoạt động (khi chạm, App mở đích), Sắp có (EP_MSTO.US02), Ẩn (không hiển thị). Khi nhóm không còn ô nào hiển thị, App ẩn cả tên nhóm.
+    AC 04: Đích: Sự kiện → danh sách sự kiện, lọc "Tất cả" (EP_EDIS, PRD-MKP-02); Ưu đãi → màn Ưu đãi, không lọc (EP_ODIS, PRD-MKP-03); Sa bàn ảo → sa bàn 3D (EP_BSAB); Dự án BĐS → màn hình dịch vụ EP_BDIS (PRD-MKP-04); Xe điện → màn hình dịch vụ EP_CCAR (PRD-MKP-05). Hai đích này áp dụng từ giai đoạn sau. Ở giai đoạn 1, ô "Dự án BĐS" mở thẳng form "Đăng ký xem nhà mẫu" (EP_BREG, PRD-MKP-04) và ô "Xe điện" mở thẳng form "Đăng ký lái thử" (EP_CREG, PRD-MKP-05); hai ô không hiển thị trạng thái của yêu cầu đăng ký, không có huy hiệu và không đổi sau khi khách hàng gửi yêu cầu. Hai quy tắc sau áp dụng từ giai đoạn sau. Khi khách có lịch hẹn đang mở, hai màn hình dịch vụ này hiển thị khối lịch hẹn ở trên cùng và lịch hẹn thứ hai được đặt từ đó. Khi dịch vụ đặt lịch bị tắt, hoặc không có điểm hẹn nào đang nhận lịch, ô giữ trạng thái đã đặt thủ công và mở màn hình "Dịch vụ tạm ngừng nhận lịch". Khách sạn, Vui chơi → luồng Vinpearl × VinWonders (ngoài phạm vi); hai ô này ở Sắp có cho tới khi đích của chúng có trong danh mục (Q10).
+    AC 05: Một lần chạm mở thẳng đích; chạm lặp nhanh chỉ mở một màn hình. Khi đích không mở được, App xử lý theo EP_MHUB.US01 AC 06.
+Logic xử lý | 
+  - MVP: ô Gian hàng lấy từ cấu hình đối với các đích mà App đã cài đặt nhận biết được; nhân sự vận hành đổi trạng thái, thứ tự, thêm và ẩn ô mà không cần phát hành App (EP_ASTO, PRD-MKP-06). Ô có đích mà App chưa nhận biết được hiển thị ở trạng thái Sắp có. Loại đích mới và phiên bản App tối thiểu thuộc EP_MSTO.US03 (Post-MVP).
+  - Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ (PRD-MKP-00 mục 4.4; EP_BDIS.US01 AC 05, PRD-MKP-04): lịch hẹn mang nguồn "ô Gian hàng" khi ô là lối vào gần nhất đó. Quy tắc về nguồn của lịch hẹn áp dụng từ giai đoạn sau.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: nhóm (mã, tên, thứ tự); ô (mã, nhãn, icon, nhóm, thứ tự, trạng thái, đích).
+  - Đầu ra: lưới ô; lượt chạm theo mã ô.
+Corner Cases | 
+  - Prototype mở thẳng sheet chọn khung giờ khi chạm "Dự án BĐS", "Xe điện" và hiện dòng "Hẹn lái thử … VinFast sẽ gọi xác nhận." dưới lưới. Màn lối vào theo PRD-MKP-04/05. Ở giai đoạn 1, hai ô không mở sheet chọn khung giờ và hub không hiển thị dòng trạng thái này; từ giai đoạn sau, trạng thái lịch hẹn theo EP_MEXP.US01.
+##### EP_MSTO.US02 - Ô "Sắp có"
+Mục | Nội dung
+Mã US | EP_MSTO.US02
+Tên US | Ô "Sắp có"
+Mục tiêu của User | Là khách hàng, tôi muốn biết gian hàng nào chưa mở để không chờ một màn chưa có.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Gian hàng; ô ở trạng thái Sắp có.
+Post-condition | 
+  - Khách vẫn ở hub và biết gian hàng chưa mở.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiển thị ô với icon mờ và nhãn "Sắp có".
+  - Khách chạm ô.
+  - App hiển thị một thông báo ngắn tự ẩn.
+Design/Mockup | Prototype tab Mua sắm › Hub › Gian hàng (experience/ui.tsx › Tile, sticker; events.tsx › onSoon).
+Acceptance Criteria | AC 01: Ô Sắp có: icon mờ, nhãn màu chữ phụ, nhãn "Sắp có" ở góc trên phải icon, đủ chữ. Trình đọc màn hình đọc "<nhãn ô>, Sắp có".
+    AC 02: Ô vẫn chạm được: khi khách chạm, App hiển thị một thông báo ngắn tự ẩn rằng gian hàng sắp ra mắt; không điều hướng, không mở màn trống; chạm liên tiếp chỉ hiển thị một thông báo. Prototype hiện "Tính năng đang được phát triển" khoảng 2 giây (giá trị prototype, cần chốt).
+    AC 03: Bản khởi tạo: Đặt lịch khám và bốn ô nhóm "Dịch vụ thiết yếu" ở Sắp có; trạng thái các ô còn lại lúc go-live theo cấu hình EP_ASTO (Q10, Q13). Nhóm chỉ gồm ô Sắp có vẫn hiển thị; không gắn "Sắp có" cạnh tên nhóm.
+    AC 04: [Giả định] Ô không hiện ngày ra mắt, đếm ngược hay nút đăng ký nhận tin.
+Logic xử lý | 
+  - Trạng thái của ô được đặt ở EP_ASTO. Hệ thống ghi lượt chạm ô Sắp có theo mã ô.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: ô (mã, nhãn, icon, trạng thái).
+  - Đầu ra: ô dạng Sắp có; lượt chạm.
+Corner Cases | 
+  - Deep link tới gian hàng đang Sắp có → App mở hub và hiển thị cùng thông báo.
+#### 5.1.4 Epic 4 - VinClub chọn cho bạn
+Rail thẻ có lý do gợi ý. Ở MVP, đây là danh sách gợi ý do nhân sự vận hành chọn thủ công; cá nhân hóa ở mục 5.2.
+Mã Epic: UF_MHUB.EP_MPIK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MPIK.US01 | Là khách hàng, tôi muốn xem một danh sách ngắn do VinClub chọn kèm lý do để quyết định nhanh có mở hay không. | P0 | M
+#### US Detail
+##### EP_MPIK.US01 - Xem "VinClub chọn cho bạn" (danh sách chọn thủ công)
+Mục | Nội dung
+Mã US | EP_MPIK.US01
+Tên US | Xem "VinClub chọn cho bạn" (danh sách chọn thủ công)
+Mục tiêu của User | Là khách hàng, tôi muốn xem một danh sách ngắn do VinClub chọn kèm lý do để quyết định nhanh có mở hay không.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section VinClub chọn cho bạn.
+  - Danh sách chọn thủ công đã xuất bản ở EP_APIK (PRD-MKP-06) có ít nhất một thẻ hợp lệ.
+Post-condition | 
+  - Khách thấy thẻ hợp lệ kèm lý do; chạm mở đúng đích.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App lấy danh sách chọn thủ công đang có hiệu lực và lọc thẻ.
+  - App hiển thị dòng giải thích (nếu đủ điều kiện) và rail thẻ.
+  - Khách chạm thẻ; App mở đích.
+Design/Mockup | Prototype tab Mua sắm › Hub › VinClub chọn cho bạn (experience/hub.tsx; events.tsx › PICKS).
+Acceptance Criteria | AC 01: Thẻ gồm ảnh, thương hiệu, tiêu đề, dòng giá hoặc hành động, và phần cuối thẻ có logo (nếu có) cùng một lý do gợi ý ngắn. Dòng giá hoặc hành động lấy theo loại thẻ: thẻ ưu đãi hiển thị giá VPoint (ví dụ "8.000 VPoint"); thẻ sự kiện hiển thị giá "Từ …"; thẻ sa bàn, thẻ dự án BĐS và thẻ lái thử hiển thị một nhãn cố định cho mỗi loại (ví dụ "Xem sa bàn"); không ai nhập tay dòng này. Thẻ thiếu lý do không được xuất bản.
+    AC 02: Khi khách chạm, App mở thẳng đích theo loại thẻ: sự kiện → chi tiết sự kiện đó (EP_EDIS); ưu đãi → chi tiết ưu đãi đó (EP_ODIS); thẻ sa bàn → mở sa bàn (EP_BSAB); thẻ dự án BĐS → màn hình Dự án BĐS (EP_BDIS); thẻ lái thử → màn hình Lái thử VinFast (EP_CCAR). Thẻ dự án BĐS và thẻ lái thử luôn mở màn hình dịch vụ. Hai đích này áp dụng từ giai đoạn sau. Ở giai đoạn 1, thẻ dự án BĐS và thẻ lái thử mở thẳng form đăng ký của dịch vụ đó (EP_BREG, PRD-MKP-04; EP_CREG, PRD-MKP-05); thẻ không hiển thị trạng thái của yêu cầu đăng ký và không đổi sau khi khách hàng gửi yêu cầu. Từ giai đoạn sau, màn hình dịch vụ hiển thị khối lịch hẹn ở trên cùng khi khách có lịch hẹn đang mở. Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ (PRD-MKP-00 mục 4.4; EP_BDIS.US01 AC 05, PRD-MKP-04): lịch hẹn mang nguồn "gợi ý" khi thẻ là lối vào gần nhất đó. Quy tắc về nguồn của lịch hẹn áp dụng từ giai đoạn sau.
+    AC 03: Lý do gợi ý phải đúng dữ liệu thật. MVP chỉ dùng lý do không phụ thuộc hành vi cá nhân ("Ưu đãi hội viên", "Nhắc mở bán Đợt 1") hoặc lý do theo hạng khi thẻ thật sự đặt đối tượng theo hạng đó ("Presale hạng Gold"). "Bạn đã xem 2 lần", "Showroom gần bạn" không dùng ở MVP.
+    AC 04: Dòng giải thích (prototype: "Theo hạng Vàng, 12.450 VPoint và lịch sử của bạn") chỉ nêu yếu tố thật sự dùng để chọn thẻ. MVP: dòng "Theo hạng <hạng hiện tại> của bạn" hiển thị khi có ít nhất một thẻ đang hiển thị bị giới hạn theo hạng; nếu không có thẻ nào như vậy, App ẩn dòng. Không nhắc VPoint, lịch sử.
+    AC 05: Giá và số VPoint lấy từ đối tượng gốc lúc hiển thị, không nhập tay; thiếu giá ghi "Giá chưa cập nhật". Thẻ có đích hết hiệu lực (sự kiện đã diễn ra, ưu đãi hết suất hoặc hết hạn) rời rail ở lần tải kế tiếp; giới hạn của riêng khách đối với một ưu đãi theo EP_ORDM.US02 AC 02 (PRD-MKP-03). Từ giai đoạn sau, thẻ gợi ý của dịch vụ đặt lịch bị tắt, hoặc của dịch vụ không còn điểm hẹn nào đang nhận lịch, rời khỏi rail.
+    AC 06: [Giả định] "Xem tất cả" chỉ hiện khi nhân sự vận hành đã đặt đích cho section. Prototype trỏ tới danh sách Sự kiện dù rail có cả ưu đãi, sa bàn, lái thử (Q5).
+Logic xử lý | 
+  - Ở MVP, nhân sự vận hành chọn thẻ thủ công; các khách cùng đối tượng thấy cùng nhóm thẻ, theo thứ tự cấu hình. Số thẻ tối đa là [TBU] (prototype: 5, cần chốt).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: thẻ (loại, mã đối tượng gốc, ảnh, thương hiệu, logo, tiêu đề, lý do, lịch, đối tượng, thuộc tính "giới hạn theo hạng" của từng thẻ, thứ tự); hạng của khách.
+  - Đầu ra: rail thẻ, dòng giải thích; lượt xem, lượt chạm theo thẻ.
+Corner Cases | 
+  - Khách đổi hạng → nhóm thẻ và dòng giải thích theo hạng mới ở lần tải kế tiếp. Thẻ ưu đãi vẫn hiện khi khách thiếu VPoint.
+  - Prototype mở màn ưu đãi chung khi chạm thẻ ưu đãi; yêu cầu là mở đúng ưu đãi của thẻ.
+#### 5.1.5 Epic 5 - Trải nghiệm trước khi mua
+Khối gom các lối vào sa bàn, xem nhà mẫu, lái thử và trạng thái lịch hẹn. PRD này chỉ mô tả bố cục và lối vào của khối. Ở giai đoạn 1, hai dòng dịch vụ dẫn tới form đăng ký và không hiển thị trạng thái; trạng thái lịch hẹn áp dụng từ giai đoạn sau.
+Mã Epic: UF_MHUB.EP_MEXP
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MEXP.US01 | Là khách hàng, tôi muốn có một chỗ để xem sa bàn, đặt lịch và thấy lịch mình đã hẹn để tiếp tục mà không phải tìm lại. | P0 | M
+#### US Detail
+##### EP_MEXP.US01 - Xem khối "Trải nghiệm trước khi mua"
+Mục | Nội dung
+Mã US | EP_MEXP.US01
+Tên US | Xem khối "Trải nghiệm trước khi mua"
+Mục tiêu của User | Là khách hàng, tôi muốn có một chỗ để xem sa bàn, đặt lịch và thấy lịch mình đã hẹn để tiếp tục mà không phải tìm lại.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Trải nghiệm trước khi mua.
+Post-condition | 
+  - Khách mở được sa bàn hoặc lối vào của dịch vụ. Ở giai đoạn 1, khối không hiển thị trạng thái của yêu cầu đăng ký; từ giai đoạn sau, khối phản ánh đúng lịch hẹn đang mở.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiển thị tiêu đề, dòng mô tả "Xem ảo · sống thử · hẹn thật", poster sa bàn và các dòng dịch vụ.
+  - App lấy cấu hình của từng dòng dịch vụ; từ giai đoạn sau, App lấy thêm lịch hẹn đang mở và trạng thái bật/tắt của từng dịch vụ đặt lịch (Post-MVP: cả số đơn Vinpearl · VinWonders).
+  - Khách chạm poster hoặc một dòng; App mở đích.
+Design/Mockup | Prototype tab Mua sắm › Hub › Trải nghiệm trước khi mua (experience/hub.tsx; sheet BOOKING, hubSlots trong events.tsx).
+Acceptance Criteria | AC 01: Poster sa bàn (nhãn dự án, tên phân khu, mô tả, phần cuối poster ghi "Khám phá Sa Bàn") mở sa bàn 3D như EP_MFEA.US01 AC 04.
+    AC 02: Ở giai đoạn 1, khi khách hàng chạm dòng "Đăng ký xem nhà mẫu", App mở thẳng form "Đăng ký xem nhà mẫu" (EP_BREG); khi khách hàng chạm dòng "Lái thử VinFast", App mở thẳng form "Đăng ký lái thử" (EP_CREG). Form của mỗi dòng được gắn bằng Form ID ở EP_AHUB (PRD-MKP-06). Ở giai đoạn 1, ô Gian hàng và thẻ gợi ý của hai dịch vụ cũng mở thẳng form của dịch vụ đó; màn hình Dự án BĐS và màn hình Lái thử VinFast thuộc giai đoạn sau (EP_BDIS, PRD-MKP-04; EP_CCAR, PRD-MKP-05). Khách hàng điền và gửi form theo hai PRD đó và Loyalty VX PRD_Form_thu_lead; PRD này không mô tả lại form. Ở giai đoạn 1, dòng của dịch vụ Xem nhà mẫu mang nhãn "Đăng ký xem nhà mẫu"; dòng mô tả của hai dòng dịch vụ không nêu việc đơn vị gọi xác nhận lịch hẹn, câu chữ của dòng mô tả: [TBU - Design]. Nhãn và dòng mô tả lấy từ cấu hình ở EP_AHUB.US01 AC 02 (PRD-MKP-06). Từ giai đoạn sau, dòng "Đặt lịch xem nhà mẫu" (dòng mô tả "Vinhomes gọi xác nhận") mở EP_BBOK (PRD-MKP-04); dòng "Lái thử VinFast" mở EP_CCAR (PRD-MKP-05). Dòng mô tả của dòng "Lái thử VinFast" lấy từ cấu hình ở EP_AHUB.US01 AC 02 (PRD-MKP-06) theo điều kiện ở EP_CCAR.US01 AC 07 (PRD-MKP-05); App tự tính các nhãn "xem xe 3D" và "Miễn phí" từ dữ liệu mẫu xe và cấu hình chính sách phí, không ai nhập tay các nhãn này. "Showroom gần bạn" của prototype không thuộc giá trị mặc định ở MVP. Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ (PRD-MKP-00 mục 4.4; EP_BDIS.US01 AC 05, PRD-MKP-04): lịch hẹn mang nguồn "khối Trải nghiệm" khi dòng là lối vào gần nhất đó. Chọn giờ, consent, gửi lịch hẹn thuộc hai PRD đó. Nguồn của lịch hẹn và bước chọn giờ áp dụng từ giai đoạn sau.
+    AC 03: Ở giai đoạn 1, hai dòng dịch vụ không hiển thị trạng thái lịch hẹn, không có huy hiệu và không có số lịch hẹn còn lại. [Giả định] Sau khi khách hàng gửi yêu cầu đăng ký, dòng của dịch vụ trên hub không đổi; hub không hiển thị trạng thái của yêu cầu. Phần còn lại của AC này, cùng AC 04, AC 05, AC 07 và AC 08, áp dụng từ giai đoạn sau. Từ giai đoạn sau, khi khách có lịch hẹn Chờ xác nhận, dòng hiển thị nhãn "Chờ xác nhận" và dòng mô tả "Chờ xác nhận · <khung giờ> · <Đơn vị> sẽ gọi xác nhận", cùng mẫu câu cho cả hai dòng (prototype hiện huy hiệu "Đã hẹn" và thiếu vế sau ở dòng lái thử; yêu cầu này thay hành vi đó). Không dùng "Đã hẹn" và không dùng "Đã xác nhận" khi đơn vị chưa xác nhận.
+    AC 04: [Giả định] Từ giai đoạn sau, khi lịch hẹn Đã xác nhận, dòng mô tả là "Đã xác nhận · <khung giờ>". Khi lịch hẹn Hoàn tất, Khách không đến hoặc Đã hủy, dòng về trạng thái mặc định ở lần tải kế tiếp.
+    AC 05: Ở giai đoạn 1, khi khách hàng chạm dòng, App luôn mở form ở AC 02, kể cả khi khách hàng đã gửi yêu cầu đăng ký. Từ giai đoạn sau, khi khách có một lịch hẹn đang mở của dịch vụ đó, chạm dòng mở chi tiết lịch hẹn (EP_BMNG, EP_CMNG), không mở bước đặt mới (prototype mở lại sheet chọn giờ). Khi khách có nhiều lịch hẹn đang mở cùng dịch vụ, dòng hiển thị lịch hẹn có giờ hẹn sắp tới gần nhất kèm số lịch hẹn còn lại, và chạm dòng mở danh sách: với Lái thử là danh sách lịch hẹn (EP_CMNG); với BĐS là màn hình Dự án BĐS tại khối "Lịch hẹn của tôi" (EP_BDIS). Lịch hẹn thứ hai được đặt từ màn hình dịch vụ (mở bằng ô Gian hàng hoặc thẻ gợi ý), không đặt từ dòng này.
+    AC 06: Post-MVP: dòng "Vé Vinpearl · VinWonders của tôi" chỉ hiện khi khách có ít nhất một đơn; dòng mô tả "<N> đơn"; khi chạm, App mở danh sách đơn của luồng đó (ngoài phạm vi). Nếu không lấy được số đơn, App ẩn dòng này. Ở MVP, khối không có dòng này (Q10).
+    AC 07: Từ giai đoạn sau, trạng thái lịch hẹn được lấy từ hệ thống và đúng trên mọi thiết bị. Nếu không lấy được, hai dòng ở trạng thái mặc định và vẫn mở được; việc chặn tạo trùng do PRD-MKP-04/05 quy định. Ở giai đoạn 1, hub không lấy trạng thái của yêu cầu đăng ký; trường hợp khách hàng gửi trùng do EP_BREG (PRD-MKP-04) và EP_CREG (PRD-MKP-05) quy định.
+    AC 08: Từ giai đoạn sau, khi một dịch vụ đặt lịch bị tắt (EP_ABKG, EP_AHUB), hoặc không có điểm hẹn nào của dịch vụ đó đang nhận lịch, dòng của dịch vụ trên hub bị ẩn, trừ khi khách có lịch hẹn đang mở của dịch vụ đó; khi đó dòng chỉ hiển thị trạng thái lịch hẹn, không có lối vào đặt mới, và chạm dòng mở chi tiết lịch hẹn, nơi khách vẫn đổi và hủy được trong hạn. Ở giai đoạn 1, dòng của dịch vụ chỉ bị ẩn khi nhân sự vận hành tắt dòng đó ở EP_AHUB (PRD-MKP-06). Khi form của dịch vụ ở trạng thái Ngừng hoạt động hoặc không tồn tại, App báo form không khả dụng theo EP_BREG và EP_CREG.
+Logic xử lý | 
+  - Ở giai đoạn 1, hub không đọc và không hiển thị yêu cầu đăng ký; dòng dịch vụ dẫn tới form có Form ID mà nhân sự vận hành gắn vào dòng đó ở EP_AHUB (PRD-MKP-06). Từ giai đoạn sau, hub chỉ đọc lịch hẹn đang mở (Chờ xác nhận hoặc Đã xác nhận, chưa qua giờ hẹn); lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được coi là đang mở trên hub (PRD-MKP-00 mục 4.4). Hub không tạo, đổi hoặc hủy lịch hẹn. Khi khách gửi, đổi hoặc hủy lịch hẹn rồi quay lại hub, khối hiển thị trạng thái mới.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: cấu hình khối (ở giai đoạn 1 gồm Form ID gắn với từng dòng dịch vụ); từ giai đoạn sau có thêm lịch hẹn đang mở (dịch vụ, khung giờ, trạng thái, đơn vị, số lịch hẹn đang mở của dịch vụ); trạng thái bật/tắt của từng dịch vụ đặt lịch; số đơn Vinpearl · VinWonders (Post-MVP).
+  - Đầu ra: khối với trạng thái từng dòng.
+Corner Cases | 
+  - "Showroom gần bạn" chỉ dùng khi PRD-MKP-05 thật sự gợi ý theo vị trí; nếu không thì đổi câu chữ.
+#### 5.1.6 Epic 6 - Rail Sự kiện và Tất cả ưu đãi trên hub
+Hai rail cuối hub dẫn sang màn đầy đủ của PRD-MKP-02 và PRD-MKP-03.
+Mã Epic: UF_MHUB.EP_MRAI
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MRAI.US01 | Là khách hàng, tôi muốn lướt nhanh các sự kiện kèm trạng thái mở bán để biết sự kiện nào mua được ngay. | P0 | S
+EP_MRAI.US02 | Là khách hàng, tôi muốn lọc ưu đãi theo loại ngay trên hub để tìm ưu đãi hợp nhu cầu. | P0 | M
+#### US Detail
+##### EP_MRAI.US01 - Rail Sự kiện trên hub
+Mục | Nội dung
+Mã US | EP_MRAI.US01
+Tên US | Rail Sự kiện trên hub
+Mục tiêu của User | Là khách hàng, tôi muốn lướt nhanh các sự kiện kèm trạng thái mở bán để biết sự kiện nào mua được ngay.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Sự kiện.
+Post-condition | 
+  - Khách thấy sự kiện với nhãn trạng thái đúng và mở được chi tiết hoặc danh sách.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App lấy sự kiện khách được thấy và trạng thái từng sự kiện.
+  - Khách vuốt ngang.
+  - Khách chạm thẻ hoặc "Xem tất cả".
+Design/Mockup | Prototype tab Mua sắm › Hub › Sự kiện (experience/hub.tsx; experience/shows.ts).
+Acceptance Criteria | AC 01: Rail gồm các sự kiện khách được thấy theo EP_EDIS (PRD-MKP-02); sự kiện Đã diễn ra không xuất hiện. [Giả định] Sự kiện HOT đứng trước, các sự kiện còn lại theo thứ tự danh sách sự kiện. Số thẻ tối đa là [TBU] (prototype hiện cả 7, cần chốt).
+    AC 02: Nhãn trạng thái theo trạng thái hiển thị cho khách ở PRD-MKP-00 mục 4.2: "ĐANG MỞ BÁN", "SẮP MỞ BÁN · <nhãn thời điểm>", "TẠM DỪNG BÁN", "CHƯA CÓ LỊCH MỞ BÁN", "KHÔNG BÁN QUA VINCLUB"; không lệch với danh sách và chi tiết sự kiện.
+    AC 03: Huy hiệu "HOT" cho sự kiện HOT, "Chưa cập nhật" cho sự kiện có thuộc tính chưa cập nhật chi tiết; có cả hai thì "HOT". Dòng mô tả gồm lịch diễn ra (ngày hoặc chỉ tháng) và giá "Từ …" khi có giá thật, ngược lại ghi "Giá chưa cập nhật". Phần cuối thẻ ghi quy mô khi có. App không hiển thị con số không có thật.
+    AC 04: Khi khách chạm thẻ, App mở chi tiết đúng sự kiện đó, kể cả Không bán qua VinClub. Hub không có nút mua.
+    AC 05: "Xem tất cả" mở danh sách sự kiện, lọc "Tất cả"; quay lại theo EP_MHUB.US02 AC 03.
+Logic xử lý | 
+  - Trạng thái được tính theo quy tắc của PRD-MKP-02 lúc tải; hub không có quy tắc riêng. Không có dữ liệu, lỗi: theo EP_MHUB.US01 AC 04-05.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: sự kiện (tên, ảnh, lịch diễn ra, lịch mở bán, có bán qua VinClub, thuộc tính chưa cập nhật, quy mô, giá thấp nhất, nhãn HOT).
+  - Đầu ra: rail thẻ; lượt chạm.
+Corner Cases | 
+  - Sự kiện đổi trạng thái khi khách ở hub → nhãn được cập nhật ở lần làm mới; khi khách chạm thẻ, App mở chi tiết sự kiện với trạng thái hiện tại, theo EP_MHUB.US01 AC 06.
+##### EP_MRAI.US02 - Rail "Tất cả ưu đãi" với chip Loại ưu đãi
+Mục | Nội dung
+Mã US | EP_MRAI.US02
+Tên US | Rail "Tất cả ưu đãi" với chip Loại ưu đãi
+Mục tiêu của User | Là khách hàng, tôi muốn lọc ưu đãi theo loại ngay trên hub để tìm ưu đãi hợp nhu cầu.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Tất cả ưu đãi.
+Post-condition | 
+  - Rail hiển thị theo chip đang chọn; "Xem tất cả" mang lựa chọn sang màn Ưu đãi.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiển thị chip (mặc định "Tất cả") và rail.
+  - Khách chọn chip; rail đổi theo.
+  - Khách chạm ưu đãi hoặc "Xem tất cả".
+Design/Mockup | Prototype tab Mua sắm › Hub › Tất cả ưu đãi (experience/hub.tsx; experience/offers.ts).
+Acceptance Criteria | AC 01: Các chip gồm: "Tất cả" rồi Ăn uống · Mua sắm · Nghỉ dưỡng · Vui chơi · Xe cộ · Sức khỏe theo thứ tự cố định; App chỉ hiển thị loại có ít nhất một ưu đãi hiển thị được; mỗi lúc chỉ chọn được một chip.
+    AC 02: Khi chọn "Tất cả", rail hiển thị 6 ưu đãi đầu theo thứ tự rail hub đặt ở EP_AOFR.US01 AC 04 (PRD-MKP-06); số 6 là giá trị prototype, cần chốt. Khi chọn một loại, rail hiển thị ưu đãi của loại đó và cuộn ngang về đầu; số tối đa [TBU].
+    AC 03: Thẻ gồm hình, logo và tên thương hiệu, tiêu đề, giá VPoint. Khi khách chạm, App mở chi tiết ưu đãi đó (EP_ODIS.US03, PRD-MKP-03; EP_VDIS.US03, Loyalty VX PRD01). Hub không trừ điểm.
+    AC 04: "Xem tất cả" mở màn Ưu đãi (EP_ODIS) với loại đang chọn được chọn sẵn; nếu đang "Tất cả" thì không lọc. Khi quay lại hub, chip được giữ.
+    AC 05: Đổi chip không tải lại hub và không trộn kết quả của loại trước. Nếu loại đang chọn hết ưu đãi sau khi làm mới, chip mất và rail về "Tất cả". Khi tải lỗi, App giữ chip đang chọn.
+Logic xử lý | 
+  - Loại ưu đãi gán cho từng Chiến dịch Mã khuyến mại, không theo thương hiệu (EP_AOFR; PRD-MKP-00 mục 4.3). Ưu đãi hết suất hoặc hết hạn rời rail ở lần tải kế tiếp; giới hạn của riêng khách đối với một ưu đãi theo EP_ORDM.US02 AC 02 (PRD-MKP-03). Không có ưu đãi thì ẩn cả tiêu đề và chip.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: ưu đãi (mã, thương hiệu, logo, hình, tiêu đề, giá VPoint, loại, thứ tự).
+  - Đầu ra: chip, rail; lượt chọn chip, lượt chạm.
+Corner Cases | 
+  - Ưu đãi vừa hết suất lúc khách chạm → App mở chi tiết ưu đãi với trạng thái hiện tại (EP_MHUB.US01 AC 06); PRD-MKP-03 xử lý ở chi tiết (EP_ODIS.US03 AC 03, EP_ORDM.US02).
+#### 5.1.7 Epic 7 - Thông báo của tab Mua sắm
+Chuông trên header và danh sách thông báo; mỗi thông báo dẫn tới đúng đích.
+Mã Epic: UF_MHUB.EP_MNTF
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MNTF.US01 | Là khách hàng, tôi muốn thấy thông báo về vé, hàng đợi, lời nhắc và lịch hẹn ở một chỗ để không bỏ lỡ việc cần làm. | P0 | M
+EP_MNTF.US02 | Là khách hàng, tôi muốn chạm một thông báo và tới thẳng vé, sự kiện hoặc lịch hẹn liên quan để xử lý ngay. | P0 | M
+#### US Detail
+##### EP_MNTF.US01 - Chuông và danh sách thông báo của tab
+Mục | Nội dung
+Mã US | EP_MNTF.US01
+Tên US | Chuông và danh sách thông báo của tab
+Mục tiêu của User | Là khách hàng, tôi muốn thấy thông báo về vé, hàng đợi, lời nhắc và lịch hẹn ở một chỗ để không bỏ lỡ việc cần làm.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › header Hub › chuông › màn Thông báo.
+Post-condition | 
+  - Khách thấy thông báo của mình, mới nhất trước; chấm phản ánh đúng tình trạng chưa đọc.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Hub hiển thị chuông, có chấm nếu còn thông báo chưa đọc.
+  - Khách chạm chuông; App mở màn "Thông báo" (mô tả "Vé, lịch hẹn và hàng đợi.").
+  - Khách chạm một mục (EP_MNTF.US02) hoặc quay lại.
+Design/Mockup | Prototype tab Mua sắm › Thông báo (experience/tickets.tsx: bước notifications, Notice, pushNotice; chuông ở experience/hub.tsx).
+Acceptance Criteria | AC 01: Chuông có chấm khi còn ít nhất một thông báo chưa đọc của tab; chấm không phải số lượng (như EP_HNOT.US01 AC 01); nhãn trợ năng đọc "Thông báo, có thông báo chưa đọc" (đầu ra là có hay không, không phải số lượng). Khi hết thông báo chưa đọc, chấm mất.
+    AC 02: Có bốn loại thông báo, mỗi loại một icon; loại thông báo chỉ quyết định biểu tượng. Bốn loại gồm: vé (đơn mua vé hoặc vé thay đổi, kết quả thanh toán, đơn bị VinClub hủy, vé được cấp lại, đã hoàn tiền), hàng đợi (tới lượt vào chọn vé, đợt mở bán, hết thời gian giữ chỗ), nhắc (mở bán, trước sự kiện, Pre-checkin, flash sale của thương hiệu mở, nhắc lịch hẹn), lịch hẹn (lịch hẹn đã gửi, đã xác nhận, đổi khung giờ do bất kỳ bên nào, bị hủy do bất kỳ bên nào kể cả khi hệ thống tự động hủy, khách không đến; hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất). Điều kiện phát sinh, nội dung và màn hình đích của từng thông báo do PRD-MKP-02, 03, 04, 05 quy định ở mục 5.4 của từng PRD (mục 5.4). Thông báo loại lịch hẹn và thông báo nhắc lịch hẹn áp dụng từ giai đoạn sau; ở giai đoạn 1, hệ thống không gửi thông báo về yêu cầu đăng ký xem nhà mẫu hoặc đăng ký lái thử.
+    AC 03: Mỗi mục gồm: icon loại, tiêu đề, một dòng nội dung, thời gian tương đối ("Vừa xong", "N phút trước", "N giờ trước", "N ngày trước"). Mục mới nhất đứng trước; mục chưa đọc có nền nổi bật.
+    AC 04: Danh sách chỉ có thông báo của tài khoản đang đăng nhập; khi đổi tài khoản, App xóa dữ liệu cũ trên máy. Một sự việc không sinh hai mục trùng (bật nhắc hai lần cho một sự kiện chỉ có một mục).
+    AC 05: Khi không có thông báo, App hiển thị "Chưa có thông báo" · "Vé, lịch hẹn và hàng đợi sẽ báo ở đây." Khi tải lỗi, App hiển thị lỗi kèm thử lại; không dùng trạng thái không có dữ liệu, không đánh dấu đã đọc.
+    AC 06: [Giả định] Mục chuyển đã đọc khi khách chạm mục hoặc dùng "Đánh dấu tất cả đã đọc" (như EP_HNOT). Prototype đánh dấu tất cả khi mở danh sách (Q3).
+    AC 07: Danh sách tải theo trang, không trùng và giữ thứ tự. Kích thước trang, thời hạn lưu là [TBU] (EP_HNOT.US01: 20 mục/trang, xóa sau 90 ngày).
+Logic xử lý | 
+  - [Giả định] Ở MVP, tab có danh sách riêng vì EP_HNOT là Post-MVP ở Loyalty VX PRD01; khi Trung tâm thông báo chung ra mắt, bốn loại này cũng hiển thị ở đó và đồng bộ trạng thái đã đọc.
+  - Thông báo lưu theo tài khoản trên hệ thống (prototype lưu trên máy).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: thông báo (mã, loại, tiêu đề, nội dung, thời điểm, đã đọc, mã màn hình đích).
+  - Đầu ra: danh sách theo trang; có hay không có chưa đọc.
+Corner Cases | 
+  - Thông báo mới tới khi khách ở hub → chấm hiện không cần tải lại. Chuông ở "Vé của tôi" (PRD-MKP-02) mở cùng danh sách.
+##### EP_MNTF.US02 - Mở đúng đích từ thông báo
+Mục | Nội dung
+Mã US | EP_MNTF.US02
+Tên US | Mở đúng đích từ thông báo
+Mục tiêu của User | Là khách hàng, tôi muốn chạm một thông báo và tới thẳng vé, sự kiện hoặc lịch hẹn liên quan để xử lý ngay.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn Thông báo.
+Post-condition | 
+  - Thông báo đã đọc; khách ở màn hình đích với trạng thái hiện tại hoặc được báo đích không còn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm thông báo; App đánh dấu đã đọc.
+  - App kiểm tra đích còn hiệu lực và thuộc đúng khách.
+  - App mở đích hoặc báo đích không còn.
+Design/Mockup | Prototype tab Mua sắm › Thông báo (experience/tickets.tsx); trong prototype các mục chưa chạm được.
+Acceptance Criteria | AC 01: Khi khách chạm, App mở thẳng màn hình đích của chính thông báo đó, không qua màn hình chi tiết thông báo (EP_HNOT.US02 AC 02). Mỗi thông báo mang màn hình đích riêng của nó; loại thông báo chỉ quyết định biểu tượng, không quyết định đích. Đích của từng thông báo theo bảng mục 5.4 của PRD-MKP-02, 03, 04, 05 (mục 5.4), ví dụ: kết quả thanh toán → chi tiết đơn hoặc vé (EP_ETIX); tới lượt vào chọn vé → Chọn khu vực (EP_ESEL); đợt mở bán → chi tiết sự kiện (EP_EDIS); nhắc flash sale mở → trang ưu đãi của thương hiệu (EP_OPRM, PRD-MKP-03); từ giai đoạn sau, thông báo lịch hẹn → chi tiết lịch hẹn (EP_BMNG, EP_CMNG).
+    AC 02: Mục được chạm chuyển đã đọc và chấm được cập nhật; mục vẫn đã đọc khi màn hình đích lỗi. Chạm lặp không tạo bản sao.
+    AC 03: Màn hình đích hiển thị trạng thái hiện tại, không theo nội dung lúc gửi. Khi hết thời gian giữ chỗ, lượt vào chọn vé của khách kết thúc và khách phải xếp hàng lại từ cuối hàng đợi: mở "Đến lượt bạn" sau khi hết thời gian giữ chỗ thì không vào chọn chỗ bằng lượt vào chọn vé đã kết thúc; thông báo "Hết thời gian giữ ghế" (loại hàng đợi) mở Phòng chờ. Với khách có hạng từ "Hạng tối thiểu được chọn lại ngay" trở lên (tham số bán vé, EP_AEVT.US03, PRD-MKP-06), lượt vào chọn vé còn hiệu lực và thông báo này mở Chọn khu vực (EP_EQUE, PRD-MKP-02).
+    AC 04: Khi đích hết hiệu lực (sự kiện đã diễn ra hoặc bị gỡ, đơn Đã hủy, vé Hết hiệu lực; từ giai đoạn sau: lịch hẹn Đã hủy), App mở dạng chỉ xem nếu còn xem được; nếu không, App báo nội dung không còn và giữ khách ở lại danh sách. App không dựng lại nội dung đã gỡ từ bộ nhớ đệm.
+    AC 05: Nếu đích không thuộc tài khoản đang đăng nhập, hoặc mã màn hình đích mà phiên bản App đang cài chưa hỗ trợ, App không mở và giữ khách ở danh sách. Nếu đích tải lỗi, App hiển thị lỗi kèm thử lại; quay lại thì giữ vị trí danh sách.
+    AC 06: Nếu Push được bật cho tab (Q4), khi khách chạm thông báo đẩy, App mở, kiểm tra đăng nhập rồi tới cùng đích; nếu phiên hết hạn, App chỉ tiếp tục sau khi khách đăng nhập xong.
+Logic xử lý | 
+  - Thông báo mang loại (chỉ để chọn biểu tượng) và mã màn hình đích riêng của nó; App kiểm tra hiệu lực và quyền trước khi mở. Nếu chưa đồng bộ được trạng thái đã đọc, App thử lại và không coi trạng thái tạm trên máy là kết quả cuối.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã thông báo, loại, mã màn hình đích.
+  - Đầu ra: đã đọc; màn đích hoặc trạng thái không còn hiệu lực.
+Corner Cases | 
+  - Từ giai đoạn sau: lịch hẹn đã đổi giờ → màn hình đích hiển thị giờ mới, mã lịch hẹn không đổi.
+### 5.2 Nice-to-Have (Post-MVP)
+#### 5.2.1 Epic 1 - Tìm kiếm trong tab
+Khách tìm sự kiện, ưu đãi và gian hàng bằng từ khóa.
+Mã Epic: UF_MHUB.EP_MSRC
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MSRC.US01 | Là khách hàng, tôi muốn tìm bằng từ khóa trong tab để tới thẳng thứ mình đã biết tên. | P1 | L
+#### US Detail
+##### EP_MSRC.US01 - Tìm kiếm trong tab
+Mục | Nội dung
+Mã US | EP_MSRC.US01
+Tên US | Tìm kiếm trong tab
+Mục tiêu của User | Là khách hàng, tôi muốn tìm bằng từ khóa trong tab để tới thẳng thứ mình đã biết tên.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › ô tìm kiếm.
+Post-condition | 
+  - Khách thấy kết quả theo nhóm và mở được đích.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách nhập từ khóa.
+  - App hiển thị kết quả theo nhóm.
+  - Khách chạm kết quả; App mở đích.
+Design/Mockup | Prototype tab Mua sắm › chưa có màn tìm kiếm; IA.md (02/11/2026) ghi ô "Tìm vé, gian hàng, dự án".
+Acceptance Criteria | AC 01: Kết quả chia nhóm Sự kiện, Ưu đãi, Gian hàng, Dự án và xe; chỉ gồm nội dung khách được thấy trên hub (cùng quy tắc trạng thái, lịch, đối tượng).
+    AC 02: Khi khách chạm một kết quả, App mở cùng đích như trên hub; gian hàng Sắp có theo EP_MSTO.US02.
+    AC 03: Khi không có kết quả, App hiển thị trạng thái không có dữ liệu và giữ từ khóa. Lỗi tìm không được trình bày như "không có kết quả".
+Logic xử lý | 
+  - Phạm vi tìm, xếp hạng, quan hệ với ô AI ở Trang chủ [TBU].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: từ khóa, hạng.
+  - Đầu ra: kết quả theo nhóm, trống hoặc lỗi.
+Corner Cases | 
+  - Từ khóa chỉ có khoảng trắng → không gửi yêu cầu.
+#### 5.2.2 Epic 2 - VinClub chọn cho bạn: cá nhân hóa
+Thẻ gợi ý chọn theo dữ liệu của từng khách.
+Mã Epic: UF_MHUB.EP_MPIK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MPIK.US02 | Là khách hàng, tôi muốn nhận gợi ý theo hạng, VPoint và những gì tôi đã xem để thấy nội dung sát với mình hơn. | P1 | L
+#### US Detail
+##### EP_MPIK.US02 - Gợi ý cá nhân hóa theo hành vi
+Mục | Nội dung
+Mã US | EP_MPIK.US02
+Tên US | Gợi ý cá nhân hóa theo hành vi
+Mục tiêu của User | Là khách hàng, tôi muốn nhận gợi ý theo hạng, VPoint và những gì tôi đã xem để thấy nội dung sát với mình hơn.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section VinClub chọn cho bạn.
+  - Quy tắc gợi ý tự động đã bật ở EP_APIK.
+Post-condition | 
+  - Thẻ và lý do được tính từ dữ liệu của khách, hoặc lấy từ danh sách chọn thủ công khi chưa đủ dữ liệu.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Hệ thống chọn thẻ theo quy tắc và dữ liệu của khách.
+  - App hiển thị rail, lý do và dòng giải thích.
+  - Khách chạm thẻ; đích như EP_MPIK.US01.
+Design/Mockup | Prototype tab Mua sắm › Hub › VinClub chọn cho bạn (events.tsx › PICKS; "Bạn đã xem 2 lần", "Showroom gần bạn" là dữ liệu mẫu).
+Acceptance Criteria | AC 01: Thẻ chọn theo hạng, số dư VPoint và hành vi (đã xem, lưu, đặt) của chính khách; lý do tính từ dữ liệu ghi nhận được ("Bạn đã xem 2 lần" chỉ khi đúng 2 lần).
+    AC 02: Dòng giải thích nêu đúng yếu tố đã dùng. Khi chưa đủ dữ liệu, hệ thống gợi ý lỗi hoặc không trả về thẻ nào, App dùng danh sách chọn thủ công của EP_MPIK.US01; không để trống, không hiển thị lý do cũ.
+    AC 03: Chỉ dùng dữ liệu hành vi, vị trí khi khách có consent phù hợp (EP_ICNS, Loyalty VX PRD01); khi khách thu hồi consent, rail về danh sách chọn thủ công ở lần tải kế tiếp.
+Logic xử lý | 
+  - Quy tắc do nhân sự vận hành cấu hình ở EP_APIK; tín hiệu và trọng số là [TBU].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: hạng, VPoint, lịch sử xem, lưu, đặt; consent.
+  - Đầu ra: thẻ, lý do, yếu tố đã dùng.
+Corner Cases | 
+  - Khách đã mua vé hoặc có lịch hẹn cho nội dung của thẻ → không gợi ý lại.
+#### 5.2.3 Epic 3 - Gian hàng: mở gian hàng mới
+Ô Gian hàng có loại đích mới và phiên bản App tối thiểu. Việc đổi trạng thái, thứ tự, thêm và ẩn ô với các đích mà App đã nhận biết được thuộc MVP (EP_MSTO.US01).
+Mã Epic: UF_MHUB.EP_MSTO
+#### US List
+US_ID | User Story | Priority | Effort
+EP_MSTO.US03 | Là khách hàng, tôi muốn thấy gian hàng mới ngay khi mở để dùng được mà không phải cập nhật App. | P1 | M
+#### US Detail
+##### EP_MSTO.US03 - Mở gian hàng có loại đích mới không cần phát hành App
+Mục | Nội dung
+Mã US | EP_MSTO.US03
+Tên US | Mở gian hàng có loại đích mới không cần phát hành App
+Mục tiêu của User | Là khách hàng, tôi muốn thấy gian hàng mới ngay khi mở để dùng được mà không phải cập nhật App.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Hub › section Gian hàng.
+  - Thay đổi ở EP_ASTO đã được duyệt và xuất bản.
+Post-condition | 
+  - Khách thấy ô hoặc trạng thái mới ở lần làm mới kế tiếp và mở được đích.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Nhân sự vận hành xuất bản thay đổi.
+  - Khách mở hoặc làm mới hub.
+  - Khách chạm ô; App mở đích đã cấu hình.
+Design/Mockup | Prototype tab Mua sắm › Hub › Gian hàng (events.tsx › STORE_GROUPS; danh sách ô đang gắn trong mã nguồn).
+Acceptance Criteria | AC 01: Cấu hình ô cho phép khai báo loại đích mới (ngoài các loại đích mà App đã nhận biết được ở MVP) và phiên bản App tối thiểu của đích; ô có loại đích mới hiện ở lần làm mới kế tiếp trên phiên bản App đã hỗ trợ loại đích đó, không cần cập nhật App thêm.
+    AC 02: Khi ô có loại đích mới chuyển từ Sắp có sang Hoạt động, nhãn mất, icon rõ và khi chạm, App mở đích đã cấu hình. Loại đích được phép (màn trong App, mini-app, trang web) là [TBU].
+    AC 03: Nếu phiên bản App thấp hơn phiên bản tối thiểu của đích, ô vẫn hiển thị Sắp có trên phiên bản đó và App không mở màn hình lỗi.
+Logic xử lý | 
+  - Cấu hình ô mang phiên bản App tối thiểu của đích.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: cấu hình ô (thêm loại đích, phiên bản tối thiểu).
+  - Đầu ra: lưới ô theo phiên bản App.
+Corner Cases | 
+  - Icon ô mới chưa tải được → icon mặc định đã duyệt.
+### 5.3 Error & Handling
+Trường hợp | Hành động hệ thống | Khách tiếp tục thế nào
+Một section không tải được | Chỉ section đó hiện lỗi; section khác giữ nguyên. | Thử lại trong section hoặc dùng section khác.
+Không tải được cấu hình hub | Nếu trong phiên đã có bản tải trước đó thì giữ bản đó và hiện thông báo kèm thử lại, không che nội dung; nếu chưa có thì lỗi toàn màn kèm thử lại. Không trình bày như hub trống. | Thử lại; các tab khác vẫn dùng được.
+Section không có phần tử hợp lệ | Ẩn hẳn section. | Không cần thao tác.
+Đích của poster, thẻ, ô, liên kết hoặc thông báo hết hiệu lực | Đích đã bị gỡ hoặc không xem được: App hiển thị thông báo và giữ nguyên màn hình. Đích còn xem được nhưng không còn mua được: App mở đích với trạng thái hiện tại (EP_MHUB.US01 AC 06). Không mở màn trắng, không chuyển đích khác. | Ở lại hub hoặc danh sách thông báo, hoặc xem đích ở trạng thái hiện tại.
+Form đăng ký của dịch vụ ở trạng thái Ngừng hoạt động hoặc không tồn tại (giai đoạn 1) | App báo form không khả dụng và không hiển thị nút "Gửi" (EP_BREG, PRD-MKP-04; EP_CREG, PRD-MKP-05). | Quay lại hub.
+Không lấy được trạng thái lịch hẹn (từ giai đoạn sau) | Dòng dịch vụ ở trạng thái mặc định; không hiển thị trạng thái lịch hẹn sai. | Vẫn mở được lối vào; PRD-MKP-04/05 chặn tạo trùng.
+Phiên hết hạn | Yêu cầu đăng nhập lại. | Đăng nhập rồi về đúng đích nếu còn hợp lệ.
+### 5.4 Engagement & Message Delivery
+PRD này phụ trách chuông và danh sách. Mỗi thông báo mang màn hình đích riêng của nó; loại thông báo (vé, hàng đợi, nhắc nhở, lịch hẹn) chỉ quyết định biểu tượng. Bảng ở mục 5.4 của PRD-MKP-02, 03, 04, 05 là nơi quy định điều kiện phát sinh, nội dung và đích của từng thông báo; bảng dưới đây dẫn tới các bảng đó và liệt kê các thông báo mà bốn PRD đó đã đặt tên. Kênh Push, SMS và mẫu nội dung (EP_MTPL, Loyalty VX PRD06) [TBU].
+Các thông báo của nhóm Lịch hẹn và thông báo "Nhắc lịch" trong bảng áp dụng từ giai đoạn sau. Ở giai đoạn 1, hệ thống không gửi thông báo về yêu cầu đăng ký xem nhà mẫu hoặc đăng ký lái thử; sau khi gửi, khách hàng chỉ thấy màn hình gửi thành công.
+Nhóm thông tin | Điều kiện phát sinh | Nội dung cần thấy | Điểm đến
+Vé | Theo bảng mục 5.4 của PRD-MKP-02: kết quả thanh toán (Thành công; Thanh toán thất bại khi kết quả đến sau hạn giữ chỗ); đã lấy QR; sự kiện thay đổi hoặc bị hủy; "Đơn bị VinClub hủy"; "Vé được cấp lại"; "Vé · đã hoàn tiền". | Theo PRD-MKP-02. | Theo từng thông báo trong bảng của PRD-MKP-02: chi tiết vé hoặc chi tiết đơn; đơn Thanh toán thất bại mở chi tiết đơn ở "Đã qua / đã hủy".
+Hàng đợi | Theo bảng mục 5.4 của PRD-MKP-02: tới lượt vào chọn vé; đợt mở bán (tạm dừng bán, mở lại bán, đổi lịch đợt); "Hết thời gian giữ ghế". | Theo PRD-MKP-02. | Theo từng thông báo: Chọn khu vực (tới lượt vào chọn vé); chi tiết sự kiện (đợt mở bán); "Hết thời gian giữ ghế" mở Phòng chờ, hoặc Chọn khu vực với khách có hạng từ "Hạng tối thiểu được chọn lại ngay" trở lên.
+Nhắc | Theo bảng mục 5.4 của PRD-MKP-02: đã bật nhắc, nhắc mở bán, nhắc trước sự kiện, nhắc Pre-checkin. Theo PRD-MKP-03: đã bật nhắc flash sale, flash sale mở. Theo PRD-MKP-04, 05, từ giai đoạn sau: "Nhắc lịch". | Theo PRD ở cột trước. | Theo từng thông báo: chi tiết sự kiện (nhắc mở bán); chi tiết vé (trước sự kiện, Pre-checkin); trang ưu đãi của thương hiệu (flash sale); chi tiết lịch hẹn ("Nhắc lịch", từ giai đoạn sau).
+Lịch hẹn (từ giai đoạn sau) | Một bảng chung cho hai dịch vụ ở mục 5.4 của PRD-MKP-04, 05: "Lịch hẹn đã gửi" (khách gửi lịch hẹn thành công); "Đã xác nhận" (đơn vị xác nhận); "Đổi khung giờ" (bất kỳ bên nào đổi giờ: khách, đơn vị, VinClub); "Lịch hẹn bị hủy" (bất kỳ bên nào hủy, kể cả khi hệ thống tự động hủy); "Khách không đến" (đơn vị ghi Khách không đến). Hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất. | Dịch vụ, điểm hẹn, mẫu xe (với Lái thử), khung giờ, trạng thái mới; bên thực hiện và lý do với thông báo đổi giờ và hủy. Mỗi thay đổi tạo đúng một thông báo. | Chi tiết lịch hẹn (PRD-MKP-04, 05).
+## 6. Success Metrics
+### 6.1 Customer Success Metrics
+Metric | Current | Target
+Tỷ lệ lượt mở tab có ít nhất một lượt chạm phần tử hub | Chưa có số liệu ban đầu (tab mới). | [TBU]
+Tỷ lệ chạm theo section = lượt chạm / lượt section xuất hiện | Chưa có số liệu ban đầu (tab mới). | [TBU]
+Tỷ lệ lượt mở tab đi tới chi tiết sự kiện, màn Ưu đãi hoặc lối vào của dịch vụ xem nhà mẫu, lái thử | Chưa có số liệu ban đầu (tab mới). | [TBU]
+Lượt chạm ô "Sắp có" theo từng ô | Chưa có số liệu ban đầu (tab mới). | Không đặt mục tiêu; dùng để xếp thứ tự mở gian hàng.
+Tỷ lệ thông báo được mở và tới đích hợp lệ | Chưa có số liệu ban đầu (tab mới). | [TBU]
+Tỷ lệ lượt tải hub có section lỗi | Chưa có số liệu ban đầu (tab mới). | [TBU]
+### 6.2 How We'll Measure
+  - Ghi sự kiện: mở tab (kèm nguồn), section xuất hiện, chạm phần tử (section, loại, mã, vị trí), chọn chip, "Xem tất cả", chạm ô Sắp có, mở chuông, chạm thông báo và kết quả mở đích.
+  - Lượt xem chỉ ghi khi phần tử thật sự xuất hiện; gửi lại không nhân đôi; lỗi ghi nhận không chặn thao tác.
+  - Báo cáo cho nhân sự vận hành thuộc EP_ARPT (PRD-MKP-06, Post-MVP); trước đó dùng công cụ phân tích của App [TBU].
+## 7. Risks & Assumptions
+### 7.1 Key Assumptions We're Making
+  - [Giả định] Khách phải đăng nhập mới mở được tab; trước khi có cấu hình hub, App hiển thị một trạng thái đang tải chung dưới header; khi không tải được cấu hình hub, App giữ bản đã tải trong phiên (EP_MHUB.US01).
+  - [Giả định] Chạm lại tab đưa khách về đầu hub hoặc về hub (EP_MHUB.US02).
+  - [Giả định] Ô Sắp có không hiện ngày ra mắt hay nút nhận tin (EP_MSTO.US02).
+  - [Giả định] "Xem tất cả" của "VinClub chọn cho bạn" chỉ hiện khi có đích cấu hình (EP_MPIK.US01).
+  - [Giả định] Từ giai đoạn sau, lịch hẹn Đã xác nhận hiện "Đã xác nhận · <khung giờ>" (EP_MEXP.US01).
+  - [Giả định] Ở giai đoạn 1, sau khi khách hàng gửi yêu cầu đăng ký, dòng của dịch vụ trên hub không đổi; hub không hiển thị trạng thái của yêu cầu (EP_MEXP.US01 AC 03).
+  - [Giả định] Rail Sự kiện xếp HOT trước (EP_MRAI.US01).
+  - [Giả định] Thông báo chuyển đã đọc khi chạm; MVP có danh sách thông báo riêng của tab (EP_MNTF.US01).
+  - Điểm nguồn lệch Quy ước chung (PRD-MKP-00) hoặc lệch PRD này: prototype báo "Tính năng đang được phát triển" khi chạm ô Sắp có; có hạng "Bạc" và "Nhân viên" ngoài bốn hạng của Loyalty VX; hiện huy hiệu "Đã hẹn" cho lịch hẹn Chờ xác nhận; dùng loại booking cho đơn Vinpearl × VinWonders, còn gửi lịch xem nhà mẫu, lái thử thì chưa sinh thông báo; quay lại hub thì về đầu trang; REWORK-PLAN.md §0 và IA.md còn ghi ô AI, tên tab "Trải nghiệm" (đã thay ở §11).
+### 7.2 Risks & Mitigation
+Risk | Impact | Mitigation
+Phần cấu hình hub ở PRD-MKP-06 chưa xong trước 31/12/2026. | High | Chốt sớm phạm vi tối thiểu của EP_AHUB, EP_ASTO, EP_APIK; nếu trễ, kỹ thuật nạp một bản cấu hình cùng cấu trúc dữ liệu.
+Lý do gợi ý, dòng "Theo hạng…" hoặc trạng thái lịch hẹn nói điều không đúng với khách. | High | Giới hạn loại lý do ở MVP; ở giai đoạn 1, hub không hiển thị trạng thái của yêu cầu đăng ký; từ giai đoạn sau, hub hiển thị "Chờ xác nhận" kèm "sẽ gọi xác nhận" khi đơn vị chưa xác nhận (Q6 đã chốt).
+Ở giai đoạn 1, khách hàng không thấy yêu cầu đăng ký đã gửi trên hub nên có thể gửi lại. | Medium | Màn hình gửi thành công của form nêu rõ yêu cầu đã được ghi nhận. Cho tới khi Loyalty VX xử lý D-02 của Loyalty VX PRD_Form_thu_lead, nhân sự vận hành gộp các yêu cầu trùng khi liên hệ khách hàng.
+Trung tâm thông báo của Loyalty VX là Post-MVP; về sau có hai nơi xem thông báo. | Medium | Chốt Q2 trước thiết kế kỹ thuật; dùng chung một nguồn lưu.
+Hub lệch trạng thái với màn con; ô Khách sạn, Vui chơi phụ thuộc luồng ngoài bộ PRD. | Medium | Dùng cùng nguồn và quy tắc với PRD-MKP-02 đến 05; kiểm thử chéo; Q10 đã chốt (hai ô ở Sắp có).
+### 7.3 Open Questions
+# | Câu hỏi cần chốt | Ai trả lời | Ảnh hưởng tới
+Q1 | Khách chưa đăng nhập có xem được hub không? | Product Owner; Product Loyalty VX | EP_MHUB.US01
+Q2 | Thông báo của tab dùng hộp thư riêng hay dịch vụ hộp thư của Loyalty VX (EP_HNOT đang Post-MVP)? Quan hệ với chuông ở Trang chủ? | Product Owner; Engineering Lead Loyalty VX | EP_MNTF.US01
+Q3 | Đã đọc khi mở danh sách (prototype) hay khi chạm từng mục? Có "Đánh dấu tất cả đã đọc", xóa; kích thước trang, thời hạn lưu? | Product Owner; Design Lead | EP_MNTF.US01
+Q4 | Bốn loại thông báo có gửi Push, SMS ở MVP không; ai soạn mẫu nội dung? | Product Owner; Marketing | EP_MNTF.US02
+Q5 | "Xem tất cả" của "VinClub chọn cho bạn" dẫn tới đâu? | Product Owner | EP_MPIK.US01
+Q6 | Đã chốt ngày 11/11/2026: lịch hẹn mà đơn vị chưa xác nhận hiển thị "Chờ xác nhận" ở mọi nơi, không dùng huy hiệu "Đã hẹn"; nhãn khi Đã xác nhận vẫn là [Giả định] ở EP_MEXP.US01 AC 04. Quy tắc này áp dụng từ giai đoạn sau; ở giai đoạn 1, hub không hiển thị trạng thái. | Product Owner; Design Lead; chủ PRD-MKP-04/05 | EP_MEXP.US01
+Q7 | Câu chữ khi chạm ô Sắp có, lỗi tải và trạng thái không có dữ liệu của hub. | Design Lead | EP_MSTO.US02
+Q8 | Số phần tử tối đa mỗi rail; thời gian chờ tải section. | Product Owner; Engineering Lead | EP_MFEA.US01
+Q9 | Định dạng deep link; EP_MDLK là Post-MVP ở Loyalty VX PRD06 thì MVP gắn liên kết bằng cách nào? | Engineering Lead; Marketing | EP_MHUB.US02
+Q10 | Đã chốt ngày 11/11/2026: ô Khách sạn và ô Vui chơi ở Sắp có cho tới khi đích của chúng có trong danh mục; dòng "Vé Vinpearl · VinWonders của tôi" chuyển sang Post-MVP. | Product Owner | EP_MSTO.US01
+Q11 | Đối tượng hiển thị ngoài hạng (giới tính, nhóm khách hàng như banner)? Hạng "Bạc", "Nhân viên" của prototype xử lý thế nào? | Product Owner; Product Loyalty VX | EP_MPIK.US01
+Q12 | B3 2.1.4.4 "Ưu đãi tại gian hàng Vincom" (hạn 24/12/2026 theo IA.md) không còn section riêng trên hub: đặt ở đâu? | Product Owner; chủ PRD-MKP-03 | EP_MRAI.US02
+Q13 | Đã chốt ngày 11/11/2026: giai đoạn 1 (đăng ký xem nhà mẫu và đăng ký lái thử qua form) có hạn 31/12/2026 cho cả hai dịch vụ; hạn của giai đoạn sau là [TBU - chủ sản phẩm]. | Product Owner | EP_MEXP.US01
+Q14 | Thông báo đơn Vinpearl × VinWonders (prototype ghi vào loại booking) có nằm trong danh sách của tab không, thuộc loại nào? | Product Owner | EP_MNTF.US01
+## 8. Timeline & Milestones
+Milestone | Key Deliverables | Target Date
+Chốt PRD và thiết kế | Trả lời mục 7.3; thiết kế trạng thái tải, rỗng, lỗi và màn Thông báo. | [TBU]
+Cấu hình hub sẵn sàng, UAT | Phần tối thiểu của PRD-MKP-06; kiểm thử chéo trạng thái với PRD-MKP-02, 03. | [TBU]
+MVP go-live | Hub chứa Sự kiện và Ưu đãi; thông báo của tab. Giai đoạn 1 của PRD-MKP-04, 05 go-live cùng ngày: hai dòng dịch vụ của khối Trải nghiệm, hai ô "Dự án BĐS" và "Xe điện" và thẻ gợi ý của hai dịch vụ dẫn tới form "Đăng ký xem nhà mẫu" và form "Đăng ký lái thử"; hub không hiển thị trạng thái của yêu cầu đăng ký và hệ thống không gửi thông báo về yêu cầu. | 31/12/2026
+Lối vào Dự án BĐS, Xe điện | Giai đoạn 1: ô Gian hàng, khối Trải nghiệm và thẻ gợi ý dẫn tới form đăng ký của PRD-MKP-04, 05. Giai đoạn sau: trạng thái lịch hẹn trên hub và thông báo lịch hẹn. | Giai đoạn 1: 31/12/2026. Giai đoạn sau: [TBU - chủ sản phẩm]
+Post-MVP | EP_MSRC.US01, EP_MPIK.US02, EP_MSTO.US03. | [TBU]
+## 9. Stakeholders & Team
+Role | Name | Responsibility
+Product Owner tab Mua sắm | Khue Tran | Chốt phạm vi, ưu tiên và câu hỏi mở.
+Design Lead | [TBU] | Màn hub, trạng thái tải, rỗng, lỗi, câu chữ.
+Engineering Lead App | [TBU] | Thiết kế kỹ thuật hub, deep link, thông báo.
+Product và Engineering Loyalty VX | [TBU] | Xác nhận phụ thuộc: phiên, hạng, hộp thư thông báo, banner.
+Vận hành VinClub (RL_OPS, RL_ADMIN) | [TBU] | Cấu hình và duyệt nội dung hub.
+Đại diện PnL và CSKH (RL_SUP) | [TBU] | Cung cấp nội dung, xác nhận lối vào; trả lời khách về trạng thái.
+## 10. PRD Quality Checklist
+  -  Mỗi User Story có mục tiêu, điều kiện, luồng, AC, logic, dữ liệu và tình huống cần xử lý.
+  -  Mọi [Giả định] ở mục 5 có trong mục 7.1; mọi [TBU] quan trọng có trong mục 7.3.
+  -  Mỗi phần tử cấu hình được trên hub có nơi tạo, sửa và duyệt ở PRD-MKP-06.
+  -  Thiết kế có đủ trạng thái đang tải, rỗng, lỗi mà prototype chưa có.
+  -  Có số liệu ban đầu, mục tiêu cho mục 6 và stakeholder sign-off.
+## A. Competitive Analysis & UX Benchmark
+### A.1 Key Competitors
+Chưa có nghiên cứu đối thủ đã xác nhận. Nên khảo sát trang mua sắm của ứng dụng khách hàng thân thiết, trang chủ ứng dụng bán vé và trang dịch vụ của siêu ứng dụng; PRD này không nhận định về sản phẩm cụ thể.
+### A.2 User Journey Comparison
+Step | Hiện tại | Tab Mua sắm | Điều cần kiểm chứng
+Tìm sự kiện, ưu đãi | Chưa khảo sát trên App hiện hành [TBU]. | Rail có nhãn trạng thái và chip loại; một lần chạm tới chi tiết. | Khách có hiểu các nhãn trạng thái và sáu loại ưu đãi không.
+Theo dõi lịch hẹn, thông báo | Trung tâm thông báo chung là Post-MVP ở Loyalty VX. | Trạng thái lịch hẹn trên hub (từ giai đoạn sau); chuông của tab mở thẳng đích. | Khách có phân biệt "Chờ xác nhận" với "Đã xác nhận" không.
+### A.3 UX/UI Benchmark
+Chưa có benchmark. Trước UAT cần kiểm thử tác vụ với khách trên bản dựng thật.
+### A.4 Opportunity & Differentiation
+  - Một hub chung cho sản phẩm, dịch vụ của nhiều PnL, dùng chung hạng và VPoint.
+  - Nối trải nghiệm ảo (sa bàn, xe 3D) với lịch hẹn thật trong cùng một khối.
+## B. Evidences & Ref
+  - Prototype tab Mua sắm, repo vinclub-prototype, nhánh mua-sam-review: experience/hub.tsx, events.tsx, experience/ui.tsx, experience/tickets.tsx.
+  - REWORK-PLAN.md §0, §11, §13, §14, §25; IA.md (02/11/2026); PRD-MKP-00 Quy ước chung bộ PRD (10/11/2026); Project Charter VCL-WS3-Marketplace.
+  - Loyalty VX PRD01 (EP_NHOME, EP_CPOP, EP_HNOT, EP_NDIS.US03) và PRD06 (EP_CTHB).
+  - Loyalty VX PRD_Form_thu_lead (US_FRM_01 đến US_FRM_10); quyết định ngày 11/11/2026 về đăng ký xem nhà mẫu và đăng ký lái thử qua form thu lead.
+

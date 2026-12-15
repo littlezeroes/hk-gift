@@ -1,0 +1,15 @@
+.screen { display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; background: var(--background); color: var(--foreground); }
+.body { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: var(--vp-space-section-gap); overflow-y: auto; padding: var(--vp-space-stack-lg) var(--vp-space-screen-inset) var(--vp-layout-clearance-glass-navigation-content); }
+
+.benefits { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); padding: var(--vp-space-card-padding); border-radius: var(--vp-radius-card-compact); background: var(--secondary); }
+.benefits li { display: flex; align-items: center; gap: var(--vp-space-inline-md); }
+
+/* PIN geometry from saved handoff 3561:29319; retain DLS input behavior and tokens locally. */
+.pinGroup { display: flex; flex-direction: column; gap: var(--vp-space-stack-md); }
+.circularPin { justify-content: flex-start; gap: var(--vp-space-inline-md); }
+/* dls-allow: disabled-color-override — selector explicitly excludes disabled inputs; local enabled circular geometry from saved Figma 3561:29319, disabled retains DLS styling. */
+.circularPin[class] input:not(:disabled) { width: 32px; height: 32px; border: 0; border-radius: var(--vp-radius-control-round); background: transparent; background-image: radial-gradient(circle at center, transparent 8px, var(--border-bold) 8px, var(--border-bold) 9px, transparent 9px); caret-color: transparent; }
+.circularPin[class] input:focus:not(:disabled) { border: 0; outline: 2px solid var(--foreground-success); outline-offset: -8px; }
+.circularPin[class] input[data-error]:not(:disabled) { background-image: radial-gradient(circle at center, transparent 8px, var(--danger) 8px, var(--danger) 9px, transparent 9px); }
+.notes { padding: var(--vp-space-stack-md) var(--vp-space-card-padding); margin-top: var(--vp-space-stack-lg); border-radius: var(--vp-radius-card-compact); background: var(--secondary); }
+.notes ul { list-style: disc; padding-left: var(--vp-space-card-padding-spacious); margin-top: var(--vp-space-stack-sm); }

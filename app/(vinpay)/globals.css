@@ -1,0 +1,1224 @@
+@import "../../apps/vinclub/home-kit/react/tokens.css";
+@import "tailwindcss";
+@import "../../packages/design-system/src/react-dom/tailwind-radius.css";
+@source "../../packages/design-system/components"; /* DLS React components (http://127.0.0.1:3314) */
+/* Generated registry contains CSS values, not Tailwind utility candidates. */
+@source not "./ui-templates/_tokens/panel-manifest.json";
+@source not "../.next-ui-qc";
+@source not "../.next-ui-release";
+@source not "../.next-ui-release-r2";
+@source not "../.next-ui-phantom-fidelity";
+@source not "../.next-ui-release-r3";
+@source not "../.next-ui-release-r4";
+@source not "../.next-ui-release-r5";
+@source not "../.next-ui-release-r6";
+@source not "../.next-ui-release-r7";
+@source not "../.next-ui-fidelity-r8";
+@source not "../.next-ui-release-r8";
+@source not "../.next-ui-release-r9";
+@source not "../.next-tet-night";
+@source not "../.next-tet-check";
+/* Figma evidence contains uncompiled utility strings; it is not application code. */
+@source not "../docs/vinclub/dls/source";
+@import "./vinclub/theme.css";
+@source not "../artifacts/activation-figma";
+@source not "../artifacts/loan-figma";
+/* Driver Care: biến màu hạng dùng trong CSS module (home.module.css .rankBorder) → ép Tailwind xuất --color-* trên prod */
+@source inline("text-{teal,green,yellow,orange}-{300,500,600}");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   VSP PRIMITIVE PALETTE
+   Static colors — do NOT change between light/dark.
+   These generate Tailwind utilities: bg-grey-50, text-green-500, etc.
+   ============================================================ */
+@theme {
+  /* Brand Grey */
+  --color-grey-00:   var(--vp-palette-grey-0);
+  --color-grey-25:   var(--vp-palette-grey-25);
+  --color-grey-50:   var(--vp-palette-grey-50);
+  --color-grey-75:   var(--vp-palette-grey-75);
+  --color-grey-100:  var(--vp-palette-grey-100);
+  --color-grey-150:  var(--vp-palette-grey-150);
+  --color-grey-200:  var(--vp-palette-grey-200);
+  --color-grey-300:  var(--vp-palette-grey-300);
+  --color-grey-400:  var(--vp-palette-grey-400);
+  --color-grey-500:  var(--vp-palette-grey-500);
+  --color-grey-600:  var(--vp-palette-grey-600);
+  --color-grey-700:  var(--vp-palette-grey-700);
+  --color-grey-750:  var(--vp-palette-grey-750);
+  --color-grey-800:  var(--vp-palette-grey-800);
+  --color-grey-850:  var(--vp-palette-grey-850);
+  --color-grey-900:  var(--vp-palette-grey-900);
+  --color-grey-950:  var(--vp-palette-grey-950);
+  --color-grey-1000: var(--vp-palette-grey-1000);
+
+  /* Contextual Green */
+  --color-green-50:  var(--vp-palette-green-50);
+  --color-green-100: var(--vp-palette-green-100);
+  --color-green-200: var(--vp-palette-green-200);
+  --color-green-300: var(--vp-palette-green-300);
+  --color-green-400: var(--vp-palette-green-400);
+  --color-green-500: var(--vp-palette-green-500);
+  --color-green-600: var(--vp-palette-green-600);
+  --color-green-700: var(--vp-palette-green-700);
+  --color-green-800: var(--vp-palette-green-800);
+  --color-green-900: var(--vp-palette-green-900);
+  --color-green-950: var(--vp-palette-green-950);
+
+  /* Contextual Red */
+  --color-red-50:  var(--vp-palette-red-50);
+  --color-red-100: var(--vp-palette-red-100);
+  --color-red-200: var(--vp-palette-red-200);
+  --color-red-300: var(--vp-palette-red-300);
+  --color-red-400: var(--vp-palette-red-400);
+  --color-red-500: var(--vp-palette-red-500);
+  --color-red-600: var(--vp-palette-red-600);
+  --color-red-700: var(--vp-palette-red-700);
+  --color-red-800: var(--vp-palette-red-800);
+  --color-red-900: var(--vp-palette-red-900);
+  --color-red-950: var(--vp-palette-red-950);
+
+  /* Contextual Blue */
+  --color-blue-50:  var(--vp-color-component-sonner-info-surface);
+  --color-blue-100: var(--vp-color-component-sonner-info-surface);
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-450: var(--vp-color-extra-foreground-legacy-info-accent);
+  --color-blue-500: var(--vp-color-decor-foreground-blue);
+  --color-blue-600: var(--vp-color-component-vinclub-bill-pay-status-card-surface-blue);
+  --color-blue-700: var(--vp-color-component-vinclub-bill-pay-status-card-surface-blue);
+  --color-blue-800: #193cb8;
+  --color-blue-900: var(--vp-color-extra-foreground-vinclub-wallet-blue-ink);
+  --color-blue-950: #162456;
+
+  /* Contextual Yellow */
+  --color-yellow-50:  #fefce8;
+  --color-yellow-100: var(--vp-color-extra-background-vinclub-goldleaf-gradient-start);
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: var(--vp-color-extra-background-vinclub-header-gold-base);
+  --color-yellow-600: var(--vp-color-extra-background-vinclub-goldleaf-gradient-end);
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: var(--vp-color-component-sonner-warning-surface-dark);
+
+  /* Swatches */
+  --color-rose-50:  var(--vp-color-component-sonner-error-surface);
+  --color-rose-400: #fb7185;
+  --color-rose-500: var(--vp-color-component-sonner-error-border);
+  --color-rose-600: var(--vp-color-extra-border-tet-duo-button-border);
+  --color-rose-950: var(--vp-color-component-sonner-error-surface-dark);
+
+  --color-orange-50:  #fff7ed;
+  --color-orange-100: var(--vp-color-extra-background-tet-game-progress-track);
+  --color-orange-200: #fed7aa;
+  --color-orange-300: var(--vp-color-extra-background-vinclub-duo-aura-warm-highlight);
+  --color-orange-400: var(--vp-color-extra-background-vinclub-duo-bottom-glow);
+  --color-orange-500: var(--vp-color-decor-foreground-orange);
+  --color-orange-700: var(--vp-palette-orange-700);
+  --color-orange-800: var(--vp-color-extra-background-vinclub-wallet-light-accent);
+  --color-orange-900: var(--vp-color-extra-foreground-driver-glass-badge-orange-ink);
+  --color-orange-950: var(--vp-color-extra-background-vinclub-wallet-and-metal);
+
+  --color-lime-50:  var(--vp-palette-lime-50);
+  --color-lime-200: var(--vp-palette-lime-200);
+  --color-lime-300: var(--vp-palette-lime-300);
+
+  --color-teal-50: var(--vp-color-extra-background-xanh-sm-benefit-card);
+  --color-teal-100: var(--vp-color-extra-background-vinclub-cool-surface-accent);
+  --color-teal-200: var(--vp-palette-teal-200);
+  --color-teal-300: var(--vp-color-extra-border-driver-rank-accent-soft);
+  --color-teal-500: var(--vp-color-extra-background-driver-rank-glow);
+  --color-teal-600: var(--vp-color-extra-foreground-driver-rank-good);
+  --color-teal-950: var(--vp-color-extra-background-vinclub-wallet-cool-accent);
+
+  --color-cyan-100: var(--vp-color-extra-background-driver-glass-badge-light);
+  --color-cyan-200: var(--vp-palette-cyan-200);
+  --color-cyan-400: var(--vp-color-extra-background-driver-glass-badge-accent);
+  --color-cyan-900: var(--vp-color-extra-foreground-driver-glass-badge-ink);
+
+  --color-indigo-50:  var(--vp-palette-indigo-50);
+  --color-indigo-100: var(--vp-palette-indigo-100);
+  --color-indigo-300: var(--vp-color-extra-background-member-wallet-action-halo);
+  --color-indigo-500: var(--vp-color-extra-background-duo-upstream-button-accent);
+  --color-indigo-600: var(--vp-color-extra-border-duo-upstream-button-outline);
+
+  --color-purple-100: var(--vp-palette-purple-100);
+  --color-purple-200: var(--vp-color-extra-background-search-idle-glow-light);
+  --color-purple-300: var(--vp-palette-purple-300);
+  --color-purple-400: var(--vp-palette-purple-400);
+  --color-purple-500: var(--vp-color-extra-background-revolut-theme-gradient-accent);
+  --color-purple-600: var(--vp-palette-purple-600);
+  --color-purple-800: var(--vp-color-extra-background-revolut-theme-metal-deep);
+  --color-purple-900: var(--vp-color-extra-background-revolut-theme-metal-end);
+  --color-purple-950: var(--vp-color-extra-background-revolut-theme-dark-surface);
+
+
+  /* Neutral Dark Matter */
+  --color-dark-matter-25:    var(--vp-palette-dark-matter-25);
+  --color-dark-matter-50:    var(--vp-palette-dark-matter-50);
+  --color-dark-matter-100:   var(--vp-palette-dark-matter-100);
+  --color-dark-matter-200:   var(--vp-palette-dark-matter-200);
+  --color-dark-matter-300:   var(--vp-palette-dark-matter-300);
+  --color-dark-matter-400:   var(--vp-palette-dark-matter-400);
+  --color-dark-matter-500:   var(--vp-palette-dark-matter-500);
+  --color-dark-matter-600:   var(--vp-palette-dark-matter-600);
+  --color-dark-matter-700:   var(--vp-palette-dark-matter-700);
+
+  /* XanhSM (GreenSM brand) — Figma VSP-DLS › Primitive Colors › XanhSM/* */
+  --color-xsm-red-70: var(--vp-palette-gsm-red-500);
+  --color-xsm-red-80: var(--vp-palette-gsm-red-650);
+  --color-xsm-red-90: var(--vp-palette-gsm-red-850);
+
+  --color-xsm-orange-10: var(--vp-palette-gsm-orange-25);
+  --color-xsm-orange-20: var(--vp-palette-gsm-orange-100);
+  --color-xsm-orange-30: var(--vp-palette-gsm-orange-200);
+  --color-xsm-orange-40: var(--vp-palette-gsm-orange-250);
+  --color-xsm-orange-50: var(--vp-palette-gsm-orange-50);
+  --color-xsm-orange-60: var(--vp-palette-gsm-orange-400);
+  --color-xsm-orange-70: var(--vp-palette-gsm-orange-500);
+  --color-xsm-orange-80: var(--vp-palette-gsm-orange-650);
+  --color-xsm-orange-90: var(--vp-palette-gsm-orange-850);
+
+  /* Elevation — Figma effect styles */
+  --shadow-subtle: var(--vp-elevation-subtle);  /* Elevation/Subtle */
+  --shadow-card:   var(--vp-elevation-card); /* Elevation/Card */
+  --shadow-sheet:  var(--vp-elevation-sheet);   /* Elevation/Sheet, VSP glass */
+  --shadow-hairline: var(--vp-elevation-border);  /* Elevation/Border */
+  --shadow-soft: 0 1px 2px 0 var(--vp-palette-core-shadow-soft-layer-1), 0 4px 12px -2px var(--vp-palette-ui-foundation-outline-base), 0 12px 32px -8px var(--vp-palette-shadow-input-soft); /* Layered, for floating cards over brand header */
+  --shadow-float: 0 1px 3px 0 var(--vp-palette-ui-foundation-outline-base), 0 8px 20px -4px var(--vp-palette-ui-foundation-outline-strong), 0 20px 40px -12px var(--vp-palette-core-shadow-float-layer-3); /* Layered, rõ hơn soft — khối nổi trên nền xám (Driver Care Home: cụm tài chính) */
+
+  /* ============================================================
+     VSP TYPOGRAPHY SCALE (Mobile)
+     font-size / line-height
+     ============================================================ */
+  --text-3xs: 0.5rem;
+  --text-3xs--line-height: 0.75rem;
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.75rem;
+
+  --text-1_5xs: 0.6875rem;
+  --text-1_5xs--line-height: 1rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 2rem;
+
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2.5rem;
+
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.5rem;
+
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 3rem;
+
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 3rem;
+
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+}
+
+/* ============================================================
+   SEMANTIC TOKEN → TAILWIND UTILITY MAPPING
+   References CSS vars, resolves dynamically at runtime.
+   ============================================================ */
+@theme inline {
+  /* Shadcn core */
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-border:              var(--border);
+  --color-border-bold:         var(--border-bold);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+
+  /* VSP Semantic extras */
+  --color-success:             var(--success);
+  --color-success-foreground:  var(--success-foreground);
+  --color-warning:             var(--warning);
+  --color-warning-foreground:  var(--warning-foreground);
+  --color-info:                var(--info);
+  --color-info-foreground:     var(--info-foreground);
+  --color-danger:              var(--danger);
+  --color-danger-foreground:   var(--danger-foreground);
+  --color-brand-secondary:     var(--brand-secondary);
+  /* Figma foreground/secondary — #262626 light / #a1a1a1 dark */
+  --color-foreground-secondary: var(--vp-color-foreground-secondary);
+
+  /* Disabled state */
+  --color-disabled-fg:         var(--disabled-fg);
+  --color-disabled-bg:         var(--disabled-bg);
+  --color-disabled-border:     var(--disabled-border);
+
+  /* Surface hierarchy */
+  --color-sub-primary:         var(--sub-primary);
+
+  /* Component-specific */
+  --color-overlay:             var(--overlay);
+  --color-toast:               var(--toast);
+  --color-island:              var(--island);
+  --color-search:              var(--search);
+  --color-btn-secondary-bg:    var(--btn-secondary-bg);
+
+  /* Figma Global Themes — full semantic set (brand-aware: VSP Light / VSP Dark / GreenSM) */
+  --color-foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --color-foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --color-foreground-info:     var(--vp-color-foreground-info);
+  --color-foreground-warning:  var(--vp-color-foreground-warning);
+  --color-foreground-danger:   var(--vp-color-foreground-danger);
+  --color-foreground-success:  var(--vp-color-foreground-success);
+  --color-tertiary:            var(--tertiary);
+  --color-brand:               var(--vp-color-background-inverse-strong);
+  --color-brand-foreground:    var(--vp-color-foreground-on-brand);
+  --color-brand-pressed:       var(--vp-color-background-inverse-strong-pressed);
+  --color-brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --color-info-subtle:         var(--info-subtle);
+  --color-warning-subtle:      var(--warning-subtle);
+  --color-danger-subtle:       var(--danger-subtle);
+  --color-success-subtle:      var(--success-subtle);
+  --color-border-secondary:    var(--vp-color-border-secondary);
+  --color-border-brand:        var(--vp-color-border-inverse-strong);
+  --color-btn-border:          var(--btn-border-color);
+  --color-inverse:             var(--inverse);            /* BG.Contextual.Inverse */
+  --color-inverse-foreground:  var(--inverse-foreground); /* FG.Inverse */
+  --color-on-surface:          var(--on-surface);         /* Border.OnSurface */
+  --color-code-background:     var(--code-background);    /* Machine-readable artwork stays light in every theme. */
+  --color-background-muted:    var(--vp-color-background-surface-primary-muted);   /* BG.Surface.Primary-muted */
+  --color-overlay-evaluated:   var(--overlay-evaluated);  /* BG.Contextual.Overlay-evaluated (glass) */
+
+  /* Fonts — Figma Typography collection (VSP = Inter, GreenSM = Google Sans) */
+  --font-sans:    var(--font-body-family);
+  --font-heading: var(--font-heading-family);
+  --font-title:   var(--font-title-family);
+  --font-body:    var(--font-body-family);
+  --font-caption: var(--font-caption-family);
+
+  /* Sidebar */
+  --color-sidebar:                       var(--sidebar);
+  --color-sidebar-foreground:            var(--sidebar-foreground);
+  --color-sidebar-primary:               var(--sidebar-primary);
+  --color-sidebar-primary-foreground:    var(--sidebar-primary-foreground);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-foreground);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-ring:                  var(--sidebar-ring);
+
+  /* Radius */
+  /* VSP Design System radius tokens */
+  --radius-3:  var(--vp-size-status-battery-radius);    /* Battery indicator */
+  --radius-6:  var(--vp-radius-surface-corner);
+  --radius-8:  var(--vp-radius-surface-compact);
+  --radius-10: var(--vp-radius-tooltip);
+  --radius-12: var(--vp-radius-surface-inset);
+  --radius-14: var(--vp-radius-list-group);
+  --radius-16: var(--vp-radius-card-compact);
+  --radius-20: var(--vp-radius-card-medium);
+  --radius-28: var(--vp-radius-card);
+
+  /* Brand-aware button radius — VSP: full pill, GreenSM: 12px */
+  --radius-btn:           var(--btn-radius);
+  --radius-btn-secondary: var(--btn-secondary-radius);
+}
+
+/* Explicit token-backed corners keep component layers consistent. */
+:root {
+  --code-background: var(--vp-color-background-contextual-white);
+  --radius-8: var(--vp-radius-surface-compact);
+  --radius-14: var(--vp-radius-list-group);
+  --radius-16: var(--vp-radius-card-compact);
+  --radius-20: var(--vp-radius-card-medium);
+  --radius-28: var(--vp-radius-card);
+}
+.rounded-8 { border-radius: var(--vp-radius-surface-compact); }
+.rounded-14 { border-radius: var(--radius-14); }
+.rounded-16 { border-radius: var(--vp-radius-card-compact); }
+.rounded-20 { border-radius: var(--vp-radius-card-medium); }
+.rounded-28 { border-radius: var(--radius-28); }
+.rounded-t-28 { border-top-left-radius: var(--radius-28); border-top-right-radius: var(--radius-28); }
+
+/* ============================================================
+   SMOOTH CORNERS (iOS continuous / superellipse)
+   Factor 0.6 — smoother than standard border-radius
+   ============================================================ */
+.rounded-8,
+.rounded-14,
+.rounded-28,
+.rounded-full,
+[class*="rounded-[20px]"],
+[class*="rounded-[28px]"] {
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+/* ============================================================
+   LIGHT MODE — Semantic Color Values
+   ============================================================ */
+:root {
+  --radius: var(--vp-radius-surface-compact);
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+
+  --popover: var(--vp-color-background-surface-primary-elevated);
+  --popover-foreground: var(--vp-color-foreground-primary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-inverse);
+
+  /* Secondary */
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+
+  /* Muted */
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-tertiary);
+
+  /* Accent */
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);
+  --accent-foreground: var(--vp-color-foreground-primary);
+  --destructive: var(--vp-color-foreground-danger);
+  --danger: var(--vp-color-background-contextual-danger);
+  --danger-foreground: var(--vp-color-foreground-inverse);
+
+  --success: var(--vp-color-background-contextual-success);
+  --success-foreground: var(--vp-color-foreground-inverse);
+
+  --warning: var(--vp-color-background-contextual-warning);
+  --warning-foreground: var(--vp-color-foreground-primary);
+
+  --info: var(--vp-color-background-contextual-info);
+  --info-foreground: var(--vp-color-foreground-inverse);
+
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  /* Border */
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-border-focus-ring);
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  /* RWA card accent — rose tint for active holdings */
+  --card-accent: var(--vp-color-extra-background-card-accent);          /* Rose.50 */
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  /* Component */
+  --overlay: var(--vp-color-background-contextual-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);
+  --search: var(--vp-color-component-background-search);
+  --btn-secondary-bg: var(--vp-color-component-background-secondary-btn);
+
+  /* Sidebar */
+  --sidebar: var(--vp-color-background-surface-sub-primary);
+  --sidebar-foreground: var(--vp-color-foreground-primary);
+  --sidebar-primary: var(--vp-color-background-inverse-strong);
+  --sidebar-primary-foreground: var(--vp-color-foreground-inverse);
+  --sidebar-accent: var(--vp-color-background-surface-secondary);
+  --sidebar-accent-foreground: var(--vp-color-foreground-primary);
+  --sidebar-border: var(--vp-color-border-primary);
+  --sidebar-ring: var(--vp-color-border-focus-ring);
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);
+  --brand-foreground:    var(--vp-color-foreground-inverse);
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-border-inverse-strong);
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-background-contextual-overlay-evaluated);
+  --hero-base:  linear-gradient(162deg, var(--vp-color-extra-background-driver-hero-light-start) 0%, var(--vp-color-extra-background-driver-hero-light-upper) 34%, var(--vp-color-extra-background-driver-hero-light-middle) 58%, var(--vp-color-extra-background-driver-hero-light-end) 74%);
+  /* Thẻ hạng — mỗi hạng 1 bản sắc màu (VSP: đá → bạc → graphite → đen) */
+  --tier-1-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-1-background-start) 0%, var(--vp-color-extra-background-driver-tier-1-background-end) 100%);   --tier-1-fg: var(--vp-color-foreground-black);
+  --tier-2-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-2-background-start) 0%, var(--vp-color-extra-background-driver-tier-2-background-end) 100%);   --tier-2-fg: var(--vp-color-foreground-black);
+  --tier-3-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-3-background-start) 0%, var(--vp-color-extra-background-driver-tier-3-background-end) 100%);   --tier-3-fg: var(--vp-color-foreground-white);
+  --tier-4-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-4-background-start) 0%, var(--vp-color-extra-background-driver-tier-4-background-end) 100%);   --tier-4-fg: var(--vp-color-foreground-white);
+
+  /* Button component tokens (Figma Button/*) */
+  --btn-radius:             var(--vp-radius-button-primary);
+  --btn-secondary-radius:   var(--vp-radius-button-secondary);
+  --btn-border-width:       0px;
+  --btn-border-color:       transparent;
+  --btn-shadow:             none;
+  --btn-backdrop-blur:      0px;
+
+  /* Typography families */
+  --font-heading-family: var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-title-family:   var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-body-family:    var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-caption-family: var(--font-inter, "Inter"), system-ui, sans-serif;
+}
+
+/* ============================================================
+   DARK MODE — Semantic Color Values
+   ============================================================ */
+
+.dark {
+  /* Surface */
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+
+  --popover: var(--vp-color-background-surface-primary-elevated);
+  --popover-foreground: var(--vp-color-foreground-primary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-inverse);
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+
+  /* Muted */
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-tertiary);
+
+  /* Accent */
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);
+  --accent-foreground: var(--vp-color-foreground-primary);
+  --destructive: var(--vp-color-foreground-danger);
+  --danger: var(--vp-color-background-contextual-danger);
+  --danger-foreground: var(--vp-color-foreground-inverse);
+
+  --success: var(--vp-color-background-contextual-success);
+  --success-foreground: var(--vp-color-foreground-inverse);
+
+  --warning: var(--vp-color-background-contextual-warning);
+  --warning-foreground: var(--vp-color-foreground-primary);
+
+  --info: var(--vp-color-background-contextual-info);
+  --info-foreground: var(--vp-color-foreground-inverse);
+
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  /* Border */
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-border-focus-ring);
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  /* RWA card accent — dark rose tint */
+  --card-accent: var(--vp-color-extra-background-card-accent);          /* Dark rose */
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  /* Component */
+  --overlay: var(--vp-color-background-contextual-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);
+  --search: var(--vp-color-component-background-search);
+  --btn-secondary-bg: var(--vp-color-component-background-secondary-btn);
+
+  /* Sidebar */
+  --sidebar: var(--vp-color-background-surface-sub-primary);
+  --sidebar-foreground: var(--vp-color-foreground-primary);
+  --sidebar-primary: var(--vp-color-background-inverse-strong);
+  --sidebar-primary-foreground: var(--vp-color-foreground-inverse);
+  --sidebar-accent: var(--vp-color-background-surface-secondary);
+  --sidebar-accent-foreground: var(--vp-color-foreground-primary);
+  --sidebar-border: var(--vp-color-border-primary);
+  --sidebar-ring: var(--vp-color-border-focus-ring);
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);
+  --brand-foreground:    var(--vp-color-foreground-inverse);
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-border-inverse-strong);
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-background-contextual-overlay-evaluated);
+  --hero-base:  linear-gradient(162deg, var(--vp-color-foreground-absolute-black) 0%, var(--vp-color-extra-background-driver-hero-dark-center) 40%, var(--vp-color-extra-background-driver-hero-dark-end) 70%);
+}
+
+/* ============================================================
+   GREENSM BRAND — Figma Global Themes · "GreenSM" mode
+   Usage: <html data-brand="gsm"> (or any wrapper — vars cascade).
+   GreenSM has no dark mode in Figma, so this block declares the
+   full set and wins over .dark when both are present.
+   ============================================================ */
+[data-brand="gsm"],
+.dark [data-brand="gsm"],
+.dark[data-brand="gsm"] {
+  color-scheme: light;
+  font-family: var(--font-body-family);
+
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+  --popover: var(--vp-color-background-surface-primary-elevated);
+  --popover-foreground: var(--vp-color-foreground-primary);
+
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-inverse);
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-tertiary);
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);
+  --accent-foreground: var(--vp-color-foreground-primary);
+
+  --destructive: var(--vp-color-foreground-danger);
+  --danger: var(--vp-color-background-contextual-danger);
+  --danger-foreground: var(--vp-color-foreground-inverse);
+  --success: var(--vp-color-background-contextual-success);
+  --success-foreground: var(--vp-color-foreground-inverse);
+  --warning: var(--vp-color-background-contextual-warning);
+  --warning-foreground: var(--vp-color-foreground-primary);
+  --info: var(--vp-color-background-contextual-info);
+  --info-foreground: var(--vp-color-foreground-inverse);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-border-focus-ring);
+
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  --card-accent: var(--vp-color-extra-background-card-accent);
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  --overlay: var(--vp-color-background-contextual-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);
+  --search: var(--vp-color-component-background-search);
+  --btn-secondary-bg: var(--vp-color-component-background-secondary-btn);
+
+  --sidebar: var(--vp-color-background-surface-sub-primary);
+  --sidebar-foreground: var(--vp-color-foreground-primary);
+  --sidebar-primary: var(--vp-color-background-inverse-strong);
+  --sidebar-primary-foreground: var(--vp-color-foreground-inverse);
+  --sidebar-accent: var(--vp-color-background-surface-secondary);
+  --sidebar-accent-foreground: var(--vp-color-foreground-primary);
+  --sidebar-border: var(--vp-color-border-primary);
+  --sidebar-ring: var(--vp-color-border-focus-ring);
+
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);
+  --brand-foreground:    var(--vp-color-foreground-inverse);
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-border-inverse-strong);
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-background-contextual-overlay-evaluated);
+  --hero-base:  linear-gradient(162deg, var(--vp-color-extra-background-driver-hero-gsm-start) 0%, var(--vp-color-extra-background-driver-hero-gsm-upper) 30%, var(--vp-color-extra-background-driver-hero-gsm-middle) 56%, var(--vp-color-extra-background-driver-hero-gsm-end) 72%); /* đen → XanhSM Cyan 90/80/50 */
+  /* Thẻ hạng GSM — Xanh Mầm (mint) → Xanh Lá → Xanh Ngọc (jade) → Xanh Kim Cương (đen–teal) */
+  --tier-1-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-mint-start) 0%, var(--vp-color-extra-background-gsm-rank-mint-end) 100%);   --tier-1-fg: var(--vp-color-extra-foreground-gsm-rank-mint);
+  --tier-2-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-green-start) 0%, var(--vp-color-extra-background-gsm-rank-green-end) 100%);   --tier-2-fg: var(--vp-color-foreground-white);
+  --tier-3-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-jade-start) 0%, var(--vp-color-extra-background-gsm-rank-jade-end) 100%);   --tier-3-fg: var(--vp-color-foreground-white);
+  --tier-4-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-jade-end) 0%, var(--vp-color-extra-background-gsm-rank-diamond-end) 70%);    --tier-4-fg: var(--vp-color-foreground-white);
+
+  /* Button component tokens — GreenSM: 12px radius, hairline border, soft shadow + inner glow */
+  --btn-radius:           var(--vp-radius-button-primary);
+  --btn-secondary-radius: var(--vp-radius-button-secondary);
+  --btn-border-width:     1px;
+  --btn-border-color:     var(--vp-color-extra-border-gsm-button);
+  --btn-shadow:           0 1px 1px -0.5px rgba(0, 0, 0, 0.03), inset 0 3px 3px 0 var(--vp-color-extra-background-gsm-button-inner-glow);
+  --btn-backdrop-blur:    12px;
+
+  --font-heading-family: var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-title-family:   var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-body-family:    var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-caption-family: var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+}
+
+/* ============================================================
+   TYPOGRAPHY STYLES — Figma text styles (VSP-DLS)
+   Font family follows brand via --font-*-family.
+   ============================================================ */
+@utility typo-heading-xl { font-family: var(--vp-type-heading-xl-family); font-size: var(--vp-type-heading-xl-size); line-height: var(--vp-type-heading-xl-line-height); font-weight: var(--vp-type-heading-xl-weight); letter-spacing: var(--vp-type-heading-xl-letter-spacing); }
+@utility typo-heading-l { font-family: var(--vp-type-heading-l-family); font-size: var(--vp-type-heading-l-size); line-height: var(--vp-type-heading-l-line-height); font-weight: var(--vp-type-heading-l-weight); letter-spacing: var(--vp-type-heading-l-letter-spacing); }
+@utility typo-heading-m { font-family: var(--vp-type-heading-m-family); font-size: var(--vp-type-heading-m-size); line-height: var(--vp-type-heading-m-line-height); font-weight: var(--vp-type-heading-m-weight); letter-spacing: var(--vp-type-heading-m-letter-spacing); }
+@utility typo-title-xl { font-family: var(--vp-type-title-xl-family); font-size: var(--vp-type-title-xl-size); line-height: var(--vp-type-title-xl-line-height); font-weight: var(--vp-type-title-xl-weight); letter-spacing: var(--vp-type-title-xl-letter-spacing); }
+@utility typo-title-l { font-family: var(--vp-type-title-l-family); font-size: var(--vp-type-title-l-size); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); }
+@utility typo-title-m { font-family: var(--vp-type-title-m-family); font-size: var(--vp-type-title-m-size); line-height: var(--vp-type-title-m-line-height); font-weight: var(--vp-type-title-m-weight); letter-spacing: var(--vp-type-title-m-letter-spacing); }
+@utility typo-title-m-subtle { font-family: var(--vp-type-title-m-subtle-family); font-size: var(--vp-type-title-m-subtle-size); line-height: var(--vp-type-title-m-subtle-line-height); font-weight: var(--vp-type-title-m-subtle-weight); letter-spacing: var(--vp-type-title-m-subtle-letter-spacing); }
+@utility typo-title-s { font-family: var(--vp-type-title-s-family); font-size: var(--vp-type-title-s-size); line-height: var(--vp-type-title-s-line-height); font-weight: var(--vp-type-title-s-weight); }
+@utility typo-title-s-subtle { font-family: var(--vp-type-title-s-subtle-family); font-size: var(--vp-type-title-s-subtle-size); line-height: var(--vp-type-title-s-subtle-line-height); font-weight: var(--vp-type-title-s-subtle-weight); }
+@utility typo-title-xs { font-family: var(--vp-type-title-xs-family); font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height); font-weight: var(--vp-type-title-xs-weight); }
+@utility typo-title-xs-subtle { font-family: var(--vp-type-title-xs-subtle-family); font-size: var(--vp-type-title-xs-subtle-size); line-height: var(--vp-type-title-xs-subtle-line-height); font-weight: var(--vp-type-title-xs-subtle-weight); }
+@utility typo-body-l { font-family: var(--vp-type-body-l-family); font-size: var(--vp-type-body-l-size); line-height: var(--vp-type-body-l-line-height); font-weight: var(--vp-type-body-l-weight); letter-spacing: var(--vp-type-body-l-letter-spacing); }
+@utility typo-body-m { font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight); }
+@utility typo-body-s { font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); }
+@utility typo-body-xs { font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight); }
+@utility typo-caption-m { font-family: var(--vp-type-caption-m-family); font-size: var(--vp-type-caption-m-size); line-height: var(--vp-type-caption-m-line-height); font-weight: var(--vp-type-caption-m-weight); }
+@utility typo-caption-m-subtle { font-family: var(--vp-type-caption-m-subtle-family); font-size: var(--vp-type-caption-m-subtle-size); line-height: var(--vp-type-caption-m-subtle-line-height); font-weight: var(--vp-type-caption-m-subtle-weight); }
+@utility typo-caption-2xs { font-family: var(--vp-type-caption-2xs-family); font-size: var(--vp-type-caption-2xs-size); line-height: var(--vp-type-caption-2xs-line-height); font-weight: var(--vp-type-caption-2xs-weight); }
+@utility typo-caption-s { font-family: var(--vp-type-caption-s-family); font-size: var(--vp-type-caption-s-size); line-height: var(--vp-type-caption-s-line-height); font-weight: var(--vp-type-caption-s-weight); }
+@utility typo-caption-l-caps { font-family: var(--vp-type-caption-l-caps-family); font-size: var(--vp-type-caption-l-caps-size); line-height: var(--vp-type-caption-l-caps-line-height); font-weight: var(--vp-type-caption-l-caps-weight); text-transform: uppercase; }
+@utility typo-caption-m-caps { font-family: var(--vp-type-caption-m-caps-family); font-size: var(--vp-type-caption-m-caps-size); line-height: var(--vp-type-caption-m-caps-line-height); font-weight: var(--vp-type-caption-m-caps-weight); text-transform: uppercase; }
+@utility typo-caption-s-caps { font-family: var(--vp-type-caption-s-caps-family); font-size: var(--vp-type-caption-s-caps-size); line-height: var(--vp-type-caption-s-caps-line-height); font-weight: var(--vp-type-caption-s-caps-weight); text-transform: uppercase; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body-family);
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Bill sheet savings badge — shiny sweep, loops with pause */
+@keyframes shine-sweep {
+  0%   { transform: translateX(-140%); }
+  35%  { transform: translateX(140%); }   /* swept across in 35% of duration */
+  100% { transform: translateX(140%); }   /* stay offscreen, pause */
+}
+.animate-shine-sweep {
+  animation: shine-sweep 3500ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide Next.js dev error badge in design review iframes */
+nextjs-portal { display: none !important; }
+
+/* ============================================================
+   HERO GRADIENT — Driver Care header (token --hero-base theo brand)
+   Lớp: tan về nền ở dưới · 2 vệt sáng chéo · bóng tối góc phải · màu nền brand
+   ============================================================ */
+@utility bg-hero {
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 34%, var(--vp-color-background-surface-primary) 60%),
+    linear-gradient(118deg, transparent 28%, rgb(from var(--vp-color-background-contextual-white) r g b / 0.1) 40%, transparent 49%, rgb(from var(--vp-color-background-contextual-white) r g b / 0.07) 57%, transparent 66%),
+    radial-gradient(110% 60% at 90% 38%, rgb(from var(--vp-color-background-absolute-black) r g b / 0.35), transparent 62%),
+    var(--hero-base);
+}
+/* Grain mịn như ảnh tham chiếu */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+/* Mép răng cưa (kiểu "Sale sập sàn") — vòng tròn màu nền khoét lên mép trên khối promo */
+@utility scallop-top {
+  background-image: radial-gradient(circle at 10px 0, var(--vp-color-background-surface-primary) 7px, transparent 7.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Thẻ hạng — nền gradient + màu chữ theo token --tier-N-* (đổi theo brand) */
+@utility bg-tier-1 { background: var(--tier-1-bg); color: var(--tier-1-fg); }
+@utility bg-tier-2 { background: var(--tier-2-bg); color: var(--tier-2-fg); }
+@utility bg-tier-3 { background: var(--tier-3-bg); color: var(--tier-3-fg); }
+@utility bg-tier-4 { background: var(--tier-4-bg); color: var(--tier-4-fg); }
+
+/* Driver Care — màn Hạng: confetti rơi khi vào, huy hiệu lật khi chạm */
+@keyframes confetti-fall { 0% { transform: translateY(-40px) rotate(0deg); opacity: 0 } 10% { opacity: 1 } 100% { transform: translateY(520px) rotate(540deg); opacity: 0 } }
+@utility animate-confetti { animation: confetti-fall 3.2s ease-in forwards; }
+@utility preserve-3d { transform-style: preserve-3d; }
+@utility backface-hidden { backface-visibility: hidden; }
+@utility perspective-800 { perspective: 800px; }
+@utility rotate-y-180 { transform: rotateY(180deg); }
+
+/* Reserve onboarding: Figma 40039222:169686 contextual tokens. */
+:root {
+  --reserve-hero-start: var(--vp-color-background-contextual-brand-subtle-alt);
+  --reserve-hero-end: var(--vp-color-background-surface-primary);
+  --reserve-disabled-bg: var(--disabled-bg);
+  --reserve-legal-font: var(--font-inter), sans-serif;
+  --reserve-card-radius: var(--vp-radius-card-compact);
+}
+[data-brand="gsm"] {
+  --reserve-hero-start: var(--vp-color-extra-background-reserve-hero-gsm-start);
+  --reserve-hero-end: var(--vp-color-extra-background-reserve-hero-gsm-end);
+  --reserve-disabled-bg: var(--vp-color-extra-background-reserve-disabled);
+}
+
+/* V-Smart Earn onboarding — Figma 40027285:174254. */
+:root {
+  --earn-hero-start: var(--tertiary);
+  --earn-hero-middle: var(--vp-color-background-surface-secondary);
+  --earn-chart-bg: var(--vp-color-background-surface-secondary);
+  --earn-benefits-radius: var(--vp-radius-card-medium);
+  --earn-chart-radius: var(--vp-radius-card-compact);
+  --earn-benefits-outline: color-mix(in srgb, var(--vp-color-foreground-primary) 15%, transparent);
+  --earn-chart-shadow: 0 2px 1.5px -.5px color-mix(in srgb, var(--vp-color-foreground-primary) 3%, transparent);
+  --earn-benefits-shadow: 0 10px 40px color-mix(in srgb, var(--vp-color-foreground-primary) 5%, transparent), 0 5px 12.71px color-mix(in srgb, var(--vp-color-foreground-primary) 8%, transparent);
+}
+[data-brand="gsm"] {
+  --earn-hero-start: var(--vp-color-extra-background-earn-hero-gsm-start);
+  --earn-hero-middle: var(--vp-color-extra-background-earn-hero-gsm-middle);
+  --earn-chart-bg: var(--vp-color-extra-background-earn-chart);
+}
+
+/* Driver Care trên điện thoại thật ([data-dc-device], preview-frame.tsx):
+   full chiều ngang (bỏ khung 390), thay status bar giả 9:41 bằng vùng an toàn thật, ẩn home indicator giả, chạm như app */
+[data-dc-device] [class*="max-w-[390px]"] { max-width: none !important; }
+[data-dc-device] [data-status-bar] { height: env(safe-area-inset-top, 0px) !important; min-height: 0; padding: 0; visibility: hidden; }
+[data-dc-device] :is([data-slot="screen-system-home-bar"], [class*="w-[139px]"][class*="h-[5px]"]) { visibility: hidden; height: max(var(--vp-size-home-indicator-height), calc(env(safe-area-inset-bottom, 0px) - var(--vp-space-stack-sm))); }
+[data-dc-device] { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior-y: none; touch-action: manipulation; }
+html:has([data-dc-device]), body:has([data-dc-device]) { overscroll-behavior-y: none; background: var(--sub-primary); }
+[data-dc-device] [data-rank-gem] { top: calc(env(safe-area-inset-top, 0px) - var(--vp-space-detail-stack)) !important; }
+
+/* Driver Care trên điện thoại: chuyển màn kiểu iOS, phản hồi chạm, sheet/popup có chuyển động (device-motion.tsx) */
+@keyframes dc-push { from { transform: translateX(100%); box-shadow: -12px 0 32px rgb(from var(--vp-color-component-surface-shadow-pigment) r g b / 0.12) } to { transform: none; box-shadow: none } }
+@keyframes dc-pop { from { transform: translateX(-30%); opacity: .6 } to { transform: none; opacity: 1 } }
+@keyframes dc-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes dc-sheet-up { from { transform: translateY(100%) } to { transform: none } }
+@keyframes dc-overlay-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes dc-pop-in { from { opacity: 0; transform: scale(.92) } to { opacity: 1; transform: none } }
+.dc-anim-push { animation: dc-push 320ms cubic-bezier(.2,.8,.2,1); }
+.dc-anim-pop { animation: dc-pop 280ms cubic-bezier(.2,.8,.2,1); }
+.dc-anim-fade { animation: dc-fade 180ms ease-out; }
+[data-dc-device] :where(a, button, [role="button"], [role="tab"]):not([aria-disabled="true"]):not(:disabled) { transition: transform 120ms ease, opacity 120ms ease; }
+[data-dc-device] :where(a, button, [role="button"], [role="tab"]):not([aria-disabled="true"]):not(:disabled):active { transform: scale(.97); opacity: .8; }
+[data-dc-device] a[class*="absolute"][class*="inset-0"]:active { transform: none; opacity: 1; }
+[data-dc-device] .fixed.inset-0.bg-overlay { animation: dc-overlay-in 200ms ease-out; }
+[data-dc-device] .fixed.inset-0.bg-overlay > [role="dialog"] { animation: dc-sheet-up 320ms cubic-bezier(.2,.8,.2,1); }
+[data-dc-device] .fixed.inset-0.bg-overlay.items-center > * { animation: dc-pop-in 220ms cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .dc-anim-push, .dc-anim-pop, .dc-anim-fade { animation: none } }
+
+
+/* Core Wallet — dòng phí khi được miễn: một vệt sáng lướt qua rồi tắt,
+   chữ giữ nguyên màu (không đổi sang xanh). */
+@keyframes fee-flash {
+  from { background-position: -120% 0; }
+  to   { background-position: 220% 0; }
+}
+.animate-fee-flash {
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--success-subtle) 50%,
+    transparent 65%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  border-radius: var(--vp-radius-surface-compact);
+  animation: fee-flash 900ms ease-out 1 both;
+}
+
+/* Tet 2027 · Phố Lộc: campaign visual tokens, independent of brand switching. */
+.dark [data-festival="2027"][data-tet-visual="night"],
+[data-festival="2027"][data-tet-visual="night"] {
+  color-scheme: dark;
+  --background: var(--vp-color-extra-background-festival-night);
+  --background-muted: var(--vp-color-extra-background-festival-night-muted);
+  --secondary: var(--vp-color-extra-background-festival-night-secondary-surface);
+  --foreground: var(--vp-color-extra-foreground-festival-night);
+  --foreground-secondary: var(--vp-color-extra-foreground-festival-night-secondary);
+  --foreground-tertiary: var(--vp-color-extra-foreground-festival-night-tertiary);
+  --brand: var(--vp-color-extra-background-festival-night-primary);
+  --foreground-brand: var(--vp-color-extra-foreground-festival-night-brand);
+  --brand-foreground: var(--vp-color-extra-foreground-festival-night-on-brand);
+  --btn-secondary-bg: var(--vp-color-extra-background-festival-night-secondary-button);
+  --brand-secondary: #ffcf82;
+  --border: var(--vp-color-extra-border-festival-night);
+  --border-border: var(--vp-color-extra-border-festival-night);
+  --ring: var(--vp-color-extra-border-festival-night-ring);
+  --disabled-bg: var(--vp-color-extra-background-festival-night-disabled);
+  --disabled-fg: var(--vp-color-extra-foreground-festival-night-disabled);
+  --success-subtle: var(--vp-color-extra-background-festival-night-success-subtle);
+  --foreground-success: var(--vp-color-extra-foreground-festival-night-success);
+  --warning-subtle: var(--vp-color-extra-background-festival-night-warning-subtle);
+  --foreground-warning: var(--vp-color-extra-foreground-festival-night-warning);
+  --nl-coral: var(--vp-color-extra-background-festival-night-gate);
+  --nl-coral-shade: var(--vp-color-extra-background-festival-night-gate-shadow);
+  --nl-gold-shade: var(--vp-color-extra-background-festival-night-gold-shadow);
+  --nl-cream: var(--vp-color-extra-background-festival-night-label-highlight);
+  --nl-ink: var(--vp-color-extra-foreground-festival-night-ink);
+  --nl-jade: var(--vp-palette-ui-foundation-nl-jade);
+  --nl-night: var(--vp-palette-ui-foundation-nl-night);
+  --nl-tile-a: var(--vp-palette-ui-foundation-nl-tile-a);
+  --nl-tile-b: #ffe2a8;
+  --nl-tile-c: #d5e8ed;
+  --nl-tile-d: #f9c9bb;
+  --nl-tile-e: #e7d9f1;
+  --festival-paper: var(--vp-color-extra-background-festival-night);
+  --festival-paper-translucent: rgba(16, 63, 67, 0.9411764706);
+  --festival-frost: rgba(32, 88, 90, 0.937254902);
+  --festival-veil: rgba(16, 63, 67, 0);
+  --festival-ink-inverse: var(--vp-color-extra-foreground-festival-night);
+  --festival-shade: #07292e;
+  --festival-gold: var(--vp-color-extra-foreground-festival-night-brand);
+  --festival-jade: var(--nl-jade);
+  --festival-coral-light: var(--nl-coral);
+  --festival-stage-scrim: rgba(3, 29, 39, 0.4);
+  --festival-shell: #062c31;
+  --festival-surround: #072b31;
+  --festival-shadow: 0 8px 32px var(--festival-stage-scrim);
+}
+
+/* Tet 2027 · Dê Lộc: light, character-led campaign visual. */
+.dark [data-festival="2027"][data-tet-family="friendly"],
+[data-festival="2027"][data-tet-family="friendly"] {
+  color-scheme: light;
+  --background: var(--vp-color-extra-background-festival-friendly);
+  --background-muted: var(--vp-color-extra-background-festival-friendly-muted);
+  --foreground: var(--vp-color-extra-foreground-festival-friendly);
+  --foreground-secondary: var(--vp-color-extra-foreground-festival-friendly-secondary);
+  --foreground-tertiary: var(--vp-color-extra-foreground-festival-friendly-tertiary);
+  --secondary: var(--vp-color-extra-background-festival-friendly-secondary-button);
+  --brand: #ffd25a;
+  --brand-foreground: var(--vp-color-extra-foreground-festival-friendly);
+  --foreground-brand: var(--vp-color-extra-foreground-festival-friendly-brand);
+  --brand-secondary: #f8e7ad;
+  --btn-secondary-bg: var(--vp-color-extra-background-festival-friendly-secondary-button);
+  --border: var(--vp-color-extra-border-festival-friendly);
+  --border-border: var(--vp-color-extra-border-festival-friendly);
+  --ring: var(--vp-color-extra-border-festival-friendly-ring);
+  --disabled-bg: var(--vp-color-extra-background-festival-friendly-disabled);
+  --disabled-fg: var(--vp-color-extra-foreground-festival-friendly-disabled);
+  --foreground-success: var(--vp-color-extra-foreground-festival-friendly-success);
+  --success-subtle: #e4efd9;
+  --warning-subtle: #fff1c8;
+  --foreground-warning: var(--vp-color-extra-foreground-festival-friendly-warning);
+  --cf-meadow: #e7efdd;
+  --cf-hero: #fff0c1;
+  --cf-coral: #df765c;
+  --cf-tile-a: #e8f1d9;
+  --cf-tile-b: #fff1cb;
+  --cf-tile-c: #e3f0ed;
+  --cf-tile-d: #f9e6dd;
+  --cf-tile-e: #efe8f4;
+  --cf-shadow: rgba(54, 66, 44, 0.0705882353);
+  --festival-paper: var(--vp-color-extra-background-festival-friendly);
+  --festival-paper-translucent: rgba(255, 253, 248, 0.9607843137);
+  --festival-frost: rgba(255, 255, 255, 0.9411764706);
+  --festival-veil: rgba(255, 253, 248, 0);
+  --festival-ink-inverse: var(--vp-color-extra-foreground-festival-friendly);
+  --festival-shade: #4f5b41;
+  --festival-gold: #ffd25a;
+  --festival-jade: #557d49;
+  --festival-coral-light: var(--cf-coral);
+  --festival-stage-scrim: rgba(54, 66, 44, 0.1254901961);
+  --festival-shell: #e1e5d7;
+  --festival-surround: #eef1e8;
+  --festival-shadow: 0 6px 24px var(--cf-shadow);
+}
+
+/* Tet visual explorations: shared game depth, palettes remain token-only. */
+.dark [data-tet-family="friendly"][data-tet-visual],
+[data-tet-family="friendly"][data-tet-visual] {
+  --op-depth: #b69535;
+  --op-surface: var(--vp-color-extra-background-tet-visual-surface);
+  --op-halo: #fff1b6;
+  --op-path: #e1ead9;
+  --op-island-top: #c9eab7;
+  --op-island-side: #82b885;
+  --op-stage-depth: #c1c7bc;
+  --op-shadow: rgba(71, 81, 59, 0.1215686275);
+}
+.dark [data-tet-family="friendly"][data-tet-visual="kakao"],
+[data-tet-family="friendly"][data-tet-visual="kakao"] {
+  --background: var(--vp-color-extra-background-festival-kakao);
+  --background-muted: var(--vp-color-extra-background-festival-friendly-muted);
+  --secondary: #f3f4ee;
+  --brand: #ffdc5c;
+  --brand-foreground: var(--vp-color-extra-foreground-festival-kakao);
+  --foreground: var(--vp-color-extra-foreground-festival-kakao);
+  --foreground-secondary: var(--vp-color-extra-foreground-festival-kakao-secondary);
+  --foreground-brand: var(--vp-color-extra-foreground-festival-kakao-brand);
+  --cf-hero: var(--vp-color-extra-background-festival-kakao);
+  --festival-surround: #eeeee7;
+  --festival-shell: #dedfd5;
+}
+.dark [data-tet-family="friendly"][data-tet-visual="path"],
+[data-tet-family="friendly"][data-tet-visual="path"] {
+  --background: var(--vp-color-extra-background-festival-path);
+  --background-muted: var(--vp-color-extra-background-festival-friendly-muted);
+  --secondary: #edf3e8;
+  --brand: #88d946;
+  --brand-foreground: var(--vp-color-extra-foreground-festival-path-on-brand);
+  --foreground: var(--vp-color-extra-foreground-festival-path);
+  --foreground-secondary: var(--vp-color-extra-foreground-festival-path-secondary);
+  --foreground-brand: var(--vp-color-extra-foreground-festival-path-brand);
+  --op-depth: #55992f;
+  --op-halo: #e7f5da;
+  --cf-hero: var(--vp-color-extra-background-festival-path);
+  --cf-meadow: #e9f4e0;
+  --cf-tile-a: #d9f0bd;
+  --cf-tile-b: #fff0b3;
+  --cf-tile-c: #d4eeea;
+  --cf-tile-d: #fbd9cd;
+  --cf-tile-e: #e9dcf4;
+  --festival-surround: #edf3e9;
+  --festival-shell: #d3e2c7;
+}
+.dark [data-tet-family="friendly"][data-tet-visual="island"],
+[data-tet-family="friendly"][data-tet-visual="island"] {
+  --background: var(--vp-color-extra-background-festival-island);
+  --background-muted: var(--vp-color-extra-background-festival-island-muted);
+  --secondary: #e9e4f5;
+  --brand: #ffd37b;
+  --brand-foreground: var(--vp-color-extra-foreground-festival-island);
+  --foreground: var(--vp-color-extra-foreground-festival-island);
+  --foreground-secondary: var(--vp-color-extra-foreground-festival-island-secondary);
+  --foreground-brand: var(--vp-color-extra-foreground-festival-island-brand);
+  --cf-hero: var(--vp-color-extra-background-festival-island);
+  --op-depth: #bf9350;
+  --op-halo: #e7ddf6;
+  --op-path: #d6e3ca;
+  --op-shadow: rgba(98, 82, 119, 0.1411764706);
+  --cf-shadow: rgba(98, 82, 119, 0.0901960784);
+  --cf-meadow: #e2eed7;
+  --festival-surround: #e9e5f3;
+  --festival-shell: #d9d0e8;
+}
+
+/* Mobbin reference recreation: KakaoBank 26-week challenge and Duolingo path. */
+.dark [data-tet-family="friendly"][data-tet-visual="kakao"],
+[data-tet-family="friendly"][data-tet-visual="kakao"] {
+  --kr-hero: #c6c2af;
+  --kr-slot: #aeab99;
+  --kr-slot-bottom: #d0cbb9;
+  --kr-panel: var(--vp-color-extra-background-tet-kakao-panel);
+  --kr-blue: #0089bb;
+  --background: var(--vp-color-extra-background-tet-reference);
+  --cf-hero: var(--vp-color-background-contextual-white);
+  --foreground: var(--vp-color-extra-foreground-tet-kakao-reference);
+  --foreground-secondary: var(--vp-color-extra-foreground-tet-kakao-reference-secondary);
+  --secondary: #f4f4f4;
+  --brand: #ffdf00;
+}
+.dark [data-tet-family="friendly"][data-tet-visual="path"],
+[data-tet-family="friendly"][data-tet-visual="path"] {
+  --background: var(--vp-color-extra-background-tet-reference);
+  --cf-hero: var(--vp-color-background-contextual-white);
+  --foreground: var(--vp-color-extra-foreground-tet-path-reference);
+  --foreground-secondary: var(--vp-color-extra-foreground-tet-path-reference-secondary);
+  --brand: #58cc02;
+  --brand-foreground: var(--vp-color-extra-foreground-tet-path-brand);
+  --foreground-brand: var(--vp-color-extra-foreground-tet-path-reference-brand);
+  --op-depth: #58a700;
+  --secondary: #f7f7f7;
+  --border: var(--vp-color-border-primary);
+  --dk-lock: #e5e5e5;
+  --dk-lock-side: #bcbcbc;
+  --dk-lock-icon: var(--vp-color-extra-foreground-tet-path-lock-icon);
+  --dk-blue: #1cb0f6;
+  --dk-orange: #ff9600;
+  --dk-cyan: #00b9de;
+  --dk-pink: #ef83cf;
+  --dk-purple: #c77aff;
+  --dk-ring: var(--vp-color-extra-border-tet-path-ring);
+  --dk-gold: #ffc800;
+  --dk-red: #ff4b4b;
+  --dk-selected: #e0f7ff;
+  --dk-crest: #ffb832;
+  --dk-crest-side: #bc7929;
+}
+
+/* Tet game: a restrained graphic palette, shared by UI and native vector art. */
+.dark [data-tet-prototype="courtyard"], [data-tet-prototype="courtyard"] {
+  --background: var(--vp-color-extra-background-tet-courtyard);
+  --background-muted: var(--vp-color-extra-background-tet-courtyard);
+  --foreground: var(--vp-color-extra-foreground-tet-courtyard);
+  --foreground-secondary: var(--vp-color-extra-foreground-tet-courtyard-secondary);
+  --secondary: #f3f4f0;
+  --tertiary: #e2e5de;
+  --brand: #ffdb42;
+  --brand-foreground: var(--vp-color-extra-foreground-tet-courtyard);
+  --foreground-brand: var(--vp-color-extra-foreground-tet-courtyard-brand);
+  --btn-secondary-bg: var(--vp-color-extra-background-tet-courtyard-secondary-button);
+  --btn-border-width: 0px;
+  --btn-shadow: none;
+  --btn-radius: var(--radius-14);
+  --btn-secondary-radius: var(--radius-14);
+  --ring: var(--vp-color-extra-border-tet-courtyard-ring);
+  --overlay: var(--vp-color-extra-background-tet-courtyard-overlay);
+  --disabled-bg: var(--vp-color-extra-background-tet-courtyard-disabled);
+  --disabled-fg: var(--vp-color-extra-foreground-tet-courtyard-disabled);
+  --ct-surround: #e8ebe5;
+  --ct-white: var(--vp-color-background-contextual-white);
+  --ct-board: #f3f4f0;
+  --ct-board-side: #e1e4db;
+  --ct-tile-shadow: #c7d0bc;
+  --ct-shadow: rgba(36, 41, 39, 0.0705882353);
+  --ct-depth: #d6b12d;
+  --ct-green: #396850;
+  --ct-green-soft: #e5eddb;
+  --ct-yellow: #ffdb42;
+  --ct-tile-a: #e2ebd5;
+  --ct-tile-b: #fff1ba;
+  --ct-tile-c: #dceae6;
+  --ct-tile-d: #fbe0d8;
+  --ct-tile-e: #eee3ec;
+  --ct-art-leaf: #5c9064;
+  --ct-art-leaf-dark: #35604a;
+  --ct-art-red: var(--vp-color-extra-foreground-tet-courtyard-illustration-envelope);
+  --ct-art-red-dark: var(--vp-color-extra-foreground-tet-courtyard-illustration-envelope-depth);
+  --ct-art-pink: var(--vp-color-extra-foreground-tet-courtyard-illustration-blossom);
+  --ct-art-pink-dark: var(--vp-color-extra-foreground-tet-courtyard-illustration-blossom-depth);
+  --ct-art-gold: var(--vp-color-extra-foreground-tet-courtyard-illustration-reward);
+  --ct-art-paper: var(--vp-color-extra-foreground-tet-courtyard-illustration-paper);
+}
+
+[data-tet-prototype="courtyard"] {
+  --ct-home-hero: var(--vp-color-extra-background-tet-courtyard-chapter-card);
+  --ct-home-hero-side: var(--vp-color-extra-background-tet-courtyard-chapter-card-depth);
+  --ct-home-hero-ink: var(--vp-color-extra-foreground-tet-courtyard-home-hero-ink);
+  --ct-home-hero-soft: var(--vp-color-extra-background-tet-courtyard-chapter-card-detail);
+  --ct-home-lilac: var(--vp-color-extra-background-tet-courtyard-chapter-second);
+  --ct-home-mint: var(--vp-color-extra-background-tet-courtyard-chapter-third);
+  --ct-home-peach: var(--vp-color-extra-background-tet-courtyard-chapter-fourth);
+  --ct-home-blue: var(--vp-color-extra-background-tet-courtyard-chapter-fifth);
+}
+
+/* Immersive Tet world: UI, models and light all resolve from these tokens. */
+.dark [data-tet-prototype="courtyard"][data-world="alipay"],
+[data-tet-prototype="courtyard"][data-world="alipay"] {
+  --background: var(--vp-color-extra-background-tet-alipay);
+  --background-muted: var(--vp-color-extra-background-tet-alipay-muted);
+  --foreground: var(--vp-color-extra-foreground-tet-alipay);
+  --foreground-secondary: var(--vp-color-extra-foreground-tet-alipay-secondary);
+  --secondary: var(--vp-color-extra-background-tet-alipay-secondary);
+  --tertiary: var(--vp-color-extra-background-tet-alipay-tertiary);
+  --brand: var(--vp-color-extra-background-tet-alipay-brand);
+  --brand-foreground: var(--vp-color-extra-foreground-tet-alipay-on-brand);
+  --foreground-brand: var(--vp-color-extra-foreground-tet-alipay-brand);
+  --btn-secondary-bg: var(--vp-color-extra-background-tet-alipay-muted);
+  --btn-radius: var(--radius-14);
+  --ct-white: var(--vp-color-extra-background-tet-alipay-muted);
+  --ct-board: var(--vp-color-extra-background-tet-alipay-game-board);
+  --ct-board-side: var(--vp-color-extra-background-tet-alipay-game-board-depth);
+  --ct-tile-shadow: var(--vp-color-extra-background-tet-alipay-game-tile-depth);
+  --ct-depth: var(--vp-color-extra-background-tet-alipay-action-depth);
+  --ct-green: var(--vp-color-extra-foreground-tet-alipay-success);
+  --ct-green-soft: var(--vp-color-extra-background-tet-alipay-success-subtle);
+  --ct-yellow: var(--vp-color-extra-background-tet-alipay-reward);
+  --ct-tile-a: var(--vp-color-extra-background-tet-alipay-game-tile-first);
+  --ct-tile-b: var(--vp-color-extra-background-tet-alipay-game-tile-second);
+  --ct-tile-c: var(--vp-color-extra-background-tet-alipay-game-tile-third);
+  --ct-tile-d: var(--vp-color-extra-background-tet-alipay-game-tile-fourth);
+  --ct-tile-e: var(--vp-color-extra-background-tet-alipay-game-tile-fifth);
+  --aw-cream: var(--vp-color-extra-background-tet-alipay-game-panel);
+  --aw-white: var(--vp-color-extra-foreground-tet-alipay-world-highlight);
+  --aw-red: var(--vp-color-extra-background-tet-alipay-world-notification);
+  --aw-red-dark: var(--vp-color-extra-foreground-tet-alipay-world-gift);
+  --aw-gold: var(--vp-color-extra-background-tet-alipay-world-selected);
+  --aw-gold-deep: var(--vp-color-extra-background-tet-alipay-world-action-gradient-end);
+  --aw-leaf: var(--vp-color-extra-background-tet-alipay-world-completed);
+  --aw-leaf-dark: var(--vp-color-extra-foreground-tet-alipay-world-map);
+  --aw-ink: var(--vp-color-extra-foreground-tet-alipay-ink);
+  --aw-ground: var(--vp-color-extra-background-tet-alipay-world-ground);
+  --aw-sky: var(--vp-color-extra-background-tet-alipay-world-ground);
+  --aw-blue: var(--vp-color-extra-background-tet-alipay-world-blue);
+  --aw-roof: var(--vp-color-extra-background-tet-alipay-world-roof);
+  --aw-stone: var(--vp-color-extra-background-tet-alipay-world-stone);
+  --aw-lilac: var(--vp-color-extra-background-tet-alipay-world-lilac);
+  --aw-panel: var(--vp-color-extra-background-tet-alipay-panel);
+  --aw-panel-soft: var(--vp-color-extra-background-tet-alipay-panel-soft);
+  --aw-shadow: var(--vp-color-extra-background-tet-alipay-world-shadow);
+}
+[data-tet-prototype="courtyard"][data-world="alipay"] {
+  --aw-grass: var(--vp-color-extra-background-tet-alipay-courtyard-grass);
+  --aw-ground: var(--vp-color-extra-background-tet-alipay-courtyard-ground);
+  --aw-sky: var(--vp-color-extra-background-tet-alipay-courtyard-sky);
+  --aw-leaf: var(--vp-color-extra-background-tet-alipay-courtyard-leaf);
+  --aw-roof: var(--vp-color-extra-background-tet-alipay-courtyard-roof);
+}
+[data-tet-prototype="courtyard"][data-world="alipay"] {
+  --ty-sky: var(--vp-color-extra-background-tet-alipay-piggy-sky);
+  --ty-air: var(--vp-color-extra-background-tet-alipay-piggy-air);
+  --ty-panel: var(--vp-color-extra-background-tet-alipay-ty-panel);
+  --ty-edge: var(--vp-color-extra-border-tet-alipay-piggy-panel-edge);
+  --ty-button-edge: var(--vp-color-extra-border-tet-alipay-piggy-button-edge);
+  --ty-dim: var(--vp-color-extra-background-tet-alipay-guided-tile-dim);
+}
+
+:root{--vinclub-cta-bg:color-mix(in srgb,var(--vp-color-extra-background-vinclub-cta-base) 82%,var(--vp-color-extra-background-vinclub-cta-tint));--vinclub-cta-fg:var(--vp-color-extra-foreground-vinclub-cta-label)}
+
+:root{--vinclub-wine-red:var(--vp-color-extra-background-vinclub-wine-accent);--vinclub-primary-gold:var(--vp-color-extra-background-vinclub-gold-accent);--vinclub-deep-ocean:var(--vp-color-extra-background-vinclub-wallet-ocean-accent);--vinclub-key-black:var(--vp-color-extra-background-vinclub-charcoal-surface);}

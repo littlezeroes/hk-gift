@@ -1,0 +1,207 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "tip",
+  "name": "Tip",
+  "tier": "composite",
+  "purpose": "Render the existing click-toggle text tip and outside-click dismissal.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "button",
+      "required": false
+    },
+    {
+      "slot": "span-2",
+      "required": false
+    },
+    {
+      "slot": "span-3",
+      "required": false
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: React.ReactNode."
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "states": [
+    "closed",
+    "open"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "radius-input": "radius-input",
+    "size-product-art-inset": "size-product-art-inset",
+    "size-product-badge-icon": "size-product-badge-icon",
+    "size-product-benefit-gap": "size-product-benefit-gap",
+    "size-product-motion-distance": "size-product-motion-distance",
+    "size-product-small-inset": "size-product-small-inset",
+    "size-product-stroke": "size-product-stroke",
+    "size-product-tip-shadow-blur": "size-product-tip-shadow-blur",
+    "size-product-tip-text": "size-product-tip-text",
+    "size-product-tip-width": "size-product-tip-width",
+    "space-button-press-block": "space-button-press-block",
+    "space-inline-sm": "space-inline-sm",
+    "space-stack-sm": "space-stack-sm",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "type-body-l": "type-body-l"
+  },
+  "spacing": [
+    {
+      "relation": ".vp-product-mb-6px: margin-bottom frame/content or adjacent content",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": ".vp-product-px-var-component-tip-px-10: padding-inline frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".vp-product-py-var-component-tip-py-8: padding-block frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "tip.thay-bang-a204a4",
+      "rule": "Chỉ chứa chữ; không link, không nút, không tiêu đề — cần thế thì dùng khung nổi.",
+      "type": "thay-bang",
+      "related": [
+        "popover"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tip.thay-bang-6b6fb8",
+      "rule": "Không để thông tin quan trọng hay lỗi chỉ trong gợi ý; cần thì dùng dialog hoặc báo tại chỗ.",
+      "type": "thay-bang",
+      "related": [
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/toggletip/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tip.noi-dung-297df6",
+      "rule": "Nội dung gợi ý một–hai câu, nói rõ cụm chữ nó giải thích, không quảng cáo.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/offering-help"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tip.trang-thai-ae7cc3",
+      "rule": "Gợi ý không che cụm chữ của nó hay nội dung người dùng đang cần.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "tip.khi-dung-1895a4",
+      "rule": "Dùng tiết chế; cần nhiều gợi ý tức là câu chữ trên màn cần rõ hơn.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

@@ -1,0 +1,1 @@
+app/(vinclub)/vinclub-home/visual-10/revolut-20/gallery.css:1 4px — khoảng cách từ viền focus tới bản xem trước — không có token semantic cho độ lệch viền focus; token spacing hiện mô tả khoảng cách nội dung và bố cục.

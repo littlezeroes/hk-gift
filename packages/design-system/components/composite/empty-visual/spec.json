@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "empty-visual",
+  "name": "EmptyVisual",
+  "tier": "composite",
+  "purpose": "Display decorative artwork selected by semantic empty-state kind.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ],
+  "props": {
+    "kind": {
+      "type": "enum",
+      "enum": [
+        "search",
+        "bank-unlinked",
+        "bills-empty",
+        "contacts-empty",
+        "history-empty",
+        "contracts-empty",
+        "vouchers-empty",
+        "phones-empty",
+        "products-empty",
+        "packages-empty",
+        "dues-empty",
+        "pending-empty",
+        "events-empty",
+        "tickets-empty",
+        "notifications-empty",
+        "load-error",
+        "link-invalid"
+      ],
+      "description": "Semantic artwork kind used to select the existing image URL."
+    },
+    "size": {
+      "type": "number",
+      "default": 112,
+      "description": "Compatibility artwork bounds; defaults to the shared empty-visual dimension."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes for the image."
+    },
+    "style": {
+      "type": "object",
+      "description": "Compatibility styles excluding the owned artwork dimensions and fit."
+    }
+  },
+  "states": [
+    "default",
+    "custom-size"
+  ],
+  "tokens": {
+    "root.size": "size-surface-empty-visual"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep all existing kind-to-URL mappings, exported numeric default bounds and caller-supplied numeric size compatibility. Artwork is decorative.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

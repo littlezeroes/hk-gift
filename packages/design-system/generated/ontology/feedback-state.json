@@ -1,0 +1,217 @@
+/* GENERATED — do not edit */
+{
+  "id": "feedback-state",
+  "name": "FeedbackState",
+  "tier": "composite",
+  "purpose": "Present block or screen feedback with artwork, copy and an optional action.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "feedback-state.khi-dung-2dd1bc",
+        "rule": "Tìm không ra kết quả thì hiện khối trống với tiêu đề 'Không tìm thấy …' và một dòng gợi ý.",
+        "related": [
+          "search-bar"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "feedback-state.thay-bang-37fad1",
+        "rule": "Lỗi của một ô nhập báo ngay cạnh ô đó, không dùng khối trạng thái.",
+        "related": [
+          "text-field"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "feedback-state.ghep-554e41",
+        "rule": "Tải lỗi thì khối báo lỗi có đúng một nút 'Thử lại'.",
+        "related": [
+          "button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.ghep-4182e9",
+        "rule": "Màn kết quả, giới thiệu hay lỗi toàn màn dùng khối trạng thái lớn; nút đặt ở đáy màn, không nằm trong khối.",
+        "related": [
+          "fixed-bottom",
+          "button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.ghep-06564e",
+        "rule": "Khối trống có tối đa một nút, dành cho việc quan trọng nhất; không có việc gì thì ẩn nút.",
+        "related": [
+          "button",
+          "text-button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.ghep-1c0519",
+        "rule": "Danh sách trống mà người dùng không làm gì được ngay thì chỉ có tiêu đề và mô tả, không có nút.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "feedback-state.noi-dung-a700dc",
+        "rule": "Khối trống chỉ cho người dùng bước tiếp theo, không để họ vào ngõ cụt.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.noi-dung-f93b3f",
+        "rule": "Báo lỗi nói rõ chuyện gì xảy ra và cách xử lý; không mã lỗi, không tiêu đề chung chung kiểu 'Lỗi'.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.noi-dung-cd315e",
+        "rule": "Lời trong khối ngắn, dễ hiểu, lịch sự; không đổ lỗi, không đùa, không làm người dùng thấy mình sai.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "feedback-state.noi-dung-73d277",
+        "rule": "Khối trống giải thích vì sao chưa có nội dung và tính năng giúp được gì.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "feedback-state.task-artwork",
+        "rule": "Use task-specific artwork from the approved Visual System.",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261120-07"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "feedback-state.ghep-06564e"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "feedback-state.ghep-1c0519"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "feedback-state.ghep-4182e9"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "feedback-state.ghep-554e41"
+      },
+      {
+        "relation": "composition",
+        "to": "fixed-bottom",
+        "rule": "feedback-state.ghep-4182e9"
+      },
+      {
+        "relation": "composition",
+        "to": "text-button",
+        "rule": "feedback-state.ghep-06564e"
+      },
+      {
+        "relation": "related-to",
+        "to": "search-bar",
+        "rule": "feedback-state.khi-dung-2dd1bc"
+      },
+      {
+        "relation": "use-instead",
+        "to": "text-field",
+        "rule": "feedback-state.thay-bang-37fad1"
+      }
+    ],
+    "in": []
+  },
+  "tokens": [
+    "color-foreground-secondary",
+    "size-surface-empty-visual",
+    "size-surface-feedback-icon",
+    "size-surface-feedback-illustration",
+    "space-inline-xs",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-sm",
+    "x-feedback-state-block-inset",
+    "x-feedback-state-screen-gap",
+    "x-feedback-state-screen-inset",
+    "x-feedback-state-text-gap",
+    "x-feedback-state-visual-stroke"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

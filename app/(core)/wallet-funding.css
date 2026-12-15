@@ -1,0 +1,57 @@
+@property --wallet-neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* One bright glass surface, with the neon stroke kept inside its silhouette. */
+[data-deposit-glass][data-slot="button"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--vp-color-foreground-primary) !important;
+  isolation: isolate;
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+[data-deposit-glass][data-slot="button"] > span:first-child {
+  inset: 0 !important;
+  background: var(--wallet-deposit-glass-fill) !important;
+  border: 1px solid color-mix(in srgb, var(--wallet-deposit-neon) 45%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 50%, transparent), inset 0 0 5px color-mix(in srgb, var(--wallet-deposit-neon) 12%, transparent) !important;
+}
+[data-deposit-glass][data-slot="button"]::before { content: none !important; }
+[data-deposit-glass][data-slot="button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 !important;
+  border-radius: inherit;
+  padding: var(--vp-space-inline-xs) !important;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(from var(--wallet-neon-angle),
+    transparent 0deg 195deg,
+    color-mix(in srgb, var(--wallet-deposit-neon) 45%, transparent) 230deg,
+    var(--wallet-deposit-neon) 270deg,
+    color-mix(in srgb, var(--wallet-deposit-neon) 70%, var(--vp-color-background-contextual-white)) 310deg,
+    var(--wallet-deposit-neon) 335deg,
+    transparent 360deg) !important;
+  background-size: 100% 100% !important;
+  opacity: 1;
+
+  mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  -webkit-mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  filter: none !important;
+  animation: wallet-funding-orbit 2s linear infinite !important;
+}
+@keyframes wallet-funding-orbit {
+  from { --wallet-neon-angle: 0deg; }
+  to { --wallet-neon-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-deposit-glass][data-slot="button"]::after { animation: none !important; opacity: .7; }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "final-app-native-surface-theme-css-1",
+ "title": "DLS final: app/native-surface-theme.css part 1",
+ "prompt": "DLS packet final-app-native-surface-theme-css-1. In `app/native-surface-theme.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 4 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 5 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 6 [color]: `--vp-color-border-primary: var(--border);`\n- 9 [color]: `[data-search-surface=\"payment\"] { --vp-color-background-surface-secondary: var(--secondary); }`\n- 12 [color]: `--vp-color-background-surface-primary: var(--background);`\n- 13 [color]: `--vp-color-border-primary: var(--border);`\n- 27 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 28 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 31 [color]: `--vp-color-background-surface-primary: var(--background);`\n- 32 [color]: `--vp-color-border-primary: var(--border);`\n- 33 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 34 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 37 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 38 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 39 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 42 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 43 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 46 [color]: `[data-slot=\"service-grid-action\"] { --vp-color-background-surface-secondary: var(--secondary); }`\n- 48 [color]: `--vp-color-background-surface-primary: var(--background);`\n- 49 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 50 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 51 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 54 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 55 [color]: `--vp-color-foreground-danger: var(--foreground-danger);`\n- 59 [color]: `--vp-color-border-primary: var(--border);`\n- 60 [color]: `--vp-color-border-bold-primary: var(--border-bold);`\n- 61 [color]: `--vp-color-border-secondary: var(--border-secondary);`\n- 62 [color]: `--vp-color-background-surface-primary: var(--background);`\n- 63 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 66 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 67 [color]: `--vp-color-component-control-foreground: var(--foreground);`\n- 70 [color]: `--vp-color-component-control-foreground-danger: var(--foreground-danger);`\n- 75 [color]: `--vp-color-foreground-brand-secondary: var(--foreground-brand);`\n- 76 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 78 [color]: `--vp-color-border-focus-ring: var(--ring);`\n- 85 [color]: `--vp-color-background-surface-primary: var(--background);`\n- 87 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 90 [color]: `--vp-color-background-surface-secondary: var(--secondary);`\n- 91 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 92 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-native-surface-theme-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/native-surface-theme.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/native-surface-theme.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/native-surface-theme.css"
+ ]
+}

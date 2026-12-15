@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinclub-vinclub-home-member-card-envelope-envelope-css-1",
+ "title": "DLS final: app/(vinclub)/vinclub-home/member-card-envelope/envelope.css part 1",
+ "prompt": "DLS packet final-app-vinclub-vinclub-home-member-card-envelope-envelope-css-1. In `app/(vinclub)/vinclub-home/member-card-envelope/envelope.css` replace EVERY literal on these lines (26 uses) with DLS tokens:\n- 2 [color]: `.envelope-experience{--background:var(--color-grey-1000);--foreground:var(--color-grey-00);--foreground-secondary:var(--color-grey-400);--secondary:var(--color-`\n- 3 [color]: `.envelope-page{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:var(--background)}`\n- 4 [color]: `.envelope-phone{position:relative;isolation:isolate;display:flex;flex-direction:column;width:393px;max-width:100%;height:100dvh;min-height:600px;max-height:932p`\n- 11 [color]: `.envelope-rig{--paper-base:color-mix(in srgb,var(--vinclub-wine-red) 48%,var(--color-grey-950));--paper-light:color-mix(in srgb,var(--vinclub-wine-red) 54%,var(`\n- 12 [color]: `.envelope-body{position:absolute;inset:0;background:linear-gradient(145deg,var(--paper-deep),var(--paper-base) 65%,var(--paper-light));box-shadow:inset 0 0 0 1p`\n- 13 [color]: `.envelope-body::before,.envelope-flap::after{content:\"\";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:repeating-linear-gr`\n- 16 [color]: `.envelope-card{position:absolute;left:16px;right:16px;top:11px;aspect-ratio:334/210;transform:translateZ(3px);border-radius:4.8% / 7.62%;corner-shape:superellip`\n- 19 [color]: `.envelope-card-highlight{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--color-grey-00) `\n- 22 [color]: `.envelope-flap{position:absolute;backface-visibility:visible;transform-style:preserve-3d;background:linear-gradient(145deg,var(--paper-light),var(--paper-base) `\n- 24 [color]: `.flap-top::before{content:\"\";position:absolute;bottom:0;left:0;right:0;height:16px;background:linear-gradient(transparent,color-mix(in srgb,var(--color-grey-100`\n- 32 [color]: `.envelope-bottom{flex:none;padding:0 var(--vp-space-screen-inset) var(--vp-space-stack-sm)}.envelope-home-indicator{width:139px;height:5px;margin:0 auto;border-`\n- 37 [color]: `.envelope-home-stage{position:fixed;inset:0;z-index:1;background:var(--color-grey-1000);opacity:0;animation:envelope-home-in 1000ms 120ms ease-out both}.envelop`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinclub-vinclub-home-member-card-envelope-envelope-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/vinclub-home/member-card-envelope/envelope.css"
+ ],
+ "uses": 26,
+ "minDrop": 21,
+ "allowedPaths": [
+  "app/(vinclub)/vinclub-home/member-card-envelope/envelope.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/vinclub-home/member-card-envelope/envelope.css"
+ ]
+}

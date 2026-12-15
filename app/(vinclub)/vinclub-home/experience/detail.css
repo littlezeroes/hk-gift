@@ -1,0 +1,86 @@
+/* Chi tiết sự kiện · redesign 2026-11-12 (docs/dls/muasam-ui-rules.md, cùng hệ Hub sáng). Token-only; prefix xd-.
+   Bo góc: thẻ/ảnh đứng riêng 14 · ảnh trong thẻ 8 · corner-shape round. Lề màn 22, chữ trong thẻ 34 (inset 12). */
+
+/* Trang sáng tới đáy: Home tô vk-scroll Key Black → dải tối ở đáy/đầu khi nội dung ngắn. Tab bar đã ẩn ở màn con → bỏ đệm 104 để CTA dính sát đáy. */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xd),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xd) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xd) .vk-scroll { background: var(--background) !important; }
+.vk-phone[data-tab=events] .vk-scroll:has(.xd) { padding-bottom: 0 !important; }
+/* vk-status (10px) nằm trên màn trong vk-scroll → trừ ra để nội dung ngắn không tạo cuộn thừa. */
+.xs-screen.xs-inline:has(.xd) { min-height: calc(100% - 10px); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+/* Nội dung ngắn: phần nội dung giãn để CTA luôn sát đáy như màn dài (không hở 18px). */
+.xs-inline:has(.xd) > .xs-content { flex: 1 0 auto; padding-bottom: 32px; }
+.xs-inline:has(.xd) > .xs-bottom { padding-bottom: 24px; }
+/* CTA đáy kiểu App Store/Tiện ích: nội dung mờ dần dưới thanh đáy thay vì bị cắt ngang. */
+.xs-inline:has(.xd) > .xs-bottom::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; pointer-events: none; background: linear-gradient(to top, var(--background), transparent); }
+
+/* Header dính (back + tim), nền sáng. */
+#vinclub-home .xs-screen > .xd-header, .xs-screen > .xd-header { position: sticky; top: 0; z-index: 6; background: var(--background); }
+.xd-header > div { justify-content: space-between; }
+.xd-header button { min-width: 44px; min-height: 44px; }
+
+.xd { display: flex; flex-direction: column; color: var(--foreground); }
+.xd > .xs-section { padding-inline: 0; }
+.xd .xs-section-head { padding-inline: 22px; }
+.xd .xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+
+/* Hero kiểu App Store: ảnh lớn bo 14 (16:10 để tiêu đề + giá + thông tin chính lên màn đầu), nhãn trạng thái nằm trên ảnh. */
+.xd-hero { position: relative; margin: 4px 22px 0; border-radius: 14px; corner-shape: round; overflow: hidden; background: var(--secondary); }
+.xd-hero .xd-hero-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 0; }
+.xd-hero-badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Điểm nhìn chính: large title 28/34 w700 (thang màn con vòng 3) + giá ngay dưới. */
+.xd-headline { display: flex; flex-direction: column; gap: 4px; margin: 20px 22px 0; }
+.xd-title { margin: 0; padding: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px; text-wrap: pretty; }
+.xd-title:focus { outline: none; }
+.xd-price { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.2px; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.xd-price.is-pending { font-size: 15px; line-height: 20px; font-weight: 400; color: var(--foreground-secondary); }
+
+/* Khối thông tin: InfoRows (ui.tsx) — nhãn trái · giá trị phải, 1 bề mặt --secondary bo 14. */
+.xd .xd-info { margin: 20px 22px 0; }
+.xd-cart .xd-info + .xd-info { margin-top: 12px; }
+.xd .xd-row-action { flex: none; }
+.xd .xs-info-row dd small:has(.xd-row-action) { margin-top: 6px; }
+.xd .xd-row-action > span[aria-hidden="true"] { background: var(--background); }
+.xd .xd-row-action > span:last-child { gap: 4px; }
+.xd .xd-wave-open { font-weight: 600; color: var(--foreground); }
+
+/* Khu vực còn vé: rail thẻ cùng hệ (bề mặt --secondary, bo 14, inset 12). 2 thẻ + nửa thẻ thứ ba ló mép phải (136 = (393−22−24)/2.55),
+   cuối rail chừa 22 để thẻ cuối thẳng lề; thanh chỉ báo cuộn bên dưới. */
+.xd-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; padding: 0 22px; scrollbar-width: none; }
+.xd-rail::-webkit-scrollbar { display: none; }
+.xd-rail::after { content: ""; flex: 0 0 10px; }
+.xd-zone { flex: 0 0 136px; display: flex; flex-direction: column; gap: 14px; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); scroll-snap-align: start; }
+.xd-zone-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
+.xd-zone-head b { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.1px; }
+.xd-zone strong { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Tình trạng vé trung tính như Tiện ích (không màu phụ); "Sắp hết" nhấn bằng độ đậm. */
+.xd-zone em { flex: none; font-style: normal; font-size: 12px; line-height: 16px; color: var(--foreground-secondary); }
+.xd-zone-low em { color: var(--foreground); font-weight: 600; }
+.xd-zone-sold > * { opacity: .45; }
+.xd-rail-track { position: relative; display: block; width: 36px; height: 4px; margin: 12px auto 0; border-radius: 2px; background: var(--secondary); overflow: hidden; }
+.xd-rail-track > i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--foreground); opacity: .4; transition: left .12s linear; }
+.xd-caption { margin: 0; padding: 12px 22px 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); text-wrap: pretty; }
+/* Lỗi một khối: báo ngay trong khối, Thử lại là nút phụ để CTA đáy vẫn là nút chính duy nhất. */
+.xs-screen .xd .xd-zones-error { display: flex; align-items: center; gap: 10px; margin: 0 22px; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); color: var(--foreground); }
+.xd-zones-error > svg { flex: none; color: var(--foreground-secondary); }
+.xd-zones-error > span { flex: 1; min-width: 0; font-size: 15px; line-height: 21px; font-weight: 500; }
+
+/* Về sự kiện */
+.xd-about { display: flex; flex-direction: column; gap: 12px; padding: 0 22px; }
+.xd-about .xd-caption { padding: 0; }
+.xd-description { margin: 0; font-size: 15px; line-height: 22px; color: var(--foreground); text-wrap: pretty; }
+
+/* Lỗi cả màn: FeedbackState giữa vùng còn lại, nền sáng tới đáy. */
+.xs-inline:has(.xd-error) > .xs-content { flex: 1; display: flex; flex-direction: column; }
+.xd-error { flex: 1; justify-content: center; padding: 0 22px 56px; }
+
+/* Toast lỗi nằm ngay trên CTA đáy. */
+.xd-toast { margin-bottom: 12px; }
+.xs-bottom > .xd-toast + button { margin-top: 0; }
+
+/* Giỏ hàng (resume-hold) */
+.xd-cart-event { display: flex; align-items: center; gap: 12px; }
+.xd-cart-event .xd-cart-art { flex: none; width: 56px; height: 56px; border-radius: 8px; corner-shape: round; }
+.xd-cart-event strong { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.2px; }
+.xd-hold { gap: 4px; }

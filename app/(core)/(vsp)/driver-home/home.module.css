@@ -1,0 +1,310 @@
+/* Nút chính: vệt sáng quét chéo qua mặt nút, lặp chậm.
+ * Tham chiếu: 60fps.design/shots/revolut-coachmark-button-highlight-glow-interaction
+ * (light sweep làm mắt bắt nút mà không ồn như viền chạy vòng).
+ * Tắt hẳn khi người dùng bật giảm chuyển động. */
+
+.sheen {
+  position: relative;
+  border-radius: var(--vp-radius-indicator-round);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(from var(--vp-color-background-contextual-white) r g b / 0.28) 48%,
+    rgb(from var(--vp-color-background-contextual-white) r g b / 0.4) 52%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  animation: sheen-sweep 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Glass artwork stays monochrome across brands; shadow follows the silhouette. */
+.reminderArt {
+  filter: grayscale(1) drop-shadow(0 2px 3px color-mix(in srgb, var(--vp-color-background-contextual-black) 16%, transparent));
+}
+.reminderCard {
+  background: var(--vp-color-background-contextual-overlay-evaluated);
+}
+
+/* Local Home elevations: contact shadow + a broad falloff keep glass readable. */
+.floatingMenu,
+.glassBar {
+  --home-shadow-contact: color-mix(in srgb, var(--vp-color-background-contextual-black) 10%, transparent);
+  --home-shadow-ambient: color-mix(in srgb, var(--vp-color-background-contextual-black) 14%, transparent);
+  box-shadow: 0 2px 5px -1px var(--home-shadow-contact),
+    0 8px 20px -5px var(--home-shadow-ambient);
+  border: 0;
+}
+/* Shadows belong to the card silhouettes, never the transparent wrapper. */
+.reminderCard {
+  --reminder-contact: color-mix(in srgb, var(--vp-color-background-contextual-black) 3%, transparent);
+  --reminder-ambient: color-mix(in srgb, var(--vp-color-background-contextual-black) 7%, transparent);
+  box-shadow: 0 1px 3px var(--reminder-contact),
+    0 4px 16px -4px var(--reminder-ambient);
+}
+.reminderLayer[class] {
+  --reminder-layer-opacity: 6%;
+  box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--vp-color-background-contextual-black) var(--reminder-layer-opacity), transparent);
+}
+.reminderLayer[data-reminder-layer="3"] {
+  box-shadow: none;
+}
+:global(.dark) .reminderLayer[class] {
+  --reminder-layer-opacity: 14%;
+}
+:global(.dark) .reminderCard {
+  --reminder-contact: color-mix(in srgb, var(--vp-color-background-contextual-black) 12%, transparent);
+  --reminder-ambient: color-mix(in srgb, var(--vp-color-background-contextual-black) 20%, transparent);
+}
+:global(.dark) .floatingMenu,
+:global(.dark) .glassBar {
+  --home-shadow-contact: color-mix(in srgb, var(--vp-color-background-contextual-black) 28%, transparent);
+  --home-shadow-ambient: color-mix(in srgb, var(--vp-color-background-contextual-black) 36%, transparent);
+}
+
+/* globals.css masks rounded elements to their border box. That also clips every
+ * outer shadow, including on the popover and fixed glass bar. These surfaces
+ * already have native rounded corners; leave their outer paint area unmasked. */
+.floatingMenu[class],
+.reminderCard[class],
+.reminderLayer[class],
+.glassBar[class] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Same geometry and material in both modes; colours come from shared tokens. */
+.homeBackground {
+  --home-glass-background: var(--wallet-glass-background);
+  --btn-secondary-bg: var(--wallet-glass-button-background);
+  background-color: var(--wallet-home-page-background, var(--background));
+  background-image: var(--wallet-canvas-gradient);
+  background-size: var(--wallet-canvas-gradient-size);
+  background-repeat: no-repeat;
+}
+.homeBackground .floatingMenu {
+  --background: var(--vp-color-background-contextual-white);
+  --foreground: var(--vp-color-foreground-black);
+  --foreground-secondary: var(--color-grey-800);
+  background: color-mix(in srgb, var(--vp-color-background-contextual-white) 92%, transparent);
+}
+/* Glass surfaces share their mode-aware material token. */
+.services :global(.bg-background),
+.reminderCard[class],
+.reminderLayer[class] {
+  background: var(--home-glass-background);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+  border: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.services :global(.bg-background) {
+  box-shadow: 0 4px 16px -8px color-mix(in srgb, var(--vp-color-background-contextual-black) 16%, transparent);
+}
+.reminderCard[class],
+.reminderLayer[class] {
+  background: var(--wallet-reminder-glass);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.homeBackground .reminderCard[class][data-reminder-card],
+.homeBackground .reminderLayer[class][data-reminder-layer] {
+  border-radius: var(--app-radius-sheet);
+}
+
+/* Editorial offers have a separate visual hierarchy from utility glass cards. */
+.promoCard[class] {
+  color: var(--foreground);
+  background: var(--vp-color-background-surface-primary);
+  min-height: 244px;
+  padding: var(--vp-space-stack-xl) var(--vp-space-card-padding);
+  border: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+.promoCopy { position: relative; z-index: 1; width: 68%; display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.promoCopy > span:first-child { font-family: var(--vp-type-caption-s-caps-family); font-size: var(--vp-type-caption-s-caps-size); line-height: var(--vp-type-caption-s-caps-line-height); font-weight: var(--vp-type-caption-s-caps-weight); letter-spacing: var(--vp-type-caption-s-caps-letter-spacing); }
+.promoCopy h3 { font-family: var(--vp-type-title-xl-family); font-size: var(--vp-type-title-xl-size); line-height: var(--vp-type-title-xl-line-height); font-weight: var(--vp-type-title-xl-weight); letter-spacing: var(--vp-type-title-xl-letter-spacing); }
+.promoDiscover { display: flex; align-items: center; gap: var(--vp-space-inline-sm); margin-top: var(--vp-space-stack-sm); font-family: var(--vp-type-caption-m-family); font-size: var(--vp-type-caption-m-size); line-height: var(--vp-type-caption-m-line-height); font-weight: var(--vp-type-caption-m-weight); letter-spacing: var(--vp-type-caption-m-letter-spacing); }
+.promoCard > img {
+  right: -16px;
+  bottom: -24px;
+  width: 200px;
+  height: 180px;
+}
+
+/* Hero stays white-on-brand in both modes; the lower content inherits the mode. */
+.hero {
+  --foreground: var(--vp-color-background-contextual-white);
+  --foreground-secondary: color-mix(in srgb, var(--vp-color-background-contextual-white) 80%, transparent);
+  --foreground-tertiary: color-mix(in srgb, var(--vp-color-background-contextual-white) 65%, transparent);
+  --sub-primary: color-mix(in srgb, var(--vp-color-background-contextual-white) 16%, transparent);
+  --btn-secondary-bg: color-mix(in srgb, var(--vp-color-background-contextual-white) 20%, transparent);
+  color: var(--foreground);
+}
+
+/* Secondary actions retain glass; the primary action uses its solid button tokens. */
+.hero [data-slot="button"]:not([data-motion-cta]) {
+  color: var(--foreground);
+  --btn-border-width: 0px;
+  --btn-shadow: 0 2px 6px -1px color-mix(in srgb, var(--vp-color-background-contextual-black) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);
+  --btn-backdrop-blur: 16px;
+}
+.hero [data-slot="button"]:not([data-motion-cta]) > span:first-child {
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+/* Quiet Home keeps the existing reminder, service artwork and glass navigation. */
+.minimal {
+  --quiet-foreground: var(--foreground);
+  --quiet-secondary: var(--foreground-secondary);
+  --quiet-tertiary: var(--foreground-tertiary);
+  background-image: none;
+  background-color: var(--wallet-home-content-surface, var(--background));
+}
+.minimal .hero {
+  --foreground: var(--quiet-foreground);
+  --foreground-secondary: var(--quiet-secondary);
+  --foreground-tertiary: var(--quiet-tertiary);
+  --sub-primary: var(--vp-color-background-surface-secondary);
+  --btn-secondary-bg: var(--wallet-glass-button-background);
+}
+.minimal [data-home-sheet] {
+  background: transparent;
+  margin-top: 0;
+  border-radius: 0;
+}
+.minimal.brandedHero .hero {
+  --foreground: var(--wallet-accent-foreground);
+  --foreground-secondary: color-mix(in srgb, var(--wallet-accent-foreground) 80%, transparent);
+  --foreground-tertiary: color-mix(in srgb, var(--wallet-accent-foreground) 65%, transparent);
+  --sub-primary: color-mix(in srgb, var(--wallet-accent-foreground) 12%, transparent);
+  background: linear-gradient(to bottom, var(--vp-color-foreground-brand-secondary) 280px, transparent 280px);
+}
+.minimal.ambientHero {
+  background-image:
+    radial-gradient(ellipse 90% 320px at 0 40px, color-mix(in srgb, var(--vp-color-foreground-brand-secondary) 18%, transparent), transparent 85%),
+    radial-gradient(ellipse 90% 280px at 100% 120px, color-mix(in srgb, var(--vp-color-foreground-brand-secondary) 11%, transparent), transparent 85%);
+  background-size: 100% 540px;
+}
+.minimal.cashappHero {
+  --cashapp-body-surface: var(--wallet-home-content-surface, var(--vp-color-background-surface-primary));
+  background-color: var(--cashapp-body-surface);
+  background-image: var(--wallet-canvas-gradient);
+  background-size: var(--wallet-canvas-gradient-size);
+  background-repeat: no-repeat;
+}
+.minimal.cashappHero [data-home-sheet] { background: var(--cashapp-body-surface); }
+.cashappHero .promoCard[class] { background: var(--vp-color-background-surface-primary); }
+.minimal.cashappHero .hero {
+  --foreground: var(--vp-color-foreground-white);
+  --foreground-secondary: color-mix(in srgb, var(--vp-color-foreground-white) 75%, transparent);
+  --sub-primary: color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent);
+  background: transparent;
+}
+.cashappHero [data-home-navbar] { height: 74px; }
+.cashappHero .hero section[aria-label="Ví V-Smart"] { padding-top: 0; padding-bottom: 0; }
+
+.hero [data-slot="button"][data-variant="primary"] {
+  color: var(--btn-primary-fg, var(--vp-color-foreground-on-brand));
+  --btn-backdrop-blur: 0px;
+}
+.hero [data-slot="button"][data-variant="primary"] > span:first-child {
+  background: var(--btn-primary-bg, var(--vp-color-background-inverse-strong));
+}
+/* Funding stays translucent; brand colour is confined to its neon perimeter. */
+.homeBackground .hero :global(nav[aria-label="Thao tác ví"]) [data-slot="button"][data-variant="primary"] {
+  color: var(--foreground);
+  background: transparent;
+  box-shadow: none;
+}
+.homeBackground .hero :global(nav[aria-label="Thao tác ví"]) [data-slot="button"][data-variant="primary"] > span:first-child {
+  background: var(--wallet-deposit-glass-fill, var(--vp-color-background-contextual-black));
+  border: 1px solid color-mix(in srgb, var(--wallet-deposit-neon, var(--vp-color-foreground-brand-secondary)) 65%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent), 0 0 6px color-mix(in srgb, var(--wallet-deposit-neon, var(--vp-color-foreground-brand-secondary)) 16%, transparent);
+  backdrop-filter: blur(16px);
+}
+.homeBackground .hero :global(nav[aria-label="Thao tác ví"]) [data-slot="button"][data-motion="glow"]:not(:disabled):not([data-intent="danger"])::after {
+  inset: 0;
+  padding: var(--vp-space-detail-gap);
+  filter: none;
+}
+
+.earningToggle[data-slot="text-button"] { color: var(--foreground); }
+
+/* Keep every header label on the brand colour, as its content changes.
+   The fade follows the measured header instead of a fixed screen percentage. */
+.homeBackground:not(.minimal) {
+  --wallet-hero-effect-height: calc(var(--home-header-height, 400px) + 80px);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--vp-color-background-contextual-black) var(--wallet-canvas-shade, 40%), transparent), transparent 180px),
+    linear-gradient(to bottom, var(--wallet-home-crest) 0px,
+      var(--wallet-home-crest) calc(var(--home-header-height, 400px) - 32px),
+      transparent calc(var(--home-header-height, 400px) + 128px));
+  background-size: 100% 100%;
+}
+.homeBackground:not(.minimal) .hero :global(nav[aria-label="Thao tác ví"]) { margin-top: var(--vp-space-stack-lg); }
+
+/* A 4px rhythm, with progressively larger gaps between functional groups. */
+.earningToggle[data-slot="text-button"] { margin-top: var(--vp-space-stack-xs); }
+
+/* Service and offer content starts in a separate sheet below the reminder. */
+.homeBackground [data-home-sheet],
+.homeBackground.minimal [data-home-sheet] {
+  margin-top: var(--vp-space-section-gap);
+  background: var(--wallet-home-page-background, var(--background));
+  border-radius: var(--app-radius-sheet) var(--app-radius-sheet) 0 0;
+}
+
+/* A restrained brand card, with balance first and two clear footer actions. */
+.balanceCard {
+  --foreground: var(--vp-color-foreground-white);
+  --foreground-secondary: color-mix(in srgb, var(--vp-color-background-contextual-white) 75%, transparent);
+  display: flex;
+  flex-direction: column;
+  min-height: 216px;
+  padding: var(--vp-space-card-padding);
+  color: var(--foreground);
+  background: var(--wallet-identity-card);
+  border-radius: var(--app-radius-sheet);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--wallet-home-accent) 35%, transparent);
+}
+.balanceCard > div:nth-child(2) > span { color: var(--foreground-secondary); }
+.balanceFooter { position: relative; display: flex; align-items: center; gap: var(--vp-space-item-gap); margin-top: auto; padding-top: var(--vp-space-section-gap); }
+.balanceCard .balanceEye[data-slot="button"] { color: var(--foreground); padding: var(--vp-space-inline-xs); }
+.balanceCard .balanceEye[data-slot="button"] > span:first-child { background: transparent; }
+.balanceCard .cardFunding[data-slot="button"] { height: var(--vp-size-touch-target); padding: var(--vp-space-button-padding-md-block) var(--vp-space-card-padding-compact); font-family: var(--vp-type-title-xs-family); font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height); font-weight: var(--vp-type-title-xs-weight); letter-spacing: var(--vp-type-title-xs-letter-spacing); }
+.balanceCard .cardEarning[data-slot="button"] { flex: 1; justify-content: space-between; height: var(--vp-size-touch-target); min-width: 0; padding: 0; color: var(--vp-color-foreground-white); }
+.balanceCard .cardEarning[data-slot="button"] > span:first-child { background: transparent; box-shadow: none; backdrop-filter: none; }
+.balanceCard .cardEarning[data-slot="button"] > span:last-child { width: 100%; justify-content: space-between; gap: var(--vp-space-inline-md); }

@@ -1,0 +1,9 @@
+/* DLS foundation — xuống dòng (user 2026-11-18: "rớt dòng ko dc 1 chữ thế này … cần 1 rule dùng chung").
+ * Không để một chữ đứng một mình ở dòng cuối: kéo thêm đúng một chữ xuống dòng cuối ("…được / khuôn mặt"),
+ * KHÔNG chia đều các dòng (user 2026-11-18: balance "ko dc", "kéo theo 1 chữ khuôn thôi") → text-wrap: pretty cho cả
+ * tiêu đề (heading / title, h1–h6, tiêu đề dialog · sheet · header) lẫn nội dung (body / caption / p / li / label).
+ * Chỉ ảnh hưởng chữ nhiều dòng; một dòng giữ nguyên. Số tiền / chuỗi nowrap không bị đổi. *
+ * Chỉ text-wrap-style (longhand): shorthand `text-wrap` reset text-wrap-mode → đè `truncate`/nowrap (bug 2026-11-19 ghi chú 1 dòng thành 2 dòng).
+ */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"], [class*="typo-heading-"], [class*="typo-title-"]) { text-wrap-style: pretty; }
+:where(p, li, dd, label, figcaption, blockquote, [class*="typo-body-"], [class*="typo-caption-"]) { text-wrap-style: pretty; }

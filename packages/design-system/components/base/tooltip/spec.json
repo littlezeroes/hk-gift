@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "tooltip",
+  "name": "Tooltip",
+  "tier": "base",
+  "purpose": "Explain a focused or hovered trigger without changing the flow.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "provider",
+      "required": false
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "arrow",
+      "required": false
+    }
+  ],
+  "props": {
+    "tone": {
+      "type": "enum",
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "default": "dark",
+      "description": "Selects the dark or light surface."
+    },
+    "sideOffset": {
+      "type": "number",
+      "default": 0,
+      "description": "Offsets live and preview content from its trigger."
+    },
+    "delayDuration": {
+      "type": "number",
+      "default": 0,
+      "description": "Sets the provider delay before opening."
+    },
+    "open": {
+      "type": "boolean",
+      "description": "Controlled Root open state."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Uncontrolled Root initial state."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "dark",
+    "light",
+    "top",
+    "right",
+    "bottom",
+    "left",
+    "read-only-preview"
+  ],
+  "tokens": {
+    "content.radius": "radius-tooltip",
+    "content.padding-inline": "space-tooltip-inline",
+    "content.padding-block": "space-tooltip-block",
+    "content.text": "type-control-caption",
+    "content.fill@dark": "color-component-control-foreground",
+    "content.text-color@dark": "color-component-control-background",
+    "content.fill@light": "color-background-contextual-white",
+    "content.text-color@light": "color-foreground-black",
+    "content.shadow@light": "elevation-sheet",
+    "content.motion": "motion-control-duration",
+    "content.motion@open": "motion-tooltip-easing",
+    "content.gap@open": "space-stack-sm",
+    "content.width@read-only-preview": "size-tooltip-preview-max",
+    "content.padding-inline@read-only-preview": "space-screen-inset",
+    "content.height@read-only-preview": "size-tooltip-preview-top",
+    "content.min-width@read-only-preview": "size-tooltip-preview-right",
+    "content.gap@read-only-preview": "size-tooltip-preview-offset",
+    "arrow.size": "size-tooltip-arrow",
+    "arrow.radius": "radius-tooltip-arrow-base",
+    "arrow.gap": "size-focus-ring",
+    "content.opacity@closed": "x-tooltip-hidden",
+    "content.opacity@open": "x-tooltip-visible",
+    "content.size@open": "x-tooltip-enter-scale"
+  },
+  "spacing": [
+    {
+      "relation": "screen inset ↔ control",
+      "level": 0,
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "stack sm ↔ control",
+      "level": 0,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "tooltip block ↔ control",
+      "level": 0,
+      "token": "space-tooltip-block"
+    },
+    {
+      "relation": "tooltip inline ↔ control",
+      "level": 0,
+      "token": "space-tooltip-inline"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "tooltip.khi-dung-26595e",
+      "rule": "Dùng để nói ngắn nút chỉ có icon làm gì; phần tử đã có chữ thì không cần.",
+      "type": "khi-dung",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tooltip.thay-bang-9f19b8",
+      "rule": "Chỉ chứa chữ; không link, không nút, không tiêu đề — cần thế thì dùng khung nổi.",
+      "type": "thay-bang",
+      "related": [
+        "popover"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tooltip.thay-bang-6d5ae5",
+      "rule": "Không để thông tin quan trọng hay lỗi chỉ trong chú thích nổi; cần thì dùng dialog hoặc báo tại chỗ.",
+      "type": "thay-bang",
+      "related": [
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tooltip.noi-dung-53c014",
+      "rule": "Chữ chú thích ngắn, một–hai từ, nói rõ phần tử làm gì.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tooltip.khi-dung-0f3564",
+      "rule": "Dùng tiết chế; cần nhiều chú thích tức là giao diện, câu chữ cần rõ hơn.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/tooltip.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tooltip.trang-thai-f279cd",
+      "rule": "Chú thích không che phần tử của nó hay nội dung người dùng đang cần.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tooltip/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Provider delay defaults to zero. Radix owns live positioning, dismissal and focus semantics. Inert preview retains its existing clamped positioning and controlled/default-open visibility; light tone stays contextual white/black.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

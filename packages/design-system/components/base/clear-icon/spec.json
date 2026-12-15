@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "clear-icon",
+  "name": "ClearIcon",
+  "tier": "base",
+  "purpose": "Draw the approved solid field-clear glyph.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "glyph",
+      "required": true
+    }
+  ],
+  "props": {
+    "size": {
+      "type": "number",
+      "description": "Legacy numeric glyph dimension override; default uses size-icon-sm."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility class hook."
+    }
+  },
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "root.size": "size-icon-sm"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "The glyph is aria-hidden; its parent owns the accessible clear action and touch target.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

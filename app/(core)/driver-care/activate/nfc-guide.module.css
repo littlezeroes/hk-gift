@@ -1,0 +1,6 @@
+.guide { position: relative; width: 100%; min-height: 0; aspect-ratio: 346 / 253; margin:0; overflow: hidden; border-radius: var(--vp-radius-card-compact); /* user 02/12 "quá cong, 16 thôi" */ /* nền: dùng chung .guide của flow.module.css (Huy 10/12 đồng bộ với hướng dẫn phía trước) */ }
+.movie { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; /* Huy 10/12 "bug có cái cắt ngang": video 1024×848 hẹp hơn card → phủ kín (cắt nhẹ trên/dưới), không còn mép */ mix-blend-mode: multiply; /* nền sáng có sẵn trong video hoà vào nền card */ }
+.playback { position: absolute; z-index: 1; top: var(--vp-space-stack-xs); right: var(--vp-space-inline-xs); color: var(--vp-color-foreground-primary); }
+.staticSteps { text-align: left; padding:var(--vp-space-stack-lg) var(--vp-space-card-padding) var(--vp-space-stack-lg) var(--vp-space-section-group-gap); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); }
+.staticSteps li + li { margin-top:var(--vp-space-stack-sm); }
+@media (prefers-reduced-motion: reduce) { .guide { aspect-ratio: auto; } .movie { position: relative; height: auto; } }

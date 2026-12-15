@@ -1,0 +1,61 @@
+/* Trang chi tiết hạng: nền trắng, thẻ (đã lật) ở đầu trang, đặc quyền bên dưới. Thẻ bay: tier-detail.tsx. */
+.vk-phone .td-root{position:absolute;inset:0;z-index:90;display:grid;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.vk-phone .td-root::-webkit-scrollbar{display:none}
+.vk-phone .td-fade{grid-area:1/1;position:relative;min-height:100%;background:var(--background);color:var(--foreground)}
+.vk-phone .td-head{position:absolute;top:62px;left:12px;z-index:3}
+.vk-phone .td-back{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--foreground)}
+.vk-phone .td-back>span[aria-hidden]{display:none}
+/* Chỗ của thẻ: trùng vị trí .td-fly (top 118 = status 54 + nav 56 + 8) */
+.vk-phone .td-slot{margin:118px 22px 0;aspect-ratio:334/210}
+.vk-phone .td-fly{grid-area:1/1;position:absolute;left:22px;right:22px;top:118px;aspect-ratio:334/210;transform-style:preserve-3d;z-index:2;pointer-events:none}
+.vk-phone .td-fly>.vl-tier-panel{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vk-phone .td-fly>.vl-tier-back{transform:rotateY(180deg)}
+/* Mặt sau: chỉ tiến trình lên hạng */
+.vk-phone .vl-tier-panel.vl-tier-back[data-metal]::after{display:none}
+.vk-phone .vl-tier-back{justify-content:space-between;gap:0}
+.vl-tier-goal{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.vl-tier-goal small{font-size:13px;line-height:18px;font-weight:500;opacity:.72}
+.vl-tier-goal strong{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-back-progress{margin-top:0}
+/* Đặc quyền */
+.vk-phone .td-body{padding:0 22px 120px}
+.vk-phone .td-title{margin:0;padding:24px 0 12px;font-size:20px;line-height:28px;font-weight:650;letter-spacing:-.3px}
+.vk-phone .td-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.vk-phone .td-logo{width:44px;height:44px;flex:none;object-fit:contain}
+.vk-phone .td-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.vk-phone .td-copy strong{font-size:15px;line-height:22px;font-weight:600}
+.vk-phone .td-copy small{font-size:13px;line-height:18px;color:var(--foreground-secondary,color-mix(in srgb,var(--foreground) 60%,transparent))}
+.vk-phone .td-mark{width:24px;height:24px;flex:none;object-fit:contain}
+/* Thẻ gốc ẩn trong lúc trang chi tiết mở */
+.vk-phone .vl-tier-flip[data-away]{visibility:hidden}
+.vk-phone .td-status{position:absolute;top:0;left:0;right:0;z-index:3;pointer-events:none}
+.vk-phone .td-status>.vk-status{position:relative!important;inset:auto!important;background:transparent!important;color:var(--foreground)!important}
+
+/* Keep both faces on the compositor for the uninterrupted flight. */
+.vk-phone .td-fly{will-change:transform;transform-origin:center center}
+.vk-phone .td-fly>.vl-tier-panel{transform:translateZ(.1px);-webkit-font-smoothing:antialiased}
+.vk-phone .td-fly>.vl-tier-back{transform:rotateY(180deg) translateZ(.1px)}
+@media(prefers-reduced-motion:reduce){.vk-phone .td-fly{will-change:auto}}
+
+/* The returning card passes behind this visual copy of its Home sheet. */
+.vk-phone .td-return-sheet{position:absolute;bottom:0;z-index:4;overflow:hidden;pointer-events:none;border-radius:var(--radius-28) var(--radius-28) 0 0;background:var(--background);color:var(--foreground);box-shadow:0 -10px 30px color-mix(in srgb,var(--foreground) 10%,transparent)}
+.vk-phone .td-return-sheet>.vl-tab-surface{margin:0!important;min-height:100%;transform:none!important;animation:none!important;background:var(--background)!important}
+
+
+/* Swipe the cards themselves; adjacent edges make the horizontal rail visible. */
+.vk-phone .td-carousel{position:absolute;top:82px;left:0;right:0;display:flex;gap:12px;padding:36px 22px;overflow-x:auto;scroll-padding-inline:22px;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab;user-select:none}
+.vk-phone .td-carousel:active{cursor:grabbing}
+.vk-phone .td-carousel::-webkit-scrollbar{display:none}
+.vk-phone .td-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.vk-phone .td-slide>.vl-tier-panel{width:100%;margin:0;aspect-ratio:334/210;transform:none}
+.vk-phone .td-carousel img{-webkit-user-drag:none;pointer-events:none}
+.vk-phone .td-pagination{display:flex;align-items:center;justify-content:center;gap:6px;height:20px;margin:8px 22px 0}
+.vk-phone .td-pagination>span{width:5px;height:5px;border-radius:var(--radius-8);background:var(--foreground);opacity:.2;transition:opacity .2s}
+.vk-phone .td-pagination>span[data-active=true]{opacity:1}
+.vk-phone .td-lock-state{margin:0 22px;font-size:12px;line-height:18px;color:var(--foreground-secondary)}
+
+/* The header names the card currently selected in the horizontal rail. */
+.vk-phone .td-head{right:22px;display:flex;align-items:center;gap:8px}
+.vk-phone .td-header-title{margin:0;font-size:20px;line-height:28px;font-weight:600;color:var(--foreground)}
+.vk-phone .td-carousel{outline:none}
+.vk-phone .td-carousel:focus-visible .td-slide{outline:2px solid var(--ring);outline-offset:-2px;border-radius:var(--radius-28)}

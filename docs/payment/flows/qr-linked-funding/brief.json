@@ -1,0 +1,333 @@
+{
+  "flow": "qr-linked-funding",
+  "title": "Thanh toán bằng nguồn tiền liên kết",
+  "owner": "payment:qr",
+  "scope": "Thêm chart trong nhóm QR scan; dùng lại các màn và component hiện tại, không thay UI hoặc cơ chế giao dịch của prototype.",
+  "inputs": {
+    "user": [
+      "2026-11-20: thêm node Figma 40027732:52649 vào QR scan; đọc PRD",
+      "2026-11-20: dùng UI hiện tại"
+    ],
+    "figma": [
+      {
+        "fileKey": "k8O71GbRiiWsL0xG0f1qSh",
+        "node": "40027732:52649",
+        "name": "Thanh toán bằng nguồn tiền liên kết"
+      }
+    ],
+    "prd": [
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_9_VSMARTPAY_PRD_Thanh_toa_n_Que_t_QR_va_nha_n_tie_n_Show_QR_.txt",
+        "sections": [
+          "Kiểm tra chuẩn QR",
+          "Sau khi parse QR thành công, tiếp tục thực hiện bước chuyển tiền như BRD Chuyển tiền"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_PRD_Na_p_Ru_t_tie_n.txt",
+        "sections": [
+          "UC_1.1.5.1",
+          "OTP ngân hàng",
+          "Kết quả nạp tiền"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_7_PRD_Xa_c_thu_c_giao_di_ch_ba_ng_Soft_OTP.txt",
+        "sections": [
+          "US-02",
+          "US-03"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_4_PRD_VSP_GSM_Thanh_toa_n_di_ch_vu_GSM_vo_i_đa_nguo_n_tie_n_V_Smart_Pay.txt",
+        "sections": [
+          "5.2",
+          "5.3(b)"
+        ],
+        "scope": "Chỉ tham khảo phạm vi thanh toán dịch vụ GSM; không mở rộng chính sách MVP bypass sang mọi QR."
+      }
+    ]
+  },
+  "decisions_applied": [
+    "D001",
+    "D005",
+    "D006",
+    "D007"
+  ],
+  "rules": [
+    {
+      "source": "Figma 40027732:52649",
+      "rule": "Giữ nhánh chọn nguồn, bypass / deeplink / SMS OTP và kết quả tách biệt nạp tiền với thanh toán."
+    },
+    {
+      "source": "PRD Soft OTP US-02/US-03",
+      "rule": "Dùng chart xác thực chung; sinh trắc/PIN mở Smart OTP, loại C có Face matching. Không dùng mốc 10 triệu từ Figma cũ."
+    },
+    {
+      "source": "PRD GSM đa nguồn 5.3(b)",
+      "rule": "Hạn mức và phương thức ngân hàng do ngân hàng quyết định. MVP GSM khi vượt ngưỡng bypass trả lỗi; OTP/deeplink được mô tả ở giai đoạn sau MVP. Các nhánh trong chart QR này là nhánh Figma, không phải chứng nhận khả năng API."
+    },
+    {
+      "source": "Figma 40028178:468230 / 40028178:468231",
+      "rule": "Nạp thành công nhưng thanh toán thất bại: tiền đã nạp vẫn ở ví. Chưa rõ kết quả: giữ đang xử lý, không gán thành công và không tạo lại giao dịch."
+    }
+  ],
+  "cases": [
+    {
+      "id": "QD-scan-default",
+      "title": "Quét QR",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-vq-fixed-note",
+      "title": "Xác nhận số tiền và nội dung từ QR",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-scan-permission",
+      "title": "Chưa cấp quyền camera",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-scan-invalid",
+      "title": "Mã QR không hợp lệ",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-scan-offline",
+      "title": "Không có kết nối",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-fixed-wallet",
+      "title": "Ví đủ số dư → ưu tiên số dư ví",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-amount-source-sheet",
+      "title": "Xem tất cả · đổi nguồn thanh toán",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-fixed-auto-bank",
+      "title": "Ví thiếu số dư → chọn ngân hàng khả dụng",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-fixed-insufficient",
+      "title": "Không có nguồn khả dụng → ví thiếu số dư · nút khoá",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-src-states-1",
+      "title": "Nguồn không đủ số dư / chưa hỗ trợ / bảo trì / không khả dụng",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-src-states-2",
+      "title": "Không lấy được số dư · không tự chọn nguồn lỗi",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-topup",
+      "title": "Nạp thêm khi không có nguồn thanh toán khả dụng",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "QD-vq-fido-waiting",
+      "title": "Face ID / PIN mở Smart OTP",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-smart-otp",
+      "title": "Hoàn tất Smart OTP · bỏ qua OTP / app ngân hàng",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-handoff-countdown",
+      "title": "Mở ứng dụng ngân hàng để xác thực nạp tiền",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-empty",
+      "title": "Nhập mã OTP ngân hàng",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-partial",
+      "title": "Đang nhập OTP · đủ mã mới xác thực",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-error-filled",
+      "title": "OTP không đúng · báo lỗi",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-error-cleared",
+      "title": "Xoá mã sai để nhập lại",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-expired",
+      "title": "OTP hết hiệu lực · Gửi lại mã",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-8-digits",
+      "title": "Ngân hàng yêu cầu OTP 8 số",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-8-digits-error",
+      "title": "OTP 8 số không đúng",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-otp-exit-dialog",
+      "title": "Thoát khi chưa hoàn tất nạp tiền",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-code-countdown-sheet",
+      "title": "Mở app ngân hàng để lấy mã",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-code-autofill",
+      "title": "Quay về · mã tự điền · Tiếp tục",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-code-manual-partial",
+      "title": "Nhập mã thủ công",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-code-error-filled",
+      "title": "Mã sai · nhập lại",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "ND-code-guide-webview",
+      "title": "Hướng dẫn lấy mã từ ngân hàng",
+      "source": "Existing deposit UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-nap-tien-success",
+      "title": "Nạp thành công → tiếp tục thanh toán",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-nap-tien-failed",
+      "title": "Nạp thất bại → dừng thanh toán · số dư ví không tăng",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-nap-tien-pending",
+      "title": "Chưa rõ kết quả nạp → chờ xác nhận · chưa thanh toán",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-quet-qr-success",
+      "title": "Nạp và thanh toán thành công",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-detail-quet-qr-success",
+      "title": "Chi tiết giao dịch thanh toán",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-quet-qr-failed",
+      "title": "Nạp thành công, thanh toán thất bại → tiền đã nạp vẫn ở ví",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    },
+    {
+      "id": "DC-result-quet-qr-pending",
+      "title": "Thanh toán đang xử lý → chờ kết quả cuối · không thanh toán lại",
+      "source": "Existing QR/shared UI + Figma flow",
+      "pattern": "existing screen",
+      "status": "reused"
+    }
+  ],
+  "new_patterns": [],
+  "open_questions": [],
+  "validation": {
+    "structural": "PASS: 8 charts, 289 screen nodes, 0 warnings",
+    "live": "Chart and sidebar PASS: 35 screen nodes. Live runtime /flow-preview still times out, so canvas preview readiness is not certified.",
+    "production": "Prototype chart only; existing transaction runtime unchanged.",
+    "previewSync": "PASS",
+    "runtimeBrandVsp": "PASS: 35 screens, runtime + brand",
+    "runtimeBrandGsm": "Full 35-screen run not certified: initial source build failure; subsequent run hit browser target/protocol failure. After build repair, focused browser checks PASS for F11-S03 (bank source), F01-S07 (SMS OTP), F02-S04 (bank handoff), for both vsp and gsm.",
+    "rendererBuildRepair": "packages/design-system/components/ui/earn-benefits.tsx: moved existing use client directive before rankAssets declaration; no visual change."
+  }
+}

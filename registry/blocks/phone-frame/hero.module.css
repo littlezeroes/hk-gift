@@ -1,0 +1,32 @@
+/* Home and payment share one brand-aware paint; modes change tokens only. */
+.screen[data-wallet-background] {
+  background-color: var(--vp-color-background-surface-primary);
+  background-image: var(--wallet-canvas-gradient);
+  background-size: var(--wallet-canvas-gradient-size);
+  background-repeat: no-repeat;
+}
+.effect {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--wallet-hero-effect-height);
+  /* Fade only this decorative layer, so it cannot leave a horizontal cutoff. */
+  -webkit-mask-image: linear-gradient(to bottom, var(--vp-color-foreground-black) 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, var(--vp-color-foreground-black) 45%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shaderLayer { width: 100%; height: 100%; opacity: 0; transition: opacity 800ms ease; }
+.shaderLayer[data-wallet-shader-state="ready"] { opacity: .22; }
+.shaderCanvas { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .shaderLayer { transition: none; }
+}
+:global([data-wallet-customized="true"]) .screen[data-wallet-ui] {
+  --brand:var(--wallet-editor-primary);
+  --primary:var(--wallet-editor-primary);
+  --foreground-brand:var(--wallet-editor-primary);
+  --btn-primary-bg:var(--wallet-editor-primary);
+  --btn-radius:var(--wallet-editor-radius);
+  --wallet-canvas-gradient:linear-gradient(to bottom,color-mix(in srgb,var(--wallet-editor-secondary) var(--wallet-editor-opacity),transparent),var(--vp-color-background-surface-primary) 55%);
+}

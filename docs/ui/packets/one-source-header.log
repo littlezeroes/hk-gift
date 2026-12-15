@@ -1,0 +1,35 @@
+before: routes 30 × brands 2 = 60 captures · failed 0 · page errors 0
+
+=== one-source-header attempt 1/2 · 2026-11-25T03:52:11.366Z · start 1677d0914917c5c4dc3d1f2e8b3d19989ea71e74
+agent output (tail):
+
+Chuỗi kiểm tra đã chạy thành công: **72 bài đạt, 1 bài Chromium bị bỏ qua**; header đạt **13/13** kiểm tra hợp đồng. Các tệp token được sinh ra đã được hoàn nguyên vì nằm ngoài phạm vi được phép sửa; cần chạy `npm run tokens:publish` để tạo lại trước khi dùng.
+
+Chưa đối chiếu ảnh trước/sau, nên chưa xác nhận được giao diện pixel-identical. Chưa commit hoặc push.
+tokens used
+60,151
+Đã hợp nhất header VinClub vào DLS bằng biến thể `vinclub`, chuyển các import và xóa bản sao.
+
+Chuỗi kiểm tra đã chạy thành công: **72 bài đạt, 1 bài Chromium bị bỏ qua**; header đạt **13/13** kiểm tra hợp đồng. Các tệp token được sinh ra đã được hoàn nguyên vì nằm ngoài phạm vi được phép sửa; cần chạy `npm run tokens:publish` để tạo lại trước khi dùng.
+
+Chưa đối chiếu ảnh trước/sau, nên chưa xác nhận được giao diện pixel-identical. Chưa commit hoặc push.
+
+agent exit 0 after 4 min
+gate ds: pass
+gate status: pass
+gate deleted: pass
+gate paths: pass
+gate tsc: FAIL
+gate playbook: pass
+gate routes: FAIL
+--- failed gate ---
+tsc
+app/(vinclub)/vinclub-duo/panel-home/page.tsx(37,21): error TS2741: Property 'onVoucher' is missing in type '{ initialPrompt: string; onClose: () => void; onNavigate: (action: "offers" | "bills" | "trips") => void; }' but required in type '{ onVoucher: (voucher: { id: string; title: string; brand: string; description: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; terms: string; }) => void; savedVouchers?: string[] | undefined; initialPrompt?: string | undefined; onClose: () => void; onNavigate: (acti...'.
+
+--- failed gate ---
+routes
+routes 30 × brands 2 = 60 captures · failed 0 · page errors 0
+CHANGED
+default /transfer/p2p: 20982 px
+
+one-source-header: reverted (one attempt left)

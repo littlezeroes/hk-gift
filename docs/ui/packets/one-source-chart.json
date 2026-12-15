@@ -1,0 +1,26 @@
+{
+ "id": "one-source-chart",
+ "title": "one source: chart",
+ "prompt": "One source for the component `chart` (docs/dls/PLAN-2DAYS.md Phase 2). The DLS implementation is `packages/design-system/components/composite/chart/` (import path `@vsp/design-system/components/composite/chart/chart`).\nOther implementations / forwarding files of the same component:\n- packages/design-system/components/ui/chart.tsx\nDo:\n1. Compare each non-DLS implementation with the DLS one (props, rendered DOM, classes, styles, behaviour). Every difference that screens rely on becomes a declared prop or variant of the DLS component (spec.json first, then its CSS/TSX, tokens only) so the DLS component renders exactly what each copy rendered. Do not change how the DLS component renders for existing callers.\n2. Rewrite every import of those files in app/, apps/, registry/, packages/ to `@vsp/design-system/components/composite/chart/chart` (adjust named imports/props mapping; keep exported names working).\n3. Delete the copies and forwarding files listed above.\n4. Run `npm run tokens:publish && npm run ds:ontology && npm run ds:check` and fix what this change broke.\nThe UI of every screen must stay pixel-identical (the caller compares screenshots before/after).\nYou are expected to MAKE the change in this run, not only analyse it: finish steps 1–4 and leave the working tree modified. If the copies render differently from the DLS component, that is the job — add the needed props/variants to the DLS component so it renders each copy's output, then point the imports at it. Only stop without changes if it is truly impossible, and then write the exact reason (which prop/markup cannot be expressed) as the last line of your answer.",
+ "components": [
+  "chart"
+ ],
+ "allowedPaths": [
+  "packages/design-system/components/composite/chart/",
+  "app/",
+  "apps/",
+  "registry/",
+  "packages/design-system/",
+  "packages/tokens/source/"
+ ],
+ "playbookPages": [
+  "chart"
+ ],
+ "mustDelete": [
+  "packages/design-system/components/ui/chart.tsx"
+ ],
+ "affectedFiles": [
+  "packages/design-system/components/ui/chart.tsx",
+  "packages/design-system/components/composite/chart/chart.tsx"
+ ]
+}

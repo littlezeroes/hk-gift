@@ -1,0 +1,62 @@
+.vs { min-height: 100vh; background: var(--vp-color-component-vinclub-art-direction-canvas); color: var(--vp-color-component-vinclub-art-direction-ink); padding: var(--vp-space-section-group-gap) var(--vp-space-section-break) calc(2 * var(--vp-space-section-break)); font-family: var(--font-inter), system-ui, sans-serif; }
+.vs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--vp-space-section-gap); flex-wrap: wrap; }
+.vs-head h1 { font-size: 28px; line-height: 36px; font-weight: 600; }
+.vs-head p { font-size: 14px; line-height: 20px; color: var(--vp-color-component-vinclub-art-direction-secondary-ink); margin-top: var(--vp-space-stack-xs); }
+.vs-head b { color: var(--vp-color-component-vinclub-art-direction-ruby-accent); font-weight: 600; }
+.vs-actions, .vs-tabs { display: flex; gap: var(--vp-space-inline-md); flex-wrap: wrap; }
+.vs-formula { margin-top: var(--vp-space-section-gap); background: var(--vp-color-component-vinclub-art-direction-charcoal-surface); color: var(--vp-color-component-vinclub-art-direction-ivory-ink); border-radius: var(--vp-radius-card-medium); padding: var(--vp-space-stack-lg) var(--vp-space-card-padding-spacious); display: grid; gap: var(--vp-space-inline-sm); font-size: 13px; line-height: 20px; }
+.vs-formula code { color: var(--vp-color-component-vinclub-brand-champagne-accent); font-size: 14px; }
+.vs-formula span { color: var(--vp-color-component-vinclub-art-direction-charcoal-secondary-ink); }
+.vs-kits { margin-top: var(--vp-space-stack-lg); display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-section-gap); background: var(--vp-color-background-contextual-white); border-radius: var(--vp-radius-card-medium); padding: var(--vp-space-card-padding-spacious); }
+.vs-kits h3 { font-size: 14px; font-weight: 600; margin-bottom: var(--vp-space-stack-sm); }
+.vs-kit { display: grid; gap: var(--vp-space-inline-xs); margin-bottom: var(--vp-space-stack-md); font-size: 12px; font-weight: 500; }
+.vs-kit span { display: flex; justify-content: space-between; }
+.vs-kit button { color: var(--vp-color-component-vinclub-art-direction-ruby-accent); font-size: 12px; }
+.vs-kit textarea { width: 100%; font: 12px/18px ui-monospace, monospace; background: var(--vp-color-component-vinclub-art-direction-canvas); border-radius: var(--vp-radius-input); padding: var(--vp-space-stack-sm) var(--vp-space-surface-block-inset); resize: vertical; outline: none; }
+.vs-kit textarea:focus { box-shadow: inset 0 0 0 1px var(--vp-color-component-vinclub-brand-champagne-accent); }
+.vs-neg { grid-column: 1 / -1; font-size: 12px; color: var(--vp-color-component-vinclub-art-direction-secondary-ink); }
+.vs-tabs { margin: var(--vp-space-section-gap) 0 var(--vp-space-stack-sm); }
+.vs-tabs [aria-pressed="true"] { background: var(--vp-color-component-vinclub-art-direction-charcoal-surface) !important; color: var(--vp-color-component-vinclub-art-direction-ivory-ink) !important; }
+.vs-tabs small { opacity: .6; margin-left: var(--vp-space-inline-xs); }
+.vs-family { margin-top: var(--vp-space-section-gap); background: var(--vp-color-background-contextual-white); border-radius: var(--vp-radius-card-feature); padding: var(--vp-space-section-gap); }
+.vs-fam-head { display: flex; justify-content: space-between; gap: var(--vp-space-section-gap); flex-wrap: wrap; }
+.vs-fam-head h2 { font-size: 20px; line-height: 28px; font-weight: 600; display: flex; gap: var(--vp-space-inline-md); align-items: center; }
+.vs-fam-head em { font-style: normal; font-size: 12px; line-height: 20px; font-weight: 500; padding: 0 var(--vp-space-inline-md); border-radius: var(--vp-radius-chip); background: var(--vp-color-component-vinclub-art-direction-approved-surface); color: var(--vp-color-component-vinclub-art-direction-approved-ink); }
+.vs-fam-head em[data-status="warn"] { background: var(--vp-color-component-vinclub-art-direction-warning-surface); color: var(--vp-color-component-vinclub-art-direction-ruby-accent); }
+.vs-meta { font-size: 13px; color: var(--vp-color-component-vinclub-art-direction-secondary-ink); margin-top: var(--vp-space-detail-gap); }
+.vs-note { font-size: 14px; line-height: 20px; margin-top: var(--vp-space-stack-sm); max-width: 760px; }
+.vs-pickers { display: flex; gap: var(--vp-space-inline-lg); align-items: flex-start; }
+.vs-pickers label { display: grid; gap: var(--vp-space-inline-xs); font-size: 12px; font-weight: 500; color: var(--vp-color-component-vinclub-art-direction-secondary-ink); }
+.vs-pickers select { font-size: 13px; padding: var(--vp-space-detail-stack) var(--vp-space-inline-md); border-radius: var(--vp-radius-control-option); background: var(--vp-color-component-vinclub-art-direction-canvas); color: var(--vp-color-component-vinclub-art-direction-ink); min-width: 200px; }
+.vs-master { margin-top: var(--vp-space-stack-lg); display: flex; flex-wrap: wrap; gap: var(--vp-space-stack-sm) var(--vp-space-inline-lg); align-items: center; background: var(--vp-color-component-vinclub-art-direction-canvas); border-radius: var(--vp-radius-card-compact); padding: var(--vp-space-stack-sm) var(--vp-space-inline-md) var(--vp-space-stack-sm) var(--vp-space-inline-lg); }
+.vs-master pre { flex-basis: 100%; white-space: pre-wrap; font: 12px/18px ui-monospace, monospace; color: var(--vp-color-component-vinclub-art-direction-prompt-ink); padding: var(--vp-space-stack-xs) var(--vp-space-inline-xs) var(--vp-space-stack-sm); }
+.vs-toggle { flex: 1; display: flex; align-items: center; gap: var(--vp-space-inline-md); font-size: 14px; font-weight: 600; text-align: left; min-height: 32px; }
+.vs-toggle small { font-weight: 400; font-size: 12px; color: var(--vp-color-component-vinclub-art-direction-metadata); }
+.vs-toggle svg { transition: transform .2s; transform: rotate(-90deg); flex: none; }
+.vs-toggle[aria-expanded="true"] svg { transform: none; }
+.vs-toggle-sm { flex: none; font-size: 13px; gap: var(--vp-space-inline-xs); padding: 0 var(--vp-space-inline-lg) 0 var(--vp-space-inline-md); border-radius: var(--vp-radius-indicator-round); background: var(--vp-color-component-vinclub-art-direction-canvas); }
+.vs-asset-actions { display: flex; gap: var(--vp-space-inline-sm); margin-top: auto; }
+.vs-asset-prompt { white-space: pre-wrap; font: 11px/16px ui-monospace, monospace; color: var(--vp-color-component-vinclub-art-direction-prompt-ink); background: var(--vp-color-component-vinclub-art-direction-canvas); border-radius: var(--vp-radius-surface-inset); padding: var(--vp-space-stack-sm) var(--vp-space-surface-block-inset); max-height: 260px; overflow: auto; }
+.vs-grid { margin-top: var(--vp-space-stack-lg); display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--vp-space-inline-lg); }
+.vs-grid-background { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.vs-asset { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); font-size: 12px; line-height: 16px; }
+.vs-art { aspect-ratio: 1; background: var(--vp-color-component-vinclub-art-direction-asset-surface); border-radius: var(--vp-radius-card-compact); display: flex; align-items: center; justify-content: center; gap: var(--vp-space-inline-xs); overflow: hidden; padding: var(--vp-space-surface-block-inset); }
+.vs-grid-background .vs-art { aspect-ratio: 3 / 4; padding: 0; }
+.vs-grid-background .vs-art img { width: 100%; height: 100%; object-fit: cover; }
+.vs-art img { max-width: 100%; max-height: 100%; object-fit: contain; min-width: 0; flex: 1; }
+.vs-shader { width: 100%; height: 100%; background: radial-gradient(120% 80% at 70% 10%, var(--vp-color-component-vinclub-art-direction-shader-highlight), var(--vp-color-component-vinclub-art-direction-shader-body) 55%, var(--vp-color-component-vinclub-art-direction-shader-shade)); }
+.vs-asset strong { font-size: 13px; font-weight: 600; margin-top: var(--vp-space-stack-xs); }
+.vs-asset small { color: var(--vp-color-component-vinclub-art-direction-metadata); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-asset p { color: var(--vp-color-component-vinclub-art-direction-asset-description); }
+
+.vs-asset p { margin-bottom: var(--vp-space-stack-xs); }
+@media (max-width: 720px) { .vs { padding: var(--vp-space-stack-xl) var(--vp-space-card-padding) var(--vp-space-section-display-gap); } .vs-kits { grid-template-columns: 1fr; } }
+.vs-themes { margin-top: var(--vp-space-section-gap); display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); }
+.vs-themes button { text-align: left; display: grid; gap: var(--vp-space-detail-gap); padding: var(--vp-space-stack-lg) var(--vp-space-card-padding-spacious); border-radius: var(--vp-radius-card-medium); background: var(--vp-color-background-contextual-white); box-shadow: inset 0 0 0 1px var(--vp-color-component-vinclub-art-direction-theme-edge); }
+.vs-themes button strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+.vs-themes button span { font-size: 13px; line-height: 20px; color: var(--vp-color-component-vinclub-art-direction-secondary-ink); }
+.vs-themes button small { font-size: 12px; color: var(--vp-color-component-vinclub-art-direction-metadata); }
+.vs-themes button[aria-pressed="true"] { background: var(--vp-color-component-vinclub-art-direction-charcoal-surface); color: var(--vp-color-component-vinclub-art-direction-ivory-ink); box-shadow: none; }
+.vs-themes button[aria-pressed="true"] span, .vs-themes button[aria-pressed="true"] small { color: var(--vp-color-component-vinclub-art-direction-charcoal-secondary-ink); }
+.vs-themes button:nth-child(2)[aria-pressed="true"] { background: var(--vp-color-component-vinclub-art-direction-alternate-selected-surface); }
+.vs-themes button:nth-child(2)[aria-pressed="true"] span, .vs-themes button:nth-child(2)[aria-pressed="true"] small { color: var(--vp-color-component-vinclub-art-direction-alternate-selected-ink); }

@@ -1,0 +1,9 @@
+/* SlotPopup slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+[data-slot="slot-popup"] {
+  width: var(--vp-size-surface-dialog-icon);
+  height: auto;
+}
+[data-slot="slot-popup"][data-type="warning"] { color: var(--vp-color-foreground-warning); }
+[data-slot="slot-popup"][data-type="error"] { color: var(--vp-color-foreground-danger); }
+[data-slot="slot-popup"][data-type="info"],
+[data-slot="slot-popup"][data-type="verify"] { color: var(--vp-color-foreground-info); }

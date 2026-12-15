@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-insurance-tnds-payment-tsx-1",
+ "title": "DLS final: app/(core)/(vsp)/insurance/tnds/payment.tsx part 1",
+ "prompt": "DLS packet final-app-core-vsp-insurance-tnds-payment-tsx-1. In `app/(core)/(vsp)/insurance/tnds/payment.tsx` replace EVERY literal on these lines (5 uses) with DLS tokens:\n- 110 [spacing]: `{step === \"pin\" || step === \"pin-locked\" ? <div className=\"absolute inset-0 z-40 flex [&>[data-core-phone]]:!h-full\"><SmartPin locked={step === \"pin-locked\"} on`\n- 113 [spacing]: `{step === \"otp\" && <div data-payment-otp className=\"absolute inset-0 z-[70] flex [&>[data-payment-auth]]:!h-full [&>[data-payment-auth]]:!max-w-none\">`\n- 116 [spacing]: `{step === \"activate\" && <div className=\"absolute inset-0 z-[70] flex [&>[data-core-phone]]:!h-full\"><SmartOtpActivation onBack={onCancel} onDone={scan} /></div>`\n- 179 [spacing]: `<div className=\"absolute inset-0 z-40 flex flex-col bg-[var(--vp-color-background-surface-primary)] overflow-hidden\">`\n- 182 [spacing]: `{detail && <section className=\"absolute inset-0 z-50 flex flex-col bg-[var(--vp-color-background-surface-primary)] overflow-hidden\" aria-label=\"Chi tiết giao dị`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-insurance-tnds-payment-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/insurance/tnds/payment.tsx"
+ ],
+ "uses": 5,
+ "minDrop": 4,
+ "allowedPaths": [
+  "app/(core)/(vsp)/insurance/tnds/payment.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/insurance/tnds/payment.tsx"
+ ]
+}

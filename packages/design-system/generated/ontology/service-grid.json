@@ -1,0 +1,84 @@
+/* GENERATED — do not edit */
+{
+  "id": "service-grid",
+  "name": "ServiceGrid",
+  "tier": "composite",
+  "purpose": "Render the existing host-styled service grid and payment count.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-contextual-black",
+    "color-background-contextual-white",
+    "color-background-surface-secondary",
+    "color-border-warning",
+    "color-foreground-black",
+    "color-foreground-warning",
+    "radius-card-panel",
+    "radius-control-option",
+    "radius-control-round",
+    "radius-input",
+    "size-button-icon-lg",
+    "size-control-lg",
+    "size-control-md",
+    "size-icon-md",
+    "size-icon-sm",
+    "size-touch-target",
+    "space-detail-gap",
+    "space-detail-stack",
+    "space-item-gap-compact",
+    "space-stack-xs",
+    "space-surface-inline-inset",
+    "type-caption-s",
+    "type-control-label",
+    "x-service-grid-bento-dimension-10",
+    "x-service-grid-bento-dimension-112",
+    "x-service-grid-bento-dimension-12",
+    "x-service-grid-bento-dimension-120",
+    "x-service-grid-bento-dimension-14",
+    "x-service-grid-bento-dimension-150",
+    "x-service-grid-bento-dimension-16",
+    "x-service-grid-bento-dimension-18",
+    "x-service-grid-bento-dimension-19",
+    "x-service-grid-bento-dimension-20",
+    "x-service-grid-bento-dimension-22",
+    "x-service-grid-bento-dimension-24",
+    "x-service-grid-bento-dimension-256",
+    "x-service-grid-bento-dimension-26",
+    "x-service-grid-bento-dimension-28",
+    "x-service-grid-bento-dimension-3",
+    "x-service-grid-bento-dimension-30",
+    "x-service-grid-bento-dimension-46",
+    "x-service-grid-bento-dimension-5",
+    "x-service-grid-bento-dimension-72",
+    "x-service-grid-bento-dimension-92",
+    "x-service-grid-bento-dimension-96",
+    "x-service-grid-compact-glyph",
+    "x-service-grid-compact-tile",
+    "x-service-grid-round-label",
+    "x-service-grid-round-width",
+    "x-service-grid-tight-leading"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

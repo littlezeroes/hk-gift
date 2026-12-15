@@ -1,0 +1,201 @@
+/* GENERATED — do not edit */
+{
+  "id": "icon-button",
+  "name": "IconButton",
+  "tier": "base",
+  "purpose": "Trigger an action represented by one icon.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "icon-button.khi-dung-a7bdc7",
+        "rule": "Nút icon dùng icon quen thuộc, nghĩa rõ, nhìn là hiểu không cần chữ.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "icon-button.khi-dung-745ac8",
+        "rule": "Dùng ít nút icon, chỉ cho việc phổ biến, dễ hiểu; không lạm dụng kiểu có nền.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "icon-button.khi-dung-inverse",
+        "rule": "Cặp nút tăng/giảm (vd. Số lượng): nút + là hành động chính, dùng nút tròn nền đen (tone inverse); nút − giữ nút tròn viền.",
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "phải CTA cái + nút đen"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "icon-button.ghep-43eb09",
+        "rule": "Icon thao tác trong một dòng (sao chép, ẩn/hiện, mở rộng, sửa) dùng nút icon cỡ 24.",
+        "related": [
+          "item-list"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "icon-button.truy-cap-50b3ed",
+        "rule": "Nút icon có vùng chạm tối thiểu 44×44, kể cả khi nằm trong component khác.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "icon-button.noi-dung-59d6e8",
+        "rule": "Nút quay lại trên header dùng icon mũi tên quay lại, tên đọc là 'Quay lại'.",
+        "related": [
+          "header"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "item-list",
+        "rule": "icon-button.ghep-43eb09"
+      },
+      {
+        "relation": "related-to",
+        "to": "header",
+        "rule": "icon-button.noi-dung-59d6e8"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "badge",
+        "rule": "badge.ghep-dfefa6"
+      },
+      {
+        "relation": "related-to",
+        "from": "badge",
+        "rule": "badge.khi-dung-16c294"
+      },
+      {
+        "relation": "related-to",
+        "from": "bottom-sheet",
+        "rule": "bottom-sheet.trang-thai-85391b"
+      },
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-58a4c7"
+      },
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-866547"
+      },
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-db273b"
+      },
+      {
+        "relation": "related-to",
+        "from": "header",
+        "rule": "header.khi-dung-f30ea3"
+      },
+      {
+        "relation": "composition",
+        "from": "template-result",
+        "rule": "template-result.ghep-79fcd4"
+      },
+      {
+        "relation": "related-to",
+        "from": "text-field",
+        "rule": "text-field.trang-thai-4223da"
+      },
+      {
+        "relation": "related-to",
+        "from": "toast-bar",
+        "rule": "toast-bar.trang-thai-14612d"
+      },
+      {
+        "relation": "related-to",
+        "from": "tooltip",
+        "rule": "tooltip.khi-dung-26595e"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-inverse",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-disabled-background",
+    "color-disabled-border",
+    "color-disabled-foreground",
+    "color-foreground-info",
+    "color-foreground-primary",
+    "color-foreground-white",
+    "radius-action-panel",
+    "radius-control-round",
+    "size-control-md",
+    "size-focus-ring",
+    "size-icon-button-focus-offset",
+    "size-icon-lg",
+    "size-icon-md",
+    "size-icon-sm",
+    "size-touch-target",
+    "space-icon-button-block",
+    "space-icon-button-circle",
+    "space-icon-button-leading",
+    "space-icon-button-trailing",
+    "x-icon-button-compact-artwork",
+    "x-icon-button-regular-artwork",
+    "x-icon-button-wallet-history-glyph"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

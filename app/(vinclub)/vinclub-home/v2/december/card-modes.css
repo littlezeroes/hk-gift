@@ -1,0 +1,72 @@
+/* Màu thẻ Trang chủ theo chế độ sáng / tối (tách riêng để không bị ghi đè khi sửa flash-sale.css).
+   Dark dùng hex cố định vì .dark đảo thang --color-grey-*. */
+
+/* Light: nền Flash sale xanh nhạt → vàng nhạt, thẻ trắng; thẻ VPoint trắng → xanh nhạt → vàng nhạt */
+.vk-page:not(.dark) .vk-phone .vl-flash-sale{background:linear-gradient(180deg,transparent 62%,#ffffff 100%),linear-gradient(115deg,#f3f8ff 0%,#fefbe1 100%)!important}
+.vk-page:not(.dark) .vk-phone .vl-flash-card{background:#ffffff!important}
+.vk-page:not(.dark) .vk-phone .vl-member-feature>span[aria-hidden]{background:linear-gradient(145deg,#ffffff 0%,#f4f8ff 55%,#fef9d6 100%)!important}
+
+/* Dark: nền graphite ánh xanh → ánh vàng, thẻ xám đậm, chữ trắng */
+.vk-page.dark .vk-phone .vl-flash-sale{background:linear-gradient(180deg,transparent 62%,#080808 100%),linear-gradient(115deg,#141a2b 0%,#1c1710 100%)!important}
+.vk-page.dark .vk-phone .vl-flash-sale::before{background:radial-gradient(circle at 10px 0,var(--home-sheet-bg,#080808) 9px,transparent 9.5px) 0 0/24px 10px repeat-x}
+.vk-page.dark .vk-phone .vl-flash-sale>:not(.vl-flash-banner):not(.vl-flash-rail),.vk-page.dark .vk-phone .vl-flash-banner>div>small,.vk-page.dark .vk-phone .vl-flash-banner h2,.vk-page.dark .vk-phone .vl-flash-banner h2>svg,.vk-page.dark .vk-phone .vl-flash-banner .vl-flash-countdown>span:first-child{color:#ffffff!important}
+.vk-page.dark .vk-phone .vl-flash-card{background:#1c1c1e!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;color:#ffffff}
+.vk-page.dark .vk-phone .vl-flash-store{background:#1c1c1e!important;color:#ffffff}
+.vk-page.dark .vk-phone .vl-flash-countdown b{background:#2a1418!important;color:#ff8a9a!important;box-shadow:inset 0 0 0 1px rgba(255,138,154,.28)!important}
+.vk-page.dark .vk-phone .vl-flash-countdown i{color:#ff8a9a!important}
+.vk-page.dark .vk-phone .vl-member-feature>span[aria-hidden]{background:linear-gradient(145deg,#26262a 0%,#1c1c1e 55%,#2a2216 100%)!important}
+.vk-page.dark .vk-phone .vl-member-feature{color:#ffffff}
+.vk-page.dark .vk-phone .vl-member-feature small{color:rgba(255,255,255,.64)}
+
+/* Thẻ "VPoint là gì?" */
+.vk-phone .vl-vpoint-intro .vl-vpoint-desc{display:block;padding-top:4px;font-style:normal;font-size:12px;line-height:16px;font-weight:500;color:var(--foreground-secondary)}
+.vk-page.dark .vk-phone .vl-vpoint-intro .vl-vpoint-desc{color:rgba(255,255,255,.64)}
+
+/* Thẻ hạng Vàng → vàng champagne (cùng vân anodized, dải màu nhạt hơn) */
+.vk-phone .vl-tier-panel[data-metal]:not([data-metal=member]):not([data-metal=platinum]):not([data-metal=diamond]){background-image:url(/vinclub-assets/tier-anodized/gold-champagne.webp)!important;background-color:#E6D7B8!important}
+/* Thẻ Vàng: vàng kim sáng (gold.webp) — bản deep bị tối, không premium (04/11) */
+.vk-phone .vl-tier-panel[data-metal]:not([data-metal=member]):not([data-metal=platinum]):not([data-metal=diamond]){background-image:url(/vinclub-assets/tier-anodized/gold.webp)!important;background-color:#D9B04A!important;color:#140e04}
+/* Tiến độ lên hạng trên thẻ */
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress{margin-top:auto;display:flex;flex-direction:column;gap:6px;width:100%}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress>span{display:flex;align-items:baseline;justify-content:space-between}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress b{font-size:13px;line-height:18px;font-weight:600}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress em{font-style:normal;font-size:20px;line-height:24px;font-weight:700;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress small{font-size:12px;line-height:16px;font-weight:500;opacity:.72}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress progress{appearance:none;-webkit-appearance:none;width:100%;height:6px;border:0;border-radius:999px;overflow:hidden;background:rgba(20,14,4,.18)}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress progress::-webkit-progress-bar{background:rgba(20,14,4,.18);border-radius:999px}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress progress::-webkit-progress-value{background:#140e04;border-radius:999px}
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-card-progress progress::-moz-progress-bar{background:#140e04;border-radius:999px}
+.vk-phone .vl-tier-panel[data-metal=diamond] .vl-tier-card-progress progress::-webkit-progress-value{background:#ECEDF0}
+.vk-phone .vl-tier-panel[data-metal=diamond] .vl-tier-card-progress progress{background:rgba(236,237,240,.2)}
+
+/* Thẻ hạng: sheet đè nửa dưới; chạm/vuốt xuống → thẻ bay sang trang chi tiết (tier-detail.tsx). */
+.vk-phone .vl-tier-flip{display:grid;perspective:900px}
+/* Cả mặt thẻ là vùng chạm: nút đầu thẻ static, ::after phủ toàn thẻ. */
+.vk-phone .vl-tier-panel .vl-tier-flip-hit,.vk-phone .vl-tier-panel .vl-tier-flip-hit>span{position:static}
+.vk-phone .vl-tier-panel .vl-tier-flip-hit::after{content:"";position:absolute;inset:0;border-radius:inherit}
+/* Tên chủ thẻ ngay dưới hạng (nửa trên, không bị sheet che). */
+.vk-phone .vl-tier-panel[data-metal] .vl-tier-holder{margin:10px 0 0;font-size:13px;line-height:18px;font-weight:600;letter-spacing:1.2px}
+/* Sheet nền trắng quay lại và đè nửa dưới thẻ (thẻ 334:210 trên khung 346px ≈ 218px → đè 108px). Ghi đè nền trong suốt của tier-backgrounds.css. */
+.vk-page .vk-phone[data-tab=home] .vr-stack>.vl-balance-top+.vl-tab-surface{position:relative;z-index:3;margin-top:-108px!important;background:var(--background)!important;border-radius:var(--radius-28) var(--radius-28) 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.10)!important}
+.vk-page .vk-phone[data-tab=home] .vr-stack>.vl-balance-top+.vl-tab-surface>.vr-sheet{background:var(--background)!important}
+/* Bottom bar: trả lại lớp fade 100% → 0% (tier-backgrounds.css:33 đặt transparent khi Home dùng nền shader liền). Theo --background nên đúng cả Sáng/Tối. */
+.vk-page .vk-phone[data-tab=home]:has(.vl-balance-top+.vl-tab-surface) .vk-bar-fade{background:linear-gradient(to top,var(--background) 0%,color-mix(in srgb,var(--background) 70%,transparent) 35%,transparent 100%)!important}
+/* Chip kính theo hạng: nhuộm lại từ chip.png (Vàng = vàng kim, Bạc = bạc, Bạch Kim = bạc ánh xanh, Kim Cương = holo gốc). Bạc giờ cũng có chip. */
+.vk-phone .vl-tier-panel[data-metal=member]::after{content:"";position:absolute;right:22px;top:22px;width:46px;height:30px;border-radius:5px;background:url(/vinclub-assets/tier-anodized/chip-member.png) no-repeat 47% 46%/124.8% 145.8%;pointer-events:none}
+.vk-phone .vl-tier-panel.vl-tier-face[data-metal][data-metal=gold]::after{background-image:url(/vinclub-assets/tier-anodized/chip-gold.png)}
+.vk-phone .vl-tier-panel.vl-tier-face[data-metal][data-metal=platinum]::after{background-image:url(/vinclub-assets/tier-anodized/chip-platinum.png)}
+
+
+/* Member: black anodized material on both faces, original grain retained. */
+.vk-page .vk-phone .vl-tier-panel[data-metal=member]{background-color:var(--brand-vinclub-key-black,var(--color-grey-900))!important;background-image:url(/vinclub-assets/tier-anodized/member.webp)!important;background-blend-mode:multiply;color:var(--color-grey-00)!important}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-name :is(small,strong){color:var(--color-grey-00)!important}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-top .vl-tier-cta{background:color-mix(in srgb,var(--color-grey-00) 12%,transparent);color:var(--color-grey-00)}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-card-progress progress{background:color-mix(in srgb,var(--color-grey-00) 20%,transparent)}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-card-progress progress::-webkit-progress-bar{background:color-mix(in srgb,var(--color-grey-00) 20%,transparent)}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-card-progress progress::-webkit-progress-value{background:var(--color-grey-00)}
+.vk-page .vk-phone .vl-tier-panel[data-metal=member] .vl-tier-card-progress progress::-moz-progress-bar{background:var(--color-grey-00)}
+
+/* Content sheet: approved radius token with the project smooth-corner treatment. */
+.vk-page .vk-phone[data-tab=home] .vr-stack>.vl-balance-top+.vl-tab-surface{border-radius:var(--radius-28) var(--radius-28) 0 0!important;corner-shape:superellipse(1.6);overflow:hidden}
+.vk-page .vk-phone[data-tab=home] .vr-stack>.vl-balance-top+.vl-tab-surface>.vr-sheet{border-radius:inherit}
+

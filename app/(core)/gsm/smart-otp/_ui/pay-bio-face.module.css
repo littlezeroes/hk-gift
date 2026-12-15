@@ -1,0 +1,20 @@
+/* GSM Smart OTP · pay-bio-face — chỗ đặt các ảnh hệ thống iOS xuất từ Figma (không phải component DS).
+   Toạ độ alert là toạ độ Figma trừ lề ảnh (40 trái, 32 trên); x 5 = --vp-size-5; không có token cho 283 / 328 / 380 / 294 / 204 → ghi ds-gaps.md. */
+.stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.fill { position: absolute; inset: 0; }
+/* Sheet DS phía sau có z-index 50: gói trong stacking context riêng để lớp phủ và Alert nằm trên nó. */
+.back { isolation: isolate; }
+.scrim {
+  background: var(--vp-color-background-contextual-overlay-strong);
+  -webkit-backdrop-filter: blur(var(--vp-size-surface-overlay-blur));
+  backdrop-filter: blur(var(--vp-size-surface-overlay-blur));
+}
+.bezel {
+  position: absolute; left: 0; right: 0; margin-inline: auto; top: var(--vp-size-30);
+  width: var(--vp-size-150); height: var(--vp-size-150); max-width: none;
+  border-radius: var(--vp-radius-42);
+  box-shadow: var(--vp-shadow-biometric-prompt);
+}
+.alert1, .alert2 { position: absolute; left: var(--vp-size-5); width: 380px; max-width: none; }
+.alert1 { top: 283px; height: 294px; }
+.alert2 { top: 328px; height: 204px; }

@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VCL prototype registry",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "const": "vcl"
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "folders": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "componentStates": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "caseGroupOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "screenOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flowOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inProgressOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "spaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "sitemapGroups": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "sitemapTree": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "screens": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "title": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "hint": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "screens",
+              "title",
+              "start",
+              "hint"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "flowSteps": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/engineStep"
+            }
+          }
+        },
+        "allDesignReady": {
+          "type": "boolean"
+        },
+        "cloud": {
+          "type": "object",
+          "properties": {
+            "tree": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "spaces": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hiddenFlows": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "catalogOrder": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "tree",
+            "spaces",
+            "hiddenFlows",
+            "catalogOrder"
+          ],
+          "additionalProperties": true
+        },
+        "sourceEntry": {
+          "type": "string"
+        },
+        "spaceDestinations": {
+          "type": "object",
+          "properties": {
+            "dlsCloud": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dlsCloud"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "folders",
+        "componentStates",
+        "caseGroupOrder",
+        "screenOrder",
+        "flowOrder",
+        "inProgressOrder",
+        "modules",
+        "spaces",
+        "sitemapGroups",
+        "sitemapTree",
+        "flows",
+        "flowSteps",
+        "allDesignReady",
+        "cloud",
+        "sourceEntry",
+        "spaceDestinations"
+      ],
+      "additionalProperties": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "name",
+    "engine",
+    "items"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "enum": [
+            "registry:block",
+            "registry:component"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "registryDependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "done-design",
+                "in-progress"
+              ]
+            },
+            "publish": {
+              "type": "boolean"
+            },
+            "figma": {
+              "type": "string"
+            },
+            "prd": {
+              "type": "string"
+            },
+            "engine": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "prefix": {
+                  "type": "string"
+                },
+                "screenId": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": "string"
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "sitemap": {
+                  "type": "boolean"
+                },
+                "figmaFile": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "figmaNode": {
+                  "type": "string"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                },
+                "source": {
+                  "type": "string"
+                },
+                "defaultState": {
+                  "type": "string"
+                },
+                "caseGroups": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/engineCaseGroup"
+                  }
+                },
+                "screens": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/engineScreen"
+                  }
+                },
+                "statuses": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/engineStatus"
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            "engineMissingArrays": {
+              "type": "array",
+              "items": {
+                "const": "diagrams"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "publish",
+            "figma",
+            "engine"
+          ],
+          "additionalProperties": true
+        },
+        "screens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "title",
+                    "url"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "states"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "states": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "states"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "steps"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "diagrams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "title",
+        "registryDependencies",
+        "files",
+        "meta",
+        "screens",
+        "flows",
+        "diagrams"
+      ],
+      "additionalProperties": true
+    },
+    "engineCase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "recovery": {
+          "type": "string"
+        },
+        "setup": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "group",
+        "title",
+        "source",
+        "kind",
+        "recovery",
+        "setup",
+        "steps",
+        "expected"
+      ],
+      "additionalProperties": true
+    },
+    "engineCaseGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/engineCase"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "cases"
+      ],
+      "additionalProperties": true
+    },
+    "engineScreen": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "defaultCase": {
+          "type": "string"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parent": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "module",
+        "title",
+        "entry",
+        "defaultCase",
+        "cases"
+      ],
+      "additionalProperties": true
+    },
+    "engineStatus": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "const": "in-progress"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "additionalProperties": true
+    },
+    "engineStep": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "defaultCase": {
+          "type": "string"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "defaultCase",
+        "cases"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

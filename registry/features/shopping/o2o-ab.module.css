@@ -1,0 +1,106 @@
+/* Đặt chỗ theo bố cục "A → B" của màn số tiền v2 bên ví (Huy 07/12: "dùng lại giao diện A chuyển qua B", ws-nap-rut amount-v2). Chỉ token DLS. */
+.screen { min-height: 100%; display: flex; flex-direction: column; padding-block: var(--vp-space-stack-sm) 0; }
+.ab { margin: var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0; }
+.ab.ab { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding-inline: 0; }
+.ab.ab > div { padding-inline: 0; }
+.ab .dir { width: var(--vp-size-44); left: 0; }
+.partyLogo { width: var(--vp-size-44); height: var(--vp-size-44); flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--vp-radius-round); background: var(--vp-color-background-surface-primary); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+.partyLogo img { width: 100%; height: 100%; object-fit: contain; }
+.amount { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-xs); padding-block: var(--vp-space-stack-xl) var(--vp-space-stack-lg); } /* Huy 07/12 "tất cả trong một màn, thẻ không bị đẩy xuống" */
+.amount :global([data-slot="payment-amount-hero"]) { justify-content: center; }
+.amount :global([data-slot="payment-amount-unit"]) { width: auto; }
+.subline { text-align: center; padding-inline: var(--vp-space-screen-inset); font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-success); }
+.info { padding: 0 var(--vp-space-screen-inset) var(--vp-space-stack-md); }
+.footer { flex: none; display: flex; flex-direction: column; }
+.unit { display: flex; align-items: center; gap: var(--vp-space-inline-md); margin: 0 var(--vp-space-screen-inset) var(--vp-space-stack-md); padding: var(--vp-space-stack-sm); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); border-radius: var(--vp-radius-12); }
+.unitPhoto { width: calc(var(--vp-size-44) * 2); flex: none; border-radius: var(--vp-radius-8); overflow: hidden; }
+.unitText { display: flex; flex-direction: column; gap: var(--vp-space-detail-gap); min-width: 0; }
+/* Huy 07/12 "các border smooth 60%" */
+.unit, .unitPhoto, .unitPhoto img { corner-shape: superellipse(1.6); }
+.partyUnit { border-radius: var(--vp-radius-8); corner-shape: superellipse(1.6); }
+.partyUnit img { object-fit: cover; }
+/* Huy 07/12 thanh bước, ô ước tính vay, đầu sheet máy tính vay */
+.steps { padding: var(--vp-space-stack-xs) var(--vp-space-screen-inset) var(--vp-space-stack-sm); }
+.loan { margin: 0 var(--vp-space-screen-inset) var(--vp-space-stack-md); border-radius: var(--vp-radius-12); corner-shape: superellipse(1.6); background: var(--vp-color-background-surface-secondary); overflow: hidden; }
+.calcHero { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-detail-gap); padding-block: var(--vp-space-stack-sm) var(--vp-space-stack-md); text-align: center; }
+.rankIco { display: inline-flex; align-items: center; justify-content: center; }
+.rankIco :global(.earn-rank-icon) { display: inline-flex; }
+.rankIco img { display: block; object-fit: contain; }
+.loans { margin: 0 var(--vp-space-screen-inset) var(--vp-space-stack-md); }
+.loansHead { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-sm); padding-bottom: var(--vp-space-stack-xs); }
+.loanPick { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); }
+.loanGrid { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.loanGrid > * { width: 100%; }
+.loanCard { display: flex; align-items: center; gap: var(--vp-space-inline-md); width: 100%; text-align: left; }
+.loanText { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.loanPay { display: flex; flex-direction: column; align-items: flex-end; }
+.loanTitle { display: flex; flex-direction: column; }
+.loanBank { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); margin-bottom: var(--vp-space-stack-xs); }
+.steps > * { width: 100%; }
+.signRows { padding: 0 var(--vp-space-screen-inset); }
+.signAgree { margin: var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0; }
+.unitPhoto > img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--vp-color-background-surface-secondary); }
+.screen { background: var(--vp-color-background-surface-primary); }
+.opts { display: flex; flex-direction: column; gap: var(--vp-space-section-gap); padding: 0 var(--vp-space-screen-inset) var(--vp-space-stack-lg); }
+.opt { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.paid { padding: 0 var(--vp-space-screen-inset); }
+.optHead { display: flex; justify-content: space-between; align-items: baseline; }
+.range { width: 100%; accent-color: var(--vp-color-foreground-primary); }
+.paid { padding-bottom: var(--vp-space-stack-md); }
+.plain { display: flex; flex-direction: column; }
+.sliders { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); }
+/* Hành trình mua căn: dòng thời gian chấm + vạch */
+.timeline { list-style: none; margin: 0; padding: var(--vp-space-stack-sm) var(--vp-space-screen-inset) var(--vp-space-stack-lg); display: flex; flex-direction: column; }
+.timeline > li { position: relative; display: flex; gap: var(--vp-space-inline-md); padding-bottom: var(--vp-space-stack-lg); }
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--vp-space-stack-md) / 2 + var(--vp-size-divider-stroke)); top: var(--vp-space-stack-lg); bottom: 0; width: var(--vp-size-divider-stroke); background: var(--vp-color-border-primary); }
+.timeline > li[data-state="done"]:not(:last-child)::before { background: var(--vp-color-foreground-primary); }
+.dot { flex: none; width: calc(var(--vp-space-stack-md) + var(--vp-space-stack-xs)); height: calc(var(--vp-space-stack-md) + var(--vp-space-stack-xs)); margin-top: var(--vp-space-detail-gap); border-radius: var(--vp-radius-full); display: inline-flex; align-items: center; justify-content: center; border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); background: var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-inverse); }
+li[data-state="done"] > .dot { background: var(--vp-color-foreground-primary); border-color: var(--vp-color-foreground-primary); }
+li[data-state="now"] > .dot { border: calc(var(--vp-size-divider-stroke) * 4) solid var(--vp-color-foreground-primary); }
+.tlText { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.agent { display: flex; align-items: center; gap: var(--vp-space-inline-md); margin: var(--vp-space-stack-md) var(--vp-space-screen-inset); padding: var(--vp-space-stack-md); border-radius: var(--vp-radius-12); corner-shape: superellipse(1.6); background: var(--vp-color-background-surface-secondary); }
+/* Huy 07/12 "alignment hình với check": chấm thẳng mép ảnh trong thẻ (lề màn + đệm thẻ + viền) */
+.timeline { padding-inline: calc(var(--vp-space-screen-inset) + var(--vp-space-stack-sm) + var(--vp-size-divider-stroke)); padding-top: var(--vp-space-stack-md); }
+.agent { padding-inline: calc(var(--vp-space-stack-sm) + var(--vp-size-divider-stroke)); }
+/* Mức trả trước gợi ý: 3 SelectBox chia đều dưới slider */
+.downPicks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vp-space-inline-sm, 8px); margin-top: calc(-1 * var(--vp-space-stack-sm, 8px)); }
+.downPicks > * { width: auto; min-width: 0; }
+.downPick { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+/* Thanh tiến độ O2O: đoạn mảnh xanh thông tin, nhãn nhỏ */
+.prog { list-style: none; margin: 0; padding: var(--vp-space-stack-xs) var(--vp-space-screen-inset) var(--vp-space-stack-md); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--vp-space-inline-xs, 4px); }
+.prog > li { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); min-width: 0; }
+.progBar { height: calc(var(--vp-size-divider-stroke) * 3); border-radius: var(--vp-radius-full); background: var(--vp-color-border-primary); }
+.prog > li[data-state="done"] .progBar, .prog > li[data-state="now"] .progBar { background: var(--vp-color-foreground-info); }
+.progLabel { font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); color: var(--vp-color-foreground-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prog > li[data-state="done"] .progLabel { color: var(--vp-color-foreground-secondary); }
+.prog > li[data-state="now"] .progLabel { color: var(--vp-color-foreground-info); font-weight: 600; }
+/* Huy 07/12 "dạng check mà tinh tế": chấm nhỏ + tick, vạch mảnh nối giữa các chấm */
+.prog > li { position: relative; align-items: center; text-align: center; }
+.prog > li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--vp-space-stack-md) / 2 + var(--vp-space-stack-xs) / 2 - var(--vp-size-divider-stroke) / 2); left: calc(50% + var(--vp-space-stack-md)); right: calc(-50% + var(--vp-space-stack-md)); height: var(--vp-size-divider-stroke); background: var(--vp-color-border-primary); }
+.prog > li[data-state="done"]:not(:last-child)::after { background: var(--vp-color-foreground-info); }
+.progDot { width: calc(var(--vp-space-stack-md) + var(--vp-space-stack-xs)); height: calc(var(--vp-space-stack-md) + var(--vp-space-stack-xs)); border-radius: var(--vp-radius-full); display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: calc(var(--vp-size-divider-stroke) * 1.5) solid var(--vp-color-border-primary); background: var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-inverse); }
+.prog > li[data-state="done"] .progDot { background: var(--vp-color-foreground-info); border-color: var(--vp-color-foreground-info); }
+.prog > li[data-state="now"] .progDot { border: calc(var(--vp-size-divider-stroke) * 4) solid var(--vp-color-foreground-info); }
+/* Huy 07/12 "progress bar màu xanh dương": dòng thời gian Xe của tôi / Hành trình mua căn */
+.timeline > li[data-state="done"]:not(:last-child)::before { background: var(--vp-color-foreground-info); }
+li[data-state="done"] > .dot { background: var(--vp-color-foreground-info); border-color: var(--vp-color-foreground-info); }
+li[data-state="now"] > .dot { border-color: var(--vp-color-foreground-info); }
+/* Thanh kéo kính (GlassRange) */
+.grange { position: relative; display: block; height: calc(var(--vp-size-44) * 0.75); --thumb-w: calc(var(--vp-size-44) + var(--vp-space-stack-xs)); --thumb-h: calc(var(--vp-size-44) * 0.6); }
+.grangeTrack { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--vp-size-divider-stroke) * 4); transform: translateY(-50%); border-radius: var(--vp-radius-full); background: var(--vp-color-border-primary); overflow: hidden; }
+.grangeFill { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--vp-color-foreground-info); }
+.grangeThumb { position: absolute; top: 50%; left: calc(var(--p) * (1 - var(--thumb-w) / 100%)); left: calc((100% - var(--thumb-w)) * var(--p) / 100%); width: var(--thumb-w); height: var(--thumb-h); transform: translateY(-50%); border-radius: var(--vp-radius-full); pointer-events: none; }
+.grangeInput { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.grangeThumb { box-shadow: 0 var(--vp-size-divider-stroke) calc(var(--vp-space-stack-xs) * 2) rgb(from var(--vp-color-foreground-primary) r g b / .18), 0 0 0 var(--vp-size-divider-stroke) rgb(from var(--vp-color-foreground-primary) r g b / .06); }
+.grangeGlass { position: absolute; inset: 0; border-radius: inherit; }
+/* Huy 07/12 "glass cần blur hơn": làm mờ thêm ở lớp bọc ngoài (không đè GlassSurface) */
+.grangeThumb { -webkit-backdrop-filter: blur(calc(var(--vp-space-stack-xs) * 2)); backdrop-filter: blur(calc(var(--vp-space-stack-xs) * 2)); }
+/* Huy 07/12 "giảm spacing header và progress bar": thanh bước sát header */
+.screen { padding-block-start: 0; }
+.prog { padding-block-start: 0; }
+/* Huy 07/12 "bị dính icon": chừa khoảng giữa icon hạng và chữ */
+.rankIco { padding-inline-end: var(--vp-space-inline-xs, 4px); }
+.earnRow { display: flex; align-items: center; gap: var(--vp-space-inline-sm); }
+.earnRow .rankIco { flex: none; padding: 0; }

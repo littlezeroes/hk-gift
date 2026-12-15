@@ -1,0 +1,155 @@
+/* ── Dark + Gold modes ─────────────────────────────────────────────
+   .vk-page.dark flips DLS semantic tokens (globals .dark). Many home
+   sections still read the grey primitive ramp directly (grey-00 = white
+   surface, grey-950 = text), so inside content sheets the ramp is
+   mirrored. Gold = same dark base re-tinted warm brown. */
+
+.vk-page.dark .vk-phone[data-tab=home] .vl-tab-surface,
+.vk-page.dark .vk-phone[data-tab=home] .vr-stack > .vr-sheet,
+.vk-page.dark .vk-phone[data-tab=offers] .vo-sheet {
+  --color-grey-00: var(--m-00); --color-grey-25: var(--m-25); --color-grey-50: var(--m-50);
+  --color-grey-100: var(--m-100); --color-grey-150: var(--m-150); --color-grey-200: var(--m-200);
+  --color-grey-300: var(--m-300); --color-grey-400: var(--m-400); --color-grey-500: var(--m-500);
+  --color-grey-600: var(--m-600); --color-grey-700: var(--m-700); --color-grey-750: var(--m-750);
+  --color-grey-800: var(--m-800); --color-grey-850: var(--m-850); --color-grey-900: var(--m-900);
+  --color-grey-950: var(--m-950); --color-grey-1000: var(--m-1000);
+  --home-sheet-bg: var(--background);
+}
+
+/* Mirrored neutral ramp — dark */
+.vk-page.dark {
+  --m-00:#080808; --m-25:#0d0d0d; --m-50:#121212; --m-100:#171717; --m-150:#1c1c1c; --m-200:#262626;
+  --m-300:#343434; --m-400:#8a8a8a; --m-500:#a1a1a1; --m-600:#bdbdbd; --m-700:#d4d4d4; --m-750:#dcdcdc;
+  --m-800:#e5e5e5; --m-850:#eeeeee; --m-900:#f5f5f5; --m-950:#fafafa; --m-1000:#ffffff;
+  --home-sheet-bg: var(--background);
+}
+
+/* Media + logo tiles keep the real ramp (scrims stay dark, logo plates stay white) */
+.vk-page.dark .vt-exp-card, .vk-page.dark .vl-group-card, .vk-page.dark .vo-brand-art,
+.vk-page.dark .vl-flash-art, .vk-page.dark .vo-stub {
+  --color-grey-00:#ffffff; --color-grey-25:#fdfdfd; --color-grey-50:#fafafa; --color-grey-100:#f5f5f5;
+  --color-grey-150:#f3f3f3; --color-grey-200:#e5e5e5; --color-grey-300:#d4d4d4; --color-grey-400:#a1a1a1;
+  --color-grey-500:#737373; --color-grey-600:#525252; --color-grey-700:#404040; --color-grey-750:#343434;
+  --color-grey-800:#262626; --color-grey-850:#1f1f1f; --color-grey-900:#171717; --color-grey-950:#121212;
+  --color-grey-1000:#080808;
+}
+.vk-page.dark .vk-phone .vo-brand-art { background:#ffffff; }
+
+/* ── Gold · nâu (brown) ── */
+.vk-page.dark[data-palette=gold] {
+  --background:#24170d; --foreground:#f6ead7; --card:#302014; --card-foreground:#f6ead7;
+  --popover:#302014; --popover-foreground:#f6ead7; --secondary:#3c2a1b; --secondary-foreground:#f6ead7;
+  --muted:#3c2a1b; --muted-foreground:#a58d6d; --accent:#3c2a1b; --accent-foreground:#f6ead7;
+  --sub-primary:#302014; --foreground-secondary:#c2ab8b; --border:#4a3522; --border-bold:#5a432c;
+  --input:#3c2a1b; --ring:#caa973; --primary:#e9d3a8; --primary-foreground:#24170d;
+  --btn-secondary-bg:rgba(233,211,168,.12); --toast:#3c2a1b; --island:#302014; --search:#302014;
+  --outline-subtle:rgba(233,211,168,.08); --outline-base:rgba(233,211,168,.12); --outline-strong:rgba(233,211,168,.2);
+  --bg:#1c120a; --ink:#f6ead7; --sub:#c2ab8b; --surface:#302014; --wash:#3a2a14; --line:rgba(233,211,168,.12);
+  --home-sheet-bg:#24170d;
+  --color-grey-1000:#1a1009; --color-grey-950:#24170d; --color-grey-900:#302014; --color-grey-850:#36251a;
+  --color-grey-800:#3c2a1b; --color-grey-750:#4a3522; --color-grey-700:#5a432c; --color-grey-600:#6b563c;
+  --color-grey-500:#8f7656; --color-grey-400:#c2ab8b;
+  --m-00:#24170d; --m-25:#28190f; --m-50:#2c1d11; --m-100:#302014; --m-150:#36251a; --m-200:#3c2a1b;
+  --m-300:#4a3522; --m-400:#a58d6d; --m-500:#c2ab8b; --m-600:#d6c3a5; --m-700:#e2d2b6; --m-750:#e8dac1;
+  --m-800:#eee2cc; --m-850:#f2e7d4; --m-900:#f4e9d7; --m-950:#f6ead7; --m-1000:#fbf3e6;
+  background:#1a1009;
+}
+.vk-page.dark[data-palette=gold] .vk-scroll,
+.vk-page.dark[data-palette=gold] .vr-stack { background-color:#1a1009; }
+.vk-page.dark[data-palette=gold] .vk-bar { background:color-mix(in srgb,#36251a 80%,transparent)!important; box-shadow:inset 0 0 0 .5px rgba(233,211,168,.18),0 12px 30px rgba(0,0,0,.5)!important; }
+.vk-page.dark[data-palette=gold] .vk-vinpay-header-backdrop { filter:sepia(.55) saturate(1.25) hue-rotate(-8deg) brightness(1.05); }
+.vk-page.dark[data-palette=gold] .vk-phone .vl-flash-card,
+.vk-page.dark[data-palette=gold] .vk-phone .vl-flash-store { background:var(--card)!important; box-shadow:inset 0 0 0 1px rgba(233,211,168,.1)!important; color:var(--foreground); }
+.vk-page.dark[data-palette=gold] .vk-phone .vl-member-feature > span[aria-hidden] { background:linear-gradient(145deg,#4a3420 0%,#302014 55%,#24170d 100%)!important; }
+.vk-page.dark[data-palette=gold] .vl-flash-sale { background:linear-gradient(180deg,transparent 62%,var(--background) 100%),linear-gradient(115deg,#3a2716,#24170d 70%)!important; }
+.vk-page.dark[data-palette=gold] .vl-flash-sale::before { background:radial-gradient(circle at 10px 0,var(--background) 9px,transparent 9.5px) 0 0/24px 10px repeat-x!important; }
+.vk-page.dark[data-palette=gold] .vo-ticket { background:var(--card); }
+
+/* ── Nâu đen · luxury (tối hơn Vàng nâu: gần đen, ánh nâu, chữ champagne) ── */
+.vk-page.dark[data-palette=luxe] {
+  --background:#0a0806; --foreground:#efe2cb; --card:#12100c; --card-foreground:#efe2cb;
+  --popover:#12100c; --popover-foreground:#efe2cb; --secondary:#1a1611; --secondary-foreground:#efe2cb;
+  --muted:#1a1611; --muted-foreground:#8f7a5e; --accent:#1a1611; --accent-foreground:#efe2cb;
+  --sub-primary:#12100c; --foreground-secondary:#ad977a; --border:#241d16; --border-bold:#30271d;
+  --input:#1a1611; --ring:#caa973; --primary:#d9bf8c; --primary-foreground:#0a0806;
+  --btn-secondary-bg:rgba(217,191,140,.1); --toast:#1a1611; --island:#12100c; --search:#12100c;
+  --outline-subtle:rgba(217,191,140,.06); --outline-base:rgba(217,191,140,.1); --outline-strong:rgba(217,191,140,.18);
+  --bg:#060403; --ink:#efe2cb; --sub:#ad977a; --surface:#12100c; --wash:#141009; --line:rgba(217,191,140,.1);
+  --home-sheet-bg:#0a0806;
+  --color-grey-1000:#040302; --color-grey-950:#0a0806; --color-grey-900:#12100c; --color-grey-850:#16120e;
+  --color-grey-800:#1a1611; --color-grey-750:#241d16; --color-grey-700:#30271d; --color-grey-600:#4a3d2c;
+  --color-grey-500:#7a6347; --color-grey-400:#ad977a;
+  --m-00:#0a0806; --m-25:#0c0a07; --m-50:#0e0b08; --m-100:#12100c; --m-150:#16120e; --m-200:#1a1611;
+  --m-300:#241d16; --m-400:#8f7a5e; --m-500:#ad977a; --m-600:#c6b090; --m-700:#d6c3a3; --m-750:#dccab0;
+  --m-800:#e3d3b9; --m-850:#e8d9c1; --m-900:#ecdec7; --m-950:#efe2cb; --m-1000:#f8efdf;
+  background:#040302;
+}
+.vk-page.dark[data-palette=luxe] .vk-scroll,
+.vk-page.dark[data-palette=luxe] .vr-stack { background-color:#040302; }
+.vk-page.dark[data-palette=luxe] .vk-bar { background:color-mix(in srgb,#16120e 82%,transparent)!important; box-shadow:inset 0 0 0 .5px rgba(217,191,140,.16),0 12px 30px rgba(0,0,0,.6)!important; }
+.vk-page.dark[data-palette=luxe] .vk-vinpay-header-backdrop { filter:sepia(.4) saturate(.9) hue-rotate(-10deg) brightness(.5); }
+.vk-page.dark[data-palette=luxe] .vk-phone .vl-flash-card,
+.vk-page.dark[data-palette=luxe] .vk-phone .vl-flash-store { background:var(--card)!important; box-shadow:inset 0 0 0 1px rgba(217,191,140,.08)!important; color:var(--foreground); }
+.vk-page.dark[data-palette=luxe] .vk-phone .vl-member-feature > span[aria-hidden] { background:linear-gradient(145deg,#1e1810 0%,#12100c 55%,#0a0806 100%)!important; }
+.vk-page.dark[data-palette=luxe] .vl-flash-sale { background:linear-gradient(180deg,transparent 62%,var(--background) 100%),linear-gradient(115deg,#141009,#0a0806 70%)!important; }
+.vk-page.dark[data-palette=luxe] .vl-flash-sale::before { background:radial-gradient(circle at 10px 0,var(--background) 9px,transparent 9.5px) 0 0/24px 10px repeat-x!important; }
+.vk-page.dark[data-palette=luxe] .vo-ticket { background:var(--card); }
+
+/* ── Theme dock: chọn theme ngay ngoài khung máy ── */
+.vk-theme-dock{position:fixed;left:24px;top:24px;z-index:80;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);font:500 13px/18px var(--font-sans,system-ui)}
+.vk-theme-dock button{display:flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 10px;border-radius:12px;color:#3a3633;background:transparent;cursor:pointer}
+.vk-theme-dock button:hover{background:#f3f1ee}
+.vk-theme-dock button[aria-pressed=true]{background:#1a1714;color:#fff}
+.vk-theme-dock i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.vk-theme-dock [data-theme=light] i{background:#fff}
+.vk-theme-dock [data-theme=dark] i{background:#121212}
+.vk-theme-dock [data-theme=gold] i{background:linear-gradient(135deg,#caa973,#302014)}
+.vk-theme-dock [data-theme=luxe] i{background:linear-gradient(135deg,#8a6a3e,#0a0604)}
+@media (max-width:500px){.vk-theme-dock{display:none}}
+
+/* Dark/Luxe: dải mờ dưới bottom bar dùng nền tối, không còn trắng */
+.vk-page.dark .vk-phone:not([data-tab=member]) .vk-bar-fade{background:linear-gradient(to top,var(--background) 0%,color-mix(in srgb,var(--background) 70%,transparent) 35%,transparent 100%)}
+/* Nâu đen: ảnh nền header Trải nghiệm ngả nâu, tối hơn */
+.vk-page.dark[data-palette=luxe] .ve-backdrop { filter:blur(40px) sepia(.85) saturate(.9) hue-rotate(-12deg) brightness(.45)!important; }
+/* Luxe: header Trải nghiệm bỏ quầng xanh/tím, chỉ còn ánh vàng ấm trên nền nâu đen */
+.vk-page.dark[data-palette=luxe] .vk-phone[data-tab=events]:has([data-commerce-hub]) .vo-page{background:radial-gradient(60% 130px at 12% 170px,color-mix(in srgb,var(--primary) 22%,transparent),transparent 100%),radial-gradient(55% 120px at 92% 160px,color-mix(in srgb,var(--ring) 18%,transparent),transparent 100%),var(--bg)}
+/* Icon danh mục (Trải nghiệm) không phải logo: không cần nền trắng */
+.vk-page.dark .vk-phone .vt-cat-art{background:var(--card)}
+/* Ô ảnh voucher VinCare: tông thương hiệu pha nền thẻ thay vì pha trắng */
+.vk-page.dark .vk-phone .vo-stub{background:color-mix(in srgb,var(--brand-tone) 22%,var(--card))}
+.vk-theme-dock p{padding:8px 10px 2px;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#8a837c}
+.vk-theme-dock p+button{margin-top:2px}
+.vk-theme-dock button+p{margin-top:6px;box-shadow:0 -1px 0 #efece8;padding-top:12px}
+.vk-theme-dock [data-tier] i{border-radius:4px;width:18px;height:12px}
+.vk-theme-dock [data-tier="Thành viên"] i,.vk-theme-dock [data-tier="Bạc"] i{background:linear-gradient(135deg,#e4e2df,#a9a7a4)}
+.vk-theme-dock [data-tier="Vàng"] i{background:linear-gradient(135deg,#f3dc95,#b8913f)}
+.vk-theme-dock [data-tier="Bạch Kim"] i{background:linear-gradient(135deg,#f4f6fa,#b9bec5)}
+.vk-theme-dock [data-tier="Kim Cương"] i{background:linear-gradient(135deg,#3a3a3c,#0c0c0d)}
+.vk-theme-dock [data-tier="Nhân viên"] i{background:linear-gradient(135deg,#d9c39a,#5c4630)}
+
+/* ── Cấu hình Home: Người dùng → Hạng → Theme trong một dock ── */
+.vk-config-dock{width:232px;max-height:calc(100vh - 48px);overflow:auto}
+.vk-config-dock button small{margin-left:auto;font-size:11px;line-height:14px;font-weight:400;opacity:.55}
+.vk-config-dock button[aria-pressed=true] small{opacity:.7}
+.vk-impact{display:flex;flex-direction:column;gap:0;margin:4px 0 0;padding:4px 10px}
+.vk-impact div{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.vk-impact dt{font-size:12px;opacity:.55}
+.vk-impact dd{margin:0;font-size:12px;font-weight:600;text-align:right}
+.vk-config-dock button{white-space:nowrap}
+
+/* ── Icon header theo theme chung ── */
+/* Icon header đi theo theme chung như bottom bar: Sáng = đen, Tối = trắng. Không tô vàng. */
+.vk-page{--tier-accent:var(--foreground)}
+
+/* Cấu hình Home: 3 card riêng (Người dùng, Hạng, Theme) xếp dọc bên trái */
+.vk-config-stack{position:fixed;left:0;top:0;z-index:80;display:flex;flex-direction:column;gap:12px;max-height:100vh;overflow:auto;padding:24px}
+.vk-config-stack .vk-config-dock{position:static;max-height:none;overflow:visible}
+@media (max-width:500px){.vk-config-stack{display:none}}
+
+/* Card Trạng thái: công tắc on/off + nút bị khóa khi Chưa đăng ký */
+.vk-config-dock button[role=switch]::after{content:"";flex:none;order:3;width:32px;height:20px;margin-left:8px;border-radius:999px;background:#d9d5d0;box-shadow:inset 0 0 0 2px #d9d5d0;transition:background .2s}
+.vk-config-dock button[role=switch][aria-checked=true]::after{background:#1a1714 radial-gradient(circle 7px at 22px 50%,#fff 6.5px,transparent 7px);box-shadow:none}
+.vk-config-dock button[role=switch][aria-checked=false]::after{background:#d9d5d0 radial-gradient(circle 7px at 10px 50%,#fff 6.5px,transparent 7px)}
+.vk-config-dock button[role=switch] small{margin-left:auto}
+.vk-config-dock button:disabled{opacity:.38;cursor:not-allowed}
+.vk-config-dock button:disabled:hover{background:transparent}

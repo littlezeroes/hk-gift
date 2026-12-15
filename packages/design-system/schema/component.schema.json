@@ -1,0 +1,279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://vsp.local/schema/component.schema.json",
+  "title": "VSP component spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "tier",
+    "purpose",
+    "props",
+    "states",
+    "tokens",
+    "spacing",
+    "rules",
+    "decisions",
+    "a11y"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "enum": [
+        "base",
+        "composite"
+      ]
+    },
+    "figma": {
+      "type": "object",
+      "required": [
+        "file",
+        "node"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "anatomy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "required"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "props": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "boolean",
+              "string",
+              "number",
+              "enum",
+              "object",
+              "array"
+            ]
+          },
+          "default": {},
+          "enum": {
+            "type": "array",
+            "minItems": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "spacing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relation",
+          "level",
+          "token"
+        ],
+        "properties": {
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              "frame"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "const": "<="
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "minItems": 3,
+        "additionalItems": false
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "componentRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "rule", "source"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$" },
+          "rule": { "type": "string", "minLength": 1 },
+          "check": { "type": "string", "minLength": 1 },
+          "type": {
+            "enum": ["khi-dung", "thay-bang", "phan-biet", "ghep", "trang-thai", "truy-cap", "noi-dung"]
+          },
+          "related": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "strength": { "enum": ["manh", "vua", "yeu"] },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["from", "ref"],
+              "properties": {
+                "from": { "type": "string", "minLength": 1 },
+                "ref": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "object",
+            "required": ["type", "ref"],
+            "properties": {
+              "type": { "enum": ["owner", "decision", "figma", "screen", "doc"] },
+              "ref": { "type": "string", "minLength": 1 },
+              "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "quote": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "a11y": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tier": {
+            "const": "composite"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "anatomy"
+        ],
+        "properties": {
+          "anatomy": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

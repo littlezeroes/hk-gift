@@ -1,0 +1,14 @@
+/* user 2026-11-26 "để logo vpoint phía sau" (Lịch sử · VPoint): số điểm + đồng xu VPoint phía sau (cùng ảnh Coin, /vinclub/dls/vpoint.png).
+   Ghép ngoài ItemListItem (DS-LOCK: metadata của component gốc là chuỗi) qua data-slot. */
+.row[data-unit="vpoint"] [data-slot="item-list-metadata"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vp-space-inline-xs);
+}
+.row[data-unit="vpoint"] [data-slot="item-list-metadata"]::after {
+  content: "";
+  flex: none;
+  inline-size: var(--vp-size-icon-sm);
+  block-size: var(--vp-size-icon-sm);
+  background: url("/vinclub/dls/vpoint.png") center / contain no-repeat;
+}

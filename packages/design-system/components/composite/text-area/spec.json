@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "text-area",
+  "name": "TextArea",
+  "tier": "composite",
+  "purpose": "Enter multiline text with optional helper and character count.",
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Caption above the multiline value."
+    },
+    "helpText": {
+      "type": "string",
+      "description": "Supporting copy below the control."
+    },
+    "error": {
+      "type": "string",
+      "description": "Error copy that replaces help text and changes the border."
+    },
+    "value": {
+      "type": "string",
+      "description": "Controlled multiline text."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Receives the new text value."
+    },
+    "maxLength": {
+      "type": "number",
+      "description": "Native character limit and denominator of the counter."
+    },
+    "rows": {
+      "type": "number",
+      "description": "Initial number of visible text rows.",
+      "default": 4
+    },
+    "wrapperClassName": {
+      "type": "string",
+      "description": "Compatibility classes for the field root."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    }
+  },
+  "states": [
+    "default",
+    "focus",
+    "typing",
+    "disabled",
+    "error",
+    "with-count",
+    "placeholder",
+    "easing"
+  ],
+  "tokens": {
+    "container.min-height": "x-text-area-min-height",
+    "container.radius": "radius-field",
+    "container.stroke-width": "x-text-area-stroke",
+    "container.stroke": "color-border-primary",
+    "container.padding-inline": "space-input-inline-inset",
+    "container.padding-block": "space-input-block-inset",
+    "container.motion": "motion-input-control-duration",
+    "container.motion@easing": "motion-control-easing",
+    "container.stroke@disabled": "color-disabled-border",
+    "container.fill@disabled": "color-background-surface-secondary",
+    "container.stroke@focus": "color-border-focus-ring",
+    "container.stroke@error": "color-background-contextual-danger",
+    "label.text": "type-input-helper",
+    "label.text-color": "color-foreground-secondary",
+    "label.text-color@disabled": "color-disabled-foreground",
+    "label.text-color@error": "color-background-contextual-danger",
+    "value.gap": "space-input-label-gap",
+    "value.text": "type-control-label",
+    "input.text": "type-control-label",
+    "input.text-color": "color-foreground-primary",
+    "input.text-color@disabled": "color-disabled-foreground",
+    "input.text-color@placeholder": "color-foreground-placeholder",
+    "input.text@placeholder": "type-input-text",
+    "footer.padding-inline": "space-input-inline-inset",
+    "footer.gap": "space-inline-xs",
+    "footer.stroke-width": "x-text-area-stroke",
+    "help.text": "type-input-helper",
+    "help.text-color": "color-foreground-secondary",
+    "help.text-color@error": "color-background-contextual-danger",
+    "counter.text": "type-input-helper",
+    "counter.text-color": "color-foreground-secondary",
+    "counter.gap": "space-stack-sm"
+  },
+  "spacing": [
+    {
+      "relation": "container edge ↔ content",
+      "level": 3,
+      "token": "space-input-inline-inset"
+    },
+    {
+      "relation": "container top/bottom ↔ content",
+      "level": 3,
+      "token": "space-input-block-inset"
+    },
+    {
+      "relation": "label ↔ value",
+      "level": 1,
+      "token": "space-input-label-gap"
+    },
+    {
+      "relation": "container ↔ footer",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "help ↔ counter",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "text-area.phan-biet-fa6248",
+      "rule": "Nội dung dài, có thể nhiều dòng thì dùng ô nhiều dòng; câu trả lời một dòng dùng ô nhập thường.",
+      "type": "phan-biet",
+      "related": [
+        "text-field"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-views"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/text-input/"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/textarea/"
+        }
+      ]
+    },
+    {
+      "code": "text-area.ghep-82312f",
+      "rule": "Chỉ hiện bộ đếm ký tự khi thật cần giới hạn, và đặt giới hạn cao hơn mức đa số người cần.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/character-count/"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "container",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "input",
+      "required": true
+    },
+    {
+      "slot": "preview-caret",
+      "required": false,
+      "component": "input-caret"
+    },
+    {
+      "slot": "footer",
+      "required": true
+    },
+    {
+      "slot": "help",
+      "required": false
+    },
+    {
+      "slot": "help-spacer",
+      "required": false
+    },
+    {
+      "slot": "counter",
+      "required": false
+    }
+  ]
+}

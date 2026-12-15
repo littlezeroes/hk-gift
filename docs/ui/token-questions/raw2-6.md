@@ -1,0 +1,2 @@
+registry/features/utilities/voucher/_mine.tsx:24 — StateArt image — decorative state artwork uses contain sizing; ImageFrame crops with object-fit cover and adds a surface and fallback label. The helper is currently unused.
+registry/features/utilities/voucher/_shared.tsx:134 — VPoint coin image — small decorative coin artwork; ImageFrame adds a surface and fallback label and crops the image, so it does not fit this inline artwork.

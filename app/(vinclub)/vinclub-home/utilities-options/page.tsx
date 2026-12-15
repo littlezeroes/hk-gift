@@ -1,0 +1,17 @@
+'use client';
+import {useState} from 'react';
+import './options.css';
+const base='/ui-templates/sumeria/vsp?host=vinclub&header=glass&walletLook=whiteglass&homeUI=v15&reminders=0&embedded=1&hostBack=1&hostTab=1&mode=light';
+export default function UtilitiesOptions(){
+ const[picker,setPicker]=useState('cards'),[icons,setIcons]=useState('current'),[width,setWidth]=useState(393),[points,setPoints]=useState(false);
+ const[bills,setBills]=useState('new'),[earn,setEarn]=useState('0');
+ const src=base+'&bills='+bills+'&earn='+earn+'&walletPicker='+picker+'&svcIcons='+icons+(points?'&card=vpoint':'');
+ return <main className="uo"><aside><a href="/home">← Về Home</a><p className="uo-kicker">VINCLUB · TIỆN ÍCH</p><h1>Chạm để thử<br/>từng phương án.</h1><p>Hai tài khoản tiền giữ nền đen. VPoint giữ vật liệu thẻ hạng.</p>
+ <fieldset><legend>1. Khi bấm vào ví</legend>{[['cards','Ba thẻ lớn','Giữ hình ảnh thẻ và hiệu ứng chọn thẻ.'],['compact','Ba thẻ gọn','Thấy đủ ba số dư trên màn thấp; ít khoảng trống.']].map(([id,title,sub])=><label key={id}><input type="radio" name="picker" checked={picker===id} onChange={()=>setPicker(id)}/><span><b>{title}</b><small>{sub}</small></span></label>)}</fieldset>
+ <fieldset><legend>2. Icon dịch vụ</legend>{[['current','Vật thể 3D hiện tại','Nhiều chi tiết, phù hợp nhìn ở kích thước lớn.'],['outline','Nét đơn sắc','Nhìn nhanh, đồng nhất với icon thao tác.'],['duotone','Nét đen · nền vàng nhạt','Có điểm neo thị giác, ít chi tiết hơn 3D.']].map(([id,title,sub])=><label key={id}><input type="radio" name="icons" checked={icons===id} onChange={()=>setIcons(id)}/><span><b>{title}</b><small>{sub}</small></span></label>)}</fieldset>
+ <fieldset><legend>3. Kiểm tra VPoint</legend><label><input type="checkbox" checked={points} onChange={e=>setPoints(e.target.checked)}/><span>Mở với thẻ VPoint ở trước</span></label><p>Lời nhắc “VPoint dùng để thanh toán” hiện ngay khi chưa chọn thẻ. Bấm “Cách dùng” để xem hướng dẫn và điều kiện chấp nhận.</p></fieldset>
+ <fieldset><legend>4. Hóa đơn</legend><select aria-label="Trạng thái hóa đơn" value={bills} onChange={e=>setBills(e.target.value)}><option value="new">Chưa có hóa đơn</option><option value="saved">Đã có hóa đơn</option><option value="due">Đến hạn hôm nay</option><option value="overdue">Quá hạn</option><option value="paid">Đã thanh toán hết</option></select></fieldset>
+ <fieldset><legend>5. Sinh lời</legend><select aria-label="Trạng thái Sinh lời" value={earn} onChange={e=>setEarn(e.target.value)}><option value="0">Chưa bật</option><option value="empty">Đã bật · Chưa có tiền</option><option value="1">Đang sinh lời</option></select></fieldset>
+ <label className="uo-width">Cỡ màn <select value={width} onChange={e=>setWidth(Number(e.target.value))}><option value={375}>375 × 667</option><option value={393}>393 × 852</option><option value={430}>430 × 932</option><option value={440}>440 × 956</option></select></label><a className="uo-open" href={src} target="_blank" rel="noreferrer">Mở riêng phương án ↗</a><p className="uo-note">Đề xuất: ba thẻ gọn + icon nét đen trên nền vàng nhạt. Đây là phương án để thử; chưa có kết quả kiểm thử với khách hàng.</p></aside>
+ <section className="uo-preview" aria-label="Bản xem thử tương tác"><iframe key={src} title="Tiện ích VinClub · thử phương án" src={src} style={{width,maxWidth:'100%',height:width===375?667:width===393?852:width===430?932:956}}/><p>Bấm vào ví để mở thẻ. Thử “Cách dùng” để xem hướng dẫn thanh toán VPoint.</p></section></main>
+}

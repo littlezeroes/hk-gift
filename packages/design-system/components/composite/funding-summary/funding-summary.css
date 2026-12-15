@@ -1,0 +1,58 @@
+[data-slot="funding-summary-balance"], [data-slot="funding-summary-yield"] { display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-stack-sm); }
+[data-slot="funding-summary-balance"], [data-slot="funding-summary-label"] {
+  font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family);
+  letter-spacing: var(--vp-type-body-s-letter-spacing);
+}
+[data-slot="funding-summary-balance"] { color: var(--vp-color-foreground-secondary); }
+[data-slot="funding-summary-value"] { font-weight: var(--vp-type-title-xs-weight); color: var(--vp-color-foreground-primary); }
+[data-slot="funding-summary-value"][data-enabled], [data-slot="funding-summary-label"] strong { color: var(--vp-color-foreground-success); }
+[data-slot="funding-summary-yield"] { align-items: center; }
+[data-slot="funding-summary-copy"] { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--vp-space-inline-xs); }
+[data-slot="funding-summary-label"] { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); color: var(--vp-color-foreground-primary); }
+[data-slot="funding-summary-details"] { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); padding-top: var(--vp-space-stack-sm); }
+[data-slot="funding-summary-banner"] {
+  position: relative; isolation: isolate; overflow: hidden; padding: var(--vp-space-stack-xl); border-radius: var(--vp-radius-card);
+  color: var(--vp-color-foreground-white);
+}
+[data-slot="funding-summary-banner-copy"] > p:first-child, [data-slot="funding-summary-rate"] > span, [data-slot="funding-summary-caption"] {
+  font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family);
+  letter-spacing: var(--vp-type-body-s-letter-spacing);
+}
+[data-slot="funding-summary-banner-row"] { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); }
+[data-slot="funding-summary-banner-copy"] { display: flex; flex-direction: column; min-width: 0; gap: var(--vp-space-stack-sm); }
+[data-slot="funding-summary-rate"] { display: flex; align-items: baseline; gap: var(--vp-space-inline-md); }
+[data-slot="funding-summary-rate"] strong {
+  font: var(--vp-type-heading-m-weight) var(--vp-type-heading-m-size) / var(--vp-type-heading-m-line-height) var(--vp-type-heading-m-family);
+  letter-spacing: var(--vp-type-heading-m-letter-spacing); white-space: nowrap;
+}
+[data-slot="funding-summary-art"] { position: relative; width: var(--vp-size-product-earn-art-frame); height: var(--vp-size-product-earn-art-frame); flex-shrink: 0; }
+[data-slot="funding-summary-coin"] {
+  position: absolute; z-index: 1; left: var(--vp-space-stack-lg); top: calc(-1 * var(--vp-space-stack-sm));
+  width: var(--vp-size-product-earn-coin); height: var(--vp-size-product-earn-coin);
+}
+[data-slot="funding-summary-pig"] { position: absolute; bottom: 0; right: 0; width: var(--vp-size-product-earn-pig); height: var(--vp-size-product-earn-pig); }
+[data-slot="funding-summary-caption"] { position: relative; z-index: 1; padding-top: var(--vp-space-stack-lg); }
+[data-slot="funding-summary-table-frame"] { background: var(--vp-color-background-surface-secondary); padding-inline: var(--vp-space-card-padding-compact); border-radius: var(--vp-radius-list-group); }
+:root[data-radius-profile="revolut"] :is([data-slot="funding-summary-banner"], [data-slot="funding-summary-table-frame"]) { border-radius: var(--vp-radius-field); }
+[data-slot="funding-summary-comparison"], [data-slot="funding-summary-footnote"] {
+  font: var(--vp-type-body-xs-weight) var(--vp-type-body-xs-size) / var(--vp-type-body-xs-line-height) var(--vp-type-body-xs-family);
+  letter-spacing: var(--vp-type-body-xs-letter-spacing);
+}
+[data-slot="funding-summary-comparison"] { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--vp-color-foreground-primary); }
+[data-slot="funding-summary-comparison"] col:first-child { width: 36%; }
+[data-slot="funding-summary-comparison"] col:nth-child(2) { width: 30%; }
+[data-slot="funding-summary-comparison"] col:last-child { width: 34%; }
+[data-slot="funding-summary-comparison"] tr { border-bottom: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+[data-slot="funding-summary-comparison"] tbody tr:last-child { border-bottom: none; }
+[data-slot="funding-summary-comparison"] :is(th, td) { text-align: center; padding-block: var(--vp-space-stack-lg); }
+[data-slot="funding-summary-comparison"] th { font-weight: var(--vp-type-title-xs-weight); white-space: nowrap; }
+[data-slot="funding-summary-comparison"] th:first-child { text-align: left; font-weight: var(--vp-type-body-xs-weight); }
+[data-slot="funding-summary-footnote"], [data-slot="funding-summary-comparison"] thead th:first-child, [data-slot="funding-summary-comparison"] td:nth-child(2) { color: var(--vp-color-foreground-secondary); }
+[data-slot="funding-summary-benefit"] { color: var(--vp-color-foreground-success); white-space: nowrap; font-weight: var(--vp-type-title-xs-weight); }
+[data-slot="funding-summary-available"] { margin-inline: auto; width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); color: var(--vp-color-foreground-success); }
+/* Huy 05/12 "bật ngay button glass": nút Bật ngay dùng chất liệu glass của GlassBar (nền overlay, blur, viền border-glass, bóng subtle). */
+[data-slot="funding-summary-action"][data-slot] {
+  background: var(--vp-color-background-contextual-overlay-evaluated);
+  -webkit-backdrop-filter: blur(var(--vp-size-surface-overlay-blur)); backdrop-filter: blur(var(--vp-size-surface-overlay-blur));
+  box-shadow: var(--vp-elevation-subtle), inset 0 0 0 var(--vp-size-divider-stroke) var(--vp-color-border-glass);
+}

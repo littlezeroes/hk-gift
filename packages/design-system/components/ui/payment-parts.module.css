@@ -1,0 +1,79 @@
+.selectedCorner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  overflow: hidden;
+  color: var(--vp-color-foreground-inverse); /* Foreground/Inverse */
+  pointer-events: none;
+}
+.selectedCorner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--vp-size-product-bank-icon);
+  height: var(--vp-size-product-status-badge);
+  border-bottom-left-radius: var(
+    --app-radius-small,
+    var(--vp-radius-surface-key)
+  );
+  corner-shape: inherit;
+  background: var(
+    --vp-color-background-contextual-inverse
+  ); /* Background/Contextual/Inverse — đồng bộ Radio / Checkbox (user 2026-11-19) */
+}
+.selectedCorner > svg {
+  position: absolute;
+  top: var(--vp-space-inline-xs);
+  right: var(--vp-space-inline-sm);
+}
+.billSlot {
+  width: 100%;
+  padding: var(--vp-space-stack-md) var(--vp-space-surface-block-inset) 0;
+  overflow: hidden;
+}
+.billSlot[data-payment-bill="hidden"] {
+  visibility: hidden;
+}
+.bill {
+  padding: var(--vp-space-stack-md) var(--vp-space-stack-md)
+    calc(var(--vp-space-stack-lg) + var(--vp-space-button-press-block));
+  -webkit-mask: linear-gradient(var(--vp-color-component-glass-ink) 0 0) top /
+      100% calc(100% - var(--vp-size-product-bill-tooth-height)) no-repeat,
+    radial-gradient(
+        circle at 50% 0,
+        var(--vp-color-component-glass-ink)
+          var(--vp-size-product-bill-tooth-radius),
+        transparent calc(var(--vp-size-product-tip-text) / 2)
+      )
+      bottom / var(--vp-size-product-caption)
+      var(--vp-size-product-bill-tooth-height) repeat-x; /* dls-allow: hex-color — mask: chỉ dùng kênh alpha, không phải màu */
+  mask: linear-gradient(var(--vp-color-component-glass-ink) 0 0) top / 100%
+      calc(100% - var(--vp-size-product-bill-tooth-height)) no-repeat,
+    radial-gradient(
+        circle at 50% 0,
+        var(--vp-color-component-glass-ink)
+          var(--vp-size-product-bill-tooth-radius),
+        transparent calc(var(--vp-size-product-tip-text) / 2)
+      )
+      bottom / var(--vp-size-product-caption)
+      var(--vp-size-product-bill-tooth-height) repeat-x;
+}
+.billPrint {
+  animation: bill-print var(--vp-motion-product-bill-print-duration)
+    var(--vp-motion-product-bill-print-easing) both;
+}
+@keyframes bill-print {
+  from {
+    transform: translateY(-104%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .billPrint {
+    animation: none;
+  }
+}

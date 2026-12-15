@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "template-result",
+  "name": "ResultScreen",
+  "tier": "composite",
+  "purpose": "Compose the existing receipt Screen, status, detail rows and bottom actions.",
+  "anatomy": [
+    {
+      "slot": "div",
+      "required": false
+    },
+    {
+      "slot": "div-2",
+      "required": false
+    },
+    {
+      "slot": "dl",
+      "required": false
+    },
+    {
+      "slot": "div-3",
+      "required": false
+    }
+  ],
+  "props": {
+    "status": {
+      "type": "enum",
+      "enum": [
+        "success",
+        "pending",
+        "failed"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "description": "Existing TypeScript signature: { label: string; value: ReactNode }[]."
+    },
+    "description": {
+      "type": "string"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "onPrimary": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "onSecondary": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "header": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    }
+  },
+  "states": [
+    "success",
+    "pending",
+    "failed",
+    "description-present",
+    "secondary-action-present"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-component-header-payment-background": "color-component-header-payment-background",
+    "radius-card": "radius-card",
+    "size-product-amount-size": "size-product-amount-size",
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md"
+  },
+  "spacing": [
+    {
+      "relation": ".vp-product-inline-template-result-2: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-2: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-3: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-3: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-3: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-3: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".vp-product-inline-template-result-6: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "template-result.trang-thai-7bc210",
+      "rule": "Màn kết quả hiện trạng thái bằng icon và tiêu đề; đang xử lý, thất bại có thêm thông báo, số tiền thất bại tô xám.",
+      "type": "trang-thai",
+      "related": [
+        "inform-message"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 templates · F20,F21,F22"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 0 usages · F20,F21"
+        }
+      ]
+    },
+    {
+      "code": "template-result.khi-dung-4a4ae6",
+      "rule": "Cuối một giao dịch luôn có màn kết quả riêng, không chỉ báo bằng thông báo nhỏ.",
+      "type": "khi-dung",
+      "related": [
+        "inform-message",
+        "toast-bar"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        }
+      ]
+    },
+    {
+      "code": "template-result.ghep-79fcd4",
+      "rule": "Cuối màn kết quả luôn có dòng 'Gửi yêu cầu hỗ trợ' và mã giao dịch kèm icon thao tác.",
+      "type": "ghep",
+      "related": [
+        "item-list",
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 templates · F20,F21,F22"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+        }
+      ]
+    },
+    {
+      "code": "template-result.ghep-52ff04",
+      "rule": "Đáy màn kết quả có một hoặc hai nút, luôn có nút 'Đóng'.",
+      "type": "ghep",
+      "related": [
+        "button-group",
+        "fixed-bottom"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/6 action sets · F20,F26"
+        }
+      ]
+    },
+    {
+      "code": "template-result.ghep-4067db",
+      "rule": "Thất bại mà thử lại được thì nút thử lại là nút chính, 'Đóng' là nút phụ.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 with retry · F20,F22,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Screen owns the existing root data-slot=screen. Header, actions and feedback retain their existing slots; this component annotates only its owned DOM without an added wrapper."
+  }
+}

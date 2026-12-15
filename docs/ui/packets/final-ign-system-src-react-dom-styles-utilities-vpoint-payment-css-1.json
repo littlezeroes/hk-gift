@@ -1,0 +1,23 @@
+{
+ "id": "final-ign-system-src-react-dom-styles-utilities-vpoint-payment-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/vpoint-payment.css part 1",
+ "prompt": "DLS packet final-ign-system-src-react-dom-styles-utilities-vpoint-payment-css-1. In `packages/design-system/src/react-dom/styles/utilities/vpoint-payment.css` replace EVERY literal on these lines (8 uses) with DLS tokens:\n- 3 [color]: `.vh-page .vh-actions[data-card=\"vpoint\"] button:first-child{color:var(--color-yellow-200)}`\n- 6 [color]: `.vp-payment-guide{position:fixed;inset:auto 0 0;margin:0 auto;width:min(var(--vsp-v15-dimension-480px),100%);max-width:100%;max-height:90dvh;overflow:auto;borde`\n- 9 [color]: `.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-host=\"vinclub\"][data-header=\"glass\"][data-mode=\"light\"] .vh-phone :is(.vh-status,.vh-host-tab-title,.vh-ho`\n- 10 [color]: `.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-host=\"vinclub\"][data-header=\"glass\"][data-mode=\"light\"] .vh-phone .vh-host-tab-history{background:color-mi`\n- 11 [color]: `.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-host=\"vinclub\"][data-header=\"glass\"][data-mode=\"light\"] .vh-phone .vh-card-balance>button{color:var(--colo`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-ign-system-src-react-dom-styles-utilities-vpoint-payment-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint-payment.css"
+ ],
+ "uses": 8,
+ "minDrop": 7,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint-payment.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint-payment.css"
+ ]
+}

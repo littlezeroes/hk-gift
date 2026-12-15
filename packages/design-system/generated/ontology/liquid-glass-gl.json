@@ -1,0 +1,29 @@
+/* GENERATED — do not edit */
+{
+  "id": "liquid-glass-gl",
+  "name": "GlassLayer",
+  "tier": "base",
+  "purpose": "Liquid glass material drawn in WebGL2 behind a host element: bends and frosts what lies behind it. Vendored from liquid-glass (MIT).",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [],
+  "decisions": [
+    {
+      "id": "DS-20261215-01",
+      "decision": "New base component GlassLayer (liquid-glass-gl): liquid glass drawn in WebGL2, vendored verbatim from github.com/bilalgursen/liquid-glass (MIT). First use: the Tiện ích wallet pocket body is dark liquid glass (tint from --glass-tint = background-contextual-black, low refraction, no bottom reflection) instead of the leather/PNG glass. Without WebGL2 the host keeps its CSS look."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+<title>VP Token & Ontology</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; file trees and tables in framed panels; pipeline as a horizontal strip */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1b1a17; --muted:#6b675f; --line:#e6e3dc;
+  --accent:#b07a1e; --accent-soft:#f6ecd8; --code:#f1efe9; --ok:#1f7a45; --warn:#9a5b00;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15140f; --panel:#1e1d18; --ink:#f1efe8; --muted:#a8a397; --line:#34322b;
+  --accent:#e0ad55; --accent-soft:#3a2f1b; --code:#262520; --ok:#5ccb8b; --warn:#f0b55a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15140f; --panel:#1e1d18; --ink:#f1efe8; --muted:#a8a397; --line:#34322b;
+  --accent:#e0ad55; --accent-soft:#3a2f1b; --code:#262520; --ok:#5ccb8b; --warn:#f0b55a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+h1{font-size:30px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;margin:0 0 12px;text-wrap:balance}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{color:var(--muted);font-size:16px}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:1px 5px;border-radius:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.55;margin:0;overflow-x:auto;white-space:pre}
+.tree .c{color:var(--muted)}
+.tree .k{color:var(--accent);font-weight:500}
+.strip{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.step b{display:block;font-size:13px}
+.step span{font-size:12.5px;color:var(--muted)}
+.arrow{align-self:center;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.n{text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px}
+.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">VP DLS · nhánh dls-refactor · 23/11/2026</div>
+  <h1>Cấu trúc file token và ontology</h1>
+  <p class="lead">Token được tổ chức thế nào trong code, đi từ đâu ra đâu, và ontology nối component với token, luật, quyết định ra sao. Viết cho designer đọc, ví dụ lấy từ code thật.</p>
+</header>
+
+<section>
+  <h2>Nói ngắn gọn</h2>
+  <div class="grid2">
+    <div class="panel"><b>1 nguồn duy nhất</b><p>Mọi giá trị nằm trong 8 file <code>source/*.tokens.json</code> theo chuẩn W3C. Giống file Figma gốc: chỉ sửa ở đây.</p></div>
+    <div class="panel"><b>Publish ra code</b><p>Lệnh <code>npm run tokens:publish</code> sinh CSS/TS vào <code>generated/</code>, giống bấm "Publish library" trong Figma. Không ai sửa tay file sinh.</p></div>
+    <div class="panel"><b>2 tầng</b><p>Tầng 1 là giá trị gốc (<code>palette-gold-400</code>, <code>space-22</code>). Tầng 2 là vai trò (<code>color-background-brand</code>, <code>space-screen-inset</code>) và luôn trỏ về tầng 1.</p></div>
+    <div class="panel"><b>Ontology</b><p>Một bản đồ máy đọc được: component nào dùng token nào, tuân luật nào, do quyết định nào. Để AI sinh UI hoặc chuyển sang Flutter đúng.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Token đi từ đâu ra đâu</h2>
+  <div class="strip">
+    <div class="step"><b>source/*.tokens.json</b><span>Designer/AI sửa ở đây</span></div><div class="arrow">→</div>
+    <div class="step"><b>scripts/publish-*.mjs</b><span>Kiểm tham chiếu, tính giá trị theo mode</span></div><div class="arrow">→</div>
+    <div class="step"><b>generated/*.css · *.ts</b><span>Web đọc <code>--vp-*</code>, TS đọc object</span></div><div class="arrow">→</div>
+    <div class="step"><b>Component</b><span>Chỉ dùng token tầng 2</span></div>
+  </div>
+  <p style="margin-top:12px">Bước kiểm <code>npm run ds:check</code> publish lại ở chế độ so sánh: nếu file sinh khác nguồn thì báo lỗi. 61 test đang đạt.</p>
+</section>
+
+<section>
+  <h2>Cây thư mục token</h2>
+  <div class="panel tree"><pre>packages/tokens/
+├── <span class="k">source/</span>                     <span class="c">← NGUỒN DUY NHẤT (W3C .tokens.json)</span>
+│   ├── color.tokens.json       <span class="c">palette 272 + vai trò 122 · mode vp-light / vp-dark / gsm</span>
+│   ├── spacing.tokens.json     <span class="c">thang 2…64 (+22) và vai trò screen-inset, stack-*, inline-*…</span>
+│   ├── typography.tokens.json  <span class="c">font gốc + text style (title-xl, body-m…)</span>
+│   ├── radius.tokens.json      <span class="c">0…32, 100, full · card 28, list-group 14, button theo mode</span>
+│   ├── size.tokens.json        <span class="c">touch 44, icon 16/20/24, control 32/40/48, home indicator…</span>
+│   ├── shadow.tokens.json      <span class="c">border, subtle, card, sheet, glass (theo Figma effect)</span>
+│   ├── layout.tokens.json      <span class="c">status bar 54, nav 56, tab bar 64, clearance (calc)</span>
+│   └── motion.tokens.json      <span class="c">thời gian + easing (thêm ở bước 4 cho Button)</span>
+│
+├── <span class="k">scripts/</span>
+│   ├── publish-all.mjs         <span class="c">chạy mọi publisher · --check để so</span>
+│   ├── publish.mjs             <span class="c">spacing</span>
+│   ├── publish-color|typography|radius|size|shadow|layout|motion.mjs
+│   ├── variables-html.mjs      <span class="c">sinh trang "VP Variables" giống Figma</span>
+│   ├── *.test.mjs              <span class="c">test từng nhóm</span>
+│   └── <span class="k">lib/</span>                    <span class="c">← code dùng chung (bước 3f)</span>
+│       ├── source.mjs          <span class="c">đọc JSON, lần tham chiếu {palette.gold.400}</span>
+│       ├── write-generated.mjs <span class="c">ghi file + header GENERATED, chế độ check</span>
+│       ├── legacy-aliases.mjs  <span class="c">nối tên cũ --vsp-* → --vp-* khi cùng giá trị</span>
+│       ├── color*.mjs, palette.mjs, spacing.mjs, typography.mjs, geometry*.mjs, cli.mjs
+│
+└── <span class="k">generated/</span>                  <span class="c">← KẾT QUẢ PUBLISH, không sửa tay</span>
+    ├── tokens.css|ts           <span class="c">spacing</span>
+    ├── color|typography|radius|size|shadow|layout|motion .css|ts
+    ├── legacy-aliases*.css     <span class="c">tên cũ trỏ sang tên mới (để màn cũ không vỡ)</span>
+    └── variables.html          <span class="c">bảng Variables cho người xem</span></pre></div>
+</section>
+
+<section>
+  <h2>Một token trông thế nào</h2>
+  <p>Ví dụ màu nền thương hiệu. Tầng 2 không chứa mã màu, chỉ trỏ về palette, và mỗi mode trỏ một chỗ:</p>
+  <div class="panel"><pre>"background": {
+  "brand": {
+    "$type": "color",
+    "$value": "{palette.gold.400}",
+    "$description": "Brand fill: primary CTA, highlights",
+    "$extensions": { "vp": { "modes": {
+      "vp-light": "{palette.gold.400}",      <span class="c">#edbb62</span>
+      "vp-dark":  "{palette.gold.400}",
+      "gsm":      "{palette.gsm-cyan.70}"   <span class="c">#2dccd3</span>
+    }}}
+  }
+}</pre></div>
+  <p style="margin-top:10px">Sau publish, web dùng <code>var(--vp-color-background-brand)</code>; nút chính dùng <code>--vp-color-button-primary-background</code>, token này trỏ tiếp về brand.</p>
+</section>
+
+<section>
+  <h2>Số lượng token</h2>
+  <div class="panel tbl"><table>
+    <thead><tr><th>Nhóm</th><th>File nguồn</th><th class="n">Số mục có giá trị</th><th>Tầng</th></tr></thead>
+    <tbody>
+      <tr><td>Color</td><td><code>color.tokens.json</code></td><td class="n">397</td><td>palette + vai trò</td></tr>
+      <tr><td>Typography</td><td><code>typography.tokens.json</code></td><td class="n">72</td><td>font gốc + text style</td></tr>
+      <tr><td>Size</td><td><code>size.tokens.json</code></td><td class="n">52</td><td>2 tầng</td></tr>
+      <tr><td>Spacing</td><td><code>spacing.tokens.json</code></td><td class="n">46</td><td>2 tầng</td></tr>
+      <tr><td>Radius</td><td><code>radius.tokens.json</code></td><td class="n">20</td><td>2 tầng</td></tr>
+      <tr><td>Shadow</td><td><code>shadow.tokens.json</code></td><td class="n">15</td><td>2 tầng</td></tr>
+      <tr><td>Motion</td><td><code>motion.tokens.json</code></td><td class="n">8</td><td>2 tầng</td></tr>
+      <tr><td>Layout</td><td><code>layout.tokens.json</code></td><td class="n">7</td><td>chỉ tầng 2</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:8px;color:var(--muted);font-size:13px">Số đếm theo nguồn sau bước 4 (đã gồm token Codex thêm cho Button/Header/Fixed Bottom), nên lớn hơn con số trên trang VP Variables lúc trước.</p>
+</section>
+
+<section>
+  <h2>Cách đặt tên</h2>
+  <div class="panel tbl"><table>
+    <thead><tr><th>Loại</th><th>Mẫu</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td>Màu gốc</td><td><code>palette-{màu}-{bậc}</code></td><td><code>palette-gold-400</code>, <code>palette-bank-vietcombank</code></td></tr>
+      <tr><td>Màu vai trò</td><td><code>color-{vai trò}-{tên}-{trạng thái?}</code></td><td><code>color-foreground-secondary</code>, <code>color-button-primary-background</code></td></tr>
+      <tr><td>Spacing gốc</td><td><code>space-{px}</code></td><td><code>space-22</code></td></tr>
+      <tr><td>Spacing vai trò</td><td><code>space-{vai trò}</code></td><td><code>space-screen-inset</code>, <code>space-stack-sm</code></td></tr>
+      <tr><td>Chữ</td><td><code>type-{style}-{thuộc tính}</code></td><td><code>type-title-xl-size</code></td></tr>
+      <tr><td>Khác</td><td><code>radius-* · size-* · shadow-* · layout-* · motion-*</code></td><td><code>radius-card</code>, <code>layout-nav-bar</code></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:8px">Trên web mọi tên có thêm tiền tố <code>--vp-</code>. Mode: <code>vp-light</code>, <code>vp-dark</code>, <code>gsm</code>.</p>
+</section>
+
+<section>
+  <h2>Component theo khuôn mới</h2>
+  <div class="panel tree"><pre>packages/design-system/
+├── components/
+│   ├── <span class="k">base/button/</span>            <span class="c">button.tsx · spec.json · usage.md</span>
+│   ├── <span class="k">composite/header/</span>       <span class="c">header.tsx · spec.json · usage.md</span>
+│   ├── <span class="k">composite/fixed-bottom/</span> <span class="c">fixed-bottom.tsx · spec.json · usage.md</span>
+│   └── ui/                     <span class="c">đường dẫn cũ, chỉ chuyển tiếp để màn cũ không phải đổi import</span>
+├── schema/component.schema.json <span class="c">khuôn bắt buộc của spec.json</span>
+├── rules/R-*.json              <span class="c">10 luật (không gõ cứng, thang spacing, không X cạnh ←…)</span>
+├── decisions.json              <span class="c">11 quyết định DS-20261123-01…10 (+1)</span>
+├── scripts/ontology.mjs        <span class="c">gom tất cả thành ontology</span>
+└── generated/ontology.json</pre></div>
+  <h3>spec.json chứa gì</h3>
+  <ul>
+    <li><b>purpose:</b> component để làm gì.</li>
+    <li><b>anatomy:</b> các phần (slot) bên trong, ví dụ Fixed Bottom có primary, secondary, home-indicator.</li>
+    <li><b>props, states:</b> biến thể và trạng thái (default, disabled, loading…).</li>
+    <li><b>tokens:</b> thuộc tính nào dùng token nào, ví dụ <code>root.padding-inline → space-screen-inset</code>.</li>
+    <li><b>spacing + hierarchy:</b> khoảng cách nào thuộc tầng nào; khoảng trong phải nhỏ hơn khoảng ngoài.</li>
+    <li><b>rules, decisions, a11y:</b> luật phải tuân, quyết định liên quan, yêu cầu truy cập.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Ontology</h2>
+  <p>Ontology là bản đồ dạng "điểm và đường nối". Mỗi điểm là một thứ; mỗi đường nối nói chúng liên quan thế nào. AI đọc bản đồ này để biết, ví dụ, đổi <code>space-screen-inset</code> sẽ ảnh hưởng component nào.</p>
+  <div class="grid2">
+    <div class="panel tbl"><table>
+      <thead><tr><th>Điểm (node)</th><th class="n">Số</th></tr></thead>
+      <tbody>
+        <tr><td>token</td><td class="n">137</td></tr>
+        <tr><td>decision (quyết định)</td><td class="n">11</td></tr>
+        <tr><td>rule (luật)</td><td class="n">10</td></tr>
+        <tr><td>component</td><td class="n">3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="panel tbl"><table>
+      <thead><tr><th>Đường nối (edge)</th><th class="n">Số</th></tr></thead>
+      <tbody>
+        <tr><td><code>uses</code> component dùng token</td><td class="n">149</td></tr>
+        <tr><td><code>obeys</code> component tuân luật</td><td class="n">19</td></tr>
+        <tr><td><code>decided-by</code> theo quyết định</td><td class="n">12</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <h3>Ví dụ đọc một nhánh</h3>
+  <div class="panel"><pre>component:fixed-bottom
+  ├─ uses ──────▶ token:space-screen-inset      <span class="c">lề ngang 22</span>
+  ├─ uses ──────▶ token:space-stack-md          <span class="c">lề trên 12</span>
+  ├─ uses ──────▶ token:size-control-lg         <span class="c">nút cao 48</span>
+  ├─ obeys ─────▶ rule:R-one-primary            <span class="c">tối đa 1 nút chính</span>
+  └─ decided-by ▶ decision:DS-20261123-01       <span class="c">thang spacing số chẵn, ngoại lệ 22</span></pre></div>
+  <p style="margin-top:10px">Lệnh: <code>npm run ds:ontology</code> để sinh lại, <code>--check</code> để kiểm. Khi bước 5 xong, bản đồ sẽ có đủ mọi component.</p>
+</section>
+
+<section>
+  <h2>Còn tồn đọng</h2>
+  <div class="panel tbl"><table>
+    <thead><tr><th>Việc</th><th>Mức</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td>Script cũ còn nằm trong <code>scripts/</code>: <code>build-tokens</code>, <code>canonical-*</code>, <code>parity</code>, <code>completeness</code>, <code>css-aliases</code>, <code>runtime-bindings</code></td><td><span class="tag warn">Dọn ở bước 6</span></td><td>Thuộc đường ống Figma → <code>src/tokens</code> cũ; màn cũ còn dùng nên chưa xoá.</td></tr>
+      <tr><td>Ontology chép nguyên spec vào từng node, file nặng 139 KB chỉ với 3 component</td><td><span class="tag warn">Nên sửa</span></td><td>Node chỉ nên giữ id, tên, loại; chi tiết đọc từ spec.json. Sẽ phình to khi đủ component.</td></tr>
+      <tr><td>Token cũ <code>--vsp-*</code>, <code>--component-*</code> vẫn tồn tại dạng alias</td><td><span class="tag warn">Bước 6</span></td><td>Bỏ khi mọi màn đã chuyển sang <code>--vp-*</code>.</td></tr>
+      <tr><td>Màu dark mode chưa review</td><td><span class="tag warn">Để sau</span></td><td>Giữ nguyên giá trị đang chạy, theo yêu cầu tạm bỏ qua dark.</td></tr>
+      <tr><td>Nguồn, publish, test, so pixel</td><td><span class="tag ok">Ổn</span></td><td>61 test đạt; publish ra kết quả giống nhau mỗi lần; UI không đổi qua các bước.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Lệnh hay dùng</h2>
+  <div class="panel tbl"><table>
+    <tbody>
+      <tr><td><code>npm run tokens:publish</code></td><td>Sinh lại toàn bộ CSS/TS từ nguồn</td></tr>
+      <tr><td><code>npm run ds:check</code></td><td>Kiểm nguồn với file sinh, ontology, và chạy toàn bộ test</td></tr>
+      <tr><td><code>npm run ds:ontology</code></td><td>Sinh lại ontology từ spec, luật, quyết định</td></tr>
+      <tr><td><code>node packages/tokens/scripts/variables-html.mjs</code></td><td>Sinh lại trang VP Variables</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>

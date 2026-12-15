@@ -1,0 +1,89 @@
+/* GENERATED — do not edit */
+{
+  "id": "terms",
+  "name": "Terms",
+  "tier": "composite",
+  "purpose": "Render the existing terms text and optional controlled checkbox.",
+  "componentRules": {
+    "ghep": [
+      {
+        "code": "terms.ghep-5d58fb",
+        "rule": "Dòng dẫn tới chính sách là dòng điều khoản không có ô tích, đặt trên các ô đồng ý.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "terms.trang-thai-bb6b3b",
+        "rule": "Xin đồng ý bằng dòng điều khoản có ô tích, mặc định chưa tích; nút tiếp tục khoá đến khi tích đủ.",
+        "related": [
+          "checkbox",
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "related-to",
+        "to": "button",
+        "rule": "terms.trang-thai-bb6b3b"
+      },
+      {
+        "relation": "related-to",
+        "to": "checkbox",
+        "rule": "terms.trang-thai-bb6b3b"
+      }
+    ],
+    "in": []
+  },
+  "tokens": [
+    "color-background-surface-sub-primary",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-success",
+    "radius-input",
+    "size-product-icon",
+    "space-button-press-block",
+    "space-inline-xs",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "space-surface-inline-inset",
+    "type-body-xs",
+    "type-caption-m-subtle",
+    "type-caption-s",
+    "type-heading-xl",
+    "type-title-m-subtle"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-globals-css-1",
+ "title": "DLS final: app/(core)/globals.css part 1",
+ "prompt": "DLS packet final-app-core-globals-css-1. In `app/(core)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 31 [color]: `--color-grey-00:   var(--vp-palette-grey-0);`\n- 32 [color]: `--color-grey-25:   var(--vp-palette-grey-25);`\n- 33 [color]: `--color-grey-50:   var(--vp-palette-grey-50);`\n- 34 [color]: `--color-grey-100:  var(--vp-palette-grey-100);`\n- 35 [color]: `--color-grey-150:  var(--vp-palette-grey-150);`\n- 36 [color]: `--color-grey-200:  var(--vp-palette-grey-200);`\n- 37 [color]: `--color-grey-300:  var(--vp-palette-grey-300);`\n- 38 [color]: `--color-grey-400:  var(--vp-palette-grey-400);`\n- 39 [color]: `--color-grey-500:  var(--vp-palette-grey-500);`\n- 40 [color]: `--color-grey-600:  var(--vp-palette-grey-600);`\n- 41 [color]: `--color-grey-700:  var(--vp-palette-grey-700);`\n- 42 [color]: `--color-grey-750:  var(--vp-palette-grey-750);`\n- 43 [color]: `--color-grey-800:  var(--vp-palette-grey-800);`\n- 44 [color]: `--color-grey-850:  var(--vp-palette-grey-850);`\n- 45 [color]: `--color-grey-900:  var(--vp-palette-grey-900);`\n- 46 [color]: `--color-grey-950:  var(--vp-palette-grey-950);`\n- 47 [color]: `--color-grey-1000: var(--vp-palette-grey-1000);`\n- 50 [color]: `--color-green-50:  var(--vp-palette-green-50);`\n- 51 [color]: `--color-green-100: var(--vp-palette-green-100);`\n- 52 [color]: `--color-green-200: var(--vp-palette-green-200);`\n- 53 [color]: `--color-green-300: var(--vp-palette-green-300);`\n- 54 [color]: `--color-green-400: var(--vp-palette-green-400);`\n- 55 [color]: `--color-green-500: var(--vp-palette-green-500);`\n- 56 [color]: `--color-green-600: var(--vp-palette-green-600);`\n- 57 [color]: `--color-green-700: var(--vp-palette-green-700);`\n- 58 [color]: `--color-green-800: var(--vp-palette-green-800);`\n- 59 [color]: `--color-green-900: var(--vp-palette-green-900);`\n- 60 [color]: `--color-green-950: var(--vp-palette-green-950);`\n- 63 [color]: `--color-red-50:  var(--vp-palette-red-50);`\n- 64 [color]: `--color-red-100: var(--vp-palette-red-100);`\n- 65 [color]: `--color-red-200: var(--vp-palette-red-200);`\n- 66 [color]: `--color-red-300: var(--vp-palette-red-300);`\n- 67 [color]: `--color-red-400: var(--vp-palette-red-400);`\n- 68 [color]: `--color-red-500: var(--vp-palette-red-500);`\n- 69 [color]: `--color-red-600: var(--vp-palette-red-600);`\n- 70 [color]: `--color-red-700: var(--vp-palette-red-700);`\n- 71 [color]: `--color-red-800: var(--vp-palette-red-800);`\n- 72 [color]: `--color-red-900: var(--vp-palette-red-900);`\n- 73 [color]: `--color-red-950: var(--vp-palette-red-950);`\n- 117 [color]: `--color-orange-700: var(--vp-palette-orange-700);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-globals-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

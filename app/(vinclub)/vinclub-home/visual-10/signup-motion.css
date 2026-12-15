@@ -1,0 +1,16 @@
+/* App proposal based on Revolut's feature intro: medium/ease-out, no overshoot, subtle stagger.
+   480/240/60 ms below are authored values, not measured timings from the reference clip. */
+.v15ob .v15ob-art{top:57%;width:280px;height:270px;aspect-ratio:auto;mix-blend-mode:normal;transform:perspective(900px) translateX(-24px) rotateY(-14deg);scale:.96;transition:opacity 480ms cubic-bezier(.2,.8,.2,1),transform 480ms cubic-bezier(.2,.8,.2,1),scale 480ms cubic-bezier(.2,.8,.2,1)}
+.v15ob .v15ob-art[data-current]{transform:perspective(900px) translateX(0) rotateY(0deg);scale:1}
+.v15ob .v15ob-art>img{object-fit:contain;animation:none}
+.v15ob .v15ob-art--care{width:320px;height:240px}
+.v15ob .v15ob-card--story{width:90%;animation:none;transform:rotateX(14deg) rotateZ(-8deg);box-shadow:0 24px 48px -12px color-mix(in srgb,var(--vsp-colors-backgroundContextualBlack) 53%,transparent)}
+.v15ob .v15ob-headline-wrap{top:92px}
+.v15ob-pillar{margin:0 0 8px;font-size:var(--dls-captionM-fontSize);line-height:var(--dls-captionM-lineHeight);font-weight:var(--dls-captionM-fontWeight);color:var(--dls-foregroundSecondary);animation:signup-copy-in 240ms ease-out both}
+.v15ob .v15ob-headline>span{animation:signup-copy-in 240ms ease-out both}.v15ob .v15ob-headline>span+span{animation-delay:40ms}
+.v15ob-description{margin:12px 0 0;max-width:350px;font-size:var(--dls-bodyM-fontSize);line-height:var(--dls-bodyM-lineHeight);font-weight:var(--dls-bodyM-fontWeight);color:var(--dls-foregroundSecondary);animation:signup-copy-in 240ms 60ms ease-out both}
+.v15ob-otp-error{color:var(--dls-foregroundDanger)}
+.v15ob[data-envelope-entering]{background:transparent}
+@keyframes signup-copy-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:740px){.v15ob .v15ob-headline-wrap{top:80px}.v15ob .v15ob-headline{font-size:var(--dls-titleXl-fontSize);line-height:var(--dls-titleXl-lineHeight)}.v15ob-description{font-size:var(--dls-bodyS-fontSize);line-height:var(--dls-bodyS-lineHeight);margin-top:8px}.v15ob .v15ob-art{width:220px;height:210px;top:57%}.v15ob .v15ob-art--care{width:250px;height:200px}}
+@media(prefers-reduced-motion:reduce){.v15ob .v15ob-art,.v15ob .v15ob-headline>span,.v15ob-description,.v15ob-pillar{animation:none!important;transition:none!important;transform:none}.v15ob .v15ob-card--story{transform:none}}

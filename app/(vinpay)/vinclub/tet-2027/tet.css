@@ -1,0 +1,422 @@
+/*
+ * Mở Cửa Tết 2027 — bảng màu riêng của game, cao sáng.
+ *
+ * Game nằm trong VinClub nhưng là một chiến dịch Tết: tông sơn mài trầm của concept
+ * đọc thành "cổ", trong khi tham chiếu (key art Tết của Alipay, poster lễ hội Kuaishou)
+ * đều cao sáng, bóng và có quầng sáng ấm. Nên game ghi đè token ngay tại gốc của nó —
+ * mọi màn vẫn chỉ dùng class token (bg-brand, text-foreground…), không màn nào
+ * hardcode màu.
+ */
+
+[data-tet="2027"] {
+  color-scheme: light;
+  --background: var(--vp-palette-vinclub-tet-background-4);
+  --background-muted: var(--vp-palette-vinclub-tet-background-muted-2);
+  --secondary: var(--vp-palette-vinclub-tet-secondary-5);
+  --tertiary: var(--vp-palette-vinclub-tet-tertiary);
+  --foreground: var(--vp-palette-vinclub-tet-foreground-5);
+  --foreground-secondary: var(--vp-palette-vinclub-tet-foreground-secondary-5);
+  --foreground-tertiary: var(--vp-palette-vinclub-tet-foreground-tertiary-2);
+  --brand: var(--vp-palette-wallet-aurora-saturated-red);
+  --brand-foreground: var(--vp-color-foreground-white);
+  --foreground-brand: var(--vp-palette-vinclub-tet-foreground-brand-5);
+  --brand-secondary: var(--vp-palette-vinclub-tet-foreground-brand-5);
+  --btn-secondary-bg: var(--vp-palette-vinclub-tet-btn-secondary-bg-2);
+  --border: var(--vp-palette-vinclub-tet-border-2);
+  --border-bold: var(--vp-palette-vinclub-tet-foreground-tertiary-2);
+  --border-border: var(--vp-palette-vinclub-tet-border-2);
+  --border-brand: var(--vp-palette-wallet-aurora-saturated-red);
+  --ring: var(--vp-palette-wallet-aurora-saturated-red);
+  --disabled-fg: var(--vp-palette-vinclub-tet-disabled-fg-2);
+  --disabled-bg: var(--vp-palette-vinclub-tet-disabled-bg-2);
+  --success-subtle: var(--vp-palette-vinclub-tet-success-subtle-2);
+  --foreground-success: var(--vp-palette-vinclub-tet-foreground-success-2);
+  --warning-subtle: var(--vp-palette-vinclub-tet-warning-subtle-2);
+  --foreground-warning: var(--vp-palette-vinclub-tet-foreground-warning-2);
+  --danger-subtle: var(--vp-palette-vinclub-tet-danger-subtle);
+  --foreground-danger: var(--vp-palette-vinclub-tet-foreground-danger);
+  --info-subtle: var(--vp-palette-vinclub-tet-info-subtle);
+  --foreground-info: var(--vp-palette-vinclub-tet-foreground-info);
+
+  /* Vàng và nền cảnh của sảnh */
+  --vc-gold: var(--vp-palette-vinclub-tet-gold-4);
+  --vc-gold-light: var(--vp-palette-vinclub-tet-gold-light);
+  --vc-stone: var(--vp-palette-vinclub-tet-stone);
+  --vc-dark: var(--vp-palette-vinclub-tet-foreground-5);
+
+  /* Quầng sáng của tranh sảnh — chỉ dùng trong cảnh, không dùng cho chữ */
+  --tet-scene-key: var(--vp-palette-vinclub-tet-scene-key);
+  --tet-scene-fill: var(--vp-palette-vinclub-tet-scene-fill);
+  --tet-scene-rim: var(--vp-palette-vinclub-tet-scene-rim);
+  --tet-sky-top: var(--vp-palette-vinclub-tet-sky-top);
+  --tet-sky-mid: var(--vp-palette-vinclub-tet-sky-mid);
+  --tet-glow: var(--vp-palette-vinclub-tet-glow);
+
+  /* Lớp vật liệu của UI game — chỉ dùng trong các class .tet-* dưới file này */
+  --tet-hud-bg: linear-gradient(180deg, rgb(from var(--vp-color-background-contextual-white) r g b / 0.94), var(--vp-palette-vinclub-tet-hud-bg-stop-1));
+  --tet-hud-rim: var(--vp-palette-vinclub-tet-hud-rim);
+  --tet-hud-shadow: 0 8px 18px -10px var(--vp-palette-vinclub-tet-hud-shadow-layer-1), inset 0 1px 0 var(--vp-palette-vinclub-tet-hud-shadow-layer-2);
+  --tet-trough: var(--vp-palette-vinclub-tet-trough);
+  --tet-fill: linear-gradient(180deg, var(--vp-palette-vinclub-tet-fill-stop-1) 0%, var(--vp-palette-vinclub-tet-fill-stop-2) 100%);
+  --tet-ink-on-art: var(--vp-palette-vinclub-tet-ink-on-art);
+  --tet-ink-on-plaque: var(--vp-palette-vinclub-tet-ink-on-plaque);
+  /* Vàng là chất liệu chủ của kit — gradient dùng chung cho nút, thanh, icon */
+  --tet-gold-1: var(--vp-palette-vinclub-tet-gold-1);
+  --tet-gold-2: var(--vp-palette-vinclub-tet-gold-2-2);
+  --tet-gold-3: var(--vp-palette-vinclub-tet-gold-3-2);
+  --tet-gold-4: var(--vp-palette-vinclub-tet-gold-4-2);
+  --tet-gold-grad: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-2) 38%, var(--tet-gold-3) 78%, var(--tet-gold-4) 100%);
+  --tet-crimson: var(--vp-palette-vinclub-tet-crimson);
+  --tet-vermilion: var(--vp-palette-vinclub-tet-vermilion);
+  --tet-head-1: var(--vp-palette-vinclub-tet-head-1);
+  --tet-head-2: var(--vp-palette-vinclub-tet-head-2);
+  --tet-head-3: var(--vp-palette-vinclub-tet-head-3);
+  --tet-card: var(--vp-palette-grey-0);
+  --tet-pill-bg: rgb(from var(--vp-color-background-contextual-white) r g b / 0.86);
+  --tet-tile-empty: var(--vp-palette-vinclub-tet-tile-empty);
+  --tet-coral-1: var(--vp-palette-vinclub-tet-sky-top);
+  --tet-coral-2: var(--vp-palette-vinclub-tet-coral-2);
+  --tet-ink-on-gold: var(--vp-palette-vinclub-tet-ink-on-gold);
+  --tet-btn-base: var(--vp-palette-vinclub-tet-btn-base);
+  --tet-btn-rim: var(--vp-palette-vinclub-tet-scene-key);
+  --tet-glow-1: var(--vp-palette-vinclub-tet-glow-1);
+  --tet-glow-2: var(--vp-palette-vinclub-tet-glow-2);
+  --tet-token-1: var(--vp-palette-vinclub-tet-token-1);
+  --tet-token-2: var(--vp-palette-vinclub-tet-token-2);
+  --tet-token-rim: var(--vp-palette-vinclub-tet-token-rim);
+
+  --tet-plate-top: var(--vp-palette-vinclub-tet-plate-top);
+  --tet-plate-mid: var(--vp-palette-vinclub-tet-plate-mid);
+  --tet-plate-bottom: var(--vp-palette-vinclub-tet-plate-bottom);
+  --tet-plate-plinth: var(--vp-palette-vinclub-tet-plate-plinth);
+}
+
+.dark [data-tet="2027"] {
+  color-scheme: dark;
+  --background: var(--vp-palette-vinclub-tet-background-5);
+  --background-muted: var(--vp-palette-vinclub-tet-background-muted-3);
+  --secondary: var(--vp-palette-vinclub-tet-secondary-6);
+  --tertiary: var(--vp-palette-vinclub-tet-tertiary-2);
+  --foreground: var(--vp-palette-vinclub-tet-foreground-6);
+  --foreground-secondary: var(--vp-palette-vinclub-tet-foreground-secondary-6);
+  --foreground-tertiary: var(--vp-palette-vinclub-tet-foreground-tertiary-3);
+  --brand: var(--vp-palette-vinclub-tet-head-1);
+  --brand-foreground: var(--vp-palette-vinclub-tet-foreground-5);
+  --foreground-brand: var(--vp-palette-vinclub-tet-foreground-brand-6);
+  --btn-secondary-bg: var(--vp-palette-vinclub-tet-btn-secondary-bg-3);
+  --border: var(--vp-palette-vinclub-tet-border-3);
+  --border-bold: var(--vp-palette-vinclub-tet-foreground-tertiary-3);
+  --border-border: var(--vp-palette-vinclub-tet-border-3);
+  --border-brand: var(--vp-palette-vinclub-tet-head-1);
+  --ring: var(--vp-palette-vinclub-tet-head-1);
+  --disabled-fg: var(--vp-palette-vinclub-tet-disabled-fg-3);
+  --disabled-bg: var(--vp-palette-vinclub-tet-secondary-6);
+  --success-subtle: var(--vp-palette-vinclub-tet-success-subtle-3);
+  --foreground-success: var(--vp-palette-vinclub-tet-foreground-success-3);
+  --warning-subtle: var(--vp-palette-vinclub-tet-warning-subtle-3);
+  --foreground-warning: var(--vp-palette-vinclub-tet-foreground-warning-3);
+  --danger-subtle: var(--vp-palette-vinclub-tet-danger-subtle-2);
+  --foreground-danger: var(--vp-palette-vinclub-tet-foreground-danger-2);
+  --info-subtle: var(--vp-palette-vinclub-tet-info-subtle-2);
+  --foreground-info: var(--vp-palette-vinclub-tet-foreground-info-2);
+
+  --vc-gold: var(--vp-palette-vinclub-tet-gold-5);
+  --vc-gold-light: var(--vp-palette-vinclub-tet-gold-light);
+  --vc-stone: var(--vp-palette-vinclub-tet-stone-2);
+  --vc-dark: var(--vp-palette-vinclub-tet-foreground-6);
+
+  --tet-sky-top: var(--vp-palette-vinclub-tet-sky-top-2);
+  --tet-sky-mid: var(--vp-palette-vinclub-tet-sky-mid-2);
+  --tet-glow: var(--vp-palette-vinclub-tet-glow-3);
+
+  --tet-hud-bg: linear-gradient(180deg, var(--vp-palette-vinclub-tet-hud-bg-stop-1-2), var(--vp-palette-vinclub-tet-hud-bg-stop-2));
+  --tet-hud-rim: var(--vp-palette-vinclub-tet-hud-rim-2);
+  --tet-hud-shadow: 0 8px 18px -10px var(--vp-palette-vinclub-tet-hud-shadow-layer-1-2), inset 0 1px 0 var(--vp-palette-vinclub-tet-hud-shadow-layer-2-2);
+  --tet-trough: var(--vp-palette-vinclub-tet-trough-2);
+  --tet-fill: linear-gradient(180deg, var(--vp-palette-vinclub-tet-fill-stop-1) 0%, var(--vp-palette-vinclub-tet-fill-stop-2-2) 100%);
+  --tet-ink-on-art: var(--vp-palette-vinclub-tet-foreground-6);
+  --tet-ink-on-plaque: var(--vp-palette-vinclub-tet-ink-on-plaque);
+  /* Vàng là chất liệu chủ của kit — gradient dùng chung cho nút, thanh, icon */
+  --tet-gold-1: var(--vp-palette-vinclub-tet-gold-1);
+  --tet-gold-2: var(--vp-palette-vinclub-tet-gold-2-2);
+  --tet-gold-3: var(--vp-palette-vinclub-tet-gold-3-2);
+  --tet-gold-4: var(--vp-palette-vinclub-tet-gold-4-2);
+  --tet-gold-grad: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-2) 38%, var(--tet-gold-3) 78%, var(--tet-gold-4) 100%);
+  --tet-crimson: var(--vp-palette-vinclub-tet-crimson);
+  --tet-vermilion: var(--vp-palette-vinclub-tet-vermilion);
+  --tet-head-1: var(--vp-palette-vinclub-tet-head-1-2);
+  --tet-head-2: var(--vp-palette-vinclub-tet-head-2-2);
+  --tet-head-3: var(--vp-palette-vinclub-tet-head-3-2);
+  --tet-card: var(--vp-palette-vinclub-tet-card);
+  --tet-pill-bg: var(--vp-palette-vinclub-tet-pill-bg);
+  --tet-tile-empty: var(--vp-palette-vinclub-tet-tile-empty-2);
+  --tet-coral-1: var(--vp-palette-vinclub-tet-sky-top);
+  --tet-coral-2: var(--vp-palette-vinclub-tet-coral-2-2);
+  --tet-ink-on-gold: var(--vp-palette-vinclub-tet-ink-on-gold-2);
+  --tet-btn-base: var(--vp-palette-vinclub-tet-btn-base-2);
+  --tet-btn-rim: var(--vp-palette-vinclub-tet-ink-on-gold-2);
+  --tet-glow-1: var(--vp-palette-vinclub-tet-glow-1-2);
+  --tet-glow-2: var(--vp-palette-vinclub-tet-glow-2-2);
+  --tet-token-1: var(--vp-palette-vinclub-tet-token-1-2);
+  --tet-token-2: var(--vp-palette-vinclub-tet-tertiary-2);
+  --tet-token-rim: var(--vp-palette-vinclub-tet-token-rim-2);
+
+  --tet-plate-top: var(--vp-palette-vinclub-tet-plate-top);
+  --tet-plate-mid: var(--vp-palette-vinclub-tet-plate-mid);
+  --tet-plate-bottom: var(--vp-palette-vinclub-tet-plate-bottom);
+  --tet-plate-plinth: var(--vp-palette-vinclub-tet-plate-plinth);
+}
+
+/* Tranh sảnh: trời ấm đổ xuống, quầng vàng sau dãy cửa. */
+.tet-scene {
+  background:
+    radial-gradient(120% 90% at 50% 68%, var(--tet-glow) 0%, transparent 62%),
+    linear-gradient(180deg, var(--tet-sky-top) 0%, var(--tet-sky-mid) 46%, var(--vc-stone) 100%);
+}
+
+/* Cửa đã mở có ánh vàng hắt lên chân cửa. */
+.tet-door-open {
+  box-shadow: 0 10px 28px -14px var(--vc-gold);
+}
+
+/* ── Lớp giao diện game ───────────────────────────────────────────────
+ * Hướng: soft-3D hiện đại (Douyin · Kuaishou · Weibo new year), KHÔNG hoa văn
+ * chạm trổ. Nút, header và thẻ dựng bằng CSS nên co giãn không méo; art chỉ lo
+ * nhân vật, cổng, hộp và icon.
+ */
+
+/* Nền tranh của sảnh */
+.tet-hall {
+  /* Đổi nền = đổi một biến. Dùng để xem nhiều hướng nền trên cùng màn thật. */
+  background-image: radial-gradient(ellipse at 50% 42%, var(--tet-glow), transparent 65%), linear-gradient(180deg, var(--tet-sky-top), var(--tet-sky-mid) 60%, var(--background));
+  background-size: cover;
+  background-position: center top;
+}
+.tet-reward-bg {
+  background-image: url("/vinclub/tet-2027/kit/bg-reward.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dải header gradient, tên chiến dịch là chữ trắng đậm — copy từ ref Weibo. */
+.tet-header {
+  background: linear-gradient(180deg, var(--tet-head-1) 0%, var(--tet-head-2) 60%, var(--tet-head-3) 100%);
+}
+.tet-title {
+  color: var(--vp-color-foreground-white);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgb(from var(--vp-color-component-vinclub-tet-tet-shadow-rose) r g b / 0.35), 0 6px 16px rgb(from var(--vp-color-component-vinclub-tet-tet-shadow-rose) r g b / 0.3);
+}
+
+/* Thẻ trắng bo lớn nổi trên gradient — khối nội dung chính của mọi màn. */
+.tet-frame {
+  background: var(--tet-card);
+  border-radius: var(--vp-radius-card);
+  padding: var(--vp-space-card-padding);
+  box-shadow: 0 12px 28px -14px rgb(from var(--vp-color-component-vinclub-tet-tet-frame-shadow-rose) r g b / 0.35);
+}
+.tet-dialog {
+  background: var(--tet-card);
+  border-radius: var(--vp-radius-card);
+  padding: var(--vp-space-stack-xl) var(--vp-space-card-padding);
+  box-shadow: 0 18px 40px -16px rgb(from var(--vp-color-component-vinclub-tet-tet-dialog-shadow-rose) r g b / 0.45);
+}
+
+/* Nút: viên nhộng gradient, bóng mềm, không viền kim loại. */
+.tet-btn {
+  --tet-btn-h: 56px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-detail-gap);
+  min-height: var(--tet-btn-h);
+  padding: var(--vp-space-button-padding-md-block) var(--vp-space-button-padding-lg-inline);
+  border: 0;
+  border-radius: var(--vp-radius-action-pill);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+.tet-btn-label { display: block; }
+.tet-btn-sub { display: block; opacity: 0.85; }
+
+/* Nút chính HAI LỚP, clone từ ref Alipay 理财周: mặt vàng gradient, viền kem mỏng
+   bên trong, ngồi trên một đế đỏ dày. Đế dựng bằng box-shadow nên không cần ảnh
+   và không bao giờ méo khi nút co giãn. */
+.tet-btn-primary {
+  background: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-2) 42%, var(--tet-gold-3) 100%);
+  color: var(--tet-ink-on-gold);
+  box-shadow:
+    inset 0 0 0 2.5px var(--tet-btn-rim),
+    inset 0 2px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.6),
+    0 6px 0 0 var(--tet-btn-base),
+    0 16px 24px -10px rgb(from var(--vp-color-component-vinclub-tet-tet-shadow-rose) r g b / 0.55);
+}
+
+/* Nút nhấn sáng, clone từ ref 同程旅行: gradient hồng-đỏ, quầng trắng mỏng bao
+   ngoài, bóng toả rộng. Dùng cho nút gom thẻ / nút phụ nổi. */
+.tet-btn-glow {
+  background: linear-gradient(180deg, var(--tet-glow-1) 0%, var(--tet-glow-2) 100%);
+  color: var(--vp-color-foreground-white);
+  box-shadow:
+    0 0 0 4px rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.38),
+    inset 0 2px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.45),
+    0 14px 26px -8px rgb(from var(--vp-color-component-vinclub-tet-tet-btn-glow-shadow-red) r g b / 0.6);
+}
+
+.tet-btn-secondary {
+  background: linear-gradient(180deg, var(--tet-coral-1) 0%, var(--tet-coral-2) 100%);
+  color: var(--vp-color-foreground-white);
+  box-shadow: 0 6px 0 0 rgb(from var(--vp-color-component-surface-shadow-pigment) r g b / 0.12), 0 12px 20px -8px rgb(from var(--vp-color-component-vinclub-tet-tet-btn-secondary-shadow-rose) r g b / 0.5);
+}
+
+.tet-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 0 0 2.5px var(--tet-btn-rim),
+    0 1px 0 0 var(--tet-btn-base),
+    0 4px 8px -4px rgb(from var(--vp-color-component-vinclub-tet-tet-btn-shadow-rose) r g b / 0.5);
+}
+.tet-btn-glow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 3px rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.3), 0 5px 10px -5px rgb(from var(--vp-color-component-vinclub-tet-tet-btn-glow-shadow-red) r g b / 0.5);
+}
+.tet-btn:disabled {
+  filter: grayscale(0.5);
+  opacity: 0.55;
+  box-shadow: 0 4px 0 0 rgb(from var(--vp-color-component-surface-shadow-pigment) r g b / 0.12);
+}
+
+.tet-btn-round {
+  border: 0;
+  border-radius: var(--vp-radius-action-pill);
+  background: var(--tet-pill-bg);
+  color: var(--tet-ink-on-art);
+  box-shadow: 0 6px 14px -6px rgb(from var(--vp-color-component-vinclub-tet-tet-btn-round-shadow-rose) r g b / 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 90ms ease-out;
+}
+.tet-btn-round:active { transform: scale(0.94); }
+
+/* Thẻ HUD và nhãn nổi trên tranh. */
+.tet-pill {
+  padding: var(--vp-space-stack-sm) var(--vp-space-surface-inline-inset);
+  border-radius: var(--vp-radius-chip);
+  background: var(--tet-pill-bg);
+  color: var(--tet-ink-on-art);
+  box-shadow: 0 6px 14px -6px rgb(from var(--vp-color-component-vinclub-tet-tet-pill-shadow-rose) r g b / 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Thanh tiến trình: rãnh mềm, phần đầy gradient vàng. */
+.tet-bar {
+  --tet-bar-h: 18px;
+  position: relative;
+  display: block;
+  height: var(--tet-bar-h);
+  border-radius: var(--vp-radius-chip);
+  background: var(--tet-trough);
+  box-shadow: inset 0 2px 4px rgb(from var(--vp-color-component-vinclub-tet-tet-bar-shadow-rose) r g b / 0.28);
+  overflow: hidden;
+}
+.tet-bar-fill {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  border-radius: var(--vp-radius-chip);
+  background: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-2) 45%, var(--tet-gold-3) 100%);
+  box-shadow: inset 0 1px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.75);
+  transition: width 240ms ease-out;
+}
+
+/* Ô vật phẩm / ô mã dự thưởng — viên gạch bo tròn, nền vàng hoặc trống. */
+.tet-tile {
+  border-radius: var(--vp-radius-card-panel);
+  background: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-2) 55%, var(--tet-gold-3) 100%);
+  box-shadow: 0 8px 16px -8px rgb(from var(--vp-color-component-vinclub-tet-tet-tile-shadow-gold) r g b / 0.55), inset 0 1.5px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.7);
+}
+.tet-tile-empty {
+  border-radius: var(--vp-radius-card-panel);
+  background: var(--tet-tile-empty);
+  box-shadow: inset 0 2px 4px rgb(from var(--vp-color-component-vinclub-tet-tet-tile-empty-shadow-rose) r g b / 0.16);
+}
+
+/* Ô token sưu tập: thẻ nhỏ bo mềm, nền gradient kem-hồng, viền mảnh, nhãn nằm
+   DƯỚI thẻ chứ không nằm trong — đúng cách ref 同程旅行 xếp hàng thẻ. */
+.tet-token {
+  position: relative;
+  border-radius: var(--vp-radius-card-compact);
+  background: linear-gradient(180deg, var(--tet-token-1) 0%, var(--tet-token-2) 100%);
+  box-shadow: inset 0 0 0 1.5px var(--tet-token-rim), 0 6px 12px -8px rgb(from var(--vp-color-component-vinclub-tet-tet-token-shadow-rose) r g b / 0.5);
+}
+.tet-token-empty {
+  border-radius: var(--vp-radius-card-compact);
+  background: var(--tet-tile-empty);
+  box-shadow: inset 0 0 0 1.5px rgb(from var(--vp-color-component-vinclub-tet-tet-token-empty-shadow-rose) r g b / 0.12);
+}
+.tet-token-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--vp-radius-chip);
+  background: var(--tet-glow-2);
+  color: var(--vp-color-foreground-white);
+  box-shadow: 0 0 0 2px var(--tet-card);
+}
+
+/* Thanh tiến trình đóng khung, clone từ ref Alipay: rãnh + số ở phải, nhãn cấp
+   nằm trong một biển nhỏ ngay dưới. */
+.tet-gauge {
+  border-radius: var(--vp-radius-list-group);
+  background: var(--tet-pill-bg);
+  box-shadow: 0 8px 18px -10px rgb(from var(--vp-color-component-vinclub-tet-tet-gauge-shadow-rose) r g b / 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Dải nút tròn bám mép phải, clone từ ref Alipay (?, nhạc, quà). */
+.tet-rail {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-stack-sm);
+}
+
+/* Chấm chuỗi ngày. */
+.tet-dot {
+  background: var(--tet-tile-empty);
+  box-shadow: inset 0 1px 2px rgb(from var(--vp-color-component-vinclub-tet-tet-dot-shadow-rose) r g b / 0.2);
+}
+.tet-dot-on {
+  background: linear-gradient(180deg, var(--tet-gold-1) 0%, var(--tet-gold-3) 100%);
+  box-shadow: inset 0 1px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.7);
+}
+
+/* Chữ đặt thẳng trên tranh cần viền mềm để luôn đọc được. */
+.tet-on-art {
+  color: var(--tet-ink-on-art);
+  text-shadow: 0 1px 0 rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.75), 0 2px 8px rgb(from var(--vp-color-component-vinclub-tet-tet-on-art-shadow-gold) r g b / 0.9);
+}
+.dark .tet-on-art {
+  text-shadow: 0 1px 2px rgb(from var(--vp-color-component-surface-shadow-pigment) r g b / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-btn, .tet-btn-round, .tet-bar-fill { transition: none; }
+}
+
+/* Clay diorama: canvas objects take their palette from the same CSS tokens. */
+.tet-scene, .tet-scene-2d { position: relative; height: 420px; flex-shrink: 0; }
+.tet-scene-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tet-scene-label {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 64px; min-height: 48px; gap: var(--vp-space-detail-gap); padding: var(--vp-space-inline-xs);
+  color: var(--foreground); pointer-events: auto; white-space: nowrap;
+  border-radius: var(--vp-radius-surface-compact); background: transparent; cursor: pointer;
+}
+.tet-scene-label.is-active { background: var(--tet-pill-bg); box-shadow: var(--tet-hud-shadow); }
+.tet-scene-label:focus-visible { outline: 2px solid var(--foreground-brand); outline-offset: 2px; }

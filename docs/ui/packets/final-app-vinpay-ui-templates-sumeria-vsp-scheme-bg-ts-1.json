@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-ui-templates-sumeria-vsp-scheme-bg-ts-1",
+ "title": "DLS final: app/(vinpay)/ui-templates/sumeria/vsp/scheme-bg.ts part 1",
+ "prompt": "DLS packet final-app-vinpay-ui-templates-sumeria-vsp-scheme-bg-ts-1. In `app/(vinpay)/ui-templates/sumeria/vsp/scheme-bg.ts` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 17 [color]: `l7:{base:\"#f1e5cf\",hi:\"#fffaf0\",lo:\"#d8bd8e\",accent:\"#b08d52\",dark:false}, /* dls-allow: hex-color — artwork: generated scheme background palette */`\n- 18 [color]: `l8:{base:\"#e5e2dd\",hi:\"#f9f8f6\",lo:\"#c6c1b9\",accent:\"#7f7a72\",dark:false}, /* dls-allow: hex-color — artwork: generated scheme background palette */`\n- 20 [color]: `l6:{base:\"#f1e5cf\",hi:\"#fffaf0\",lo:\"#d8bd8e\",accent:\"#b08d52\",dark:false}, /* dls-allow: hex-color — artwork: generated scheme background palette */`\n- 21 [color]: `d1:{base:\"#060606\",hi:\"#24211c\",lo:\"#000000\",accent:\"#b08d52\",dark:true}, /* dls-allow: hex-color — artwork: generated scheme background palette */`\n- 22 [color]: `d11:{base:\"#000000\",hi:\"#2a2621\",lo:\"#000000\",accent:\"#c2a06a\",dark:true}, /* dls-allow: hex-color — artwork: generated scheme background palette */`\n- 60 [color]: `for(let y=0;y<H;y++){ctx.fillStyle=rgba(p.dark?p.accent:\"#ffffff\",(p.dark?.05:.18)*r());ctx.fillRect(0,y,W,1)}fadeBottom(ctx,p,.45,.85)}, /* dls-allow: hex-colo`\n- 63 [color]: `ctx.filter=\"blur(38px)\";let g=ctx.createLinearGradient(0,-90,0,90);g.addColorStop(0,\"rgba(255,255,255,0)\");g.addColorStop(.5,p.dark?\"rgba(214,190,150,.20)\":\"rgb`\n- 64 [color]: `ctx.filter=\"blur(6px)\";g=ctx.createLinearGradient(0,-14,0,14);g.addColorStop(0,\"rgba(255,255,255,0)\");g.addColorStop(.5,p.dark?\"rgba(240,224,196,.32)\":\"rgba(255`\n- 65 [color]: `ctx.filter=\"blur(.6px)\";const c=ctx.createLinearGradient(-W*1.2,0,W*1.2,0);c.addColorStop(0,\"rgba(255,255,255,0)\");c.addColorStop(.45,p.dark?\"rgba(255,246,230,.`\n- 69 [color]: `calm:(ctx,p,r)=>{const g=ctx.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,p.dark?\"#1a1713\":\"#e8d3ac\");g.addColorStop(.45,p.dark?\"#0c0b09\":\"#f2e6d0\");g.add`\n- 70 [color]: `const l=ctx.createRadialGradient(W*.18,-40,10,W*.18,-40,W*1.1);l.addColorStop(0,p.dark?\"rgba(255,230,190,.10)\":\"rgba(255,252,244,.85)\");l.addColorStop(1,\"rgba(2`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-ui-templates-sumeria-vsp-scheme-bg-ts-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/scheme-bg.ts"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/scheme-bg.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/scheme-bg.ts"
+ ]
+}

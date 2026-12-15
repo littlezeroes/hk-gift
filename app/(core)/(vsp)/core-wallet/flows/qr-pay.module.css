@@ -1,0 +1,231 @@
+/* QR payment journey — Figma [Handoff] QR 6050:51677, VSP DLS tokens only (colours/radius from tokens, type from typo-* utilities). */
+.navIcon { display:flex; align-items:center; justify-content:center; width:44px; height:44px; padding:var(--vp-space-surface-block-inset); border:0; border-radius:var(--vp-radius-control-round); background:none; color:inherit; }
+/* DLS _Top navigation bar plain back (4436:1508): 44 hit, pl 8 · pr 12 · py 10, arrow-left-01 24 stroke 1.7. */
+.navIcon[data-kind="back"] { padding:var(--vp-space-surface-block-inset) var(--vp-space-inline-lg) var(--vp-space-surface-block-inset) var(--vp-space-inline-md); }
+.navIcon svg { flex-shrink:0; }
+.homeBar { position:absolute; left:50%; bottom:var(--vp-space-stack-sm); width:139px; height:5px; translate:-50% 0; border-radius:var(--vp-radius-indicator-round); background:var(--foreground); }
+
+/* ── Scan ─────────────────────────────────────────────────────────── */
+.scan { position:relative; isolation:isolate; overflow:hidden; width:100%; max-width:none; height:min(844px,100dvh); background:var(--vp-color-background-contextual-black); color:var(--vp-color-foreground-white); }
+.camera { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+/* Mask keeps its 390 × 844 geometry so the hole stays under the 300 viewfinder at any phone width; the shadow extends its scrim (Grey.800 85%) past the edges. */
+.mask { position:absolute; top:0; left:50%; width:390px; max-width:none; height:844px; transform:translateX(-50%); pointer-events:none; box-shadow:0 0 0 100vmax var(--vp-color-background-contextual-overlay-strong); }
+.scanLayer { position:relative; z-index:1; display:flex; flex-direction:column; height:100%; }
+.scanHeader[class] { background:transparent; color:var(--vp-color-foreground-white); }
+.scanContent { position:absolute; top:129px; left:0; right:0; display:flex; flex-direction:column; align-items:center; padding:0 var(--vp-space-screen-inset); }
+/* DLS Chip / secondary Button on the camera: Background/Contextual/Overlay fill, white ink (Figma tab + VSP_Button/Brand overlay). */
+.onDark[class] { --btn-secondary-bg:var(--vp-color-background-contextual-overlay); border:0; background:var(--vp-color-background-contextual-overlay); color:var(--vp-color-foreground-white); }
+.onDark[class] > span:first-child { background:var(--vp-color-background-contextual-overlay)!important; }
+/* Chip "Quét QR từ mọi ngân hàng": nhãn bên trong không tô nền lần hai (lộ thành vệt khi nền màn tối hẳn). */
+.onDark[class] > span:only-child { background:transparent!important; }
+/* user 2026-11-17 bug: since Button is the DLS adapter it sets its ink and fill inline (--button-fill, color), which beat the
+   rules above — "Tải ảnh lên" went dark-on-dark. Force the on-camera look through the same variables. */
+.onDark[class] { color:var(--vp-color-foreground-white)!important; --button-fill:var(--vp-color-background-contextual-overlay)!important; }
+.onDark[class] :global(.vsp-button-bg) { background:var(--vp-color-background-contextual-overlay)!important; }
+.onDark[class] :global(.vsp-button-label), .onDark[class] svg { color:var(--vp-color-foreground-white)!important; }
+.viewfinder { position:relative; width:var(--vp-layout-qr-camera-square); height:var(--vp-layout-qr-camera-square); margin-top:var(--vp-space-stack-lg); padding:0; border:0; background:none; cursor:pointer; }
+/* Khung quét + vạch quét theo màu brand (user 2026-11-19 "màu scan theo màu brand: GSM teal, VCL vàng"); góc khung = SVG làm mask để màu đi theo token. */
+.scan { --scan-accent:var(--brand-yellow); }
+:global([data-brand="gsm"]) .scan { --scan-accent:var(--vp-color-background-inverse-strong); }
+.corners { position:absolute; inset:-2px; width:304px; height:304px; background:var(--scan-accent); -webkit-mask:url(/core-wallet/qr-pay/scan-corners.svg) center / 100% 100% no-repeat; mask:url(/core-wallet/qr-pay/scan-corners.svg) center / 100% 100% no-repeat; }
+.beam { position:absolute; left:8px; right:8px; top:12px; height:3px; border-radius:var(--vp-radius-indicator-round); background:linear-gradient(90deg,transparent,var(--scan-accent) 20%,var(--scan-accent) 80%,transparent); box-shadow:0 0 16px 2px color-mix(in srgb,var(--scan-accent) 60%,transparent); animation:qr-beam 2.4s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes qr-beam { to { transform:translateY(270px); } }
+.hint { margin-top:var(--vp-space-section-break-spacious); text-align:center; }
+.upload[class] { width:auto; margin-top:var(--vp-space-stack-md); }
+.countries { display:flex; align-items:center; gap:var(--vp-space-inline-md); margin-top:var(--vp-space-section-gap); }
+/* Reviewer QD-scan-default (23/11): GreenSM chưa hỗ trợ QR Global → không có hàng quốc gia, không có logo VietQR Pay / VietQR Global. */
+:global([data-brand="gsm"]) .countries[class], :global([data-brand="gsm"]) .qrGlobalOnly[class] { display:none; }
+.flags { display:flex; isolation:isolate; }
+.flags img { position:relative; width:24px; height:24px; margin-right:calc(-1 * var(--vp-space-inline-sm)); }
+.flags img:nth-child(1){z-index:5}.flags img:nth-child(2){z-index:4}.flags img:nth-child(3){z-index:3}.flags img:nth-child(4){z-index:2}.flags img:last-child{z-index:1;margin-right:0}
+.scan .homeBar { background:var(--vp-color-foreground-white); }
+/* Short phones keep upload/help reachable above the mode tabs. The camera
+   retains object-fit:cover; only the square viewfinder changes size. */
+@media (max-height:750px) {
+  :global(html[data-mobile-viewport]) .scanContent { top:calc(var(--vp-space-section-display-gap) + var(--app-safe-top)); bottom:90px; overflow-y:auto; scrollbar-width:none; padding-bottom:var(--vp-space-stack-lg); }
+  :global(html[data-mobile-viewport]) .viewfinder { width:min(300px,calc(100dvh - 340px)); height:auto; aspect-ratio:1; flex-shrink:0; }
+  :global(html[data-mobile-viewport]) .corners { width:calc(100% + 4px); height:calc(100% + 4px); }
+  :global(html[data-mobile-viewport]) .mask { display:none; }
+  :global(html[data-mobile-viewport]) .camera { opacity:.45; }
+  :global(html[data-mobile-viewport]) .hint { margin-top:var(--vp-space-stack-lg); }
+  :global(html[data-mobile-viewport]) .upload { flex-shrink:0; }
+  :global(html[data-mobile-viewport]) .countries { margin-top:var(--vp-space-stack-lg); flex-shrink:0; }
+}
+@media (prefers-reduced-motion:reduce) { .beam { animation:none; top:50%; } }
+
+/* ── Confirm ──────────────────────────────────────────────────────── */
+.confirm { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; width:100%; max-width:none; height:min(844px,100dvh); background:var(--vp-color-background-surface-primary); color:var(--foreground); }
+.confirmLayer { display:flex; flex-direction:column; min-height:0; flex:1; }
+.confirmBody { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; padding-bottom:var(--vp-space-section-gap); }
+.amount { display:flex; align-items:baseline; padding:0 var(--vp-space-screen-inset); font-variant-numeric:tabular-nums; }
+.amount small { margin-left:0; opacity:.2; }
+.inform[class] { margin:var(--vp-space-stack-sm) var(--vp-space-item-gap) 0; }
+.arrow { display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin:var(--vp-space-detail-stack) 0 var(--vp-space-detail-stack) var(--vp-space-screen-inset); border:4px solid var(--vp-color-background-surface-primary); border-radius:var(--vp-radius-control-round); background:var(--secondary); }
+.recipient { display:flex; align-items:center; gap:var(--vp-space-inline-lg); margin:0 var(--vp-space-item-gap-compact); padding:var(--vp-space-card-padding) var(--vp-space-surface-block-inset); border-radius:var(--vp-radius-card-medium); background:var(--secondary) center/cover no-repeat; }
+.recipientText { display:flex; flex-direction:column; gap:var(--vp-space-stack-xs); min-width:0; }
+.recipientText > * { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.recipientText > span { color:var(--foreground-secondary); }
+.rows { display:flex; flex-direction:column; padding:var(--vp-space-section-gap) var(--vp-space-screen-inset) 0; }
+.note[class] { margin-bottom:var(--vp-space-stack-sm); }
+.row { display:flex; align-items:center; justify-content:space-between; gap:var(--vp-space-inline-lg); min-height:40px; }
+.row dd { text-align:right; }
+.footer[class] { position:relative; flex-shrink:0; background:var(--vp-color-background-surface-primary-muted); }
+.sources { display:flex; flex-direction:column; gap:var(--vp-space-stack-md); padding:var(--vp-space-section-gap) 0 var(--vp-space-stack-lg); }
+.sourceList { display:flex; gap:var(--vp-space-inline-lg); }
+/* Figma "[Component] Payment method card horizontal": Background.Surface.Primary + Border.Primary, selected Border.Brand-secondary 1.5. */
+.dim { color:var(--vp-color-disabled-foreground); }
+.cta { padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) 0; }
+
+/* Face ID (FIDO ≤ 10tr): the system HUD, glyph then check. */
+
+/* ── Face capture (> 10tr) ────────────────────────────────────────── */
+.face { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; max-width:none; height:min(844px,100dvh); background:var(--vp-color-background-surface-primary); color:var(--foreground); --face-ring:var(--vp-color-foreground-danger); }
+.face[data-aligned] { --face-ring:var(--vp-color-foreground-success); }
+.face > :first-child { align-self:stretch; }
+.faceTitle { display:flex; flex-direction:column; gap:var(--vp-space-stack-sm); padding:var(--vp-space-stack-lg) var(--vp-space-screen-inset); text-align:center; }
+.faceFrame { position:relative; width:276px; height:376px; margin-top:var(--vp-space-section-gap); padding:var(--vp-space-inline-md); border:4px solid var(--face-ring); border-radius:var(--vp-radius-chip); transition:border-color 240ms ease; }
+
+
+.face[data-aligned] .faceFrame::after { opacity:0; }
+/* căn đúng: viền khung về xám, vòng tiến trình xanh (BiometricAlignmentFrame data-part="ring") chạy đè lên viền */
+.face[data-aligned] .faceFrame { border-color:var(--vp-color-border-tertiary); }
+.faceStatus { margin-top:var(--vp-space-section-gap); text-align:center; color:var(--face-ring); transition:color 240ms ease; }
+@media (prefers-reduced-motion:reduce) { .faceFrame,.faceStatus,.faceFrame::after { transition:none; } }
+
+/* ── QR mode switch (Figma [Component] QR_fixedBottom) ──────────────── */
+/* Floats over the scrolling content so the glass has something to blur. */
+.modeBar { position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-stack-lg); padding:var(--vp-space-stack-lg) var(--vp-space-card-padding) 0; pointer-events:none; }
+.modeBar > * { pointer-events:auto; }
+/* DLS Tab secondary on a Surface/Secondary track; the selected pill is re-pointed to the brand fill (Background/Contextual/Brand +
+   its foreground) so the active mode reads at a glance. Dark tone (camera): overlay track, white pill, black ink. */
+/* DLS GlassBar material: Overlay-evaluated + blur 10 + Elevation/Sheet. */
+.modeTabs[class] { width:auto; border-radius:var(--vp-radius-control-round); background:var(--vp-color-background-contextual-overlay-evaluated); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:var(--shadow-sheet); }
+.modeTabs[class] > div { padding:var(--vp-space-inline-xs); --secondary:var(--vp-color-background-contextual-inverse); --foreground:var(--vp-color-foreground-inverse); } /* user 2026-11-19: ô chọn = token Inverse (đen) mọi brand, như Radio / SelectBox */
+.modeBar[data-tone="dark"] .modeTabs[class] { background:var(--vp-color-background-contextual-overlay); -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px); }
+.modeBar[data-tone="dark"] .modeTabs[class] > div { --secondary:var(--vp-color-background-contextual-white); --foreground:var(--vp-color-foreground-black); --foreground-secondary:color-mix(in srgb,var(--vp-color-foreground-white) 75%,transparent); --vp-color-foreground-secondary:color-mix(in srgb,var(--vp-color-foreground-white) 75%,transparent); }
+.modeHome { width:139px; height:5px; margin-bottom:var(--vp-space-stack-sm); border-radius:var(--vp-radius-indicator-round); background:var(--foreground); }
+.modeBar[data-tone="dark"] .modeHome { background:var(--vp-color-foreground-white); }
+
+/* ── Payment / receive code pages ──────────────────────────────────── */
+.codePage,.codeFull { position:relative; isolation:isolate; transform:translateZ(0); overflow:hidden; display:flex; flex-direction:column; width:100%; max-width:none; height:min(844px,100dvh); background:var(--vp-color-background-surface-primary); color:var(--foreground); }
+.codeLayer { display:flex; flex-direction:column; flex:1; min-height:0; }
+.codeBody { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; padding:var(--vp-space-stack-lg) 0 calc(4 * var(--vp-space-section-heading-inset)); }
+.codeCard { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-stack-sm); margin:0 var(--vp-space-screen-inset); padding:var(--vp-space-inline-md); border-radius:var(--vp-radius-card); background:var(--wallet-shader-a, var(--vp-color-background-contextual-black)); }
+/* user 2026-11-19: nền thẻ mã = shader dùng chung (FlowingGradient của ShaderLayer), không ảnh tĩnh. Mã thanh toán xanh · Mã nhận tiền vàng. */
+.codeShader { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.codeShader [data-wallet-shader-state="ready"] { opacity:1; }
+/* user 2026-11-19 "mã nhận tiền và thanh toán phải là shader đen: 1 gold, 2 silver" — Mã thanh toán = shader đen ánh bạc. */
+.codeCard[data-tone="noir"] {
+  --wallet-shader-a:var(--vp-color-component-wallet-receive-noir-surface-bottom);
+  --wallet-shader-b:var(--vp-color-component-wallet-receive-noir-shader-mid);
+  --wallet-shader-c:var(--vp-color-component-wallet-receive-noir-shader-shade);
+  --wallet-shader-d:var(--vp-color-component-wallet-receive-noir-shader-glint);
+  background:linear-gradient(180deg,var(--vp-color-component-wallet-receive-noir-surface-top) 0%,var(--vp-color-component-wallet-receive-noir-surface-bottom) 100%);
+}
+.codeCard[data-tone="gold"] { --wallet-shader-a:var(--vp-color-component-card-receive-shader-a); --wallet-shader-b:var(--vp-color-component-card-receive-shader-b); --wallet-shader-c:var(--vp-color-component-card-receive-shader-c); --wallet-shader-d:var(--vp-color-component-card-receive-shader-d); background:var(--vp-color-component-card-receive-shader-a); } /* token Card/Receive/Shader-* (user 2026-11-19: VinClub đen + vàng, GreenSM đen + teal) */
+.codeMain { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-stack-sm); width:100%; padding:var(--vp-space-card-padding); border-radius:calc(var(--vp-radius-card) - var(--vp-space-stack-sm)); /* rule radius: R trong = R ngoài (codeCard 28) − đệm 8 */ background:var(--vp-color-background-surface-primary); color:var(--foreground); }
+.barcode { display:block; width:100%; aspect-ratio:294/56; padding:0; border:0; background:none; color:var(--foreground); }
+.barcode svg { width:100%; height:100%; }
+.payQr { display:block; width:220px; height:220px; padding:0; border:0; background:none; }
+.countdown { color:var(--foreground); font-weight:var(--vp-type-caption-m-weight); }
+.skelBar[class] { width:100%; height:56px; border-radius:var(--vp-radius-surface-inset); }
+/* user 03/12 "skeleton xấu": skeleton nút cùng hình viên thuốc như nút thật; trên nền thẻ tối dùng lớp phủ trắng mờ như nút Lưu / Chia sẻ. */
+.skelPill[class] { border-radius:var(--vp-radius-indicator-round); }
+.skelOnCard[class] { background:var(--vp-color-background-contextual-overlay); }
+.skelQr[class] { width:220px; height:220px; border-radius:var(--vp-radius-card-compact); }
+.skelLine[class] { width:140px; height:20px; border-radius:var(--vp-radius-indicator-round); }
+.cardActions { display:flex; justify-content:center; gap:var(--vp-space-inline-lg); padding:var(--vp-space-stack-sm) 0; }
+/* Glass action on the card (Figma "Button": white 15% fill, Title/XS-Subtle, foreground inverse). */
+/* DLS Button secondary 32 on the card art: Background/Contextual/Overlay fill, white ink. */
+.onCard[class] { --btn-secondary-bg:var(--vp-color-background-contextual-overlay); --foreground:var(--vp-color-foreground-white); color:var(--vp-color-foreground-white); }
+.onCard[class] > span:first-child { background:var(--vp-color-background-contextual-overlay)!important; }
+/* DLS Button (bridge) colours the label / icon spans itself: keep them white on the dark card foot (Figma: white on overlay). */
+.onCard[class], .onCard[class] :global(.vsp-button-label), .onCard[class] :global(.vsp-button-icon) { color:var(--vp-color-foreground-white)!important; }
+/* DLS Select Box (40020881:75) laid out as a source row: logo + name / detail. */
+.sourceBox[class] { width:auto; padding:var(--vp-space-stack-sm) var(--vp-space-card-padding-spacious) var(--vp-space-stack-sm) var(--vp-space-inline-lg); }
+.sourceRow { display:flex; align-items:center; gap:var(--vp-space-inline-md); text-align:left; white-space:nowrap; }
+.sourceText { display:flex; flex-direction:column; }
+/* Mã thanh toán: hàng nguồn = SourceCards dùng chung; chỉ thêm khoảng cách section 24 dưới thẻ mã. */
+.codeSources { padding-top:var(--vp-space-section-gap); }
+.sourceLogo { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:var(--vp-radius-control-round); background:var(--secondary); }
+
+
+.codeFullBody { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-section-gap); padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0; }
+.fullQr { width:var(--vp-layout-qr-camera-square); height:var(--vp-layout-qr-camera-square); }
+.fullBarcode { position:relative; width:150px; height:560px; color:var(--foreground); }
+/* The barcode turns 90° to fill the height (Figma 4007:55142). */
+.fullBarcodeTurn { position:absolute; left:50%; top:50%; width:560px; height:150px; transform:translate(-50%,-50%) rotate(90deg); }
+.fullBarcodeTurn svg { width:100%; height:100%; }
+
+.receiveMain { gap:var(--vp-space-item-gap); }
+.owner { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-stack-xs); text-align:center; }
+.phone { display:inline-flex; align-items:center; gap:var(--vp-space-inline-md); }
+.eye { display:flex; padding:0; border:0; background:none; color:var(--foreground); }
+.receiveQr { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-stack-sm); }
+/* Partner logos are dark-ink brand art: in dark they sit on the same white plate as the QR. */
+:global(.dark) .receiveQr > img { box-sizing:content-box; padding:var(--vp-space-stack-xs) var(--vp-space-inline-md); border-radius:var(--vp-radius-surface-compact); background:var(--vp-color-background-contextual-white); }
+.addAmount[class] { width:auto; --btn-secondary-bg:var(--vp-color-background-contextual-overlay-btn); }
+.addAmount[class] > span:first-child { background:var(--vp-color-background-contextual-overlay-btn)!important; }
+.amountTag { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-detail-gap); padding:0; border:0; background:none; color:var(--vp-color-foreground-primary); }
+.amountTag > span:first-child { display:inline-flex; align-items:center; gap:var(--vp-space-inline-sm); }
+.amountTag > span:last-child:not(:first-child) { color:var(--foreground-secondary); }
+/* DLS TextButton (bridge) wraps children in one span with an inline brand colour: stack amount over note.
+   review 05/12 QD-rc-plain (4000bb00): số tiền dùng foreground-primary như các số tiền khác; xanh success chỉ cho trạng thái thành công. */
+.amountTag > span:only-child { display:flex; flex-direction:column; align-items:center; gap:var(--vp-space-detail-gap); color:var(--vp-color-foreground-primary)!important; }
+.amountTag > span:only-child > span:first-child { display:inline-flex; align-items:center; gap:var(--vp-space-inline-sm); }
+.amountTag > span:only-child > span:last-child:not(:first-child) { color:var(--foreground-secondary); }
+.toast { position:absolute; left:var(--vp-space-card-padding); right:var(--vp-space-card-padding); bottom:calc(var(--vp-layout-tab-bar) + var(--vp-space-section-group-gap)); z-index:3; }
+
+/* Figma 0NxS "Add amount bottomsheet" (hug 671/844): amount 92 · note section 174 · chips row 64 · keypad / OS keyboard. */
+/* user 2026-11-19 "bug UI": nút Lưu dính sát bàn phím chữ khi focus ghi chú → khối ghi chú luôn chừa 16px dưới nút (chip nhanh bỏ pt tương ứng, nhịp cũ giữ nguyên). */
+.quick { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--vp-space-inline-md); padding:0 var(--vp-space-screen-inset) var(--vp-space-stack-lg); }
+.quickChip[class] { justify-content:center; width:100%; }
+.addOsKeyboard { margin-top:auto; }
+/* Reviewer QD-rc-note-limit (28/11) "Lỗi UI": DLS text keyboard [data-slot][data-variant] = absolute có cùng độ ưu tiên với rule cũ → bản build production (thứ tự CSS khác) để bàn phím đè kín sheet. Neo tĩnh với độ ưu tiên cao hơn (DLS: host chọn dock/static). */
+.addOsKeyboard > [data-slot="keyboard"][data-history-keyboard] { position:static; }
+
+/* Face ID glyph painted from the same token as the check (decor-biometric), via the Figma SVG as a mask. */
+/* PRD 10 CPQR: ảnh chụp / quay màn hình Mã thanh toán — vùng mã ra đen, phần còn lại giữ nguyên. */
+.capturedFull { background:var(--vp-color-background-contextual-black); }
+
+/* Chưa cấp quyền camera (user 2026-11-19): camera mờ + phủ đen; khối giải thích + nút trắng nằm giữa khung quét. */
+.permission { position:relative; margin-top:calc(-1 * var(--vp-layout-qr-camera-square)); transform:translateY(100px); /* cụm nằm giữa màn (chip trên đã ẩn) */ width:var(--vp-layout-qr-camera-square); height:var(--vp-layout-qr-camera-square); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 var(--vp-space-inline-lg); text-align:center; color:var(--vp-color-foreground-white); }
+.permissionIcon { display:flex; align-items:center; justify-content:center; width:64px; height:64px; margin-bottom:var(--vp-space-stack-xl); border-radius:var(--vp-radius-control-round); background:var(--vp-color-background-contextual-overlay); }
+.permissionSub { margin-top:var(--vp-space-stack-xs); color:color-mix(in srgb,var(--vp-color-foreground-white) 64%,transparent); }
+.permission > :global(button), .permission > button { margin-top:var(--vp-space-section-gap); min-width:200px; }
+.permission > .upload[class] { margin-top:var(--vp-space-stack-md); min-width:0; }
+/* user 2026-11-23: "button dưới phải bằng button trên" — Mở cài đặt và Tải ảnh QR cùng một bề rộng */
+.permission > .whiteButton[class], .permission > .upload[class] { width:240px; min-width:0; } /* "Tải ảnh lên" dưới "Mở cài đặt": giữ đúng dáng nút overlay của màn quét */
+/* user 2026-11-19 "mở cài đặt circle radius 1000": nút bo tròn hẳn (radius full), cả khung lẫn lớp nền DLS. */
+.permission > .whiteButton[class], .permission > .whiteButton[class] :global(.vsp-button-bg) { border-radius:var(--vp-radius-control-round)!important; corner-shape:round; }
+.whiteButton[class] { --button-fill:var(--vp-color-foreground-white)!important; }
+.whiteButton[class] :global(.vsp-button-bg) { background:var(--vp-color-foreground-white)!important; }
+.whiteButton[class] :global(.vsp-button-label) { color:var(--vp-color-background-contextual-black)!important; }
+/* Thêm số tiền = màn số tiền Header bên nhận (Huy 09/12): ghi chú dưới số tiền; chip gợi ý + Lưu / Xoá số tiền ngay trên bàn phím. */
+.receiveAmount[class] { margin-bottom:0; }
+.receiveNote { padding:0 var(--vp-space-screen-inset); margin-bottom:auto; }
+.receiveActions { gap:var(--vp-space-inline-md); padding:0 var(--vp-space-screen-inset) var(--vp-space-stack-md); }
+
+/* Huy 10/12 "Face ID phải nằm sát trên" + "faceID bé xíu… đúng iOS" + "faceID nó ko smooth với cái dynamic island":
+   HUD là chính island của khung máy giãn ra — điểm đầu / cuối trùng island Engine (token phone-island: 122×36, cách trên 11, bo 20, đen);
+   Engine ẩn island của nó khi có [data-face-id-hud] nên không thấy hai lớp. Một chuyển động liền width/height/bo (0,5s), không fade khối đen.
+   Glyph chỉ hiện sau khi giãn xong và ẩn trước khi co. Khi quét, ô 120 che tạm tiêu đề / tab như iOS thật. */
+.fidoIsland { position:absolute; inset:0 0 auto; z-index:55; display:flex; justify-content:center; padding-top:var(--vp-x-screen-phone-island-top); pointer-events:none; }
+.fidoPill { --fido-in: var(--vp-duration-500); --fido-hold: calc(var(--vp-duration-300) + var(--vp-duration-150));
+  display:flex; align-items:center; justify-content:center; width:var(--vp-size-120); height:var(--vp-size-120); border-radius:var(--vp-x-screen-biometric-hud-radius); background:var(--vp-color-background-absolute-black); color:var(--vp-color-foreground-white); overflow:hidden;
+  animation:fido-expand var(--fido-in) var(--vp-easing-sheet-snap) both; }
+/* Xác thực xong: check hiện → giữ → check ẩn → island co về đúng cỡ island (giữ nguyên ở đó, không mờ đi). */
+.fidoPill[data-done] { color:var(--vp-color-extra-foreground-biometric); animation:fido-collapse var(--fido-in) var(--vp-easing-sheet-snap) calc(var(--fido-hold) + var(--vp-duration-150)) both; }
+.faceGlyphSm { display:block; width:var(--vp-size-56); height:var(--vp-size-56); background:currentColor; -webkit-mask:url(/core-wallet/auth/face-id.svg) center / contain no-repeat; mask:url(/core-wallet/auth/face-id.svg) center / contain no-repeat; }
+.fidoPill:not([data-done]) > * { animation:fido-glyph-in var(--vp-duration-150) var(--vp-easing-ease-out) var(--fido-in) both, fido-scan var(--vp-duration-700) var(--vp-easing-ease-in-out) calc(var(--fido-in) + var(--vp-duration-150)) infinite alternate; }
+.fidoPill[data-done] > * { animation:fido-glyph-in var(--vp-duration-150) var(--vp-easing-ease-out) both, fido-glyph-out var(--vp-duration-150) var(--vp-easing-standard) var(--fido-hold) forwards; }
+@keyframes fido-expand { from { width:var(--vp-x-screen-phone-island-width); height:var(--vp-x-screen-phone-island-height); border-radius:var(--vp-x-screen-phone-island-radius); } }
+@keyframes fido-collapse { to { width:var(--vp-x-screen-phone-island-width); height:var(--vp-x-screen-phone-island-height); border-radius:var(--vp-x-screen-phone-island-radius); } }
+@keyframes fido-glyph-in { from { opacity:0; transform:scale(.8); } }
+@keyframes fido-glyph-out { to { opacity:0; transform:scale(.8); } }
+@keyframes fido-scan { to { opacity:.55; } }
+@media (prefers-reduced-motion:reduce) {
+  .fidoPill, .fidoPill[data-done] { animation:fido-fade var(--vp-duration-200) linear both; }
+  .fidoPill > *, .fidoPill[data-done] > *, .fidoPill:not([data-done]) > * { animation:none; }
+}
+@keyframes fido-fade { from { opacity:0; } }

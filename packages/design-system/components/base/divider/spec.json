@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "divider",
+  "name": "Divider",
+  "tier": "base",
+  "purpose": "Separate adjacent content groups with an optional label.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "line",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": false
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "full",
+        "inset"
+      ],
+      "default": "full",
+      "description": "Selects full-width or inset separation."
+    },
+    "label": {
+      "type": "string",
+      "description": "Optional centered label; a falsy string renders a plain line."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "lineStyle": {
+      "type": "enum",
+      "enum": [
+        "solid",
+        "dash",
+        "big"
+      ],
+      "default": "solid",
+      "description": "Selects a stroke, dashed rule, or filled horizontal section break. Vertical big uses a solid stroke."
+    },
+    "orientation": {
+      "type": "enum",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Sets the separator axis within its parent."
+    }
+  },
+  "states": [
+    "full",
+    "inset",
+    "labeled",
+    "dash",
+    "vertical",
+    "big"
+  ],
+  "tokens": {
+    "root.padding-inline@inset": "space-divider-inset",
+    "line.height": "size-divider-stroke",
+    "line.fill": "color-border-primary",
+    "label.padding-inline": "space-divider-label",
+    "label.text": "type-divider-label",
+    "label.text-color": "color-component-control-foreground-secondary",
+    "label.fill": "color-component-control-background",
+    "line.width@dash": "space-inline-xs",
+    "line.gap@dash": "space-stack-sm",
+    "line.height@big": "size-divider-block",
+    "line.fill@big": "color-background-surface-secondary",
+    "label.text@dash": "type-body-xs"
+  },
+  "spacing": [
+    {
+      "relation": "divider inset ↔ control",
+      "level": 0,
+      "token": "space-divider-inset"
+    },
+    {
+      "relation": "divider label ↔ control",
+      "level": 0,
+      "token": "space-divider-label"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "divider.khi-dung-4b3322",
+      "rule": "Giữa các dòng chi tiết và dòng tổng tiền dùng đường kẻ nét đứt.",
+      "type": "khi-dung",
+      "related": [
+        "item-list"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        }
+      ]
+    },
+    {
+      "code": "divider.khi-dung-8d7faa",
+      "rule": "Các nhóm nội dung lớn, khác nhau trên một màn ngăn bằng đường kẻ dày kéo hết bề ngang.",
+      "type": "khi-dung",
+      "related": [
+        "item-list",
+        "section"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F06,F08"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/divider/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "divider.khi-dung-606270",
+      "rule": "Trong menu, các nhóm thao tác liên quan tách nhau bằng đường kẻ hoặc khoảng trống.",
+      "type": "khi-dung",
+      "related": [
+        "dropdown-menu"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/menus"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/menus/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "An optional centered label splits the horizontal line into two equal segments; a falsy label renders a plain line.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

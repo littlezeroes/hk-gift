@@ -1,0 +1,16 @@
+/* A compact brand animation below the QR scanner. */
+.vu-scan-target { position:relative;display:grid;place-items:center;width:100%;height:60px;margin-top:var(--vp-space-stack-sm);overflow:hidden; }
+.vu-scan-item { grid-area:1/1;display:flex;align-items:center;gap:var(--vp-space-item-gap-compact);opacity:0;
+  animation:vu-scan-cycle 3.2s cubic-bezier(.22,.68,.22,1) infinite;animation-delay:calc(var(--i) * -1.6s); }
+.vu-scan-logo { width:40px;height:40px;background:center/contain no-repeat; }
+.vu-scan-label { font-size:16px;line-height:24px;font-weight:600;color:var(--foreground); }
+@keyframes vu-scan-cycle {
+  0%,36% { opacity:1;transform:translateY(0) scale(1); }
+  48%,88% { opacity:0;transform:translateY(-22px) scale(.92); }
+  89% { opacity:0;transform:translateY(22px) scale(.92); }
+  100% { opacity:1;transform:translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vu-scan-target { display:flex;justify-content:center;gap:var(--vp-space-section-gap); }
+  .vu-scan-item { animation:none;opacity:1;transform:none; }
+}

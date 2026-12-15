@@ -1,0 +1,233 @@
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: min(844px, 100dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.phone[data-payment-layout="true"] .body {
+  padding-top: var(--vp-space-stack-lg);
+  border-radius: var(--vp-radius-sheet) var(--vp-radius-sheet) 0 0;
+}
+.body {
+  position: relative; z-index: 1;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--vp-radius-sheet) var(--vp-radius-sheet) 0 0;
+  background: var(--vp-color-background-surface-primary);
+}
+.phone[data-payment-layout="true"] .bodyWithBalance { padding-top: var(--vp-space-stack-lg); }
+/* Authentication uses one plain surface through status, navigation and content. */
+.phone.whiteHeader, .whiteHeader [data-wallet-header] { background: var(--vp-color-background-surface-primary); }
+.whiteHeader .body { border-radius: 0; }
+/* Phone heroBanner (Chi tiết voucher, v1 STAGING 13-01; user 04/12 screen recording; behaviour in _hero-scroll.ts):
+   the DLS header floats over a banner at the top of the content. See-through (round back, no title) while the banner shows;
+   the usual solid white header with the title once [data-hero-solid]. Pull-down stretch springs back via [data-releasing]. */
+.phone.withHero [data-wallet-header] { position: absolute; inset: 0 0 auto; z-index: 2; transition: background-color var(--vp-duration-180) var(--vp-easing-ease-out); }
+.heroContent { position: relative; }
+.hero { position: relative; transform-origin: 50% 100%; }
+.heroContent[data-releasing], .hero[data-releasing] { transition: transform var(--vp-duration-320) var(--vp-easing-ease-out); }
+@media (prefers-reduced-motion: reduce) { .heroContent[data-releasing], .hero[data-releasing], .phone.withHero [data-wallet-header] { transition: none; } }
+/* Transfer recipient headers use the same plain surface as their content. */
+.phone.transferHeader[data-wallet-background] { background: var(--vp-color-background-surface-primary); }
+.transferHeader .body { border-radius: 0; }
+/* user 2026-11-17: black header = wallet noir (the warm black of the card on Tiện ích) with the shared animated shader,
+   and no foil-line pattern. The frame owns the surface; the header is transparent so the shader shows through. */
+.blackHeader [data-wallet-header] { background: transparent; }
+.phone.blackHeader [data-wallet-header] { background: transparent !important; position: relative; z-index: 1; }
+.phone.blackHeader [data-wallet-shader]:not(:global([data-brand="gsm"]) *) { display: block !important; } /* GreenSM không có shader (header trắng như Lịch sử, user 2026-11-19) — rule cũ đè mất rule ẩn của GSM */
+.phone.blackHeader [data-wallet-shader-state="ready"] { opacity: .22; }
+/* Nạp/Rút (funding) on the black header: frame behind the card is black too (no brand colour at the rounded corners),
+   and the segment reads on dark — selected = white pill + dark label, unselected = white 70%. */
+.phone.blackHeader {
+  --wallet-shader-a: var(--vp-color-component-header-payment-shader-a);
+  --wallet-shader-b: var(--vp-color-component-header-payment-shader-b);
+  --wallet-shader-c: var(--vp-color-component-header-payment-shader-c);
+  --wallet-shader-d: var(--vp-color-component-header-payment-shader-d);
+  --wallet-hero-effect-height: 220px;
+  background: var(--pay-header-surface);
+  transition: background-color 420ms ease;
+}
+/* Owns its surface also when the VinClub host skin turns wallet frames transparent. */
+.phone.blackHeader[data-wallet-ui] { background: var(--pay-header-surface) !important; }
+/* Nạp vào Sinh lời (user 2026-11-17): while the toggle is on, the header surface and its shader turn Sinh lời green. */
+.phone.blackHeader[data-header-tint="earn"] {
+  --wallet-earn-header: var(--vp-color-extra-background-wallet-earn-header);
+  --wallet-shader-a: var(--vp-color-extra-background-wallet-earn-shader-a);
+  --wallet-shader-b: var(--vp-color-extra-background-wallet-earn-shader-b);
+  --wallet-shader-c: var(--vp-color-extra-background-wallet-earn-shader-c);
+  --wallet-shader-d: var(--vp-color-extra-background-wallet-earn-shader-d);
+}
+.phone.blackHeader[data-header-tint="earn"][data-wallet-ui] { background: color-mix(in srgb, var(--wallet-earn-header) 75%, var(--vp-color-background-contextual-black)) !important; }
+.phone.blackHeader[data-header-tint="earn"] [data-wallet-shader] { filter: brightness(.7); }
+:global([data-brand="gsm"]) .phone.blackHeader[data-header-tint="earn"] .earnLights { background: color-mix(in srgb, var(--wallet-earn-header) 75%, var(--vp-color-background-contextual-black)); opacity: .8; }
+/* Green light rising through the header when Nạp vào Sinh lời switches on: a single soft sweep. */
+.earnLights { position: absolute; inset: 0 0 auto; height: 132px; overflow: hidden; pointer-events: none; z-index: 0; }
+.earnLights::before {
+  content: ""; position: absolute; inset: auto -10% 0; height: 90%;
+  background: radial-gradient(60% 100% at 50% 100%, color-mix(in srgb, var(--vp-color-foreground-success) 60%, transparent), transparent 72%);
+  filter: blur(22px);
+  animation: earn-sweep 1200ms cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes earn-sweep { from { transform: translateY(70%); opacity: 0; } 35% { opacity: 1; } to { transform: translateY(-130%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .earnLights { display: none; } }
+/* Green piggy of the Sinh lời card in Ví của tôi; coins drop into its slot while the toggle is on. */
+.earnPig { position: relative; width: 28px; height: 28px; flex: none; }
+.earnPig > img:first-child { display: block; width: 100%; height: 100%; object-fit: contain; }
+.earnCoin { position: absolute; left: calc(36% + (var(--i) - 1) * 9%); top: -30%; width: 26%; height: auto; opacity: 0; pointer-events: none; }
+.earnPig[data-on] .earnCoin { animation: earn-coins 3.6s linear calc(.15s + var(--i) * .34s) infinite; }
+.earnPig[data-on] > img:first-child { animation: earn-pig-bumps 3.6s ease-out .75s infinite; }
+@keyframes earn-coins {
+  0% { opacity: 0; transform: translate(-3px, -5px) rotate(-30deg) scaleX(1); animation-timing-function: ease-out; }
+  7% { opacity: 1; transform: translate(-1px, -6px) rotate(-14deg) scaleX(1); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  22% { opacity: 1; transform: translate(0, 9px) rotate(0) scaleX(.3); }
+  26%, 100% { opacity: 0; transform: translate(0, 11px) scaleX(.2); }
+}
+@keyframes earn-pig-bumps {
+  0% { transform: none; } 5% { transform: translateY(1px) scale(1.04, .96); } 10% { transform: none; }
+  15% { transform: translateY(1px) scale(1.04, .96); } 20% { transform: none; }
+  25% { transform: translateY(1px) scale(1.05, .95); } 32%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .earnPig .earnCoin { display: none; } .earnPig[data-on] > img:first-child { animation: none; } .phone.blackHeader { transition: none; } }
+/* Breathing room between the header chip / tabs and the sheet (Figma Pay header 114 → sheet). Every black-header screen. */
+.phone.blackHeader .body { margin-top: var(--vp-space-item-gap-compact); }
+/* user 2026-11-16: glass tab Nạp/Rút trên header đen quá đậm → tinh tế hơn: nền trắng 10%, viền tóc 6%, bỏ blur + highlight;
+   ô đang chọn là mảng trắng phẳng, không bóng. (Selector cũ ".blackHeader .phone" không khớp vì chính .phone mang .blackHeader,
+   nên trước giờ vẫn ăn lớp glass mặc định 28% + highlight.) */
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.amount :global(label) { justify-content: flex-start; gap: var(--vp-space-inline-sm); }
+.amount :global(input) { font-family: var(--vp-type-inputnative-heading-l-family); font-size: var(--vp-type-inputnative-heading-l-size); line-height: var(--vp-type-inputnative-heading-l-line-height); letter-spacing: var(--vp-type-inputnative-heading-l-letter-spacing); font-weight: var(--vp-type-inputnative-heading-l-weight); }
+.amount :global(p) { text-align: left; padding: 0; margin-top: var(--vp-space-stack-sm); }
+.amount :global(label > span) { opacity: 1; color: var(--vp-color-foreground-tertiary); font-family: var(--vp-type-inputnative-title-l-family); font-size: var(--vp-type-inputnative-title-l-size); line-height: var(--vp-type-inputnative-title-l-line-height); font-weight: var(--vp-type-inputnative-title-l-weight); letter-spacing: var(--vp-type-inputnative-title-l-letter-spacing); }
+.longAmount :global(input) { font-family: var(--vp-type-inputnative-heading-m-family); font-size: var(--vp-type-inputnative-heading-m-size); line-height: var(--vp-type-inputnative-heading-m-line-height); font-weight: var(--vp-type-inputnative-heading-m-weight); letter-spacing: var(--vp-type-inputnative-heading-m-letter-spacing); }
+.keypad :global(button) { width: 33.333333%; }
+.keypad :global(img) { filter: none; }
+.sourceCard { width: 150px; min-height: 60px; align-items: flex-start; padding: var(--vp-space-inline-md); border-radius: var(--vp-radius-input-option); }
+.sourceCard :global([data-slot="select-box-content"]) { align-items: flex-start; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.scanArea { position: relative; height: 276px; display: grid; place-items: center; background: var(--vp-color-background-surface-secondary); border-radius: var(--vp-radius-card); overflow: hidden; }
+.scanArea::after { content: ""; position: absolute; inset: 32px; border: 2px solid var(--vp-color-border-success); border-radius: var(--radius-14); pointer-events: none; }
+.scanArea svg { opacity: .14; }
+.workspace { display: grid; grid-template-columns: 244px minmax(390px, 1fr) 292px; min-height: calc(100vh - 88px); }
+.flowList { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
+.stateList { max-height: 600px; overflow-y: auto; scrollbar-width: thin; }
+.preview { display: flex; justify-content: center; align-items: flex-start; padding: var(--vp-space-section-gap) var(--vp-space-card-padding) var(--vp-space-section-break); min-width: 0; }
+.phoneBorder { width: 100%; max-width: none; overflow: hidden; box-shadow: 0 0 0 1px var(--vp-color-border-primary), 0 20px 70px var(--vp-color-background-contextual-overlay); }
+.tabBar { display: flex; gap: var(--vp-space-inline-xs); padding: var(--vp-space-stack-sm) var(--vp-space-card-padding); background: var(--vp-color-background-surface-primary); }
+.tabBar > * { flex: 1; }
+.reducedMotion { animation: none; }
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: 220px minmax(360px, 1fr); }
+  .inspector { grid-column: 1 / -1; }
+  .stateList { max-height: 340px; }
+}
+@media (max-width: 700px) {
+  .workspace { display: flex; flex-direction: column; }
+  .flowList { display: none; }
+  .preview { padding: var(--vp-space-card-padding); }
+  .phoneBorder { box-shadow: 0 0 0 1px var(--vp-color-border-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone :global(*) { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* The payment content sheet follows the same Revolut sheet radius. */
+:global(html[data-radius-profile="revolut"]) .phone[data-payment-layout="true"] .body {
+  border-top-left-radius: var(--app-radius-sheet);
+  border-top-right-radius: var(--app-radius-sheet);
+}
+
+/* Home tabs own persistent navigation; reserve its space on every child screen. */
+.homeTabs [data-core-phone] { height: 100dvh !important; padding-bottom: calc(var(--vp-layout-clearance-action) + var(--vp-space-item-gap-compact)); }
+.homeTabs [data-core-footer] { flex-shrink: 0; }
+.homeTabs [data-core-footer] > div:last-child { display: none; }
+.homeTabs [data-history-keyboard] { bottom: calc(var(--vp-layout-clearance-action) + var(--vp-space-item-gap-compact)); }
+.homeTabs [data-history-bottom-mask] { display: none; }
+.homeTabs [data-history-search-dock] { bottom: calc(var(--vp-layout-clearance-action) + var(--vp-space-item-gap-compact)); }
+.homeTabs [data-history-search-dock][data-keyboard-visible] { bottom: calc(var(--vp-layout-text-keyboard) + var(--vp-layout-clearance-action) + var(--vp-space-item-gap-compact)); }
+.homeTabs [data-core-footer] { position: relative; z-index: 41; }
+.homeTabs [data-glass-bar-fade] { height: 110px; }
+
+/* The mini-app iframe already subtracts its host navigation from its viewport. */
+.embeddedViewport{height:100dvh;overflow:hidden}
+.embeddedViewport [data-core-phone]{height:100dvh!important;max-width:none}
+
+
+
+/* Compact header segment, with a shared sliding selection surface. */
+/* R6 keeps the DLS status bar on touch devices; only the synthetic home bar is hidden. */
+@media (max-width: 500px) and (pointer: coarse) {
+  .phone :global(.w-\[139px\].h-\[5px\]), .phone [data-slot="screen-home-bar"], .phone [data-slot="screen-system-home-bar"] { display: none !important; }
+}
+
+/* Transfer amount header: recipient in the same glass pill as the Nạp/Rút segment (2 lines: who · account). */
+
+/* Black amount header (no host skin): the header re-points --foreground to white, so the pill inner must not paint
+   --background (white) under it — glass on black like the hosted header (scanqr bug: tên trắng trên trắng ở 390×844). */
+/* Recipient pill is left-aligned next to the back button (not centred like the Nạp/Rút segment). */
+.phone :global(:is([class*="page-header-module"],[class*="page-header_"])[class*="center"]):has(>:global(.transfer-recipient-pill)){left:var(--vp-layout-nav-bar);right:var(--vp-space-card-padding);transform:translateY(-50%);width:auto;max-width:none;display:flex;justify-content:flex-start}
+/* iOS letter keyboard under the note field / sheet (Figma D1 "Focus & show keyboard"); in flow, not floating. */
+.noteKeyboard { margin:var(--vp-space-stack-md) calc(-1 * var(--vp-space-screen-inset)) 0; }
+.noteKeyboard [data-history-keyboard][data-variant="text-search"] { position:static; }
+.noteKeyboardFooter [data-history-keyboard][data-variant="text-search"] { position:static; }
+
+/* Recipient starts directly after Back, with a readable 40px identity. */
+
+/* VinClub Brand Guideline: Primary Gold D9B06F; Key Black 292728.
+   A subtle static gold gradient; authentication uses whiteHeader. */
+.phone.goldHeader {
+  --funding-brand-gold: var(--vp-color-component-vinclub-brand-gold); /* dls-allow: hex-color — artwork: VinClub brand Primary Gold (header material) */
+  --funding-brand-ink: var(--vp-color-component-wallet-funding-brand-ink); /* dls-allow: hex-color — needs DLS token: VinClub Key Black ink on gold header */
+  --wallet-shader-a: var(--vp-color-component-wallet-wallet-shader-a); /* dls-allow: hex-color — artwork: gold header shader stop */
+  --wallet-shader-b: var(--vp-color-component-wallet-wallet-shader-b); /* dls-allow: hex-color — artwork: gold header shader stop */
+  --wallet-shader-c: var(--vp-color-component-wallet-wallet-shader-c); /* dls-allow: hex-color — artwork: gold header shader stop */
+  --wallet-shader-d: var(--vp-color-component-wallet-wallet-shader-d); /* dls-allow: hex-color — artwork: gold header shader stop */
+  --wallet-hero-effect-height: 220px;
+  --funding-gradient: linear-gradient(115deg, var(--vp-palette-wallet-funding-gradient-stop-1) 0%, var(--funding-brand-gold) 100%); /* dls-allow: hex-color — artwork: gold header gradient */
+  --wallet-canvas-gradient-size: 100% 220px;
+  background-color: var(--funding-brand-gold);
+}
+.goldHeader [data-wallet-header] {
+  background: transparent;
+  color: var(--funding-brand-ink);
+  --foreground: var(--funding-brand-ink);
+  --foreground-secondary: var(--funding-brand-ink);
+}
+.goldHeader [data-wallet-header] :is(button, svg, [data-status-bar], [data-status-bar] *) {
+  color: var(--funding-brand-ink) !important;
+}
+
+.phone.goldHeader .body { margin-top: var(--vp-space-item-gap-compact); }
+
+/* The Engine/VinClub host skin normally makes wallet frames transparent. Funding
+   and authentication own their surfaces, including when hostCanvas=sumeria. */
+.phone.goldHeader[data-wallet-ui] {
+  background: var(--funding-gradient) top center / 100% 220px no-repeat var(--funding-brand-gold) !important;
+}
+
+.phone.whiteHeader[data-wallet-ui], .phone.whiteHeader [data-wallet-header] {
+  background: var(--vp-color-background-surface-primary) !important;
+}
+/* Phone heroBanner (see .withHero): see-through header over the banner until the content title has passed under it. */
+.phone.whiteHeader.withHero:not([data-hero-solid]) [data-wallet-header] { background: transparent !important; }
+
+
+
+.approvalStage { position: relative; isolation: isolate; width: 100%; height: min(844px, 100dvh); overflow: hidden; }
+
+/* Nạp/Rút: giữ poster shader trong lúc shader động khởi tạo; GSM dùng cùng shader xanh khi bật Sinh lời. */
+.phone.blackHeader:has(.bodyWithBalance) [data-wallet-shader] { background: url("/core-wallet/materials/header-gold-shader.webp") center top / 100% 100% no-repeat; }
+.phone.blackHeader[data-header-tint="earn"]:has(.bodyWithBalance) [data-wallet-shader] { display: block !important; background-image: url("/core-wallet/materials/earn-green-shader.webp"); }
+:global([data-brand="gsm"]) .phone.blackHeader[data-header-tint="earn"] { --vp-color-component-header-payment-foreground: var(--vp-color-foreground-white); }
+/* Huy 10/12 Liên kết ngân hàng: mũi tên gợi ý "Đồng ý điều khoản để tiếp tục" nhún nhẹ xuống phía phần đồng ý; tắt khi giảm chuyển động. */
+.consentNudge { animation: consentNudge var(--vp-motion-surface-pulse-duration) var(--vp-motion-surface-pulse-easing) infinite; }
+@keyframes consentNudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--vp-space-inline-xs); } }
+@media (prefers-reduced-motion: reduce) { .consentNudge { animation: none; } }

@@ -1,0 +1,125 @@
+/* Stepper slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+.vsp-stepper {
+  flex-shrink: 0;
+  width: 100%;
+  padding: var(--vp-space-inline-xs) var(--vp-space-screen-inset)
+    var(--vp-space-stack-md);
+  color: var(--vp-color-foreground-primary);
+}
+.vsp-stepper ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vsp-stepper li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-inline-xs);
+  text-align: center;
+}
+.vsp-stepper [data-step-marker] {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--vp-x-stepper-marker-size);
+  height: var(--vp-x-stepper-marker-size);
+  border-radius: var(--vp-radius-indicator-round);
+  background: var(--vp-color-background-surface-secondary);
+  color: var(--vp-color-foreground-tertiary);
+  font-family: var(--vp-type-inputnative-caption-m-family);
+  font-size: var(--vp-type-inputnative-caption-m-size);
+  line-height: var(--vp-type-inputnative-caption-m-line-height);
+}
+.vsp-stepper li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: var(--vp-space-stack-md);
+  left: calc(50% + var(--vp-space-stack-lg));
+  width: calc(100% - var(--vp-x-stepper-connector-inset));
+  height: var(--vp-x-stepper-stroke);
+  background: var(--vp-color-border-primary);
+}
+.vsp-stepper li[data-state="done"]:after {
+  background: var(--vp-color-background-contextual-inverse);
+}
+.vsp-stepper
+  li:is([data-state="current"], [data-state="done"])
+  [data-step-marker] {
+  background: var(--vp-color-background-contextual-inverse);
+  color: var(--vp-color-foreground-white);
+}
+/* User 2026-11-30 "rớt dòng cũng được để không dính": nhãn chừa 4 mỗi bên (cách nhãn kế 8), dài thì xuống dòng. */
+/* User 30/11 "chữ chủ xe xuống hàng luôn": nhãn nhận \n để màn ngắt dòng chủ động, các bước cùng số dòng. */
+.vsp-stepper [data-step-label] {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: pre-line;
+  padding-inline: var(--vp-space-inline-xs);
+  font-family: var(--vp-type-inputnative-caption-m-family);
+  font-size: var(--vp-type-inputnative-caption-m-size);
+  line-height: var(--vp-type-inputnative-caption-m-line-height);
+  color: var(--vp-color-foreground-tertiary);
+}
+.vsp-stepper
+  li:is([data-state="current"], [data-state="done"])
+  [data-step-label] {
+  color: var(--vp-color-foreground-primary);
+}
+.vsp-stepper[data-variant="numbers"] {
+  display: flex;
+  justify-content: center;
+  padding: 0 0 var(--vp-space-stack-md);
+}
+.vsp-stepper[data-variant="numbers"] ol {
+  width: var(--vp-x-stepper-numbers-width);
+}
+.vsp-stepper[data-variant="numbers"] li {
+  flex: none;
+  flex-direction: row;
+}
+.vsp-stepper[data-variant="numbers"] li:not(:last-child) {
+  flex: 1;
+}
+.vsp-stepper[data-variant="numbers"] li:not(:last-child):after {
+  position: static;
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+.vsp-stepper[data-variant="numbers"] [data-step-marker] {
+  border: var(--vp-x-stepper-stroke) solid var(--vp-color-border-primary);
+  background: var(--vp-color-background-surface-primary);
+}
+.vsp-stepper[data-variant="numbers"]
+  li[data-state="current"]
+  [data-step-marker] {
+  border: calc(var(--vp-x-stepper-stroke) * 1.5) solid
+    var(--vp-color-background-contextual-inverse);
+  color: var(--vp-color-foreground-primary);
+}
+.vsp-stepper[data-variant="numbers"] li[data-state="done"] [data-step-marker] {
+  border-color: transparent;
+  background: var(--vp-color-background-contextual-inverse);
+  color: var(--vp-color-foreground-white);
+}
+.vsp-stepper[data-variant="numbers"]
+  li[data-state="current"]
+  [data-step-marker] {
+  background: var(--vp-color-background-surface-primary);
+}
+
+[data-slot="stepper-complete-glyph"] {
+  width: var(--vp-x-stepper-check-size);
+  height: var(--vp-x-stepper-check-size);
+}
+[data-slot="stepper-complete-glyph"] :is(path, circle, rect, line, polyline, polygon) {
+  stroke-width: var(--vp-x-stepper-check-stroke);
+}

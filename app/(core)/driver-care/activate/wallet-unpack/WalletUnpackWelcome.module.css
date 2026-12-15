@@ -1,0 +1,46 @@
+.hero{position:relative;width:320px;max-width:100%;height:360px;margin-inline:auto;isolation:isolate;flex-shrink:0;contain:layout style}
+.art.art{position:absolute;left:50%;top:88px;width:349px;height:294px;min-height:0;margin:0;padding:0;background:transparent!important;overflow:visible;transform:translateX(-50%) scale(.78);transform-origin:50% 0;pointer-events:none}
+.phone.phone{position:relative;width:349px;height:auto;min-height:0;margin:0;padding:0;background:transparent!important;overflow:visible;box-shadow:none;border-radius:0}
+/* This is the actual Utilities widget. Only its motion/white-page compositing changes. */
+.art :global(.lw-body){background:transparent!important}
+.art :global(.lw-back){background:var(--vp-color-background-contextual-black)!important;}
+.art :global(.lw-pocket){background:var(--vsp-colors-backgroundContextualBlack) url('/vinclub-design/cards/machined/onyx-field.webp') center/cover!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-foreground-white) 18%,transparent)!important}
+.art :global(.lw-pocket-blur){display:none!important}
+.art :global(.lw-cards){overflow:visible!important;clip-path:path("M-60 -150H409V269H349V271.5A22.5 22.5 0 0 1 326.5 294H22.5A22.5 22.5 0 0 1 0 271.5V269H-60Z")}
+.art :global(.lw-card){transition:none!important;transform-origin:50% 50%!important;will-change:transform,opacity}
+.art :global(.lw-back),.art :global(.lw-pocket-wrap){will-change:transform}
+.trigger.trigger{position:absolute;left:50%;top:88px;width:272px;height:230px;max-width:none!important;transform:translateX(-50%);padding:0!important;z-index:50;border:0!important;background:transparent!important;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;box-shadow:none!important}
+.trigger>span:first-child{display:none!important}
+.trigger>span:last-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trigger:focus-visible{outline:2px solid var(--vp-color-foreground-primary);outline-offset:8px;border-radius:var(--vp-radius-list-group)}
+@media(max-width:360px){.art.art{transform:translateX(-50%) scale(.7)}.trigger.trigger{width:244px;height:206px}}
+@media(prefers-reduced-motion:reduce){.art :global(.lw-card){will-change:opacity}}
+
+/* Utilities paints its whole phone noir. Onboarding keeps only the wallet opaque. */
+:global(#vinclub-onboarding-wallet) .phone{background:transparent!important;background-image:none!important;overflow:visible!important}
+
+.pig{position:absolute;left:calc(50% - 56px);top:108px;width:112px;height:112px;z-index:35;transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 8px 8px color-mix(in srgb,var(--vp-color-background-contextual-black) 20%,transparent));will-change:transform,opacity}
+.pig :global(.vsp-earn-pig-coin){animation:none!important;left:43%;top:-15%;opacity:0;will-change:transform,opacity}
+@media(max-width:360px){.pig{top:107px;transform-origin:50% 100%;scale:.9}}
+
+/* These are illustrations, so hide account copy and actual wallet action buttons. */
+.hero[data-variant=closed]:global(#vinclub-onboarding-wallet) :global(.lw-card)>*{visibility:hidden!important}
+.hero[data-variant=closed]:global(#vinclub-onboarding-wallet) :global(.lw-round-actions),.hero[data-variant=closed]:global(#vinclub-onboarding-wallet) :global(.lw-tab){display:none!important}
+.point{position:absolute;left:calc(50% - 88px);top:111px;width:155px;height:108px;z-index:36;pointer-events:none;filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--vp-color-background-contextual-black) 14%,transparent));will-change:transform,opacity}
+.point>img{width:88px;height:88px;object-fit:contain;transform-origin:50% 50%}
+ .ticket{position:absolute;left:67px;top:29px;width:112px;height:90px;pointer-events:none}
+.ticket img{display:block;width:100%;height:100%;object-fit:contain}
+
+.sparkle{position:absolute;left:100px;top:16px;width:12px;height:12px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--vp-color-background-inverse-strong,var(--vp-color-foreground-primary))}
+.sparkle:last-child{left:8px;top:89px;width:8px;height:8px}
+
+.hero[data-variant=opened]{width:100%;max-width:100%;height:340px}
+.hero[data-variant=opened] .art{top:26px;transform:translateX(-50%) scale(1)}
+.hero[data-variant=opened] .trigger{top:26px;width:349px;height:294px}
+@media(max-width:360px){.hero[data-variant=opened] .art{transform:translateX(-50%) scale(.85)}.hero[data-variant=opened] .trigger{width:297px;height:250px}}
+
+/* Animate the reused wallet without fighting its internal React-owned transform props. */
+.hero :global(.lw-back){transform:scaleY(var(--welcome-back-scale,.55))!important;transform-origin:50% 100%!important}
+.hero :global(.lw-card[data-kind=balance]){transform:translateY(var(--welcome-main-y,76px)) rotate(var(--welcome-main-turn,0deg))!important}
+.hero :global(.lw-card[data-kind=vpoint]){transform:translateY(var(--welcome-vpoint-y,144px))!important}
+.hero :global(.lw-card[data-kind=earn]){transform:translateY(var(--welcome-earn-y,110px))!important}

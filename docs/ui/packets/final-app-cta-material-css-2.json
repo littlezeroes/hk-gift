@@ -1,0 +1,23 @@
+{
+ "id": "final-app-cta-material-css-2",
+ "title": "DLS final: app/cta-material.css part 2",
+ "prompt": "DLS packet final-app-cta-material-css-2. In `app/cta-material.css` replace EVERY literal on these lines (29 uses) with DLS tokens:\n- 49 [color]: `--cta-ink:var(--foreground,var(--vp-color-button-secondary-foreground));`\n- 52 [color]: `--cta-shadow:inset 0 0 0 3px var(--cta-outline-inset,var(--vp-palette-cta-demo-demo-bg)),inset 0 0 0 4px var(--vp-palette-cta-material-cta-shadow-layer-2-8);`\n- 55 [color]: `--cta-surface:linear-gradient(115deg,var(--vp-palette-cta-material-cta-surface-stop-1-6) 0 11%,var(--vp-palette-cta-material-cta-surface-stop-2-7) 11.4% 25%,tra`\n- 57 [color]: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-7),inset 0 -2px 0 var(--vp-palette-cta-material-cta-shadow-layer-2-9);`\n- 63 [color]: `--cta-surface:linear-gradient(180deg,var(--vp-palette-cta-material-cta-surface-stop-1-7),var(--vp-palette-cta-material-cta-surface-stop-2-8));`\n- 65 [color]: `--cta-shadow:inset 0 2px 5px var(--vp-palette-reference-family-color-overlay-dark),inset 0 0 0 3px var(--vp-palette-cta-material-cta-shadow-layer-2-10),inset 0 `\n- 67 [color]: `--cta-label-shadow:0 1px 0 var(--vp-palette-overlay-black);`\n- 82 [color]: `[data-cta-material=\"logo-black\"]{--cta-ink:#cabea8;--cta-surface:#0e0d0b;--cta-border:#0e0d0b}`\n- 83 [color]: `[data-cta-material=\"logo-bronze\"]{--cta-ink:#cabea8;--cta-surface:#4d422e;--cta-border:#4d422e}`\n- 84 [color]: `[data-cta-material=\"graphite\"]{--cta-ink:var(--vp-color-foreground-white);--cta-surface:#292b2b;--cta-border:#292b2b}`\n- 85 [color]: `[data-cta-material=\"logo-stone\"]{--cta-ink:#0e0d0b;--cta-surface:#cabea8;--cta-border:#cabea8}`\n- 86 [color]: `[data-cta-material=\"beige-control\"]{--cta-ink:var(--vp-color-foreground-black);--cta-surface:#d8c299;--cta-border:#d8c299}`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-cta-material-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/cta-material.css"
+ ],
+ "uses": 29,
+ "minDrop": 24,
+ "allowedPaths": [
+  "app/cta-material.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/cta-material.css"
+ ]
+}

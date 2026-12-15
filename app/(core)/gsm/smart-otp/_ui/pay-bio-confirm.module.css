@@ -1,0 +1,37 @@
+/* GSM Smart OTP · lớp riêng của pay-bio-confirm (bo góc đặt bằng class vì SmoothCornersProvider xoá border-radius inline).
+   Chỉ bố cục và lớp bọc của _ui; không chạm phần trong của component DS. */
+
+/* Quầng sáng: hai ảnh glow.svg 765 xuất Figma, đặt theo toạ độ Figma (-250 / -120, -382.5); -120 = --vp-size-120,
+   -250 / -382.5 / 765 không có token → ds-gaps.md. */
+.glow { position: absolute; top: -382.5px; width: 765px; height: 765px; max-width: none; pointer-events: none; }
+.glowA { left: -250px; }
+.glowB { left: calc(-1 * var(--vp-size-120)); }
+
+/* Thẻ giao dịch: Figma 368 rộng ở x 11 = khung 10 + lề 1; bóng + bo 20 do lớp bọc này mang, DS Card nằm bên trong. */
+.cardWrap {
+  margin-inline: var(--vp-size-1);
+  border-radius: var(--vp-radius-card-medium);
+  box-shadow: var(--vp-shadow-card);
+}
+.cardInner {
+  display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-md);
+  padding: var(--vp-space-10) var(--vp-space-stack-md);
+}
+/* Lớp nội dung/header vẽ trên quầng sáng (ảnh absolute) — chỉ tạo ngữ cảnh xếp lớp, không chạm DS. */
+.layer { position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
+.cardColumn { display: flex; flex-direction: column; padding-inline: var(--vp-space-10); }
+.noteGap { padding-bottom: var(--vp-space-section-gap); }
+/* Ảnh merchant trong khung prefix 44 của ItemListItem (DS đặt khung tròn + nền). */
+.merchantImg { width: 100%; height: 100%; object-fit: cover; }
+/* Figma divider 342 trong lòng thẻ 344 → lề 1 mỗi bên. */
+.divider { align-self: stretch; padding-inline: var(--vp-size-1); }
+
+.sourceLogo { width: var(--vp-size-product-source-logo); height: var(--vp-size-product-source-logo); }
+
+/* Slot children của DS FixedBottom: hàng hạn thanh toán rồi nút, cách nhau stack-lg 16 (Figma). */
+.footerStack { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); }
+.expiry {
+  display: flex; gap: var(--vp-space-inline-xs); align-items: center; justify-content: center;
+  padding-block: var(--vp-space-stack-xs);
+}
+.expiryText { margin: 0; white-space: nowrap; }

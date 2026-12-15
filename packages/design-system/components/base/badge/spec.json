@@ -1,0 +1,389 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "badge",
+  "name": "Badge",
+  "tier": "base",
+  "purpose": "Communicate passive status with Badge or compact label, number and dot BadgeIndicator.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "dot",
+      "required": false
+    },
+    {
+      "slot": "indicator",
+      "required": false
+    },
+    {
+      "slot": "destination",
+      "required": false
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "default": "default",
+      "description": "Selects the status palette."
+    },
+    "dot": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a leading status dot."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "type": {
+      "type": "enum",
+      "enum": [
+        "label",
+        "number",
+        "dot"
+      ],
+      "default": "dot",
+      "description": "BadgeIndicator only; null retains legacy CVA behavior."
+    },
+    "outline": {
+      "type": "boolean",
+      "default": false,
+      "description": "BadgeIndicator only; on-surface outline ring."
+    },
+    "destination": {
+      "type": "enum",
+      "enum": [
+        "wallet",
+        "bank"
+      ],
+      "description": "DestinationBadge only. Selects the wallet or bank recipient identity."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "compact",
+        "detected",
+        "hint"
+      ],
+      "default": "compact",
+      "description": "DestinationBadge only. Selects the row label, resolved account badge or search hint."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "club",
+        "payment"
+      ],
+      "description": "Applies the native membership or payment status palette supplied by the host theme."
+    }
+  },
+  "states": [
+    "default",
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "dot",
+    "indicator-label",
+    "indicator-number",
+    "indicator-dot",
+    "indicator-outline",
+    "destination-wallet",
+    "destination-bank",
+    "destination-compact",
+    "destination-detected",
+    "destination-hint"
+  ],
+  "tokens": {
+    "root.height": "size-badge",
+    "root.padding-inline": "space-badge-inset",
+    "root.radius": "radius-chip",
+    "root.text": "type-control-caption",
+    "root.fill": "color-background-surface-secondary",
+    "root.text-color": "color-component-control-foreground",
+    "dot.size": "size-badge-dot",
+    "dot.radius": "radius-indicator-round",
+    "dot.gap": "space-inline-xs",
+    "dot.fill": "color-component-control-foreground",
+    "indicator.radius": "radius-indicator-round",
+    "indicator.fill": "color-component-control-foreground-danger",
+    "indicator.text-color": "color-foreground-inverse",
+    "indicator.text": "type-caption-s",
+    "indicator.height@indicator-label": "size-badge-indicator",
+    "indicator.padding-inline@indicator-label": "space-inline-xs",
+    "indicator.min-width@indicator-number": "size-badge-indicator",
+    "indicator.size@indicator-dot": "size-badge-indicator-dot",
+    "indicator.stroke-width@indicator-outline": "size-focus-ring",
+    "indicator.stroke@indicator-outline": "color-border-on-surface",
+    "root.fill@success": "color-background-contextual-success-subtle",
+    "root.text-color@success": "color-foreground-success",
+    "dot.fill@success": "color-background-contextual-success",
+    "root.fill@warning": "color-background-contextual-warning-subtle",
+    "root.text-color@warning": "color-foreground-warning",
+    "dot.fill@warning": "color-background-contextual-warning",
+    "root.fill@danger": "color-background-contextual-danger-subtle",
+    "root.text-color@danger": "color-foreground-danger",
+    "dot.fill@danger": "color-background-contextual-danger",
+    "root.fill@info": "color-background-contextual-info-subtle",
+    "root.text-color@info": "color-foreground-info",
+    "dot.fill@info": "color-background-contextual-info",
+    "destination.fill@destination-wallet": "color-component-transfer-destination-wallet-fill",
+    "destination.text-color@destination-wallet": "color-component-transfer-destination-wallet-ink",
+    "destination.fill@destination-bank": "color-component-transfer-destination-bank-fill",
+    "destination.text-color@destination-bank": "color-component-transfer-destination-bank-ink",
+    "destination.radius": "radius-chip",
+    "destination.text": "type-transfer-destination-compact",
+    "destination.text@destination-hint": "type-transfer-destination-hint",
+    "destination.padding-inline": "space-badge-inset",
+    "destination.padding-block": "space-detail-gap",
+    "destination.padding-inline@destination-detected": "space-badge-detected-inset",
+    "destination.padding-block@destination-detected": "space-stack-xs",
+    "destination.padding-inline@destination-hint": "space-chip-inset",
+    "destination.padding-block@destination-hint": "space-detail-stack"
+  },
+  "spacing": [
+    {
+      "relation": "badge inset ↔ control",
+      "level": 0,
+      "token": "space-badge-inset"
+    },
+    {
+      "relation": "inline xs ↔ control",
+      "level": 0,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "badge.truy-cap-41d2bb",
+      "rule": "Không báo trạng thái chỉ bằng màu; luôn kèm chữ hoặc icon, màu đủ tương phản.",
+      "type": "truy-cap",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/badges/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "badge.ghep-dfefa6",
+      "rule": "Đặt huy hiệu sát thứ nó mô tả; trên icon thì ở góc trên bên phải, không đè lên icon.",
+      "type": "ghep",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/badges/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        }
+      ]
+    },
+    {
+      "code": "badge.noi-dung-993746",
+      "rule": "Chỉ dùng các kiểu huy hiệu có sẵn, không tự chế; cùng trạng thái giữ cùng màu ở mọi nơi.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    },
+    {
+      "code": "badge.trang-thai-45d9b9",
+      "rule": "Xem xong nội dung liên quan thì số trên huy hiệu cập nhật hoặc huy hiệu biến mất.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/badges/accessibility"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tabs/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "badge.noi-dung-c49cb3",
+      "rule": "Số trên huy hiệu ngắn, tối đa 3–4 ký tự kể cả dấu +.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/badges/overview"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        }
+      ]
+    },
+    {
+      "code": "badge.noi-dung-d0ec29",
+      "rule": "Chữ trên huy hiệu ngắn (1–2 từ), mô tả trạng thái đã có, không dùng động từ ra lệnh.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    },
+    {
+      "code": "badge.khi-dung-1b919e",
+      "rule": "Chỉ gắn huy hiệu khi trạng thái thật sự quan trọng; hạn chế huy hiệu cảnh báo và lỗi.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        }
+      ]
+    },
+    {
+      "code": "badge.khi-dung-37993b",
+      "rule": "Dùng huy hiệu trạng thái khi một thứ có nhiều trạng thái và người dùng cần biết nó đang ở đâu.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/setting-toggle.mdx"
+        }
+      ]
+    },
+    {
+      "code": "badge.khi-dung-16c294",
+      "rule": "Đang lọc thì hiện số nhóm bộ lọc đang áp dụng trên nút icon lọc.",
+      "type": "khi-dung",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F22,F24"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "The prototype additionally exports BadgeIndicator with existing type=label|number|dot and outline boolean; dot hides its children. Normal Badge and BadgeIndicator retain distinct dimensions.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

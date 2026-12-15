@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-globals-css-7",
+ "title": "DLS final: app/(core)/globals.css part 7",
+ "prompt": "DLS packet final-app-core-globals-css-7. In `app/(core)/globals.css` replace EVERY literal on these lines (3 uses) with DLS tokens:\n- 1001 [typography]: `@utility typo-caption-s-caps { font-family: var(--font-caption-family); font-size: 10px; line-height: 16px; font-weight: 500; text-transform: uppercase; }`\n- 1135 [spacing]: `[data-dc-device] a[class*=\"absolute\"][class*=\"inset-0\"]:active { transform: none; opacity: 1; }`\nRules:\n- Typography → the DLS text style (--vp-type-<style>-*) for the text role, all its properties; snap near values to the closest style.\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-globals-css-7.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 3,
+ "minDrop": 3,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

@@ -1,0 +1,35 @@
+[data-slot="screen"][data-dls-screen] {
+  display: flex; position: relative; flex-direction: column; height: 100%; min-width: 0; min-height: 0;
+  background: var(--vp-color-background-surface-primary);
+}
+[data-slot="screen"][data-dls-screen][data-background="backgroundSurfaceSecondary"] { background: var(--vp-color-background-surface-secondary); }
+[data-slot="screen"][data-dls-screen][data-background="backgroundSurfaceSubPrimary"] { background: var(--vp-color-background-surface-sub-primary); }
+[data-slot="screen-safe-top"] { height: env(safe-area-inset-top, 0px); }
+[data-slot="screen-content"] { flex: 1; min-height: 0; min-width: 0; padding-bottom: var(--vp-space-stack-lg); }
+[data-slot="screen-content"][data-scroll] { overflow-y: auto; }
+[data-slot="screen-content"][data-tab-bar] {
+  padding-bottom: calc(var(--vp-space-section-gap) + var(--vp-layout-tab-bar) + var(--vp-space-stack-lg) + var(--vp-space-stack-lg));
+}
+[data-slot="screen-content"][data-tab-bar="with-indicator"] {
+  padding-bottom: calc(var(--vp-space-section-gap) + var(--vp-layout-tab-bar) + var(--vp-space-stack-lg) + var(--vp-size-surface-home-area) + var(--vp-space-stack-lg));
+}
+[data-slot="screen-tab-bar"] { position: absolute; inset: auto 0 0; }
+[data-slot="screen-home"] {
+  height: var(--vp-size-surface-home-area); display: flex; flex-shrink: 0;
+  align-items: center; justify-content: center; padding-block: var(--vp-space-stack-sm);
+}
+[data-slot="screen-home"][data-placement="payment"] { align-items: flex-end; padding-block-start: 0; }
+[data-slot="screen-home-bar"] {
+  width: var(--vp-size-surface-home-width); height: var(--vp-size-home-indicator-height);
+  background: var(--vp-color-foreground-primary); border-radius: var(--vp-radius-indicator-round);
+}
+
+/* The system home indicator can also sit inside a consumer-owned positioning frame. */
+[data-slot="screen-system-home-bar"] {
+  width: var(--vp-size-home-indicator-width);
+  height: var(--vp-size-home-indicator-height);
+  border-radius: var(--vp-radius-indicator-round);
+  background-color: var(--vp-color-foreground-primary);
+}
+[data-slot="screen-system-home-bar"][data-ink="inverse"] { background-color: var(--vp-color-foreground-inverse); }
+[data-slot="screen-system-home-bar"][data-ink="white"] { background-color: var(--vp-color-foreground-white); }

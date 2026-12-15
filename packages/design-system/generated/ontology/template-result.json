@@ -1,0 +1,159 @@
+/* GENERATED — do not edit */
+{
+  "id": "template-result",
+  "name": "ResultScreen",
+  "tier": "composite",
+  "purpose": "Compose the existing receipt Screen, status, detail rows and bottom actions.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "template-result.khi-dung-4a4ae6",
+        "rule": "Cuối một giao dịch luôn có màn kết quả riêng, không chỉ báo bằng thông báo nhỏ.",
+        "related": [
+          "inform-message",
+          "toast-bar"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "template-result.ghep-79fcd4",
+        "rule": "Cuối màn kết quả luôn có dòng 'Gửi yêu cầu hỗ trợ' và mã giao dịch kèm icon thao tác.",
+        "related": [
+          "item-list",
+          "icon-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "template-result.ghep-52ff04",
+        "rule": "Đáy màn kết quả có một hoặc hai nút, luôn có nút 'Đóng'.",
+        "related": [
+          "button-group",
+          "fixed-bottom"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "template-result.ghep-4067db",
+        "rule": "Thất bại mà thử lại được thì nút thử lại là nút chính, 'Đóng' là nút phụ.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "template-result.trang-thai-7bc210",
+        "rule": "Màn kết quả hiện trạng thái bằng icon và tiêu đề; đang xử lý, thất bại có thêm thông báo, số tiền thất bại tô xám.",
+        "related": [
+          "inform-message"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "template-result.ghep-52ff04"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "template-result.ghep-4067db"
+      },
+      {
+        "relation": "composition",
+        "to": "fixed-bottom",
+        "rule": "template-result.ghep-52ff04"
+      },
+      {
+        "relation": "composition",
+        "to": "icon-button",
+        "rule": "template-result.ghep-79fcd4"
+      },
+      {
+        "relation": "composition",
+        "to": "item-list",
+        "rule": "template-result.ghep-79fcd4"
+      },
+      {
+        "relation": "related-to",
+        "to": "inform-message",
+        "rule": "template-result.khi-dung-4a4ae6"
+      },
+      {
+        "relation": "related-to",
+        "to": "inform-message",
+        "rule": "template-result.trang-thai-7bc210"
+      },
+      {
+        "relation": "related-to",
+        "to": "toast-bar",
+        "rule": "template-result.khi-dung-4a4ae6"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-e4fc30"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-component-header-payment-background",
+    "radius-card",
+    "size-product-amount-size",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

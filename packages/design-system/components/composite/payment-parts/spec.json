@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "payment-parts",
+  "name": "Payment parts",
+  "tier": "composite",
+  "purpose": "Preserve the earlier import path for PaymentNoteAction, MethodCards and PayBill. Each export delegates to the corresponding DLS component.",
+  "anatomy": [
+    {
+      "slot": "payment-note",
+      "component": "payment-note",
+      "required": false
+    },
+    {
+      "slot": "payment-sources",
+      "component": "payment-sources",
+      "required": false
+    },
+    {
+      "slot": "pay-bill",
+      "component": "pay-bill",
+      "required": false
+    }
+  ],
+  "props": {},
+  "states": [
+    "delegated"
+  ],
+  "tokens": {},
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Each exported component retains its own accessible name, state, and keyboard behavior."
+  }
+}

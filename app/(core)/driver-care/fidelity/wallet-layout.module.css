@@ -1,0 +1,11 @@
+.scope { width:100%; min-height:100dvh; }
+.scope :global(main[data-fidelity-screen]:has([data-wallet-header]):not([data-fidelity-screen="camera"])) {
+  background-color:var(--background);
+  background-image:var(--wallet-canvas-gradient);
+  background-size:var(--wallet-canvas-gradient-size);
+  background-repeat:no-repeat;
+}
+.scope :global(main[data-fidelity-screen]:not([data-fidelity-screen="camera"]) > section:first-of-type) {
+  background:var(--background-muted);
+  border-radius:var(--app-radius-sheet,var(--radius-28)) var(--app-radius-sheet,var(--radius-28)) 0 0;
+}

@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-globals-css-4",
+ "title": "DLS final: app/(core)/globals.css part 4",
+ "prompt": "DLS packet final-app-core-globals-css-4. In `app/(core)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 734 [color]: `--progress-active: var(--vp-palette-dark-matter-400);`\n- 736 [color]: `--glass: var(--vp-palette-ui-foundation-glass);`\n- 760 [color]: `--primary: var(--vp-palette-gsm-cyan-500);              /* BG.Contextual.Brand = XanhSM Cyan.70 */`\n- 767 [color]: `--accent: var(--vp-palette-gsm-cyan-25);               /* XanhSM Cyan.10 */`\n- 770 [color]: `--destructive: var(--vp-palette-gsm-red-500);          /* XanhSM Red.70 */`\n- 771 [color]: `--danger: var(--vp-palette-gsm-red-500);`\n- 773 [color]: `--success: var(--vp-palette-gsm-green-550);              /* XanhSM Green.70 */`\n- 775 [color]: `--warning: var(--vp-palette-gsm-orange-500);              /* XanhSM Orange.70 */`\n- 777 [color]: `--info: var(--vp-palette-blue-500);                 /* Blue.500 */`\n- 779 [color]: `--brand-secondary: var(--vp-palette-gsm-cyan-500);      /* Green.500 */`\n- 795 [color]: `--toast: var(--vp-palette-grey-800);`\n- 796 [color]: `--island: var(--vp-palette-grey-0);`\n- 797 [color]: `--search: var(--vp-palette-gsm-grey-75);               /* XanhSM Grey.20 */`\n- 800 [color]: `--sidebar: var(--vp-palette-gsm-grey-25);`\n- 802 [color]: `--sidebar-primary: var(--vp-palette-gsm-cyan-500);`\n- 804 [color]: `--sidebar-accent: var(--vp-palette-gsm-grey-75);`\n- 816 [color]: `--brand:               var(--vp-palette-gsm-cyan-500);  /* Primary button fill = FG.Brand */`\n- 818 [color]: `--brand-pressed:       var(--vp-palette-gsm-cyan-650);  /* XanhSM Cyan.80 */`\n- 819 [color]: `--brand-subtle:        var(--vp-palette-gsm-cyan-25);  /* XanhSM Cyan.10 */`\n- 831 [color]: `--hero-base:  linear-gradient(162deg, var(--vp-palette-core-hero-base-stop-1) 0%, var(--vp-palette-gsm-cyan-850) 30%, var(--vp-palette-gsm-cyan-650) 56%, var(--`\n- 833 [color]: `--tier-1-bg: linear-gradient(135deg, var(--vp-palette-gsm-green-25) 0%, var(--vp-palette-gsm-green-200) 100%);   --tier-1-fg: var(--vp-palette-gsm-green-850);`\n- 834 [color]: `--tier-2-bg: linear-gradient(135deg, var(--vp-palette-gsm-green-50) 0%, var(--vp-palette-gsm-green-650) 100%);   --tier-2-fg: var(--vp-palette-grey-0);`\n- 835 [color]: `--tier-3-bg: linear-gradient(135deg, var(--vp-palette-gsm-cyan-400) 0%, var(--vp-palette-gsm-cyan-650) 100%);   --tier-3-fg: var(--vp-palette-grey-0);`\n- 836 [color]: `--tier-4-bg: linear-gradient(135deg, var(--vp-palette-gsm-cyan-650) 0%, var(--vp-palette-core-hero-base-stop-1) 70%);    --tier-4-fg: var(--vp-palette-grey-0);`\n- 843 [color]: `--btn-shadow:           0 1px 1px -0.5px var(--vp-palette-ui-foundation-pin-border), inset 0 3px 3px 0 var(--vp-palette-vinclub-v2-ob-card-2);`\n- 866 [color]: `--decor-lime: var(--vp-palette-lime-500);`\n- 867 [color]: `--decor-indigo: var(--vp-palette-indigo-500);`\n- 868 [color]: `--decor-rose: var(--vp-palette-rose-500);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-globals-css-4.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

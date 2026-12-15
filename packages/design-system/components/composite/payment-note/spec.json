@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "payment-note",
+  "name": "PaymentNoteAction",
+  "tier": "composite",
+  "purpose": "Open the payment note editor and display its saved text or placeholder.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "action",
+      "required": true
+    },
+    {
+      "slot": "text",
+      "required": true
+    },
+    {
+      "slot": "icon",
+      "required": false
+    },
+    {
+      "slot": "label-icon",
+      "required": false
+    }
+  ],
+  "props": {
+    "text": {
+      "type": "string"
+    },
+    "onEdit": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Thêm ghi chú"
+    },
+    "labeled": {
+      "type": "boolean",
+      "default": false
+    },
+    "chatIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Labeled only: a chat icon replaces the \"Nội dung:\" label."
+    }
+  },
+  "states": [
+    "empty",
+    "text",
+    "editable",
+    "read-only"
+  ],
+  "tokens": {
+    "root.padding-inline": "space-screen-inset",
+    "root.gap": "space-stack-md",
+    "action.height": "size-inputs-control",
+    "action.gap": "space-inline-lg",
+    "action.padding-block": "space-stack-sm",
+    "text.text": "type-body-s",
+    "text.text-color": "color-foreground-tertiary",
+    "icon.size": "size-product-icon",
+    "icon.icon-color": "color-foreground-tertiary",
+    "label-icon.size": "size-product-icon",
+    "label-icon.icon-color": "color-foreground-secondary"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge to note",
+      "token": "space-screen-inset",
+      "level": "frame"
+    },
+    {
+      "relation": "note to edit icon",
+      "token": "space-inline-lg",
+      "level": 1
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "The action opens the caller-owned editor. A saved note or placeholder provides the visible label. Without onEdit the button is disabled."
+  }
+}

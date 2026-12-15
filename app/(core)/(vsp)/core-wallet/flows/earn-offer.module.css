@@ -1,0 +1,18 @@
+/* Huy 09/12 "Bật ngay màu đen": nút Bật ngay nền đen chữ trắng ở cả VinClub và GSM. Gán lại biến màu nút primary ở khung bọc
+   (cách wallet-deck làm), không sửa Button / FundingSummary gốc. display:contents giữ bố cục hàng của FundingSummary. */
+.black {
+  display: contents;
+  --vp-color-button-primary-background: var(--vp-color-background-contextual-black);
+  --vp-color-button-primary-border-color: var(--vp-color-background-contextual-black);
+  --vp-color-button-primary-foreground: var(--vp-color-foreground-white);
+}
+/* Khối chữ thẻ Sinh lời: một đoạn chữ chảy liền (không cột giữa), "Xem chi tiết" ở dòng dưới; kiểu chữ = token của nhãn FundingSummary. */
+.copy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.label { margin: 0; font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); letter-spacing: var(--vp-type-body-s-letter-spacing); color: var(--vp-color-foreground-primary); }
+.label strong { color: var(--vp-color-foreground-success); white-space: nowrap; }
+/* Huy 10/12 "Xem chi tiết -> (i)": lãi suất + icon (i) một cụm không ngắt dòng, icon màu chữ phụ, vùng chạm 24 không đẩy cao dòng chữ; màu và căn dòng đặt ở khung bọc, không đè IconButton DS. */
+.rate { white-space: nowrap; color: var(--vp-color-foreground-secondary); /* IconButton tone inherit lấy màu này; lãi suất (strong) giữ xanh */ }
+.info { display: inline-flex; vertical-align: middle; margin-block: calc(var(--vp-space-stack-xs) * -1); }
+/* QA AX-04 (10/12): ô (i) vẽ 24px để không làm cao dòng chữ 20px; vùng chạm nở ra đủ touch-target 44px bằng lớp trong suốt (như TextButton), không đổi bố cục. */
+.info { position: relative; }
+.info::before { content: ""; position: absolute; inset: calc((var(--vp-size-24) - var(--vp-size-touch-target)) / 2); }

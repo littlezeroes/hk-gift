@@ -1,0 +1,39 @@
+[data-slot="screen-battery"] {
+  position: relative;
+  width: var(--vp-size-status-battery-width);
+  height: var(--vp-size-status-battery-height);
+  margin-left: var(--vp-space-inline-xs);
+  border: calc(var(--vp-size-status-battery-stroke) * 1.5) solid var(--foreground);
+  border-radius: var(--vp-size-status-battery-radius);
+}
+[data-slot="screen-battery"][data-body="soft"] { border-radius: var(--vp-x-screen-battery-body-radius); }
+[data-slot="screen-battery-level"] {
+  position: absolute;
+  inset: calc(var(--vp-size-status-battery-stroke) * 1.5);
+  width: 65%;
+  background: var(--foreground);
+  border-radius: var(--vp-x-screen-battery-seam-radius);
+}
+[data-slot="screen-battery-terminal"] {
+  position: absolute;
+  right: calc(-3 * var(--vp-size-status-battery-stroke));
+  top: calc((var(--vp-size-status-battery-height) - var(--vp-size-status-battery-cap-height)) / 2 - var(--vp-size-status-battery-stroke));
+  width: calc(var(--vp-size-status-battery-stroke) * 1.5);
+  height: var(--vp-size-status-battery-cap-height);
+  background: var(--foreground);
+  border-radius: 0 var(--vp-radius-round) var(--vp-radius-round) 0;
+}
+
+[data-slot="screen-status-battery"][data-appearance="cash-transfer"]{width:24px;height:13px;border:1px solid var(--vp-color-component-reference-cashapp-status-outline);border-radius:var(--vp-radius-surface-corner-small);position:relative}
+[data-slot="screen-status-battery"][data-appearance="cash-transfer"]::before{content:'';position:absolute;inset:2px;background:var(--vp-color-component-reference-transfer-surface);border-radius:var(--vp-x-screen-battery-seam-radius)}
+[data-slot="screen-status-battery"][data-appearance="cash-transfer"]::after{content:'';position:absolute;right:-3px;top:3px;width:2px;height:5px;background:var(--vp-color-component-reference-cashapp-status-outline)}
+[data-slot="screen-status-battery"][data-appearance="revolut-transfer"]{display:block;position:relative;width:25px;height:13px;border:1px solid var(--vp-color-component-reference-revolut-status-outline);border-radius:var(--vp-radius-surface-corner-small)}
+[data-slot="screen-status-battery"][data-appearance="revolut-transfer"]::before{content:'';position:absolute;inset:2px;background:var(--vp-color-background-contextual-white);border-radius:var(--vp-x-screen-battery-seam-radius)}
+[data-slot="screen-status-battery"][data-appearance="revolut-transfer"]::after{content:'';position:absolute;right:-3px;top:3px;width:2px;height:5px;border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-component-reference-revolut-status-outline)}
+[data-slot="screen-status-battery"][data-appearance="cash"]{width:23px;height:11px;background:currentColor;border-radius:var(--vp-x-screen-battery-body-radius)}
+[data-slot="screen-status-battery"][data-appearance="family"]{height:10px;width:22px;border:1px solid var(--fam-muted);border-radius:var(--vp-x-screen-battery-body-radius);background:var(--fam-fg);box-shadow:inset 0 0 0 1px var(--fam-bg)}
+[data-slot="screen-status-battery"][data-appearance="phantom"]{width:23px;height:11px;border:1px solid var(--ph-muted);border-radius:var(--vp-radius-surface-corner-small);position:relative;padding:var(--vp-space-inline-xs)}
+[data-slot="screen-status-battery"][data-appearance="phantom"]:before{content:"";display:block;width:17px;height:7px;background:var(--ph-fg);border-radius:var(--vp-x-screen-battery-cap-radius)}
+[data-slot="screen-status-battery"][data-appearance="flow-preview"]{position:relative;width:30px;height:16px;box-sizing:border-box;border:1px solid var(--vp-color-component-vinclub-flow-preview-status-outline);border-radius:var(--vp-x-screen-battery-rounded-body-radius);margin-left:var(--vp-space-stack-xs)}
+[data-slot="screen-status-battery"][data-appearance="flow-preview"]:before{content:"";position:absolute;inset:2px;background:var(--vp-color-component-vinclub-flow-preview-status-ink);border-radius:var(--vp-x-screen-battery-cap-radius)}
+[data-slot="screen-status-battery"][data-appearance="flow-preview"]:after{content:"";position:absolute;right:-4px;top:4px;width:2px;height:6px;background:var(--vp-color-component-vinclub-flow-preview-status-outline);border-radius:var(--vp-x-screen-battery-cap-radius)}

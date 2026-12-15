@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "sheet-header",
+  "name": "SheetHeader",
+  "tier": "composite",
+  "purpose": "Group an edge-sheet heading or show a sheet grabber and navigation.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "grabber-frame",
+      "required": false
+    },
+    {
+      "slot": "grabber",
+      "required": false
+    },
+    {
+      "slot": "navigation",
+      "required": false
+    },
+    {
+      "slot": "row",
+      "required": false
+    },
+    {
+      "slot": "title-box",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "icon",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing heading/description content; no owned title prop."
+    },
+    "type": {
+      "type": "enum",
+      "enum": [
+        "onlyGrabber",
+        "full"
+      ],
+      "description": "Select the grabber-only or navigation composition; omitted keeps the edge-sheet container."
+    },
+    "title": {
+      "type": "string",
+      "description": "Centred title in the full navigation header."
+    },
+    "grabber": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the grabber in the full header."
+    },
+    "leftIcon": {
+      "type": "enum",
+      "enum": [
+        "back",
+        "close",
+        "none"
+      ],
+      "default": "back",
+      "description": "Select the leading navigation action."
+    },
+    "onLeftPress": {
+      "type": "object",
+      "description": "Called by the leading action; the action is disabled when absent."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Show and handle the trailing close action."
+    }
+  },
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "root.gap": "space-inline-sm",
+    "grabber-frame.height": "space-stack-sm",
+    "grabber.width": "size-surface-dialog-icon",
+    "grabber.height": "size-surface-grabber-height",
+    "grabber.radius": "radius-indicator-round",
+    "grabber.fill": "color-background-surface-tertiary",
+    "navigation.padding-block": "space-item-gap-compact",
+    "navigation.padding-inline": "space-screen-inset",
+    "row.height": "size-surface-dialog-icon",
+    "title-box.padding-inline": "size-icon-md",
+    "action.width": "size-icon-md",
+    "action.height": "size-icon-md",
+    "action.fill": "color-background-surface-primary",
+    "icon.icon-size": "size-icon-md",
+    "root.padding-inline": "space-stack-lg",
+    "action.icon-color": "color-foreground-primary"
+  },
+  "spacing": [
+    {
+      "relation": "heading ↔ description",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "frame ↔ heading",
+      "level": 3,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity",
+    "R-sheet-header"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The edge-sheet container remains the default; explicit type selects the grabber or full navigation composition.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "heading ↔ description",
+      "<=",
+      "frame ↔ heading"
+    ]
+  ]
+}

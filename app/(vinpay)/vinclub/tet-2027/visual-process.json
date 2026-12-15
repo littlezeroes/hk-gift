@@ -1,0 +1,124 @@
+{
+  "direction": "Tết giấy thủ công",
+  "preview": "http://localhost:3147/vinclub/tet-2027?visual=paper",
+  "workflow": [
+    "Audit live home, play and reward screens",
+    "Choose one material system and define hero text space",
+    "Generate custom hero and transparent sprite atlas with built-in image_gen",
+    "Implement with existing UI components and semantic campaign tokens",
+    "Capture real browser screenshots, inspect at phone and desktop sizes",
+    "Correct text/art collisions, fold clipping and short-screen feedback",
+    "Run interaction regression and archive visual evidence"
+  ],
+  "review_rounds": [
+    {
+      "round": 1,
+      "finding": "Previous watercolor courtyard, generic collection icons and neutral tiles did not share a single material language.",
+      "change": "Introduced layered paper art, official logo, Vietnamese-capable Literata typography, jade tray and vermilion paper gates."
+    },
+    {
+      "round": 2,
+      "finding": "Headline collided with blossoms and gameplay feedback fell below the fold at 390px.",
+      "change": "Reserved an ivory headline area, reduced gate label line heights, compacted the selected-door summary and adjusted board dimensions."
+    },
+    {
+      "round": 3,
+      "finding": "At 360x740, hint and feedback were partially clipped.",
+      "change": "Placed feedback and collected-item count in a compact fixed footer, kept the full board and hint visible, removed the redundant invitation on the short home screen."
+    }
+  ],
+  "evidence": "../../../output/tet-2027-visual/review.json",
+  "assets": "../../../public/vinclub/tet-2027/papercraft/manifest.json",
+  "checks": {
+    "browser": "PASS: seeded win, synthetic loss, free retry, persistence, locked door, bag, help, no page errors",
+    "engine": "PASS: 7500 simulated moves",
+    "eslint": "PASS for puzzle files and test scripts",
+    "screens": [
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "home": {
+          "visible": 587,
+          "content": 587
+        },
+        "play": {
+          "visible": 616,
+          "content": 616
+        },
+        "tiles": {
+          "minWidth": 44.5,
+          "minHeight": 44.5
+        },
+        "feedbackVisible": true,
+        "horizontalOverflow": false
+      },
+      {
+        "viewport": {
+          "width": 360,
+          "height": 740
+        },
+        "home": {
+          "visible": 483,
+          "content": 483
+        },
+        "play": {
+          "visible": 532,
+          "content": 532
+        },
+        "tiles": {
+          "minWidth": 44.5,
+          "minHeight": 44.5
+        },
+        "feedbackVisible": true,
+        "horizontalOverflow": false
+      },
+      {
+        "viewport": {
+          "width": 430,
+          "height": 932
+        },
+        "home": {
+          "visible": 675,
+          "content": 675
+        },
+        "play": {
+          "visible": 704,
+          "content": 704
+        },
+        "tiles": {
+          "minWidth": 46.5,
+          "minHeight": 46.5
+        },
+        "feedbackVisible": true,
+        "horizontalOverflow": false
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "home": {
+          "visible": 627,
+          "content": 627
+        },
+        "play": {
+          "visible": 656,
+          "content": 656
+        },
+        "tiles": {
+          "minWidth": 46.5,
+          "minHeight": 46.5
+        },
+        "feedbackVisible": true,
+        "horizontalOverflow": false
+      }
+    ]
+  },
+  "concurrent_work": "A separate night visual was added to the same workspace during review. It is preserved; this process concerns the paper variant only.",
+  "limits": [
+    "Visual QA is agent inspection and browser measurements, not completed human usability testing.",
+    "The inherited seasonal reward economy remains a prototype assumption."
+  ]
+}

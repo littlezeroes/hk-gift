@@ -1,0 +1,84 @@
+/* Keyboard slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+.vp-keyboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vp-space-inline-sm);
+  background-color: var(--vp-color-background-surface-secondary);
+  padding-top: var(--vp-space-stack-md);
+  padding-bottom: var(--vp-space-stack-sm);
+}
+.vp-keyboard-key {
+  display: flex;
+  height: var(--vp-size-inputs-key);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--vp-radius-input-key);
+  border: 0;
+  padding: 0;
+  font-weight: var(--vp-type-input-key-digit-weight);
+  color: var(--vp-color-foreground-primary);
+  background-color: var(--vp-color-background-surface-primary);
+  box-shadow: 0 var(--vp-size-inputs-stroke) var(--vp-size-inputs-focus-halo) 0 var(--vp-color-component-input-shadow-soft),
+    0 var(--vp-size-inputs-stroke) var(--vp-size-inputs-focus-stroke) calc(-1 * var(--vp-size-inputs-stroke)) var(--vp-color-component-input-shadow-soft);
+}
+[data-slot="keyboard-delete-icon"] {
+  width: var(--vp-size-icon-lg);
+  height: var(--vp-size-icon-lg);
+}
+.vp-keyboard-key-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.vp-keyboard-digit {
+  font-size: var(--vp-type-input-key-digit-size);
+  line-height: var(--vp-type-input-key-digit-line-height);
+  font-weight: var(--vp-type-input-key-digit-weight);
+}
+.vp-keyboard-letters {
+  height: var(--vp-size-inputs-key-caption);
+  font-size: var(--vp-type-input-key-letter-size);
+  line-height: var(--vp-type-input-key-letter-line-height);
+  letter-spacing: var(--vp-type-input-key-letter-letter-spacing);
+  color: var(--vp-color-foreground-secondary);
+}
+.vp-keyboard-key:active { opacity: var(--vp-x-keyboard-pressed-opacity); }
+.vp-keyboard-key[data-key="delete"] { background-color: transparent; box-shadow: none; }
+
+[data-slot="keyboard"][data-variant="payment"] {
+  width: 100%; display: flex; flex-wrap: wrap; padding-bottom: var(--vp-space-stack-lg);
+}
+[data-variant="payment"] > [data-slot="keyboard-key"] {
+  display: flex; width: calc(100% / 3); align-items: center; justify-content: center;
+  height: var(--vp-x-keyboard-payment-key-height); padding-block: var(--vp-space-stack-xs);
+  color: var(--vp-color-foreground-primary);
+  transition: opacity var(--vp-motion-control-duration) var(--vp-motion-control-easing);
+}
+[data-variant="payment"] > [data-slot="keyboard-key"]:active { opacity: var(--vp-x-keyboard-payment-pressed-opacity); }
+[data-variant="payment"] [data-slot="keyboard-digit"] {
+  width: var(--vp-x-keyboard-digit-width);
+  font: var(--vp-type-title-xl-weight) var(--vp-type-title-xl-size) / var(--vp-type-title-xl-line-height) var(--vp-type-title-xl-family);
+  letter-spacing: var(--vp-type-title-xl-letter-spacing);
+}
+[data-variant="payment"] [data-key="1"] > span { width: var(--vp-x-keyboard-digit-one-width); }
+[data-variant="payment"] :is([data-key="2"], [data-key="5"]) > span { width: var(--vp-x-keyboard-digit-two-five-width); }
+[data-variant="payment"] [data-key="7"] > span { width: var(--vp-x-keyboard-digit-seven-width); }
+[data-variant="payment"] [data-key="000"] > span { width: var(--vp-x-keyboard-triple-zero-width); }
+[data-variant="payment"] [data-slot="keyboard-delete-icon"] { width: var(--vp-x-keyboard-payment-delete-size); height: var(--vp-x-keyboard-payment-delete-size); }
+
+[data-slot="keyboard"]:is([data-variant="transfer-amount"],[data-variant="transfer-pin"]) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; }
+[data-variant^="transfer-"] > [data-slot="keyboard-key"] {
+  display: flex; align-items: center; justify-content: center; height: var(--vp-x-keyboard-transfer-amount-height);
+  font-size: var(--vp-type-input-key-digit-size); line-height: var(--vp-x-keyboard-transfer-line-height); font-weight: var(--vp-type-button-s-weight);
+  border-radius: var(--vp-radius-surface-compact); color: var(--vp-color-foreground-primary);
+  transition: color var(--vp-motion-button-press-duration), background-color var(--vp-motion-button-press-duration);
+}
+[data-variant="transfer-amount"] > [data-slot="keyboard-key"]:active {
+  background: color-mix(in oklab, var(--vp-color-background-surface-secondary) 50%, transparent);
+}
+[data-variant="transfer-pin"] > [data-slot="keyboard-key"] {
+  height: var(--vp-x-keyboard-transfer-pin-height); border-radius: 0; font-size: var(--vp-type-title-l-size);
+}
+[data-variant="transfer-pin"] > [data-slot="keyboard-key"]:active { background: var(--vp-color-background-surface-secondary); }
+[data-variant="transfer-pin"] > [data-slot="keyboard-key"]:disabled { opacity: var(--vp-x-keyboard-transfer-disabled-opacity); }

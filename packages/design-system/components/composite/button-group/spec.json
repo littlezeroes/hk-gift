@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "button-group",
+  "name": "ButtonGroup",
+  "tier": "composite",
+  "purpose": "Arrange primary and secondary actions and stack them when labels do not fit.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "primary",
+      "required": false,
+      "component": "button"
+    },
+    {
+      "slot": "secondary",
+      "required": false,
+      "component": "button"
+    }
+  ],
+  "props": {
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Preferred action direction; horizontal actions stack when labels do not fit."
+    },
+    "size": {
+      "type": "object",
+      "description": "Size passed to both Button children."
+    },
+    "primaryLabel": {
+      "type": "object",
+      "description": "Primary action content.",
+      "default": "Label"
+    },
+    "secondaryLabel": {
+      "type": "object",
+      "description": "Optional secondary action content."
+    },
+    "primaryProps": {
+      "type": "object",
+      "description": "Additional primary Button attributes and handlers."
+    },
+    "secondaryProps": {
+      "type": "object",
+      "description": "Additional secondary Button attributes and handlers."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes for the root."
+    },
+    "style": {
+      "type": "object",
+      "description": "Compatibility styles for the root."
+    },
+    "children": {
+      "type": "object",
+      "description": "Inherited content compatibility; named action labels define the rendered buttons."
+    },
+    "showSecondary": {
+      "type": "boolean",
+      "default": true,
+      "description": "WalletButtonGroup shows the secondary action unless explicitly hidden."
+    }
+  },
+  "states": [
+    "horizontal",
+    "vertical",
+    "auto-stacked",
+    "secondary-hidden",
+    "disabled",
+    "loading"
+  ],
+  "tokens": {
+    "root.gap": "space-action-gap",
+    "primary.text@wrap-measurement": "type-title-m"
+  },
+  "spacing": [
+    {
+      "relation": "secondary ↔ primary",
+      "level": 2,
+      "token": "space-action-gap"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "button-group.ghep-20055d",
+      "rule": "Xếp ngang thì nút phụ bên trái, nút chính bên phải.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/dialogs"
+        }
+      ]
+    },
+    {
+      "code": "button-group.ghep-019219",
+      "rule": "Các nút trong cụm cùng cỡ, cùng độ rộng; nút ưu tiên phân biệt bằng kiểu, không bằng cỡ.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/button-groups/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        }
+      ]
+    },
+    {
+      "code": "button-group.ghep-59032c",
+      "rule": "Một cụm chỉ có một nút chính; nút chính nổi bật hơn nút phụ.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/patterns/common-actions/variants/best-practices.mdx"
+        }
+      ]
+    },
+    {
+      "code": "button-group.ghep-ea006f",
+      "rule": "Cụm có 2–3 nút; nhiều hơn thì gom vào menu hoặc tách màn.",
+      "type": "ghep",
+      "related": [
+        "dropdown-menu"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/chips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/button-groups/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button-group.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/button/"
+        }
+      ]
+    },
+    {
+      "code": "button-group.ghep-b89fcb",
+      "rule": "Cụm nút trong dialog có nhiều nhất hai nút.",
+      "type": "ghep",
+      "related": [
+        "dialog"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/modal.mdx"
+        }
+      ]
+    },
+    {
+      "code": "button-group.ghep-9cb108",
+      "rule": "Chỉ gom các nút liên quan đến nhau vào một cụm.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button-group.mdx"
+        }
+      ]
+    },
+    {
+      "code": "button-group.trang-thai-83c4d6",
+      "rule": "Cụm nút phải gọn trên màn nhỏ, không để nút rớt dòng lộn xộn.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/button-groups/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button-group.mdx"
+        }
+      ]
+    },
+    {
+      "code": "button-group.truy-cap-aeb56f",
+      "rule": "Mỗi nút trong cụm có vùng chạm đủ lớn và cách nhau đủ xa để không bấm nhầm.",
+      "type": "truy-cap",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/button-groups/accessibility"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Measure the same labels and use the original measurement inset, independently of caller gap overrides. Keep horizontal secondary/primary and stacked primary/secondary order.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

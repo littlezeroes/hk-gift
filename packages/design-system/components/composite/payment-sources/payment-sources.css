@@ -1,0 +1,38 @@
+[data-slot="payment-sources"] { width: 100%; display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+[data-slot="payment-sources-header"], [data-slot="payment-sources-track"] { display: flex; align-items: center; gap: var(--vp-space-stack-sm); padding-inline: var(--vp-space-screen-inset); }
+[data-slot="payment-sources-title"], [data-slot="payment-sources-detail"] {
+  font: var(--vp-type-title-xs-weight) var(--vp-type-title-xs-size) / var(--vp-type-title-xs-line-height) var(--vp-type-title-xs-family);
+  letter-spacing: var(--vp-type-title-xs-letter-spacing);
+}
+[data-slot="payment-sources-title"] { flex: 1; min-width: 0; color: var(--vp-color-foreground-secondary); opacity: var(--vp-x-payment-sources-title-opacity); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Right-edge fade (user 2026-11-26 "thêm white 100-0%", every payment-source row): cards past the screen edge fade out
+   into the surface over one screen inset, so the cut card reads as "more to scroll", not as a clipped box. */
+[data-slot="payment-sources-track"] { -webkit-mask-image: linear-gradient(to right, transparent, var(--vp-color-background-surface-primary) var(--vp-space-screen-inset), var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset) * 4), transparent calc(100% - var(--vp-space-screen-inset))); mask-image: linear-gradient(to right, transparent, var(--vp-color-background-surface-primary) var(--vp-space-screen-inset), var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset) * 4), transparent calc(100% - var(--vp-space-screen-inset))); }
+[data-slot="payment-sources-track"] { position: relative; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--vp-space-screen-inset); scroll-behavior: smooth; }
+[data-slot="payment-sources-card"], [data-slot="payment-sources-add"] {
+  position: relative; display: flex; flex-shrink: 0; align-items: center; height: var(--vp-size-product-source-card);
+  padding: var(--vp-space-stack-sm); gap: var(--vp-space-inline-sm); scroll-snap-align: start;
+  background: var(--vp-color-background-surface-secondary); border-radius: var(--vp-radius-input-option);
+}
+[data-slot="payment-sources-card"]:active, [data-slot="payment-sources-add"]:active { opacity: var(--vp-x-payment-sources-pressed-opacity); }
+[data-slot="payment-sources-card"] { padding-inline-end: var(--vp-space-stack-md); }
+[data-slot="payment-sources-card"][data-bank-source] { min-width: var(--vp-size-product-source-minimum); }
+[data-slot="payment-sources-card"][aria-pressed="true"] { min-width: var(--vp-size-product-selected-source); padding-inline-end: var(--vp-space-input-option-indent); background: var(--vp-color-background-surface-primary); }
+[data-slot="payment-sources-card"][data-invalid] { padding-inline-end: var(--vp-space-stack-sm); }
+[data-slot="payment-sources-card"][aria-hidden="true"] { visibility: hidden; pointer-events: none; position: absolute; }
+[data-slot="payment-sources-add"] { width: var(--vp-size-product-source-card); justify-content: center; border-radius: var(--vp-radius-list-group); color: var(--vp-color-foreground-secondary); }
+:root[data-radius-profile="revolut"] [data-slot="payment-sources-add"] { border-radius: var(--vp-radius-input-option); }
+[data-slot="payment-sources-outline"], [data-slot="payment-sources-corner"] { pointer-events: none; position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; }
+[data-slot="payment-sources-outline"] { border: calc(var(--vp-size-icon-stroke-base) / 2) solid var(--vp-color-background-contextual-inverse); }
+[data-invalid] > [data-slot="payment-sources-outline"] { border-color: var(--vp-color-border-danger); }
+[data-slot="payment-sources-corner"] { overflow: hidden; color: var(--vp-color-foreground-inverse); }
+[data-slot="payment-sources-corner"]::before {
+  content: ""; position: absolute; top: 0; right: 0; width: var(--vp-size-product-bank-icon); height: var(--vp-size-product-status-badge);
+  border-bottom-left-radius: var(--vp-radius-surface-key); corner-shape: inherit; background: var(--vp-color-background-contextual-inverse);
+}
+[data-slot="payment-sources-corner"] svg { position: absolute; top: var(--vp-space-inline-xs); right: var(--vp-space-inline-sm); }
+[data-slot="payment-sources-logo"] { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--vp-size-product-source-logo); height: var(--vp-size-product-source-logo); border-radius: var(--vp-radius-media-round); background: var(--vp-color-background-surface-secondary); }
+[data-slot="payment-sources-copy"] { align-self: stretch; display: flex; flex-direction: column; align-items: start; justify-content: center; white-space: nowrap; }
+[data-slot="payment-sources-name"] { color: var(--vp-color-foreground-secondary); font: var(--vp-type-body-xs-weight) var(--vp-type-body-xs-size) / var(--vp-type-body-xs-line-height) var(--vp-type-body-xs-family); letter-spacing: var(--vp-type-body-xs-letter-spacing); }
+[data-slot="payment-sources-detail"] { color: var(--vp-color-foreground-primary); }
+[data-slot="payment-sources-alert"] { margin-inline-start: auto; align-self: start; flex-shrink: 0; color: var(--vp-color-foreground-danger); }

@@ -1,0 +1,181 @@
+/* GENERATED — do not edit */
+{
+  "id": "card",
+  "name": "Card",
+  "tier": "composite",
+  "purpose": "Group related content and optional media, heading and actions on a surface.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "card.khi-dung-dd6311",
+        "rule": "Mỗi thẻ chỉ nói về một chủ đề hoặc một luồng, gom các thông tin liên quan.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "card.thay-bang-b1d7f8",
+        "rule": "Không ép nội dung vào thẻ khi khoảng trống, tiêu đề hay đường kẻ đã đủ rõ.",
+        "related": [
+          "section",
+          "divider"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "card.ghep-b0da8f",
+        "rule": "Thẻ bấm được cả khối thì bên trong không có nút hay link khác.",
+        "related": [
+          "button",
+          "text-button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "card.ghep-ad62aa",
+        "rule": "Mỗi thẻ chỉ một nút chính, không quá nhiều nút hay link.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "card.noi-dung-a43026",
+        "rule": "Tiêu đề thẻ nói rõ thẻ để làm gì và không trùng với thẻ khác.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "card.semantic-surface",
+        "rule": "Use existing semantic surface and card spacing/radius contract; no generic shadcn shadow/border.",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261120-08"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "card.ghep-ad62aa"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "card.ghep-b0da8f"
+      },
+      {
+        "relation": "composition",
+        "to": "text-button",
+        "rule": "card.ghep-b0da8f"
+      },
+      {
+        "relation": "use-instead",
+        "to": "divider",
+        "rule": "card.thay-bang-b1d7f8"
+      },
+      {
+        "relation": "use-instead",
+        "to": "section",
+        "rule": "card.thay-bang-b1d7f8"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-3feae4"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-primary",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-tertiary",
+    "elevation-small",
+    "radius-card",
+    "radius-card-medium",
+    "radius-control-option",
+    "radius-control-round",
+    "radius-field",
+    "radius-list-group",
+    "radius-surface-inset",
+    "size-control-md",
+    "size-icon-md",
+    "size-surface-stroke",
+    "space-inline-lg",
+    "space-inline-md",
+    "space-inline-xs",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "space-surface-inline-inset",
+    "type-body-s",
+    "type-body-xs",
+    "type-caption-s",
+    "type-product-bold",
+    "type-title-s",
+    "x-card-carousel-width",
+    "x-card-compact-glyph",
+    "x-card-compact-leading",
+    "x-card-compact-leading-factor",
+    "x-card-compact-title"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

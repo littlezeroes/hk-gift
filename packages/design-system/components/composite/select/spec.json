@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "select",
+  "name": "Select",
+  "tier": "composite",
+  "purpose": "Choose a value through the existing Radix select primitives.",
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "size": {
+      "type": "enum",
+      "enum": ["sm", "default"],
+      "default": "default",
+      "description": "SelectTrigger only."
+    },
+    "position": {
+      "type": "enum",
+      "enum": ["item-aligned", "popper"],
+      "default": "item-aligned",
+      "description": "SelectContent only."
+    },
+    "align": {
+      "type": "enum",
+      "enum": ["start", "center", "end"],
+      "default": "center",
+      "description": "SelectContent Radix alignment."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "highlighted",
+    "selected",
+    "disabled",
+    "invalid"
+  ],
+  "tokens": {
+    "color-background-contextual-brand-subtle-alt": "color-background-contextual-brand-subtle-alt",
+    "color-background-contextual-danger": "color-background-contextual-danger",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-border-primary": "color-border-primary",
+    "color-component-input-shadow-faint": "color-component-input-shadow-faint",
+    "color-component-input-shadow-soft": "color-component-input-shadow-soft",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "motion-control-duration": "motion-control-duration",
+    "motion-control-easing": "motion-control-easing",
+    "motion-input-control-duration": "motion-input-control-duration",
+    "motion-tooltip-easing": "motion-tooltip-easing",
+    "radius-input-corner": "radius-input-corner",
+    "radius-input-corner-small": "radius-input-corner-small",
+    "size-inputs-compact-control": "size-inputs-compact-control",
+    "size-inputs-connector-offset": "size-inputs-connector-offset",
+    "size-inputs-control": "size-inputs-control",
+    "size-inputs-focus-halo": "size-inputs-focus-halo",
+    "size-inputs-focus-stroke": "size-inputs-focus-stroke",
+    "size-inputs-icon": "size-inputs-icon",
+    "size-inputs-key-gap": "size-inputs-key-gap",
+    "size-inputs-menu-minimum": "size-inputs-menu-minimum",
+    "size-inputs-small-icon": "size-inputs-small-icon",
+    "size-inputs-stroke": "size-inputs-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-input-menu-indent": "space-input-menu-indent",
+    "space-stack-md": "space-stack-md",
+    "space-stack-sm": "space-stack-sm",
+    "type-input-caption-line-height": "type-input-caption-line-height",
+    "type-input-caption-size": "type-input-caption-size",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within select",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within select",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "input menu indent within select",
+      "level": 1,
+      "token": "space-input-menu-indent"
+    },
+    {
+      "relation": "stack md within select",
+      "level": 1,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "stack sm within select",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency", "R-touch-target"],
+  "componentRules": [
+    {
+      "code": "select.trang-thai-9942c7",
+      "rule": "Có lựa chọn mặc định hợp lý thì chọn sẵn; không có mới để lời nhắc 'Chọn'.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/select/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/select.mdx"
+        }
+      ]
+    },
+    {
+      "code": "select.khi-dung-a2f428",
+      "rule": "Chọn từ danh sách có sẵn thì dùng ô chọn, không bắt người dùng gõ tự do.",
+      "type": "khi-dung",
+      "related": ["text-field"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/entering-data"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "select.thay-bang-8efd01",
+      "rule": "Ô chọn chỉ chọn một; cần chọn nhiều thì dùng ô chọn thả xuống nhiều lựa chọn hoặc danh sách ô tích.",
+      "type": "thay-bang",
+      "related": ["dropdown", "checkbox"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/select/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/select/"
+        }
+      ]
+    },
+    {
+      "code": "select.noi-dung-0a7880",
+      "rule": "Lựa chọn xếp theo thứ tự hợp lý: chữ cái, giá trị tăng dần, hoặc mức hay dùng.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pickers"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/select/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "group",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": false
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "chevrondownicon-2",
+      "required": false
+    },
+    {
+      "slot": "selectscrollupbutton-3",
+      "required": false
+    },
+    {
+      "slot": "selectprimitive-viewport-4",
+      "required": false
+    },
+    {
+      "slot": "selectscrolldownbutton-5",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "item",
+      "required": false
+    },
+    {
+      "slot": "item-indicator",
+      "required": false
+    },
+    {
+      "slot": "selectprimitive-itemindicator-6",
+      "required": false
+    },
+    {
+      "slot": "checkicon-7",
+      "required": false
+    },
+    {
+      "slot": "selectprimitive-itemtext-8",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "scroll-up-button",
+      "required": false
+    },
+    {
+      "slot": "chevronupicon-9",
+      "required": false
+    },
+    {
+      "slot": "scroll-down-button",
+      "required": false
+    },
+    {
+      "slot": "chevrondownicon-10",
+      "required": false
+    }
+  ]
+}

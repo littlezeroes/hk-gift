@@ -1,0 +1,26 @@
+/* Revolut source: native/fidelity.css cards/fields 16px, sheet 32px;
+ * native/rev.css small controls 8px and pill buttons. Wallet app only. */
+:root[data-radius-profile="revolut"],
+:root[data-radius-profile="revolut"][data-brand] {
+  --app-radius-card: var(--vp-radius-card-compact);
+  --app-radius-field: var(--vp-radius-field);
+  --app-radius-sheet: var(--vp-radius-sheet-wallet);
+  --app-radius-small: var(--vp-radius-surface-compact);
+  --app-radius-pill: var(--vp-radius-action-pill);
+  --btn-radius: var(--app-radius-pill);
+  --btn-secondary-radius: var(--app-radius-pill);
+  --pin-radius: var(--app-radius-small);
+}
+:root[data-radius-profile="revolut"] :is(.rounded-14, .rounded-16, .rounded-20, .rounded-28) {
+  border-radius: var(--app-radius-card);
+}
+:root[data-radius-profile="revolut"] :is(.vsp-text-field-control, .rounded-12:has(textarea), button.rounded-12) {
+  border-radius: var(--app-radius-field);
+}
+:root[data-radius-profile="revolut"] :is(.rounded-t-28, [data-payment-layout="true"] > div.rounded-t-28) {
+  border-top-left-radius: var(--app-radius-sheet);
+  border-top-right-radius: var(--app-radius-sheet);
+}
+:root[data-radius-profile="revolut"] [role="dialog"].rounded-28 {
+  border-radius: var(--app-radius-sheet);
+}

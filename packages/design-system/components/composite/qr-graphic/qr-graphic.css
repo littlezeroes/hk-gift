@@ -1,0 +1,12 @@
+/* The QR generator fills the area chosen by its caller. */
+@layer utilities {
+  .vp-rest--svg-block svg { display: block; }
+  .vp-rest--svg-size-full svg { width: 100%; height: 100%; }
+}
+[data-slot="qr-graphic-window"] { position: absolute; left: 50%; top: calc(50% - (var(--vp-space-section-gap) + var(--vp-space-detail-gap))); width: var(--vp-x-qr-graphic-scanner-window); height: var(--vp-x-qr-graphic-scanner-window); transform: translate(-50%, -50%); border-radius: var(--vp-x-qr-graphic-scanner-window-radius); box-shadow: 0 0 0 200vmax var(--vp-color-background-contextual-overlay); pointer-events: none; }
+[data-slot="qr-graphic-corners"] { position: absolute; left: 50%; top: calc(50% - (var(--vp-space-section-gap) + var(--vp-space-detail-gap))); transform: translate(-50%, -50%); pointer-events: none; }
+[data-slot="qr-graphic-controls"] { width: 100%; max-width: var(--vp-x-qr-graphic-scanner-controls-width); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+[data-slot="qr-graphic-info"] { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); height: var(--vp-size-chip-md); padding: 0 var(--vp-space-inline-lg) 0 var(--vp-space-card-padding); border-radius: var(--vp-radius-media-round); background: var(--vp-color-background-contextual-overlay); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); color: var(--vp-color-foreground-white); white-space: nowrap; box-shadow: inset 0 0 0 1px rgb(from var(--vp-color-component-surface-highlight-pigment) r g b / 0.18); transform: translateY(calc(-1 * var(--vp-space-detail-stack))); }
+[data-slot="qr-graphic-info"]:active { opacity: .8; }
+[data-slot="qr-graphic-instructions"] { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-md); color: var(--vp-color-foreground-white); text-align: center; }
+[data-slot="qr-graphic-upload"] { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); padding: var(--vp-space-stack-md) var(--vp-space-section-gap); border-radius: var(--vp-radius-chip); background: var(--vp-color-background-contextual-overlay); color: var(--vp-color-foreground-white); }

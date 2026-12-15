@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinpay-components-providers-smooth-corners-provider-tsx-1",
+ "title": "DLS final: apps/vinpay/components/providers/smooth-corners-provider.tsx part 1",
+ "prompt": "DLS packet final-apps-vinpay-components-providers-smooth-corners-provider-tsx-1. In `apps/vinpay/components/providers/smooth-corners-provider.tsx` replace EVERY literal on these lines (2 uses) with DLS tokens:\n- 10 [radius]: `* `rounded-[28px]`, `rounded-t-[28px]`, etc.`\nRules:\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinpay-components-providers-smooth-corners-provider-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinpay/components/providers/smooth-corners-provider.tsx"
+ ],
+ "uses": 2,
+ "minDrop": 2,
+ "allowedPaths": [
+  "apps/vinpay/components/providers/smooth-corners-provider.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinpay/components/providers/smooth-corners-provider.tsx"
+ ]
+}

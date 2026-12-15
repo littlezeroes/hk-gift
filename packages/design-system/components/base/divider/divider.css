@@ -1,0 +1,42 @@
+/* Divider slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  :where(.vp-divider-root) { width: 100%; }
+  :where(.vp-divider-line) {
+    height: var(--vp-size-divider-stroke);
+    background-color: var(--vp-color-border-primary);
+  }
+  :where(.vp-divider-label) {
+    flex-shrink: 0;
+    padding-inline: var(--vp-space-divider-label);
+    font-size: var(--vp-type-divider-label-size);
+    line-height: var(--vp-type-divider-label-line-height);
+    font-weight: var(--vp-type-divider-label-weight);
+    color: var(--vp-color-component-control-foreground-secondary);
+    background-color: var(--vp-color-component-control-background);
+  }
+  .vp-divider-inset { padding-inline: var(--vp-space-divider-inset); }
+  :where(.vp-divider-labeled) {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  :where(.vp-divider-labeled) .vp-divider-line { flex: 1; }
+}
+
+.vp-divider-root[data-line-style="dash"] .vp-divider-line {
+  background: repeating-linear-gradient(to right, var(--vp-color-border-primary) 0 var(--vp-space-inline-xs), transparent var(--vp-space-inline-xs) var(--vp-space-stack-sm));
+}
+
+.vp-divider-root[data-orientation="vertical"] { width: auto; height: 100%; align-self: stretch; }
+.vp-divider-root[data-orientation="vertical"] .vp-divider-line { width: var(--vp-size-divider-stroke); height: 100%; }
+.vp-divider-root[data-orientation="vertical"][data-line-style="dash"] .vp-divider-line {
+  background: repeating-linear-gradient(to bottom, var(--vp-color-border-primary) 0 var(--vp-space-inline-xs), transparent var(--vp-space-inline-xs) var(--vp-space-stack-sm));
+}
+.vp-divider-root[data-line-style="big"] .vp-divider-line {
+  height: var(--vp-size-divider-block);
+  background-color: var(--vp-color-background-surface-secondary);
+}
+.vp-divider-root[data-line-style="dash"] .vp-divider-label {
+  font-family: var(--vp-type-body-xs-family);
+  line-height: var(--vp-type-body-xs-line-height);
+}

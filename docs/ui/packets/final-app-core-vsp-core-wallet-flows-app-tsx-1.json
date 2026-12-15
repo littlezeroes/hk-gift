@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-core-wallet-flows-app-tsx-1",
+ "title": "DLS final: app/(core)/(vsp)/core-wallet/flows/_app.tsx part 1",
+ "prompt": "DLS packet final-app-core-vsp-core-wallet-flows-app-tsx-1. In `app/(core)/(vsp)/core-wallet/flows/_app.tsx` replace EVERY literal on these lines (3 uses) with DLS tokens:\n- 85 [color]: `export const HOST_ACCENT = \"var(--color-yellow-500)\"`\n- 94 [radius]: `[data-result-status=\"success\"]::after{content:\"\";position:absolute;inset:1.5px;z-index:-1;border-radius:calc(var(--radius-16) - var(--vp-x-receipt-status-outlin`\n- 263 [radius]: `{tab === \"ui\" ? <div className={cn(css.preview, \"w-full\")}><div className={css.phoneBorder}><Screen key={active.view === \"amount\" && [\"topup\", \"withdraw\"].inclu`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-core-wallet-flows-app-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/_app.tsx"
+ ],
+ "uses": 3,
+ "minDrop": 3,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/flows/_app.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/_app.tsx"
+ ]
+}

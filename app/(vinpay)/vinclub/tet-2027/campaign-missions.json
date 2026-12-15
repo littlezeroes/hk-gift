@@ -1,0 +1,284 @@
+[
+  {
+    "id": "1.1.1",
+    "group": "VinClub",
+    "category": "Ưu đãi",
+    "title": "Đổi VPoint lấy voucher",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "condition": "Số giao dịch đổi điểm thành công",
+    "audience": null,
+    "source": "Mission!B7:G7"
+  },
+  {
+    "id": "1.1.2",
+    "group": "VinClub",
+    "category": "Ưu đãi",
+    "title": "Sử dụng voucher",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "condition": "Số lượt sử dụng được điểm bán xác nhận",
+    "audience": null,
+    "source": "Mission!B8:G8"
+  },
+  {
+    "id": "1.1.3",
+    "group": "VinClub",
+    "category": "VPoint",
+    "title": "Tích VPoint từ đơn hàng",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "condition": "Số đơn hàng hợp lệ đã được ghi nhận tích điểm",
+    "audience": null,
+    "source": "Mission!B9:G9"
+  },
+  {
+    "id": "1.1.4",
+    "group": "VinClub",
+    "category": "VPoint",
+    "title": "Dùng VPoint cho giao dịch",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "condition": "Số lượt tiêu điểm tại PnL thành công",
+    "audience": null,
+    "source": "Mission!B10:G10"
+  },
+  {
+    "id": "1.1.5",
+    "group": "VinClub",
+    "category": "VPoint",
+    "title": "Chuyển VPoint cho người thân",
+    "thresholds": [
+      1,
+      3,
+      5
+    ],
+    "condition": "Số giao dịch chuyển điểm thành công; chỉ hiện cho khách đủ điều kiện",
+    "audience": null,
+    "source": "Mission!B11:G11"
+  },
+  {
+    "id": "1.1.6",
+    "group": "VinClub",
+    "category": "Thành viên",
+    "title": "Xác minh danh tính",
+    "thresholds": [
+      1
+    ],
+    "condition": "eKYC thành công; chỉ hiện cho khách chưa xác minh",
+    "audience": null,
+    "source": "Mission!B12:G12"
+  },
+  {
+    "id": "1.1.7",
+    "group": "VinClub",
+    "category": "Thành viên",
+    "title": "Khám phá quyền lợi hạng của bạn",
+    "thresholds": [
+      1
+    ],
+    "condition": "Mở chi tiết một quyền lợi thuộc hạng hiện tại; tính một lần trong chiến dịch",
+    "audience": null,
+    "source": "Mission!B13:G13"
+  },
+  {
+    "id": "1.1.8",
+    "group": "VinClub",
+    "category": "Thành viên",
+    "title": "Liên kết tài khoản thương hiệu",
+    "thresholds": [
+      1,
+      3,
+      5
+    ],
+    "condition": "VinClub ghi nhận liên kết hợp lệ với một thương hiệu ",
+    "audience": null,
+    "source": "Mission!B14:G14"
+  },
+  {
+    "id": "1.1.9",
+    "group": "VinClub",
+    "category": "Giới thiệu",
+    "title": "Mời bạn tham gia VinClub",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "condition": "Số người được mời khác nhau đạt trạng thái giới thiệu Thành công",
+    "audience": null,
+    "source": "Mission!B15:G15"
+  },
+  {
+    "id": "1.1.10",
+    "group": "VinClub",
+    "category": "Sự kiện",
+    "title": "Đăng ký sự kiện Tết",
+    "thresholds": [
+      1,
+      3
+    ],
+    "condition": "Số sự kiện khác nhau đăng ký thành công; ",
+    "audience": null,
+    "source": "Mission!B16:G16"
+  },
+  {
+    "id": "1.2.1",
+    "group": "VinPay",
+    "category": "Onboarding",
+    "title": "Mở ví VinPay",
+    "thresholds": [
+      1
+    ],
+    "condition": "Đồng ý điều khoản và tạo tài khoản VinPay thành công",
+    "audience": "Khách chưa có ví",
+    "source": "Mission!B18:G18"
+  },
+  {
+    "id": "1.2.2",
+    "group": "VinPay",
+    "category": "Onboarding",
+    "title": "Xác minh danh tính",
+    "thresholds": [
+      1
+    ],
+    "condition": "eKYC thành công",
+    "audience": "Khách chưa xác minh",
+    "source": "Mission!B19:G19"
+  },
+  {
+    "id": "1.2.3",
+    "group": "VinPay",
+    "category": "Onboarding",
+    "title": "Liên kết ngân hàng",
+    "thresholds": [
+      1
+    ],
+    "condition": "Liên kết thành công ngân hàng đầu tiên vào ví",
+    "audience": "Khách đã eKYC, chưa liên kết",
+    "source": "Mission!B20:G20"
+  },
+  {
+    "id": "1.2.4",
+    "group": "VinPay",
+    "category": "Onboarding",
+    "title": "Khám phá trang chủ VinPay",
+    "thresholds": [
+      1
+    ],
+    "condition": "Mở trang chủ VinPay và xem ít nhất một mục dịch vụ; tính một lần",
+    "audience": "Khách đã có ví",
+    "source": "Mission!B21:G21"
+  },
+  {
+    "id": "1.2.5",
+    "group": "VinPay",
+    "category": "Thanh toán",
+    "title": "Nạp tiền vào ví",
+    "thresholds": [
+      1,
+      3
+    ],
+    "condition": "Số giao dịch nạp thành công",
+    "audience": "Khách đã liên kết ngân hàng",
+    "source": "Mission!B22:G22"
+  },
+  {
+    "id": "1.2.6",
+    "group": "VinPay",
+    "category": "Thanh toán",
+    "title": "Quét QR thanh toán",
+    "thresholds": [
+      1,
+      3,
+      5
+    ],
+    "condition": "Số giao dịch thanh toán QR thành công",
+    "audience": "Khách đã có ví",
+    "source": "Mission!B23:G23"
+  },
+  {
+    "id": "1.2.7",
+    "group": "VinPay",
+    "category": "Thanh toán",
+    "title": "Thanh toán hóa đơn",
+    "thresholds": [
+      1,
+      3
+    ],
+    "condition": "Số giao dịch thanh toán hóa đơn thành công (điện, nước, internet)",
+    "audience": "Khách đã có ví",
+    "source": "Mission!B24:G24"
+  },
+  {
+    "id": "1.2.8",
+    "group": "VinPay",
+    "category": "Thanh toán",
+    "title": "Chuyển tiền",
+    "thresholds": [
+      1,
+      3
+    ],
+    "condition": "Số giao dịch chuyển tiền từ ví VinPay - ví VinPay thành công đến người nhận khác nhau",
+    "audience": "Khách đã có ví",
+    "source": "Mission!B25:G25"
+  },
+  {
+    "id": "1.2.9",
+    "group": "VinPay",
+    "category": "Sinh lời tự động",
+    "title": "Kích hoạt Sinh lời tự động",
+    "thresholds": [
+      1
+    ],
+    "condition": "Kích hoạt thành công tài khoản Sinh lời tự động",
+    "audience": "Khách đã có ví, đủ điều kiện mở Sinh lời, chưa kích hoạt",
+    "source": "Mission!B26:G26"
+  },
+  {
+    "id": "1.2.10",
+    "group": "VinPay",
+    "category": "Sinh lời tự động",
+    "title": "Duy trì số dư Sinh lời",
+    "thresholds": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "condition": "Số ngày đạt, trong đó ngày đạt là ngày số dư tài khoản Sinh lời (gồm gốc và lãi đã ghi nhận) tại thời điểm chốt 23:59:59 từ [X] đồng. \nMốc 1 và 3 tính tổng số ngày đạt, không cần liên tiếp. Mốc 5 và 7 tính số ngày đạt liên tiếp; ngày không đạt làm chuỗi về 0, mốc đã hoàn thành không bị thu hồi",
+    "audience": "Khách đã kích hoạt Sinh lời",
+    "source": "Mission!B27:G27"
+  },
+  {
+    "id": "1.2.11",
+    "group": "VinPay",
+    "category": "Sinh lời tự động",
+    "title": "Nạp tiền vào Sinh lời",
+    "thresholds": [
+      1,
+      3,
+      5
+    ],
+    "condition": "Số ngày khác nhau có ít nhất 1 giao dịch nạp thành công vào tài khoản Sinh lời, mỗi giao dịch từ [Y] đồng, do khách chủ động nạp từ số dư ví VinPay hoặc tài khoản ngân hàng liên kết; không tính khoản hệ thống tự chuyển lãi. Các ngày không cần liên tiếp.",
+    "audience": "Khách đã kích hoạt Sinh lời",
+    "source": "Mission!B28:G28"
+  }
+]

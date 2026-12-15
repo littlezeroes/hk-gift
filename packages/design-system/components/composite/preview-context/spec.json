@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "preview-context",
+  "name": "ReadOnlyPreviewContext",
+  "tier": "composite",
+  "purpose": "Expose the existing read-only preview context and hook without rendering DOM.",
+  "props": {
+    "value": {
+      "type": "boolean",
+      "default": false,
+      "description": "Existing React context Provider value; the hook reads it."
+    }
+  },
+  "states": [
+    "normal",
+    "read-only-preview"
+  ],
+  "tokens": {},
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Context and hook render no DOM; consumer components own their existing semantics."
+  },
+  "anatomy": [
+    {
+      "slot": "context-only",
+      "required": true
+    }
+  ]
+}

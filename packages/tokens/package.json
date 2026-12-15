@@ -1,0 +1,29 @@
+{
+  "name": "@vsp/tokens",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/tokens/index.ts",
+    "./generated": "./src/tokens/generated.ts",
+    "./components": "./src/tokens/components.generated.ts",
+    "./web.css": "./src/tokens/web.generated.css",
+    "./playbook.css": "./playbook.css",
+    "./legacy": "./src/legacy.generated.ts",
+    "./legacy.css": "./src/legacy.generated.css",
+    "./contracts/*": "./tokens/*",
+    "./legacy-contracts/*": "./legacy/*",
+    "./bindings": "./bindings.json"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-canonical.mjs && node scripts/tokens.mjs",
+    "check": "node scripts/canonical-check.mjs && node scripts/tokens.mjs --check",
+    "parity": "node scripts/parity.mjs",
+    "parity:strict": "node scripts/parity.mjs --strict",
+    "audit": "node scripts/parity.mjs && node scripts/completeness.mjs",
+    "test:audit": "node --test scripts/runtime-bindings.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

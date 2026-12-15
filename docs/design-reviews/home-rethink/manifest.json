@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "persona": {
+    "user": "member",
+    "tier": "Thành viên"
+  },
+  "required": [
+    {
+      "id": "profile",
+      "information": "Hồ sơ cá nhân",
+      "destination": "profile overlay",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/profile-tier.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "notifications",
+      "information": "Unread count from the existing source store; notifications list; mark-read updates Home badge",
+      "destination": "notifications overlay",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/notifications.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "wallet",
+      "information": "28.650.000 ₫",
+      "destination": "VinPay mini app /ui-templates/sumeria/vsp",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "points",
+      "information": "12.450 VPoint",
+      "destination": "existing points flow",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "privacy",
+      "information": "Visual and accessible values masked together",
+      "destination": "local toggle",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "membership",
+      "information": "Thành viên · NGUYỄN VĂN MINH",
+      "destination": "TierCard → TierDetail → back",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/tier-open.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "search",
+      "information": "Global search idle/open/thinking/answer",
+      "destination": "SiriSearch",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/search-answer.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "member-policy",
+      "information": "Transfer after eKYC; spending accrual from Gold",
+      "destination": "tier-specific detail",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "sunset",
+      "information": "Đêm nhạc giữa đảo ngọc · VinWonders · 15/11 Phú Quốc · từ300.000đ",
+      "destination": "existing event flow",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/event-open.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "escape",
+      "information": "Một ngày thảnh thơi bên biển · Vinpearl ·07/11 Phú Quốc · từ650.000đ",
+      "destination": "existing event flow",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-390.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "drive",
+      "information": "Lái thử xe điện cuối tuần · VinFast · Showroom gần bạn · Đặt lịch",
+      "destination": "existing booking sheet; no submission",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/drive-booking.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "taste",
+      "information": "Hẹn nhau một bữa thật ngon · Vincom ·08/11 TP.HCM · từ250.000đ",
+      "destination": "existing event flow",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-320.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "active",
+      "information": "Cuối tuần, ra ngoài vận động · Vinhomes ·14/11 Hà Nội · Miễn phí",
+      "destination": "existing event flow",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-320.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "navigation",
+      "information": "Trang chủ / Tiện ích / Mua sắm / VinCare / QR",
+      "destination": "existing destinations; QR prototype note",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    },
+    {
+      "id": "truth",
+      "information": "Sample balances/prices/availability; no transaction claim",
+      "destination": "disclosure",
+      "evidence": "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-390.png",
+      "truth_boundary": "prototype sample data, not live entitlement or completed transaction"
+    }
+  ],
+  "conditional": [
+    "Bills, game, pending-eKYC blocks belong to other source scenarios and are not silently invented for this baseline."
+  ],
+  "planned_only": []
+}

@@ -1,0 +1,262 @@
+{
+  "status": "awaiting-flow-list-confirmation",
+  "reviewedAt": "2026-11-16",
+  "figmaFile": "vgYqlku5tKjoq4y0e4aqWd",
+  "sections": [
+    {
+      "node": "40018622:28002",
+      "name": "Kiểm tra hóa đơn đã lưu + thanh toán"
+    },
+    {
+      "node": "40018622:28003",
+      "name": "Entry point"
+    },
+    {
+      "node": "40018622:28053",
+      "name": "Kết quả &amp; chi tiết giao dịch"
+    },
+    {
+      "node": "40018622:28201",
+      "name": "Xóa hóa đơn"
+    },
+    {
+      "node": "40018622:28214",
+      "name": "Thêm sửa tên gợi nhớ"
+    },
+    {
+      "node": "40018622:28248",
+      "name": "Số điện thoại đã lưu + thanh toán"
+    },
+    {
+      "node": "40018622:28310",
+      "name": "Entry point"
+    },
+    {
+      "node": "40018622:28341",
+      "name": "Kết quả &amp; chi tiết giao dịch"
+    },
+    {
+      "node": "40018622:28389",
+      "name": "Thêm sửa tên gợi nhớ"
+    },
+    {
+      "node": "40018622:28418",
+      "name": "Xóa số điện thoại"
+    },
+    {
+      "node": "40018622:28441",
+      "name": "Nạp tiền điện thoại"
+    },
+    {
+      "node": "40018622:28450",
+      "name": "Thay đổi số điện thoại - Nhập thủ công"
+    },
+    {
+      "node": "40018622:28488",
+      "name": "Thay đổi nhà mạng"
+    },
+    {
+      "node": "40018622:28520",
+      "name": "Thay đổi số điện thoại - Chọn từ SĐT đã lưu hoặc Mở danh bạ"
+    },
+    {
+      "node": "40018622:28736",
+      "name": "Query nhà mạng failed / nhà mạng chưa support"
+    },
+    {
+      "node": "40018622:28762",
+      "name": "Mua data"
+    },
+    {
+      "node": "40018622:28766",
+      "name": "Thay đổi số điện thoại - Nhập thủ công"
+    },
+    {
+      "node": "40018622:28863",
+      "name": "Thay đổi nhà mạng"
+    },
+    {
+      "node": "40018622:28926",
+      "name": "Thay đổi số điện thoại - Chọn từ SĐT đã lưu hoặc Mở danh bạ"
+    },
+    {
+      "node": "40018622:29205",
+      "name": "Query nhà mạng failed / nhà mạng chưa support"
+    },
+    {
+      "node": "40018622:29233",
+      "name": "Mua mã thẻ"
+    },
+    {
+      "node": "40018622:29248",
+      "name": "Thay đổi nhà mạng"
+    },
+    {
+      "node": "40018622:29392",
+      "name": "Các loại phí"
+    },
+    {
+      "node": "40018622:29614",
+      "name": "Thêm hóa đơn điện"
+    },
+    {
+      "node": "40018622:29763",
+      "name": "Thêm hóa đơn nước"
+    },
+    {
+      "node": "40018622:29765",
+      "name": "Tìm kiếm nhà cung cấp"
+    },
+    {
+      "node": "40018622:29787",
+      "name": "Nhập mã khách hàng"
+    },
+    {
+      "node": "40018622:29936",
+      "name": "Thêm hóa đơn Internet"
+    },
+    {
+      "node": "40018622:29938",
+      "name": "Tìm kiếm nhà cung cấp"
+    },
+    {
+      "node": "40018622:29963",
+      "name": "Nhập mã khách hàng"
+    },
+    {
+      "node": "40018622:30111",
+      "name": "Thêm hóa đơn khoản vay"
+    },
+    {
+      "node": "40018622:30113",
+      "name": "Nhập mã hợp đồng"
+    },
+    {
+      "node": "40018622:30122",
+      "name": "Nhập mã hợp đồng"
+    },
+    {
+      "node": "40018622:30146",
+      "name": "Tìm kiếm tổ chức"
+    },
+    {
+      "node": "40018622:30173",
+      "name": "Chọn hình thức"
+    },
+    {
+      "node": "40018622:30190",
+      "name": "Nhập số CCCD"
+    }
+  ],
+  "screenshots": "/Users/huykieu/orca/workspaces/VCL/VAS-recovery/figma/r19-sections",
+  "proposedFlows": [
+    {
+      "title": "Thanh toán hóa đơn",
+      "entry": "Home · Hóa đơn đã lưu · Thêm hóa đơn",
+      "nodes": "28002, 29614, 29763, 29936",
+      "scope": "Điện/nước/internet và hóa đơn đã lưu là các nhánh cùng mục tiêu."
+    },
+    {
+      "title": "Thanh toán khoản vay",
+      "entry": "Home · Sheet Thanh toán",
+      "nodes": "30111",
+      "scope": "Mã hợp đồng hoặc CCCD/CMND theo tổ chức."
+    },
+    {
+      "title": "Nạp điện thoại",
+      "entry": "Home · SĐT đã lưu · Sheet Thanh toán",
+      "nodes": "28248, 28441",
+      "scope": "Nhập tay, chọn số đã lưu, đổi nhà mạng."
+    },
+    {
+      "title": "Mua data",
+      "entry": "Home · Sheet Thanh toán",
+      "nodes": "28762",
+      "scope": "Nhập tay, chọn số đã lưu, đổi nhà mạng."
+    },
+    {
+      "title": "Mua mã thẻ",
+      "entry": "Home · Sheet Thanh toán",
+      "nodes": "29233",
+      "scope": "Chọn nhà mạng và mệnh giá; bảo trì."
+    },
+    {
+      "title": "Quản lý hóa đơn đã lưu",
+      "entry": "Home · Hóa đơn đã lưu",
+      "nodes": "28201, 28214",
+      "scope": "Xem, đổi tên, xóa. Lưu mới nằm ở tra cứu/kết quả."
+    },
+    {
+      "title": "Quản lý SĐT đã lưu",
+      "entry": "Home · Tab SĐT đã lưu",
+      "nodes": "28389, 28418",
+      "scope": "Xem, đổi tên, xóa. Lưu mới nằm ở kết quả."
+    }
+  ],
+  "catalogStatesWithoutFigma": [
+    {
+      "key": "result-data-processing",
+      "title": "Mua data · Đang xử lý"
+    },
+    {
+      "key": "result-data-failed",
+      "title": "Mua data · Thất bại"
+    },
+    {
+      "key": "result-card-success",
+      "title": "Mua mã thẻ · Thành công"
+    },
+    {
+      "key": "result-card-processing",
+      "title": "Mua mã thẻ · Đang xử lý"
+    },
+    {
+      "key": "result-card-failed",
+      "title": "Mua mã thẻ · Thất bại"
+    },
+    {
+      "key": "result-loan-processing",
+      "title": "Thanh toán khoản vay · Đang xử lý"
+    },
+    {
+      "key": "result-loan-failed",
+      "title": "Thanh toán khoản vay · Thất bại"
+    },
+    {
+      "key": "tx-detail-data-success",
+      "title": "Mua data · Thành công"
+    },
+    {
+      "key": "tx-detail-data-processing",
+      "title": "Mua data · Đang xử lý"
+    },
+    {
+      "key": "tx-detail-data-failed",
+      "title": "Mua data · Thất bại"
+    },
+    {
+      "key": "tx-detail-card-success",
+      "title": "Mua mã thẻ · Thành công"
+    },
+    {
+      "key": "tx-detail-card-processing",
+      "title": "Mua mã thẻ · Đang xử lý"
+    },
+    {
+      "key": "tx-detail-card-failed",
+      "title": "Mua mã thẻ · Thất bại"
+    },
+    {
+      "key": "tx-detail-loan-success",
+      "title": "Thanh toán khoản vay · Thành công"
+    },
+    {
+      "key": "tx-detail-loan-processing",
+      "title": "Thanh toán khoản vay · Đang xử lý"
+    },
+    {
+      "key": "tx-detail-loan-failed",
+      "title": "Thanh toán khoản vay · Thất bại"
+    }
+  ]
+}

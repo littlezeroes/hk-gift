@@ -1,0 +1,25 @@
+"use client"
+import { useState } from "react"
+import { ItemListItem } from "@core/components/ui/item-list"
+import { BillWalletOverlay, HomeBillStack } from "../_components/home-bill-stack"
+import { money } from "@core/lib/money"
+import { VasScreen } from "../_components/vas-screen"
+import { useCheckBill } from "../_components/saved-cards"
+import { ServiceGrid } from "../_components/service-grid"
+import { ServiceIcon } from "../_components/service-icon"
+import { useSavedBills, useVasStore } from "../_lib/store"
+import { useVasRouter } from "../_lib/nav"
+export default function Home() {
+ const router=useVasRouter(); const bills=useSavedBills(); const check=useCheckBill(()=>{}) /* a due result prints on the Home receipt instead of leaving Home */; const tx=useVasStore().tx
+ const [walletBill,setWalletBill]=useState<string|null>(null)
+ const overlay=check.overlay ?? (walletBill ? <BillWalletOverlay bills={bills} openId={walletBill} onOpenId={setWalletBill} onClose={()=>setWalletBill(null)} onCheck={check.check} busy={check.busy} /> : null)
+ return <VasScreen id="vas-home" title="Thanh toán" onBack={router.exit} inset={false} overlay={overlay} className="vas-home" background={<div className="vas-home-backdrop" />}>
+  <HomeBillStack bills={bills} onOpen={setWalletBill} onAdd={() => router.push("/vas/bill/input", { type: "electric" })} />
+  <div className="vas-home-content-sheet flex-1 rounded-t-28 bg-background px-[22px] pt-[12px]">
+   <ServiceGrid appearance="art" columns={4} services={["electric","water","internet","loan","topup","card","data"]} />
+   <h2 className="typo-title-s pt-[24px] pb-[12px]">Lịch sử thanh toán</h2>
+   {tx && <ItemListItem label={tx.partyName} sublabel={tx.time} metadata={money(tx.total)} prefix={<ServiceIcon service={tx.service} />} onPress={() => router.push("/vas/tx-detail",{kind:tx.kind,status:tx.status,tx:tx.id})} />}
+   {(["water","electric","water"] as const).map((service,i)=><ItemListItem key={i} label={`Thanh toán hóa đơn ${service==="water"?"nước":"điện"}`} subtitle="21:01 25/08/2024" metadata={`-${money(65000)}`} prefix={<ServiceIcon service={service} />} onPress={() => router.push("/vas/tx-detail",{kind:"bill",status:"success"})} />)}
+  </div>
+ </VasScreen>
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "linked-bank-picker",
+  "name": "LinkedBankPicker",
+  "tier": "composite",
+  "purpose": "Render the existing search, popular bank grid, other-bank rows and feedback.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "search",
+      "required": false
+    },
+    {
+      "slot": "feedback",
+      "required": false
+    },
+    {
+      "slot": "section",
+      "required": false
+    },
+    {
+      "slot": "heading",
+      "required": false
+    },
+    {
+      "slot": "grid",
+      "required": false
+    },
+    {
+      "slot": "tile",
+      "required": false
+    },
+    {
+      "slot": "logo",
+      "required": false
+    },
+    {
+      "slot": "caption",
+      "required": false
+    },
+    {
+      "slot": "section-2",
+      "required": false
+    },
+    {
+      "slot": "heading-2",
+      "required": false
+    },
+    {
+      "slot": "div",
+      "required": false
+    },
+    {
+      "slot": "disabled",
+      "required": false
+    },
+    {
+      "slot": "maintenance",
+      "required": false
+    }
+  ],
+  "props": {
+    "search": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "options": {
+      "type": "array",
+      "description": "Existing TypeScript signature: LinkedBankOption[]."
+    },
+    "searching": {
+      "type": "boolean"
+    },
+    "feedback": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "after": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "onPick": {
+      "type": "object",
+      "description": "Existing TypeScript signature: (id: string) => void."
+    }
+  },
+  "states": [
+    "popular-and-other",
+    "searching",
+    "feedback",
+    "disabled-bank"
+  ],
+  "tokens": {
+    "color-background-contextual-overlay": "color-background-contextual-overlay",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-background-surface-sub-primary": "color-background-surface-sub-primary",
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-disabled-foreground": "color-disabled-foreground",
+    "color-foreground-inverse": "color-foreground-inverse",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "radius-field": "radius-field",
+    "radius-label": "radius-label",
+    "size-product-amount-size": "size-product-amount-size",
+    "size-product-bank-icon": "size-product-bank-icon",
+    "size-product-bank-logo": "size-product-bank-logo",
+    "size-product-bank-tile": "size-product-bank-tile",
+    "size-product-focus-stroke": "size-product-focus-stroke",
+    "size-product-mismatch-art-height": "size-product-mismatch-art-height",
+    "size-product-popular-bank-tile": "size-product-popular-bank-tile",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-md": "space-stack-md",
+    "space-stack-sm": "space-stack-sm",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "space-surface-inline-inset": "space-surface-inline-inset",
+    "type-control-label": "type-control-label",
+    "type-inputnative-caption-m": "type-inputnative-caption-m",
+    "type-inputnative-title-s": "type-inputnative-title-s",
+    "type-inputnative-title-xs": "type-inputnative-title-xs",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": ".search: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".search: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".search > div: padding-inline frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-inline-inset"
+    },
+    {
+      "relation": ".search > div: padding-inline frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".search > div: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".section: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".section: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".section: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".grid: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".tile: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": ".tile: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".tile: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".tile: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": ".row: padding-block frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".maintenance: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": ".maintenance: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".feedback: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".feedback: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "chip",
+  "name": "Chip",
+  "tier": "base",
+  "purpose": "Select or dismiss a compact filter.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "leading",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": true
+    },
+    {
+      "slot": "close",
+      "required": false
+    },
+    {
+      "slot": "close-glyph",
+      "required": false
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "filled",
+        "outline"
+      ],
+      "default": "filled",
+      "description": "Selects a filled or outlined surface."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "Selects the compact or regular height."
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Inverts the chip to show selection. MembershipFilterChip exposes the same selected prop for the VinClub feed."
+    },
+    "icon": {
+      "type": "object",
+      "description": "Optional leading React node."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Optional dismissal callback; stops propagation."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Optional press alias; runs after onClick."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "control",
+        "surface"
+      ],
+      "default": "control",
+      "description": "Selects the control or page-surface palette."
+    },
+    "closeIcon": {
+      "type": "object",
+      "description": "Optional dismiss glyph supplied through the existing close slot."
+    }
+  },
+  "states": [
+    "default",
+    "filled",
+    "outline",
+    "selected",
+    "focus-visible",
+    "disabled",
+    "sm",
+    "md",
+    "membership-filter"
+  ],
+  "tokens": {
+    "root.gap": "space-inline-sm",
+    "root.radius": "radius-chip",
+    "root.padding-inline": "space-chip-inset",
+    "root.text": "type-control-label",
+    "root.motion": "motion-control-duration",
+    "root.motion@selected": "motion-control-easing",
+    "root.height@sm": "size-chip-sm",
+    "root.height@md": "size-chip-md",
+    "root.fill": "color-background-surface-secondary",
+    "root.text-color": "color-component-control-foreground",
+    "root.fill@selected": "color-component-control-foreground",
+    "root.text-color@selected": "color-component-control-background",
+    "root.stroke@outline": "color-border-primary",
+    "root.stroke-width@outline": "size-selection-stroke",
+    "root.stroke@focus-visible": "color-component-control-ring",
+    "root.stroke-width@focus-visible": "size-focus-ring",
+    "root.fill@focus-visible": "color-background-contextual-white",
+    "leading.size": "size-icon-sm",
+    "close.size": "size-icon-sm",
+    "close-glyph.size": "size-chip-close",
+    "root.fill@surface-selected": "color-foreground-primary",
+    "label.text-color@surface-selected": "color-background-surface-primary",
+    "root.stroke@surface-selected": "color-foreground-primary",
+    "root.padding-block@membership-filter": "space-stack-sm",
+    "root.padding-inline@membership-filter": "space-surface-inline-inset",
+    "root.radius@membership-filter": "radius-action-tile",
+    "root.text@membership-filter": "type-home-inline-action",
+    "root.text@membership-weight": "type-control-label"
+  },
+  "spacing": [
+    {
+      "relation": "chip inset ↔ control",
+      "level": 0,
+      "token": "space-chip-inset"
+    },
+    {
+      "relation": "inline sm ↔ control",
+      "level": 0,
+      "token": "space-inline-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "chip.noi-dung-e05c3c",
+      "rule": "Nhãn chip ngắn, dưới 20 ký tự; chip lọc dùng danh từ, tránh câu phủ định.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/chips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "chip.thay-bang-08645a",
+      "rule": "Bước tiếp, quay lại hay mở trang khác dùng nút, không dùng chip.",
+      "type": "thay-bang",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/chips/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "chip.khi-dung-827191",
+      "rule": "Trong luồng thanh toán, chip là lối tắt chạm một lần (như gợi ý số tiền), không phải bộ lọc.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F10,F13"
+        }
+      ]
+    },
+    {
+      "code": "chip.noi-dung-7795be",
+      "rule": "Chip gợi ý số tiền ghi số có dấu chấm, không kèm chữ đ, ví dụ 100.000.",
+      "type": "noi-dung",
+      "related": [
+        "payment-amount"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F13"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Keep onClick then onPress order; closing stops propagation and only calls onClose. The existing close span has tabIndex=-1; no new keyboard behavior is introduced.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing intrinsic compact sizes are retained. Caller must provide an adequate touch area where the control has no expanded target."
+  },
+  "hierarchy": [
+    [
+      "inline sm ↔ control",
+      "<=",
+      "chip inset ↔ control"
+    ]
+  ]
+}

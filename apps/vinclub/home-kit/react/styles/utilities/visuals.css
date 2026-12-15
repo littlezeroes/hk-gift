@@ -1,0 +1,1074 @@
+/* Default render (no sheet, brown wallet, no backdrop) matches no rule here, so the saved design stays untouched. */
+.vh-page .vh-visuals button { height: auto; min-height: var(--vsp-v15-dimension-34px); padding: var(--vsp-v15-space-7px) var(--vsp-v15-space-12px); }
+.vh-sheet { display: contents; }
+
+/* Structure: sheet */
+[data-visual="sheet"] .vh-scroll { padding-bottom: 0; background: color-mix(in srgb, var(--tone, var(--wallet, var(--vsp-v15-material-8a5a3c))) 13%, var(--vsp-v15-material-f4f3f1)); }
+[data-visual="sheet"] { --bg: var(--vsp-v15-material-fbfaf8); }
+[data-visual="sheet"] .vh-sheet { display: flow-root; margin-top: var(--vsp-v15-space-28px); padding-bottom: var(--vsp-v15-space-132px); border-radius: var(--vsp-v15-radius-32px) var(--vsp-v15-radius-32px) 0 0; background: var(--vsp-v15-material-ffffff); color: var(--ink); box-shadow: 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-51d52d73), 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-31-26-24-point-04), 0 var(--vsp-v15-dimension-negative-14px) var(--vsp-v15-dimension-34px) var(--vsp-v15-material-rgba-31-26-24-point-09); corner-shape: superellipse(1.6); }
+
+/* Any chosen wallet colour pairs with the gold card and a white page. */
+.vh-page[data-brand] { --bg: var(--vsp-v15-material-ffffff); }
+.vh-page:not([data-brand]) { --wallet: var(--vsp-v15-material-8a5a3c); }
+.vh-page[data-brand] .vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-c79a54) 0%, var(--vsp-v15-material-e3c07c) 30%, var(--vsp-v15-material-fbedb9) 47%, var(--vsp-v15-material-eccb86) 60%, var(--vsp-v15-material-cfa45e) 80%, var(--vsp-v15-material-b98c49) 100%) !important; color: var(--vsp-v15-material-2a1c08) !important; }
+
+/* Ecosystem wallet: only the leather takes the partner colour, darkened so white glass labels stay readable. */
+.vh-page[data-brand] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--wallet) 30%, var(--vsp-v15-material-050505)), color-mix(in srgb, var(--wallet) 42%, var(--vsp-v15-material-050505))); }
+.vh-page[data-brand] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--wallet) 70%, var(--vsp-v15-material-fff)) 0 var(--vsp-v15-dimension-1px), color-mix(in srgb, var(--wallet) 45%, var(--vsp-v15-material-050505)) var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px), var(--vsp-v15-material-rgba-8-4-3-point-42) var(--vsp-v15-dimension-3point-5px), transparent var(--vsp-v15-dimension-12px)), linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-10-5-4-point-42), transparent var(--vsp-v15-dimension-26px)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--wallet) 66%, var(--vsp-v15-material-050505)), color-mix(in srgb, var(--wallet) 44%, var(--vsp-v15-material-050505))); }
+.vh-page[data-brand="gsm"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--wallet) 70%, var(--vsp-v15-material-fff)) 0 var(--vsp-v15-dimension-1px), color-mix(in srgb, var(--wallet) 30%, var(--vsp-v15-material-050505)) var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px), var(--vsp-v15-material-rgba-8-4-3-point-42) var(--vsp-v15-dimension-3point-5px), transparent var(--vsp-v15-dimension-12px)), linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-10-5-4-point-42), transparent var(--vsp-v15-dimension-26px)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--wallet) 42%, var(--vsp-v15-material-050505)), color-mix(in srgb, var(--wallet) 28%, var(--vsp-v15-material-050505))); }
+.vh-visuals button i { display: inline-block; width: var(--vsp-v15-dimension-10px); height: var(--vsp-v15-dimension-10px); margin-right: var(--vsp-v15-space-6px); border-radius: 50%; }
+
+/* Shader backdrop in the isolated scroller. Light layout fades into the page; on the sheet layout the sheet covers its edge. */
+.vh-shader { position: absolute; inset: 0 0 auto; z-index: -1; height: var(--vsp-v15-dimension-440px); overflow: hidden; -webkit-mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 68%, transparent); mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 68%, transparent); }
+[data-visual="sheet"] .vh-shader { height: var(--vsp-v15-dimension-640px); -webkit-mask-image: none; mask-image: none; }
+/* Wallet shape: only the pocket's top edge changes, so the layout below stays put. */
+.vh-page[data-shape="straight"] .vh-pocket { clip-path: path("M0 10Q0 0 10 0H336Q346 0 346 10V59C346 79 336 93 314 93H32C10 93 0 79 0 59Z"); }
+.vh-page[data-shape="arch"] .vh-pocket { clip-path: path("M0 8Q0 0 8 0C70 0 112 26 173 26C234 26 276 0 338 0Q346 0 346 8V59C346 79 336 93 314 93H32C10 93 0 79 0 59Z"); }
+.vh-page[data-shape="envelope"] .vh-pocket { clip-path: path("M0 6Q0 0 6 1L165 30Q173 32 181 30L340 1Q346 0 346 6V59C346 79 336 93 314 93H32C10 93 0 79 0 59Z"); }
+
+/* Wallet material: a lit relief texture (grey, 128 = flat) hard-lit over --mat, so every brand colour keeps the same surface. */
+.vh-page { --mat: var(--vsp-v15-material-4a342d); }
+.vh-page[data-brand] { --mat: var(--wallet); }
+.vh-page[data-material] .vh-wallet-back { background: var(--tex) 0 0 / var(--vsp-v15-dimension-220px), color-mix(in srgb, var(--mat) 38%, var(--vsp-v15-material-050505)); background-blend-mode: hard-light; }
+.vh-page[data-material] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-de3d1909) 0 var(--vsp-v15-dimension-1px), var(--vsp-v15-material-rgba-0-0-0-point-3) var(--vsp-v15-dimension-2point-5px), transparent var(--vsp-v15-dimension-8px)), linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-0-0-0-point-44), transparent var(--vsp-v15-dimension-30px)), radial-gradient(90% 90% at 28% 0, rgba(var(--vsp-v15-rgb-white), var(--sheen)), transparent 70%), var(--tex) 0 0 / var(--vsp-v15-dimension-220px), color-mix(in srgb, var(--mat) var(--depth), var(--vsp-v15-material-060606)); background-blend-mode: normal, normal, normal, hard-light, normal; }
+.vh-page[data-material] { --sheen: .12; --depth: 72%; }
+.vh-page[data-material="togo"] { --tex: url(/ui-templates/sumeria/materials/togo.png); }
+.vh-page[data-material="saffiano"] { --tex: url(/ui-templates/sumeria/materials/saffiano.png); --sheen: .18; }
+.vh-page[data-material="croc"] { --tex: url(/ui-templates/sumeria/materials/croc.png); --sheen: .22; }
+.vh-page[data-material="nappa"] { --tex: url(/ui-templates/sumeria/materials/nappa.png); --sheen: .16; }
+.vh-page[data-material="carbon"] { --tex: url(/ui-templates/sumeria/materials/carbon.png); --sheen: .2; --depth: 30%; }
+.vh-page[data-material="titan"] { --tex: url(/ui-templates/sumeria/materials/titan.png); --sheen: .3; --depth: 58%; }
+.vh-page[data-material] .vh-pocket svg { stroke: var(--vsp-v15-material-739ac169); stroke-width: 1.2; filter: drop-shadow(0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-rgba-0-0-0-point-55)); }
+.vh-page[data-material="carbon"] .vh-pocket svg, .vh-page[data-material="titan"] .vh-pocket svg { display: none; }
+
+/* Card material for branded wallets. Neutral metals sit with every partner colour. */
+.vh-page[data-card="platinum"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-c9cbce) 0%, var(--vsp-v15-material-e3e4e6) 34%, var(--vsp-v15-material-f7f7f8) 49%, var(--vsp-v15-material-dfe0e3) 64%, var(--vsp-v15-material-c2c4c8) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-16181a) !important; }
+.vh-page[data-card="pearl"] .vh-card-balance { background: radial-gradient(90% 120% at 22% 0, var(--vsp-v15-material-77fc61d1), transparent 62%), linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-f1ece6), var(--vsp-v15-material-f8f5f1) 40%, var(--vsp-v15-material-efe9ec) 62%, var(--vsp-v15-material-e6e9ee)) !important; color: var(--vsp-v15-material-1b1a19) !important; }
+.vh-page[data-card="graphite"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-24262a) 0%, var(--vsp-v15-material-3a3d42) 40%, var(--vsp-v15-material-54575c) 50%, var(--vsp-v15-material-33363a) 64%, var(--vsp-v15-material-1f2124) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-f6f6f5) !important; box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-bbc806fc), 0 var(--vsp-v15-dimension-negative-8px) var(--vsp-v15-dimension-22px) var(--vsp-v15-material-rgba-0-0-0-point-26) !important; }
+.vh-page[data-card="graphite"] .vh-card-balance button { background: var(--vsp-v15-material-0a3558a5) !important; color: var(--vsp-v15-material-fff); }
+.vh-page[data-card="platinum"] .vh-card-earn, .vh-page[data-card="pearl"] .vh-card-earn { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--vsp-v15-material-a9acb0), var(--vsp-v15-material-cfd1d4) 46%, var(--vsp-v15-material-b4b7bb)) !important; }
+
+/* Metal rim: the card keeps its colour; a thin neutral edge catches the light, with no hue. */
+.vh-page[data-card] .vh-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; corner-shape: superellipse(1.6); pointer-events: none; padding: var(--vsp-v15-space-1px); background: linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-ffffff) 0%, var(--vsp-v15-material-8f9296) 18%, var(--vsp-v15-material-f4f5f6) 38%, var(--vsp-v15-material-74777b) 56%, var(--vsp-v15-material-e6e7e9) 76%, var(--vsp-v15-material-9a9da1) 100%); -webkit-mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box, linear-gradient(var(--vsp-v15-material-000) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box exclude, linear-gradient(var(--vsp-v15-material-000) 0 0); }
+
+/* Identity: an engraved mark, cut into the metal rather than printed on it. */
+.vh-engrave { position: absolute; right: var(--vsp-v15-dimension-16px); bottom: var(--vsp-v15-dimension-38px); display: flex; flex-direction: column; align-items: flex-end; color: var(--vsp-v15-material-rgba-40-42-46-point-5); text-shadow: 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-cb22b0b0), 0 var(--vsp-v15-dimension-negative-point-5px) 0 var(--vsp-v15-material-rgba-0-0-0-point-25); }
+.vh-engrave b { font-family: var(--vsp-v15-font-family-5d35f5d5); font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-18px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); }
+.vh-engrave small { font-size: var(--vsp-v15-type-size-9point-5px); line-height: var(--vsp-v15-type-leading-12px); font-weight: var(--vsp-v15-font-weight-600); letter-spacing: var(--vsp-v15-dimension-point-9px); text-transform: uppercase; }
+.vh-page[data-card="graphite"] .vh-engrave { color: var(--vsp-v15-material-e3442195); text-shadow: 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-rgba-0-0-0-point-6), 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-8153c5cd); }
+.vh-page[data-card="gold"] .vh-engrave { color: var(--vsp-v15-material-rgba-70-44-8-point-55); text-shadow: 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-4a636183); }
+
+/* Depth: a wallet with a lit edge and real thickness. */
+.vh-page[data-card] .vh-wallet-back { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-81efe20e), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-2a950541), inset 0 var(--vsp-v15-dimension-negative-3px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-0-0-0-point-5), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-12), 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-16px) var(--vsp-v15-material-rgba-31-26-24-point-1), 0 var(--vsp-v15-dimension-22px) var(--vsp-v15-dimension-44px) var(--vsp-v15-material-rgba-31-26-24-point-14), 0 var(--vsp-v15-dimension-40px) var(--vsp-v15-dimension-80px) var(--vsp-v15-material-rgba-31-26-24-point-1); }
+.vh-page[data-card] .vh-card-balance { box-shadow: 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-0-0-0-point-14), 0 var(--vsp-v15-dimension-negative-6px) var(--vsp-v15-dimension-18px) var(--vsp-v15-material-rgba-0-0-0-point-2); }
+
+/* Life: the cards settle into the pocket once on load, and light crosses the balance card every few seconds. */
+.vh-page[data-card] .vh-cards:not([data-animate="true"]) .vh-card-balance { animation: vh-rise var(--vsp-v15-motion-time-1s) cubic-bezier(.16, 1, .3, 1) both; }
+.vh-page[data-card] .vh-cards:not([data-animate="true"]) .vh-card-earn { animation: vh-rise-back var(--vsp-v15-motion-time-1point-15s) cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes vh-rise { from { transform: translateY(var(--vsp-v15-dimension-96px)); } }
+@keyframes vh-rise-back { from { transform: translateY(var(--vsp-v15-dimension-140px)); } }
+.vh-page[data-card] .vh-card-balance::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(var(--vsp-v15-angle-105deg), transparent 38%, var(--vsp-v15-material-cc9ded16) 50%, transparent 62%) no-repeat -160% 0 / 60% 100%; animation: vh-glint var(--vsp-v15-motion-time-6s) ease-in-out var(--vsp-v15-motion-time-1point-4s) infinite; }
+@keyframes vh-glint { 0%, 72% { background-position: -160% 0; } 100% { background-position: 260% 0; } }
+@media (prefers-reduced-motion: reduce) { .vh-page[data-card] .vh-card, .vh-page[data-card] .vh-card-balance::after { animation: none !important; } }
+
+/* One or two actions: a shorter glass bar, same bottom edge, with a visible hairline all round. */
+.vh-page .vh-actions[data-count="1"], .vh-page .vh-actions[data-count="2"] { top: var(--vsp-v15-dimension-204px); height: var(--vsp-v15-dimension-56px); border-radius: var(--vsp-v15-radius-28px); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e3442195), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-233cda85), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-06), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-rgba-31-26-24-point-07), 0 var(--vsp-v15-dimension-10px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-31-26-24-point-08), 0 var(--vsp-v15-dimension-20px) var(--vsp-v15-dimension-40px) var(--vsp-v15-material-rgba-31-26-24-point-09); }
+.vh-page .vh-actions[data-count="2"] button + button::before { top: var(--vsp-v15-dimension-14px); height: var(--vsp-v15-dimension-28px); }
+
+/* Sheet layout: the reminder stays on the backdrop, the sheet starts at Dịch vụ. */
+[data-visual="sheet"] .vh-stack { position: relative; }
+
+/* Glass wallet: real backdrop blur, tinted by the brand. The usual pocket shadow is a filter, which would block the blur, so it is removed here. */
+.vh-rim { display: none; }
+.vh-page[data-material="glass"] { --mat-glass: color-mix(in srgb, var(--mat) 52%, transparent); }
+.vh-page[data-material="glass"] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-160deg), var(--vsp-v15-material-233cda85), color-mix(in srgb, var(--mat) 26%, transparent) 55%, color-mix(in srgb, var(--mat) 40%, transparent)); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(170%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(170%)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e3442195), inset 0 var(--vsp-v15-dimension-1point-5px) 0 var(--vsp-v15-material-6b1eb4b0), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-31-26-24-point-05), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-26px) var(--vsp-v15-material-rgba-31-26-24-point-1), 0 var(--vsp-v15-dimension-30px) var(--vsp-v15-dimension-60px) var(--vsp-v15-material-rgba-31-26-24-point-12); }
+.vh-page[data-material="glass"] .vh-pocket-shadow { filter: none; }
+.vh-page[data-material="glass"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-115deg), var(--vsp-v15-material-de3d1909), var(--vsp-v15-material-ee922eda) 34%, transparent 62%, var(--vsp-v15-material-8153c5cd)), var(--mat-glass); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-14px)) saturate(180%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-14px)) saturate(180%)); }
+.vh-page[data-material="glass"] .vh-pocket svg { filter: none; stroke-dasharray: none; stroke: none; }
+.vh-page[data-material="glass"] .vh-pocket svg .vh-rim { display: block; stroke: var(--vsp-v15-material-689a5200); stroke-width: 1; }
+
+/* Hard, glossy materials: the value comes from reflections and a crisp lit edge, not from a surface pattern. */
+.vh-page[data-material="lacquer"] .vh-pocket svg, .vh-page[data-material="ceramic"] .vh-pocket svg, .vh-page[data-material="anodized"] .vh-pocket svg, .vh-page[data-material="liquid"] .vh-pocket svg { filter: none; stroke: none; stroke-dasharray: none; }
+.vh-page[data-material="lacquer"] .vh-pocket svg .vh-rim, .vh-page[data-material="ceramic"] .vh-pocket svg .vh-rim, .vh-page[data-material="anodized"] .vh-pocket svg .vh-rim, .vh-page[data-material="liquid"] .vh-pocket svg .vh-rim { display: block; stroke: var(--vsp-v15-material-cc9ded16); stroke-width: 1; }
+.vh-page[data-material="lacquer"] .vh-wallet-back, .vh-page[data-material="ceramic"] .vh-wallet-back, .vh-page[data-material="anodized"] .vh-wallet-back, .vh-page[data-material="liquid"] .vh-wallet-back { background-blend-mode: normal; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-ce01494e), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-77d20424), inset 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-5px) var(--vsp-v15-material-rgba-0-0-0-point-45), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-31-26-24-point-08), 0 var(--vsp-v15-dimension-10px) var(--vsp-v15-dimension-22px) var(--vsp-v15-material-rgba-31-26-24-point-12), 0 var(--vsp-v15-dimension-28px) var(--vsp-v15-dimension-56px) var(--vsp-v15-material-rgba-31-26-24-point-16); }
+
+/* Sơn mài: deep layered lacquer, gold leaf under the gloss. */
+.vh-page[data-material="lacquer"] { --lac: color-mix(in srgb, var(--mat) 62%, var(--vsp-v15-material-050505)); }
+.vh-page[data-material="lacquer"] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--mat) 26%, var(--vsp-v15-material-030303)), color-mix(in srgb, var(--mat) 42%, var(--vsp-v15-material-030303))); }
+.vh-page[data-material="lacquer"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-118deg), var(--vsp-v15-material-de3d1909) 0%, var(--vsp-v15-material-d0dd5c4a) 20%, transparent 36%), radial-gradient(70% 90% at 82% 110%, var(--vsp-v15-material-e35ac623), transparent 70%), linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-0-0-0-point-38), transparent 42%), url(/ui-templates/sumeria/materials/goldleaf.png) 0 0 / var(--vsp-v15-dimension-256px), var(--lac); background-blend-mode: normal; }
+
+/* Gốm: polished ceramic, soft broad highlights like a watch case. */
+.vh-page[data-material="ceramic"] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--mat) 34%, var(--vsp-v15-material-0a0a0a)), color-mix(in srgb, var(--mat) 48%, var(--vsp-v15-material-0a0a0a))); }
+.vh-page[data-material="ceramic"] .vh-pocket { background: radial-gradient(85% 70% at 26% -12%, var(--vsp-v15-material-7a6bd6d6), var(--vsp-v15-material-f23509b8) 58%, transparent 75%), radial-gradient(60% 60% at 96% 104%, var(--vsp-v15-material-81efe20e), transparent 70%), linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--mat) 74%, var(--vsp-v15-material-0a0a0a)), color-mix(in srgb, var(--mat) 52%, var(--vsp-v15-material-050505))); background-blend-mode: normal; }
+
+/* Nhôm anode: bead-blasted, matte, a chamfer that catches light. */
+.vh-page[data-material="anodized"] .vh-wallet-back { background: url(/ui-templates/sumeria/materials/blast.png) 0 0 / var(--vsp-v15-dimension-256px), color-mix(in srgb, var(--mat) 48%, var(--vsp-v15-material-17181a)); background-blend-mode: hard-light; }
+.vh-page[data-material="anodized"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-0-0-0-point-22), transparent 40%), linear-gradient(var(--vsp-v15-angle-105deg), var(--vsp-v15-material-e35ac623), transparent 50%), url(/ui-templates/sumeria/materials/blast.png) 0 0 / var(--vsp-v15-dimension-256px), color-mix(in srgb, var(--mat) 68%, var(--vsp-v15-material-2b2d30)); background-blend-mode: normal, normal, hard-light, normal; }
+.vh-page[data-material="anodized"] .vh-pocket svg .vh-rim { stroke: var(--vsp-v15-material-689a5200); stroke-width: 1.2; }
+
+/* Kim loại lỏng: flowing chrome tinted by the brand. */
+.vh-page[data-material="liquid"] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-120deg), color-mix(in srgb, var(--mat) 30%, var(--vsp-v15-material-0c0c0d)), color-mix(in srgb, var(--mat) 40%, var(--vsp-v15-material-5c5e62)) 50%, color-mix(in srgb, var(--mat) 30%, var(--vsp-v15-material-0c0c0d))); }
+.vh-page[data-material="liquid"] .vh-pocket { background: radial-gradient(40% 90% at 22% 10%, var(--vsp-v15-material-7c1523a7), transparent 70%), radial-gradient(34% 80% at 74% 96%, var(--vsp-v15-material-e3442195), transparent 72%), radial-gradient(30% 60% at 50% 40%, var(--vsp-v15-material-rgba-0-0-0-point-34), transparent 72%), linear-gradient(var(--vsp-v15-angle-100deg), color-mix(in srgb, var(--mat) 52%, var(--vsp-v15-material-131416)), color-mix(in srgb, var(--mat) 42%, var(--vsp-v15-material-9da0a5)) 38%, color-mix(in srgb, var(--mat) 58%, var(--vsp-v15-material-101113)) 62%, color-mix(in srgb, var(--mat) 40%, var(--vsp-v15-material-8a8d91))); background-blend-mode: normal; }
+
+.vh-phone-col { position: sticky; top: var(--vsp-v15-dimension-24px); flex: none; }
+.vh-controls-left { width: var(--vsp-v15-dimension-280px); }
+
+/* Reminder: a lighter, clearer glass so the backdrop reads through. */
+.vh-page .vh-reminder { border-color: var(--vsp-v15-material-e3442195); background: linear-gradient(var(--vsp-v15-angle-135deg), var(--vsp-v15-material-ce01494e), var(--vsp-v15-material-6c387e0f) 55%, var(--vsp-v15-material-b8f16102)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-20px)) saturate(160%); backdrop-filter: blur(var(--vsp-v15-dimension-20px)) saturate(160%); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-f92139fc), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-02), 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-31-26-24-point-04), 0 var(--vsp-v15-dimension-16px) var(--vsp-v15-dimension-32px) var(--vsp-v15-material-rgba-31-26-24-point-05); }
+.vh-page .vh-stack i { border-color: var(--vsp-v15-material-ce01494e); background: var(--vsp-v15-material-6c387e0f); }
+.vh-page .vh-stack i[data-layer="2"] { background: var(--vsp-v15-material-bbc806fc); }
+.vh-page .vh-reminder b { background: var(--vsp-v15-material-a559b70e); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e3442195); }
+.vh-page .vh-overlay .vh-reminder { background: var(--vsp-v15-material-71f2dba5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Main action (QR): a light travels round the border. */
+@property --vh-spin { syntax: "<angle>"; inherits: false; initial-value:0deg; }
+.vh-page .vh-bar .vh-main-item button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--vsp-v15-space-2px); background: conic-gradient(from var(--vh-spin), transparent 0 58%, var(--vsp-v15-material-a102f9c2) 70%, var(--vsp-v15-material-fff) 90%, var(--vsp-v15-material-a102f9c2) 97%, transparent 100%); -webkit-mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box, linear-gradient(var(--vsp-v15-material-000) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box exclude, linear-gradient(var(--vsp-v15-material-000) 0 0); animation: vh-border-spin var(--vsp-v15-motion-time-3s) linear infinite; pointer-events: none; }
+@keyframes vh-border-spin { to { --vh-spin: var(--vsp-v15-angle-360deg); } }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-bar .vh-main-item button::after { animation: none; background: var(--vsp-v15-material-ce01494e); } }
+
+/* More card finishes. Dark cards flip the text and the engraving. */
+.vh-page[data-card="champagne"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), color-mix(in srgb, var(--vsp-v15-material-e6d2b4) 80%, var(--vsp-v15-material-000)) 0%, var(--vsp-v15-material-e6d2b4) 34%, color-mix(in srgb, var(--vsp-v15-material-e6d2b4) 52%, var(--vsp-v15-material-fff)) 49%, var(--vsp-v15-material-e6d2b4) 64%, color-mix(in srgb, var(--vsp-v15-material-e6d2b4) 78%, var(--vsp-v15-material-000)) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-2a2015) !important; }
+.vh-page[data-card="rose"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), color-mix(in srgb, var(--vsp-v15-material-e4b5a3) 80%, var(--vsp-v15-material-000)) 0%, var(--vsp-v15-material-e4b5a3) 34%, color-mix(in srgb, var(--vsp-v15-material-e4b5a3) 52%, var(--vsp-v15-material-fff)) 49%, var(--vsp-v15-material-e4b5a3) 64%, color-mix(in srgb, var(--vsp-v15-material-e4b5a3) 78%, var(--vsp-v15-material-000)) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-2d1a14) !important; }
+.vh-page[data-card="ice"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), color-mix(in srgb, var(--vsp-v15-material-c8d9e4) 80%, var(--vsp-v15-material-000)) 0%, var(--vsp-v15-material-c8d9e4) 34%, color-mix(in srgb, var(--vsp-v15-material-c8d9e4) 52%, var(--vsp-v15-material-fff)) 49%, var(--vsp-v15-material-c8d9e4) 64%, color-mix(in srgb, var(--vsp-v15-material-c8d9e4) 78%, var(--vsp-v15-material-000)) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-142028) !important; }
+.vh-page[data-card="midnight"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), color-mix(in srgb, var(--vsp-v15-material-1f2f4d) 80%, var(--vsp-v15-material-000)) 0%, var(--vsp-v15-material-1f2f4d) 34%, color-mix(in srgb, var(--vsp-v15-material-1f2f4d) 52%, var(--vsp-v15-material-fff)) 49%, var(--vsp-v15-material-1f2f4d) 64%, color-mix(in srgb, var(--vsp-v15-material-1f2f4d) 78%, var(--vsp-v15-material-000)) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-f3f5f9) !important; }
+.vh-page[data-card="emerald"] .vh-card-balance { background: url(/ui-templates/sumeria/materials/titan.png) 0 0 / var(--vsp-v15-dimension-220px), linear-gradient(var(--vsp-v15-angle-112deg), color-mix(in srgb, var(--vsp-v15-material-1c4a3c) 80%, var(--vsp-v15-material-000)) 0%, var(--vsp-v15-material-1c4a3c) 34%, color-mix(in srgb, var(--vsp-v15-material-1c4a3c) 52%, var(--vsp-v15-material-fff)) 49%, var(--vsp-v15-material-1c4a3c) 64%, color-mix(in srgb, var(--vsp-v15-material-1c4a3c) 78%, var(--vsp-v15-material-000)) 100%) !important; background-blend-mode: soft-light, normal; color: var(--vsp-v15-material-f2f7f4) !important; }
+.vh-page[data-card="matte-white"] .vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-fbfaf8), var(--vsp-v15-material-efedea)) !important; color: var(--vsp-v15-material-1b1a19) !important; }
+.vh-page[data-card="matte-black"] .vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-2a2a2b), var(--vsp-v15-material-18181a)) !important; color: var(--vsp-v15-material-f5f5f4) !important; }
+.vh-page[data-card="midnight"] .vh-engrave, .vh-page[data-card="emerald"] .vh-engrave, .vh-page[data-card="matte-black"] .vh-engrave { color: var(--vsp-v15-material-e3442195); text-shadow: 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-rgba-0-0-0-point-6), 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-8153c5cd); }
+.vh-page[data-card="midnight"] .vh-card-balance button, .vh-page[data-card="emerald"] .vh-card-balance button, .vh-page[data-card="matte-black"] .vh-card-balance button { background: var(--vsp-v15-material-0a3558a5) !important; color: var(--vsp-v15-material-fff); }
+.vh-page[data-card="champagne"] .vh-card-earn, .vh-page[data-card="rose"] .vh-card-earn, .vh-page[data-card="ice"] .vh-card-earn, .vh-page[data-card="matte-white"] .vh-card-earn { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--vsp-v15-material-a9acb0), var(--vsp-v15-material-cfd1d4) 46%, var(--vsp-v15-material-b4b7bb)) !important; }
+
+.vh-header-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--vsp-v15-space-6px); }
+.vh-page .vh-header-list button { display: flex; align-items: center; justify-content: center; height: var(--vsp-v15-dimension-40px); border-radius: var(--vsp-v15-radius-12px); background: var(--vsp-v15-material-f5f4f2); font-size: var(--vsp-v15-type-size-14px); font-weight: var(--vsp-v15-font-weight-600); font-variant-numeric: tabular-nums; }
+.vh-page .vh-header-list button[aria-pressed="true"] { background: var(--vsp-v15-material-1f1a18); color: var(--vsp-v15-material-fff); }
+
+/* Embedded in a partner app: the host owns "back", the partner colour drives the main action. */
+.vh-back { margin-right: auto; }
+.vh-page[data-host] .vh-bar .vh-main-item button { background: var(--wallet) !important; }
+
+/* Left column: one card per job. */
+.vh-left { display: grid; flex: none; gap: var(--vsp-v15-space-12px); align-content: start; width: var(--vsp-v15-dimension-280px); }
+.vh-mode { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vsp-v15-space-4px); padding: var(--vsp-v15-space-4px); border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-f5f4f2); }
+.vh-page .vh-mode button { display: flex; align-items: center; justify-content: center; height: var(--vsp-v15-dimension-36px); border-radius: var(--vsp-v15-radius-10px); color: var(--vsp-v15-material-6d6663); }
+.vh-page .vh-mode button[aria-pressed="true"] { background: var(--vsp-v15-material-1f1a18); color: var(--vsp-v15-material-fff); }
+
+/* Dark mode: neutral and quiet. Tokens stay on the phone so the panels keep their colours. */
+[data-mode="dark"] .vh-phone { --ink: var(--vsp-v15-material-f4f4f3); --sub: var(--vsp-v15-material-a3a3a1); --bg: var(--vsp-v15-material-0b0b0b); background: var(--bg); color: var(--ink); }
+.vh-page[data-mode="dark"][data-visual="sheet"] .vh-scroll { background: var(--vsp-v15-material-0b0b0b); }
+.vh-page[data-mode="dark"][data-visual="sheet"] .vh-sheet { background: var(--vsp-v15-material-151515); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-77d20424); }
+.vh-page[data-mode="dark"] .vh-wallet-back { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-f23509b8), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-6c387e0f), 0 var(--vsp-v15-dimension-18px) var(--vsp-v15-dimension-40px) var(--vsp-v15-material-rgba-0-0-0-point-5); }
+.vh-page[data-mode="dark"] .vh-actions { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-5f1c8522), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-81efe20e), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgba-0-0-0-point-5); }
+.vh-page[data-mode="dark"] .vh-reminder { border-color: var(--vsp-v15-material-8153c5cd); background: var(--vsp-v15-material-77d20424); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-f23509b8); }
+.vh-page[data-mode="dark"] .vh-overlay .vh-reminder { background: var(--vsp-v15-material-1f1f1f); }
+.vh-page[data-mode="dark"] .vh-stack i { border-color: var(--vsp-v15-material-77d20424); background: var(--vsp-v15-material-cc19cd30); box-shadow: none; }
+.vh-page[data-mode="dark"] .vh-stack i[data-layer="2"] { background: var(--vsp-v15-material-020974ae); }
+.vh-page[data-mode="dark"] .vh-reminder b { background: var(--vsp-v15-material-8153c5cd); box-shadow: none; }
+.vh-page[data-mode="dark"] .vh-service-row, .vh-page[data-mode="dark"] .vh-service-cards button, .vh-page[data-mode="dark"] .vh-promo { background: var(--vsp-v15-material-1b1b1b); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-020974ae); }
+.vh-page[data-mode="dark"] .vh-3d { filter: none; }
+.vh-page[data-mode="dark"] .vh-bar { background: var(--vsp-v15-material-rgba-38-38-38-point-84); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-0a3558a5), 0 var(--vsp-v15-dimension-14px) var(--vsp-v15-dimension-34px) var(--vsp-v15-material-rgba-0-0-0-point-5); }
+.vh-page[data-mode="dark"]:not([data-host]) .vh-bar .vh-main-item button { background: var(--vsp-v15-material-f4f4f3); color: var(--vsp-v15-material-0b0b0b); box-shadow: none; }
+.vh-page[data-mode="dark"]:not([data-host]) .vh-scan-beam { background: var(--vsp-v15-material-0b0b0b); box-shadow: none; }
+.vh-page[data-mode="dark"]:not([data-host]) .vh-bar .vh-main-item button::after { background: conic-gradient(from var(--vh-spin), transparent 0 58%, var(--vsp-v15-material-rgba-0-0-0-point-25) 70%, var(--vsp-v15-material-000) 90%, transparent 100%); }
+
+.vh-frame-name { display: flex; align-items: baseline; gap: var(--vsp-v15-space-6px); width: var(--vsp-v15-dimension-390px); padding-bottom: var(--vsp-v15-space-10px); font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-frame-name b { font-weight: var(--vsp-v15-font-weight-700); }
+.vh-frame-name small { margin-left: auto; color: var(--vsp-v15-material-6d6663); font-size: var(--vsp-v15-type-size-12px); font-weight: var(--vsp-v15-font-weight-400); }
+
+/* Elevation: a close contact shadow plus one soft ambient layer, so objects lift without looking heavy. Inset highlights are edges. */
+.vh-page .vh-phone .vh-wallet-back { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-6c387e0f), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-2a950541), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-31-26-24-point-1), 0 var(--vsp-v15-dimension-16px) var(--vsp-v15-dimension-36px) var(--vsp-v15-material-rgba-31-26-24-point-15); }
+.vh-page .vh-phone .vh-pocket-shadow { filter: drop-shadow(0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-rgba-20-8-4-point-24)); }
+.vh-page .vh-phone .vh-card-earn { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-f92139fc), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-20-8-4-point-18) !important; }
+.vh-page .vh-phone .vh-card-balance { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e3442195), 0 var(--vsp-v15-dimension-negative-3px) var(--vsp-v15-dimension-12px) var(--vsp-v15-material-rgba-20-8-4-point-18) !important; }
+.vh-page .vh-phone .vh-actions, .vh-page .vh-phone .vh-actions[data-count] { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-81efe20e), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-a559b70e), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-5px) var(--vsp-v15-material-rgba-31-26-24-point-08), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-26px) var(--vsp-v15-material-rgba-31-26-24-point-13); }
+.vh-page .vh-phone .vh-actions[data-count="1"], .vh-page .vh-phone .vh-actions[data-count="2"] { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e3442195), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-233cda85), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-5px) var(--vsp-v15-material-rgba-31-26-24-point-08), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-26px) var(--vsp-v15-material-rgba-31-26-24-point-13); }
+.vh-page .vh-phone .vh-reminder { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-e3442195), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-31-26-24-point-04), 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-31-26-24-point-07); }
+.vh-page .vh-phone .vh-stack i { box-shadow: 0 var(--vsp-v15-dimension-3px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-rgba-31-26-24-point-03); }
+.vh-page .vh-phone .vh-service-row, .vh-page .vh-phone .vh-service-cards button, .vh-page .vh-phone .vh-promo { box-shadow: 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-16px) var(--vsp-v15-material-rgba-31-26-24-point-05); }
+.vh-page .vh-phone .vh-bar { box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-e3442195), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-5px) var(--vsp-v15-material-rgba-31-26-24-point-06), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgba-31-26-24-point-12); }
+.vh-page .vh-phone .vh-bar .vh-main-item button { box-shadow: 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-31-26-24-point-16); }
+.vh-page .vh-phone .vh-3d { filter: drop-shadow(0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgba-31-26-24-point-1)); }
+.vh-page[data-visual="sheet"] .vh-phone .vh-sheet { box-shadow: 0 var(--vsp-v15-dimension-negative-6px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-31-26-24-point-08); }
+
+/* Shorter tab bar: same items, less vertical padding. */
+.vh-page .vh-phone .vh-bar { padding: var(--vsp-v15-space-5px) var(--vsp-v15-space-8px); }
+.vh-page .vh-phone .vh-bar button { gap: var(--vsp-v15-space-2px); height: var(--vsp-v15-dimension-44px); }
+.vh-page .vh-phone .vh-bar .vh-main-item button { width: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-44px); }
+.vh-page .vh-phone .vh-bar small { line-height: var(--vsp-v15-type-leading-14px); }
+
+/* The wallet is always dark: black or a deep brand colour. Highlights stay small so hard materials do not read as light. */
+.vh-page[data-material="ceramic"] .vh-pocket { background: radial-gradient(85% 70% at 26% -12%, var(--vsp-v15-material-b8f16102), var(--vsp-v15-material-cc19cd30) 58%, transparent 75%), linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--mat) 80%, var(--vsp-v15-material-0a0a0a)), color-mix(in srgb, var(--mat) 60%, var(--vsp-v15-material-050505))); }
+.vh-page[data-material="anodized"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-0-0-0-point-22), transparent 40%), linear-gradient(var(--vsp-v15-angle-105deg), var(--vsp-v15-material-77d20424), transparent 50%), url(/ui-templates/sumeria/materials/blast.png) 0 0 / var(--vsp-v15-dimension-256px), color-mix(in srgb, var(--mat) 76%, var(--vsp-v15-material-111)); background-blend-mode: normal, normal, hard-light, normal; }
+.vh-page[data-material="glass"] .vh-wallet-back { background: linear-gradient(var(--vsp-v15-angle-160deg), var(--vsp-v15-material-f23509b8), color-mix(in srgb, var(--mat) 70%, transparent) 55%, color-mix(in srgb, var(--mat) 82%, transparent)); }
+.vh-page[data-material="glass"] { --mat-glass: color-mix(in srgb, var(--mat) 84%, transparent); }
+.vh-page[data-material="glass"] .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-115deg), var(--vsp-v15-material-6c387e0f), var(--vsp-v15-material-d962f095) 34%, transparent 62%, var(--vsp-v15-material-2a950541)), var(--mat-glass); }
+
+/* Keep the texture from lifting the dark wallet: the relief only adds shading. */
+.vh-page[data-material] .vh-pocket::after { content: ""; position: absolute; inset: 0; background: var(--vsp-v15-material-rgba-0-0-0-point-22); pointer-events: none; }
+.vh-page[data-material="glass"] .vh-pocket::after { display: none; }
+
+/* Tab bar height: 60, between the original 66 and the too-tight 54. */
+.vh-page .vh-phone .vh-bar { padding-block: var(--vsp-v15-space-8px); }
+
+/* Main action on the wallet: one light runs round the glass border once on entry, after the cards settle. It moved here from the QR button. */
+.vh-page .vh-phone .vh-bar .vh-main-item button::after { display: none; }
+.vh-actions::after { content: ""; position: absolute; inset: 0; border-radius: inherit; corner-shape: superellipse(1.6); padding: var(--vsp-v15-space-1point-5px); background: conic-gradient(from var(--vh-spin), transparent 0 55%, var(--vsp-v15-material-bbc806fc) 72%, var(--vsp-v15-material-fff) 92%, var(--vsp-v15-material-bbc806fc) 98%, transparent 100%); -webkit-mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box, linear-gradient(var(--vsp-v15-material-000) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box exclude, linear-gradient(var(--vsp-v15-material-000) 0 0); pointer-events: none; opacity: var(--vsp-v15-opacity-0); animation: vh-border-once var(--vsp-v15-motion-time-1point-8s) cubic-bezier(.45, 0, .55, 1) var(--vsp-v15-motion-time-point-7s) 1 both; }
+@keyframes vh-border-once { 0% { --vh-spin: var(--vsp-v15-angle-0deg); opacity: var(--vsp-v15-opacity-0); } 12% { opacity: var(--vsp-v15-opacity-1); } 86% { opacity: var(--vsp-v15-opacity-1); } 100% { --vh-spin: var(--vsp-v15-angle-360deg); opacity: var(--vsp-v15-opacity-0); } }
+@media (prefers-reduced-motion: reduce) { .vh-actions::after { animation: none; } }
+
+/* Softer border light: thin, wide falloff, gentle ease, never full white. */
+.vh-page .vh-actions::after { padding: var(--vsp-v15-space-1px); background: conic-gradient(from var(--vh-spin), transparent 0 40%, var(--vsp-v15-material-8153c5cd) 62%, var(--vsp-v15-material-7a6bd6d6) 86%, var(--vsp-v15-material-8153c5cd) 97%, transparent 100%); animation: vh-border-once var(--vsp-v15-motion-time-2point-6s) cubic-bezier(.33, 0, .25, 1) var(--vsp-v15-motion-time-point-8s) 1 both; }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-actions::after { animation: none; } }
+
+/* Clearly visible but not harsh. Replays whenever the header look, partner or theme changes. Rise and glint apply to every look, not only branded ones. */
+.vh-page .vh-actions::after { padding: var(--vsp-v15-space-1point-5px); background: conic-gradient(from var(--vh-spin), transparent 0 48%, var(--vsp-v15-material-81efe20e) 66%, var(--vsp-v15-material-77fc61d1) 90%, var(--vsp-v15-material-81efe20e) 98%, transparent 100%); animation: vh-border-once var(--vsp-v15-motion-time-2point-2s) cubic-bezier(.4, 0, .4, 1) var(--vsp-v15-motion-time-point-7s) 1 both; }
+.vh-page .vh-cards:not([data-animate="true"]) .vh-card-balance { animation: vh-rise var(--vsp-v15-motion-time-1s) cubic-bezier(.16, 1, .3, 1) both; }
+.vh-page .vh-cards:not([data-animate="true"]) .vh-card-earn { animation: vh-rise-back var(--vsp-v15-motion-time-1point-15s) cubic-bezier(.16, 1, .3, 1) both; }
+.vh-page .vh-card-balance::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(var(--vsp-v15-angle-105deg), transparent 38%, var(--vsp-v15-material-cc9ded16) 50%, transparent 62%) no-repeat -160% 0 / 60% 100%; animation: vh-glint var(--vsp-v15-motion-time-6s) ease-in-out var(--vsp-v15-motion-time-1point-4s) infinite; }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-actions::after, .vh-page .vh-card, .vh-page .vh-card-balance::after { animation: none !important; } }
+
+/* Dark mode glass: a dark smoked tint rather than a light veil. */
+.vh-page[data-mode="dark"] .vh-phone .vh-actions, .vh-page[data-mode="dark"] .vh-phone .vh-actions[data-count] { background: var(--vsp-v15-material-rgba-0-0-0-point-46); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-0a3558a5), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-bbc806fc), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-26px) var(--vsp-v15-material-rgba-0-0-0-point-5); }
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder { background: var(--vsp-v15-material-rgba-0-0-0-point-42); border-color: var(--vsp-v15-material-8153c5cd); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-f23509b8), 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-0-0-0-point-4); }
+.vh-page[data-mode="dark"] .vh-phone .vh-stack i { background: var(--vsp-v15-material-rgba-0-0-0-point-32); border-color: var(--vsp-v15-material-d0dd5c4a); }
+.vh-page[data-mode="dark"] .vh-phone .vh-bar { background: var(--vsp-v15-material-rgba-14-14-14-point-78); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-6c387e0f), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-30px) var(--vsp-v15-material-rgba-0-0-0-point-5); }
+
+/* Option 3 in dark mode: the cream gold backdrop runs longer. Cards keep their own colours. */
+.vh-page[data-mode="dark"][data-header="espresso"]:not([data-host]) .vh-shader { height: var(--vsp-v15-dimension-520px); -webkit-mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 74%, transparent); mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 74%, transparent); }
+
+/* Lower glass opacity in both modes; blur keeps the content behind readable as colour, not as text. */
+.vh-page .vh-phone .vh-actions, .vh-page .vh-phone .vh-actions[data-count] { background: var(--vsp-v15-material-77d20424); }
+.vh-page .vh-phone .vh-reminder { background: linear-gradient(var(--vsp-v15-angle-135deg), var(--vsp-v15-material-c499e98d), var(--vsp-v15-material-77d20424) 55%, var(--vsp-v15-material-0a3558a5)); }
+.vh-page .vh-phone .vh-bar { background: var(--vsp-v15-material-477bb893); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-28px)) saturate(180%); backdrop-filter: blur(var(--vsp-v15-dimension-28px)) saturate(180%); }
+.vh-page[data-mode="dark"] .vh-phone .vh-actions, .vh-page[data-mode="dark"] .vh-phone .vh-actions[data-count] { background: var(--vsp-v15-material-rgba-0-0-0-point-26); }
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder { background: var(--vsp-v15-material-rgba-0-0-0-point-24); }
+.vh-page[data-mode="dark"] .vh-phone .vh-stack i { background: var(--vsp-v15-material-rgba-0-0-0-point-16); }
+.vh-page[data-mode="dark"] .vh-phone .vh-bar { background: var(--vsp-v15-material-rgba-14-14-14-point-56); }
+
+/* Outline icons on the glass: white line, with one small part in a bright brand accent. */
+.vh-actions [data-home-icon="arrow-up-down"] path:nth-child(odd), .vh-actions [data-home-icon="money-send-02"] path:nth-child(5), .vh-actions [data-home-icon="arrow-down-02"] path:nth-child(2), .vh-actions [data-home-icon="more-horizontal"] path:nth-child(1) { stroke: var(--icon-accent); }
+
+.vh-overlay { overflow-y: auto; padding-bottom: var(--vsp-v15-space-32px); scrollbar-width: none; }
+.vh-more { display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-44px); border-radius: 50%; background: var(--vsp-v15-material-4eb7a5ea); }
+
+/* Tab bar spacing after Apple's floating tab bar: equal columns, even 4pt inset, capsule highlight, label tight to the icon. Inset follows the 22pt content axis. */
+.vh-page .vh-phone .vh-bar { left: var(--vsp-v15-dimension-22px); right: var(--vsp-v15-dimension-22px); bottom: var(--vsp-v15-dimension-20px); display: flex; min-width: 0; height: var(--vsp-v15-dimension-62px); padding: var(--vsp-v15-space-4px); border-radius: var(--vsp-v15-radius-31px); }
+.vh-page .vh-phone .vh-bar > button, .vh-page .vh-phone .vh-bar .vh-main-item { flex: 1 1 0; width: auto; min-width: 0; }
+.vh-page .vh-phone .vh-bar > button { height: var(--vsp-v15-dimension-54px); gap: var(--vsp-v15-space-1px); border-radius: var(--vsp-v15-radius-27px); opacity: var(--vsp-v15-opacity-1); }
+.vh-page .vh-phone .vh-bar > button[aria-current="page"] { background: var(--vsp-v15-material-rgba-31-26-24-point-07); }
+.vh-page[data-mode="dark"] .vh-phone .vh-bar > button[aria-current="page"] { background: var(--vsp-v15-material-e35ac623); }
+.vh-page .vh-phone .vh-bar small { font-size: var(--vsp-v15-type-size-10px); line-height: var(--vsp-v15-type-leading-12px); letter-spacing: 0; }
+.vh-page .vh-phone .vh-bar .vh-main-item button { width: var(--vsp-v15-dimension-46px); height: var(--vsp-v15-dimension-46px); border-radius: var(--vsp-v15-radius-16px); }
+.vh-page .vh-phone .vh-indicator { bottom: var(--vsp-v15-dimension-7px); }
+
+/* Option 3: the backdrop ends behind the wallet, so the reminder and below sit on the plain page. */
+.vh-page[data-header="espresso"] .vh-phone .vh-shader, .vh-page[data-mode="dark"][data-header="espresso"]:not([data-host]) .vh-phone .vh-shader { height: var(--vsp-v15-dimension-350px); -webkit-mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 58%, transparent); mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 58%, transparent); }
+
+/* Dark mode wallet glass: on black, glass only reads through light. A faint frost, a diagonal sheen and a bright rim, with the light brightest at the top edge. */
+.vh-page[data-mode="dark"] .vh-phone .vh-actions, .vh-page[data-mode="dark"] .vh-phone .vh-actions[data-count] { background: linear-gradient(var(--vsp-v15-angle-118deg), var(--vsp-v15-material-b8f16102) 0%, var(--vsp-v15-material-020974ae) 34%, var(--vsp-v15-material-ee922eda) 62%, var(--vsp-v15-material-e35ac623) 100%), var(--vsp-v15-material-d0dd5c4a); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-22px)) saturate(180%) brightness(1.15)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-22px)) saturate(180%) brightness(1.15)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-bbc806fc), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-e3442195), inset 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-f23509b8), 0 var(--vsp-v15-dimension-14px) var(--vsp-v15-dimension-30px) var(--vsp-v15-material-rgba-0-0-0-point-55); }
+
+/* Tab change: the capsule slides with a small overshoot, and the new icon gives a short pop. The capsule replaces the per-button background. */
+.vh-page .vh-phone .vh-bar > button[aria-current="page"], .vh-page[data-mode="dark"] .vh-phone .vh-bar > button[aria-current="page"] { background: none; }
+.vh-tab-pill { position: absolute; top: var(--vsp-v15-dimension-4px); bottom: var(--vsp-v15-dimension-4px); left: var(--vsp-v15-dimension-4px); width: calc((100% - var(--vsp-v15-dimension-8px)) / 5); border-radius: var(--vsp-v15-radius-27px); background: var(--vsp-v15-material-rgba-31-26-24-point-07); transition: transform var(--vsp-v15-motion-time-point-42s) cubic-bezier(.32, 1.35, .5, 1); pointer-events: none; }
+.vh-page[data-mode="dark"] .vh-tab-pill { background: var(--vsp-v15-material-e35ac623); }
+.vh-page .vh-phone .vh-bar > button { position: relative; transition: color var(--vsp-v15-motion-time-point-2s) ease; }
+.vh-page .vh-phone .vh-bar > button:active { transform: scale(.94); }
+.vh-page .vh-phone .vh-bar > button[aria-current="page"] svg { animation: vh-tab-pop var(--vsp-v15-motion-time-point-42s) cubic-bezier(.32, 1.5, .5, 1); }
+@keyframes vh-tab-pop { 0% { transform: scale(.78); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .vh-tab-pill { transition: none; } .vh-page .vh-phone .vh-bar > button[aria-current="page"] svg { animation: none; } }
+
+/* Wallet actions: content optically centred in the glass, equal space above and below. The glass rises so all content stays over the wallet, and only its lower edge overhangs. */
+.vh-page .vh-phone .vh-actions { top: var(--vsp-v15-dimension-176px); height: var(--vsp-v15-dimension-76px); align-items: stretch; }
+.vh-page .vh-phone .vh-actions button { justify-content: center; gap: var(--vsp-v15-space-4px); padding: 0; }
+.vh-page .vh-phone .vh-actions button + button::before { top: var(--vsp-v15-dimension-22px); height: var(--vsp-v15-dimension-32px); }
+.vh-page .vh-phone .vh-actions[data-count="1"], .vh-page .vh-phone .vh-actions[data-count="2"] { top: var(--vsp-v15-dimension-196px); height: var(--vsp-v15-dimension-56px); }
+.vh-page .vh-phone .vh-actions[data-count="1"] button, .vh-page .vh-phone .vh-actions[data-count="2"] button { gap: var(--vsp-v15-space-8px); }
+.vh-page .vh-phone .vh-actions[data-count="2"] button + button::before { top: var(--vsp-v15-dimension-14px); height: var(--vsp-v15-dimension-28px); }
+
+/* Dark mode wallet glass is black: black tint with blur, no white veil. Only a thin rim marks the edge of the glass. */
+.vh-page[data-mode="dark"] .vh-phone .vh-actions, .vh-page[data-mode="dark"] .vh-phone .vh-actions[data-count] { background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-rgba-0-0-0-point-42), var(--vsp-v15-material-rgba-0-0-0-point-58)); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-22px)) saturate(160%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-22px)) saturate(160%)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-6c387e0f), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-b8f16102), 0 var(--vsp-v15-dimension-14px) var(--vsp-v15-dimension-30px) var(--vsp-v15-material-rgba-0-0-0-point-55); }
+
+/* Dark mode reminder: the same black glass as the wallet actions, with clearly readable text. */
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder { border-color: var(--vsp-v15-material-6c387e0f); background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-rgba-38-38-38-point-82), var(--vsp-v15-material-rgba-22-22-22-point-86)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-22px)) saturate(160%); backdrop-filter: blur(var(--vsp-v15-dimension-22px)) saturate(160%); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-0a3558a5), 0 var(--vsp-v15-dimension-10px) var(--vsp-v15-dimension-24px) var(--vsp-v15-material-rgba-0-0-0-point-45); }
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder strong { color: var(--vsp-v15-material-f7f7f6); }
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder small { color: var(--vsp-v15-material-c4c4c2); }
+.vh-page[data-mode="dark"] .vh-phone .vh-reminder b { background: var(--vsp-v15-material-0a3558a5); color: var(--vsp-v15-material-f7f7f6); box-shadow: none; }
+.vh-page[data-mode="dark"] .vh-phone .vh-stack i { background: var(--vsp-v15-material-rgba-30-30-30-point-8); border-color: var(--vsp-v15-material-74cfa13f); }
+.vh-page[data-mode="dark"] .vh-phone .vh-stack i[data-layer="2"] { background: var(--vsp-v15-material-rgba-36-36-36-point-84); }
+.vh-page[data-mode="dark"] .vh-overlay .vh-reminder { background: var(--vsp-v15-material-202020); }
+
+/* Service cards: one even inset all round, with explicit line heights so the bottom space matches the sides. */
+.vh-page .vh-phone .vh-service-cards button { gap: var(--vsp-v15-space-10px); padding: var(--vsp-v15-space-14px); }
+.vh-page .vh-phone .vh-service-cards span { gap: var(--vsp-v15-space-2px); }
+.vh-page .vh-phone .vh-service-cards small { line-height: var(--vsp-v15-type-leading-20px); }
+.vh-page .vh-phone .vh-service-cards strong { line-height: var(--vsp-v15-type-leading-20px); }
+
+/* Light mode wallet glass: back to the saved version the user approved. */
+.vh-page:not([data-mode="dark"]) .vh-phone .vh-actions, .vh-page:not([data-mode="dark"]) .vh-phone .vh-actions[data-count] { background: var(--vsp-v15-material-e35ac623); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(160%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(160%)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-81efe20e), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-df274988), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-31-26-24-point-06), 0 var(--vsp-v15-dimension-10px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-31-26-24-point-09), 0 var(--vsp-v15-dimension-22px) var(--vsp-v15-dimension-44px) var(--vsp-v15-material-rgba-31-26-24-point-1); }
+
+/* For You: neutral card in every mode. The pastel illustrations stay fixed for every partner. */
+.vh-page .vh-phone .vh-promo { background: var(--vsp-v15-material-fff); }
+.vh-page[data-mode="dark"] .vh-phone .vh-promo { background: var(--vsp-v15-material-1b1b1b); }
+
+/* New user, no money yet: one action, with a soft light breathing beneath the glass to draw the first deposit. */
+.vh-fund-glow { position: absolute; top: var(--vsp-v15-dimension-226px); left: var(--vsp-v15-dimension-40px); right: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-44px); border-radius: 50%; background: var(--icon-accent); filter: blur(var(--vsp-v15-dimension-20px)); opacity: var(--vsp-v15-opacity-point-55); pointer-events: none; animation: vh-fund-breathe var(--vsp-v15-motion-time-2point-8s) ease-in-out infinite; }
+@keyframes vh-fund-breathe { 0%, 100% { opacity: var(--vsp-v15-opacity-point-38); transform: scaleX(.86); } 50% { opacity: var(--vsp-v15-opacity-point-8); transform: scaleX(1.04); } }
+.vh-page .vh-phone .vh-actions[data-fresh] strong { font-weight: var(--vsp-v15-font-weight-700); }
+.vh-actions[data-fresh] [data-home-icon] path { stroke: var(--icon-accent); }
+@media (prefers-reduced-motion: reduce) { .vh-fund-glow { animation: none; } }
+
+/* Card intro after CRED: the card rises out of the pocket showing its back, holds so the line can be read, flips to the front, then drops into place. */
+.vh-intro { position: absolute; inset: 0 0 auto; z-index: 0; height: var(--vsp-v15-dimension-237px); perspective: var(--vsp-v15-dimension-900px); clip-path: inset(var(--vsp-v15-dimension-negative-130px) var(--vsp-v15-dimension-negative-30px) 0 var(--vsp-v15-dimension-negative-30px)); cursor: pointer; }
+.vh-intro-card { position: absolute; top: var(--vsp-v15-dimension-56px); left: var(--vsp-v15-dimension-11px); right: var(--vsp-v15-dimension-11px); height: var(--vsp-v15-dimension-112px); transform-style: preserve-3d; animation: vh-intro-flip var(--vsp-v15-motion-time-2point-7s) linear both; }
+.vh-page .vh-intro .vh-card { top: 0; left: 0; right: 0; height: 100%; border-radius: var(--vsp-v15-radius-14px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.vh-page .vh-intro .vh-card::after { display: none; }
+.vh-page .vh-intro .vh-intro-back { align-items: center; justify-content: center; gap: var(--vsp-v15-space-4px); transform: rotateX(var(--vsp-v15-angle-180deg)); }
+.vh-intro-back b { font-family: var(--vsp-v15-font-family-5d35f5d5); font-size: var(--vsp-v15-type-size-25px); line-height: var(--vsp-v15-type-leading-30px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-3px); }
+.vh-intro-back small { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); font-weight: var(--vsp-v15-font-weight-500); opacity: var(--vsp-v15-opacity-point-8); }
+.vh-wallet[data-intro] .vh-cards, .vh-wallet[data-intro] .vh-actions, .vh-wallet[data-intro] .vh-fund-glow { visibility: hidden; }
+@keyframes vh-intro-flip {
+  0% { transform: translateY(var(--vsp-v15-dimension-112px)) rotateX(var(--vsp-v15-angle-negative-180deg)); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  24% { transform: translateY(var(--vsp-v15-dimension-negative-48px)) rotateX(var(--vsp-v15-angle-negative-180deg)); }
+  52% { transform: translateY(var(--vsp-v15-dimension-negative-48px)) rotateX(var(--vsp-v15-angle-negative-180deg)); animation-timing-function: cubic-bezier(.55, 0, .25, 1); }
+  80% { transform: translateY(var(--vsp-v15-dimension-negative-48px)) rotateX(var(--vsp-v15-angle-0deg)); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  91% { transform: translateY(var(--vsp-v15-dimension-4px)) rotateX(var(--vsp-v15-angle-0deg)); animation-timing-function: ease-out; }
+  100% { transform: translateY(0) rotateX(var(--vsp-v15-angle-0deg)); }
+}
+
+/* Light page: a very light grey leaning slightly toward the wallet colour, so white cards lift off it. */
+.vh-page[data-brand]:not([data-mode="dark"]) .vh-phone { --bg: color-mix(in srgb, var(--wallet) 1.2%, var(--vsp-v15-material-fcfcfb)); }
+.vh-page[data-brand]:not([data-mode="dark"]) .vh-phone .vh-scroll { background-color: var(--bg); }
+
+/* Notification: round glass button, 40pt, on the 22pt content axis. Back button matches it when embedded. */
+.vh-page .vh-phone .vh-header { align-items: center; }
+.vh-page .vh-phone .vh-header button { display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); border-radius: 50%; background: var(--vsp-v15-material-de3d1909); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-16px)) saturate(170%); backdrop-filter: blur(var(--vsp-v15-dimension-16px)) saturate(170%); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-6b1eb4b0), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-689a5200), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-rgba-31-26-24-point-08); }
+.vh-page[data-mode="dark"] .vh-phone .vh-header button { background: var(--vsp-v15-material-rgba-0-0-0-point-3); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-bbc806fc), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-81efe20e), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-rgba-0-0-0-point-4); }
+
+/* Reminder icon: its own 3D black glass set, separate from the service icons. */
+.vh-rem-3d { flex: none; width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); object-fit: contain; filter: drop-shadow(0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-0-0-0-point-22)); }
+.vh-page[data-mode="dark"] .vh-rem-3d { filter: brightness(1.5) drop-shadow(0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-483adf70)); }
+
+/* Smoked glass reminder icons: the art carries its own transparency, so only a soft shadow is added. */
+.vh-rem-3d, .vh-page[data-mode="dark"] .vh-rem-3d { filter: drop-shadow(0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-0-0-0-point-14)); }
+.vh-page[data-mode="dark"] .vh-rem-3d { filter: brightness(1.25) drop-shadow(0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-a102f9c2)); }
+
+.vh-archive summary { color: var(--sub); font-size: var(--vsp-v15-type-size-13px); cursor: pointer; }
+.vh-archive .vh-header-list { padding-top: var(--vsp-v15-space-10px); }
+
+/* Core Payment screens slide up inside the phone frame. */
+.vh-flow { position: absolute; inset: 0; z-index: 30; background: var(--bg); animation: vh-flow-in var(--vsp-v15-motion-time-point-36s) cubic-bezier(.2, .9, .3, 1) both; }
+.vh-flow iframe { width: 100%; height: 100%; border: 0; }
+@keyframes vh-flow-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .vh-flow { animation: none; } }
+.vh-page .vh-flow-back { margin-right: var(--vsp-v15-space-6px); padding: var(--vsp-v15-space-2px) var(--vsp-v15-space-10px); border-radius: var(--vsp-v15-radius-12px); background: var(--vsp-v15-material-1f1a18); color: var(--vsp-v15-material-fff); font-size: var(--vsp-v15-type-size-12px); font-weight: var(--vsp-v15-font-weight-600); }
+
+/* Balance card light: crosses once after the cards settle, then never repeats. */
+.vh-page .vh-phone .vh-card-balance::after { animation: vh-glint-once var(--vsp-v15-motion-time-1point-2s) ease-in-out var(--vsp-v15-motion-time-1point-1s) 1 both; }
+@keyframes vh-glint-once { from { background-position: -160% 0; } to { background-position: 260% 0; } }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-phone .vh-card-balance::after { animation: none; } }
+
+/* Canvas: controls, Home, then every Core Payment screen side by side on one scrolling row. */
+.vh-page { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+.vh-left, .vh-phone-col, .vh-flow-frame { flex: none; }
+.vh-flow-frame { width: var(--vsp-v15-dimension-390px); }
+.vh-flow-phone { width: var(--vsp-v15-dimension-390px); height: var(--vsp-v15-dimension-844px); overflow: hidden; border-radius: var(--vsp-v15-radius-28px); background: var(--vsp-v15-material-fff); corner-shape: superellipse(1.6); }
+.vh-flow-frame[data-active] .vh-flow-phone { box-shadow: 0 0 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-material-1f1a18); }
+.vh-flow-phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* One Core Payment frame beside Home, with flow and state filters above it. */
+.vh-page { justify-content: center; }
+.vh-flow-filter { display: grid; gap: var(--vsp-v15-space-6px); height: 0; transform: translateY(var(--vsp-v15-dimension-negative-74px)); }
+.vh-flow-frame { padding-top: var(--vsp-v15-space-60px); }
+.vh-phone-col { padding-top: var(--vsp-v15-space-30px); }
+.vh-flow-filter select { width: var(--vsp-v15-dimension-390px); height: var(--vsp-v15-dimension-34px); padding: 0 var(--vsp-v15-space-10px); border: 0; border-radius: var(--vsp-v15-radius-12px); background: var(--vsp-v15-material-fff); color: var(--vsp-v15-material-1f1a18); font-size: var(--vsp-v15-type-size-13px); }
+
+/* Core Payment frame: the same page colour and shader as Home sit behind the transparent iframe. */
+.vh-flow-phone { position: relative; background: var(--bg); }
+.vh-flow-phone iframe { position: relative; z-index: 1; background: transparent; color-scheme: normal; }
+[data-mode="dark"] .vh-flow-phone { background: var(--vsp-v15-material-0b0b0b); }
+
+/* Both frames share one label row, so names, filter and phones line up. */
+.vh-page .vh-phone-col, .vh-page .vh-flow-frame { padding-top: 0; }
+.vh-page .vh-frame-name, .vh-page .vh-flow-filter { display: flex; align-items: center; width: var(--vsp-v15-dimension-390px); height: var(--vsp-v15-dimension-40px); padding: 0 0 var(--vsp-v15-space-8px); transform: none; }
+.vh-page .vh-frame-name { align-items: center; }
+.vh-page .vh-flow-filter select { width: 100%; height: var(--vsp-v15-dimension-32px); }
+
+/* The QR button stays black. Core Payment buttons are champagne with black text. */
+
+/* Sticky offset is measured inside the page padding, so 0 keeps both frames level. */
+.vh-phone-col { top: 0; }
+.vh-flow-phone { isolation: isolate; }
+.vh-flow-phone .vh-shader { z-index: 0; }
+
+/* Codex glass and metal icons carry their own light and transparency. */
+.vh-page .vh-phone .vh-rem-3d, .vh-page[data-mode="dark"] .vh-phone .vh-rem-3d { filter: none; }
+.vh-page[data-mode="dark"] .vh-phone .vh-3d[src*="glass"] { filter: brightness(1.2); }
+
+/* Both frames stick together while the left panel scrolls. */
+.vh-page .vh-phone-col, .vh-page .vh-flow-frame { position: sticky; top: 0; align-self: flex-start; }
+
+/* Only notification is a glass circle; back is a bare chevron on the 22pt axis. */
+.vh-page .vh-phone .vh-header .vh-back { width: var(--vsp-v15-dimension-24px); height: var(--vsp-v15-dimension-40px); background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; justify-content: flex-start; }
+
+/* Card material v2: brushed metal with fine grain, one soft light band and a bevelled edge. Colour per finish comes from --metal; the recipe is shared. */
+.vh-page[data-card] { --brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .95' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.5' intercept='.25'/%3E%3CfeFuncG type='linear' slope='.5' intercept='.25'/%3E%3CfeFuncB type='linear' slope='.5' intercept='.25'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.22' intercept='.39'/%3E%3CfeFuncG type='linear' slope='.22' intercept='.39'/%3E%3CfeFuncB type='linear' slope='.22' intercept='.39'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); --card-sheen: .5; --metal-back: var(--vsp-v15-material-c3c5c8); }
+.vh-page[data-card="platinum"] { --metal: var(--vsp-v15-material-d9dbde); }
+.vh-page[data-card="champagne"] { --metal: var(--vsp-v15-material-e4cfac); }
+.vh-page[data-card="rose"] { --metal: var(--vsp-v15-material-e6bba8); }
+.vh-page[data-card="gold"] { --metal: var(--vsp-v15-material-dcb56a); --metal-back: var(--vsp-v15-material-cdbf9f); }
+.vh-page[data-card="ice"] { --metal: var(--vsp-v15-material-c6d8e5); }
+.vh-page[data-card="graphite"] { --metal: var(--vsp-v15-material-3b3e43); --card-sheen: .1; }
+.vh-page[data-card="midnight"] { --metal: var(--vsp-v15-material-22355a); --card-sheen: .1; }
+.vh-page[data-card="emerald"] { --metal: var(--vsp-v15-material-1d4d3f); --card-sheen: .1; }
+
+.vh-page[data-card]:is([data-card="platinum"], [data-card="champagne"], [data-card="rose"], [data-card="gold"], [data-card="ice"], [data-card="graphite"], [data-card="midnight"], [data-card="emerald"]) .vh-card-balance {
+  background:
+    linear-gradient(var(--vsp-v15-angle-104deg), var(--vsp-v15-material-rgba-255-255-255-0) 16%, rgba(var(--vsp-v15-rgb-white), var(--card-sheen)) 43%, var(--vsp-v15-material-rgba-255-255-255-0) 60%, var(--vsp-v15-material-rgba-0-0-0-point-07) 86%),
+    var(--brushed) 0 0 / var(--vsp-v15-dimension-360px) var(--vsp-v15-dimension-180px),
+    var(--grain) 0 0 / var(--vsp-v15-dimension-160px),
+    linear-gradient(var(--vsp-v15-angle-176deg), color-mix(in srgb, var(--metal) 72%, var(--vsp-v15-material-fff)) 0%, var(--metal) 34%, color-mix(in srgb, var(--metal) 84%, var(--vsp-v15-material-000)) 100%) !important;
+  background-blend-mode: normal, overlay, overlay, normal;
+}
+/* Back card: same metal family, one step quieter, so the two read as a set. */
+.vh-page[data-card] .vh-card-earn {
+  background:
+    linear-gradient(var(--vsp-v15-angle-100deg), var(--vsp-v15-material-rgba-255-255-255-0) 20%, var(--vsp-v15-material-df274988) 46%, var(--vsp-v15-material-rgba-255-255-255-0) 64%),
+    var(--brushed) 0 0 / var(--vsp-v15-dimension-360px) var(--vsp-v15-dimension-180px),
+    var(--grain) 0 0 / var(--vsp-v15-dimension-160px),
+    linear-gradient(var(--vsp-v15-angle-178deg), color-mix(in srgb, var(--metal-back) 70%, var(--vsp-v15-material-fff)) 0%, var(--metal-back) 45%, color-mix(in srgb, var(--metal-back) 88%, var(--vsp-v15-material-000)) 100%) !important;
+  background-blend-mode: normal, overlay, overlay, normal;
+}
+/* Matte finishes keep their flat colour and only gain the grain. */
+.vh-page[data-card="matte-white"] .vh-card-balance { background: var(--grain) 0 0 / var(--vsp-v15-dimension-160px), linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-fcfbf9), var(--vsp-v15-material-eeece8)) !important; background-blend-mode: overlay, normal; }
+.vh-page[data-card="matte-black"] .vh-card-balance { background: var(--grain) 0 0 / var(--vsp-v15-dimension-160px), linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-2b2b2c), var(--vsp-v15-material-17171a)) !important; background-blend-mode: overlay, normal; }
+.vh-page[data-card="pearl"] .vh-card-balance { background: radial-gradient(90% 120% at 22% 0, var(--vsp-v15-material-77fc61d1), transparent 62%), linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-db367f7e), var(--vsp-v15-material-1170cf13) 55%, var(--vsp-v15-material-26b08dc4)), var(--grain) 0 0 / var(--vsp-v15-dimension-160px), linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-f1ece6), var(--vsp-v15-material-f8f5f1) 40%, var(--vsp-v15-material-efe9ec) 62%, var(--vsp-v15-material-e6e9ee)) !important; background-blend-mode: normal, soft-light, overlay, normal; }
+
+/* Bevel: a lit top edge and a faint dark lip, so the card has thickness instead of a printed outline. */
+.vh-page[data-card] .vh-phone .vh-card-balance { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-7c1523a7), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-rgba-0-0-0-point-1), inset 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-3px) var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-material-f92139fc), 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-20-8-4-point-12), 0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-20-8-4-point-16) !important; }
+.vh-page[data-card] .vh-phone .vh-card-earn { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-689a5200), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-rgba-0-0-0-point-1), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-20-8-4-point-16) !important; }
+.vh-page:is([data-card="graphite"], [data-card="midnight"], [data-card="emerald"], [data-card="matte-black"]) .vh-phone .vh-card-balance { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-93ae4dab), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-8153c5cd), 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-0-0-0-point-2), 0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-0-0-0-point-24) !important; }
+
+/* Entry skeleton: real layout stays, text and art become shimmering blocks, so nothing jumps when data lands. */
+.vh-phone { --sk: var(--vsp-v15-material-rgba-31-26-24-point-07); --sk-hi: var(--vsp-v15-material-rgba-31-26-24-point-15); }
+.vh-page[data-mode="dark"] .vh-phone { --sk: var(--vsp-v15-material-77d20424); --sk-hi: var(--vsp-v15-material-5f1c8522); }
+.vh-phone[data-boot="loading"] :is(.vh-card > span, .vh-card strong, .vh-reminder strong, .vh-reminder small, .vh-reminder b, .vh-service-row strong, .vh-service-row small, .vh-service-row b, .vh-service-cards small, .vh-service-cards strong, .vh-service-grid small, .vh-offers h2, .vh-promo-copy small, .vh-promo-copy strong, .vh-promo-copy em, .vh-promo-copy b, .vh-rem-3d, .vh-services img) {
+  color: transparent !important; -webkit-text-fill-color: transparent; border-radius: var(--vsp-v15-radius-6px);
+  background: linear-gradient(var(--vsp-v15-angle-100deg), var(--sk) 35%, var(--sk-hi) 50%, var(--sk) 65%) 100% 0 / 300% 100%;
+  animation: vh-sk var(--vsp-v15-motion-time-1point-4s) ease-in-out infinite;
+}
+/* Cards stay silver in both modes, so their blocks are always dark ink. */
+.vh-phone[data-boot="loading"] .vh-card { --sk: var(--vsp-v15-material-rgba-31-26-24-point-1); --sk-hi: var(--vsp-v15-material-rgba-31-26-24-point-2); }
+.vh-phone[data-boot="loading"] :is(.vh-card > span, .vh-card strong, .vh-offers h2, .vh-service-cards small, .vh-service-cards strong) {  }
+
+.vh-phone[data-boot="loading"] :is(.vh-rem-3d, .vh-services img) { border-radius: 50%; object-position: var(--vsp-v15-dimension-negative-9999px) 0; }
+
+.vh-phone[data-boot="loading"] :is(.vh-promo img, .vh-card button, .vh-engrave, .vh-service-row svg, .vh-promo-copy svg) { visibility: hidden; }
+.vh-phone[data-boot="reveal"] :is(.vh-card > span, .vh-card strong, .vh-card button, .vh-engrave, .vh-reminder > *, .vh-services button > *, .vh-offers h2, .vh-promo-copy > *, .vh-promo img) { animation: vh-sk-in var(--vsp-v15-motion-time-420ms) cubic-bezier(.22, 1, .36, 1) both; }
+.vh-phone[data-boot="reveal"] .vh-stack { --sk-delay: var(--vsp-v15-motion-time-60ms); }
+.vh-phone[data-boot="reveal"] .vh-services { --sk-delay: var(--vsp-v15-motion-time-120ms); }
+.vh-phone[data-boot="reveal"] .vh-offers { --sk-delay: var(--vsp-v15-motion-time-180ms); }
+.vh-phone[data-boot="reveal"] :is(.vh-reminder > *, .vh-services button > *, .vh-offers h2, .vh-promo-copy > *, .vh-promo img) { animation-delay: var(--sk-delay, var(--vsp-v15-motion-time-0ms)); }
+@keyframes vh-sk { to { background-position: 0 0; } }
+@keyframes vh-sk-in { from { opacity: var(--vsp-v15-opacity-0); } }
+@media (prefers-reduced-motion: reduce) { .vh-phone[data-boot] * { animation: none !important; } }
+
+/* Occasion or user photo in the header zone, in place of the shader; darkened in dark mode so white header text holds. */
+.vh-occasion { position: absolute; top: 0; left: 0; right: 0; z-index: -1; height: var(--vsp-v15-dimension-380px); background-size: cover; background-position: 50% 0; -webkit-mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 56%, transparent); mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 56%, transparent); }
+.vh-page[data-mode="dark"] .vh-occasion { filter: brightness(.48) saturate(.9); }
+/* Core Payment carries text at the top, so it uses the bright empty part of the photo, away from the flowers. */
+.vh-flow-phone .vh-occasion { z-index: 0; height: 100%; background-size: 240% auto; background-position: 50% 100%; -webkit-mask-image: none; mask-image: none; }
+.vh-page[data-mode="dark"] .vh-flow-phone .vh-occasion { filter: brightness(.4) saturate(.9); }
+/* Home: the photo rides up so status and bell sit lower in it, with a light veil where text sits. */
+.vh-phone .vh-occasion { background-position: 50% 62%; }
+.vh-page:not([data-mode="dark"]) .vh-phone .vh-occasion::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-71f2dba5), var(--vsp-v15-material-rgba-255-255-255-0) 26%); }
+/* The back card is a clear step greyer than the balance card, so the two never read as one sheet. */
+.vh-page[data-card] .vh-phone .vh-card-earn { --metal-back: var(--vsp-v15-material-a2a5a9); }
+
+/* Occasion cards: both cards take the occasion's material, the back one a step paler so they stay distinct. */
+.vh-page[data-occasion][data-card] .vh-phone .vh-card-balance { background: var(--occasion-card) center / cover !important; background-blend-mode: normal !important; color: var(--occasion-ink) !important; }
+.vh-page[data-occasion][data-card] .vh-phone .vh-card-earn { background: linear-gradient(var(--vsp-v15-material-233cda85), var(--vsp-v15-material-233cda85)), var(--occasion-card) center / cover !important; background-blend-mode: normal !important; color: var(--occasion-back-ink) !important; }
+.vh-page[data-occasion][data-card] .vh-phone .vh-card :is(span, strong) { color: inherit !important; }
+.vh-page[data-occasion][data-card] .vh-phone .vh-card-balance button { color: var(--occasion-ink) !important; background: var(--vsp-v15-material-5f1c8522) !important; }
+.vh-page[data-occasion][data-card] .vh-phone .vh-engrave, .vh-page[data-occasion][data-card] .vh-phone .vh-engrave * { color: var(--occasion-ink) !important; -webkit-text-fill-color: var(--occasion-ink); opacity: var(--vsp-v15-opacity-point-72); text-shadow: none !important; background: none !important; }
+.vh-page[data-occasion="tet"] { --occasion-card: url(/ui-templates/sumeria/home/occasions/card-tet.webp); --occasion-ink: var(--vsp-v15-material-fff4dc); --occasion-back-ink: var(--vsp-v15-material-fff4dc); }
+.vh-page[data-occasion="83"] { --occasion-card: url(/ui-templates/sumeria/home/occasions/card-83.webp); --occasion-ink: var(--vsp-v15-material-3a1626); --occasion-back-ink: var(--vsp-v15-material-3a1626); }
+.vh-page[data-occasion="noel"] { --occasion-card: url(/ui-templates/sumeria/home/occasions/card-noel.webp); --occasion-ink: var(--vsp-v15-material-f6efdc); --occasion-back-ink: var(--vsp-v15-material-f6efdc); }
+.vh-phone[data-boot="loading"] .vh-card { --sk: var(--vsp-v15-material-f2fe4259); --sk-hi: var(--vsp-v15-material-55913fb1); }
+
+/* Dark mode: the wallet goes near-black, close to the page, keeping the leather grain. */
+.vh-page[data-mode="dark"] .vh-phone :is(.vh-wallet-back, .vh-pocket) { filter: saturate(.2) brightness(.42); }
+
+/* Dark mode: the iframe must share the page's colour scheme, otherwise the browser paints it opaque and hides the shader. */
+.vh-page[data-mode="dark"] .vh-flow-phone iframe { color-scheme: dark; }
+/* Dark mode glass: black tinted glass. Dark pane, the wallet and backdrop blur through it, only the rim and a faint sheen catch light. */
+.vh-page[data-mode="dark"] .vh-phone .vh-actions, .vh-page[data-mode="dark"] .vh-phone .vh-actions[data-count] {
+  background: linear-gradient(var(--vsp-v15-angle-118deg), var(--vsp-v15-material-f23509b8) 0%, var(--vsp-v15-material-rgba-255-255-255-0) 34%), var(--vsp-v15-material-rgba-8-8-9-point-52);
+  -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-16px)) saturate(170%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-16px)) saturate(170%));
+  box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-de3d1909), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-e35ac623), 0 var(--vsp-v15-dimension-14px) var(--vsp-v15-dimension-30px) var(--vsp-v15-material-rgba-0-0-0-point-6);
+}
+
+/* One activation preview on row two; its existing app routes stay interactive. */
+.vh-preview-canvas { display: grid; grid-template-columns: repeat(2, var(--vsp-v15-dimension-390px)); gap: var(--vsp-v15-space-32px); flex: none; align-items: start; }
+.vh-page .vh-preview-canvas > .vh-phone-col, .vh-page .vh-preview-canvas > .vh-flow-frame { position: relative; top: auto; }
+.vh-page .vh-activation-frame { grid-column: 1; grid-row: 2; scroll-margin-top: var(--vsp-v15-space-24px); }
+
+/* Home-only embed for the splash reveal; normal preview canvas is unchanged. */
+.vh-page[data-embedded] { display: block; padding: 0; width: 100%; overflow: hidden; }
+.vh-page[data-embedded] .vh-left, .vh-page[data-embedded] .vh-frame-name, .vh-page[data-embedded] .vh-flow-frame { display: none; }
+.vh-page[data-embedded] .vh-preview-canvas { display: block; width: 100%; }
+.vh-page[data-embedded] .vh-phone-col { width: 100%; }
+.vh-page[data-embedded] .vh-phone { width: 100%; height: 100dvh; border-radius: 0; }
+
+/* VinClub frame beside Home: same 390 by 844 phone; its select sits where the other frames have their filter. */
+.vh-vinclub-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* QR button: a dark solid block lit by soft, blurred light (a wide glow from the top left and a faint bounce at the bottom right), no texture.
+   Dark in both modes; partner apps use their brand taken near-black. White glyph and scan beam. */
+.vh-page .vh-phone .vh-bar .vh-main-item button { --qr-metal: var(--vsp-v15-material-1c1715); color: var(--vsp-v15-material-fff) !important; background: radial-gradient(90% 70% at 28% 8%, var(--vsp-v15-material-de3d1909), var(--vsp-v15-material-77d20424) 45%, transparent 72%), radial-gradient(70% 55% at 82% 104%, var(--vsp-v15-material-6c387e0f), transparent 70%), var(--qr-metal) !important; background-blend-mode: normal !important; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-81efe20e), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-8153c5cd), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-0-0-0-point-22) !important; }
+.vh-page[data-host] .vh-phone .vh-bar .vh-main-item button { --qr-metal: var(--wallet); }
+.vh-page .vh-phone .vh-bar .vh-main-item .vh-scan-beam { background: var(--vsp-v15-material-fff) !important; }
+
+/* VinClub owns the mini app chrome and safe-area indicator. */
+.vh-page[data-mini-app] .vh-back{display:none}
+.vh-page[data-mini-app] .vh-phone-col{position:relative;height:100dvh;overflow:hidden}
+.vh-mini-flow{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--background);color:var(--foreground)}
+.vh-mini-flow-back{height:var(--vsp-v15-dimension-44px);flex-shrink:0;text-align:left;padding-inline:var(--vsp-v15-space-22px);background:var(--background);color:var(--foreground)}
+.vh-mini-flow iframe{flex:1;min-height:0;width:100%;border:0}
+
+
+/* ?skin= from VinClub Home: the opened wallet and its backdrop match the closed wallet. Off by default. */
+.vh-page[data-skin] .vh-phone :is(.vh-wallet-back, .vh-pocket){background:var(--skin) center/cover no-repeat !important;background-blend-mode:normal !important}
+
+/* ?skin= from VinClub Home: the opened wallet and its backdrop match the closed wallet. Off by default. */
+.vh-page[data-skin] .vh-phone :is(.vh-wallet-back, .vh-pocket){background:var(--skin) center/cover no-repeat !important;background-blend-mode:normal !important}
+.vh-page[data-skin] .vh-phone .vh-pocket svg{stroke:var(--vsp-v15-material-rgba-31-26-24-point-18)}
+.vh-page[data-skin="satin"]{--skin:url(/ui-templates/sumeria/skin/satin.webp);--skin-wash:var(--vsp-v15-material-fff0b8)}.vh-page[data-skin="liquid"]{--skin:url(/ui-templates/sumeria/skin/liquid.webp);--skin-wash:var(--vsp-v15-material-fbe7ad)}.vh-page[data-skin="amber"]{--skin:url(/ui-templates/sumeria/skin/amber.webp);--skin-wash:var(--vsp-v15-material-ffe0a8)}
+
+.vh-page[data-skin="matte"],.vh-page[data-skin="carbon"],.vh-page[data-skin="titan"],.vh-page[data-skin="piano"],.vh-page[data-skin="stone"]{--skin-wash:var(--vsp-v15-material-e7e5e1)}
+.vh-page[data-skin="matte"]{--skin:url(/ui-templates/sumeria/skin/matte.webp)}.vh-page[data-skin="carbon"]{--skin:url(/ui-templates/sumeria/skin/carbon.webp)}.vh-page[data-skin="titan"]{--skin:url(/ui-templates/sumeria/skin/titan.webp)}.vh-page[data-skin="piano"]{--skin:url(/ui-templates/sumeria/skin/piano.webp)}.vh-page[data-skin="stone"]{--skin:url(/ui-templates/sumeria/skin/stone.webp)}
+.vh-page[data-skin] .vh-phone .vh-pocket svg{stroke:var(--vsp-v15-material-06ff57dd)}
+
+/* Keep stacked reminder backplates from sampling and repainting the service cards. */
+.vh-page .vh-phone .vh-stack{isolation:isolate;z-index:1}
+.vh-page .vh-phone .vh-stack>i[data-layer]{-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+
+.vh-page[data-embedded] .vh-phone-col{position:relative}
+.vh-mini-flow-back{display:flex;align-items:center;gap:var(--vsp-v15-space-6px)}
+.vh-core-funding{display:flex;gap:var(--vsp-v15-space-8px);flex:none;padding:0 var(--vsp-v15-space-22px) var(--vsp-v15-space-12px);background:var(--background)}
+.vh-core-funding button[aria-pressed="true"]{box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) var(--foreground)}
+
+/* Core screens share the Home paint; the iframe supplies content above it. */
+.vh-page .vh-mini-flow{isolation:isolate;background:var(--bg);color:var(--ink)}
+.vh-mini-flow>iframe{position:relative;z-index:1;background:transparent}
+
+.vh-page[data-mini-app] .vh-phone .vh-header{justify-content:flex-start;gap:var(--vsp-v15-space-8px)}
+.vh-page[data-mini-app] .vh-phone .vh-header .vh-level-one-back{display:flex;align-items:center;justify-content:center;width:var(--vsp-v15-dimension-32px);height:var(--vsp-v15-dimension-44px);padding:0;background:transparent;box-shadow:none;backdrop-filter:none;color:var(--ink)}
+.vh-level-one-back>span:first-child{background:transparent}
+.vh-level-one-title{font-size:var(--vsp-v15-type-size-20px);line-height:var(--vsp-v15-type-leading-28px);font-weight:var(--vsp-v15-font-weight-600);color:var(--ink)}
+
+/* Give editorial copy and artwork separate columns; only artwork enters on scroll. */
+.vh-page .vh-phone .vh-promo{display:grid;grid-template-columns:minmax(0,1fr) var(--vsp-v15-dimension-112px);align-items:stretch;gap:var(--vsp-v15-space-8px);min-height:var(--vsp-v15-dimension-240px);padding:var(--vsp-v15-space-20px) var(--vsp-v15-space-16px);isolation:isolate}
+.vh-page .vh-phone .vh-promo-copy{width:100%;min-width:0;gap:var(--vsp-v15-space-10px)}
+.vh-page .vh-phone .vh-promo-copy strong{font-size:var(--vsp-v15-type-size-24px);line-height:var(--vsp-v15-type-leading-28px);letter-spacing:var(--vsp-v15-dimension-negative-point-6px);text-wrap:balance}
+.vh-page .vh-phone .vh-promo-copy em{font-size:var(--vsp-v15-type-size-13px);line-height:var(--vsp-v15-type-leading-19px);font-style:normal}
+.vh-page .vh-phone .vh-promo-copy b{margin-top:auto;padding-top:var(--vsp-v15-space-12px);min-height:var(--vsp-v15-dimension-36px);font-size:var(--vsp-v15-type-size-13px)}
+.vh-page .vh-phone .vh-promo img{position:relative;inset:auto;align-self:end;width:var(--vsp-v15-dimension-112px);height:var(--vsp-v15-dimension-144px);max-width:100%;object-fit:contain;transform-origin:center bottom}
+@media(hover:hover){.vh-page .vh-phone .vh-promo:hover .vh-promo-copy b svg{transform:translate(var(--vsp-v15-dimension-2px),var(--vsp-v15-dimension-negative-2px));transition:transform var(--vsp-v15-motion-time-180ms) ease}}
+@media(max-width:359px){.vh-page .vh-phone .vh-promo{grid-template-columns:minmax(0,1fr) var(--vsp-v15-dimension-96px)}.vh-page .vh-phone .vh-promo img{width:var(--vsp-v15-dimension-96px)}}
+/* Same gold base, mask and palette for Home and every embedded Core/result screen. */
+.vh-page[data-header-background=gold]{--shared-header-gold:var(--color-yellow-500,var(--vsp-v15-material-eab308));--shared-header-base:color-mix(in srgb,var(--shared-header-gold) 58%,var(--vsp-v15-material-white))}
+/* Gold header only on the Tiện ích page itself; flows opened from it (.vh-mini-flow: Chuyển tiền, Nạp/Rút, Hóa đơn…) sit on the plain page colour so no gold band shows while they load. */
+.vh-page[data-mode=light][data-header-background=gold] .vh-phone .vh-scroll{background:linear-gradient(to bottom,var(--shared-header-base) 0 var(--vsp-v15-dimension-180px),var(--bg) var(--vsp-v15-dimension-350px))}
+.vh-page[data-header-background=gold] .vh-phone .vh-shader,.vh-page[data-header-background=gold] .vh-mini-flow .vh-shader{height:var(--vsp-v15-dimension-350px);mask-image:linear-gradient(var(--vsp-v15-material-000) 58%,transparent);-webkit-mask-image:linear-gradient(var(--vsp-v15-material-000) 58%,transparent)}
+
+/* Gold leaf lifts from the lacquer pocket once after a successful deposit. */
+.vh-goldleaf-lift{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:visible}
+.vh-goldleaf-lift i{position:absolute;left:var(--leaf-x);top:var(--vsp-v15-dimension-218px);width:var(--vsp-v15-dimension-5px);height:var(--vsp-v15-dimension-8px);background:linear-gradient(var(--vsp-v15-angle-135deg),var(--color-yellow-100,var(--vsp-v15-material-fef9c3)),var(--color-yellow-600,var(--vsp-v15-material-ca8a04)));clip-path:polygon(0 18%,74% 0,100% 70%,22% 100%);opacity:var(--vsp-v15-opacity-0);animation:vh-goldleaf-rise var(--vsp-v15-motion-time-1200ms) var(--leaf-delay) cubic-bezier(.18,.65,.3,1) both;will-change:transform,opacity}
+.vh-goldleaf-lift i:nth-child(3n){width:var(--vsp-v15-dimension-3px);height:var(--vsp-v15-dimension-5px)}
+@keyframes vh-goldleaf-rise{0%{opacity:var(--vsp-v15-opacity-0);transform:translate3d(0,0,0) rotate(0) rotateY(0)}12%{opacity:var(--vsp-v15-opacity-point-9)}65%{opacity:var(--vsp-v15-opacity-point-7)}100%{opacity:var(--vsp-v15-opacity-0);transform:translate3d(var(--leaf-drift),var(--vsp-v15-dimension-negative-180px),0) rotate(var(--leaf-spin)) rotateY(var(--vsp-v15-angle-240deg))}}
+@media(prefers-reduced-motion:reduce){.vh-goldleaf-lift{display:none}}
+
+/* Loading and loaded content share widths and reveal together. */
+.vh-phone[data-boot="reveal"]{--sk-delay:var(--vsp-v15-motion-time-0ms)}
+.vh-phone[data-boot="reveal"] :is(.vh-stack,.vh-services,.vh-offers){--sk-delay:var(--vsp-v15-motion-time-0ms)}
+
+/* Campaign artwork reads at the same scale as the headline. */
+.vh-page .vh-phone .vh-promo{grid-template-columns:minmax(0,1fr) var(--vsp-v15-dimension-150px);gap:var(--vsp-v15-space-4px)}
+.vh-page .vh-phone .vh-promo img{width:var(--vsp-v15-dimension-150px);height:var(--vsp-v15-dimension-184px);max-width:100%}
+@media(max-width:359px){.vh-page .vh-phone .vh-promo{grid-template-columns:minmax(0,1fr) var(--vsp-v15-dimension-130px)}.vh-page .vh-phone .vh-promo img{width:var(--vsp-v15-dimension-130px);height:var(--vsp-v15-dimension-166px)}}
+/* Active funded Earn card: a restrained green light travels across the metal. */
+.vh-page .vh-phone .vh-card-earn[data-earning=true]{isolation:isolate;overflow:hidden}
+.vh-card-earn[data-earning=true]::after{content:"";position:absolute;inset:-30% -70%;z-index:-1;pointer-events:none;background:linear-gradient(var(--vsp-v15-angle-110deg),transparent 35%,color-mix(in srgb,var(--color-green-400) 38%,transparent) 48%,color-mix(in srgb,var(--color-teal-200) 55%,transparent) 53%,transparent 66%);filter:blur(var(--vsp-v15-dimension-8px));animation:vh-earn-green-light var(--vsp-v15-motion-time-4point-8s) ease-in-out infinite}
+@keyframes vh-earn-green-light{0%,100%{transform:translateX(-28%);opacity:var(--vsp-v15-opacity-point-25)}50%{transform:translateX(28%);opacity:var(--vsp-v15-opacity-point-8)}}
+@media(prefers-reduced-motion:reduce){.vh-card-earn[data-earning=true]::after{animation:none;opacity:var(--vsp-v15-opacity-point-3);transform:none}}
+.vh-card-earn[data-earning=true]::after{background:linear-gradient(var(--vsp-v15-angle-110deg),transparent 35%,color-mix(in srgb,var(--color-lime-300,var(--color-green-300)) 40%,transparent) 48%,color-mix(in srgb,var(--color-lime-200,var(--color-green-200)) 65%,transparent) 53%,transparent 66%);animation:vh-earn-lime-light var(--vsp-v15-motion-time-2point-4s) ease-in-out 2 both}
+@keyframes vh-earn-lime-light{0%{transform:translateX(-28%);opacity:var(--vsp-v15-opacity-0)}35%,65%{opacity:var(--vsp-v15-opacity-point-65)}100%{transform:translateX(28%);opacity:var(--vsp-v15-opacity-0)}}
+@media(prefers-reduced-motion:reduce){.vh-card-earn[data-earning=true]::after{animation:none;opacity:var(--vsp-v15-opacity-0)}}
+/* Nested flows belong to the phone viewport, including the Earn product. */
+.vh-phone>.vh-mini-flow{position:absolute;inset:0;z-index:70;border-radius:inherit;overflow:hidden}
+.vh-phone:has(>.vh-mini-flow)>.vh-bar,.vh-phone:has(>.vh-mini-flow)>.vh-indicator{visibility:hidden}
+.vh-earn-skeleton{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:var(--vsp-v15-space-16px);padding:var(--vsp-v15-space-62px) var(--vsp-v15-space-22px) var(--vsp-v15-space-24px);background:linear-gradient(var(--shared-header-base) 0 var(--vsp-v15-dimension-180px),var(--bg) var(--vsp-v15-dimension-400px))}
+.vh-earn-sk-back{height:var(--vsp-v15-dimension-32px)}.vh-earn-sk-hero{display:flex;justify-content:space-between;align-items:center;min-height:var(--vsp-v15-dimension-124px);gap:var(--vsp-v15-space-16px)}.vh-earn-sk-hero>div:first-child{display:flex;flex-direction:column;gap:var(--vsp-v15-space-14px)}
+.vh-earn-skeleton [class*=animate-pulse]{background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.vh-bar[data-tab-count="3"] .vh-tab-pill{width:calc((100% - var(--vsp-v15-dimension-8px))/3)}
+/* Three wallet destinations use a compact centered glass bar. */
+.vh-page .vh-phone .vh-bar[data-tab-count="3"]{left:50%;right:auto;width:var(--vsp-v15-dimension-224px);max-width:calc(100% - var(--vsp-v15-dimension-44px));transform:translateX(-50%)}
+/* History is a wallet destination; keep its own wallet bar available. */
+.vh-page .vh-phone[data-nav-tab="history"]>.vh-bar{visibility:visible;pointer-events:auto;z-index:80}
+.vh-page .vh-phone[data-nav-tab="history"]>.vh-mini-flow{bottom:var(--vsp-v15-dimension-90px)}
+.vh-page .vh-phone[data-nav-tab="history"]>.vh-indicator{visibility:visible}
+.vh-mini-flow>.dc-screen{width:100%;height:100%;min-height:0}
+
+/* VinClub host: the wallet wears the Home black card's material — black with the iridescent glass edge (vinclub-duo/voucher/glass.webp). */
+.vh-page[data-host="vinclub"] .vh-phone .vh-wallet-back { background: var(--color-grey-1000); background-blend-mode: normal; isolation: isolate; overflow: hidden; box-shadow: 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-31-26-24-point-1), 0 var(--vsp-v15-dimension-16px) var(--vsp-v15-dimension-36px) var(--vsp-v15-material-rgba-31-26-24-point-15); }
+.vh-page[data-host="vinclub"] .vh-phone .vh-wallet-back::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; opacity: var(--vsp-v15-opacity-point-92); filter: saturate(.85); background: url(/vinclub-duo/voucher/glass.webp) center / 104% 106% no-repeat; pointer-events: none; }
+.vh-page[data-host="vinclub"] .vh-phone .vh-pocket { background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-c499e98d) 0 var(--vsp-v15-dimension-1px), var(--vsp-v15-material-020974ae) var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px), var(--vsp-v15-material-rgba-0-0-0-point-42) var(--vsp-v15-dimension-3point-5px), transparent var(--vsp-v15-dimension-12px)), url(/vinclub-duo/voucher/glass.webp) center bottom / 104% var(--vsp-v15-dimension-251px) no-repeat, var(--color-grey-1000); background-blend-mode: normal; }
+.vh-page[data-host="vinclub"] .vh-phone .vh-pocket svg { stroke: var(--vsp-v15-material-6c387e0f); }
+
+/* hostTab=1: the wallet is a tab inside a host app (VinClub · Tiện ích). The host owns back and bottom navigation. */
+.vh-page[data-host-tab] .vh-back, .vh-page[data-host-tab] .vh-bar { display: none !important; }
+/* hostTab header: page title left, history right (replaces the hidden wallet tab bar). */
+.vh-page[data-host-tab] .vh-header { justify-content: space-between; height: var(--vsp-v15-dimension-56px); }
+.vh-page[data-host-tab] .vh-host-tab-title { font-size: var(--vsp-v15-type-size-28px); line-height: var(--vsp-v15-type-leading-34px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-5px); color: var(--foreground); }
+.vh-page[data-host-tab] .vh-host-tab-history { width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); min-width: var(--vsp-v15-dimension-40px); padding: 0; border-radius: 50%; corner-shape: round; }
+/* hostTab: a gold VPoint card peeks above Sinh lời, same 44px step as the existing stack. */
+.vh-page[data-host-tab] .vh-wallet { margin-top: var(--vsp-v15-space-48px); }
+.vh-page[data-host-tab] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-70px); align-items: flex-start; justify-content: space-between; padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-16px); color: var(--color-grey-1000); background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-yellow-300) 0%, var(--color-yellow-100) 40%, color-mix(in srgb, var(--color-yellow-50) 70%, var(--color-grey-00)) 50%, var(--color-yellow-200) 64%, var(--color-yellow-400) 100%); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb, var(--color-grey-00) 70%, transparent), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-20-8-4-point-24); }
+.vh-page[data-host-tab] .vh-card-vpoint span { font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page[data-host-tab] .vh-card-vpoint strong { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-700); font-variant-numeric: tabular-nums; }
+.vh-page[data-host-tab] .vh-card-vpoint { background: linear-gradient(var(--vsp-v15-angle-100deg), color-mix(in srgb, var(--color-yellow-400) 60%, var(--color-orange-300)) 0%, color-mix(in srgb, var(--color-yellow-200) 80%, var(--color-orange-100)) 38%, color-mix(in srgb, var(--color-yellow-50) 80%, var(--color-grey-00)) 48%, color-mix(in srgb, var(--color-yellow-300) 70%, var(--color-orange-200)) 62%, color-mix(in srgb, var(--color-yellow-500) 55%, var(--color-orange-400)) 100%); }
+/* hostTab: the wallet body grows 44px upward so all three cards sit inside it (VPoint 12px below the rim, same as Sinh lời before). */
+.vh-page[data-host-tab] .vh-wallet-back { top: var(--vsp-v15-dimension-negative-44px); height: var(--vsp-v15-dimension-281px); }
+.vh-page[data-host-tab] .vh-wallet { margin-top: var(--vsp-v15-space-64px); }
+/* Host tab card stack: 10 explored treatments, ?stack=1..10 (no param = original straight stack). */
+/* 1 Gọn: shorter peeks (36px) so the back cards read as tabs, not full cards */
+.vh-page[data-host-tab][data-stack="1"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-16px); height: var(--vsp-v15-dimension-60px); padding-top: var(--vsp-v15-space-8px); }
+.vh-page[data-host-tab][data-stack="1"] .vh-card-earn { top: var(--vsp-v15-dimension-20px); height: var(--vsp-v15-dimension-60px); padding-top: var(--vsp-v15-space-8px); }
+/* 2 Chiều sâu: back cards scale down like Apple Wallet */
+.vh-page[data-host-tab][data-stack="2"] .vh-card-vpoint { scale: .9; transform-origin: 50% 0; }
+.vh-page[data-host-tab][data-stack="2"] .vh-card-earn { scale: .95; transform-origin: 50% 0; }
+/* 3 Chiều sâu + tối dần */
+.vh-page[data-host-tab][data-stack="3"] .vh-card-vpoint { scale: .9; transform-origin: 50% 0; filter: brightness(.82); }
+.vh-page[data-host-tab][data-stack="3"] .vh-card-earn { scale: .95; transform-origin: 50% 0; filter: brightness(.92); }
+/* 4 Deck hẹp dần (inset, text không bị scale) */
+.vh-page[data-host-tab][data-stack="4"] .vh-card-vpoint { inset-inline: var(--vsp-v15-dimension-27px); }
+.vh-page[data-host-tab][data-stack="4"] .vh-card-earn { inset-inline: var(--vsp-v15-dimension-19px); }
+/* 5 Đồng tông bạc: VPoint bớt vàng chói, cả stack một chất liệu */
+.vh-page[data-host-tab][data-stack="5"] .vh-card-vpoint { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-grey-300) 0%, var(--color-grey-100) 38%, var(--color-grey-00) 48%, var(--color-grey-200) 62%, var(--color-grey-400) 100%); }
+.vh-page[data-host-tab][data-stack="5"] .vh-card-vpoint strong::before { content: ""; display: inline-block; width: var(--vsp-v15-dimension-8px); height: var(--vsp-v15-dimension-8px); margin-right: var(--vsp-v15-space-6px); border-radius: 50%; background: var(--color-yellow-500); vertical-align: var(--vsp-v15-dimension-1px); }
+/* 6 Đồng tông vàng: 3 thẻ một dải vàng, đậm ở sau nhạt dần ra trước */
+.vh-page[data-host-tab][data-stack="6"] .vh-card-earn { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-yellow-200) 0%, var(--color-yellow-50) 40%, var(--color-grey-00) 50%, var(--color-yellow-100) 64%, var(--color-yellow-300) 100%); }
+.vh-page[data-host-tab][data-stack="6"] .vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-yellow-100) 0%, var(--color-yellow-50) 35%, var(--color-grey-00) 50%, var(--color-yellow-50) 65%, var(--color-yellow-100) 100%) !important; }
+/* 7 Phối cảnh 3D: thẻ sau ngả vào túi */
+.vh-page[data-host-tab][data-stack="7"] .vh-cards { perspective: var(--vsp-v15-dimension-700px); perspective-origin: 50% 120%; }
+.vh-page[data-host-tab][data-stack="7"] .vh-card-vpoint { rotate: x var(--vsp-v15-angle-22deg); transform-origin: 50% 100%; }
+.vh-page[data-host-tab][data-stack="7"] .vh-card-earn { rotate: x var(--vsp-v15-angle-12deg); transform-origin: 50% 100%; }
+/* 8 Kính mờ: thẻ sau là kính, chỉ thẻ trước đặc */
+.vh-page[data-host-tab][data-stack="8"] .vh-card-vpoint, .vh-page[data-host-tab][data-stack="8"] .vh-card-earn { background: color-mix(in srgb, var(--color-grey-00) 18%, transparent) !important; color: var(--color-grey-00) !important; backdrop-filter: blur(var(--vsp-v15-dimension-14px)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-00) 40%, transparent), inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb, var(--color-grey-00) 25%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="8"] .vh-card-vpoint { background: color-mix(in srgb, var(--color-yellow-300) 26%, transparent) !important; }
+/* 9 Chia đôi: VPoint và Sinh lời nằm cạnh nhau, một hàng phía sau */
+.vh-page[data-host-tab][data-stack="9"] .vh-card-vpoint, .vh-page[data-host-tab][data-stack="9"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-12px); height: var(--vsp-v15-dimension-76px); flex-direction: column; justify-content: flex-start; gap: var(--vsp-v15-space-2px); padding: var(--vsp-v15-space-10px) var(--vsp-v15-space-14px); }
+.vh-page[data-host-tab][data-stack="9"] .vh-card-vpoint { right: calc(50% + var(--vsp-v15-dimension-3px)); }
+.vh-page[data-host-tab][data-stack="9"] .vh-card-earn { left: calc(50% + var(--vsp-v15-dimension-3px)); }
+.vh-page[data-host-tab][data-stack="9"] .vh-card-vpoint span, .vh-page[data-host-tab][data-stack="9"] .vh-card-earn span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+/* 10 Tách lớp rõ: giữ thẳng, mép trên sáng + bóng đổ lên rõ để đọc thành 3 lớp */
+.vh-page[data-host-tab][data-stack="10"] .vh-card-earn, .vh-page[data-host-tab][data-stack="10"] .vh-card-balance { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--color-grey-00), inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb, var(--color-grey-1000) 12%, transparent), 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-4px) color-mix(in srgb, var(--color-grey-1000) 18%, transparent), 0 var(--vsp-v15-dimension-negative-10px) var(--vsp-v15-dimension-20px) color-mix(in srgb, var(--color-grey-1000) 22%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="10"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-24px); }
+.vh-page[data-host-tab][data-stack="10"] .vh-card-earn { top: var(--vsp-v15-dimension-16px); }
+/* Card stack round 2 (?stack=11..20): structural alternatives. */
+/* 11 Pill: VPoint · Sinh lời thành 2 viên thuốc trên cùng, thẻ Số dư đứng một mình */
+.vh-page[data-host-tab][data-stack="11"] .vh-card-vpoint, .vh-page[data-host-tab][data-stack="11"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-30px); height: var(--vsp-v15-dimension-40px); padding: 0 var(--vsp-v15-space-14px); align-items: center; border-radius: var(--vsp-v15-radius-20px); corner-shape: round; }
+.vh-page[data-host-tab][data-stack="11"] .vh-card-vpoint { right: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="11"] .vh-card-earn { left: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="11"] .vh-card-vpoint span, .vh-page[data-host-tab][data-stack="11"] .vh-card-earn span { font-size: var(--vsp-v15-type-size-12px); }
+.vh-page[data-host-tab][data-stack="11"] .vh-card-vpoint strong, .vh-page[data-host-tab][data-stack="11"] .vh-card-earn strong { font-size: var(--vsp-v15-type-size-13px); }
+.vh-page[data-host-tab][data-stack="11"] .vh-card-balance { top: var(--vsp-v15-dimension-22px); height: var(--vsp-v15-dimension-146px); }
+/* 12 So le: 2 thẻ đứng nhô lên ở độ cao khác nhau, như thẻ cắm trong ví */
+.vh-page[data-host-tab][data-stack="12"] .vh-card-vpoint, .vh-page[data-host-tab][data-stack="12"] .vh-card-earn { height: var(--vsp-v15-dimension-90px); flex-direction: column; justify-content: flex-start; gap: var(--vsp-v15-space-2px); padding: var(--vsp-v15-space-10px) var(--vsp-v15-space-14px); }
+.vh-page[data-host-tab][data-stack="12"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-30px); right: calc(50% + var(--vsp-v15-dimension-3px)); }
+.vh-page[data-host-tab][data-stack="12"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-6px); left: calc(50% + var(--vsp-v15-dimension-3px)); }
+/* 13 Một thẻ sau, chia 2 cột: VPoint | Sinh lời */
+.vh-page[data-host-tab][data-stack="13"] .vh-card-vpoint, .vh-page[data-host-tab][data-stack="13"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-12px); height: var(--vsp-v15-dimension-80px); flex-direction: column; justify-content: flex-start; gap: var(--vsp-v15-space-2px); padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-16px); background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-grey-200), var(--color-grey-00) 50%, var(--color-grey-200)) !important; color: var(--color-grey-1000); box-shadow: none !important; }
+.vh-page[data-host-tab][data-stack="13"] .vh-card-vpoint { right: 50%; border-top-right-radius: 0; }
+.vh-page[data-host-tab][data-stack="13"] .vh-card-earn { left: 50%; border-top-left-radius: 0; box-shadow: inset var(--vsp-v15-dimension-1px) 0 0 color-mix(in srgb, var(--color-grey-1000) 10%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="13"] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); color: var(--color-grey-600); }
+/* 14 Graphite: thẻ sau đen nhám chữ vàng, thẻ trước sáng */
+.vh-page[data-host-tab][data-stack="14"] :is(.vh-card-vpoint, .vh-card-earn) { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-grey-900), var(--color-grey-700) 48%, var(--color-grey-900)) !important; color: var(--color-yellow-200) !important; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-00) 18%, transparent), 0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-12px) color-mix(in srgb, var(--color-grey-1000) 30%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="14"] .vh-card-earn { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-grey-800), var(--color-grey-600) 48%, var(--color-grey-800)) !important; }
+/* 15 Không thẻ: VPoint, Sinh lời là dòng chữ trên da ví, chỉ Số dư là thẻ */
+.vh-page[data-host-tab][data-stack="15"] :is(.vh-card-vpoint, .vh-card-earn) { background: none !important; box-shadow: none !important; color: var(--color-grey-00) !important; height: var(--vsp-v15-dimension-36px); padding: var(--vsp-v15-space-8px) var(--vsp-v15-space-16px); }
+.vh-page[data-host-tab][data-stack="15"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-30px); }
+.vh-page[data-host-tab][data-stack="15"] .vh-card-earn { top: var(--vsp-v15-dimension-6px); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-00) 12%, transparent) !important; border-radius: 0; }
+.vh-page[data-host-tab][data-stack="15"] :is(.vh-card-vpoint, .vh-card-earn) span { color: color-mix(in srgb, var(--color-grey-00) 65%, transparent); font-weight: var(--vsp-v15-font-weight-500); }
+/* 16 Dải mỏng: thẻ sau chỉ là dải 28px, chữ nhỏ một dòng */
+.vh-page[data-host-tab][data-stack="16"] :is(.vh-card-vpoint, .vh-card-earn) { height: var(--vsp-v15-dimension-60px); padding: var(--vsp-v15-space-6px) var(--vsp-v15-space-16px); }
+.vh-page[data-host-tab][data-stack="16"] .vh-card-vpoint { top: 0; }
+.vh-page[data-host-tab][data-stack="16"] .vh-card-earn { top: var(--vsp-v15-dimension-28px); }
+.vh-page[data-host-tab][data-stack="16"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="16"] .vh-wallet-back { top: var(--vsp-v15-dimension-negative-12px); height: var(--vsp-v15-dimension-249px); }
+/* 17 Cascade phải: thẻ sau lệch phải từng bậc, như xấp thẻ đặt chéo */
+.vh-page[data-host-tab][data-stack="17"] .vh-card-vpoint { left: var(--vsp-v15-dimension-59px); }
+.vh-page[data-host-tab][data-stack="17"] .vh-card-earn { left: var(--vsp-v15-dimension-35px); }
+/* 18 Pastel: thẻ sau màu phấn phẳng (vàng, bạc hà), bỏ kim loại */
+.vh-page[data-host-tab][data-stack="18"] .vh-card-vpoint { background: color-mix(in srgb, var(--color-yellow-100) 85%, var(--color-grey-00)) !important; box-shadow: none !important; }
+.vh-page[data-host-tab][data-stack="18"] .vh-card-earn { background: color-mix(in srgb, var(--color-green-100) 80%, var(--color-grey-00)) !important; box-shadow: 0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-12px) color-mix(in srgb, var(--color-grey-1000) 18%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="18"] .vh-card-balance { background: var(--color-grey-00) !important; }
+/* 19 Đảo: thẻ Số dư đen chữ trắng, 2 thẻ sau sáng */
+.vh-page[data-host-tab][data-stack="19"] .vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-grey-1000), var(--color-grey-800) 50%, var(--color-grey-1000)) !important; color: var(--color-grey-00) !important; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-00) 20%, transparent), 0 var(--vsp-v15-dimension-negative-6px) var(--vsp-v15-dimension-16px) color-mix(in srgb, var(--color-grey-1000) 30%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="19"] .vh-card-balance button { background: color-mix(in srgb, var(--color-grey-00) 14%, transparent) !important; color: var(--color-grey-00); }
+.vh-page[data-host-tab][data-stack="19"] .vh-card-balance .vh-engrave { display: none; }
+/* 20 Deck mỏng: dải 28px hẹp dần, Số dư cao lên */
+.vh-page[data-host-tab][data-stack="20"] :is(.vh-card-vpoint, .vh-card-earn) { height: var(--vsp-v15-dimension-56px); padding: var(--vsp-v15-space-6px) var(--vsp-v15-space-16px); }
+.vh-page[data-host-tab][data-stack="20"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-20px); inset-inline: var(--vsp-v15-dimension-27px); }
+.vh-page[data-host-tab][data-stack="20"] .vh-card-earn { top: var(--vsp-v15-dimension-8px); inset-inline: var(--vsp-v15-dimension-19px); }
+.vh-page[data-host-tab][data-stack="20"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="20"] .vh-card-balance { top: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-132px); }
+/* fixes */
+.vh-page[data-host-tab][data-stack="11"] :is(.vh-card-vpoint, .vh-card-earn) { gap: var(--vsp-v15-space-8px); }
+.vh-page[data-host-tab][data-stack="15"] :is(.vh-card-vpoint, .vh-card-earn) { border: 0 !important; outline: 0 !important; }
+.vh-page[data-host-tab][data-stack="15"] :is(.vh-card-vpoint, .vh-card-earn)::before, .vh-page[data-host-tab][data-stack="15"] :is(.vh-card-vpoint, .vh-card-earn)::after { display: none !important; }
+.vh-page[data-host-tab][data-stack="11"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { white-space: nowrap; }
+.vh-page[data-host-tab][data-stack="11"] :is(.vh-card-vpoint, .vh-card-earn) { padding: 0 var(--vsp-v15-space-12px); }
+/* Card stack round 3 (?stack=21..26): interaction + layout alternatives. H = host tab, cards area is -44..144 above the pocket. */
+/* 21 Swipe: 3 thẻ ngang, vuốt qua lại, Số dư đầu tiên */
+.vh-page[data-host-tab][data-stack="21"] .vh-cards { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-200px); clip-path: none; display: flex; gap: var(--vsp-v15-space-8px); padding-inline: var(--vsp-v15-space-11px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--vsp-v15-space-11px); scrollbar-width: none; }
+.vh-page[data-host-tab][data-stack="21"] .vh-cards::-webkit-scrollbar { display: none; }
+.vh-page[data-host-tab][data-stack="21"] .vh-card { position: relative; inset: auto; top: 0; flex: 0 0 calc(100% - var(--vsp-v15-dimension-36px)); height: var(--vsp-v15-dimension-176px); flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); scroll-snap-align: start; }
+.vh-page[data-host-tab][data-stack="21"] .vh-card-balance { order: -1; }
+.vh-page[data-host-tab][data-stack="21"] :is(.vh-card-vpoint, .vh-card-earn) strong { padding-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-38px); }
+/* 22 Chạm để mở: chạm vào ví thì thẻ Số dư trượt xuống, lộ đủ 2 thẻ sau; chạm lần nữa để gập */
+.vh-page[data-host-tab][data-stack="22"] .vh-card { transition: top var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1), height var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-76px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-earn { top: var(--vsp-v15-dimension-26px); height: var(--vsp-v15-dimension-76px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-balance { top: var(--vsp-v15-dimension-92px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) { flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) strong { font-size: var(--vsp-v15-type-size-22px); line-height: var(--vsp-v15-type-leading-32px); }
+/* 23 Lật thẻ: chỉ 1 thẻ Số dư; chạm để lật ra mặt sau có VPoint và Sinh lời */
+.vh-page[data-host-tab][data-stack="23"] .vh-cards { clip-path: none; transform-style: preserve-3d; transition: rotate var(--vsp-v15-motion-time-point-6s) cubic-bezier(.3,.7,.2,1); cursor: pointer; }
+.vh-page[data-host-tab][data-stack="23"] .vh-wallet[data-stack-open] .vh-cards { rotate: y var(--vsp-v15-angle-180deg); }
+.vh-page[data-host-tab][data-stack="23"] .vh-card { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.vh-page[data-host-tab][data-stack="23"] .vh-card-balance { top: var(--vsp-v15-dimension-negative-20px); height: var(--vsp-v15-dimension-188px); }
+.vh-page[data-host-tab][data-stack="23"] :is(.vh-card-vpoint, .vh-card-earn) { rotate: y var(--vsp-v15-angle-180deg); height: var(--vsp-v15-dimension-82px); flex-direction: column; justify-content: flex-start; align-items: stretch; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); border-radius: 0; box-shadow: none !important; }
+.vh-page[data-host-tab][data-stack="23"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-20px); border-radius: var(--vsp-v15-radius-14px) var(--vsp-v15-radius-14px) 0 0; }
+.vh-page[data-host-tab][data-stack="23"] .vh-card-earn { top: var(--vsp-v15-dimension-62px); }
+.vh-page[data-host-tab][data-stack="23"] :is(.vh-card-vpoint, .vh-card-earn) strong { font-size: var(--vsp-v15-type-size-22px); line-height: var(--vsp-v15-type-leading-32px); }
+/* 24 Chạm để đổi: chạm thẻ phía sau để kéo nó lên trước */
+.vh-page[data-host-tab][data-stack="24"] .vh-card { transition: top var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1), height var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet:is([data-stack-pick="earn"], [data-stack-pick="vpoint"]) .vh-card-balance { top: var(--vsp-v15-dimension-12px); height: var(--vsp-v15-dimension-70px); z-index: 2; flex-direction: row; justify-content: space-between; padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-16px); }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet:is([data-stack-pick="earn"], [data-stack-pick="vpoint"]) .vh-card-balance strong { padding: 0 var(--vsp-v15-space-44px) 0 0; font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet:is([data-stack-pick="earn"], [data-stack-pick="vpoint"]) .vh-card-balance button { top: var(--vsp-v15-dimension-8px); }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet[data-stack-pick="earn"] .vh-card-earn, .vh-page[data-host-tab][data-stack="24"] .vh-wallet[data-stack-pick="vpoint"] .vh-card-vpoint { top: var(--vsp-v15-dimension-56px); height: var(--vsp-v15-dimension-112px); z-index: 3; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet[data-stack-pick="earn"] .vh-card-earn strong, .vh-page[data-host-tab][data-stack="24"] .vh-wallet[data-stack-pick="vpoint"] .vh-card-vpoint strong { padding-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-38px); }
+.vh-page[data-host-tab][data-stack="24"] .vh-wallet[data-stack-pick="vpoint"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-32px); z-index: 1; }
+.vh-page[data-host-tab][data-stack="24"] .vh-card-balance { z-index: 3; }
+/* 25 Một thẻ, 3 dòng: Số dư lớn ở trên, Sinh lời và VPoint là 2 dòng bên dưới trong cùng 1 thẻ */
+.vh-page[data-host-tab][data-stack="25"] .vh-card { background: linear-gradient(var(--vsp-v15-angle-100deg), var(--color-grey-100), var(--color-grey-00) 50%, var(--color-grey-100)) !important; color: var(--color-grey-1000) !important; box-shadow: none !important; border-radius: 0; }
+.vh-page[data-host-tab][data-stack="25"] .vh-card-balance { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-88px); z-index: 1; border-radius: var(--vsp-v15-radius-14px) var(--vsp-v15-radius-14px) 0 0; }
+.vh-page[data-host-tab][data-stack="25"] .vh-card-earn { top: var(--vsp-v15-dimension-56px); height: var(--vsp-v15-dimension-44px); z-index: 2; align-items: center; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-1000) 8%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="25"] .vh-card-vpoint { top: var(--vsp-v15-dimension-100px); height: var(--vsp-v15-dimension-68px); z-index: 3; align-items: flex-start; padding-top: var(--vsp-v15-space-12px); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-1000) 8%, transparent) !important; }
+.vh-page[data-host-tab][data-stack="25"] :is(.vh-card-vpoint, .vh-card-earn) span { font-weight: var(--vsp-v15-font-weight-500); color: var(--color-grey-600); }
+/* 26 Số dư trên, 2 ô nhỏ dưới */
+.vh-page[data-host-tab][data-stack="26"] .vh-card-balance { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-94px); z-index: 1; border-radius: var(--vsp-v15-radius-14px); }
+.vh-page[data-host-tab][data-stack="26"] :is(.vh-card-vpoint, .vh-card-earn) { top: var(--vsp-v15-dimension-70px); height: var(--vsp-v15-dimension-98px); z-index: 2; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--vsp-v15-space-2px); padding: var(--vsp-v15-space-10px) var(--vsp-v15-space-14px); border-radius: var(--vsp-v15-radius-14px) var(--vsp-v15-radius-14px) 0 0; }
+.vh-page[data-host-tab][data-stack="26"] .vh-card-vpoint { right: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="26"] .vh-card-earn { left: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="26"] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-36px); height: var(--vsp-v15-dimension-64px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-earn { top: var(--vsp-v15-dimension-16px); height: var(--vsp-v15-dimension-64px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-balance { top: var(--vsp-v15-dimension-68px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) strong { font-size: var(--vsp-v15-type-size-20px); line-height: var(--vsp-v15-type-leading-26px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-40px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) { padding: var(--vsp-v15-space-8px) var(--vsp-v15-space-16px); gap: 0; }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="22"] .vh-wallet[data-stack-open] .vh-card-balance { top: var(--vsp-v15-dimension-72px); }
+/* Card stack round 4 (?stack=27..31). */
+/* 27 Tự xoay: chỉ 1 thẻ Số dư, dòng nhỏ bên dưới tự đổi VPoint ↔ Sinh lời */
+.vh-page[data-host-tab][data-stack="27"] .vh-card-balance { top: var(--vsp-v15-dimension-negative-20px); height: var(--vsp-v15-dimension-188px); }
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn) { top: var(--vsp-v15-dimension-92px); height: var(--vsp-v15-dimension-28px); z-index: 4; inset-inline: var(--vsp-v15-dimension-11px); padding: 0 var(--vsp-v15-space-16px); align-items: center; justify-content: flex-start; gap: var(--vsp-v15-space-8px); background: none !important; box-shadow: none !important; color: var(--color-grey-700) !important; pointer-events: none; animation: vh-stack-ticker var(--vsp-v15-motion-time-6s) infinite both !important; }
+.vh-page[data-host-tab][data-stack="27"] .vh-card-earn { animation-delay: var(--vsp-v15-motion-time-negative-3s) !important; }
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); }
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn) span { font-weight: var(--vsp-v15-font-weight-500); }
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn) span::before { content: ""; display: inline-block; width: var(--vsp-v15-dimension-6px); height: var(--vsp-v15-dimension-6px); margin-right: var(--vsp-v15-space-8px); border-radius: 50%; background: var(--color-yellow-500); vertical-align: var(--vsp-v15-dimension-2px); }
+.vh-page[data-host-tab][data-stack="27"] .vh-card-earn span::before { background: var(--color-green-500); }
+@keyframes vh-stack-ticker { 0% { opacity: var(--vsp-v15-opacity-0); translate: 0 var(--vsp-v15-dimension-8px); } 6%, 44% { opacity: var(--vsp-v15-opacity-1); translate: 0 0; } 50%, 100% { opacity: var(--vsp-v15-opacity-0); translate: 0 var(--vsp-v15-dimension-negative-8px); } }
+/* 28 Tab: 3 tab trên ví, thẻ trước đổi theo tab */
+.vh-stack-tabs { display: none; }
+.vh-page[data-host-tab][data-stack="28"] .vh-stack-tabs { position: absolute; z-index: 5; top: var(--vsp-v15-dimension-negative-38px); left: var(--vsp-v15-dimension-11px); right: var(--vsp-v15-dimension-11px); display: flex; gap: var(--vsp-v15-space-4px); padding: var(--vsp-v15-space-3px); border-radius: var(--vsp-v15-radius-18px); background: color-mix(in srgb, var(--color-grey-00) 10%, transparent); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb, var(--color-grey-00) 16%, transparent); }
+.vh-page[data-host-tab][data-stack="28"] .vh-stack-tabs button { flex: 1; height: var(--vsp-v15-dimension-30px); border-radius: var(--vsp-v15-radius-15px); font-size: var(--vsp-v15-type-size-13px); font-weight: var(--vsp-v15-font-weight-600); color: color-mix(in srgb, var(--color-grey-00) 70%, transparent); }
+.vh-page[data-host-tab][data-stack="28"] .vh-stack-tabs button[aria-selected="true"] { background: var(--color-grey-00); color: var(--color-grey-1000); }
+.vh-page[data-host-tab][data-stack="28"] .vh-card { top: var(--vsp-v15-dimension-4px); height: var(--vsp-v15-dimension-164px); inset-inline: var(--vsp-v15-dimension-11px); flex-direction: column; justify-content: flex-start; align-items: stretch; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); opacity: var(--vsp-v15-opacity-0); transition: opacity var(--vsp-v15-motion-time-point-25s); }
+.vh-page[data-host-tab][data-stack="28"] .vh-card strong { padding-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-38px); }
+.vh-page[data-host-tab][data-stack="28"] .vh-wallet[data-stack-pick="balance"] .vh-card-balance, .vh-page[data-host-tab][data-stack="28"] .vh-wallet[data-stack-pick="earn"] .vh-card-earn, .vh-page[data-host-tab][data-stack="28"] .vh-wallet[data-stack-pick="vpoint"] .vh-card-vpoint { opacity: var(--vsp-v15-opacity-1); z-index: 3; }
+/* 29 Kéo để mở: kéo thẻ Số dư xuống để lộ 2 thẻ sau (giống 22, điều khiển bằng kéo) */
+.vh-page[data-host-tab][data-stack="29"] .vh-cards { touch-action: none; cursor: grab; }
+.vh-page[data-host-tab][data-stack="29"] .vh-card { transition: top var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1), translate var(--vsp-v15-motion-time-point-35s) cubic-bezier(.2,.8,.2,1); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-drag] .vh-card { transition: none; }
+.vh-page[data-host-tab][data-stack="29"] .vh-card-balance { translate: 0 var(--drag, var(--vsp-v15-dimension-0px)); }
+.vh-page[data-host-tab][data-stack="29"] .vh-card-balance::after { content: ""; position: absolute; top: var(--vsp-v15-dimension-6px); left: 50%; width: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-4px); margin-left: var(--vsp-v15-space-negative-18px); border-radius: var(--vsp-v15-radius-2px); background: color-mix(in srgb, var(--color-grey-1000) 18%, transparent); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open]:not([data-stack-drag]) .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-40px); height: var(--vsp-v15-dimension-64px); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open]:not([data-stack-drag]) .vh-card-earn { top: var(--vsp-v15-dimension-16px); height: var(--vsp-v15-dimension-64px); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open]:not([data-stack-drag]) .vh-card-balance { top: var(--vsp-v15-dimension-72px); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) { flex-direction: column; justify-content: flex-start; align-items: stretch; padding: var(--vsp-v15-space-8px) var(--vsp-v15-space-16px); gap: 0; }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="29"] .vh-wallet[data-stack-open] :is(.vh-card-vpoint, .vh-card-earn) strong { font-size: var(--vsp-v15-type-size-20px); line-height: var(--vsp-v15-type-leading-26px); }
+/* 30 Ra ngoài ví: VPoint, Sinh lời thành 2 chip kính phía trên ví; trong ví chỉ còn Số dư */
+.vh-page[data-host-tab][data-stack="30"] .vh-wallet-back { top: 0; height: var(--vsp-v15-dimension-237px); }
+.vh-page[data-host-tab][data-stack="30"] :is(.vh-card-vpoint, .vh-card-earn) { top: var(--vsp-v15-dimension-negative-52px); height: var(--vsp-v15-dimension-40px); padding: 0 var(--vsp-v15-space-14px); align-items: center; gap: var(--vsp-v15-space-8px); border-radius: var(--vsp-v15-radius-20px); corner-shape: round; background: color-mix(in srgb, var(--color-grey-00) 55%, transparent) !important; color: var(--color-grey-1000) !important; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--color-grey-00), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-12px) color-mix(in srgb, var(--color-grey-950) 10%, transparent) !important; backdrop-filter: blur(var(--vsp-v15-dimension-12px)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-12px)); }
+.vh-page[data-host-tab][data-stack="30"] .vh-card-vpoint { right: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="30"] .vh-card-earn { left: calc(50% + var(--vsp-v15-dimension-4px)); }
+.vh-page[data-host-tab][data-stack="30"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { font-size: var(--vsp-v15-type-size-13px); white-space: nowrap; }
+.vh-page[data-host-tab][data-stack="30"] :is(.vh-card-vpoint, .vh-card-earn) span { font-weight: var(--vsp-v15-font-weight-500); color: var(--color-grey-600); }
+.vh-page[data-host-tab][data-stack="30"] .vh-cards { clip-path: inset(var(--vsp-v15-dimension-negative-130px) var(--vsp-v15-dimension-negative-20px) 0 var(--vsp-v15-dimension-negative-20px)); }
+.vh-page[data-host-tab][data-stack="30"] .vh-card-balance { top: var(--vsp-v15-dimension-14px); height: var(--vsp-v15-dimension-154px); }
+/* 31 Thẻ dọc: 3 thẻ đứng cạnh nhau, cao thấp khác nhau, thấy đầu cả 3 */
+.vh-page[data-host-tab][data-stack="31"] .vh-card { height: var(--vsp-v15-dimension-220px); flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--vsp-v15-space-2px); padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-14px); }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-balance { top: var(--vsp-v15-dimension-negative-32px); left: var(--vsp-v15-dimension-11px); right: 46%; z-index: 3; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-earn { top: var(--vsp-v15-dimension-negative-12px); left: calc(54% + var(--vsp-v15-dimension-4px) - 8%); right: calc(23% + var(--vsp-v15-dimension-4px)); z-index: 2; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-vpoint { top: var(--vsp-v15-dimension-8px); left: calc(77% - var(--vsp-v15-dimension-4px)); right: var(--vsp-v15-dimension-11px); z-index: 1; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-balance strong { font-size: var(--vsp-v15-type-size-20px); line-height: var(--vsp-v15-type-leading-28px); }
+.vh-page[data-host-tab][data-stack="31"] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-host-tab][data-stack="31"] :is(.vh-card-vpoint, .vh-card-earn) strong { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); white-space: nowrap; }
+/* round 4 fixes */
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn) { border: 0 !important; outline: 0 !important; background-image: none !important; }
+.vh-page[data-host-tab][data-stack="27"] :is(.vh-card-vpoint, .vh-card-earn)::after, .vh-page[data-host-tab][data-stack="27"] .vh-card-earn::before { display: none !important; }
+.vh-page[data-host-tab][data-stack="28"] .vh-stack-tabs button { display: flex; align-items: center; justify-content: center; padding: 0; }
+.vh-page[data-host-tab][data-stack="29"] .vh-cards, .vh-page[data-host-tab][data-stack="29"] .vh-cards * { user-select: none; -webkit-user-select: none; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-balance { right: 50%; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-earn { left: calc(50% - var(--vsp-v15-dimension-6px)); right: 26%; padding-left: var(--vsp-v15-space-20px); }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-vpoint { left: calc(74% - var(--vsp-v15-dimension-6px)); padding-left: var(--vsp-v15-space-18px); }
+.vh-page[data-host-tab][data-stack="27"] .vh-card-vpoint::before { display: none !important; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-balance { right: 52%; }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-earn { left: calc(48% - var(--vsp-v15-dimension-6px)); right: 24%; padding-left: var(--vsp-v15-space-18px); }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-vpoint { left: calc(76% - var(--vsp-v15-dimension-6px)); }
+.vh-page[data-host-tab][data-stack="31"] .vh-card-earn strong { font-size: var(--vsp-v15-type-size-12px); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); }
+/* hostTab: history is a labelled pill (icon + "Lịch sử"); "Dành cho bạn" cards are smaller. */
+.vh-page[data-host-tab] .vh-host-tab-history { width: auto; min-width: 0; height: var(--vsp-v15-dimension-36px); padding: 0 var(--vsp-v15-space-14px) 0 var(--vsp-v15-space-10px); gap: var(--vsp-v15-space-6px); border-radius: var(--vsp-v15-radius-18px); font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page[data-host-tab] .vh-host-tab-history > span:last-child { display: inline-flex; align-items: center; gap: var(--vsp-v15-space-6px); }
+.vh-page[data-host-tab][data-embedded] .vh-offers { grid-auto-columns: 62%; }
+.vh-page[data-host-tab] .vh-promo { min-height: var(--vsp-v15-dimension-168px); padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-12px); }
+.vh-page[data-host-tab] .vh-promo-copy { width: 74%; gap: var(--vsp-v15-space-6px); }
+.vh-page[data-host-tab] .vh-promo-copy strong { font-size: var(--vsp-v15-type-size-19px); line-height: var(--vsp-v15-type-leading-24px); letter-spacing: var(--vsp-v15-dimension-negative-point-4px); }
+.vh-page[data-host-tab] .vh-promo-copy em { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); }
+.vh-page[data-host-tab] .vh-promo img { width: var(--vsp-v15-dimension-120px); height: var(--vsp-v15-dimension-108px); right: var(--vsp-v15-dimension-negative-10px); bottom: var(--vsp-v15-dimension-negative-12px); }
+.vh-page[data-host-tab] .vh-promo { display: flex !important; flex-direction: column; min-height: var(--vsp-v15-dimension-168px); height: var(--vsp-v15-dimension-168px); }
+.vh-page[data-host-tab] .vh-promo-copy { width: 72% !important; }
+.vh-page[data-host-tab] .vh-promo img { position: absolute !important; right: var(--vsp-v15-dimension-negative-8px); bottom: var(--vsp-v15-dimension-negative-10px); width: var(--vsp-v15-dimension-112px) !important; height: var(--vsp-v15-dimension-100px) !important; }
+.vh-page[data-host-tab] .vh-host-tab-history { width: auto !important; min-width: 0 !important; height: var(--vsp-v15-dimension-36px) !important; min-height: var(--vsp-v15-dimension-36px) !important; padding: 0 var(--vsp-v15-space-14px) 0 var(--vsp-v15-space-10px) !important; border-radius: var(--vsp-v15-radius-18px) !important; }
+
+/* Dành cho bạn: card xếp dọc, không vuốt ngang (cả khi nhúng trong VinClub). */
+.vh-page[data-embedded] .vh-offers{grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;scroll-snap-type:none!important;padding-right:var(--vsp-v15-space-22px)!important}
+.vh-page[data-embedded] .vh-offers h2{grid-row:auto!important;grid-column:auto!important;position:static!important}
+.vh-page[data-embedded] .vh-offers .vh-promo{grid-row:auto!important;width:auto}
+/* 32 Đảo màu + thẻ nhỏ: Số dư đen chữ trắng (19) + thẻ sau mỏng 52px chữ 12px (20). Chạy cả preview VinPay lẫn tab Tiện ích. */
+.vh-page.vh-page:is([data-stack="32"], [data-stack="33"]) .vh-cards .vh-card.vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-grey-1000), var(--color-grey-800) 50%, var(--color-grey-1000)) !important; color: var(--color-grey-00) !important; box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--color-grey-00) 20%, transparent), 0 var(--vsp-v15-dimension-negative-6px) var(--vsp-v15-dimension-16px) color-mix(in srgb, var(--color-grey-1000) 30%, transparent) !important; }
+.vh-page.vh-page:is([data-stack="32"], [data-stack="33"]) .vh-cards .vh-card.vh-card-balance button { background: color-mix(in srgb, var(--color-grey-00) 14%, transparent) !important; color: var(--color-grey-00); }
+.vh-page.vh-page:is([data-stack="32"], [data-stack="33"]) .vh-cards .vh-card.vh-card-balance .vh-engrave { display: none; }
+.vh-page[data-stack="32"] :is(.vh-card-vpoint, .vh-card-earn) { height: var(--vsp-v15-dimension-52px); padding: var(--vsp-v15-space-6px) var(--vsp-v15-space-16px); }
+.vh-page[data-stack="32"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-stack="32"] .vh-card-vpoint { top: var(--vsp-v15-dimension-negative-20px); inset-inline: var(--vsp-v15-dimension-27px); }
+.vh-page[data-stack="32"] .vh-card-earn { top: var(--vsp-v15-dimension-8px); inset-inline: var(--vsp-v15-dimension-19px); }
+.vh-page[data-stack="32"] .vh-card-balance { top: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-132px); }
+.vh-page[data-stack="32"]:not([data-host-tab]) .vh-card-earn { top: var(--vsp-v15-dimension-16px); }
+.vh-page[data-stack="32"]:not([data-host-tab]) .vh-card-balance { top: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-124px); }
+/* 33 = 32 + Swipe: thẻ nhỏ xếp ngang, vuốt qua lại, Số dư đen đứng đầu, thẻ sau ló 40px */
+.vh-page[data-stack="33"] .vh-cards { top: var(--vsp-v15-dimension-12px); height: var(--vsp-v15-dimension-160px); clip-path: none; display: flex; align-items: flex-start; gap: var(--vsp-v15-space-8px); padding-inline: var(--vsp-v15-space-11px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--vsp-v15-space-11px); scrollbar-width: none; }
+.vh-page[data-stack="33"][data-host-tab] .vh-cards { top: var(--vsp-v15-dimension-negative-32px); height: var(--vsp-v15-dimension-200px); }
+.vh-page[data-stack="33"] .vh-cards::-webkit-scrollbar { display: none; }
+.vh-page[data-stack="33"] .vh-card { position: relative; inset: auto; top: 0; flex: 0 0 calc(100% - var(--vsp-v15-dimension-62px)); height: var(--vsp-v15-dimension-124px); flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); scroll-snap-align: start; }
+.vh-page[data-stack="33"][data-host-tab] .vh-card { height: var(--vsp-v15-dimension-164px); }
+.vh-page[data-stack="33"] .vh-card-balance { order: -1; }
+.vh-page[data-stack="33"] :is(.vh-card-vpoint, .vh-card-earn) span { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page[data-stack="33"] :is(.vh-card-vpoint, .vh-card-earn) strong { padding-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-20px); line-height: var(--vsp-v15-type-leading-30px); }
+.vh-page .vh-stack-pick { display: flex; flex-wrap: wrap; gap: var(--vsp-v15-space-6px); }
+.vh-page .vh-stack-pick button { height: var(--vsp-v15-dimension-36px); padding: 0 var(--vsp-v15-space-12px); border-radius: var(--vsp-v15-radius-12px); background: var(--vsp-v15-material-f5f4f2); font-size: var(--vsp-v15-type-size-13px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page .vh-stack-pick button[aria-pressed="true"] { background: var(--vsp-v15-material-1f1a18); color: var(--vsp-v15-material-fff); }
+
+/* Toast "Tính năng đang được phát triển" (Chuyển tiền, Nhận tiền). */
+.vh-dev-note{position:absolute;left:50%;bottom:var(--vsp-v15-dimension-112px);z-index:60;transform:translateX(-50%);padding:var(--vsp-v15-space-10px) var(--vsp-v15-space-16px);border-radius:var(--vsp-v15-radius-999px);background:var(--color-grey-1000);color:var(--color-grey-00);font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-500);white-space:nowrap;pointer-events:none;animation:vh-dev-note var(--vsp-v15-motion-time-2point-2s) ease both}
+@keyframes vh-dev-note{0%{opacity:var(--vsp-v15-opacity-0);transform:translate(-50%,var(--vsp-v15-dimension-8px))}10%,85%{opacity:var(--vsp-v15-opacity-1);transform:translate(-50%,0)}100%{opacity:var(--vsp-v15-opacity-0);transform:translate(-50%,0)}}
+/* 32 · chạm thẻ đen để mở: vạch nhỏ ở đáy thẻ Số dư (lộ qua chỗ khuyết); mở thì 3 thẻ nhảy lên, mỗi thẻ lộ đủ một dòng */
+.vh-page[data-stack="32"] .vh-cards .vh-card { cursor: pointer; }
+.vh-page .vh-stack-grip { position: absolute; left: 50%; bottom: var(--vsp-v15-dimension-14px); z-index: 2; width: var(--vsp-v15-dimension-32px); height: var(--vsp-v15-dimension-4px); margin-left: var(--vsp-v15-space-negative-16px); border-radius: var(--vsp-v15-radius-2px); background: color-mix(in srgb, var(--color-grey-00) 50%, transparent); pointer-events: none; }
+.vh-page[data-stack="32"] :is(.vh-card-vpoint, .vh-card-earn) :is(span, strong) { transition: font-size var(--vsp-v15-motion-time-point-3s) ease, line-height var(--vsp-v15-motion-time-point-3s) ease; }
+
+/* 32 · bấm ví → bung kiểu Apple Wallet: nền làm mờ, 3 thẻ xòe; chọn thẻ thì thẻ đó lên đầu, thẻ khác xếp ở đáy */
+.vh-page .vh-wallet-sheet { position: absolute; inset: 0; z-index: 60; }
+.vh-page .vh-wallet-sheet-scrim { position: absolute; inset: 0; width: 100%; background: color-mix(in srgb, var(--color-grey-1000) 28%, transparent); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(1.5); backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(1.5); animation: vh-sheet-fade var(--vsp-v15-motion-time-point-35s) ease both; cursor: default; }
+.vh-page .vh-wallet-sheet-head { position: absolute; inset-inline: var(--vsp-v15-dimension-22px); top: var(--vsp-v15-dimension-58px); display: flex; align-items: center; justify-content: space-between; height: var(--vsp-v15-dimension-44px); color: var(--color-grey-00); animation: vh-sheet-fade var(--vsp-v15-motion-time-point-35s) ease both; }
+.vh-page .vh-wallet-sheet-head b { font-size: var(--vsp-v15-type-size-28px); line-height: var(--vsp-v15-type-leading-36px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-4px); }
+.vh-page .vh-wallet-sheet-head button { display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-36px); padding: 0; border-radius: var(--vsp-v15-radius-18px); background: color-mix(in srgb, var(--color-grey-00) 22%, transparent); color: var(--color-grey-00); font-size: var(--vsp-v15-type-size-15px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card { position: absolute; inset-inline: var(--vsp-v15-dimension-22px); top: calc(var(--vsp-v15-dimension-118px) + var(--i) * var(--vsp-v15-dimension-208px)); height: var(--vsp-v15-dimension-196px); z-index: calc(1 + var(--i)); display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0; padding: var(--vsp-v15-space-18px) var(--vsp-v15-space-20px); border-radius: var(--vsp-v15-radius-22px); text-align: left; transform-origin: 50% 0; transition: top var(--vsp-v15-motion-time-point-6s) cubic-bezier(.32,1.25,.45,1), transform var(--vsp-v15-motion-time-point-6s) cubic-bezier(.32,1.25,.45,1); animation: vh-sheet-card-in var(--vsp-v15-motion-time-point-7s) cubic-bezier(.32,1.3,.45,1) both; animation-delay: calc(var(--i) * var(--vsp-v15-motion-time-45ms)); box-shadow: 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-12px) color-mix(in srgb, var(--color-grey-1000) 18%, transparent), 0 var(--vsp-v15-dimension-18px) var(--vsp-v15-dimension-40px) color-mix(in srgb, var(--color-grey-1000) 22%, transparent); }
+.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card span { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card strong { padding-top: var(--vsp-v15-space-6px); font-size: var(--vsp-v15-type-size-30px); line-height: var(--vsp-v15-type-leading-38px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-5px); }
+.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card small { margin-top: auto; font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); opacity: var(--vsp-v15-opacity-point-7); }
+.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-balance { background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-grey-1000), var(--color-grey-800) 50%, var(--color-grey-1000)) !important; color: var(--color-grey-00) !important; }
+@keyframes vh-sheet-fade { from { opacity: var(--vsp-v15-opacity-0); } }
+@keyframes vh-sheet-card-in { from { transform: translateY(var(--vsp-v15-dimension-90px)) scale(.9); opacity: var(--vsp-v15-opacity-0); } }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-wallet-sheet :is(.vh-wallet-sheet-scrim, .vh-wallet-sheet-head, .vh-sheet-card) { animation: none !important; transition: none !important; } }
+/* Tiện ích (trong VinClub) đồng bộ header với Trải nghiệm / VinCare: 24/32 · 600 · -0.6 */
+.vh-page.vh-page[data-host-tab] .vh-host-tab-title { font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-32px); font-weight: var(--vsp-v15-font-weight-600); letter-spacing: var(--vsp-v15-dimension-negative-point-6px); }
+/* Chừa 54px status bar như Trải nghiệm/VinCare (giờ 9:41 do VinClub vẽ phía trên iframe): tiêu đề y=66, nút y=64 */
+.vh-page.vh-page[data-host-tab][data-tint="blue"] .vh-status { height: var(--vsp-v15-dimension-54px); padding: 0; }
+.vh-page[data-host-tab][data-tint="blue"] .vh-header { margin-top: 0; height: var(--vsp-v15-dimension-56px); }
+/* Nút Lịch sử = nút "Vị trí hiện tại" của VinCare: bo 14px, chữ 16/400; tiêu đề cùng font với VinClub */
+.vh-page.vh-page[data-host-tab] .vh-host-tab-title { font-family: var(--vsp-v15-font-family-11f646d4); }
+.vh-page.vh-page[data-host-tab] .vh-host-tab-history { border-radius: var(--vsp-v15-radius-14px) !important; padding: var(--vsp-v15-space-6px) var(--vsp-v15-space-12px) !important; font-size: var(--vsp-v15-type-size-16px); font-weight: var(--vsp-v15-font-weight-400); corner-shape: superellipse(1.6); font-family: var(--vsp-v15-font-family-11f646d4); }
+/* Nạp tiền xong về ví: bỏ hạt lấp lánh nhỏ, giữ quầng mờ màu xanh thương hiệu */
+.vh-page .vh-goldleaf-lift { display: none !important; }
+.vh-page .vh-fund-glow { background: var(--color-blue-500, var(--vsp-v15-material-2f6bff)); }
+
+/* Dark (embedded in VinClub Tiện ích): title + promo copy were hard-coded dark */
+.vh-page[data-mode="dark"][data-host-tab] .vh-host-tab-title{color:var(--vsp-v15-material-f4f4f3)}
+.vh-page[data-mode="dark"] .vh-promo-copy strong{color:var(--ink)}
+/* Gold · nâu palette (VinClub ?mode=gold → palette=gold) */
+.vh-page[data-palette="gold"] .vh-phone{--ink:var(--vsp-v15-material-f6ead7);--sub:var(--vsp-v15-material-c2ab8b);--bg:var(--vsp-v15-material-1a1009);background:var(--bg)}
+.vh-page[data-palette="gold"] .vh-scroll{background:var(--vsp-v15-material-1a1009)}
+.vh-page[data-palette="gold"] .vh-sheet{background:var(--vsp-v15-material-24170d);box-shadow:inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-6d7dc70a)}
+.vh-page[data-palette="gold"] .vh-phone .vh-promo,.vh-page[data-palette="gold"] .vh-service-row,.vh-page[data-palette="gold"] .vh-service-cards button{background:var(--vsp-v15-material-302014);box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-6d7dc70a)}
+.vh-page[data-palette="gold"] .vh-reminder{background:var(--vsp-v15-material-31089896);border-color:var(--vsp-v15-material-76087acb)}
+.vh-page[data-palette="gold"] .vh-host-tab-history{background:var(--vsp-v15-material-6d7dc70a)!important;color:var(--vsp-v15-material-f6ead7)}
+/* Nâu đen · luxury palette (VinClub ?mode=luxe → palette=luxe) */
+.vh-page[data-palette="luxe"] .vh-phone{--ink:var(--vsp-v15-material-efe2cb);--sub:var(--vsp-v15-material-ad977a);--bg:var(--vsp-v15-material-040302);background:var(--bg)}
+.vh-page[data-palette="luxe"] .vh-scroll{background:var(--vsp-v15-material-040302)!important}
+.vh-page[data-palette="luxe"] .vh-sheet{background:var(--vsp-v15-material-0a0806);box-shadow:inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-80c76894)}
+.vh-page[data-palette="luxe"] .vh-phone .vh-promo,.vh-page[data-palette="luxe"] .vh-service-row,.vh-page[data-palette="luxe"] .vh-service-cards button{background:var(--vsp-v15-material-12100c);box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-80c76894)}
+.vh-page[data-palette="luxe"] .vh-reminder{background:var(--vsp-v15-material-a5706df2);border-color:var(--vsp-v15-material-8828a900)}
+.vh-page[data-palette="luxe"] .vh-host-tab-history{background:var(--vsp-v15-material-80c76894)!important;color:var(--vsp-v15-material-efe2cb)}
+/* Luxe: phần còn lại của ví (tiêu đề, thẻ Số dư, nút thao tác, nhắc Smart OTP, shader header) theo tông nâu đen */
+.vh-page.vh-page[data-palette="luxe"] .vh-host-tab-title{color:var(--ink)}
+.vh-page[data-palette="luxe"] .vh-shader{filter:sepia(.7) saturate(1.1) hue-rotate(var(--vsp-v15-angle-negative-10deg)) brightness(.6)}
+.vh-page.vh-page.vh-page[data-palette="luxe"] .vh-cards .vh-card.vh-card-balance{background:linear-gradient(var(--vsp-v15-angle-112deg),var(--vsp-v15-material-0a0806),var(--vsp-v15-material-241d16) 50%,var(--vsp-v15-material-0a0806))!important;color:var(--ink)!important}
+.vh-page.vh-page.vh-page[data-palette="luxe"] .vh-cards .vh-card.vh-card-balance span{color:var(--sub)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-actions{background-image:linear-gradient(var(--vsp-v15-angle-118deg),var(--vsp-v15-material-65c9a53a) 0%,var(--vsp-v15-material-rgba-217-191-140-0) 34%)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-actions button{color:var(--ink)!important}
+.vh-page.vh-page.vh-page[data-palette="luxe"] .vh-cards .vh-card.vh-card-balance button{background:var(--vsp-v15-material-af9470d8)!important;color:var(--ink)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-phone .vh-stack i[data-layer="2"]{background:var(--vsp-v15-material-rgba-26-22-17-point-84)}
+.vh-page.vh-page[data-palette="luxe"] .vh-reminder{background:linear-gradient(var(--vsp-v15-material-16120e),var(--vsp-v15-material-0e0b08))!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-65c9a53a)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-reminder strong{color:var(--ink)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-reminder small{color:var(--sub)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-reminder b{background:var(--vsp-v15-material-af9470d8)!important;color:var(--ink)!important}
+.vh-page.vh-page[data-palette="luxe"] .vh-reminder i{background-color:var(--vsp-v15-material-1a1611)!important}
+
+/* Khi ví bung: ẩn tiêu đề "Tiện ích" + nút Lịch sử phía sau để không lộ qua lớp mờ */
+.vh-page:has(.vh-wallet-sheet) :is(.vh-host-tab-title, .vh-host-tab-history) { visibility: hidden; }
+
+/* Review: restore silver balance in light mode; preserve black in dark mode. */
+.vh-page.vh-page.vh-page:not([data-mode="dark"]):not([data-mode="luxe"]) .vh-cards .vh-card.vh-card-balance,
+.vh-page.vh-page.vh-page:not([data-mode="dark"]):not([data-mode="luxe"]) .vh-wallet-sheet .vh-sheet-card.vh-card-balance {
+  background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-grey-200), var(--color-grey-50) 46%, var(--color-grey-00) 54%, var(--color-grey-100) 72%, var(--color-grey-200)) !important;
+  color: var(--color-grey-1000) !important;
+}
+.vh-page.vh-page.vh-page:not([data-mode="dark"]):not([data-mode="luxe"]) .vh-cards .vh-card.vh-card-balance span { color: var(--color-grey-1000) !important; }
+.vh-page.vh-page.vh-page:not([data-mode="dark"]):not([data-mode="luxe"]) .vh-cards .vh-card.vh-card-balance button {
+  background: color-mix(in srgb, var(--color-grey-1000) 7%, transparent) !important;
+  color: var(--color-grey-1000) !important;
+}
+
+/* Review: compact wallet, brand-blue earnings, silver and brand blue shell. */
+.vh-page.vh-page[data-stack="32"] .vh-wallet { height: var(--vsp-v15-dimension-218px); }
+.vh-page.vh-page[data-stack="32"] .vh-wallet-back { height: var(--vsp-v15-dimension-205px); }
+.vh-page.vh-page[data-stack="32"][data-host-tab] .vh-wallet-back { height: var(--vsp-v15-dimension-249px); }
+.vh-page.vh-page[data-stack="32"] .vh-cards { height: var(--vsp-v15-dimension-205px); }
+.vh-page.vh-page[data-stack="32"] .vh-card-balance { height: var(--vsp-v15-dimension-100px); padding-top: var(--vsp-v15-space-12px); }
+.vh-page.vh-page[data-stack="32"] .vh-card-balance strong { font-size: var(--vsp-v15-type-size-22px); line-height: var(--vsp-v15-type-leading-30px); }
+.vh-page.vh-page[data-stack="32"] .vh-pocket { top: var(--vsp-v15-dimension-112px); }
+.vh-page.vh-page[data-stack="32"] .vh-phone .vh-actions,
+.vh-page.vh-page[data-stack="32"] .vh-phone .vh-actions[data-count] { top: var(--vsp-v15-dimension-144px); height: var(--vsp-v15-dimension-64px); }
+.vh-page.vh-page[data-stack="32"] .vh-phone .vh-actions button + button::before { top: var(--vsp-v15-dimension-16px); }
+.vh-page.vh-page.vh-page .vh-cards .vh-card.vh-card-earn,
+.vh-page.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-earn {
+  /* Sinh lời: xanh dương brand nhạt (trước là mint) */
+  background: linear-gradient(var(--vsp-v15-angle-112deg), var(--color-blue-200), var(--color-blue-50) 48%, var(--color-blue-200)) !important;
+  color: var(--color-blue-900) !important;
+  background-blend-mode: normal;
+}
+/* Keep the original wallet body; recolor only the outer rim artwork. */
+.vh-page.vh-page.vh-page[data-host="vinclub"] .vh-phone .vh-wallet-back {
+  background: var(--color-grey-1000) !important;
+  background-blend-mode: normal !important;
+}
+.vh-page.vh-page.vh-page[data-host="vinclub"] .vh-phone .vh-wallet-back::before {
+  display: block;
+  background: url(/vinclub-duo/voucher/glass.webp) center / 104% 106% no-repeat;
+  filter: grayscale(1);
+  opacity: var(--vsp-v15-opacity-point-92);
+  box-shadow: inset var(--vsp-v15-dimension-1px) 0 0 color-mix(in srgb, var(--color-blue-900) 35%, var(--color-grey-200)), inset var(--vsp-v15-dimension-negative-1px) 0 0 var(--color-grey-300);
+}
+.vh-page.vh-page.vh-page[data-host="vinclub"] .vh-phone .vh-pocket {
+  background: linear-gradient(var(--vsp-v15-angle-180deg), color-mix(in srgb, var(--color-grey-00) 28%, transparent) 0 var(--vsp-v15-dimension-1px), color-mix(in srgb, var(--color-grey-00) 6%, transparent) var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px), color-mix(in srgb, var(--color-grey-1000) 42%, transparent) var(--vsp-v15-dimension-3point-5px), transparent var(--vsp-v15-dimension-12px)), url(/vinclub-duo/voucher/glass.webp) center bottom / 104% var(--vsp-v15-dimension-251px) no-repeat, var(--color-grey-1000) !important;
+  background-blend-mode: normal !important;
+  filter: saturate(0);
+}
+
+/* Ví của bạn: thẻ Số dư cùng cỡ với VPoint / Sinh lời (rule stack 32 thu nhỏ .vh-card-balance cho cả sheet). */
+.vh-page.vh-page.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-balance { height: var(--vsp-v15-dimension-196px); padding: var(--vsp-v15-space-18px) var(--vsp-v15-space-20px); }
+.vh-page.vh-page.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-balance span { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); }
+.vh-page.vh-page.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-balance strong { padding-top: var(--vsp-v15-space-6px); font-size: var(--vsp-v15-type-size-30px); line-height: var(--vsp-v15-type-leading-38px); letter-spacing: var(--vsp-v15-dimension-negative-point-5px); }
+.vh-page.vh-page.vh-page.vh-page .vh-wallet-sheet .vh-sheet-card.vh-card-balance small { margin-top: auto; font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); }
+
+/* Thẻ VPoint = thẻ hạng ở Home: cùng ảnh kim loại anodized theo hạng (data-host-metal do useHostTier đặt). */
+.vh-page.vh-page.vh-page[data-host-metal] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) { background: var(--vsp-v15-material-D9B04A) url(/vinclub-assets/tier-anodized/gold.webp) center / 100% 100% no-repeat !important; background-blend-mode: normal !important; color: var(--vsp-v15-material-140e04) !important; }
+.vh-page.vh-page.vh-page[data-host-metal="member"] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) { background-color: var(--vsp-v15-material-C9CACD) !important; background-image: url(/vinclub-assets/tier-anodized/member.webp) !important; color: var(--vsp-v15-material-111111) !important; }
+.vh-page.vh-page.vh-page[data-host-metal="platinum"] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) { background-color: var(--vsp-v15-material-C3CCD9) !important; background-image: url(/vinclub-assets/tier-anodized/platinum.webp) !important; color: var(--vsp-v15-material-111111) !important; }
+.vh-page.vh-page.vh-page[data-host-metal="diamond"] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) { background-color: var(--vsp-v15-material-141416) !important; background-image: url(/vinclub-assets/tier-anodized/diamond.webp) !important; color: var(--vsp-v15-material-ECEDF0) !important; }
+/* Dải VPoint thấp trong ví đóng: phủ ảnh theo chiều ngang, lấy phần đầu thẻ */
+.vh-page.vh-page.vh-page[data-host-metal] .vh-cards .vh-card.vh-card-vpoint { background-size: cover !important; background-position: center top !important; }
+.vh-page.vh-page.vh-page[data-host-metal] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) :is(span, strong, small) { color: inherit !important; }
+.vh-page.vh-page.vh-page[data-host-metal] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint)::before,
+.vh-page.vh-page.vh-page[data-host-metal] :is(.vh-cards .vh-card.vh-card-vpoint, .vh-wallet-sheet .vh-sheet-card.vh-card-vpoint)::after { display: none !important; }
+
+/* A coherent satin-black wallet body; the tier card alone owns the polished metal edge. */
+.vh-page.vh-page.vh-page[data-host=vinclub] .vh-phone .vh-wallet-back{background:var(--color-grey-950)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-00) 20%,transparent),inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb,var(--color-grey-00) 18%,transparent),0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-20px) color-mix(in srgb,var(--color-grey-1000) 16%,transparent)}
+.vh-page.vh-page.vh-page[data-host=vinclub] .vh-phone .vh-wallet-back::before{background:linear-gradient(var(--vsp-v15-angle-120deg),color-mix(in srgb,var(--color-grey-00) 7%,transparent),transparent 45%,color-mix(in srgb,var(--color-grey-00) 3%,transparent)),url(/ui-templates/sumeria/materials/blast.png) center/var(--vsp-v15-dimension-256px);opacity:var(--vsp-v15-opacity-point-35);filter:grayscale(1);box-shadow:none;mix-blend-mode:screen}
+.vh-page.vh-page.vh-page[data-host=vinclub] .vh-phone .vh-pocket{background:linear-gradient(var(--vsp-v15-angle-155deg),var(--color-grey-900),var(--color-grey-950) 55%,var(--color-grey-1000))!important;filter:none;box-shadow:inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb,var(--color-grey-00) 15%,transparent)}
+.vh-page[data-host=vinclub] .vh-phone .vh-pocket svg path:not(.vh-rim){display:none}
+.vh-page[data-host=vinclub] .vh-phone .vh-pocket svg .vh-rim{stroke:color-mix(in srgb,var(--color-grey-00) 16%,transparent)}
+.vh-page.vh-page.vh-page[data-host=vinclub] .vh-phone .vh-actions[data-count]{background:color-mix(in srgb,var(--color-grey-900) 88%,transparent);backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-16px)));-webkit-backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-16px)));box-shadow:inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-00) 18%,transparent),0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-12px) color-mix(in srgb,var(--color-grey-1000) 18%,transparent)}
+
+
+/* VinClub utilities: black liquid glass, matching the dark surfaces across tabs. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-wallet-back{background:linear-gradient(var(--vsp-v15-angle-140deg),color-mix(in srgb,var(--color-grey-800) 70%,transparent),color-mix(in srgb,var(--color-grey-1000) 65%,transparent) 48%,color-mix(in srgb,var(--color-grey-900) 80%,transparent))!important;background-blend-mode:normal!important;-webkit-backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(140%));backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(140%));box-shadow:inset 0 var(--vsp-v15-dimension-1point-5px) var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 35%,transparent),inset var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 22%,transparent),inset var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-2px) color-mix(in srgb,var(--color-grey-00) 10%,transparent),0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-26px) color-mix(in srgb,var(--color-grey-1000) 22%,transparent)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-wallet-back::before{display:none!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{background:linear-gradient(var(--vsp-v15-angle-115deg),color-mix(in srgb,var(--color-grey-700) 65%,transparent),color-mix(in srgb,var(--color-grey-1000) 62%,transparent) 30%,color-mix(in srgb,var(--color-grey-950) 78%,transparent) 65%,color-mix(in srgb,var(--color-grey-800) 74%,transparent))!important;background-blend-mode:normal!important;filter:none!important;-webkit-backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(150%));backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(150%));box-shadow:inset 0 var(--vsp-v15-dimension-1point-5px) var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 40%,transparent),inset var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 25%,transparent),inset var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-2px) color-mix(in srgb,var(--color-grey-00) 12%,transparent)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket::after{content:"";display:block!important;position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--vsp-v15-angle-165deg),color-mix(in srgb,var(--color-grey-00) 16%,transparent),transparent 22% 78%,color-mix(in srgb,var(--color-grey-00) 7%,transparent));opacity:var(--vsp-v15-opacity-point-7)}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket svg .vh-rim{stroke:color-mix(in srgb,var(--color-grey-00) 40%,transparent)!important}
+
+/* Light utility content with a dark green/black header only. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone :is(.vh-status,.vh-host-tab-title){color:var(--color-grey-00)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-host-tab-history{color:var(--color-grey-00)!important;background:color-mix(in srgb,var(--color-grey-00) 14%,transparent)!important}
+
+/* Wallet asset roles: VPoint is gold, available balance is satin black. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub] :is(.vh-cards .vh-card.vh-card-vpoint,.vh-wallet-sheet .vh-sheet-card.vh-card-vpoint){background:var(--color-yellow-600) url(/vinclub-assets/tier-anodized/gold.webp) center/100% 100% no-repeat!important;color:var(--color-grey-950)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub] :is(.vh-cards .vh-card.vh-card-vpoint,.vh-wallet-sheet .vh-sheet-card.vh-card-vpoint) :is(span,strong,small){color:var(--color-grey-950)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub] :is(.vh-cards .vh-card.vh-card-balance,.vh-wallet-sheet .vh-sheet-card.vh-card-balance){background:linear-gradient(var(--vsp-v15-angle-120deg),var(--color-grey-900),var(--color-grey-950) 55%,var(--color-grey-1000))!important;color:var(--color-grey-00)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-00) 18%,transparent),0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-12px) color-mix(in srgb,var(--color-grey-1000) 22%,transparent)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub] :is(.vh-cards .vh-card.vh-card-balance,.vh-wallet-sheet .vh-sheet-card.vh-card-balance) :is(span,strong,small){color:var(--color-grey-00)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub] .vh-card-balance>button{background:color-mix(in srgb,var(--color-grey-00) 10%,transparent)!important;color:var(--color-grey-00)!important}
+
+/* Let the front pane sample the cards behind it rather than a filtered wrapper. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket-shadow{filter:none!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{background:linear-gradient(var(--vsp-v15-angle-135deg),color-mix(in srgb,var(--color-grey-00) 10%,transparent),transparent 42%),color-mix(in srgb,var(--color-grey-1000) 35%,transparent)!important;-webkit-backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(120%))!important;backdrop-filter:var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-64px)) saturate(120%))!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket::after{opacity:var(--vsp-v15-opacity-point-25)!important}
+
+/* Clip the blurred front pane to the wallet's rounded silhouette. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{border-radius:var(--radius-8) var(--radius-8) var(--radius-28) var(--radius-28)!important;overflow:hidden!important;isolation:isolate;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 32%,transparent),inset 0 var(--vsp-v15-dimension-1point-5px) var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 48%,transparent)!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket::after{border-radius:inherit}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-wallet-back{border-radius:var(--radius-28)!important;overflow:hidden}
+
+/* A single contour follows the notch; rectangular inset shadows cut across it. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{box-shadow:none!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket svg .vh-rim{display:block!important;fill:none!important;stroke:color-mix(in srgb,var(--color-grey-00) 45%,transparent)!important;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+/* Pocket geometry already comes from pocketClip; avoid a second corner cut. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{border-radius:0!important;corner-shape:round;box-shadow:none!important}
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket::after{border-radius:0;corner-shape:round}
+
+/* Shared lower silhouette; SVG is responsible only for the pocket opening. */
+.vh-page.vh-page.vh-page.vh-page[data-host=vinclub][data-header=glass][data-host-tab] .vh-phone .vh-pocket{border-radius:0 0 var(--radius-28) var(--radius-28)!important;corner-shape:superellipse(1.6)}
+
+/* The transfer is painted first, then pushed in from the right (back arrow = horizontal navigation). */
+.vh-phone>.vh-mini-flow[data-core-view=transfer]{transform:translate3d(100%,0,0);visibility:hidden;pointer-events:none;box-shadow:var(--vsp-v15-dimension-negative-12px) 0 var(--vsp-v15-dimension-32px) var(--vsp-v15-material-rgb-0-0-0-0);transition:transform var(--vsp-v15-motion-time-480ms) cubic-bezier(.32,.72,0,1),box-shadow var(--vsp-v15-motion-time-480ms) ease-out;will-change:transform}
+.vh-phone>.vh-mini-flow[data-core-view=transfer][data-transfer-ready]{transform:translate3d(0,0,0);visibility:visible;pointer-events:auto;box-shadow:var(--vsp-v15-dimension-negative-12px) 0 var(--vsp-v15-dimension-32px) var(--vsp-v15-material-rgb-0-0-0-point-1)}
+.vh-phone>.vh-mini-flow[data-core-view=transfer][data-transfer-closing]{transform:translate3d(100%,0,0);box-shadow:var(--vsp-v15-dimension-negative-12px) 0 var(--vsp-v15-dimension-32px) var(--vsp-v15-material-rgb-0-0-0-0);transition-duration:var(--vsp-v15-motion-time-360ms);transition-timing-function:cubic-bezier(.4,0,1,1);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.vh-phone>.vh-mini-flow[data-core-view=transfer]{transition:none}}
+/* Finished transfer (result → Home): settle back into Home with a short shrink + fade, not a back-slide. */
+.vh-phone>.vh-mini-flow[data-core-view=transfer][data-transfer-closing=done]{transform:translate3d(0,0,0) scale(.96);opacity:var(--vsp-v15-opacity-0);box-shadow:none;transition:transform var(--vsp-v15-motion-time-360ms) cubic-bezier(.4,0,.2,1),opacity var(--vsp-v15-motion-time-280ms) ease-out}

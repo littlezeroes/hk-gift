@@ -1,0 +1,1703 @@
+{
+  "flow": "insurance",
+  "title": "Bảo hiểm TNDS xe máy / ô tô",
+  "owner": "payment-owner:insurance",
+  "scope_note": "Phạm vi chỉ Bảo hiểm TNDS xe máy + TNDS ô tô. Bảo hiểm Vật chất xe ô tô KHÔNG có (chủ dự án 2026-11-19): không case, không route /insurance/vehicle, không sản phẩm/tab Vật chất trên hub, Hợp đồng, Hỏi đáp.",
+  "inputs": {
+    "prd": [
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_2_VinPay_VinClub_PRD_Ba_o_hie_m_TNDS_xe_co_gio_i.txt",
+        "sections": [
+          "US01 Điểm vào + Lv3",
+          "US02 Trang chủ",
+          "US03/US04 Mua TNDS",
+          "US05 Thanh toán",
+          "US06 GCN",
+          "US07 HĐ + tái tục",
+          "US08 Nháp",
+          "US09 Push",
+          "US11 Flag",
+          "8.3 Edge case",
+          "10 Localization"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_PRD_BHPNT_Mua_ba_o_hie_m_TNDS_O_to_.txt",
+        "sections": [
+          "Bước 2 Điền thông tin (bảng field)",
+          "Bước 3 Xem lại + nguồn tiền",
+          "Bước 5 Kết quả"
+        ]
+      }
+    ],
+    "figma": [
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:3",
+        "name": "Flow (nguồn chính, D035)"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:14647",
+        "name": "Mua bh xe máy"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:14790",
+        "name": "Mua bh xe ô tô"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:14982",
+        "name": "Khám phá sản phẩm"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:14999",
+        "name": "Quản lý hợp đồng bh"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "1:15044",
+        "name": "Xóa hợp đồng chưa hoàn thành"
+      },
+      {
+        "fileKey": "61BEI0v00V6pcV0XxcLyvy",
+        "node": "3:21809",
+        "name": "FAQ"
+      }
+    ]
+  },
+  "decisions_applied": [
+    "D001",
+    "D004",
+    "D005",
+    "D007",
+    "D009",
+    "D010",
+    "D011",
+    "D013",
+    "D014",
+    "D020",
+    "D021",
+    "D028",
+    "D031",
+    "D033",
+    "D035",
+    "D040"
+  ],
+  "depends_on": [
+    "flows/link (Lv2 → liên kết, nguồn ví)",
+    "flows/deposit (thiếu số dư → Nạp tiền → quay lại)",
+    "onboarding ví PRD mẹ (S04–S12, S16)",
+    "_auth-screens Smart OTP (D031)",
+    "history (Lịch sử Home ví loại Bảo hiểm)"
+  ],
+  "notes": [
+    "D035: bám PRD, Figma nguồn chính là handoff 61BEI… node 1:3; quyết định 2026-11-11 'theo Figma tuyệt đối' hết hiệu lực.",
+    "PRD mới (2026-11-11) giữ nguyên nghiệp vụ 'PRD gốc' (TNDS trên app VinPay) — PRD gốc không có trong thư mục; chỉ có PRD BHPNT TNDS ô tô (2026-03-04) nên dùng nó cho bảng field. Thiếu PRD gốc xe máy (loại xe, thời hạn 1–3 năm, mã lỗi CE_01–CE_13, 9 thông báo).",
+    "Figma vẽ thanh toán là 'Flow payment cũ' (header v-smart pay đen) — chỉ tham khảo dữ liệu kết quả; khung theo receipt chung + Header/Payment token (D014).",
+    "Màn dùng lại PRD mẹ (mở ví, eKYC, liên kết, S16) không dựng trong flow này — chỉ nối điểm vào/ra.",
+    "Thanh toán làm như VAS (chủ dự án): trang Xác nhận = tờ hoá đơn in ra + nguồn tiền + nút Thanh toán, không mở sheet riêng. Tham chiếu vas/bill-detail/page.tsx + vas/_components/payment-sheet.tsx (usePayment({inline:true}) + PaymentExtras dùng SourceCards/MethodCards của Core Payment) → Face ID → (sai 1 lần: thử lại; sai 2 lần: PIN Smart OTP) → Smart OTP → Kết quả; thiếu số dư = InsufficientDialog có Nạp tiền.",
+    "Q22: TNDS xe máy dựng theo Figma (loại xe >50cc/≤50cc/điện/3 bánh, thời hạn 1/2/3 năm; ô tô 1 năm).",
+    "2026-11-19 dựng: 80 case lên chart (DS/public/insurance-cases.js → registry insurance BH + insurance-shared BC). Thanh toán như VAS ở tnds/payment.tsx (import mảnh VAS + Core Wallet, không sửa VAS). Vật chất ô tô gỡ khỏi hub/hợp đồng/FAQ/chart; route /insurance/vehicle giữ code, không dẫn tới.",
+    "2026-11-19 D040: flow giữ ĐÚNG Figma — Sản phẩm → Thông tin chủ xe (4 ô, xe máy = ô tô) → Thông tin bảo hiểm (2 nhà cung cấp; xe máy: loại xe, biển số/số khung/số máy bắt buộc; ô tô: mục đích, trọng tải, số chỗ, hãng, dòng, biển số/số khung/số máy) → Xác nhận thông tin + 2 điều khoản → Thanh toán → Face ID → Smart OTP → kết quả (nút theo Figma). Bỏ màn xác nhận giao dịch (trang hoá đơn kiểu VAS), bỏ Tỉnh/Phường và Bảo hiểm người ngồi trên xe (Figma không có), lỗi trống = \"Thông tin bắt buộc\". tnds/payment.tsx không còn import vas/**. Chart r19-insurance 7 bước theo Figma."
+  ],
+  "cases": [
+    {
+      "id": "ins-entry-card",
+      "group": "happy",
+      "title": "Điểm vào · card Bảo hiểm",
+      "source": "PRD+Figma",
+      "prd_quote": "Bấm entry point Bảo hiểm (Tiện ích / Home ví)",
+      "figma_node": "2082:35904",
+      "pattern": "InsuranceEntryCard (insurance/entry)",
+      "catalog": {
+        "route": "/insurance/entry"
+      },
+      "chart_label": "Card 'An tâm cùng bảo hiểm TNDS' dưới thẻ ví trên Home ví → Khám phá ngay → BH01",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-card"
+      ]
+    },
+    {
+      "id": "ins-entry-lv3",
+      "group": "permission",
+      "title": "Điểm vào · ví Lv3 mở thẳng",
+      "source": "PRD",
+      "prd_quote": "FAC01: ví Lv3 bấm Bảo hiểm thì mở thẳng Trang chủ Bảo hiểm",
+      "figma_node": "",
+      "pattern": "dùng lại màn PRD mẹ",
+      "catalog": null,
+      "chart_label": "Ví Lv3 → BH01 ngay",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-card"
+      ]
+    },
+    {
+      "id": "ins-entry-no-wallet",
+      "group": "permission",
+      "title": "Điểm vào · chưa có ví",
+      "source": "PRD",
+      "prd_quote": "FAC02: chưa gắn ví thì màn \"Mở ví VinPay\" hiển thị 3 bước",
+      "figma_node": "",
+      "pattern": "Onboarding ví PRD mẹ (S04–S12)",
+      "catalog": null,
+      "chart_label": "Chưa có ví → Mở ví 3 bước → xong về BH01",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-no-wallet"
+      ]
+    },
+    {
+      "id": "ins-entry-lv0-lv4",
+      "group": "permission",
+      "title": "Điểm vào · Lv0/Lv4 → eKYC",
+      "source": "PRD",
+      "prd_quote": "Lv0 hoặc Lv4 thì eKYC",
+      "figma_node": "",
+      "pattern": "eKYC PRD mẹ",
+      "catalog": null,
+      "chart_label": "Lv0/Lv4 → eKYC → về BH01, không về Home ví",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-ekyc"
+      ]
+    },
+    {
+      "id": "ins-entry-lv2",
+      "group": "permission",
+      "title": "Điểm vào · Lv2 → liên kết ngân hàng",
+      "source": "PRD",
+      "prd_quote": "Lv2 thì liên kết ngân hàng",
+      "figma_node": "",
+      "pattern": "Luồng Liên kết (flows/link)",
+      "catalog": null,
+      "chart_label": "Lv2 → Liên kết → về BH01",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-link"
+      ]
+    },
+    {
+      "id": "ins-entry-locked",
+      "group": "permission",
+      "title": "Điểm vào · ví bị khoá",
+      "source": "PRD",
+      "prd_quote": "ví khóa thì hiện S16",
+      "figma_node": "",
+      "pattern": "Notice / Dialog S16 PRD mẹ",
+      "catalog": null,
+      "chart_label": "Ví khoá → popup S16 + hotline, dừng",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-locked"
+      ]
+    },
+    {
+      "id": "ins-entry-load-error",
+      "group": "error",
+      "title": "Điểm vào · không tải được ví",
+      "source": "PRD",
+      "prd_quote": "lỗi token hoặc quá 3 giây thì báo \"Chưa tải được thông tin ví\" kèm Thử lại",
+      "figma_node": "",
+      "pattern": "FeedbackState / InformMessage + Thử lại",
+      "catalog": null,
+      "chart_label": "Quá 3s / token lỗi → Chưa tải được thông tin ví · Thử lại",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-load-error"
+      ]
+    },
+    {
+      "id": "ins-entry-maintenance",
+      "group": "error",
+      "title": "Điểm vào · flag tắt (bảo trì)",
+      "source": "PRD",
+      "prd_quote": "Flag tắt … toast hoặc popup \"Tính năng đang bảo trì\"",
+      "figma_node": "",
+      "pattern": "Toast / Dialog",
+      "catalog": null,
+      "chart_label": "Flag tắt → ẩn điểm vào (mặc định, chờ PO) · đang trong luồng → Tính năng đang bảo trì",
+      "status": "built",
+      "engine_cases": [
+        "BH-entry-maintenance"
+      ]
+    },
+    {
+      "id": "ins-hub-products",
+      "group": "happy",
+      "title": "Trang chủ BH · Sản phẩm",
+      "source": "PRD+Figma",
+      "prd_quote": "Tải song song: HĐ chưa hoàn thiện, Sản phẩm, Nhà cung cấp, FAQ",
+      "figma_node": "1:14983",
+      "pattern": "Header + Tab + InsuranceNav (insurance/page.tsx)",
+      "catalog": {
+        "chart": "hub-products",
+        "route": "/insurance?tab=products"
+      },
+      "chart_label": "Nháp · tab Tất cả/Xe máy/Ô tô · sản phẩm · đối tác",
+      "status": "built",
+      "engine_cases": [
+        "BH-products-default"
+      ]
+    },
+    {
+      "id": "ins-hub-drafts-many",
+      "group": "happy",
+      "title": "Trang chủ BH · 3 nháp (Xem tất cả)",
+      "source": "PRD+Figma",
+      "prd_quote": "nháp của cả hai kênh, tối đa 03 bản theo thời gian cập nhật",
+      "figma_node": "1:14983",
+      "pattern": "Card ngang + Xem tất cả",
+      "catalog": {
+        "route": "/insurance?state=many-pending"
+      },
+      "chart_label": "Tối đa 3 nháp cả 2 kênh · Xem tất cả (3) → tab Hợp đồng",
+      "status": "built",
+      "engine_cases": [
+        "BH-products-many-pending"
+      ]
+    },
+    {
+      "id": "ins-hub-no-draft",
+      "group": "happy",
+      "title": "Trang chủ BH · không có nháp",
+      "source": "PRD+Figma",
+      "prd_quote": "",
+      "figma_node": "1:14983",
+      "pattern": "insurance/page.tsx",
+      "catalog": {
+        "route": "/insurance?state=no-pending"
+      },
+      "chart_label": "Không nháp → ẩn khối Hợp đồng chưa hoàn tất",
+      "status": "built",
+      "engine_cases": [
+        "BH-products-no-pending"
+      ]
+    },
+    {
+      "id": "ins-hub-no-products",
+      "group": "error",
+      "title": "Trang chủ BH · không có sản phẩm",
+      "source": "Figma",
+      "prd_quote": "không hiện item inactive",
+      "figma_node": "",
+      "pattern": "FeedbackState",
+      "catalog": {
+        "route": "/insurance?state=no-products"
+      },
+      "chart_label": "Không sản phẩm active → FeedbackState",
+      "status": "built",
+      "engine_cases": [
+        "BH-products-empty"
+      ]
+    },
+    {
+      "id": "ins-hub-section-error",
+      "group": "error",
+      "title": "Trang chủ BH · một khu vực lỗi",
+      "source": "PRD",
+      "prd_quote": "FAC04: khu vực nào lỗi thì chỉ khu vực đó báo lỗi kèm Thử lại",
+      "figma_node": "",
+      "pattern": "InformMessage + Thử lại (theo khu vực)",
+      "catalog": null,
+      "chart_label": "Khu vực lỗi → báo tại chỗ + Thử lại, phần khác vẫn hiện",
+      "status": "built",
+      "engine_cases": [
+        "BH-products-section-error"
+      ]
+    },
+    {
+      "id": "ins-hub-provider",
+      "group": "happy",
+      "title": "Sheet thông tin nhà cung cấp",
+      "source": "PRD+Figma",
+      "prd_quote": "nhà cung cấp mở BH02",
+      "figma_node": "1:14994",
+      "pattern": "BottomSheet",
+      "catalog": {
+        "route": "/insurance?state=provider"
+      },
+      "chart_label": "Bấm logo đối tác → sheet giới thiệu · Đóng",
+      "status": "built",
+      "engine_cases": [
+        "BH-provider-sheet"
+      ]
+    },
+    {
+      "id": "ins-hub-faq",
+      "group": "happy",
+      "title": "Hỏi đáp",
+      "source": "PRD+Figma",
+      "prd_quote": "FAQ mở BH03",
+      "figma_node": "3:22720",
+      "pattern": "Tab secondary + danh sách (insurance/page.tsx)",
+      "catalog": {
+        "chart": "hub-faq",
+        "route": "/insurance?tab=faq"
+      },
+      "chart_label": "Danh sách câu hỏi theo sản phẩm",
+      "status": "built",
+      "engine_cases": [
+        "BH-faq-default"
+      ]
+    },
+    {
+      "id": "ins-faq-detail",
+      "group": "happy",
+      "title": "Hỏi đáp · chi tiết câu hỏi",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "4:20692",
+      "pattern": "insurance/faq/[id]",
+      "catalog": {
+        "route": "/insurance/faq/bat-buoc"
+      },
+      "chart_label": "Bấm câu hỏi → câu trả lời",
+      "status": "built",
+      "engine_cases": [
+        "BH-faq-detail"
+      ]
+    },
+    {
+      "id": "ins-draft-resume",
+      "group": "happy",
+      "title": "Tiếp tục nháp",
+      "source": "PRD+Figma",
+      "prd_quote": "Nhấn card nháp … mở màn nhập thông tin với dữ liệu nháp",
+      "figma_node": "1:14995",
+      "pattern": "TndsFlow resume",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&resume=1"
+      },
+      "chart_label": "Tiếp tục mua → đúng bước đã dừng",
+      "status": "built",
+      "engine_cases": [
+        "BH-draft-resume"
+      ]
+    },
+    {
+      "id": "ins-draft-gone",
+      "group": "error",
+      "title": "Nháp đã xoá/hết hạn ở kênh kia",
+      "source": "PRD+Figma",
+      "prd_quote": "Toast. VI: Hợp đồng không tồn tại hoặc bị xóa.",
+      "figma_node": "1:15063",
+      "pattern": "ScreenToast",
+      "catalog": {
+        "route": "/insurance?tab=contracts&state=deleted-from-push"
+      },
+      "chart_label": "Nháp không còn → toast + làm mới danh sách",
+      "status": "built",
+      "engine_cases": [
+        "BH-deleted-from-push"
+      ]
+    },
+    {
+      "id": "ins-moto-owner",
+      "group": "happy",
+      "title": "TNDS xe máy · Thông tin chủ xe",
+      "source": "PRD+Figma",
+      "prd_quote": "thông tin chủ xe tự điền từ eKYC ví VinPay, không từ hồ sơ VinClub",
+      "figma_node": "1:14735",
+      "pattern": "TextField + InsuranceStepper",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=owner"
+      },
+      "chart_label": "Tự điền eKYC ví · banner 'có thể chỉnh sửa để mua cho người/xe khác' · sửa được · card mức trách nhiệm",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-owner-default"
+      ]
+    },
+    {
+      "id": "ins-moto-owner-error",
+      "group": "error",
+      "title": "TNDS xe máy · chủ xe lỗi nhập",
+      "source": "PRD",
+      "prd_quote": "nếu không nhập --> hiển thị cảnh báo \"Vui lòng không để trống\"; SĐT chỉ 10 số, có số \"0\" ở đầu",
+      "figma_node": "",
+      "pattern": "TextField error",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=owner-error"
+      },
+      "chart_label": "Trống ô bắt buộc → viền đỏ \"Thông tin bắt buộc\" (Figma), SĐT 10 số bắt đầu 0 (PRD)",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-owner-error"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-moto-info",
+      "group": "happy",
+      "title": "TNDS xe máy · Thông tin bảo hiểm",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị thông tin ngắn gọn về quyền lợi sản phẩm bảo hiểm",
+      "figma_node": "1:14672",
+      "pattern": "SelectBox 2 nhà cung cấp + chip loại xe + TextField + DatePicker",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=info"
+      },
+      "chart_label": "Chọn 1 trong 2 nhà cung cấp · loại xe · biển số, số khung, số máy · thời hạn 1/2/3 năm · ngày bắt đầu/kết thúc",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-default"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-moto-info-filled",
+      "group": "happy",
+      "title": "TNDS xe máy · đã nhập, có phí",
+      "source": "PRD+Figma",
+      "prd_quote": "Hệ thống sẽ tự động cập nhật số tiền phí bảo hiểm phải thanh toán",
+      "figma_node": "1:14710",
+      "pattern": "TextField + PayTotal",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=info-filled"
+      },
+      "chart_label": "Nhập đủ → phí do đối tác tính · ngày hết hạn = hiệu lực + 1 năm",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-filled"
+      ]
+    },
+    {
+      "id": "ins-moto-info-error",
+      "group": "error",
+      "title": "TNDS xe máy · thông tin xe lỗi",
+      "source": "Figma",
+      "prd_quote": "Không cho phép \"Mua ngay\" nếu các trường thông bắt buộc chưa có giá trị",
+      "figma_node": "1:14691",
+      "pattern": "TextField error",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=info-error"
+      },
+      "chart_label": "Trống biển số / số khung / số máy → viền đỏ \"Thông tin bắt buộc\"",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-error"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-moto-specs",
+      "group": "happy",
+      "title": "TNDS xe máy · Cách tìm số khung, số máy",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14734",
+      "pattern": "BottomSheet (SpecsGuideSheet)",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=specs"
+      },
+      "chart_label": "Ảnh cà vẹt + giải thích · Đóng",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-specs"
+      ]
+    },
+    {
+      "id": "ins-moto-confirm",
+      "group": "happy",
+      "title": "TNDS xe máy · Xác nhận thông tin + điều khoản",
+      "source": "PRD+Figma",
+      "prd_quote": "BH06 Xác nhận thông tin và điều khoản; Mặc định uncheck",
+      "figma_node": "1:14739",
+      "pattern": "InfoRow + Checkbox + CtaBar",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=confirm"
+      },
+      "chart_label": "Tóm tắt HĐ · chủ hợp đồng · xe (biển số, số khung, số máy, loại xe) · 2 điều khoản chưa tick → Thanh toán khoá",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-moto"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-moto-confirm-checked",
+      "group": "happy",
+      "title": "TNDS xe máy · đã đồng ý điều khoản",
+      "source": "PRD+Figma",
+      "prd_quote": "Không cho phép … nếu người dùng chưa check box",
+      "figma_node": "1:14740",
+      "pattern": "Checkbox + Button primary",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=confirm-checked"
+      },
+      "chart_label": "Tick đủ → Thanh toán mở · bấm → Face ID ngay (không màn xác nhận giao dịch)",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-checked"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-moto-confirm-error",
+      "group": "error",
+      "title": "TNDS xe máy · bấm Thanh toán khi chưa tick",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "4:36588",
+      "pattern": "Checkbox error",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=confirm-error"
+      },
+      "chart_label": "Chạm nút khoá → nhắc đồng ý điều khoản",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-error"
+      ]
+    },
+    {
+      "id": "ins-moto-terms",
+      "group": "happy",
+      "title": "TNDS xe máy · xem Quy tắc BH / Chính sách dữ liệu",
+      "source": "PRD",
+      "prd_quote": "Người dùng có thể xem Quy tắc bảo hiểm và Quyền dữ liệu dưới dạng html",
+      "figma_node": "",
+      "pattern": "Webview / InfoSheet",
+      "catalog": null,
+      "chart_label": "Bấm link điều khoản → trang html",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-terms-rules"
+      ]
+    },
+    {
+      "id": "ins-car-owner",
+      "group": "happy",
+      "title": "TNDS ô tô · Thông tin chủ xe",
+      "source": "PRD+Figma",
+      "prd_quote": "thông tin chủ xe tự điền từ eKYC ví VinPay, không từ hồ sơ VinClub",
+      "figma_node": "1:14874",
+      "pattern": "TextField + InsuranceStepper",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=owner"
+      },
+      "chart_label": "Ô tô: cùng 4 ô như xe máy (Figma 1:14874), tự điền eKYC, sửa được",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-owner"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-owner-error",
+      "group": "error",
+      "title": "TNDS ô tô · chủ xe lỗi nhập",
+      "source": "PRD",
+      "prd_quote": "nếu không nhập --> hiển thị cảnh báo \"Vui lòng không để trống\"; SĐT chỉ 10 số, có số \"0\" ở đầu",
+      "figma_node": "",
+      "pattern": "TextField error",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=owner-error"
+      },
+      "chart_label": "Trống ô bắt buộc → \"Thông tin bắt buộc\", focus ô đầu",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-owner-error"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-info",
+      "group": "happy",
+      "title": "TNDS ô tô · Thông tin bảo hiểm",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị thông tin ngắn gọn về quyền lợi sản phẩm bảo hiểm",
+      "figma_node": "1:14809",
+      "pattern": "SelectBox 2 nhà cung cấp + PickField + TextField + DatePicker",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=info"
+      },
+      "chart_label": "Nhà cung cấp · mục đích · trọng tải (khoá khi không yêu cầu) · số chỗ · hãng/dòng · biển số, số khung, số máy · 1 năm",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-default"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-info-filled",
+      "group": "happy",
+      "title": "TNDS ô tô · đã nhập, có phí",
+      "source": "PRD+Figma",
+      "prd_quote": "Hệ thống sẽ tự động cập nhật số tiền phí bảo hiểm phải thanh toán",
+      "figma_node": "1:14850",
+      "pattern": "TextField + PayTotal",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=info-filled"
+      },
+      "chart_label": "Nhập đủ → phí do đối tác tính · ngày hết hạn = hiệu lực + 1 năm",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-filled"
+      ]
+    },
+    {
+      "id": "ins-car-info-error",
+      "group": "error",
+      "title": "TNDS ô tô · thông tin xe lỗi",
+      "source": "Figma",
+      "prd_quote": "Không cho phép \"Mua ngay\" nếu các trường thông bắt buộc chưa có giá trị",
+      "figma_node": "1:14837",
+      "pattern": "TextField error",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=info-error"
+      },
+      "chart_label": "Trống ô bắt buộc → viền đỏ \"Thông tin bắt buộc\"",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-error"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-specs",
+      "group": "happy",
+      "title": "TNDS ô tô · Cách tìm số khung, số máy",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14734",
+      "pattern": "BottomSheet (SpecsGuideSheet)",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=specs"
+      },
+      "chart_label": "Ảnh cà vẹt + giải thích · Đóng",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-car-specs"
+      ]
+    },
+    {
+      "id": "ins-car-confirm",
+      "group": "happy",
+      "title": "TNDS ô tô · Xác nhận thông tin + điều khoản",
+      "source": "PRD+Figma",
+      "prd_quote": "BH06 Xác nhận thông tin và điều khoản; Mặc định uncheck",
+      "figma_node": "1:14878",
+      "pattern": "InfoRow + Checkbox + CtaBar",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=confirm"
+      },
+      "chart_label": "Tóm tắt HĐ · chủ hợp đồng · xe (biển số, số khung, số máy, mục đích, hãng, dòng, trọng tải, số chỗ) → Thanh toán khoá",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-car"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-confirm-checked",
+      "group": "happy",
+      "title": "TNDS ô tô · đã đồng ý điều khoản",
+      "source": "PRD+Figma",
+      "prd_quote": "Không cho phép … nếu người dùng chưa check box",
+      "figma_node": "1:14879",
+      "pattern": "Checkbox + Button primary",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=confirm-checked"
+      },
+      "chart_label": "Tick đủ → Thanh toán mở · bấm → Face ID ngay",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-car-checked"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-car-confirm-error",
+      "group": "error",
+      "title": "TNDS ô tô · bấm Thanh toán khi chưa tick",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "4:36588",
+      "pattern": "Checkbox error",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=confirm-error"
+      },
+      "chart_label": "Chạm nút khoá → nhắc đồng ý điều khoản",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-confirm-car-error"
+      ]
+    },
+    {
+      "id": "ins-car-terms",
+      "group": "happy",
+      "title": "TNDS ô tô · xem Quy tắc BH / Chính sách dữ liệu",
+      "source": "PRD",
+      "prd_quote": "Người dùng có thể xem Quy tắc bảo hiểm và Quyền dữ liệu dưới dạng html",
+      "figma_node": "",
+      "pattern": "Webview / InfoSheet",
+      "catalog": null,
+      "chart_label": "Bấm link điều khoản → trang html",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-terms-privacy"
+      ]
+    },
+    {
+      "id": "ins-car-purpose",
+      "group": "happy",
+      "title": "TNDS ô tô · chọn mục đích sử dụng",
+      "source": "PRD+Figma",
+      "prd_quote": "Mục đích sử dụng xe … List chọn",
+      "figma_node": "1:14809",
+      "pattern": "BottomSheet (OptionSheet)",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=purpose"
+      },
+      "chart_label": "Chọn mục đích → Trọng tải mở/khoá",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-purpose"
+      ]
+    },
+    {
+      "id": "ins-car-brand",
+      "group": "happy",
+      "title": "TNDS ô tô · chọn hãng xe",
+      "source": "PRD+Figma",
+      "prd_quote": "Hãng xe … List chọn",
+      "figma_node": "1:14935",
+      "pattern": "BottomSheet + search (BrandSheet)",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=brand"
+      },
+      "chart_label": "Chọn xong hãng → mở tiếp Dòng xe",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-brand"
+      ]
+    },
+    {
+      "id": "ins-car-brand-search",
+      "group": "happy",
+      "title": "TNDS ô tô · tìm hãng xe",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14935",
+      "pattern": "BrandSheet",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=brand-search"
+      },
+      "chart_label": "Gõ tìm → lọc danh sách",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-brand-search"
+      ]
+    },
+    {
+      "id": "ins-car-brand-empty",
+      "group": "error",
+      "title": "TNDS ô tô · không tìm thấy hãng",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14935",
+      "pattern": "BrandSheet empty",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=brand-empty"
+      },
+      "chart_label": "Không có kết quả → Không tìm thấy kết quả",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-brand-empty"
+      ]
+    },
+    {
+      "id": "ins-car-model",
+      "group": "happy",
+      "title": "TNDS ô tô · chọn dòng xe",
+      "source": "PRD+Figma",
+      "prd_quote": "Dòng xe … Hiển thị tương ứng với Hãng xe",
+      "figma_node": "1:14962",
+      "pattern": "BottomSheet + search (ModelSheet)",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=model"
+      },
+      "chart_label": "Dòng xe theo hãng đã chọn",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-model"
+      ]
+    },
+    {
+      "id": "ins-car-model-search",
+      "group": "happy",
+      "title": "TNDS ô tô · tìm dòng xe",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14962",
+      "pattern": "ModelSheet",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=model-search"
+      },
+      "chart_label": "Gõ tìm dòng xe",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-model-search"
+      ]
+    },
+    {
+      "id": "ins-car-model-empty",
+      "group": "error",
+      "title": "TNDS ô tô · không tìm thấy dòng xe",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:14962",
+      "pattern": "ModelSheet empty",
+      "catalog": {
+        "route": "/insurance/register?product=o_to&state=model-empty"
+      },
+      "chart_label": "Không có kết quả",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-model-empty"
+      ]
+    },
+    {
+      "id": "ins-car-address",
+      "group": "happy",
+      "title": "Chủ xe · chọn Tỉnh/Thành, Phường/Xã",
+      "source": "PRD",
+      "prd_quote": "Tỉnh/ Thành phố … List chọn; Phường/ Xã … Hiển thị tương ứng với Tỉnh/ Thành phố",
+      "figma_node": "",
+      "pattern": "SelectField + BottomSheet (cần mẫu chọn địa chỉ 2 cấp)",
+      "catalog": null,
+      "chart_label": "Chọn Tỉnh → Phường/Xã theo tỉnh",
+      "status": "dropped",
+      "engine_cases": [
+        "BH-tnds-province",
+        "BH-tnds-ward"
+      ],
+      "status_note": "D040: Figma ô tô dùng 1 ô Địa chỉ như xe máy; bỏ Tỉnh/Phường. State BH-tnds-province/ward giữ trong registry, gỡ khỏi chart.",
+      "by": "D040"
+    },
+    {
+      "id": "ins-quote-fail",
+      "group": "error",
+      "title": "Tính phí lỗi / báo giá hết hạn",
+      "source": "PRD",
+      "prd_quote": "FAC02: báo giá hết hạn thì quay về màn nhập thông tin để tạo lại",
+      "figma_node": "",
+      "pattern": "InformMessage / Toast",
+      "catalog": null,
+      "chart_label": "Báo giá hết hạn → về màn nhập, tính lại",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-quote-expired"
+      ]
+    },
+    {
+      "id": "ins-flag-off-midflow",
+      "group": "error",
+      "title": "Flag tắt giữa luồng mua",
+      "source": "PRD",
+      "prd_quote": "chặn ở lần gọi API kế tiếp, báo bảo trì, giữ nháp [Cần chốt]",
+      "figma_node": "",
+      "pattern": "Toast / Dialog",
+      "catalog": null,
+      "chart_label": "Gọi API kế tiếp → Tính năng đang bảo trì · giữ nháp",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-maintenance"
+      ]
+    },
+    {
+      "id": "ins-pay-confirm",
+      "group": "happy",
+      "title": "Thanh toán · trang hoá đơn (như VAS)",
+      "source": "PRD",
+      "prd_quote": "Nhấn Thanh toán ở màn xác nhận. Nguồn tiền chỉ là ví VinPay, ẩn bước chọn nguồn tiền [Cần chốt]",
+      "figma_node": "1:14746",
+      "pattern": "—",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=payment"
+      },
+      "chart_label": "Màn xác nhận giao dịch (trang hoá đơn kiểu VAS) đã bỏ",
+      "status": "dropped",
+      "engine_cases": [
+        "BH-tnds-moto-payment",
+        "BH-tnds-car-payment"
+      ],
+      "status_note": "D040: bỏ màn xác nhận giao dịch; Thanh toán ở Xác nhận thông tin đi thẳng Face ID. State BH-tnds-moto-payment/car-payment giữ trong registry, gỡ khỏi chart.",
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-faceid",
+      "group": "auth",
+      "title": "Thanh toán · Face ID",
+      "source": "PRD",
+      "prd_quote": "Xác thực theo US07 PRD mẹ",
+      "figma_node": "",
+      "pattern": "FaceIdHud (Core Wallet) nổi trên màn Xác nhận thông tin → Smart OTP",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=faceid"
+      },
+      "chart_label": "Bấm Thanh toán → Face ID trên Xác nhận thông tin → Smart OTP (sai 2 lần → PIN Smart OTP)",
+      "status": "built",
+      "engine_cases": [
+        "BC-faceid"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-faceid-retry",
+      "group": "auth",
+      "title": "Thanh toán · Face ID sai 1 lần",
+      "source": "PRD",
+      "prd_quote": "Xác thực theo US07 PRD mẹ (D031: sai 2 lần → PIN Smart OTP)",
+      "figma_node": "",
+      "pattern": "DLS Dialog trên Xác nhận thông tin",
+      "catalog": null,
+      "chart_label": "Sai 1 lần → Thử lại Face ID / Huỷ",
+      "status": "built",
+      "engine_cases": [
+        "BC-faceid-retry"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-pin",
+      "group": "auth",
+      "title": "Thanh toán · PIN Smart OTP",
+      "source": "PRD",
+      "prd_quote": "Sai mật khẩu ví / Soft OTP quá số lần → Tạm khóa xác thực theo quy tắc VinPay",
+      "figma_node": "",
+      "pattern": "DLS Dialog → PIN Smart OTP (AuthStepLayout)",
+      "catalog": null,
+      "chart_label": "Face ID sai 2 lần / chưa bật → nhập PIN Smart OTP",
+      "status": "built",
+      "engine_cases": [
+        "BC-faceid-failed",
+        "BC-pin"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-otp",
+      "group": "auth",
+      "title": "Thanh toán · mã Smart OTP",
+      "source": "PRD",
+      "prd_quote": "Xác thực theo US07 PRD mẹ",
+      "figma_node": "",
+      "pattern": "PaymentAuthentication (Core Wallet) → Kết quả",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=otp"
+      },
+      "chart_label": "Mã 6 số + đếm ngược · Xác nhận",
+      "status": "built",
+      "engine_cases": [
+        "BC-otp"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-activate",
+      "group": "auth",
+      "title": "Thanh toán · chưa kích hoạt Smart OTP",
+      "source": "PRD",
+      "prd_quote": "lần đầu chưa có mật khẩu ví hoặc Soft OTP kênh VinClub thì thiết lập rồi quay lại giao dịch",
+      "figma_node": "",
+      "pattern": "_auth-screens (kích hoạt Smart OTP)",
+      "catalog": null,
+      "chart_label": "Chưa kích hoạt → thiết lập → quay lại giao dịch, giữ hồ sơ",
+      "status": "built",
+      "engine_cases": [
+        "BC-activate"
+      ]
+    },
+    {
+      "id": "ins-pay-auth-locked",
+      "group": "auth",
+      "title": "Thanh toán · khoá xác thực",
+      "source": "PRD",
+      "prd_quote": "sai mật khẩu hoặc OTP quá số lần thì tạm khóa xác thực theo quy tắc VinPay",
+      "figma_node": "",
+      "pattern": "Notice / Dialog",
+      "catalog": null,
+      "chart_label": "Sai quá số lần → tạm khoá xác thực",
+      "status": "built",
+      "engine_cases": [
+        "BC-auth-locked"
+      ]
+    },
+    {
+      "id": "ins-pay-insufficient",
+      "group": "limit",
+      "title": "Thanh toán · số dư không đủ",
+      "source": "PRD",
+      "prd_quote": "VI: Số dư ví không đủ để thanh toán. Nạp thêm tiền để tiếp tục.",
+      "figma_node": "",
+      "pattern": "DLS Dialog \"Số dư ví không đủ\" · Nạp thêm / Thoát",
+      "catalog": null,
+      "chart_label": "Bấm Thanh toán khi thiếu số dư → dialog · Nạp thêm (nạp xong về Xác nhận thông tin)",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-insufficient"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-limit",
+      "group": "limit",
+      "title": "Thanh toán · vượt hạn mức ví",
+      "source": "PRD",
+      "prd_quote": "Báo lỗi theo hạn mức chung của ví (EXCEED_MONTHLY_LIMIT)",
+      "figma_node": "",
+      "pattern": "DLS Dialog hạn mức (D009)",
+      "catalog": null,
+      "chart_label": "Bấm Thanh toán khi vượt hạn mức → popup hạn mức còn lại · Đã hiểu",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-limit"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-pay-wallet-locked",
+      "group": "permission",
+      "title": "Thanh toán · ví khoá / xuống Lv4 giữa luồng",
+      "source": "PRD",
+      "prd_quote": "khóa thì S16; Lv4 thì xác thực lại rồi về màn thanh toán [Cần chốt]",
+      "figma_node": "",
+      "pattern": "Dialog S16 / eKYC PRD mẹ",
+      "catalog": null,
+      "chart_label": "Bấm Thanh toán khi ví khoá → popup S16",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-wallet-locked"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-result-success",
+      "group": "result",
+      "title": "Kết quả · thành công",
+      "source": "PRD+Figma",
+      "prd_quote": "thành công có nút Xem hợp đồng",
+      "figma_node": "2047:21975",
+      "pattern": "ReceiptResultScreen (_receipt-adapter)",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=result-success"
+      },
+      "chart_label": "Thành công · GCN đang phát hành · Xem hợp đồng / Về trang chủ",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-result-success",
+        "BH-tnds-car-result-success"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-result-processing",
+      "group": "result",
+      "title": "Kết quả · đang xử lý",
+      "source": "PRD+Figma",
+      "prd_quote": "đang xử lý thì chờ và cập nhật khi có kết quả",
+      "figma_node": "1:14748",
+      "pattern": "ReceiptResultScreen",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=result-processing"
+      },
+      "chart_label": "Đang xử lý · đã tiếp nhận, chờ xử lý · Xem hợp đồng / Về trang chủ",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-result-processing",
+        "BH-tnds-car-result-processing"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-result-failed",
+      "group": "result",
+      "title": "Kết quả · thất bại",
+      "source": "PRD+Figma",
+      "prd_quote": "thất bại có Thử lại, giữ hồ sơ",
+      "figma_node": "2049:17688",
+      "pattern": "ReceiptResultScreen",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=result-failed"
+      },
+      "chart_label": "Thất bại · Về trang chủ / Thử lại (giữ hồ sơ, về Xác nhận thông tin)",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-result-failed",
+        "BH-tnds-car-result-failed"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-detail-success",
+      "group": "result",
+      "title": "Chi tiết giao dịch · success",
+      "source": "Figma",
+      "prd_quote": "giao dịch ghi vào Lịch sử Home ví, loại Bảo hiểm, có mã HĐ",
+      "figma_node": "1:14785",
+      "pattern": "ReceiptDetailScreen",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=detail-success"
+      },
+      "chart_label": "Mã giao dịch › → chi tiết · Xem hợp đồng",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-detail-success",
+        "BH-tnds-car-detail-success"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-detail-processing",
+      "group": "result",
+      "title": "Chi tiết giao dịch · processing",
+      "source": "Figma",
+      "prd_quote": "giao dịch ghi vào Lịch sử Home ví, loại Bảo hiểm, có mã HĐ",
+      "figma_node": "1:14766",
+      "pattern": "ReceiptDetailScreen",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=detail-processing"
+      },
+      "chart_label": "Mã giao dịch › → chi tiết",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-detail-processing",
+        "BH-tnds-car-detail-processing"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-detail-failed",
+      "group": "result",
+      "title": "Chi tiết giao dịch · failed",
+      "source": "Figma",
+      "prd_quote": "giao dịch ghi vào Lịch sử Home ví, loại Bảo hiểm, có mã HĐ",
+      "figma_node": "1:14750",
+      "pattern": "ReceiptDetailScreen",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&state=detail-failed"
+      },
+      "chart_label": "Mã giao dịch › → chi tiết",
+      "status": "built",
+      "engine_cases": [
+        "BH-tnds-moto-detail-failed",
+        "BH-tnds-car-detail-failed"
+      ],
+      "by": "D040"
+    },
+    {
+      "id": "ins-history-row",
+      "group": "result",
+      "title": "Lịch sử Home ví · dòng Bảo hiểm",
+      "source": "PRD",
+      "prd_quote": "FAC03: giao dịch ghi vào Lịch sử Home ví, loại Bảo hiểm, có mã HĐ",
+      "figma_node": "",
+      "pattern": "registry/features/history",
+      "catalog": null,
+      "chart_label": "Lịch sử có loại Bảo hiểm + mã HĐ",
+      "status": "partial",
+      "engine_cases": [
+        "BH-history-row"
+      ],
+      "status_note": "Sổ ví ghi giao dịch loại Bảo hiểm + mã HĐ khi thanh toán thành công (tnds/payment.tsx writeLedger); dòng mẫu trong fixture Lịch sử thuộc owner history."
+    },
+    {
+      "id": "ins-contracts-list",
+      "group": "happy",
+      "title": "Hợp đồng · danh sách",
+      "source": "PRD+Figma",
+      "prd_quote": "Danh sách gồm HĐ cả hai kênh",
+      "figma_node": "1:14991",
+      "pattern": "ContractCard + Tab (insurance/page.tsx)",
+      "catalog": {
+        "chart": "hub-contracts",
+        "route": "/insurance?tab=contracts"
+      },
+      "chart_label": "Chờ thanh toán / Đang hoạt động / Hết hạn · bấm card",
+      "status": "built",
+      "engine_cases": [
+        "BH-contracts-default"
+      ]
+    },
+    {
+      "id": "ins-contracts-empty",
+      "group": "happy",
+      "title": "Hợp đồng · chưa có",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:36788",
+      "pattern": "FeedbackState",
+      "catalog": {
+        "route": "/insurance?state=contracts-empty"
+      },
+      "chart_label": "Chưa có HĐ → Khám phá ngay",
+      "status": "built",
+      "engine_cases": [
+        "BH-contracts-empty"
+      ]
+    },
+    {
+      "id": "ins-contracts-pull",
+      "group": "error",
+      "title": "Hợp đồng · chưa đồng bộ",
+      "source": "PRD",
+      "prd_quote": "Hiển thị theo backend tại thời điểm tải, kéo xuống để tải lại",
+      "figma_node": "",
+      "pattern": "Pull-to-refresh",
+      "catalog": null,
+      "chart_label": "Kéo xuống để tải lại",
+      "status": "built",
+      "engine_cases": [
+        "BH-contracts-refresh"
+      ]
+    },
+    {
+      "id": "ins-contract-pending",
+      "group": "happy",
+      "title": "Hợp đồng chờ thanh toán → hoàn tất",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:15015",
+      "pattern": "ContractCard → TndsFlow resume",
+      "catalog": {
+        "route": "/insurance/register?product=xe_may&resume=1"
+      },
+      "chart_label": "Bấm card / Hoàn tất hợp đồng → bước đã dừng",
+      "status": "built",
+      "engine_cases": [
+        "BH-draft-resume"
+      ]
+    },
+    {
+      "id": "ins-contract-swipe",
+      "group": "happy",
+      "title": "Hợp đồng · vuốt xoá nháp",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:15051",
+      "pattern": "ContractCard swipe",
+      "catalog": {
+        "route": "/insurance?state=contracts-swipe"
+      },
+      "chart_label": "Vuốt trái → Xoá",
+      "status": "built",
+      "engine_cases": [
+        "BH-contracts-swipe"
+      ]
+    },
+    {
+      "id": "ins-contract-delete-confirm",
+      "group": "happy",
+      "title": "Hợp đồng · xác nhận xoá",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:15056",
+      "pattern": "Dialog danger",
+      "catalog": {
+        "route": "/insurance?state=delete-confirm"
+      },
+      "chart_label": "Xoá hợp đồng chưa hoàn tất? Tiếp tục mua / Xoá",
+      "status": "built",
+      "engine_cases": [
+        "BH-delete-confirm"
+      ]
+    },
+    {
+      "id": "ins-contract-deleted",
+      "group": "happy",
+      "title": "Hợp đồng · đã xoá",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "1:15050",
+      "pattern": "ScreenToast",
+      "catalog": {
+        "route": "/insurance?state=deleted-toast"
+      },
+      "chart_label": "Toast Đã xoá hợp đồng",
+      "status": "built",
+      "engine_cases": [
+        "BH-deleted-toast"
+      ]
+    },
+    {
+      "id": "ins-contract-active",
+      "group": "happy",
+      "title": "Chi tiết HĐ · đang hoạt động",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị Chi tiết HĐ (BH08) theo US_3.5",
+      "figma_node": "1:15027",
+      "pattern": "ContractSummary + InfoRow + CtaBar",
+      "catalog": {
+        "route": "/insurance/contract/1234567894"
+      },
+      "chart_label": "Tóm tắt · chủ HĐ · xe · Xem giấy chứng nhận",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-moto-active"
+      ]
+    },
+    {
+      "id": "ins-contract-issuing",
+      "group": "happy",
+      "title": "Chi tiết HĐ · GCN chưa phát hành",
+      "source": "PRD+Figma",
+      "prd_quote": "GCN chưa phát hành thì hiển thị trạng thái chờ",
+      "figma_node": "1:15034",
+      "pattern": "InformMessage + ScreenToast",
+      "catalog": {
+        "route": "/insurance/contract/1234567894?state=certificate-issuing"
+      },
+      "chart_label": "Chưa có GCN → báo đang phát hành",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-issuing",
+        "BH-contract-certificate-issuing"
+      ]
+    },
+    {
+      "id": "ins-contract-expired",
+      "group": "happy",
+      "title": "Chi tiết HĐ · hết hạn → Tái tục",
+      "source": "PRD+Figma",
+      "prd_quote": "HĐ đủ điều kiện tái tục thì nhấn Tái tục, vào US03 / US04 với dữ liệu điền sẵn",
+      "figma_node": "1:15019",
+      "pattern": "ContractSummary + Button primary",
+      "catalog": {
+        "route": "/insurance/contract/1234567891"
+      },
+      "chart_label": "Chỉ HĐ Hết hạn có Tái tục → luồng mua điền sẵn",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-moto-expired",
+        "BH-contract-car-expired"
+      ]
+    },
+    {
+      "id": "ins-contract-benefits",
+      "group": "happy",
+      "title": "Chi tiết HĐ · quyền lợi bảo hiểm",
+      "source": "Figma",
+      "prd_quote": "",
+      "figma_node": "40021818:17875",
+      "pattern": "BottomSheet",
+      "catalog": {
+        "route": "/insurance/contract/1234567891?state=benefits"
+      },
+      "chart_label": "Xem quyền lợi → sheet NĐ 67",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-benefits"
+      ]
+    },
+    {
+      "id": "ins-certificate-view",
+      "group": "happy",
+      "title": "Giấy chứng nhận · xem",
+      "source": "PRD+Figma",
+      "prd_quote": "Xem GCN mở PDF trong app",
+      "figma_node": "1:15043",
+      "pattern": "Webview / PDF viewer",
+      "catalog": {
+        "route": "/insurance/contract/1234567894?state=certificate"
+      },
+      "chart_label": "Xem giấy chứng nhận → mở trong app",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-certificate"
+      ]
+    },
+    {
+      "id": "ins-certificate-download",
+      "group": "happy",
+      "title": "Giấy chứng nhận · tải về",
+      "source": "PRD",
+      "prd_quote": "Tải về lưu file vào máy (Q07)",
+      "figma_node": "",
+      "pattern": "(mới) hành động tải file",
+      "catalog": null,
+      "chart_label": "Tải về → lưu file",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-certificate-download"
+      ]
+    },
+    {
+      "id": "ins-certificate-error",
+      "group": "error",
+      "title": "Giấy chứng nhận · lỗi tải",
+      "source": "PRD+Figma",
+      "prd_quote": "VI: Không tải được giấy chứng nhận. Vui lòng thử lại.",
+      "figma_node": "1:15031",
+      "pattern": "Toast lỗi + Thử lại",
+      "catalog": {
+        "route": "/insurance/contract/1234567894?state=certificate-error"
+      },
+      "chart_label": "Mở/tải lỗi → báo lỗi + Thử lại",
+      "status": "built",
+      "engine_cases": [
+        "BH-contract-certificate-error"
+      ]
+    },
+    {
+      "id": "ins-push-open",
+      "group": "happy",
+      "title": "Push → mở đúng màn",
+      "source": "PRD+Figma",
+      "prd_quote": "Bấm push mở màn tương ứng; chưa đăng nhập thì đăng nhập xong mới mở",
+      "figma_node": "1:15060",
+      "pattern": "PushBanner (insurance/page.tsx)",
+      "catalog": {
+        "route": "/insurance?state=push"
+      },
+      "chart_label": "Push nhắc nháp / kết quả / tái tục → đúng màn",
+      "status": "built",
+      "engine_cases": [
+        "BH-push",
+        "BH-push-result",
+        "BH-push-renew"
+      ]
+    }
+  ],
+  "new_patterns": [
+    {
+      "name": "DatePicker (ngày hiệu lực)",
+      "why": "DLS chưa có; tnds-flow đang phủ input date hệ điều hành (dls-allow raw-input)",
+      "owner": "payment-core"
+    },
+    {
+      "name": "ContractCard (card bấm được + vuốt xoá)",
+      "why": "đang raw-button trong insurance/page.tsx; DLS chưa có Card pressable/swipe action",
+      "owner": "payment-core"
+    },
+    {
+      "name": "Xem/tải tài liệu PDF (GCN)",
+      "why": "PRD US06 cần mở PDF trong app + tải file; Figma chỉ có webview",
+      "owner": "payment-core"
+    },
+    {
+      "name": "Trang hoá đơn thanh toán dùng chung (tờ hoá đơn in ra + nguồn + usePayment)",
+      "why": "Dùng lại mẫu VAS cho Bảo hiểm được, nhưng đang nằm trong vas/_components (payment-sheet.tsx, bill-detail) — cần nhấc ra lớp dùng chung để Bảo hiểm không import chéo từ VAS; nhận dữ liệu dòng hoá đơn theo dịch vụ (sản phẩm, nhà cung cấp, thời hạn, biển số)",
+      "owner": "payment-core"
+    }
+  ],
+  "open_questions": [
+    {
+      "q": "Tên ví: Figma 'V-Smart Pay' (logo kết quả, nguồn, câu đồng ý chia sẻ dữ liệu) ↔ PRD 'VinPay'.",
+      "options": [
+        "A theo PRD: VinPay",
+        "B theo Figma: V-Smart Pay"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Banner trên Trang chủ Bảo hiểm: Figma có carousel ↔ PRD 'Banner … Sau MVP'.",
+      "options": [
+        "A theo PRD: bỏ banner ở MVP",
+        "B theo Figma: giữ banner"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Điểm vào: Figma card trên Home ví V-Smart Pay, bấm là vào ngay ↔ PRD US01 kiểm level ví (chưa ví / Lv0 / Lv2 / Lv4 / khoá / lỗi tải) trước khi mở BH01.",
+      "options": [
+        "A theo PRD: thêm bước kiểm Lv3 + các nhánh",
+        "B theo Figma: vào thẳng"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Thanh toán: Figma 'Flow payment cũ' (sheet xác nhận riêng, Face ID → kết quả) ↔ PRD US05 xác thực + kết quả dùng chung PRD mẹ (D031 Smart OTP).",
+      "options": [
+        "A theo PRD + D031: MoneyScreen/PayBill → Face ID → Smart OTP → Kết quả chung",
+        "B theo Figma: giữ sheet + Face ID thẳng kết quả"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Bảng field ô tô: PRD có Tỉnh/Thành + Phường/Xã + Địa chỉ ↔ Figma chỉ một ô Địa chỉ.",
+      "options": [
+        "A theo PRD: 3 trường, 2 list chọn phụ thuộc",
+        "B theo Figma: 1 ô Địa chỉ"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "PRD có field 'Bảo hiểm người ngồi trên xe' (không bắt buộc, list chọn) ↔ Figma không có.",
+      "options": [
+        "A theo PRD: thêm field",
+        "B theo Figma: bỏ"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Trọng tải: PRD 'mặc định Disable, chỉ enable khi Mục đích = Xe tải' ↔ Figma 'field nào bên cung cấp không yêu cầu thì disabled'.",
+      "options": [
+        "A theo PRD: theo Mục đích sử dụng",
+        "B theo Figma: theo nhà cung cấp"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Công ty bảo hiểm: PRD 'hiển thị mặc định 01 đối tác' ↔ Figma 2 thẻ nhà cung cấp để chọn.",
+      "options": [
+        "A theo PRD: 1 đối tác mặc định",
+        "B theo Figma: 2 thẻ chọn"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Số khung, Số máy: PRD không bắt buộc (trống → 'Không có' ở màn xem lại) ↔ Figma/prototype báo lỗi bắt buộc.",
+      "options": [
+        "A theo PRD: không bắt buộc",
+        "B theo Figma: bắt buộc"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Lỗi để trống: PRD 'Vui lòng không để trống' ↔ Figma 'Thông tin bắt buộc'.",
+      "options": [
+        "A theo PRD",
+        "B theo Figma"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Giấy chứng nhận: PRD xem PDF trong app + Tải về ↔ Figma chỉ webview, không có tải.",
+      "options": [
+        "A theo PRD: thêm Tải về",
+        "B theo Figma: chỉ xem"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Lỗi mở GCN: PRD 'Không tải được giấy chứng nhận. Vui lòng thử lại.' + Thử lại ↔ Figma toast 'Chưa tải được giấy chứng nhận bảo hiểm. Bạn có thể thử lại sau ít phút.'",
+      "options": [
+        "A theo PRD",
+        "B theo Figma"
+      ],
+      "answer": "A",
+      "by": "D035"
+    },
+    {
+      "q": "Vật chất xe ô tô: PRD mới 'Ngoài phạm vi — Dự án riêng' ↔ Figma yUGm59 + prototype đã dựng đủ, hub bán 3 sản phẩm.",
+      "options": [
+        "A theo PRD: không thuộc flow này, ẩn khỏi hub/hợp đồng/FAQ của TNDS",
+        "B theo Figma: giữ trong flow"
+      ],
+      "answer": "Không có Vật chất xe ô tô — phạm vi chỉ TNDS xe máy + ô tô (xem scope_note)",
+      "by": "chủ dự án 2026-11-19"
+    },
+    {
+      "q": "Thứ tự bước: PRD cũ điền thông tin + tick điều khoản → 'Mua ngay' → màn xem lại + chọn nguồn → 'Xác thực giao dịch' ↔ PRD mới BH06 'Xác nhận thông tin và điều khoản' rồi nhấn Thanh toán.",
+      "options": [
+        "A PRD mới: 1 màn Xác nhận + điều khoản, nút Thanh toán",
+        "B PRD cũ: 2 màn, Mua ngay / Xác thực giao dịch"
+      ],
+      "answer": "A",
+      "by": "D033"
+    },
+    {
+      "q": "Nguồn tiền: PRD cũ cho chọn nguồn ↔ PRD mới 'chỉ là ví VinPay, ẩn bước chọn nguồn tiền'.",
+      "options": [
+        "A PRD mới: chỉ ví",
+        "B PRD cũ: chọn nguồn"
+      ],
+      "answer": "A",
+      "by": "D033"
+    },
+    {
+      "q": "Thiếu số dư: PRD cũ chuyển thẳng luồng nạp tiền ↔ PRD mới báo lỗi + gợi ý Nạp tiền, nạp xong quay lại thanh toán.",
+      "options": [
+        "A PRD mới",
+        "B PRD cũ"
+      ],
+      "answer": "A",
+      "by": "D033"
+    },
+    {
+      "q": "Kết quả: PRD cũ nút 'Xem chứng nhận bảo hiểm' (html) / 'Trang chủ' / 'Thử lại → Xác thực giao dịch' ↔ PRD mới 'Xem hợp đồng'; thất bại 'Thử lại, giữ hồ sơ'.",
+      "options": [
+        "A PRD mới",
+        "B PRD cũ"
+      ],
+      "answer": "A",
+      "by": "D033"
+    },
+    {
+      "q": "PRD ẩn bước chọn nguồn (chỉ ví) nhưng D011 'nguồn tiền luôn SourceCards'. Màn thanh toán bảo hiểm: hiện SourceCards 1 thẻ ví hay ẩn hẳn khối nguồn?",
+      "options": [
+        "A ẩn khối nguồn (PRD)",
+        "B SourceCards 1 thẻ ví (D011)"
+      ],
+      "answer": "Dùng như VAS: trang hoá đơn có khối nguồn tiền (SourceCards) + Thanh toán",
+      "by": "chủ dự án 2026-11-19"
+    },
+    {
+      "q": "Vị trí điểm vào trên VinClub (Tiện ích hay Home ví, dạng card hay icon) — PRD Q06 còn mở.",
+      "options": [
+        "A card trên Home ví như Figma",
+        "B icon trong Tiện ích"
+      ],
+      "answer": "A card trên Home ví như Figma",
+      "by": "chủ dự án 2026-11-19",
+      "note": "Figma 2082:35904: card 'An tâm cùng bảo hiểm TNDS' ngay dưới thẻ ví, nút Khám phá ngay"
+    },
+    {
+      "q": "Flag insurance_service_enabled tắt: ẩn điểm vào hay vẫn hiện và báo 'Tính năng đang bảo trì' (PRD FAC05 [Cần chốt]).",
+      "options": [
+        "A hiện + báo bảo trì (đề xuất PRD)",
+        "B ẩn điểm vào"
+      ],
+      "answer": "B ẩn điểm vào",
+      "by": "mặc định, chờ PO",
+      "note": "Figma không vẽ trạng thái tắt tính năng"
+    },
+    {
+      "q": "Điều kiện hiện nút Tái tục: PRD 'giữ nguyên PRD gốc' (không có trong thư mục); Figma chỉ hiện ở Hết hạn.",
+      "options": [
+        "A chỉ khi Hết hạn",
+        "B cả khi sắp hết hạn (vd ≤ 30 ngày)"
+      ],
+      "answer": "A chỉ khi Hết hạn",
+      "by": "chủ dự án 2026-11-19",
+      "note": "Figma 1:15009 / 1:15019 / 1:15020: chỉ HĐ Hết hạn có Tái tục; Đang hoạt động không có"
+    },
+    {
+      "q": "Xe máy: loại xe (>50cc / ≤50cc / điện / 3 bánh) và thời hạn 1–3 năm chỉ có ở Figma; PRD gốc xe máy không có trong thư mục để đối chiếu.",
+      "options": [
+        "A giữ theo Figma tới khi có PRD gốc",
+        "B chờ PRD gốc rồi mới dựng"
+      ],
+      "answer": "A giữ theo Figma tới khi có PRD gốc",
+      "by": "chủ dự án 2026-11-19",
+      "note": "Dựng theo Figma, source Figma"
+    },
+    {
+      "q": "Mua cho người khác: Figma note 'user thay đổi các thông tin này'; PRD chỉ nói tự điền từ eKYC ví, không nói có được sửa.",
+      "options": [
+        "A cho sửa (Figma)",
+        "B khoá theo eKYC"
+      ],
+      "answer": "A cho sửa (Figma)",
+      "by": "chủ dự án 2026-11-19",
+      "note": "Figma 1:14735: banner 'Bạn có thể chỉnh sửa thông tin để mua bảo hiểm cho người/xe khác', các ô sửa được"
+    }
+  ]
+}

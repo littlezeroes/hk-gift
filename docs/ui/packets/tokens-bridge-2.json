@@ -1,0 +1,23 @@
+{
+ "id": "tokens-bridge-2",
+ "title": "tokens: dls-bridge.css → aliases of DLS tokens (30 used vars)",
+ "prompt": "Token packet tokens-bridge-2. app/dls-bridge.css is a legacy generated token file (from the old vsp-design-os, `npm run dls:bridge`) that runs in parallel to the DLS: 317 --vsp-* variables with hex/px literals, of which only these 30 are still used (by screens, or by another kept variable): --vsp-colors-foregroundPrimary, --vsp-colors-foregroundSecondary, --vsp-colors-foregroundTertiary, --vsp-colors-foregroundWhite, --vsp-colors-foregroundBlack, --vsp-colors-backgroundSurfacePrimary, --vsp-colors-backgroundSurfaceSubPrimary, --vsp-colors-backgroundSurfaceSecondary, --vsp-colors-backgroundContextualWhite, --vsp-colors-backgroundContextualBlack, --vsp-colors-borderPrimary, --vsp-colors-foregroundCaret, --vsp-space-s4, --vsp-space-s8, --vsp-space-s12, --vsp-space-s16, --vsp-space-s24, --vsp-radius-full, --vsp-text-titleXl-fontWeight, --vsp-text-titleXl-fontSize, --vsp-text-titleXl-lineHeight, --vsp-text-titleXl-letterSpacing, --vsp-text-titleL-fontSize, --vsp-text-titleL-lineHeight, --vsp-text-titleM-fontSize, --vsp-text-titleM-lineHeight, --vsp-text-titleM-letterSpacing, --vsp-text-titleXs-fontSize, --vsp-text-bodyS-fontSize, --vsp-text-bodyS-lineHeight.\nRewrite app/dls-bridge.css by hand (it is no longer generated):\n- Delete every --vsp-* variable not in the list above (grep app/ apps/ registry/ packages/ to double-check before deleting).\n- Each kept variable becomes an alias of the DLS token with the same MEANING: var(--vp-color-…), var(--vp-…spacing/radius/typography…). Keep the light/dark/brand blocks only where a kept variable needs them.\n- Keep the @font-face rules.\n- Replace the \"GENERATED … Do not edit\" header with: \"Legacy aliases of DLS tokens for older screens. Do not add variables; new code uses --vp-* directly.\"\n- Remove the dls:bridge npm script and handoff/scripts/dls-bridge.mjs if present in this repo.\nRules for choosing a token (docs/dls/ARCHITECTURE.md, packages/tokens/source/*.tokens.json, generated CSS variables --vp-*):\n- Choose by MEANING, never by matching the number/hex: what is this value for (page background, card surface, primary text, secondary text, border, brand accent, success/error state, spacing between siblings, card radius, title text style…)? Pick the Semantic token whose name and description say that role. Components use Semantic tokens or their own Exception tokens; never Primitive/palette tokens in screens.\n- Typography: replace font-size/line-height/weight literals with the DLS text-style token for that role (title, body, caption…).\n- Spacing and radius: DLS spacing/radius tokens; even values only (2px rule).\n- Colours inside brand themes (default / GSM data-brand) must stay correct for both brands.\n- If no Semantic token fits the meaning, do NOT invent one and do NOT pick a near number: leave the literal and add a line \"file:line value — role — why no token fits\" to docs/ui/token-questions/<packet id>.md.\n- Priority (user 25/11): correct token over pixel identity; a small shift from using the right token is accepted. Layout must not break (same structure, order, content).\n- Effects (glass, shader, gradients used as illustration) are outside the token standard: leave them.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check at the end.\nThe typography publish check now accepts a --vsp-text-* variable whose value is var(--vp-…) (alias); it still checks literal values.\nIMPORTANT: dls-bridge.css also overrides app-wide variables (block \":root, .dark, [data-brand], [data-theme]\" around line 1115: --background, --foreground, --primary, --card, --muted… with !important) using --vsp-* variables. Those overrides affect every screen. Point each of them DIRECTLY at the DLS Semantic token with the same meaning (e.g. --background: var(--vp-color-background-…)), keeping !important and the selectors, then delete the --vsp-* intermediates nothing else needs. Before deleting any --vsp-* variable, grep the whole repo AND dls-bridge.css itself. Layout must not break: the gate screenshots every route.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/dls-bridge.css"
+ ],
+ "minDrop": 200,
+ "allowedPaths": [
+  "app/dls-bridge.css",
+  "package.json",
+  "handoff/",
+  "docs/ui/",
+  "packages/design-system/generated/",
+  "packages/design-system/decisions.json"
+ ],
+ "affectedFiles": [
+  "app/dls-bridge.css"
+ ]
+}

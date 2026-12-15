@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-vas-components-payment-sheet-tsx-1",
+ "title": "DLS final: app/(core)/(vsp)/vas/_components/payment-sheet.tsx part 1",
+ "prompt": "DLS packet final-app-core-vsp-vas-components-payment-sheet-tsx-1. In `app/(core)/(vsp)/vas/_components/payment-sheet.tsx` replace EVERY literal on these lines (3 uses) with DLS tokens:\n- 116 [spacing]: `return <div data-vas-checkout data-payment-confirm data-fee={fee} className=\"absolute inset-0 z-[70] bg-background\">`\n- 165 [radius]: `<div role=\"button\" tabIndex={0} aria-haspopup=\"dialog\" aria-label={`Số tiền ${money(amount)}, xem chi tiết`} className=\"min-w-0 cursor-pointer rounded-8\" onClic`\n- 212 [spacing]: `<div data-payment-otp className=\"absolute inset-0 z-[70] [&>[data-payment-auth]]:h-full!\">`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-vas-components-payment-sheet-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/vas/_components/payment-sheet.tsx"
+ ],
+ "uses": 3,
+ "minDrop": 3,
+ "allowedPaths": [
+  "app/(core)/(vsp)/vas/_components/payment-sheet.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/vas/_components/payment-sheet.tsx"
+ ]
+}

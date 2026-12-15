@@ -1,0 +1,655 @@
+{
+ "draft": "draft-scanqr",
+ "at": "2026-11-13T15:01:04.497Z",
+ "errors": [],
+ "warns": [
+  "Flow \"Chuyển tiền QR · QR ko quy định số tiền\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Chuyển tiền QR · QR có quy định số tiền\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Chuyển tiền QR VNPay · Type 1\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Chuyển tiền QR VNPay · Type 4\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"VietQR Pay\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Mã nhận tiền\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Mã thanh toán\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)"
+ ],
+ "render": [
+  {
+   "id": "dg-r19-qr-open",
+   "title": "1. Chuyển tiền QR · QR ko quy định số tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-qr-fixed",
+   "title": "2. Chuyển tiền QR · QR có quy định số tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vnpay-1",
+   "title": "3. Chuyển tiền QR VNPay · Type 1",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vnpay-4",
+   "title": "4. Chuyển tiền QR VNPay · Type 4",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vietqr",
+   "title": "5. VietQR Pay",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-receive-code",
+   "title": "6. Mã nhận tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-payment-code",
+   "title": "7. Mã thanh toán",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-scanerr",
+   "title": "▢ Module · Lỗi quét QR",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-qsource",
+   "title": "▢ Module · Nguồn thanh toán",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-note",
+   "title": "▢ Module · Ghi chú",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-rcshare",
+   "title": "▢ Module · Lưu / Chia sẻ mã nhận tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-topup",
+   "title": "▢ Module · Nạp tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-lim-open",
+   "title": "▢ Module · Lỗi hạn mức · QR không số tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-lim-fixed",
+   "title": "▢ Module · Lỗi hạn mức · QR có số tiền",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-lim-vn",
+   "title": "▢ Module · Lỗi hạn mức · VNPay",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-lim-vq",
+   "title": "▢ Module · Lỗi hạn mức · VietQR",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-res-p2p",
+   "title": "▢ Module · Kết quả giao dịch",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-res-vnpay",
+   "title": "▢ Module · Kết quả giao dịch",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-res-vietqr",
+   "title": "▢ Module · Kết quả giao dịch",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-res-global",
+   "title": "▢ Module · Kết quả giao dịch",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-auth",
+   "title": "▢ Module · Xác thực Smart OTP",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-biofail",
+   "title": "▢ Module · Sinh trắc thất bại",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pin",
+   "title": "▢ Module · Nhập mã PIN",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  }
+ ],
+ "questions": [
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vietqr-countries",
+   "title": "Quét QR · VietQR global: Quốc gia hỗ trợ",
+   "figma": "40026276:80339",
+   "ask": "State \"Quét QR · VietQR global: Quốc gia hỗ trợ\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-fixed-bank",
+   "title": "Nhập số tiền / Thanh toán · QR có số tiền: người nhận ngân hàng",
+   "figma": "40030343:292725",
+   "ask": "State \"Nhập số tiền / Thanh toán · QR có số tiền: người nhận ngân hàng\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-fixed-fee",
+   "title": "Nhập số tiền / Thanh toán · QR có số tiền: có phí",
+   "figma": "40032883:146827",
+   "ask": "State \"Nhập số tiền / Thanh toán · QR có số tiền: có phí\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vn4-open",
+   "title": "Nhập số tiền / Thanh toán · VNPAY Type 4: biến thể nhập số tiền",
+   "figma": "",
+   "ask": "State \"Nhập số tiền / Thanh toán · VNPAY Type 4: biến thể nhập số tiền\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-fee",
+   "title": "Nhập số tiền / Thanh toán · VietQR: có phí (phí thu hộ đối tác)",
+   "figma": "40050945:112186",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR: có phí (phí thu hộ đối tác)\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-fee-sheet",
+   "title": "Nhập số tiền / Thanh toán · VietQR: sheet chi tiết phí",
+   "figma": "40050945:146877",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR: sheet chi tiết phí\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-compact",
+   "title": "Nhập số tiền / Thanh toán · VietQR Pay global: biến thể 2",
+   "figma": "40052173:138476",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR Pay global: biến thể 2\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-fixed-fee",
+   "title": "Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, có phí",
+   "figma": "40025674:52206",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, có phí\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-fixed-free",
+   "title": "Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, miễn phí",
+   "figma": "40025687:77438",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, miễn phí\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-fixed-min",
+   "title": "Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK dưới tối thiểu",
+   "figma": "40026086:69418",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK dưới tối thiểu\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-fixed-max",
+   "title": "Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK vượt tối đa",
+   "figma": "40026086:69724",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK vượt tối đa\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-vq-global-fixed-insufficient",
+   "title": "Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, không đủ số dư",
+   "figma": "40026668:38890",
+   "ask": "State \"Nhập số tiền / Thanh toán · VietQR global: QR có số tiền LAK, không đủ số dư\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-src-expanded",
+   "title": "Nhập số tiền / Thanh toán · Sheet mở rộng Earn/Pay Later, thiếu số dư",
+   "figma": "40028124:19348",
+   "ask": "State \"Nhập số tiền / Thanh toán · Sheet mở rộng Earn/Pay Later, thiếu số dư\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-note-empty",
+   "title": "Nhập số tiền / Thanh toán · Nội dung trống",
+   "figma": "40033469:87356",
+   "ask": "State \"Nhập số tiền / Thanh toán · Nội dung trống\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "QD-note-default-fixed",
+   "title": "Nhập số tiền / Thanh toán · QR có số tiền chưa có nội dung: default",
+   "figma": "40030411:298768",
+   "ask": "State \"Nhập số tiền / Thanh toán · QR có số tiền chưa có nội dung: default\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "Face ID trên màn số tiền QR (dùng draft-shared:auth-fido, chỉ thiếu node Figma của QR)",
+   "figma": "40030343:288567 + 40026645:231206",
+   "ask": "Figma có \"Face ID trên màn số tiền QR (dùng draft-shared:auth-fido, chỉ thiếu node Figma của QR)\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "Chụp ảnh khuôn mặt \"Vui lòng giữ trong giây lát\": state draft-shared:auth-face-scanning có UI nhưng chưa gắn node",
+   "figma": "40026645:219689",
+   "ask": "Figma có \"Chụp ảnh khuôn mặt \"Vui lòng giữ trong giây lát\": state draft-shared:auth-face-scanning có UI nhưng chưa gắn node\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "Sheet Nguồn thanh toán khi có ngân hàng liên kết (Vietinbank chọn sẵn, V-Smart Nạp thêm): draft-shared:amount-source-sheet chưa gắn node",
+   "figma": "40028124:19345",
+   "ask": "Figma có \"Sheet Nguồn thanh toán khi có ngân hàng liên kết (Vietinbank chọn sẵn, V-Smart Nạp thêm): draft-shared:amount-source-sheet chưa gắn node\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "VNPAY Type 1 QR không số tiền: skeleton phí, đã nhập KHÔNG phí, đã nhập CÓ phí (chỉ có vn1-open-empty)",
+   "figma": "Type 1 hàng trên (4 frame \"Thanh toán\")",
+   "ask": "Figma có \"VNPAY Type 1 QR không số tiền: skeleton phí, đã nhập KHÔNG phí, đã nhập CÓ phí (chỉ có vn1-open-empty)\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "Edge case VNPAY (min, max) dùng màn \"Thanh toán\" merchant; catalog đang dùng fixed-min/fixed-max của P2P",
+   "figma": "Type 1 / Type 4 edge case",
+   "ask": "Figma có \"Edge case VNPAY (min, max) dùng màn \"Thanh toán\" merchant; catalog đang dùng fixed-min/fixed-max của P2P\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "figma-co-chua-dung",
+   "title": "Mã QR không hợp lệ: Figma có 2 bản (Permission & Error và Lỗi QR) cùng nội dung, đã có scan-invalid",
+   "figma": "40026645:219887 (= 40035377:110038)",
+   "ask": "Figma có \"Mã QR không hợp lệ: Figma có 2 bản (Permission & Error và Lỗi QR) cùng nội dung, đã có scan-invalid\" nhưng chưa dựng state. Dựng thêm hay bỏ?"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q1",
+   "ask": "PRD chỉ nói một phần: PRD chuẩn hoá dialog lỗi máy quét bằng một nút \"Đã hiểu\" cho cả \"QR chưa được hỗ trợ\" (QR khác chuẩn VietQR, vd VNPayQR) và \"Không quét được mã QR\" (lỗi hệ thống). Không có lỗi nào dùng \"Thử lại\". PRD không nói bấm xong thì làm gì; chỉ nói luồng dừng. Câu chữ cũng khác code: tiêu đề \"QR chưa được hỗ trợ\" / nội dung \"Rất tiếc, hệ thống hiện chưa thể xử lý mã QR này.\" và \"Không quét được mã QR\" / \"Dịch vụ tạm thời gián đoạn. Vui lòng thử lại sau.\".",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q2",
+   "ask": "PRD chỉ nói một phần: PRD Quét QR không mô tả màn thiếu số dư cho QR không số tiền; chỉ nói sau khi parse thì \"tiếp tục thực hiện bước chuyển tiền như BRD Chuyển tiền\". Câu chữ thiếu số dư duy nhất có trong nhóm PRD QR là popup của Mã thanh toán (CPQR), ghi là \"như hiện hữu\": tiêu đề \"Số dư ví không đủ\", nội dung \"Vui lòng nạp thêm để tiếp tục\", nút \"Nạp thêm\" / \"Thoát\". Không đủ để chọn giữa 3 phương án; PD chốt.",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q3",
+   "ask": "PRD không nói: PRD không quy định kiểu hiển thị lỗi hạn mức (chữ đỏ hay khung đỏ). Soft OTP chỉ nói lỗi hạn mức hiển thị \"như hiện trạng\" và không đi tiếp vào xác thực.",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q4",
+   "ask": "PRD chỉ nói một phần: Theo PRD Soft OTP, giao dịch phải xác thực khuôn mặt (loại C) đi theo thứ tự Smart OTP trước, Face matching sau. Như vậy vẫn phải có Smart OTP, nhưng nó đứng trước bước chụp khuôn mặt chứ không đứng sau. Figma (>10tr chỉ có khuôn mặt) và phương án 1 đều chưa đúng thứ tự này. Face ID ở nhánh ≤10tr là sinh trắc học thiết bị dùng để mở Smart OTP thay cho nhập PIN, không phải một bước riêng. PRD không ghi ngưỡng 10.000.000đ; loại giao dịch C/D theo TT77 và cấu hình Admin Portal.",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q5",
+   "ask": "PRD không nói: PRD Quét QR không mô tả nút back ở màn số tiền. Chỉ PRD V-Smart QR (merchant) nói user được chủ động huỷ ở màn xác nhận trước khi xác thực; khi đó giao dịch chuyển sang Cancelled.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q6",
+   "ask": "PRD không nói: PRD không quy định nhãn CTA ở màn số tiền P2P QR. PRD V-Smart QR (merchant) dùng động từ \"Thanh toán\" (\"User nhấn Thanh toán\"); P2P không nói.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-open-amount-q7",
+   "ask": "PRD không nói: PRD Quét QR không mô tả nút ở màn Kết quả P2P QR.",
+   "source": ""
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-fixed-amount-q1",
+   "ask": "PRD chỉ nói một phần: PRD chỉ nói QR động thì user không đổi được số tiền, nội dung mà chỉ có thể tiếp tục chuyển tiền. Khi vi phạm hạn mức thì báo lỗi hạn mức \"như hiện trạng\" và không vào bước xác thực. PRD không định nghĩa lối ra (Quét mã khác / dialog); PD chốt.",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-fixed-amount-q2",
+   "ask": "PRD không nói: PRD không có nguồn tiền \"Quét QR\". Liên quan: PRD V-Smart QR (merchant) chỉ cho nguồn là ví; Mã thanh toán chỉ có ví, ngân hàng liên kết hiện \"Sắp ra mắt\" (disabled). Không có PRD nào mô tả nguồn \"QR ngân hàng khác\".",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-fixed-amount-q3",
+   "ask": "PRD không nói: PRD không mô tả điểm quay về sau Nạp thêm. Biên bản review (part 2) chỉ nói khi ví hết tiền \"nên gợi ý user topup\".",
+   "source": "VSP_PRD 8/10_04_2025 - [PRD review] Tối ưu chuyển tiền qua QR - Liên kết và thanh toán nhanh (part 2).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-qr-fixed-amount-q4",
+   "ask": "PRD không nói: PRD Quét QR không nói về phí hay số dư khả dụng cho P2P QR. PRD V-Smart QR (merchant) ghi không thu phí khi nguồn là ví. Nhiều khả năng đây là số mẫu, nhưng PRD không xác nhận.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type1-q1",
+   "ask": "PRD chỉ nói một phần: Không có PRD riêng cho VNPAY Type 1/4. PRD V-Smart QR tại Merchant (ghi \"Reference From Thanh toán VNPAY-QR\") kiểm \"QR chưa được thanh toán\" ở BE ngay khi quét, trước khi hiện màn xác nhận. Lỗi: \"Mã QR đã được thanh toán\" / \"Mã QR này đã được thanh toán thành công trước đó. Bạn vui lòng kiểm tra lại nhé.\". Nếu mã không còn hiệu lực thì không cho đi tiếp và yêu cầu làm lại từ đầu.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type1-q2",
+   "ask": "PRD chỉ nói một phần: PRD xếp lỗi \"chưa hỗ trợ\" vào bước quét. PRD 9: QR khác chuẩn VietQR → \"QR chưa được hỗ trợ\" + \"Đã hiểu\". PRD V-Smart QR: \"Mã QR không được hỗ trợ\" / \"Hệ thống hiện không hỗ trợ xử lý mã QR này.\" cho QR ngoài danh sách hoặc sai cấu trúc. PRD Gọi QR: danh sách chuẩn hỗ trợ lấy từ remote config, QR thuộc chuẩn chưa bật xử lý như không hỗ trợ. PRD không nói Đã hiểu đưa về đâu.",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type1-q3",
+   "ask": "PRD chỉ nói một phần: PRD Soft OTP chuyển mọi giao dịch thanh toán (kể cả QR) từ FIDO sang Smart OTP. Giao dịch loại C phải Smart OTP rồi mới Face matching. Phương thức xác thực do hệ thống quyết theo loại giao dịch và cấu hình Admin, không theo flow. Vì vậy VNPAY có thể cần khuôn mặt nếu giao dịch thuộc loại C. PRD không có ngưỡng 10tr, nên không chọn được phương án nào trong 2.",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type1-q5",
+   "ask": "PRD chỉ nói một phần: PRD V-Smart QR (merchant) có cả 2 trường hợp, nên nên giữ state. Nhưng hình thức khác bản P2P: CC08 tài khoản không đủ điều kiện → không cho khởi tạo và báo lỗi; CC14 thiếu số dư lúc xử lý → giao dịch Failed, hiện lý do không đủ số dư. Nguồn tiền chỉ là ví. PRD không có UI cụ thể; PD vẽ.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type4-q1",
+   "ask": "PRD chỉ nói một phần: PRD V-Smart QR (merchant, dẫn chiếu VNPAY-QR) có lỗi QR hết hạn lúc quét (\"Mã QR đã hết hạn\" / \"Mã QR này không còn hiệu lực. Vui lòng thử lại với mã mới\") và hết hạn trong lúc xác thực (CC13 → Expired). Vì vậy nên giữ trạng thái hết hạn. Transaction QR của merchant luôn gắn đơn hàng và số tiền; PRD không có QR merchant không số tiền, nên vn4-open không có nguồn. Không có PRD riêng cho Type 4.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vnpay-type4-q2",
+   "ask": "PRD chỉ nói một phần: PRD V-Smart QR AC4 bắt buộc màn xác nhận có: số tiền, logo, tên Sub Merchant, Dịch vụ, Phí giao dịch, Thời gian hiệu lực giao dịch (HH:MM DD/MM/YYYY), Nguồn tiền (chỉ ví). Logic xử lý có thêm Nội dung giao dịch và Thời hạn thanh toán. PRD này nghiêng về giữ bảng chi tiết, nhưng nó là của V-Smart QR, không phải VNPAY Type 4.",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vietqr-q1",
+   "ask": "PRD chỉ nói một phần: PRD Soft OTP áp một luật cho cả Chuyển tiền lẫn Thanh toán QR: Smart OTP (mở bằng sinh trắc thiết bị hoặc PIN), giao dịch loại C thêm Face matching sau Smart OTP. Như vậy VietQR theo cùng luật với Chuyển tiền QR. PRD không ghi ngưỡng 10tr, và thứ tự là Smart OTP trước, khuôn mặt sau.",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vietqr-q2",
+   "ask": "PRD chỉ nói một phần: PRD 9 gọi quét VietQR là luồng chuyển tiền. Tag 62 khớp format VSP → chuyển tiền P2P; tag 38 → chuyển tiền Interbank, \"điều hướng tới trang chuyển tiền\". Thanh toán merchant thuộc luồng V-Smart QR / Thanh toán. Hợp với phương án 2 (cá nhân = Chuyển tiền, merchant = Thanh toán).",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vietqr-q3",
+   "ask": "PRD không nói: Không PRD nào được giao mô tả phí VietQR (phí VinPay / phí thu hộ đối tác). PRD CTT x MP VietQR là chuyện cổng Tapio tạo QR cho app ngân hàng quét, không liên quan.",
+   "source": ""
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vietqr-q4",
+   "ask": "PRD chỉ nói một phần: PRD Gọi QR yêu cầu giao dịch QR không vượt hạn mức giao dịch/ngày/tháng của dịch vụ chuyển tiền tương ứng (P2P/IBFT). PRD Soft OTP: vượt hạn mức ngày/tháng thì báo lỗi như hiện trạng, không vào xác thực. Vì vậy nên giữ vq-day/vq-month và dùng UI hạn mức chung. Ineligible: PRD Gọi QR yêu cầu user đủ điều kiện (eKYC, liên kết bank) mới đi tiếp.",
+   "source": "VSP_PRD 8/PRD - Gọi QR thanh toán từ đối tác sang VSP.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-vietqr-q5",
+   "ask": "PRD không nói: PRD không mô tả màn kết quả VietQR nội địa hay global; cũng không có PRD VietQR global.",
+   "source": ""
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-receive-code-q1",
+   "ask": "PRD chỉ nói một phần: PRD Mã thanh toán (CPQR) trỏ Design/Mockup tới file \"[Handoff] QR\" UwNzXVv53AakojmRl1TUzS node 4002-14256. Code đang ghi file key 0NxSeYksapHlLBxrr69ZgU 4002:14266, khác key. PRD Quét QR/Nhận tiền trỏ file \"[MVP] V-Smart Pay v1.0\" qTHCp43QxoB26wrCowyjSt node 40003664-4167. PRD xác nhận Handoff QR là nguồn của Mã thanh toán, nhưng cần đối lại file key.",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-chua-ro",
+   "id": "draft-scanqr-receive-code-q3",
+   "ask": "PRD chỉ nói một phần: Mã nhận tiền: PRD không nói. Mã thanh toán: PRD CPQR ghi Back = \"Nút điều hướng về màn trước\", entry point là Home hoặc nút QR ở bottom bar, hoặc deeplink. Ba tab Thanh toán / Quét QR / Nhận tiền là tab bar cùng cụm. Như vậy back về màn đã mở cụm QR (Home), không về tab khác; điều này PRD không nói thẳng.",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi QR sai chuẩn EMVCo/VietQR (thiếu tag00/53/58/63, CRC sai) thì báo \"Mã QR không hợp lệ hoặc không được hỗ trợ\" và dừng luồng.",
+   "ask": "PRD có luật \"Khi QR sai chuẩn EMVCo/VietQR (thiếu tag00/53/58/63, CRC sai) thì báo \"Mã QR không hợp lệ hoặc không được hỗ trợ\" và dừng luồng.\" — màn đang làm khác: code dùng \"Mã QR không hợp lệ\" + nút Thử lại. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi QR khác chuẩn VietQR thì hiện dialog \"QR chưa được hỗ trợ\" / \"Rất tiếc, hệ thống hiện chưa thể xử lý mã QR này.\" với một nút \"Đã hiểu\".",
+   "ask": "PRD có luật \"Khi QR khác chuẩn VietQR thì hiện dialog \"QR chưa được hỗ trợ\" / \"Rất tiếc, hệ thống hiện chưa thể xử lý mã QR này.\" với một nút \"Đã hiểu\".\" — màn đang làm khác: code ghi \"Mã QR chưa được hỗ trợ\" / \"VinPay hiện chưa hỗ trợ loại mã này…\". Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi lỗi hệ thống lúc quét thì hiện \"Không quét được mã QR\" / \"Dịch vụ tạm thời gián đoạn. Vui lòng thử lại sau.\" với nút \"Đã hiểu\" (không phải Thử lại).",
+   "ask": "PRD có luật \"Khi lỗi hệ thống lúc quét thì hiện \"Không quét được mã QR\" / \"Dịch vụ tạm thời gián đoạn. Vui lòng thử lại sau.\" với nút \"Đã hiểu\" (không phải Thử lại).\" — màn đang làm khác (code: Thử lại). Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi chưa cấp quyền camera thì hiện \"Cho phép truy cập máy ảnh để quét QR\" với [Mở cài đặt] / [Đóng]; bấm Đóng thì màn quét đen, không có camera, user phải thoát ra vào lại; quay lại từ Cài đặt thì app kiểm lại quyền.",
+   "ask": "PRD có luật \"Khi chưa cấp quyền camera thì hiện \"Cho phép truy cập máy ảnh để quét QR\" với [Mở cài đặt] / [Đóng]; bấm Đóng thì màn quét đen, không có camera, user phải thoát ra vào lại; quay lại từ Cài đặt thì app kiểm lại quyền.\" — màn đang làm khác: code permission dùng nút \"Tiếp tục\". Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi chọn [Tải ảnh QR] mà ảnh có nhiều QR thì chọn QR ở giữa hoặc lớn nhất; user huỷ chọn ảnh thì giữ nguyên màn Scan.",
+   "ask": "PRD có luật \"Khi chọn [Tải ảnh QR] mà ảnh có nhiều QR thì chọn QR ở giữa hoặc lớn nhất; user huỷ chọn ảnh thì giữ nguyên màn Scan.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi chuyển P2P làm số dư ví người nhận vượt hạn mức ví (300tr) thì giao dịch không thực hiện, người gửi thấy \"Người nhận đang có số dư ví vượt quá hạn mức cho phép\".",
+   "ask": "PRD có luật \"Khi chuyển P2P làm số dư ví người nhận vượt hạn mức ví (300tr) thì giao dịch không thực hiện, người gửi thấy \"Người nhận đang có số dư ví vượt quá hạn mức cho phép\".\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi giao dịch cần Face matching (loại C) thì đi Smart OTP trước, khuôn mặt sau; Face ID/vân tay chỉ là cách mở Smart OTP thay PIN.",
+   "ask": "PRD có luật \"Khi giao dịch cần Face matching (loại C) thì đi Smart OTP trước, khuôn mặt sau; Face ID/vân tay chỉ là cách mở Smart OTP thay PIN.\" — màn đang làm khác: Figma >10tr chỉ có khuôn mặt, không Smart OTP; code bỏ cả hai. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi xác thực sinh trắc thiết bị thất bại thì cho thử lại 1 lần, sau đó chuyển sang nhập PIN Smart OTP; PIN sai thì hiện \"Mã PIN không chính xác. Bạn còn {x} lần thử.\".",
+   "ask": "PRD có luật \"Khi xác thực sinh trắc thiết bị thất bại thì cho thử lại 1 lần, sau đó chuyển sang nhập PIN Smart OTP; PIN sai thì hiện \"Mã PIN không chính xác. Bạn còn {x} lần thử.\".\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi user thoát app sau Smart OTP nhưng chưa làm Face matching thì giao dịch ghi nhận Pending.",
+   "ask": "PRD có luật \"Khi user thoát app sau Smart OTP nhưng chưa làm Face matching thì giao dịch ghi nhận Pending.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi sau X giây không có phản hồi hệ thống ở bước xác thực thì hiện toast \"Đã có lỗi xảy ra. Vui lòng thử lại.\".",
+   "ask": "PRD có luật \"Khi sau X giây không có phản hồi hệ thống ở bước xác thực thì hiện toast \"Đã có lỗi xảy ra. Vui lòng thử lại.\".\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 7/PRD - Xác thực giao dịch bằng Soft OTP.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi quét QR merchant thì BE kiểm hết hạn / đã thanh toán / đã huỷ / merchant khoá / đang có giao dịch khác ngay lúc quét; lỗi thì không cho đi tiếp. Câu chữ chuẩn: \"Mã QR đã hết hạn\", \"Mã QR đã được thanh toán\", \"Mã QR đã bị hủy\", \"Merchant không khả dụng\", \"Giao dịch đang được xử lý\", \"Không tìm thấy mã QR\", \"Mã QR không còn hiệu lực thanh toán\".",
+   "ask": "PRD có luật \"Khi quét QR merchant thì BE kiểm hết hạn / đã thanh toán / đã huỷ / merchant khoá / đang có giao dịch khác ngay lúc quét; lỗi thì không cho đi tiếp. Câu chữ chuẩn: \"Mã QR đã hết hạn\", \"Mã QR đã được thanh toán\", \"Mã QR đã bị hủy\", \"Merchant không khả dụng\", \"Giao dịch đang được xử lý\", \"Không tìm thấy mã QR\", \"Mã QR không còn hiệu lực thanh toán\".\" — màn đang làm khác: Figma vẽ dialog đã thanh toán đè trên màn Thanh toán. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi thanh toán merchant thì nguồn tiền mặc định và chỉ được là ví; nguồn ví thì không thu phí khách.",
+   "ask": "PRD có luật \"Khi thanh toán merchant thì nguồn tiền mặc định và chỉ được là ví; nguồn ví thì không thu phí khách.\" — màn đang làm khác: state Type 4 có phí; sheet nguồn có ngân hàng. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi user đang ở màn xác nhận (chưa xác thực) thì được huỷ giao dịch; giao dịch chuyển Cancelled.",
+   "ask": "PRD có luật \"Khi user đang ở màn xác nhận (chưa xác thực) thì được huỷ giao dịch; giao dịch chuyển Cancelled.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi QR hết hạn trong lúc user đang xác thực thì dừng giao dịch, trạng thái Expired.",
+   "ask": "PRD có luật \"Khi QR hết hạn trong lúc user đang xác thực thì dừng giao dịch, trạng thái Expired.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi user đóng app hoặc mất mạng sau khi xác thực thì BE vẫn xử lý tiếp và gửi kết quả qua push / Notification Center.",
+   "ask": "PRD có luật \"Khi user đóng app hoặc mất mạng sau khi xác thực thì BE vẫn xử lý tiếp và gửi kết quả qua push / Notification Center.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi hiện màn xác nhận thanh toán merchant thì phải có số tiền, logo + tên Sub Merchant, Dịch vụ, Phí giao dịch, Thời gian hiệu lực (HH:MM DD/MM/YYYY), Nguồn tiền.",
+   "ask": "PRD có luật \"Khi hiện màn xác nhận thanh toán merchant thì phải có số tiền, logo + tên Sub Merchant, Dịch vụ, Phí giao dịch, Thời gian hiệu lực (HH:MM DD/MM/YYYY), Nguồn tiền.\" — màn đang làm khác: Figma Type 4 bỏ bảng; code có bảng. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 3/PRD - Thanh toán với V-Smart QR tại Merchant.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi user chưa có VA (không đủ đồng thời customerLevel=2, ≥1 liên kết ngân hàng đang hoạt động, ví active) thì không hiển thị QR nhận tiền.",
+   "ask": "PRD có luật \"Khi user chưa có VA (không đủ đồng thời customerLevel=2, ≥1 liên kết ngân hàng đang hoạt động, ví active) thì không hiển thị QR nhận tiền.\" — màn chưa có state. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi nhập nội dung Mã nhận tiền thì tối đa 25 ký tự; dán chuỗi dài thì tự cắt còn 25, không báo lỗi.",
+   "ask": "PRD có luật \"Khi nhập nội dung Mã nhận tiền thì tối đa 25 ký tự; dán chuỗi dài thì tự cắt còn 25, không báo lỗi.\" — màn đang làm khác: code 70 ký tự. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi lưu ảnh QR thành công thì toast \"Đã lưu ảnh vào thư viện\". Thiếu quyền thì dialog \"Ví V-Smart Pay muốn truy cập thư viện ảnh\" [Mở Cài đặt]/[Đóng]. Hết dung lượng thì dialog \"Không thể lưu ảnh. Thiết bị không đủ dung lượng. Vui lòng xóa bớt dữ liệu và thử lại.\" [Đồng ý].",
+   "ask": "PRD có luật \"Khi lưu ảnh QR thành công thì toast \"Đã lưu ảnh vào thư viện\". Thiếu quyền thì dialog \"Ví V-Smart Pay muốn truy cập thư viện ảnh\" [Mở Cài đặt]/[Đóng]. Hết dung lượng thì dialog \"Không thể lưu ảnh. Thiết bị không đủ dung lượng. Vui lòng xóa bớt dữ liệu và thử lại.\" [Đồng ý].\" — màn đang làm khác: toast \"Đã lưu mã QR nhận tiền\", lỗi lưu là dialog \"Chưa lưu được mã QR\" Thử lại/Đóng. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 9/VSMARTPAY - PRD Thanh toán (Quét QR) và nhận tiền (Show QR).html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi mở Mã thanh toán thì kiểm eKYC + liên kết ngân hàng, rồi bắt buộc xác thực Smart OTP mới sinh mã (chưa kích hoạt thì đi luồng kích hoạt). Không dùng Face ID/FIDO.",
+   "ask": "PRD có luật \"Khi mở Mã thanh toán thì kiểm eKYC + liên kết ngân hàng, rồi bắt buộc xác thực Smart OTP mới sinh mã (chưa kích hoạt thì đi luồng kích hoạt). Không dùng Face ID/FIDO.\" — màn đang làm khác: code mở bằng Face ID (stage \"fido\"). Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi mã thanh toán hiển thị thì TTL 50 giây, tự làm mới; text \"Tự động được cập nhật sau {X} s\".",
+   "ask": "PRD có luật \"Khi mã thanh toán hiển thị thì TTL 50 giây, tự làm mới; text \"Tự động được cập nhật sau {X} s\".\" — màn đang làm khác: code 59 giây. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi countdown còn X−10 giây thì mới hiện nút \"Tạo mã mới\"; tối đa 10 lần/phiên xác thực, phiên 600 giây; quá thì phải xác thực Smart OTP lại.",
+   "ask": "PRD có luật \"Khi countdown còn X−10 giây thì mới hiện nút \"Tạo mã mới\"; tối đa 10 lần/phiên xác thực, phiên 600 giây; quá thì phải xác thực Smart OTP lại.\" — màn đang làm khác: code luôn hiện nút. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi user chụp/quay màn hình QR thì ảnh/video chỉ còn nền đen/xám (chặn), không hiện dialog cảnh báo.",
+   "ask": "PRD có luật \"Khi user chụp/quay màn hình QR thì ảnh/video chỉ còn nền đen/xám (chặn), không hiện dialog cảnh báo.\" — màn đang làm khác: code có dialog \"Cảnh báo rủi ro\". Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi mở QR thành công thì tự tăng độ sáng màn hình 100%; khi có kết quả Thành công/Thất bại thì app rung.",
+   "ask": "PRD có luật \"Khi mở QR thành công thì tự tăng độ sáng màn hình 100%; khi có kết quả Thành công/Thất bại thì app rung.\" — màn chưa có (ghi chú handoff). Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi app vào nền hoặc chuyển tab trong cụm QR rồi quay lại thì QR giữ thời gian còn lại, không đòi Smart OTP lại.",
+   "ask": "PRD có luật \"Khi app vào nền hoặc chuyển tab trong cụm QR rồi quay lại thì QR giữ thời gian còn lại, không đòi Smart OTP lại.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi merchant quét mà ví không đủ tiền thì popup \"Số dư ví không đủ\" / \"Vui lòng nạp thêm để tiếp tục\" [Nạp thêm]/[Thoát]. Vượt hạn mức ngày/tháng/giao dịch thì \"Thanh toán thất bại\" + nút Đóng. Mã hết hạn/revoke thì \"Mã QR đã hết hiệu lực\" + Thử lại (tạo mã mới). Merchant không hợp lệ thì \"Điểm thanh toán không hợp lệ\" + Đã hiểu.",
+   "ask": "PRD có luật \"Khi merchant quét mà ví không đủ tiền thì popup \"Số dư ví không đủ\" / \"Vui lòng nạp thêm để tiếp tục\" [Nạp thêm]/[Thoát]. Vượt hạn mức ngày/tháng/giao dịch thì \"Thanh toán thất bại\" + nút Đóng. Mã hết hạn/revoke thì \"Mã QR đã hết hiệu lực\" + Thử lại (tạo mã mới). Merchant không hợp lệ thì \"Điểm thanh toán không hợp lệ\" + Đã hiểu.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi thanh toán bằng Mã thanh toán thì số tiền mỗi giao dịch từ 1.000đ đến 5.000.000đ.",
+   "ask": "PRD có luật \"Khi thanh toán bằng Mã thanh toán thì số tiền mỗi giao dịch từ 1.000đ đến 5.000.000đ.\" — màn chưa có. Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  },
+  {
+   "type": "prd-luat-chua-ap",
+   "rule": "Khi hiện màn Mã thanh toán thì tiêu đề \"QR thanh toán\", chỉ dẫn \"Đưa mã này vào máy quét để thanh toán\" trên barcode + QR; bấm barcode/QR thì mở màn chi tiết.",
+   "ask": "PRD có luật \"Khi hiện màn Mã thanh toán thì tiêu đề \"QR thanh toán\", chỉ dẫn \"Đưa mã này vào máy quét để thanh toán\" trên barcode + QR; bấm barcode/QR thì mở màn chi tiết.\" — màn đang làm khác: code tiêu đề \"Mã thanh toán\", phụ đề \"Đưa mã cho nhân viên thu ngân\". Vẽ thêm nhánh/state?",
+   "source": "VSP_PRD 10/PRD - Customer presented QR Payment.html"
+  }
+ ]
+}

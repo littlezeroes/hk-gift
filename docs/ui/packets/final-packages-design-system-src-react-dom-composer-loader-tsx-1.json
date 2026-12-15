@@ -1,0 +1,23 @@
+{
+ "id": "final-packages-design-system-src-react-dom-composer-loader-tsx-1",
+ "title": "DLS final: packages/design-system/src/react-dom/composer-loader.tsx part 1",
+ "prompt": "DLS packet final-packages-design-system-src-react-dom-composer-loader-tsx-1. In `packages/design-system/src/react-dom/composer-loader.tsx` replace EVERY literal on these lines (2 uses) with DLS tokens:\n- 31 [spacing]: `{surface&&<span aria-hidden className=\"absolute inset-0 shadow-xs\" style={{position:\"absolute\",inset:0,borderRadius:cornerRadius,backgroundColor:\"var(--vp-color`\n- 32 [spacing]: `<span ref={clipRef} aria-hidden className=\"pointer-events-none absolute inset-0 overflow-hidden\" style={{position:\"absolute\",inset:0,overflow:\"hidden\",pointerEv`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-packages-design-system-src-react-dom-composer-loader-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/composer-loader.tsx"
+ ],
+ "uses": 2,
+ "minDrop": 2,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/composer-loader.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/composer-loader.tsx"
+ ]
+}

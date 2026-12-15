@@ -1,0 +1,40 @@
+/* Wallet iteration on the real Tiện ích screen (?walletDesign=noir|pearl, see /vinclub-home/wallet-iteration).
+   The glass wallet is replaced by the wallet shell (leather-wallet.tsx: leather, metal or glass, 3 cards, Sumeria-style action bar hanging under the wallet).
+   Tapping the card opens the X-style WalletDeck. No param = current wallet, untouched. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"][data-wallet-design] {
+ --wd-hair:color-mix(in srgb,var(--vp-color-background-contextual-black) 7%,transparent);
+ & .vh-phone .vh-wallet { height:auto!important; }
+ & .vh-phone :is(.vh-wallet-back,.vh-pocket-shadow,.vh-cards,.vh-actions) { display:none!important; }
+ & .vh-phone .vh-wallet>.lw { position:relative; }
+ & .vh-phone .vh-actions[data-count] { position:relative!important;inset:auto!important;width:auto!important;height:64px!important;margin-top:var(--vp-space-item-content-gap)!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;color:var(--wd-top-ink)!important;--icon-accent:var(--wd-top-ink); }
+ & .vh-phone .vh-actions[data-count]::before,
+ & .vh-phone .vh-actions[data-count]::after,
+ & .vh-phone .vh-actions button+button::before { content:none!important;display:none!important; }
+ & .vh-phone .vh-actions[data-count] :is(button,strong,svg) { color:var(--wd-top-ink)!important;background:transparent!important; }
+ & .vh-phone .vh-actions[data-count] svg :is(path,circle,rect,line,polyline)[stroke] { stroke:currentColor!important; }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"][data-wallet-design="noir"] {
+ --wd-top-ink:var(--vp-color-foreground-white);--wd-hair:color-mix(in srgb,var(--vp-color-background-contextual-white) 8%,transparent);
+ /* The wallet screen (deck) stays light in dark mode; only the cards keep their colours. */
+ & .vh-phone,& .vh-scroll,& .vh-home-backdrop { background:var(--wd-page-bg,var(--vp-color-background-contextual-black))!important; }
+ & .vh-phone :is(.vh-status,.vh-host-tab-title) { color:var(--vp-color-foreground-white)!important; }
+ & .vh-phone .vh-header-actions .vh-host-tab-history { background:color-mix(in srgb,var(--vp-color-background-contextual-white) 10%,transparent)!important;color:var(--vp-color-foreground-white)!important; }
+ & .vh-phone .vh-header-actions .vh-host-tab-history :is(span,svg) { color:var(--vp-color-foreground-white)!important;background:transparent!important; }
+}
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"][data-wallet-design="pearl"] {
+ --wd-top-ink:var(--vp-color-foreground-black);--wd-paper:var(--vp-color-background-surface-secondary);
+ & .vh-phone,& .vh-scroll,& .vh-home-backdrop { background:var(--wd-page-bg,var(--vp-color-background-surface-secondary))!important; }
+ & .vh-phone .vh-header-actions .vh-host-tab-history { background:var(--vp-color-background-contextual-white)!important; }
+ & .vh-phone .vh-header-actions .vh-host-tab-history :is(span,svg) { background:transparent!important; }
+}
+/* The deck's hero card matches the card that sits in the wallet. */
+.vh-page[data-wallet-design][data-wallet-card=light]{--wd-balance-bg:linear-gradient(135deg,var(--vp-palette-vinclub-wallet-iteration-balance-bg-stop-1),var(--vp-palette-vinclub-wallet-iteration-balance-bg-stop-2) 52%,var(--vp-palette-vinclub-wallet-iteration-balance-bg-stop-3));--wd-balance-ink:var(--vp-color-foreground-black)} /* dls-allow: hex-color — artwork: wallet card material gradient */
+.vh-page[data-wallet-design][data-wallet-card=dark]{--wd-balance-bg:var(--vp-color-background-contextual-black) url("/vinclub-materials/option2/black-pearl.webp") center/cover;--wd-balance-ink:var(--vp-color-foreground-white);--wd-earn-bg:linear-gradient(135deg,var(--vp-color-background-contextual-white) 0%,var(--vp-palette-wallet-earning-ivory-base) 38%,var(--vp-palette-wallet-earning-ivory-highlight) 55%,var(--vp-palette-wallet-earning-ivory-shade) 100%);--wd-earn-ink:var(--vp-color-foreground-black)} /* dls-allow: hex-color — artwork: wallet card material gradient */
+.vh-page[data-wallet-design][data-wallet-card=noir]{--wd-balance-bg:linear-gradient(150deg,var(--vp-palette-vinclub-wallet-iteration-balance-bg-stop-1-2) 0%,var(--vp-palette-playbook-ink) 55%,var(--vp-palette-vinclub-wallet-iteration-balance-bg-stop-3-2) 100%);--wd-balance-ink:var(--vp-palette-vinclub-wallet-iteration-balance-ink);--wd-earn-bg:linear-gradient(130deg,var(--vp-palette-wallet-earning-noir-gold-edge),var(--vp-palette-wallet-earning-noir-gold-shade) 40%,var(--vp-palette-wallet-earning-noir-gold-glint) 60%,var(--vp-palette-wallet-earning-noir-gold-rim));--wd-earn-ink:var(--vp-color-foreground-black)} /* dls-allow: hex-color — artwork: noir card material; needs DLS token: brand gold ink (--wd-balance-ink) */
+.vh-page[data-wallet-design] .wd-root .wd-card{box-shadow:inset 0 0 0 1px var(--wd-hair,color-mix(in srgb,var(--vp-color-background-contextual-black) 7%,transparent)),0 18px 36px -22px color-mix(in srgb,var(--vp-color-background-contextual-black) 40%,transparent)!important}
+/* Dark wallet: the black Tài khoản chính card has no light hairline (it read as a white rim on black). */
+.vh-page[data-wallet-design=noir] .wd-root .wd-card[data-kind=balance]{--wd-hair:transparent}
+
+/* Inside the VinClub Tiện ích tab, the header takes the selected tab pill's grey instead of the champagne image. */
+.vh-page[data-home-ui="v15"][data-wallet-design="pearl"][data-host-tab] { --wd-page-bg:var(--vp-color-background-surface-tertiary)!important; }

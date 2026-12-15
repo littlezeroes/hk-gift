@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "service-grid",
+  "name": "ServiceGrid",
+  "tier": "composite",
+  "purpose": "Render the existing host-styled service grid and payment count.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "artwork",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "wallet-item",
+      "required": false
+    },
+    {
+      "slot": "bento-cell",
+      "required": false
+    },
+    {
+      "slot": "utility",
+      "required": false
+    },
+    {
+      "slot": "bento-tile",
+      "required": false
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "count": {
+      "type": "number"
+    },
+    "label": {
+      "type": "object",
+      "description": "Shortcut label."
+    },
+    "icon": {
+      "type": "object",
+      "description": "Existing service artwork."
+    },
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "tile",
+        "compact",
+        "small",
+        "round",
+        "grid",
+        "row",
+        "summary",
+        "list",
+        "rail-all"
+      ],
+      "default": "tile",
+      "description": "ServiceShortcut artwork treatment or WalletServiceItem label hierarchy."
+    },
+    "tightLabel": {
+      "type": "boolean",
+      "description": "Use tighter leading for wrapping captions."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Handles shortcut activation."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "hero",
+        "wide",
+        "small"
+      ],
+      "description": "WalletBentoService layout allocation."
+    },
+    "title": {
+      "type": "string",
+      "description": "Wallet service title."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Wallet service subtitle."
+    },
+    "badge": {
+      "type": "string",
+      "description": "Wallet service badge."
+    },
+    "pressed": {
+      "type": "boolean",
+      "description": "State of the expandable bento tile."
+    },
+    "motion": {
+      "type": "enum",
+      "enum": [
+        "flip",
+        "cash",
+        "insurance",
+        "locked"
+      ],
+      "description": "Artwork motion of the live wallet utility tile."
+    },
+    "warning": {
+      "type": "boolean",
+      "description": "Emphasize an outstanding balance or action under the service title."
+    },
+    "status": {
+      "type": "string",
+      "description": "Live wallet utility status or availability."
+    },
+    "value": {
+      "type": "string",
+      "description": "Primary value shown in WalletServiceBentoTile."
+    },
+    "detail": {
+      "type": "string",
+      "description": "Supporting status shown under the value."
+    },
+    "due": {
+      "type": "boolean",
+      "description": "Marks a service tile due and highlights its supporting status."
+    },
+    "muted": {
+      "type": "boolean",
+      "description": "Uses the subdued value treatment for a service without active data."
+    },
+    "supporting": {
+      "type": "object",
+      "description": "Optional content between the status and artwork."
+    }
+  },
+  "states": [
+    "default",
+    "compact",
+    "round",
+    "tight",
+    "wallet-grid",
+    "wallet-row",
+    "wallet-summary",
+    "wallet-list",
+    "wallet-rail-all",
+    "bento",
+    "wallet-utility",
+    "bento-service"
+  ],
+  "tokens": {
+    "artwork.size@small": "size-control-md",
+    "artwork.radius@small": "radius-control-option",
+    "artwork.icon-size@small": "size-icon-sm",
+    "action.gap": "space-stack-xs",
+    "action.gap@round": "space-detail-stack",
+    "action.width@round": "x-service-grid-round-width",
+    "artwork.size": "size-touch-target",
+    "artwork.size@compact": "x-service-grid-compact-tile",
+    "artwork.size@round": "size-control-lg",
+    "artwork.radius": "radius-input",
+    "artwork.radius@round": "radius-control-round",
+    "artwork.fill": "color-background-surface-secondary",
+    "artwork.icon-size": "size-icon-md",
+    "artwork.icon-size@compact": "x-service-grid-compact-glyph",
+    "artwork.icon-size@round": "size-button-icon-lg",
+    "label.text": "type-caption-s",
+    "label.text@weight": "type-control-label",
+    "label.text@round": "x-service-grid-round-label",
+    "label.text@tight": "x-service-grid-tight-leading",
+    "bento-tile.gap": "space-detail-gap",
+    "bento-tile.radius": "radius-card-panel",
+    "bento-tile.fill": "color-background-contextual-white",
+    "bento-tile.padding-inline": "space-surface-inline-inset",
+    "bento-tile.gap@value": "space-stack-xs",
+    "bento-tile.gap@group": "space-item-gap-compact",
+    "bento-tile.stroke": "color-border-warning",
+    "bento-tile.fill@text": "color-foreground-black",
+    "bento-tile.fill@art-shadow": "color-background-contextual-black",
+    "bento-tile.fill@warning": "color-foreground-warning",
+    "bento-tile.size@dimension-three": "x-service-grid-bento-dimension-3",
+    "bento-tile.size@dimension-five": "x-service-grid-bento-dimension-5",
+    "bento-tile.size@dimension-one-zero": "x-service-grid-bento-dimension-10",
+    "bento-tile.size@dimension-one-two": "x-service-grid-bento-dimension-12",
+    "bento-tile.size@dimension-one-four": "x-service-grid-bento-dimension-14",
+    "bento-tile.size@dimension-one-six": "x-service-grid-bento-dimension-16",
+    "bento-tile.size@dimension-one-eight": "x-service-grid-bento-dimension-18",
+    "bento-tile.size@dimension-one-nine": "x-service-grid-bento-dimension-19",
+    "bento-tile.size@dimension-two-zero": "x-service-grid-bento-dimension-20",
+    "bento-tile.size@dimension-two-two": "x-service-grid-bento-dimension-22",
+    "bento-tile.size@dimension-two-four": "x-service-grid-bento-dimension-24",
+    "bento-tile.size@dimension-two-six": "x-service-grid-bento-dimension-26",
+    "bento-tile.size@dimension-two-eight": "x-service-grid-bento-dimension-28",
+    "bento-tile.size@dimension-three-zero": "x-service-grid-bento-dimension-30",
+    "bento-tile.size@dimension-four-six": "x-service-grid-bento-dimension-46",
+    "bento-tile.size@dimension-seven-two": "x-service-grid-bento-dimension-72",
+    "bento-tile.size@dimension-nine-two": "x-service-grid-bento-dimension-92",
+    "bento-tile.size@dimension-nine-six": "x-service-grid-bento-dimension-96",
+    "bento-tile.size@dimension-one-one-two": "x-service-grid-bento-dimension-112",
+    "bento-tile.size@dimension-one-two-zero": "x-service-grid-bento-dimension-120",
+    "bento-tile.size@dimension-one-five-zero": "x-service-grid-bento-dimension-150",
+    "bento-tile.size@dimension-two-five-six": "x-service-grid-bento-dimension-256"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

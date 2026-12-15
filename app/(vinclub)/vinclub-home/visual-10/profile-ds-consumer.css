@@ -1,0 +1,18 @@
+/* Application layout only: shared DS controls retain their own styles. */
+.gp-ds-screen {position:absolute;inset:0;z-index:5;overflow:auto;background:var(--background);color:var(--foreground);color-scheme:light;font-family:Inter,sans-serif;--gp-ink:var(--foreground);--gp-secondary:var(--foreground-secondary);--gp-muted:var(--foreground-secondary);--gp-surface:var(--secondary)}
+.gp-ds-content {padding:16px 22px 32px}
+.gp-ds-content form,.gp-ds-content .gp-stack {display:flex;flex-direction:column;gap:20px}
+/* Thông tin tài khoản (Revolut Personal details): avatar + grouped rows; each field edits in a sheet inside the panel. */
+.gp-account {gap:24px}
+.gp-account .gp-section-title {margin:0 0 8px;font-size:var(--vsp-v15-type-size-14px,14px);font-weight:600;color:var(--foreground-secondary)}
+.gp-account .gp-group {border-radius:var(--radius-28,28px);background:var(--secondary);padding:4px 16px;overflow:hidden}
+.gp-account-head {display:flex;flex-direction:column;align-items:center;gap:12px}
+.gp-account-avatar {display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--secondary);color:var(--foreground);font-size:36px;font-weight:600}
+.gp-sheet-backdrop {position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;background:var(--overlay);animation:gp-fade .2s ease-out both}
+.gp-sheet {width:100%;max-height:90%;overflow:auto;border-radius:28px 28px 0 0;background:var(--background);padding-bottom:28px;animation:gp-sheet-up .36s cubic-bezier(.32,.72,0,1) both}
+.gp-sheet-body {padding:8px 22px 0}
+.gp-sheet-body form {display:flex;flex-direction:column;gap:20px}
+.gp-sheet-body .gp-group {border-radius:0;background:none;padding:0}
+@keyframes gp-fade {from{opacity:0}}
+@keyframes gp-sheet-up {from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.gp-sheet,.gp-sheet-backdrop{animation:none}}

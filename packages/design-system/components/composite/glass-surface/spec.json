@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "glass-surface",
+  "name": "GlassSurface",
+  "tier": "composite",
+  "purpose": "Apply the existing Home lens material to a content surface.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "glass-surface-2",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing compatibility classes."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML style, lens and --glass-* material hooks."
+    },
+    "children": {
+      "type": "object",
+      "description": "Surface content."
+    }
+  },
+  "states": ["default"],
+  "tokens": {
+    "color-component-glass-action": "color-component-glass-action",
+    "color-component-glass-ink": "color-component-glass-ink",
+    "color-component-glass-muted": "color-component-glass-muted",
+    "color-component-glass-shadow-faint": "color-component-glass-shadow-faint",
+    "color-component-glass-shadow-strong": "color-component-glass-shadow-strong",
+    "color-component-glass-surface": "color-component-glass-surface",
+    "motion-surface-glass-thumb-duration": "motion-surface-glass-thumb-duration",
+    "motion-surface-glass-thumb-easing": "motion-surface-glass-thumb-easing",
+    "radius-card": "radius-card",
+    "radius-chip": "radius-chip",
+    "radius-surface-glass-thumb": "radius-surface-glass-thumb",
+    "size-surface-caption": "size-surface-caption",
+    "size-surface-compact-control": "size-surface-compact-control",
+    "size-surface-connector-offset": "size-surface-connector-offset",
+    "size-surface-focus-stroke": "size-surface-focus-stroke",
+    "size-surface-glass-edge": "size-surface-glass-edge",
+    "size-surface-glass-maximum": "size-surface-glass-maximum",
+    "size-surface-glass-thumb": "size-surface-glass-thumb",
+    "size-surface-home-area": "size-surface-home-area",
+    "size-surface-home-width": "size-surface-home-width",
+    "size-surface-key-gap": "size-surface-key-gap",
+    "size-surface-key-inset": "size-surface-key-inset",
+    "size-surface-leading-icon": "size-surface-leading-icon",
+    "size-surface-overlay-blur": "size-surface-overlay-blur",
+    "size-surface-pin-dot": "size-surface-pin-dot",
+    "size-surface-search-dock": "size-surface-search-dock",
+    "size-surface-stroke": "size-surface-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-input-label-gap": "space-input-label-gap",
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "type-caption-s-line-height": "type-caption-s-line-height",
+    "type-caption-s-size": "type-caption-s-size",
+    "type-caption-s-weight": "type-caption-s-weight"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within glass-surface",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within glass-surface",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "input label gap within glass-surface",
+      "level": 1,
+      "token": "space-input-label-gap"
+    },
+    {
+      "relation": "screen inset within glass-surface",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "section gap within glass-surface",
+      "level": 1,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "stack lg within glass-surface",
+      "level": 1,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "stack md within glass-surface",
+      "level": 1,
+      "token": "space-stack-md"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The Home lens filter artwork is unchanged. Consumers retain the existing style and --glass-* material hooks.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

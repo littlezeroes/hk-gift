@@ -1,0 +1,86 @@
+/* InformMessage paint and slot contract: spec.json. */
+@layer utilities {
+  .vp-inform-message[data-slot="inform-message"] {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--vp-space-stack-md);
+    border-radius: var(--vp-radius-input);
+    padding-inline: var(--vp-space-surface-inline-inset);
+    padding-block: var(--vp-space-stack-md);
+  }
+  [data-slot="inform-message-icon-frame"] {
+    flex-shrink: 0;
+    width: var(--vp-size-icon-md);
+    padding-top: var(--vp-space-inline-xs);
+  }
+  [data-slot="inform-message-icon"], [data-slot="inform-message-icon"] > svg {
+    display: block;
+    width: var(--vp-x-inform-message-glyph-size);
+    height: var(--vp-x-inform-message-glyph-size);
+    color: var(--vp-color-foreground-primary);
+  }
+  [data-slot="inform-message-content"] {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vp-space-stack-sm);
+    align-items: flex-start;
+    justify-content: center;
+  }
+  [data-slot="inform-message-body"] {
+    font-size: var(--vp-type-body-xs-size);
+    line-height: var(--vp-type-body-xs-line-height);
+    font-weight: var(--vp-type-body-xs-weight);
+    color: var(--vp-color-foreground-primary);
+  }
+  .vp-inform-message[data-hierarchy="secondary"] {
+    background-color: var(--vp-color-background-surface-secondary);
+  }
+  .vp-inform-message[data-hierarchy="primary"] {
+    background-color: var(--vp-color-background-contextual-info-subtle);
+  }
+  .vp-inform-message[data-hierarchy="warning"] { background: var(--vp-color-background-contextual-warning-subtle); }
+  .vp-inform-message[data-hierarchy="success"] { background: var(--vp-color-background-contextual-success-subtle); }
+  .vp-inform-message[data-hierarchy="error"] { background: var(--vp-color-background-contextual-danger-subtle); }
+  /* outline: white surface + hairline border, for a quiet notice on a white screen (VAS Home "Dịch vụ do VinPay cung cấp", Huy 03/12) */
+  .vp-inform-message[data-hierarchy="outline"], .vp-native-message.vp-message-outline {
+    background-color: var(--vp-color-background-surface-primary);
+    box-shadow: inset 0 0 0 1px var(--vp-color-border-secondary);
+  }
+  .vp-inform-message[data-hierarchy="error"] :is([data-slot="inform-message-icon"], [data-slot="inform-message-icon"] > svg, [data-slot="inform-message-body"]) {
+    color: var(--vp-color-foreground-danger);
+  }
+}
+
+@layer utilities {
+  .vp-inform-message[data-message-surface="wallet"]:is([data-hierarchy="warning"], [data-hierarchy="success"], [data-hierarchy="error"]) {
+    background: var(--vp-color-background-surface-secondary);
+  }
+}
+@layer components {
+  .vp-native-message {
+    display: flex; width: 100%; gap: var(--vp-space-inline-lg);
+    padding: var(--vp-space-stack-md) var(--vp-space-surface-inline-inset);
+  }
+  .vp-club-message { align-items: center; border-radius: var(--vp-x-inform-message-club-radius); }
+  .vp-payment-message { align-items: stretch; border-radius: var(--vp-radius-surface-inset); }
+  .vp-club-message-info { background: var(--vp-x-inform-message-club-info-fill); }
+  .dark .vp-club-message-info { background: var(--vp-x-inform-message-club-info-fill-dark); }
+  .vp-native-message-icon-frame { display: flex; align-items: center; align-self: stretch; }
+  .vp-native-message-club-icon {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    height: var(--vp-size-icon-lg); width: var(--vp-size-icon-lg); padding-block: var(--vp-space-stack-xs);
+  }
+  .vp-native-message-payment-icon {
+    display: flex; flex-shrink: 0; align-items: flex-start; padding-block: var(--vp-space-stack-xs);
+  }
+  .vp-native-message-payment-icon > svg { width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); }
+}
+
+@layer components {
+  .vp-payment-message > [data-slot="inform-message-content"] > span {
+    font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height);
+  }
+}

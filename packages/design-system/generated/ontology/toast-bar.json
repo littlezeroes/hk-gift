@@ -1,0 +1,228 @@
+/* GENERATED — do not edit */
+{
+  "id": "toast-bar",
+  "name": "ToastBar",
+  "tier": "composite",
+  "purpose": "Present a compact status message with optional action and dismiss control.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "toast-bar.khi-dung-6cc46d",
+        "rule": "Toast báo kết quả việc vừa xảy ra trên màn (đổi tài khoản, đã lưu ảnh); không dùng để hỏi quyết định.",
+        "related": [
+          "dialog"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "toast-bar.thay-bang-0a7efc",
+        "rule": "Lỗi quan trọng, cần xử lý ngay hoặc kéo dài thì không dùng toast.",
+        "related": [
+          "dialog",
+          "inform-message"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "toast-bar.ghep-19c5f9",
+        "rule": "Toast không có nút hành động.",
+        "related": [
+          "button",
+          "text-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "toast-bar.trang-thai-14612d",
+        "rule": "Toast tự ẩn sau vài giây và người dùng đóng được.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "toast-bar.trang-thai-c5ebcb",
+        "rule": "Toast báo lỗi dùng kiểu lỗi, báo thành công dùng kiểu thành công.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "toast-bar.trang-thai-5dabe3",
+        "rule": "Mỗi lúc chỉ hiện một toast; nhiều tin thì gộp lại hoặc chỉ hiện tin quan trọng nhất.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "toast-bar.truy-cap-f66fa7",
+        "rule": "Thông tin trong toast phải tìm lại được ở chỗ khác, vì toast tự ẩn.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "toast-bar.noi-dung-49817b",
+        "rule": "Nội dung toast ngắn, một hai câu, không quá 3 dòng, không lặp lại tiêu đề.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "toast-bar.noi-dung-5fb3c1",
+        "rule": "Câu thông báo luôn đặt cùng một chỗ trong toast, không lúc tiêu đề lúc nội dung.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "toast-bar.ghep-19c5f9"
+      },
+      {
+        "relation": "composition",
+        "to": "text-button",
+        "rule": "toast-bar.ghep-19c5f9"
+      },
+      {
+        "relation": "related-to",
+        "to": "dialog",
+        "rule": "toast-bar.khi-dung-6cc46d"
+      },
+      {
+        "relation": "related-to",
+        "to": "icon-button",
+        "rule": "toast-bar.trang-thai-14612d"
+      },
+      {
+        "relation": "use-instead",
+        "to": "dialog",
+        "rule": "toast-bar.thay-bang-0a7efc"
+      },
+      {
+        "relation": "use-instead",
+        "to": "inform-message",
+        "rule": "toast-bar.thay-bang-0a7efc"
+      }
+    ],
+    "in": [
+      {
+        "relation": "use-instead",
+        "from": "dialog",
+        "rule": "dialog.thay-bang-940d19"
+      },
+      {
+        "relation": "related-to",
+        "from": "glass-bar",
+        "rule": "glass-bar.trang-thai-6b7308"
+      },
+      {
+        "relation": "confused-with",
+        "from": "inform-message",
+        "rule": "inform-message.phan-biet-3dafdf"
+      },
+      {
+        "relation": "related-to",
+        "from": "pin-input",
+        "rule": "pin-input.trang-thai-de1d2d"
+      },
+      {
+        "relation": "related-to",
+        "from": "template-result",
+        "rule": "template-result.khi-dung-4a4ae6"
+      },
+      {
+        "relation": "related-to",
+        "from": "text-field",
+        "rule": "text-field.trang-thai-efc9ce"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-component-surface-ring",
+    "color-decor-background-green-subtle",
+    "color-decor-background-rose-subtle",
+    "color-foreground-danger",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-success",
+    "radius-input",
+    "radius-surface-corner-small",
+    "size-icon-md",
+    "size-icon-sm",
+    "size-surface-stroke",
+    "space-button-press-block",
+    "space-inline-xs",
+    "space-stack-md",
+    "space-surface-inline-inset",
+    "type-body-s",
+    "type-title-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+# tokens-theme-app-vinclub-globals-css
+
+Các mục dưới đây giữ nguyên giá trị hiện tại trong khi chờ xác định vai trò. Số dòng theo phiên bản CSS trong packet này.
+
+- `app/(vinclub)/globals.css:39` `--color-grey-00: var(--vp-palette-grey-0)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:40` `--color-grey-25: var(--vp-palette-grey-25)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:41` `--color-grey-50: var(--vp-palette-grey-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:42` `--color-grey-100: var(--vp-palette-grey-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:43` `--color-grey-150: var(--vp-palette-grey-150)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:44` `--color-grey-200: var(--vp-palette-grey-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:45` `--color-grey-300: var(--vp-palette-grey-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:46` `--color-grey-400: var(--vp-palette-grey-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:47` `--color-grey-500: var(--vp-palette-grey-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:48` `--color-grey-600: var(--vp-palette-grey-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:49` `--color-grey-700: var(--vp-palette-grey-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:50` `--color-grey-750: var(--vp-palette-grey-750)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:51` `--color-grey-800: var(--vp-palette-grey-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:52` `--color-grey-850: var(--vp-palette-grey-850)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:53` `--color-grey-900: var(--vp-palette-grey-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:54` `--color-grey-950: var(--vp-palette-grey-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:55` `--color-grey-1000: var(--vp-palette-grey-1000)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:58` `--color-green-50: var(--vp-palette-green-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:59` `--color-green-100: var(--vp-palette-green-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:60` `--color-green-200: var(--vp-palette-green-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:61` `--color-green-300: var(--vp-palette-green-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:62` `--color-green-400: var(--vp-palette-green-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:63` `--color-green-500: var(--vp-palette-green-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:64` `--color-green-600: var(--vp-palette-green-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:65` `--color-green-700: var(--vp-palette-green-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:66` `--color-green-800: var(--vp-palette-green-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:67` `--color-green-900: var(--vp-palette-green-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:68` `--color-green-950: var(--vp-palette-green-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:71` `--color-red-50: var(--vp-palette-red-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:72` `--color-red-100: var(--vp-palette-red-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:73` `--color-red-200: var(--vp-palette-red-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:74` `--color-red-300: var(--vp-palette-red-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:75` `--color-red-400: var(--vp-palette-red-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:76` `--color-red-500: var(--vp-palette-red-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:77` `--color-red-600: var(--vp-palette-red-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:78` `--color-red-700: var(--vp-palette-red-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:79` `--color-red-800: var(--vp-palette-red-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:80` `--color-red-900: var(--vp-palette-red-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:81` `--color-red-950: var(--vp-palette-red-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:84` `--color-blue-50: var(--vp-palette-blue-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:85` `--color-blue-100: var(--vp-palette-blue-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:86` `--color-blue-200: var(--vp-palette-blue-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:87` `--color-blue-300: var(--vp-palette-blue-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:88` `--color-blue-400: var(--vp-palette-blue-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:89` `--color-blue-450: var(--vp-palette-blue-450)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:90` `--color-blue-500: var(--vp-palette-blue-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:91` `--color-blue-600: var(--vp-palette-blue-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:92` `--color-blue-700: var(--vp-palette-blue-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:93` `--color-blue-800: var(--vp-palette-blue-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:94` `--color-blue-900: var(--vp-palette-blue-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:95` `--color-blue-950: var(--vp-palette-blue-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:98` `--color-yellow-50: var(--vp-palette-yellow-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:99` `--color-yellow-100: var(--vp-palette-yellow-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:100` `--color-yellow-200: var(--vp-palette-yellow-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:101` `--color-yellow-300: var(--vp-palette-yellow-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:102` `--color-yellow-400: var(--vp-palette-yellow-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:103` `--color-yellow-500: var(--vp-palette-yellow-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:104` `--color-yellow-600: var(--vp-palette-yellow-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:105` `--color-yellow-700: var(--vp-palette-yellow-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:106` `--color-yellow-800: var(--vp-palette-yellow-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:107` `--color-yellow-900: var(--vp-palette-yellow-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:108` `--color-yellow-950: var(--vp-palette-yellow-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:111` `--color-rose-50: var(--vp-palette-rose-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:112` `--color-rose-100: var(--vp-palette-rose-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:113` `--color-rose-200: var(--vp-palette-rose-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:114` `--color-rose-300: var(--vp-palette-rose-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:115` `--color-rose-400: var(--vp-palette-rose-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:116` `--color-rose-500: var(--vp-palette-rose-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:117` `--color-rose-600: var(--vp-palette-rose-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:118` `--color-rose-700: var(--vp-palette-rose-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:119` `--color-rose-800: var(--vp-palette-rose-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:120` `--color-rose-900: var(--vp-palette-rose-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:121` `--color-rose-950: var(--vp-palette-rose-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:123` `--color-orange-50: var(--vp-palette-orange-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:124` `--color-orange-100: var(--vp-palette-orange-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:125` `--color-orange-200: var(--vp-palette-orange-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:126` `--color-orange-300: var(--vp-palette-orange-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:127` `--color-orange-400: var(--vp-palette-orange-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:128` `--color-orange-500: var(--vp-palette-orange-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:129` `--color-orange-600: var(--vp-palette-orange-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:130` `--color-orange-700: var(--vp-palette-orange-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:131` `--color-orange-800: var(--vp-palette-orange-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:132` `--color-orange-900: var(--vp-palette-orange-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:133` `--color-orange-950: var(--vp-palette-orange-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:135` `--color-lime-50: var(--vp-palette-lime-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:136` `--color-lime-100: var(--vp-palette-lime-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:137` `--color-lime-200: var(--vp-palette-lime-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:138` `--color-lime-300: var(--vp-palette-lime-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:139` `--color-lime-400: var(--vp-palette-lime-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:140` `--color-lime-500: var(--vp-palette-lime-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:141` `--color-lime-600: var(--vp-palette-lime-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:142` `--color-lime-700: var(--vp-palette-lime-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:143` `--color-lime-800: var(--vp-palette-lime-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:144` `--color-lime-900: var(--vp-palette-lime-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:145` `--color-lime-950: var(--vp-palette-lime-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:147` `--color-teal-50: var(--vp-palette-teal-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:148` `--color-teal-100: var(--vp-palette-teal-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:149` `--color-teal-200: var(--vp-palette-teal-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:150` `--color-teal-300: var(--vp-palette-teal-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:151` `--color-teal-400: var(--vp-palette-teal-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:152` `--color-teal-500: var(--vp-palette-teal-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:153` `--color-teal-600: var(--vp-palette-teal-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:154` `--color-teal-700: var(--vp-palette-teal-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:155` `--color-teal-800: var(--vp-palette-teal-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:156` `--color-teal-900: var(--vp-palette-teal-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:157` `--color-teal-950: var(--vp-palette-teal-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:159` `--color-cyan-50: var(--vp-palette-cyan-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:160` `--color-cyan-100: var(--vp-palette-cyan-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:161` `--color-cyan-200: var(--vp-palette-cyan-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:162` `--color-cyan-300: var(--vp-palette-cyan-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:163` `--color-cyan-400: var(--vp-palette-cyan-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:164` `--color-cyan-500: var(--vp-palette-cyan-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:165` `--color-cyan-600: var(--vp-palette-cyan-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:166` `--color-cyan-700: var(--vp-palette-cyan-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:167` `--color-cyan-800: var(--vp-palette-cyan-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:168` `--color-cyan-900: var(--vp-palette-cyan-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:169` `--color-cyan-950: var(--vp-palette-cyan-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:171` `--color-indigo-50: var(--vp-palette-indigo-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:172` `--color-indigo-100: var(--vp-palette-indigo-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:173` `--color-indigo-200: var(--vp-palette-indigo-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:174` `--color-indigo-300: var(--vp-palette-indigo-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:175` `--color-indigo-400: var(--vp-palette-indigo-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:176` `--color-indigo-500: var(--vp-palette-indigo-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:177` `--color-indigo-600: var(--vp-palette-indigo-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:178` `--color-indigo-700: var(--vp-palette-indigo-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:179` `--color-indigo-800: var(--vp-palette-indigo-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:180` `--color-indigo-900: var(--vp-palette-indigo-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:181` `--color-indigo-950: var(--vp-palette-indigo-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:183` `--color-purple-50: var(--vp-palette-purple-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:184` `--color-purple-100: var(--vp-palette-purple-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:185` `--color-purple-200: var(--vp-palette-purple-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:186` `--color-purple-300: var(--vp-palette-purple-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:187` `--color-purple-400: var(--vp-palette-purple-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:188` `--color-purple-500: var(--vp-palette-purple-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:189` `--color-purple-600: var(--vp-palette-purple-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:190` `--color-purple-700: var(--vp-palette-purple-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:191` `--color-purple-800: var(--vp-palette-purple-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:192` `--color-purple-900: var(--vp-palette-purple-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:193` `--color-purple-950: var(--vp-palette-purple-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:195` `--color-fuchsia-50: var(--vp-palette-fuchsia-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:196` `--color-fuchsia-100: var(--vp-palette-fuchsia-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:197` `--color-fuchsia-200: var(--vp-palette-fuchsia-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:198` `--color-fuchsia-300: var(--vp-palette-fuchsia-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:199` `--color-fuchsia-400: var(--vp-palette-fuchsia-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:200` `--color-fuchsia-500: var(--vp-palette-fuchsia-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:201` `--color-fuchsia-600: var(--vp-palette-fuchsia-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:202` `--color-fuchsia-700: var(--vp-palette-fuchsia-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:203` `--color-fuchsia-800: var(--vp-palette-fuchsia-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:204` `--color-fuchsia-900: var(--vp-palette-fuchsia-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:205` `--color-fuchsia-950: var(--vp-palette-fuchsia-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:208` `--color-dark-matter-25: var(--vp-palette-dark-matter-25)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:209` `--color-dark-matter-50: var(--vp-palette-dark-matter-50)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:210` `--color-dark-matter-100: var(--vp-palette-dark-matter-100)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:211` `--color-dark-matter-200: var(--vp-palette-dark-matter-200)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:212` `--color-dark-matter-300: var(--vp-palette-dark-matter-300)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:213` `--color-dark-matter-400: var(--vp-palette-dark-matter-400)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:214` `--color-dark-matter-500: var(--vp-palette-dark-matter-500)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:215` `--color-dark-matter-600: var(--vp-palette-dark-matter-600)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:216` `--color-dark-matter-700: var(--vp-palette-dark-matter-700)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:217` `--color-dark-matter-750: var(--vp-palette-dark-matter-750)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:218` `--color-dark-matter-800: var(--vp-palette-dark-matter-800)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:219` `--color-dark-matter-850: var(--vp-palette-dark-matter-850)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:220` `--color-dark-matter-900: var(--vp-palette-dark-matter-900)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:221` `--color-dark-matter-950: var(--vp-palette-dark-matter-950)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:222` `--color-dark-matter-1000: var(--vp-palette-dark-matter-1000)` — màu bảng màu / thương hiệu dùng theo sắc độ — tên theo sắc độ không xác định vai trò foreground, background hay border.
+- `app/(vinclub)/globals.css:228` `--text-3xs: 0.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:229` `--text-3xs--line-height: 0.75rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:231` `--text-2xs: 0.625rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:232` `--text-2xs--line-height: 0.75rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:234` `--text-1_5xs: 0.6875rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:235` `--text-1_5xs--line-height: 1rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:237` `--text-xs: 0.75rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:238` `--text-xs--line-height: 1rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:240` `--text-sm: 0.875rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:241` `--text-sm--line-height: 1.25rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:243` `--text-md: 1rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:244` `--text-md--line-height: 1.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:246` `--text-lg: 1.25rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:247` `--text-lg--line-height: 2rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:249` `--text-xl: 1.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:250` `--text-xl--line-height: 2.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:252` `--text-2xl: 1.75rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:253` `--text-2xl--line-height: 2.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:255` `--text-3xl: 2rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:256` `--text-3xl--line-height: 3rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:258` `--text-4xl: 2.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:259` `--text-4xl--line-height: 3rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:261` `--text-5xl: 3rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:262` `--text-5xl--line-height: 3.5rem` — thang cỡ chữ Tailwind dùng chung — tên theo kích thước không xác định text style theo vai trò.
+- `app/(vinclub)/globals.css:347` `--shadow-active: var(--shadow-active)` — viền bóng trạng thái active — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:348` `--shadow-ring-focus: var(--shadow-ring-focus)` — vòng focus dạng bóng — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:371` `--radius-10: 10px` — bo góc tooltip — chưa xác định semantic radius phù hợp vai trò sử dụng.
+- `app/(vinclub)/globals.css:376` `--radius-36: 36px` — bo góc thẻ xếp lớn — chưa xác định semantic radius phù hợp vai trò sử dụng.
+- `app/(vinclub)/globals.css:404` `--brand-greensm: var(--vp-palette-gsm-cyan-500)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:405` `--vinpay-champagne: var(--vp-palette-ui-foundation-vinpay-champagne)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:408` `--decor-sand: var(--vp-palette-ui-foundation-decor-sand)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:409` `--decor-sand-subtle: var(--vp-palette-ui-foundation-decor-sand-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:410` `--decor-clay: var(--vp-palette-ui-foundation-decor-clay)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:411` `--decor-clay-subtle: var(--vp-palette-ui-foundation-decor-clay-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:412` `--decor-butter: var(--vp-palette-ui-foundation-decor-butter)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:413` `--decor-butter-subtle: var(--vp-palette-ui-foundation-decor-butter-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:414` `--decor-sage: var(--vp-palette-ui-foundation-decor-sage)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:415` `--decor-sage-subtle: var(--vp-palette-ui-foundation-decor-sage-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:416` `--decor-lagoon: var(--vp-palette-ui-foundation-decor-lagoon)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:417` `--decor-lagoon-subtle: var(--vp-palette-ui-foundation-decor-lagoon-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:418` `--decor-denim: var(--vp-palette-ui-foundation-decor-denim)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:419` `--decor-denim-subtle: var(--vp-palette-ui-foundation-decor-denim-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:420` `--decor-lilac: var(--vp-palette-ui-foundation-decor-lilac)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:421` `--decor-lilac-subtle: var(--vp-palette-ui-foundation-decor-lilac-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:422` `--decor-rose: var(--vp-palette-ui-foundation-decor-rose)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:423` `--decor-rose-subtle: var(--vp-palette-ui-foundation-decor-rose-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:495` `--outline-subtle: var(--vp-palette-ui-foundation-pin-border)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:496` `--outline-base: var(--vp-palette-ui-foundation-outline-base)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:497` `--outline-strong: var(--vp-palette-ui-foundation-outline-strong)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:500` `--shadow-active: 0 0 0 1.5px var(--foreground)` — viền bóng trạng thái active — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:501` `--shadow-ring-focus: 0 0 0 2px var(--ring)` — vòng focus dạng bóng — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:609` `--outline-subtle: var(--vp-palette-ui-foundation-outline-subtle)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:610` `--outline-base: var(--vp-palette-ui-foundation-btn-secondary-bg-2)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:611` `--outline-strong: var(--vp-palette-ui-foundation-glass)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:614` `--shadow-active: 0 0 0 1.5px var(--foreground)` — viền bóng trạng thái active — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:615` `--shadow-ring-focus: 0 0 0 2px var(--ring)` — vòng focus dạng bóng — chưa xác định elevation token phù hợp vai trò.
+- `app/(vinclub)/globals.css:773` `--vinclub-primary-gold: var(--vp-palette-vinclub-gold)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.
+- `app/(vinclub)/globals.css:775` `--vinclub-wine-red: var(--vp-palette-vinclub-wine)` — màu trang trí hoặc thương hiệu đặc thù — chưa có semantic token xác định đúng vai trò này.

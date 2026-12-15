@@ -1,0 +1,2 @@
+registry/blocks/wallet-card/wallet-logo.tsx:14 — logo VinPay đơn sắc dạng vector — hình nhận diện thương hiệu, không có Hugeicon hay component DLS tương ứng; giữ nguyên để không thay đổi logo.
+registry/features/shopping/ui.tsx:24 — ảnh trong Picture — được dùng chung cho nhiều bố cục có kích thước và tỉ lệ do CSS áp dụng trực tiếp lên thẻ img; ImageFrame thêm khung và không hỗ trợ các kích thước đó mà không sửa CSS ngoài phạm vi.

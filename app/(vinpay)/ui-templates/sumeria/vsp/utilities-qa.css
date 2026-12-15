@@ -1,0 +1,87 @@
+/* UI-001 / UI-002: utilities owns its scroll tail and glass overlap. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+  /* The pocket includes the 36px recess, the action row and its bottom inset. */
+  --utility-wallet-height:calc(var(--utility-wallet-face-height) + var(--utility-main-offset));
+  /* The sheet already reserves room for the host dock. Padding outside the
+     sheet exposes the champagne canvas after the white content ends. */
+  & .vh-phone .vh-scroll { padding-bottom:0!important; }
+  /* The rear face runs unbroken behind the cards and pocket, so its side
+     rails stay continuous beside the front card (no gap onto the canvas). */
+  & .vh-phone .vh-wallet-back {
+    --wallet-glass-image:url('/vinclub-materials/option2/glass-v4/back-original.png');
+  }
+  /* Each face uses its own original transparent glass PNG. */
+  & .vh-phone .vh-pocket {
+    height:calc(var(--utility-wallet-height) - var(--vsp-v15-dimension-180px) - var(--vsp-v15-dimension-12px));
+    --wallet-glass-image:url('/vinclub-materials/option2/glass-v4/front-original.png');
+    --glass-slice:84;
+    border-radius:0 0 var(--vp-radius-list-group) var(--vp-radius-list-group)!important;
+    background:transparent!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  & .vh-phone .vh-pocket::after {
+    /* Move the PNG's rounded upper corners outside the square face. */
+    top:calc(-3 * var(--glass-edge))!important;
+    border:var(--glass-edge) solid transparent!important;
+    border-image-source:var(--wallet-glass-image)!important;
+    border-image-slice:var(--glass-slice) fill!important;
+    border-image-width:var(--glass-edge)!important;
+    border-image-repeat:stretch!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  & .vh-phone .vh-all-cards {
+    color:var(--color-grey-00)!important;
+    font-size:var(--vsp-v15-type-size-12px);
+    font-weight:var(--vsp-v15-font-weight-500);
+  }
+  & .vh-phone .vh-all-cards>span:first-child {
+    border:1px solid color-mix(in srgb,var(--vp-color-background-contextual-white) 28%,transparent)!important;
+    background:color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent)!important;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 10%,transparent)!important;
+  }
+  & .vh-phone .vh-all-cards>span:last-child { gap:var(--vp-space-inline-sm); }
+  /* On the light gold VPoint face the white pill disappears; switch to ink. */
+  & .vh-phone .vh-cards:is([data-front="vpoint"],[data-front="earn"]) ~ .vh-all-cards { color:var(--color-grey-950)!important; }
+  & .vh-phone .vh-cards:is([data-front="vpoint"],[data-front="earn"]) ~ .vh-all-cards>span:first-child {
+    border-color:color-mix(in srgb,var(--vp-color-background-contextual-black) 14%,transparent)!important;
+    background:color-mix(in srgb,var(--vp-color-background-contextual-white) 42%,transparent)!important;
+  }
+  & .vh-phone .vh-all-cards svg { width:14px;height:14px;stroke-width:1.75; }
+  & .vh-phone .vh-cards .vh-card { cursor:pointer; }
+  /* The selected card is not a control: no chevron, no pointer, no press. */
+  & .vh-phone :is(.vh-cards[data-front="vpoint"] .vh-card-vpoint) { cursor:default; }
+  & .vh-phone .vh-cards .vh-card-balance:active:not(:has(button:active)),
+  & .vh-phone .vh-cards:not([data-front="vpoint"]) .vh-card-vpoint:active,
+  & .vh-phone .vh-cards .vh-card-earn:active { filter:brightness(.96); }
+  & .vh-phone .vh-cards :is(.vh-card-vpoint,.vh-card-earn)>strong { margin-right:var(--vp-space-screen-inset); }
+  & .vh-phone .vh-cards :is(.vh-card-vpoint,.vh-card-earn)>span:not([class]) { min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis; }
+  & .vh-phone .vh-card-entry-chevron { position:absolute;right:var(--vp-space-inline-lg);top:var(--vp-space-item-content-gap);color:var(--color-grey-950); }
+  & .vh-phone .vh-balance-entry-chevron { display:inline-block;margin-left:var(--vp-space-inline-sm);vertical-align:-2px; }
+  & .vh-phone .vh-cards .vh-card:focus-visible { outline:2px solid currentColor;outline-offset:-3px; }
+  /* Each step recedes toward the centre; swapping the front card keeps the depth. */
+  & .vh-phone .vh-cards .vh-card-vpoint,
+  & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-balance {
+    inset-inline:var(--vsp-v15-dimension-28px)!important;
+  }
+  & .vh-phone .vh-cards .vh-card-earn {
+    inset-inline:var(--vsp-v15-dimension-16px)!important;
+  }
+  & .vh-phone .vh-cards .vh-card-balance,
+  & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-vpoint {
+    inset-inline:var(--vsp-v15-dimension-6px)!important;
+  }
+  /* Only the front card owns the eye toggle; on a rear tab it would steal the swap tap. */
+  & .vh-phone .vh-cards:not([data-front="balance"]) .vh-card-balance>button { display:none!important; }
+  /* Three cards can each rise to the foreground; the wallet stays on-page. */
+  & .vh-phone .vh-cards[data-front="earn"] .vh-card-vpoint { top:0!important;inset-inline:var(--vp-space-section-heading-inset)!important;z-index:1; }
+  & .vh-phone .vh-cards[data-front="earn"] .vh-card-balance { top:calc(var(--vp-space-section-break) + var(--vp-space-stack-xs))!important;inset-inline:var(--vp-space-card-padding)!important;z-index:2; }
+  & .vh-phone .vh-cards[data-front="earn"] .vh-card-earn { top:calc(var(--vp-space-section-display-gap) + var(--vp-space-section-gap))!important;inset-inline:var(--vp-space-inline-sm)!important;z-index:3;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--vp-space-stack-xs); }
+  & .vh-phone .vh-cards[data-front="earn"] .vh-card-earn>strong { font-size:var(--vp-type-title-l-size)!important;line-height:var(--vp-type-title-l-line-height)!important;font-weight:var(--vp-type-title-l-weight)!important; }
+  & .vh-phone .vh-cards:not([data-front="balance"]) .vh-card-balance { flex-direction:row;align-items:flex-start;justify-content:space-between; }
+  & .vh-phone .vh-cards:not([data-front="balance"]) .vh-card-balance>:is(span,strong) { font-size:var(--vp-type-body-s-size)!important;line-height:var(--vp-type-body-s-line-height)!important;padding-top:0!important; }
+  & .vh-phone .vh-cards:not([data-front="balance"]) .vh-card-balance>strong { margin-right:0; }
+}

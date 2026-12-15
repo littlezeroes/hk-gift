@@ -1,0 +1,102 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@vinpay/*": [
+        "./apps/vinpay/*"
+      ],
+      "@vinpay-app/*": [
+        "./app/(vinpay)/*"
+      ],
+      "@vinclub/*": [
+        "./apps/vinclub/*"
+      ],
+      "@vinclub-app/*": [
+        "./app/(vinclub)/*"
+      ],
+      "@core/*": [
+        "./apps/core/*"
+      ],
+      "@core-app/*": [
+        "./app/(core)/*"
+      ],
+      "@vsp-dls/*": [
+        "./apps/vinclub/home-kit/react/*"
+      ],
+      "@registry/*": [
+        "./registry/*"
+      ],
+      "@vsp/design-system/react-dom/*": [
+        "./packages/design-system/src/react-dom/*"
+      ],
+      "@vsp/design-system/*": [
+        "./packages/design-system/*"
+      ],
+      "@vsp/tokens/components": [
+        "./packages/tokens/src/tokens/components.generated.ts"
+      ],
+      "@vsp/tokens/generated": [
+        "./packages/tokens/src/tokens/generated.ts"
+      ],
+      "@vsp/tokens/legacy": [
+        "./packages/tokens/src/legacy.generated.ts"
+      ],
+      "@vsp/tokens": [
+        "./packages/tokens/src/tokens/index.ts"
+      ],
+      "@vsp/tokens/bindings": [
+        "./packages/tokens/bindings.json"
+      ],
+      "@vsp/tokens/contracts/*": [
+        "./packages/tokens/tokens/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "next.config.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "registry/**/*.ts",
+    "registry/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-dev-3366/types/**/*.ts",
+    ".next-dev-3366/dev/types/**/*.ts",
+    ".next-dev-3477/types/**/*.ts",
+    ".next-dev-3477/dev/types/**/*.ts",
+    ".next-dev-3472/types/**/*.ts",
+    ".next-dev-3472/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "scripts",
+    "tools",
+    "archive",
+    "packages/design-system/scripts",
+    "packages/tokens/scripts"
+  ]
+}

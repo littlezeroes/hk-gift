@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VinClub — Chọn</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4f1;color:#1a1714;font:14px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;padding-bottom:120px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px}
+nav{display:flex;gap:8px;margin-bottom:20px}nav a{padding:8px 14px;border-radius:999px;background:#fff;color:#1a1714;text-decoration:none;font-size:13px;font-weight:600}nav a[aria-current]{background:#1a1714;color:#fff}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.4px}
+.lead{color:#6b655e;margin:0 0 8px}
+section{background:#fff;border-radius:24px;padding:18px 18px 20px;margin-top:14px}
+section>header{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+section>header b{font-size:17px}section>header i{font-style:normal;width:26px;height:26px;display:inline-grid;place-items:center;border-radius:8px;background:#1a1714;color:#fff;font-size:12px;font-weight:700}
+section>header small{color:#8a837c}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(var(--w,220px),1fr))}
+button.opt{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:#f6f4f1;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s,transform .15s}
+button.opt:hover{transform:translateY(-1px)}
+button.opt[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px #1a1714,0 6px 18px rgba(0,0,0,.08)}
+button.opt img{width:100%;border-radius:12px;display:block;background:#fff}
+button.opt .t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+button.opt .t em{font-style:normal;height:20px;padding:0 7px;border-radius:999px;background:#e3f5e8;color:#16632f;font-size:10px;display:inline-flex;align-items:center}
+button.opt .t span.k{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;background:#e9e5df;font-size:11px}
+button.opt[aria-pressed=true] .t span.k{background:#1a1714;color:#fff}
+button.opt small{color:#6b655e;font-size:12px}
+.copy-txt{font-size:13px;line-height:19px;background:#fff;border-radius:12px;padding:12px;min-height:84px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(26,23,20,.96);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.bar .sum{flex:1;font-size:13px;line-height:18px}.bar .sum b{color:#f3d47f}
+.bar button{all:unset;cursor:pointer;background:#fff;color:#1a1714;font-weight:700;padding:10px 18px;border-radius:999px}
+.bar .ok{font-size:12px;color:#9be3b0;min-width:90px}
+</style>
+</head>
+<body><div class="wrap">
+<nav><a href="home-user-needs.html">Block × User × Nội dung</a><a href="visual-inventory.html">Visual theo vai trò</a><a href="visual-system.html">Gate system</a><a href="choose.html" aria-current>Chọn</a></nav>
+<h1>Chọn</h1>
+<p class="lead">Bấm 1 phương án cho mỗi mục. Xong bấm <b>Copy kết quả</b> rồi dán vào chat.</p>
+
+<section data-q="1" data-title="Nền Trang chủ theo hạng" style="--w:170px"><header><i>1</i><b>Nền Trang chủ theo hạng</b><small>ví dụ hạng Vàng</small></header><div class="opts">
+ <button class="opt" data-v="Tắt (đỏ Vingroup)"><img src="img/choose/tierbg-0.png" alt=""><span class="t"><span class="k">A</span>Tắt · đỏ Vingroup</span></button>
+ <button class="opt" data-v="Nhạt"><img src="img/choose/tierbg-1.png" alt=""><span class="t"><span class="k">B</span>Nhạt</span></button>
+ <button class="opt" data-v="Mặt thẻ"><img src="img/choose/tierbg-2.png" alt=""><span class="t"><span class="k">C</span>Mặt thẻ<em>đang dùng</em></span></button>
+ <button class="opt" data-v="Đậm"><img src="img/choose/tierbg-3.png" alt=""><span class="t"><span class="k">D</span>Đậm</span></button>
+ <button class="opt" data-v="Ánh sáng"><img src="img/choose/tierbg-4.png" alt=""><span class="t"><span class="k">E</span>Ánh sáng</span></button>
+ <button class="opt" data-v="Pha trắng"><img src="img/choose/tierbg-5.png" alt=""><span class="t"><span class="k">F</span>Pha trắng</span></button>
+</div></section>
+
+<section data-q="2" data-title="Banner ưu đãi đồng bộ theo" style="--w:260px"><header><i>2</i><b>Banner ưu đãi đồng bộ theo</b><small>1 kiểu cho Cho bạn · Đổi điểm · Sắp hết hạn · Flash sale</small></header><div class="opts">
+ <button class="opt" data-v="Pastel P&L + illus v11"><img src="img/choose/banner-foryou.png" alt=""><span class="t"><span class="k">A</span>Pastel P&amp;L · v11<em>đề xuất</em></span><small>Gen thêm VinBus, VinFast, Vinhomes; gen lại Vinmec</small></button>
+ <button class="opt" data-v="Card trắng + illus v2"><img src="img/choose/banner-redeem.png" alt=""><span class="t"><span class="k">B</span>Card trắng · v2</span><small>Kiểu VinCare hiện tại</small></button>
+ <button class="opt" data-v="Vé tối Flash sale + illus v10"><img src="img/choose/banner-flash.png" alt=""><span class="t"><span class="k">C</span>Vé tối · v10</span><small>Kiểu Flash sale</small></button>
+ <button class="opt" data-v="Giữ 3 kiểu"><div class="copy-txt" style="display:grid;place-items:center;min-height:140px;color:#8a837c">Không đồng bộ</div><span class="t"><span class="k">D</span>Giữ 3 kiểu</span></button>
+</div></section>
+
+<section data-q="3" data-title="Icon đặc quyền" style="--w:520px"><header><i>3</i><b>Icon đặc quyền</b><small>VPoint · Quà chào mừng · Đặc quyền hạng · Quyền lợi cán bộ · Voucher</small></header><div class="opts">
+ <button class="opt" data-v="Theo hạng: gen 4 loại × 6 hạng"><img src="img/choose/priv-tier.png" alt=""><span class="t"><span class="k">A</span>Theo hạng<em>đề xuất</em></span><small>Gen đủ 4 loại × 6 hạng (24 ảnh), đổi theo hạng đang xem</small></button>
+ <button class="opt" data-v="Giữ bộ ngà-vàng cũ"><img src="img/choose/priv-sharp.png" alt=""><span class="t"><span class="k">B</span>Giữ bộ ngà-vàng cũ</span><small>Không đổi theo hạng</small></button>
+</div></section>
+
+<section data-q="4" data-title="Icon danh mục" style="--w:520px"><header><i>4</i><b>Icon danh mục</b><small>VinCare · Ưu đãi · Trải nghiệm</small></header><div class="opts">
+ <button class="opt" data-v="v3 Airbnb + màu brand"><img src="img/choose/cat-v3.png" alt=""><span class="t"><span class="k">A</span>v3 · Airbnb + màu brand<em>đang dùng</em></span></button>
+ <button class="opt" data-v="v2 Airbnb teal"><img src="img/choose/cat-v2.png" alt=""><span class="t"><span class="k">B</span>v2 · Airbnb, tông teal</span></button>
+ <button class="opt" data-v="v1 Resin bóng"><img src="img/choose/cat-v1.png" alt=""><span class="t"><span class="k">C</span>v1 · Resin bóng</span></button>
+</div></section>
+
+<section data-q="5" data-title="Copy VPoint là gì (Thành viên/Bạc)" style="--w:360px"><header><i>5</i><b>Câu chữ "VPoint là gì?"</b><small>card ở tab Đặc quyền</small></header><div class="opts">
+ <button class="opt" data-v="Sửa theo hạng"><div class="copy-txt"><b>Thành viên / Bạc:</b> Nhận khi được tặng (cần eKYC) · Lên Vàng để tích khi chi tiêu<br><b>Vàng trở lên:</b> Điểm thưởng tích luỹ khi chi tiêu trong hệ sinh thái Vingroup</div><span class="t"><span class="k">A</span>Sửa theo hạng<em>đúng luật</em></span></button>
+ <button class="opt" data-v="Giữ nguyên"><div class="copy-txt">Điểm thưởng tích luỹ khi chi tiêu trong hệ sinh thái Vingroup <small style="color:#9b1c1c">(sai với Thành viên/Bạc)</small></div><span class="t"><span class="k">B</span>Giữ nguyên</span></button>
+</div></section>
+</div>
+
+<div class="bar"><div class="sum" id="sum">Chưa chọn mục nào</div><span class="ok" id="ok"></span><button id="copy">Copy kết quả</button></div>
+<script>
+const KEY = 'vinclub-choose-v1';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const secs = [...document.querySelectorAll('section[data-q]')];
+function render() {
+  secs.forEach(s => s.querySelectorAll('button.opt').forEach(b => b.setAttribute('aria-pressed', state[s.dataset.q] === b.dataset.v)));
+  const done = secs.filter(s => state[s.dataset.q]);
+  document.getElementById('sum').innerHTML = done.length ? done.map(s => `${s.dataset.q}. ${s.dataset.title}: <b>${state[s.dataset.q]}</b>`).join(' · ') + (done.length < secs.length ? ` · <span style="opacity:.6">còn ${secs.length - done.length} mục</span>` : '') : 'Chưa chọn mục nào';
+}
+secs.forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button.opt'); if (!b) return; state[s.dataset.q] = b.dataset.v; localStorage.setItem(KEY, JSON.stringify(state)); render(); }));
+document.getElementById('copy').addEventListener('click', async () => {
+  const txt = 'Chốt:\n' + secs.map(s => `${s.dataset.q}. ${s.dataset.title}: ${state[s.dataset.q] || '(chưa chọn)'}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  document.getElementById('ok').textContent = 'Đã copy ✓'; setTimeout(() => document.getElementById('ok').textContent = '', 2000);
+});
+render();
+</script>
+</body></html>

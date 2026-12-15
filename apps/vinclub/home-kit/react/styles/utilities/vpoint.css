@@ -1,0 +1,125 @@
+/* Tiện ích · VPoint in front. Reuses the wallet's own tokens (--ink, --sub, card #fff / #1b1b1b, promo shadow);
+   only the swap, the history list and the policy row are new. Motion: one ease-in-out, no delay. */
+
+.vh-page { --vp-ease: cubic-bezier(.65, 0, .35, 1); --vp-dur: var(--vsp-v15-motion-time-420ms); }
+
+/* ---------- swap ----------
+   A copy of the tapped sheet card flies (client.tsx, Web Animations): sheet spot → just above the wallet, shown in full
+   → front slot. Here: the stack's own re-order (380ms) and the flight's container. */
+.vh-page { --vp-drop: var(--vsp-v15-motion-time-380ms); }
+.vh-page.vh-page[data-stack="32"] .vh-cards .vh-card {
+  transition-property: top, left, right, height, padding; transition-duration: var(--vp-drop); transition-timing-function: var(--vp-ease);
+}
+.vh-page.vh-page[data-stack="32"] .vh-cards .vh-card :is(span, strong) { transition: font-size var(--vp-drop) var(--vp-ease), line-height var(--vp-drop) var(--vp-ease); }
+
+/* The flight sits between the stack and the pocket: above every card, under the pocket and the action row. */
+.vh-page.vh-page .vh-wallet-sheet.vh-wallet-flight { z-index: auto; pointer-events: none; }
+.vh-page.vh-page .vh-wallet-sheet.vh-wallet-flight[data-phase="up"] { z-index: 60; }
+.vh-page.vh-page.vh-page .vh-wallet-flight .vh-sheet-card { z-index: auto; animation: none !important; transition: none !important; }
+/* the copy clips its own content while it is only a tab-strip tall */
+.vh-page.vh-page.vh-page .vh-wallet-flight .vh-sheet-card { overflow: hidden; }
+/* Beat 1: Sinh lời and the old front card sink into the pocket, so the rising card is clear at the peak (340ms). */
+.vh-page { --vp-lift: var(--vsp-v15-motion-time-340ms); }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front][data-lift] .vh-card { transition-duration: var(--vp-lift); }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front][data-lift] .vh-card-earn { top: var(--vsp-v15-dimension-76px); z-index: 2; }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="balance"][data-lift="vpoint"] .vh-card-balance,
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"][data-lift="balance"] .vh-card-vpoint { top: var(--vsp-v15-dimension-104px); z-index: 3; }
+/* the real card is out of the stack while its copy flies */
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-flying="vpoint"] .vh-card-vpoint,
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-flying="balance"] .vh-card-balance { visibility: hidden; }
+/* the sheet hides the title (:has(.vh-wallet-sheet)); the flight is not the sheet */
+.vh-page.vh-page:has(.vh-wallet-flight):not(:has(.vh-wallet-sheet:not(.vh-wallet-flight))) :is(.vh-host-tab-title, .vh-host-tab-history) { visibility: visible; }
+
+/* Front slot (measured: top 36, inset 11, 100 tall, column, 14/22) */
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-vpoint {
+  top: var(--vsp-v15-dimension-36px); left: var(--vsp-v15-dimension-11px); right: var(--vsp-v15-dimension-11px); height: var(--vsp-v15-dimension-100px); padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-16px) var(--vsp-v15-space-14px); z-index: 3;
+  flex-direction: column; justify-content: flex-start; align-items: flex-start;
+}
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-vpoint span { font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-vpoint strong { font-size: var(--vsp-v15-type-size-22px); line-height: var(--vsp-v15-type-leading-30px); }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-earn { z-index: 2; }
+
+/* Rear tab (measured: top −20, inset 27, 52 tall, row, 12/12) */
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-balance {
+  top: var(--vsp-v15-dimension-negative-20px); left: var(--vsp-v15-dimension-27px); right: var(--vsp-v15-dimension-27px); height: var(--vsp-v15-dimension-52px); padding: var(--vsp-v15-space-6px) var(--vsp-v15-space-16px); z-index: 1;
+  flex-direction: row; justify-content: space-between; align-items: flex-start;
+}
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-balance :is(span, strong) { font-size: var(--vsp-v15-type-size-12px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-page.vh-page.vh-page[data-stack="32"] .vh-cards[data-front="vpoint"] .vh-card-balance button { display: none; }
+
+/* ---------- sheet: cards are pickers ---------- */
+.vh-page.vh-page .vh-wallet-sheet button.vh-sheet-card { border: 0; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vh-page.vh-page .vh-wallet-sheet button.vh-sheet-card:active { transform: scale(.985); }
+.vh-page.vh-page .vh-wallet-sheet button.vh-sheet-card:focus-visible { outline: var(--vsp-v15-dimension-3px) solid var(--ink); outline-offset: var(--vsp-v15-dimension-3px); }
+
+/* ---------- sections ---------- */
+.vh-vp-section { display: grid; gap: var(--vsp-v15-space-12px); padding: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) 0; }
+.vh-vp-section h2 { margin: 0; font-size: var(--vsp-v15-type-size-18px); line-height: var(--vsp-v15-type-leading-24px); font-weight: var(--vsp-v15-font-weight-600); color: var(--ink); }
+.vh-vp-last { padding-top: var(--vsp-v15-space-16px); }
+/* Policy entry */
+.vh-page .vh-phone .vh-vp-policy { display: flex; align-items: center; gap: var(--vsp-v15-space-12px); width: 100%; min-height: var(--vsp-v15-dimension-56px); padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-12px); border: 0; border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-fff); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  corner-shape: superellipse(1.6); box-shadow: 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-16px) var(--vsp-v15-material-rgba-31-26-24-point-05); }
+.vh-page .vh-phone .vh-vp-policy span { flex: 1; font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-500); }
+.vh-page .vh-phone .vh-vp-policy svg:last-child { color: var(--sub); }
+
+.vh-page[data-mode="dark"] .vh-phone .vh-vp-policy { background: var(--vsp-v15-material-1b1b1b); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-020974ae); }
+
+/* Content swap: a short cross-fade, no delay */
+.vh-sheet[data-card="vpoint"] > *, .vh-actions[data-card="vpoint"] > * { animation: vh-vp-in var(--vp-dur) var(--vp-ease) both; }
+@keyframes vh-vp-in { from { opacity: var(--vsp-v15-opacity-0); transform: translateY(var(--vsp-v15-dimension-6px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .vh-page.vh-page[data-stack="32"] .vh-cards .vh-card, .vh-page.vh-page[data-stack="32"] .vh-cards .vh-card :is(span, strong) { transition: none !important; }
+  .vh-sheet[data-card="vpoint"] > *, .vh-actions[data-card="vpoint"] > * { animation: none; }
+}
+
+/* ---------- hero: yellow while VPoint is in front ---------- */
+.vh-shader-vpoint { position: absolute; inset: 0; opacity: var(--vsp-v15-opacity-0); transition: opacity var(--vsp-v15-motion-time-720ms) var(--vp-ease, cubic-bezier(.65, 0, .35, 1)); }
+.vh-shader-vpoint[data-on] { opacity: var(--vsp-v15-opacity-1); }
+@media (prefers-reduced-motion: reduce) { .vh-shader-vpoint { transition: none; } }
+/* "Lịch sử" follows the hero: amber ink on yellow instead of the blue (#0d3f9c) it has on the blue hero. */
+.vh-page.vh-page[data-tint="blue"] .vh-phone .vh-host-tab-history { transition: color var(--vsp-v15-motion-time-720ms) var(--vp-ease), box-shadow var(--vsp-v15-motion-time-720ms) var(--vp-ease); }
+.vh-page.vh-page[data-tint="blue"]:not([data-mode="dark"]):has(.vh-cards[data-front="vpoint"]) .vh-phone .vh-host-tab-history {
+  color: var(--color-yellow-900, var(--vsp-v15-material-713f12)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb, var(--color-yellow-900, var(--vsp-v15-material-713f12)) 18%, transparent) !important;
+}
+
+/* Merged VinClub + VinPay services (both cards): 4 VPoint uses + 8 services, same 4-column grid as 8. */
+.vh-service-grid[data-payment-count="12"] { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--vsp-v15-space-8px); row-gap: var(--vsp-v15-space-20px); }
+
+/* ---------- Lịch sử: money + VPoint, pushed in from the right ---------- */
+.vh-history { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding-bottom: var(--vsp-v15-space-40px);
+  background: var(--bg); color: var(--ink); animation: vh-history-in var(--vsp-v15-motion-time-420ms) var(--vp-ease) both; }
+.vh-history::-webkit-scrollbar { display: none; }
+.vh-history[data-closing] { animation: vh-history-out var(--vsp-v15-motion-time-380ms) var(--vp-ease) both; }
+@keyframes vh-history-in { from { transform: translateX(100%); } }
+@keyframes vh-history-out { to { transform: translateX(100%); } }
+/* The panel body is the shared Lịch sử giao dịch (TransactionHistory, user 2026-11-20): its frame fills this slide-in shell. */
+.vh-history[data-history-host] { overflow: hidden; padding-bottom: 0; background: var(--vsp-dls-color-background-surface-primary); }
+.vh-history[data-history-host] > [data-core-phone] { flex: 1; height: 100%; min-height: 0; }
+/* Same rule as the page's own .vh-status: embedded in Home (≤500px) the host draws 9:41, so keep the 54px row, hide ours. */
+@media (max-width:500px){ .vh-page .vh-history[data-history-host] [data-status-bar] > * { visibility: hidden; } }
+.vh-history-group { display: grid; gap: var(--vsp-v15-space-10px); }
+.vh-history-group h2 { margin: 0; color: var(--sub); font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-history-group ul { margin: 0; padding: var(--vsp-v15-space-2px) var(--vsp-v15-space-12px); list-style: none; border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-fff); corner-shape: superellipse(1.6);
+  box-shadow: 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-16px) var(--vsp-v15-material-rgba-31-26-24-point-05); }
+.vh-history-group li { display: flex; align-items: flex-start; gap: var(--vsp-v15-space-12px); padding: var(--vsp-v15-space-14px) 0; }
+.vh-history-group li + li { border-top: var(--vsp-v15-dimension-1px) solid color-mix(in srgb, var(--ink) 8%, transparent); }
+.vh-history-icon { flex: none; display: grid; place-items: center; width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); border-radius: var(--vsp-v15-radius-20px); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.vh-history-icon[data-kind="vpoint"] { background: color-mix(in srgb, var(--color-yellow-400, var(--vsp-v15-material-facc15)) 22%, transparent); }
+.vh-history-icon img { width: var(--vsp-v15-dimension-24px); height: var(--vsp-v15-dimension-24px); object-fit: contain; }
+.vh-history-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--vsp-v15-space-2px); }
+.vh-history-copy strong { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-history-copy small { overflow: hidden; color: var(--sub); font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.vh-history-copy em { font-style: normal; }
+.vh-history-copy em[data-status="pending"] { color: var(--color-yellow-800, var(--vsp-v15-material-854d0e)); }
+.vh-history-copy em[data-status="failed"] { color: var(--color-red-600, var(--vsp-v15-material-bc0022)); }
+.vh-history-group b { flex: none; display: inline-flex; align-items: center; gap: var(--vsp-v15-space-4px); padding-top: var(--vsp-v15-space-1px); font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); font-variant-numeric: tabular-nums; }
+.vh-history-group b[data-sign="in"] { color: var(--color-green-700, var(--vsp-v15-material-15803d)); }
+.vh-history-group b[data-failed] { color: var(--sub); text-decoration: line-through; }
+.vh-history-group b img { width: var(--vsp-v15-dimension-16px); height: var(--vsp-v15-dimension-16px); object-fit: contain; }
+.vh-page[data-mode="dark"] .vh-phone .vh-history-group ul { background: var(--vsp-v15-material-1b1b1b); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-020974ae); }
+.vh-page[data-mode="dark"] .vh-history-group b[data-sign="in"] { color: var(--color-green-400, var(--vsp-v15-material-4ade80)); }
+.vh-page[data-mode="dark"] .vh-history-copy em[data-status="pending"] { color: var(--color-yellow-400, var(--vsp-v15-material-facc15)); }
+@media (prefers-reduced-motion: reduce) { .vh-history, .vh-history[data-closing], .vh-history-list { animation: none; } }
+/* grid items default to min-width:auto, so a long one-line description would stretch the column past the screen */
+.vh-history-list, .vh-history-group { grid-template-columns: minmax(0, 1fr); min-width: 0; }

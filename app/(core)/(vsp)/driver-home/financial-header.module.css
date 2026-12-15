@@ -1,0 +1,184 @@
+.header { padding-bottom: var(--vp-space-stack-md); }
+.header :is(.stackCard, .earningCard, .assetCard, .tool)[class][data-slot="button"] {
+  --btn-secondary-radius: var(--app-radius-card);
+  --btn-shadow: none;
+  --btn-border-width: 0px;
+  --btn-backdrop-blur: 0px;
+}
+.header .accountRow[class][data-slot="button"] {
+  --btn-shadow: none;
+  --btn-border-width: 0px;
+  --btn-backdrop-blur: 0px;
+}
+.caption { display: flex; align-items: center; gap: var(--vp-space-inline-md); color: var(--foreground-secondary); }
+.eye[class] { width: 28px; height: 28px; padding: 0; color: inherit; }
+.eye[class] > span:first-child { background: transparent !important; }
+.total { font-family: var(--font-heading-family); font-size: clamp(32px, 10vw, 42px); font-weight: 600; line-height: 1.2; letter-spacing: -1.4px; margin-top: var(--vp-space-stack-xs); font-variant-numeric: tabular-nums; }
+.summary { padding: var(--vp-space-stack-xl) var(--vp-space-card-padding) var(--vp-space-stack-md); background: var(--sub-primary); border-radius: var(--app-radius-card); }
+.breakdown { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); margin-top: var(--vp-space-section-gap); }
+.accountRow[class] { display: flex; width: 100%; padding: var(--vp-space-surface-block-inset) 0; color: var(--foreground); min-width: 0; }
+.accountRow[class] > span:first-child { background: transparent !important; }
+.accountRow[class] > span:last-child { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.rowLabel { display: inline-flex; align-items: center; gap: var(--vp-space-inline-md); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.rowValue { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); font-size: 14px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.cardAction { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); color: var(--foreground-brand-secondary); font-size: 12px; line-height: 20px; font-weight: 600; }
+.assetCard .cardAction { margin-top: var(--vp-space-stack-xs); }
+.accountChoices { display: flex; gap: var(--vp-space-inline-md); padding-bottom: var(--vp-space-stack-lg); }
+.accountChoices > button { flex: 1; min-height: 36px; }
+.accountChoices > button[aria-pressed="true"] { outline: 1px solid var(--foreground-brand-secondary); color: var(--foreground-brand-secondary); outline-offset: -1px; }
+.miniBalance { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); }
+@media (hover: hover) {
+  .header :is(.assetCard, .earningCard)[class]:hover { transform: translateY(-2px); }
+  .header .accountRow[class]:hover { color: var(--foreground-brand-secondary); }
+}
+.header :is(.assetCard, .earningCard, .accountRow)[class]:focus-visible { outline: 2px solid var(--foreground-brand-secondary); outline-offset: 2px; }
+.header :is(.assetCard, .earningCard)[class] { transition: transform 180ms ease-out; }
+.header :is(.assetCard, .earningCard)[class]:active { transform: scale(.98); }
+.breakdown .accountRow:last-child .rowValue { color: var(--foreground-brand-secondary); }
+.creditStrip { margin-top: var(--vp-space-stack-md); padding: 0 var(--vp-space-card-padding); background: var(--secondary); border-radius: var(--app-radius-card); }
+.emptyWallet { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-lg); padding-block: var(--vp-space-stack-md); }
+.emptyWallet img { filter: grayscale(1); }
+.emptyWallet h2 { font-size: 22px; line-height: 28px; }
+.fund[class] { --btn-primary-bg: var(--brand-secondary); --btn-primary-fg: var(--wallet-accent-foreground); --btn-shadow: 0 6px 24px -8px color-mix(in srgb, var(--brand-secondary) 65%, transparent); }
+.one nav { margin-top: var(--vp-space-section-gap); }
+.chime .available { padding: var(--vp-space-stack-sm) 0 var(--vp-space-section-group-gap); }
+.chime .total { font-size: clamp(36px, 11vw, 46px); }
+.floating, .neutralActions {
+  --foreground: var(--quiet-foreground);
+  --foreground-secondary: var(--quiet-secondary);
+  --foreground-tertiary: var(--quiet-tertiary);
+  color: var(--foreground);
+}
+.floating { background: var(--background); border-radius: var(--app-radius-card); box-shadow: 0 6px 24px -8px color-mix(in srgb, var(--surface-black) 12%, transparent); }
+.earningCard[class] { color: var(--foreground); display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); border-radius: var(--app-radius-card); }
+.earningCard[class] > span:first-child { background: transparent !important; }
+.earningCard[class] > span:last-child { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: var(--vp-space-stack-sm); text-align: left; }
+.earningCard > span:last-child > span:first-child { display: flex; align-items: center; justify-content: space-between; }
+.earningValue { font-family: var(--font-heading-family); font-size: 28px; line-height: 36px; letter-spacing: -.5px; font-weight: 550; }
+.floating .creditStrip { background: var(--background); margin-top: 0; padding-bottom: var(--vp-space-stack-xs); }
+.neutralActions nav { margin-top: var(--vp-space-section-gap); }
+.stackTop { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--vp-space-stack-md); }
+.stack { position: relative; height: 244px; isolation: isolate; }
+.stackCard[class] { --btn-shadow: none; position: absolute; display: block; height: 180px; padding: var(--vp-space-card-padding-compact) var(--vp-space-card-padding); border-radius: var(--app-radius-card); color: var(--foreground); transition: inset 400ms cubic-bezier(.2,.85,.2,1), width 400ms cubic-bezier(.2,.85,.2,1), transform 400ms cubic-bezier(.2,.85,.2,1); text-align: left; }
+.stackCard[data-depth="0"] { z-index: 3; top: 64px; left: 0; width: 100%; }
+.stackCard[data-depth="1"] { z-index: 2; top: 32px; left: 8px; width: calc(100% - 16px); }
+.stackCard[data-depth="2"] { z-index: 1; top: 0; left: 16px; width: calc(100% - 32px); }
+.stackCard[class] > span:first-child { background: var(--secondary) !important; }
+.stackCard[data-account="earn"] > span:first-child { background: color-mix(in srgb, var(--brand-secondary) 13%, var(--background)) !important; }
+.stackCard[data-account="wallet"] { color: var(--wallet-accent-foreground); }
+.stackCard[data-account="wallet"] > span:first-child { background: var(--brand-secondary) !important; }
+.stackCard[class] > span:last-child { display: flex; flex-direction: column; align-items: stretch; width: 100%; height: 100%; gap: var(--vp-space-stack-lg); }
+.cardLine { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); width: 100%; font-size: 12px; line-height: 20px; }
+.cardLine > span:first-child { display: flex; align-items: center; gap: var(--vp-space-inline-sm); }
+.cardBalance { display: block; font-family: var(--font-heading-family); font-size: clamp(26px, 8vw, 36px); line-height: 44px; font-weight: 600; letter-spacing: -1px; }
+.cardDetail { font-size: 12px; line-height: 20px; opacity: .8; }
+.stackCard:not([data-depth="0"]) :is(.cardBalance, .cardDetail) { visibility: hidden; }
+.stackCard[data-depth="0"] .miniBalance { visibility: hidden; }
+.accountPanel { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); margin-top: var(--vp-space-stack-md); min-height: 48px; }
+.accountPanel > p { max-width: 58%; }
+.accountPanel > button { flex-shrink: 0; }
+.monzo nav { margin-top: var(--vp-space-section-gap); }
+.sberBalance { padding: var(--vp-space-stack-xs) 0 var(--vp-space-stack-xl); }
+.sber .total { font-size: 32px; letter-spacing: -1px; }
+.sberAccounts { display: flex; gap: var(--vp-space-inline-md); margin-right: calc(-1 * var(--vp-space-item-gap)); min-width: 0; }
+.quickTools { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); flex-shrink: 0; }
+.tool[class] { width: 56px; height: 80px; padding: 0; border-radius: var(--app-radius-card); }
+.tool[class] > span:first-child { background: var(--background) !important; }
+.accountCarousel { display: flex; gap: var(--vp-space-inline-md); min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--vp-space-card-padding) var(--vp-space-stack-sm) 0; }
+.accountCarousel::-webkit-scrollbar { display: none; }
+.assetCard[class] { position: relative; width: 156px; min-width: 156px; height: 168px; padding: var(--vp-space-card-padding) var(--vp-space-card-padding-compact); border-radius: var(--app-radius-card); color: var(--foreground); scroll-snap-align: start; text-align: left; }
+.assetCard[class] > span:first-child { background: var(--background) !important; }
+.assetCard[class] > span:last-child { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: 100%; height: 100%; gap: var(--vp-space-stack-xs); }
+.assetIcon { margin-bottom: auto; color: var(--foreground-brand-secondary); }
+.assetAmount { font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.assetLabel { font-size: 13px; line-height: 20px; font-weight: 400; color: var(--foreground-secondary); }
+.creditNote { position: absolute; top: 16px; right: 12px; color: var(--foreground-secondary); font-size: 10px; line-height: 16px; font-weight: 400; }
+.sber nav { margin-top: var(--vp-space-stack-xl); }
+.sberEmpty { display: flex; align-items: center; gap: var(--vp-space-inline-lg); margin-top: var(--vp-space-stack-md); }
+.sberEmpty img { filter: grayscale(1); }
+.sberEmpty > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vp-space-stack-md); }
+.sberEmpty .fund { font-size: 14px; padding: var(--vp-space-stack-sm) var(--vp-space-inline-lg); }
+.cashapp {
+  --foreground: var(--quiet-foreground);
+  --foreground-secondary: var(--quiet-secondary);
+  --foreground-tertiary: var(--quiet-tertiary);
+  color: var(--foreground);
+}
+/* Source Money geometry measured at localhost:3202, template=money&mode=native:
+   back card y152/h72; continuous sheet y208; native amount 54/60 with 75px gap;
+   funding actions h52; Savings is a full-width standalone tile. */
+.cashapp.header { padding-bottom: 0; }
+.cashBackdrop { display: flex; align-items: flex-start; justify-content: space-between; height: 72px; margin: var(--vp-space-section-gap) var(--vp-space-detail-gap) calc(-1 * var(--vp-space-section-gap)); padding: var(--vp-space-surface-inline-inset) var(--vp-space-inline-lg); background: color-mix(in srgb, var(--surface-black) 94%, var(--vp-color-background-contextual-white)); border-radius: var(--app-radius-card) var(--app-radius-card) 0 0; color: var(--foreground-white); font-size: 16px; }
+.cashBackdrop > span:first-child { display: flex; align-items: center; gap: var(--vp-space-inline-sm); margin-top: calc(-1 * var(--vp-space-detail-gap)); padding: var(--vp-space-stack-xs) var(--vp-space-surface-inline-inset); border-radius: var(--app-radius-pill); background: color-mix(in srgb, var(--surface-black) 90%, var(--vp-color-background-contextual-white)); font-size: 14px; }
+.cashMoneyWrap { position: relative; background: var(--cashapp-body-surface); border-radius: var(--app-radius-sheet) var(--app-radius-sheet) 0 0; padding: var(--vp-space-stack-lg) var(--vp-space-card-padding) var(--vp-space-stack-sm); margin: var(--vp-space-item-gap-compact) calc(-1 * var(--vp-space-item-gap)) 0; }
+.cashWallet { padding-top: var(--vp-space-stack-lg); }
+.cashWallet .caption { font-weight: 600; color: var(--foreground); }
+.cashWallet .total { font-size: clamp(40px, 13vw, 54px); line-height: 60px; margin-top: var(--vp-space-stack-xs); margin-bottom: calc(var(--vp-space-section-display-gap) + var(--vp-space-stack-md)); padding: 0; }
+.cashWallet .total:has(+ .earningSubbalance) { margin-bottom: 0; }
+.earningSubbalance { display: flex; align-items: center; gap: var(--vp-space-inline-md); margin-top: var(--vp-space-stack-sm); margin-bottom: var(--vp-space-section-break-spacious); min-height: 20px; color: var(--foreground-secondary); font-size: 13px; line-height: 20px; }
+.earningSubbalance > span:last-child { color: var(--foreground); font-variant-numeric: tabular-nums; font-weight: 550; }
+.cashFunding { display: flex; gap: var(--vp-space-inline-md); }
+.cashFunding > button { flex: 1; min-height: 52px; }
+.header .cashFunding > button[data-slot="button"] { color: var(--foreground); --btn-shadow: none; --btn-border-width: 0px; --btn-backdrop-blur: 0px; }
+.cashFunding > button > span:first-child { background: var(--card); }
+.header .cashFunding > button[data-slot="button"][data-variant="primary"] > span:first-child { background: var(--background) !important; }
+.header .cashCards .assetCard[class][data-slot="button"] { --btn-secondary-radius: var(--app-radius-sheet); }
+.cashCards { display: grid; grid-template-columns: 1fr; gap: var(--vp-space-item-gap); margin-top: var(--vp-space-stack-lg); }
+.cashCards .assetCard[class] { --btn-secondary-radius: var(--app-radius-sheet); width: 100%; min-width: 0; height: 148px; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); border-radius: var(--app-radius-sheet); }
+.header .cashCards .assetCard[class] > span:first-child { background: var(--card) !important; }
+.cashCards .assetCard[class] > span:last-child { position: relative; justify-content: center; padding-right: var(--vp-space-section-display-gap); gap: var(--vp-space-detail-gap); }
+.cashCardTop { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; display: grid; place-items: center; }
+.cashCardTop > svg { position: absolute; right: -4px; bottom: -4px; color: var(--foreground-secondary); }
+.cashCardTop > img { object-fit: contain; width: 48px; height: 48px; }
+.cashCards .assetLabel { font-size: 16px; color: var(--foreground); font-weight: 600; }
+.cashCards .assetAmount { font-size: clamp(26px, 8vw, 32px); line-height: 36px; white-space: nowrap; }
+.cashCardNote { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--foreground-secondary); }
+.cashCards .cardAction { margin-top: var(--vp-space-stack-xs); }
+/* 60fps Revolut coachmark: light sweeps left to right along the border,
+   then fades back to a resting button. The glass and light are neutral. */
+.header .glassDeposit[class][data-slot="button"] {
+  color: var(--wallet-deposit-glass-ink, var(--foreground));
+  isolation: isolate;
+  overflow: visible;
+  mask-image: none;
+  --btn-shadow: none;
+  --btn-backdrop-blur: 16px;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.header .glassDeposit[class][data-slot="button"][data-variant] > span:first-child {
+  background: var(--wallet-deposit-glass-fill, linear-gradient(135deg, color-mix(in srgb, var(--foreground) 9%, transparent), color-mix(in srgb, var(--foreground) 4%, transparent))) !important;
+  border: 1px solid color-mix(in srgb, var(--wallet-deposit-neon, var(--foreground)) 65%, transparent);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 40%, transparent), 0 2px 8px -2px color-mix(in srgb, var(--surface-black) 10%, transparent);
+}
+.header .glassDeposit[class][data-slot="button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: calc(var(--vp-size-surface-stroke) * 3 / 2);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--wallet-deposit-neon, var(--foreground)) 35%, transparent) 46%, var(--wallet-deposit-neon, var(--foreground)) 50%, color-mix(in srgb, var(--wallet-deposit-neon, var(--foreground)) 35%, transparent) 54%, transparent 65%);
+  background-size: 300% 100%;
+  mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  -webkit-mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  animation: deposit-sweep 5.2s ease-in-out infinite;
+}
+.header .glassDeposit[class]:active { transform: scale(.98); }
+.header .glassDeposit[class]:active::after { animation-play-state: paused; opacity: .4; }
+@keyframes deposit-sweep {
+  0%, 14% { background-position: 100% 50%; opacity: 0; }
+  22% { opacity: .8; }
+  50% { background-position: 0% 50%; opacity: .8; }
+  62%, 100% { background-position: 0% 50%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .glassDeposit[class][data-slot="button"] { transition: none; }
+  .header .glassDeposit[class][data-slot="button"]::after { animation: none !important; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .stackCard[class], .header :is(.assetCard, .earningCard)[class] { transition: none; } }
+@media (max-width: 359px) { .rowLabel { font-size: 12px; gap: var(--vp-space-inline-xs); } .rowValue { font-size: 12px; gap: var(--vp-space-detail-gap); } .cardLine { font-size: 11px; } }

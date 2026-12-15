@@ -1,0 +1,188 @@
+/* GENERATED — do not edit */
+{
+  "id": "badge",
+  "name": "Badge",
+  "tier": "base",
+  "purpose": "Communicate passive status with Badge or compact label, number and dot BadgeIndicator.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "badge.khi-dung-1b919e",
+        "rule": "Chỉ gắn huy hiệu khi trạng thái thật sự quan trọng; hạn chế huy hiệu cảnh báo và lỗi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "badge.khi-dung-37993b",
+        "rule": "Dùng huy hiệu trạng thái khi một thứ có nhiều trạng thái và người dùng cần biết nó đang ở đâu.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "badge.khi-dung-16c294",
+        "rule": "Đang lọc thì hiện số nhóm bộ lọc đang áp dụng trên nút icon lọc.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "badge.ghep-dfefa6",
+        "rule": "Đặt huy hiệu sát thứ nó mô tả; trên icon thì ở góc trên bên phải, không đè lên icon.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "badge.trang-thai-45d9b9",
+        "rule": "Xem xong nội dung liên quan thì số trên huy hiệu cập nhật hoặc huy hiệu biến mất.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "badge.truy-cap-41d2bb",
+        "rule": "Không báo trạng thái chỉ bằng màu; luôn kèm chữ hoặc icon, màu đủ tương phản.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "badge.noi-dung-993746",
+        "rule": "Chỉ dùng các kiểu huy hiệu có sẵn, không tự chế; cùng trạng thái giữ cùng màu ở mọi nơi.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "badge.noi-dung-c49cb3",
+        "rule": "Số trên huy hiệu ngắn, tối đa 3–4 ký tự kể cả dấu +.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "badge.noi-dung-d0ec29",
+        "rule": "Chữ trên huy hiệu ngắn (1–2 từ), mô tả trạng thái đã có, không dùng động từ ra lệnh.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "icon-button",
+        "rule": "badge.ghep-dfefa6"
+      },
+      {
+        "relation": "related-to",
+        "to": "icon-button",
+        "rule": "badge.khi-dung-16c294"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "item-list",
+        "rule": "item-list.trang-thai-b831e2"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-danger",
+    "color-background-contextual-danger-subtle",
+    "color-background-contextual-info",
+    "color-background-contextual-info-subtle",
+    "color-background-contextual-success",
+    "color-background-contextual-success-subtle",
+    "color-background-contextual-warning",
+    "color-background-contextual-warning-subtle",
+    "color-background-surface-secondary",
+    "color-border-on-surface",
+    "color-component-control-foreground",
+    "color-component-control-foreground-danger",
+    "color-component-transfer-destination-bank-fill",
+    "color-component-transfer-destination-bank-ink",
+    "color-component-transfer-destination-wallet-fill",
+    "color-component-transfer-destination-wallet-ink",
+    "color-foreground-danger",
+    "color-foreground-info",
+    "color-foreground-inverse",
+    "color-foreground-success",
+    "color-foreground-warning",
+    "radius-chip",
+    "radius-indicator-round",
+    "size-badge",
+    "size-badge-dot",
+    "size-badge-indicator",
+    "size-badge-indicator-dot",
+    "size-focus-ring",
+    "space-badge-detected-inset",
+    "space-badge-inset",
+    "space-chip-inset",
+    "space-detail-gap",
+    "space-detail-stack",
+    "space-inline-xs",
+    "space-stack-xs",
+    "type-caption-s",
+    "type-control-caption",
+    "type-transfer-destination-compact",
+    "type-transfer-destination-hint"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

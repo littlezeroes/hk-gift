@@ -1,0 +1,20 @@
+.bottomFade {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--vp-layout-screen-width);
+  height: var(--vp-size-surface-bottom-fade);
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(
+        --wallet-home-content-surface,
+        var(--vp-color-background-surface-primary)
+      )
+      0%,
+    transparent 100%
+  );
+}

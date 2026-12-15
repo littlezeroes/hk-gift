@@ -1,0 +1,56 @@
+/* Service layout study for VinClub Tiện ích (2026-11-05). Switch with ?svcLayout=grouped|tiles|hybrid|rail|cards; default grid unchanged.
+   Mobbin refs: grouped = Setel/Shopee · tiles = Uber · hybrid = Gojek · rail = Grab/Fresha · cards = Vivid. */
+.vh-svc{display:flex;flex-direction:column;gap:var(--vsp-v15-space-24px)}
+.vh-svc h3{margin:0 0 var(--vsp-v15-space-12px);font-size:var(--vsp-v15-type-size-15px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600);color:var(--ink)}
+.vh-svc section{min-width:0}
+/* tiles: every service sits in its own soft tile (Uber) */
+.vh-svc-tile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--vsp-v15-space-8px)}
+.vh-page .vh-svc-tile-grid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--vsp-v15-space-8px);min-height:var(--vsp-v15-dimension-96px);padding:var(--vsp-v15-space-12px) var(--vsp-v15-space-6px) var(--vsp-v15-space-10px);border-radius:var(--vsp-v15-radius-16px);corner-shape:superellipse(1.6);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.vh-svc-tile-grid .vh-3d{width:var(--vsp-v15-dimension-40px);height:var(--vsp-v15-dimension-40px);object-fit:contain;flex:none}
+.vh-svc-tile-grid small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);text-align:center;white-space:normal}
+/* hybrid: top 4 as grid, the rest as rows (Gojek) */
+.vh-svc-list{display:flex;flex-direction:column}
+.vh-page .vh-svc-list button{display:flex;align-items:center;gap:var(--vsp-v15-space-12px);min-height:var(--vsp-v15-dimension-60px);padding:var(--vsp-v15-space-8px) 0;box-shadow:inset 0 var(--vsp-v15-dimension-negative-1px) 0 var(--line)}
+.vh-page .vh-svc-list button:last-child{box-shadow:none}
+.vh-svc-list .vh-3d{width:var(--vsp-v15-dimension-40px);height:var(--vsp-v15-dimension-40px);object-fit:contain;flex:none}
+.vh-svc-list button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:var(--vsp-v15-space-2px)}
+.vh-svc-list strong{font-size:var(--vsp-v15-type-size-15px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vh-svc-list small{font-size:var(--vsp-v15-type-size-13px);line-height:var(--vsp-v15-type-leading-18px);color:var(--sub)}
+.vh-svc-list button>svg{flex:none;color:var(--sub)}
+/* rail: two rows that scroll sideways, "Tất cả" at the end (Grab) */
+.vh-svc-rail{margin:0 var(--vsp-v15-space-negative-22px)}
+.vh-svc-rail-track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:var(--vsp-v15-dimension-76px);column-gap:var(--vsp-v15-space-8px);row-gap:var(--vsp-v15-space-16px);padding:0 var(--vsp-v15-space-22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vsp-v15-space-22px);scrollbar-width:none}
+.vh-svc-rail-track::-webkit-scrollbar{display:none}
+.vh-page .vh-svc-rail-track button{display:flex;flex-direction:column;align-items:center;gap:var(--vsp-v15-space-8px);scroll-snap-align:start;min-width:0}
+.vh-svc-rail-track .vh-3d{width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);object-fit:contain;flex:none}
+.vh-svc-rail-track small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);text-align:center;white-space:normal}
+.vh-svc-rail-all>span{display:grid;place-items:center;width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);border-radius:var(--vsp-v15-radius-14px);corner-shape:superellipse(1.6);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+/* cards: the 4 VinClub uses as large cards, the rest as the compact grid (Vivid) */
+.vh-svc-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--vsp-v15-space-12px)}
+.vh-page .vh-svc-card-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:var(--vsp-v15-space-12px);padding:var(--vsp-v15-space-14px);border-radius:var(--vsp-v15-radius-20px);corner-shape:superellipse(1.6);background:linear-gradient(var(--vsp-v15-angle-160deg),color-mix(in srgb,var(--ink) 3%,transparent),color-mix(in srgb,var(--ink) 7%,transparent))}
+.vh-svc-card-grid .vh-3d{width:var(--vsp-v15-dimension-64px);height:var(--vsp-v15-dimension-64px);object-fit:contain;align-self:center;margin:var(--vsp-v15-space-4px) 0}
+.vh-svc-card-grid button>span{display:flex;flex-direction:column;gap:var(--vsp-v15-space-2px);min-width:0}
+.vh-svc-card-grid strong{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vh-svc-card-grid small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--sub);white-space:normal}
+/* bento, cloned 1:1 from the Yandex Go ref (828×1792 shot → percentages of the content width):
+   two columns 43.8% + 12.4% gutter · hero ≈ 1:1 · stacked tiles 3:1 with the label row between them (≈30% of a column) ·
+   bottom row: four 16.3% squares with 11.6% gutters · labels 12/16 bold under the tiles · art bleeds above the stacked tiles · one green badge centred on a square's top edge. */
+.vh-svc-bento{gap:0}
+.vh-bento-top{display:grid;grid-template-columns:1fr 1fr;column-gap:12.4%;align-items:stretch}
+.vh-bento-stack{display:flex;flex-direction:column}
+.vh-bento-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:11.6%;margin-top:var(--vsp-v15-space-12px)}
+.vh-bento-row+.vh-bento-row{margin-top:var(--vsp-v15-space-14px)}
+.vh-bento-cell{display:flex;min-width:0}
+.vh-page .vh-bento-cell button{display:flex;flex:1;flex-direction:column;align-items:center;min-width:0}
+.vh-bento-tile{position:relative;display:block;width:100%;border-radius:var(--vsp-v15-radius-18px);corner-shape:superellipse(1.6);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.vh-bento-cell small{display:flex;align-items:flex-start;justify-content:center;min-height:var(--vsp-v15-dimension-36px);margin-top:var(--vsp-v15-space-10px);font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-700);text-align:center;white-space:normal;color:var(--ink)}
+.vh-bento-cell[data-size="hero"] button{height:100%}
+.vh-bento-cell[data-size="hero"] .vh-bento-tile{flex:1}
+.vh-bento-cell[data-size="wide"] .vh-bento-tile{aspect-ratio:3/1;border-radius:var(--vsp-v15-radius-16px)}
+.vh-bento-cell[data-size="small"] .vh-bento-tile{aspect-ratio:1;border-radius:var(--vsp-v15-radius-12px)}
+.vh-bento-tile .vh-3d{position:absolute;object-fit:contain;filter:drop-shadow(0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-8px) color-mix(in srgb,var(--ink) 12%,transparent))}
+.vh-bento-cell[data-size="hero"] .vh-bento-tile .vh-3d{left:10%;top:10%;width:80%;height:80%;max-width:none;max-height:none}
+.vh-bento-cell[data-size="wide"] .vh-bento-tile .vh-3d{left:20%;top:-30%;width:60%;height:130%;max-width:none;max-height:none}
+.vh-bento-cell[data-size="small"] .vh-bento-tile .vh-3d{left:8%;top:4%;width:84%;height:84%;max-width:none;max-height:none}
+.vh-bento-tile b{position:absolute;left:50%;top:var(--vsp-v15-dimension-negative-9px);transform:translateX(-50%);padding:var(--vsp-v15-space-2px) var(--vsp-v15-space-8px);border-radius:var(--vsp-v15-radius-999px);background:var(--color-grey-950,var(--vsp-v15-material-0a0a0a));color:var(--color-yellow-400,var(--vsp-v15-material-facc15));font-size:var(--vsp-v15-type-size-11px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-700);white-space:nowrap;z-index:1}
+.vh-bento-more{position:absolute;left:50%;top:50%;width:var(--vsp-v15-dimension-30px);height:var(--vsp-v15-dimension-30px);transform:translate(-50%,-50%);fill:var(--ink)}

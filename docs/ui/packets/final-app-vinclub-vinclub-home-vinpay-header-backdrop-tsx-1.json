@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-1",
+ "title": "DLS final: app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx part 1",
+ "prompt": "DLS packet final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-1. In `app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx` replace EVERY literal on these lines (43 uses) with DLS tokens:\n- 9 [color]: `\"Thành viên\": [\"#6e5a54\", \"#dcc6bc\", \"#f8ede7\"], \"Bạc\": [\"#585c62\", \"#c3c7cc\", \"#f1f2f4\"], \"Vàng\": [\"#6f5221\", \"#c9a560\", \"#f5e7c4\"],`\n- 10 [color]: `\"Bạch Kim\": [\"#46546c\", \"#c3ccd9\", \"#eef2f8\"], \"Kim Cương\": [\"#141416\", \"#4a4b50\", \"#c9ccd3\"], \"Nhân viên\": [\"#55402c\", \"#ad9170\", \"#eadcc6\"],`\n- 14 [color]: `\"Thành viên\": [\"#f6c7b4\", \"#f3d6c4\", \"#fbe7da\"], \"Bạc\": [\"#d9dde2\", \"#c9d3dd\", \"#eef1f4\"], \"Vàng\": [\"#ffcf6e\", \"#f6a97a\", \"#fff0bf\"],`\n- 15 [color]: `\"Bạch Kim\": [\"#b6c6ff\", \"#dcc8ff\", \"#bdeeff\"], \"Kim Cương\": [\"#3d5cff\", \"#9a3cff\", \"#1fb4c8\"], \"Nhân viên\": [\"#e9b38a\", \"#cfa3d9\", \"#f3d8a6\"],`\n- 21 [color]: `const white = \"#ffffff\";`\n- 23 [color]: `const deep = mixHex(ground, \"#000000\", .25), mid = mixHex(ground, metal, .5);`\n- 34 [color]: `const colors = dark ? base.map((c, k) => mixHex(c, \"#0b0b0b\", k % 3 === 1 ? .35 : .7)) : base;`\n- 72 [color]: `const colors = tab === \"events\" ? [\"#040916\", \"#0a1d36\", \"#081020\", \"#234a7d\"]`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx"
+ ],
+ "uses": 43,
+ "minDrop": 35,
+ "allowedPaths": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx"
+ ]
+}

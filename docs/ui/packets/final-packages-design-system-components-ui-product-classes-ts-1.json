@@ -1,0 +1,23 @@
+{
+ "id": "final-packages-design-system-components-ui-product-classes-ts-1",
+ "title": "DLS final: packages/design-system/components/ui/product-classes.ts part 1",
+ "prompt": "DLS packet final-packages-design-system-components-ui-product-classes-ts-1. In `packages/design-system/components/ui/product-classes.ts` replace EVERY literal on these lines (9 uses) with DLS tokens:\n- 7 [spacing]: `\"vp-product-inset-0\": \"inset-0\",`\n- 12 [spacing]: `\"vp-product-important--mt-0\": \"!mt-0\",`\n- 13 [spacing]: `\"vp-product--mt-1px\": \"-mt-[1px]\",`\n- 14 [spacing]: `\"vp-product-mt-1px\": \"mt-[1px]\",`\n- 51 [spacing]: `\"vp-product-gap-3\": \"gap-3\",`\n- 57 [radius]: `\"vp-product-rounded-10\": \"rounded-10\",`\n- 58 [radius]: `\"vp-product-rounded-14\": \"rounded-14\",`\n- 59 [radius]: `\"vp-product-rounded-16\": \"rounded-16\",`\n- 75 [spacing]: `\"vp-product-important--px-0\": \"!px-0\",`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-packages-design-system-components-ui-product-classes-ts-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/components/ui/product-classes.ts"
+ ],
+ "uses": 9,
+ "minDrop": 8,
+ "allowedPaths": [
+  "packages/design-system/components/ui/product-classes.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/components/ui/product-classes.ts"
+ ]
+}

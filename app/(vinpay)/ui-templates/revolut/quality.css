@@ -1,0 +1,93 @@
+/* Color hierarchy: quieter text remains legible on native raised surfaces. */
+:root .uit-token-scope .rev-theme {
+  --uit-color-revolut-secondary-dark: var(--vp-palette-reference-revolut-color-revolut-secondary-dark);
+  --uit-color-revolut-tertiary-dark: var(--vp-palette-reference-revolut-color-revolut-tertiary-dark);
+  --uit-color-revolut-secondary-light: var(--vp-palette-reference-revolut-color-revolut-secondary-light);
+  --uit-color-revolut-tertiary-light: var(--vp-palette-reference-revolut-color-revolut-tertiary-light);
+  --rev-fg-2: var(--uit-color-revolut-secondary-dark);
+  --rev-fg-3: var(--uit-color-revolut-tertiary-dark);
+}
+:root .uit-token-scope .rev-theme[data-mode="light"] {
+  --rev-fg-2: var(--uit-color-revolut-secondary-light);
+  --rev-fg-3: var(--uit-color-revolut-tertiary-light);
+}
+:root .uit-token-scope .rev-theme :is(.rev-row-title,.rev-row-value,.rev-row-label) {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+  letter-spacing: normal;
+}
+:root .uit-token-scope .rev-theme :is(.rev-sub,.rev-meta) {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+}
+:root .uit-token-scope .rev-theme .rev-section {
+  font-size: var(--uit-type-section-size);
+  line-height: var(--uit-type-section-leading);
+  font-weight: var(--uit-type-section-weight);
+  padding-top: var(--vp-space-section-gap);
+  padding-bottom: var(--vp-space-card-padding-compact);
+}
+:root .uit-token-scope .rev-theme .rev-nav-title {
+  font-size: var(--uit-type-nav-size);
+  line-height: var(--uit-type-nav-leading);
+  font-weight: var(--uit-type-nav-weight);
+}
+:root .uit-token-scope .rev-theme .rev-nav:has(> .rev-nav-title) {
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) 24px;
+}
+:root .uit-token-scope .rev-theme :is(.rev-row > span,.rev-searchrow .pill) { min-width: 0; }
+:root .uit-token-scope .rev-theme :is(.rev-icon,.rev-chevron,.rev-avatar,.rev-row > svg,.rev-searchrow svg) { flex-shrink: 0; }
+:root .uit-token-scope .rev-theme :is(.rev-row-value,.rev-amt,.rev-enter,.rev-hero,.rev-price) { font-variant-numeric: tabular-nums; }
+:root .uit-token-scope .rev-theme .rev-row-value { white-space: nowrap; }
+
+/* Physical avatar colors use their own on-color, independent of page mode. */
+:root .uit-token-scope .rev-theme { --uit-color-revolut-avatar-ink: var(--vp-color-foreground-black); }
+:root .uit-token-scope .rev-theme .rev-avatar[style*="--rev-art-60"],
+:root .uit-token-scope .rev-theme .rev-avatar[style*="--rev-art-68"] { color: var(--rev-on-color); }
+:root .uit-token-scope .rev-theme .rev-avatar[style*="--rev-art-65"] { color: var(--uit-color-revolut-avatar-ink); }
+:root .uit-token-scope .rev-theme [style*="--rev-art-81"] { color: var(--rev-on-color); }
+
+/* Foreground must retain full contrast over the native search gradients. */
+:root .uit-token-scope .rev-theme .rev-searchrow .pill { color:var(--rev-fg); }
+/* Axis values retain their measured position; opaque native canvas prevents
+   candlesticks from painting through meaningful label glyphs. */
+:root .uit-token-scope .rev-theme .rev-axis-label { background:var(--rev-bg); }
+
+/* Shared four-pixel rhythm. Keep hero sizes and native control artwork intact. */
+:root .uit-token-scope .rev-theme {
+  line-height: var(--uit-type-leading-20);
+}
+:root .uit-token-scope .rev-theme :is(.rev-status,.rev-note,.rev-ops) {
+  line-height: var(--uit-type-leading-24);
+}
+:root .uit-token-scope .rev-theme :is(.rev-src,.rev-quickamt,.rev-prod-btn,.rev-tool,.rev-sheet p,.rev-price-tk,.rev-price-d,.rev-drop .v) {
+  line-height: var(--uit-type-leading-20);
+}
+:root .uit-token-scope .rev-theme :is(.rev-tabbar > *,.rev-key small) {
+  line-height: var(--uit-type-leading-12);
+}
+:root .uit-token-scope .rev-theme :is(.rev-quick-label,.rev-act-label,.rev-axis,.rev-drop .l) {
+  line-height: var(--uit-type-leading-16);
+}
+:root .uit-token-scope .rev-theme .rev-kb-key {
+  line-height: var(--uit-type-leading-28);
+}
+:root .uit-token-scope .rev-theme :is(.rev-kb-key[data-wide="true"],.rev-kb-key[data-space="true"]) {
+  line-height: var(--uit-type-leading-20);
+}
+:root .uit-token-scope .rev-theme :is(.rev-copy-v,.rev-step-txt b) {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+}
+:root .uit-token-scope .rev-theme :is(.rev-copy-l,.rev-step-txt span) {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+}
+/* Optical exceptions: the 2px amount/caret gap and 1px price baseline preserve
+   glyph alignment. The 34px sheet offset is the device safe area; aurora
+   positions and the 3px focus outline offset belong to art/stroke geometry. */

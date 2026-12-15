@@ -1,0 +1,23 @@
+{
+ "id": "final-ckages-design-system-src-react-dom-styles-home-gold-home-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/home/gold-home.css part 1",
+ "prompt": "DLS packet final-ckages-design-system-src-react-dom-styles-home-gold-home-css-1. In `packages/design-system/src/react-dom/styles/home/gold-home.css` replace EVERY literal on these lines (38 uses) with DLS tokens:\n- 13 [color]: `background: var(--background);`\n- 14 [color]: `color: var(--foreground);`\n- 26 [color]: `background: var(--background);`\n- 74 [color]: `border: var(--vsp-v15-dimension-1px) solid var(--foreground-secondary);`\n- 82 [color]: `background: var(--foreground);`\n- 92 [color]: `background: var(--foreground-secondary);`\n- 107 [color]: `color: var(--foreground);`\n- 136 [color]: `color: var(--foreground-secondary);`\n- 140 [color]: `color: var(--foreground);`\n- 194 [color]: `color: var(--foreground-secondary);`\n- 209 [color]: `text-shadow: 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--background);`\n- 214 [color]: `background: var(--secondary);`\n- 226 [color]: `color: var(--foreground-secondary);`\n- 253 [color]: `background: linear-gradient(var(--secondary),var(--background) 52%);`\n- 257 [color]: `fill: var(--foreground-secondary);`\n- 268 [color]: `background: linear-gradient(transparent,var(--background));`\n- 277 [color]: `background: var(--foreground);`\n- 284 [color]: `background: var(--background);`\n- 286 [color]: `background: color-mix(in srgb,var(--background) 65%,transparent);`\n- 296 [color]: `background: var(--secondary);`\n- 297 [color]: `color: var(--foreground);`\n- 432 [color]: `background: radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),var(--foreground),transparent 65%);`\n- 442 [color]: `color: var(--foreground-secondary);`\n- 474 [color]: `--gold-highlight: color-mix(in srgb,var(--vinclub-primary-gold) 82%,var(--foreground));`\n- 479 [color]: `--gold-shadow: color-mix(in srgb,var(--vinclub-primary-gold) 23%,var(--background));`\n- 494 [color]: `background: var(--foreground);`\n- 496 [color]: `background: color-mix(in srgb,var(--foreground) 7%,transparent);`\n- 535 [color]: `background: var(--secondary);`\n- 549 [color]: `color: var(--foreground-secondary);`\n- 610 [color]: `background: linear-gradient(transparent,var(--background) 35%);`\n- 621 [color]: `background: var(--secondary);`\n- 647 [color]: `background: var(--background);`\n- 654 [color]: `background: var(--color-red-700);`\n- 724 [color]: `background: var(--secondary);`\n- 725 [color]: `color: var(--foreground);`\n- 736 [color]: `color: var(--foreground-secondary);`\n- 748 [color]: `color: var(--foreground-secondary);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-ckages-design-system-src-react-dom-styles-home-gold-home-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/home/gold-home.css"
+ ],
+ "uses": 38,
+ "minDrop": 31,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/home/gold-home.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/home/gold-home.css"
+ ]
+}

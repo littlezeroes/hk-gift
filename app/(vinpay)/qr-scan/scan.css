@@ -1,0 +1,24 @@
+/* [Screen] Quét QR — geometry from Figma 6050:52062 (390×844) */
+.qs-screen { position: relative; width: 100%; max-width: 430px; height: 100dvh; min-height: 640px; margin: 0 auto; overflow: hidden; background: var(--vp-color-background-absolute-black); }
+.qs-camera { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+
+.qs-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--foreground); }
+
+/* Section content: 424px tall, top edge 48px above the cut-out (210 vs 259) */
+.qs-content { position: absolute; left: 0; right: 0; top: calc(50% - calc(var(--vp-space-section-gap) + var(--vp-space-detail-gap)) - 187px); height: 424px; display: flex; justify-content: center; z-index: 1; }
+
+
+
+/* QR_fixedBottom: tabs top = 743 + 16 on an 844 frame */
+.qs-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-lg); padding-top: var(--vp-space-stack-lg); padding-inline: var(--vp-space-card-padding); min-height: 101px; }
+
+/* Info sheet */
+.qs-networks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); }
+.qs-logo { height: 72px; border-radius: var(--vp-radius-list-group); background: var(--secondary); display: flex; align-items: center; justify-content: center; }
+.qs-logo img { display: block; object-fit: contain; }
+.qs-vinpay { font-family: var(--font-title-family); font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.3px; color: var(--foreground); }
+
+/* iPhone frame (desktop preview) */
+.qs-stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: var(--vp-color-component-qr-preview-stage); padding: var(--vp-space-section-gap); }
+@media (max-height: 920px) { .qs-iphone { transform: scale(calc((100vh - var(--vp-space-section-break-spacious)) / (var(--vp-layout-phone-preview-height) + 2 * var(--vp-space-card-padding-compact)))); } }

@@ -1,0 +1,31 @@
+.art {
+  height: 300px;
+  width: 100%;
+}
+.art::before {
+  width: 100%;
+  background-size: cover;
+}
+.perforation {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--vp-space-card-padding-spacious);
+}
+.perforation::before,
+.perforation::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 0;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+.perforation::before { left: -12px; }
+.perforation::after { right: -12px; }
+.perforation span {
+  width: 100%;
+  border-top: 1px dashed var(--border);
+}

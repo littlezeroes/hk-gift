@@ -1,0 +1,732 @@
+{
+  "reviewer": "independent home-feedback agent",
+  "date": "2026-11-05",
+  "scope": "Catalog/spec semantic scan; review-only; no product edits",
+  "coverage": {
+    "blocks": 766,
+    "full_specs_read": 766,
+    "active_categories": 18,
+    "taxonomy_categories": 19,
+    "counts": {
+      "onboarding": 75,
+      "cards": 84,
+      "sheets": 24,
+      "progress": 53,
+      "pickers": 43,
+      "modals": 33,
+      "lists": 43,
+      "gestures": 55,
+      "charts": 38,
+      "navigation": 36,
+      "inputs": 37,
+      "forms": 41,
+      "buttons": 49,
+      "media": 52,
+      "text": 32,
+      "splash": 21,
+      "playground": 26,
+      "animations": 24
+    },
+    "input": "/tmp/nativecook-api.json",
+    "code_index_reference": "/tmp/nativecook-tree.json",
+    "code_or_videos_reviewed_this_scan": 0,
+    "method": "Full spec text read in category batches; explicitly reread truncated segments. Ranking is expert hypothesis, not render performance or user validation."
+  },
+  "latest_user_constraint": "Layout/hierarchy/grouping may change substantially; preserve complete information and required flows. Old immutable-IA assumption superseded.",
+  "shortlist": [
+    {
+      "rank": 1,
+      "id": "bento-expand-grid",
+      "name": "Bento Expand Grid",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/bento-expand-grid/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier",
+        "daily"
+      ],
+      "reason": "Group unequal assets and contextual content by importance, then expand the same tile into its existing destination. This changes grouping and density rather than recolouring cards.",
+      "source_mapping": "rethink/page.tsx:77–94; rethink/rethink.css",
+      "existing_coverage": "Already has asymmetric account bento, but destination continuity is separate. Reuse Card/Button and existing flow owners.",
+      "adaptation_constraints": "No notes application, tile editing or new task states. Preserve both balances and full holder.",
+      "idea_ids": [
+        "C06",
+        "C07",
+        "C18"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 2,
+      "id": "folio-feature-library",
+      "name": "Folio Feature Library",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/folio-feature-library/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily"
+      ],
+      "reason": "Use one featured invitation, labelled compact categories and a recent/secondary list; one clear reading order replaces repeated equally weighted tiles.",
+      "source_mapping": "rethink/page.tsx:93–94; events.tsx:198",
+      "existing_coverage": "Current feature plus secondary grid/list already covers much of this. Only adopt grouping/section rhythm.",
+      "adaptation_constraints": "Generate/new-content actions and recent activity require real data; do not invent them.",
+      "idea_ids": [
+        "C05",
+        "C07",
+        "C13"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 3,
+      "id": "for-you-insights",
+      "name": "For You Insights",
+      "category": "lists",
+      "url": "https://nativecook.dev/blocks/for-you-insights/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial",
+        "daily"
+      ],
+      "reason": "Keep useful metadata in rows; expand the selected illustration/photo into the detail hero so discovery and reading feel like one place.",
+      "source_mapping": "events.tsx; rethink/rethink.css",
+      "existing_coverage": "Original ExperienceRail owns event entry; improve that transition rather than build a parallel reader.",
+      "adaptation_constraints": "Do not import health claims, AI rewrite or unsupported personalization.",
+      "idea_ids": [
+        "C02",
+        "C08",
+        "C16"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 4,
+      "id": "auric-redeem-points",
+      "name": "Auric Redeem Points",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/auric-redeem-points/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier",
+        "daily"
+      ],
+      "reason": "Make points eligibility and active/expired reward conditions inspectable while the source balance stays unchanged. Material belongs to a real owned benefit.",
+      "source_mapping": "december/benefits.tsx; december/legacy-enhancements.tsx",
+      "existing_coverage": "Existing points/benefit destination and summary store own values; current Home only links to them.",
+      "adaptation_constraints": "No reward grant or balance mutation on inspection. Member/Bạc spending does not earn VPoint.",
+      "idea_ids": [
+        "C06",
+        "C19"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 5,
+      "id": "holo-cash-card",
+      "name": "Holo Cash Card",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/holo-cash-card/",
+      "decision": "retain_partial_existing",
+      "layouts": [
+        "atelier"
+      ],
+      "reason": "Retain the light-following foil, physical spring and etched identity on the actual member card; one signature object is enough.",
+      "source_mapping": "premium/use-holo-material.ts:3; rethink/page.tsx:30,79",
+      "existing_coverage": "Already partially ported to web. Additional installation would duplicate material and interaction.",
+      "adaptation_constraints": "Reject source auto-accrual, boost/rate and new finance behavior. Never animate a made-up balance increase.",
+      "idea_ids": [
+        "C06",
+        "C19"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 6,
+      "id": "season-tier-medals",
+      "name": "Season Tier Medals",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/season-tier-medals/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier"
+      ],
+      "reason": "Present current tier, next eligible tier, conditions and remaining requirement as one readable progression in tier detail.",
+      "source_mapping": "december/home-content-tabs.tsx:32; december/tier-detail.tsx",
+      "existing_coverage": "TierCard already shows sample progression and original tier inspection. First reconcile real policy, then refine visual model.",
+      "adaptation_constraints": "No fabricated season, earned medal or points deadline. Tier choice is inspection, not an upgrade.",
+      "idea_ids": [
+        "C06",
+        "C09"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 7,
+      "id": "prismatic-game-profile",
+      "name": "Prismatic Game Profile",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/prismatic-game-profile/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier"
+      ],
+      "reason": "Borrow shared portrait/name/badge continuity when compact pass opens the real profile or tier view.",
+      "source_mapping": "december/home-content-tabs.tsx; december/legacy-enhancements.tsx",
+      "existing_coverage": "Existing pass flight and actual-member-tier profile already cover the main mechanism.",
+      "adaptation_constraints": "Discard game currencies, achievements and profile stats; do not add another parallel profile.",
+      "idea_ids": [
+        "C02",
+        "C06"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 8,
+      "id": "rubber-chain-list",
+      "name": "Rubber Chain List",
+      "category": "lists",
+      "url": "https://nativecook.dev/blocks/rubber-chain-list/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier"
+      ],
+      "reason": "Use compact event rows with date/partner and one expanded detail that exposes price and CTA without obscuring the neighbours.",
+      "source_mapping": "events.tsx:198; rethink/rethink.css",
+      "existing_coverage": "Current secondary events are readable rows. Expansion is a new behavior to test; keep original event destination.",
+      "adaptation_constraints": "Borrow bounded layout response, not trailing text, wobbling money or scroll lag.",
+      "idea_ids": [
+        "C08",
+        "C16"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 9,
+      "id": "origami-fold-list",
+      "name": "Origami Fold List",
+      "category": "lists",
+      "url": "https://nativecook.dev/blocks/origami-fold-list/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier",
+        "daily"
+      ],
+      "reason": "Offer conditions or an event summary open inline, push subsequent rows, and keep at most one expanded.",
+      "source_mapping": "events.tsx; ref-layouts.tsx",
+      "existing_coverage": "Current event cards open overlays; use only if inline comparison proves more useful than the existing overlay.",
+      "adaptation_constraints": "Do not hide mandatory date, price or partner behind the fold. Collapse state needs keyboard semantics.",
+      "idea_ids": [
+        "C08",
+        "C16",
+        "C18"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 10,
+      "id": "expanding-trip-card",
+      "name": "Expanding Trip Card",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/expanding-trip-card/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "Selected experience photo becomes a full detail header while itinerary facts and booking entry emerge beneath it.",
+      "source_mapping": "events.tsx; rethink/page.tsx:94",
+      "existing_coverage": "ExperienceRail and booking already exist. This is continuity around those owners, not a replacement reservation engine.",
+      "adaptation_constraints": "Only render itinerary/availability from actual event data; do not invent travel products.",
+      "idea_ids": [
+        "C04",
+        "C15",
+        "C17"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 11,
+      "id": "stay-booking-card",
+      "name": "Stay Booking Card",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/stay-booking-card/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial",
+        "daily"
+      ],
+      "reason": "Photo, place, date, price and one explicit booking action form a compact decision unit. Useful baseline against elaborate art cards.",
+      "source_mapping": "events.tsx; rethink/rethink.css",
+      "existing_coverage": "Existing event entities already carry the key facts. Improve grouping and readable price hierarchy.",
+      "adaptation_constraints": "Keep request vs confirmed booking accurate and do not introduce rooms or availability not supplied.",
+      "idea_ids": [
+        "C01",
+        "C05",
+        "C11"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 12,
+      "id": "escape-poster-cards",
+      "name": "Escape Poster Cards",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/escape-poster-cards/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "Use coordinated photo/poster identity with stable external title and facts; a controlled flip can reveal supporting information.",
+      "source_mapping": "events.tsx; rethink/rethink.css",
+      "existing_coverage": "Current photographic feature plus four rows offers a simpler structure. Prototype one shared event-art family, not five unrelated styles.",
+      "adaptation_constraints": "Avoid autoplay/flip hiding price and conditions; provide an explicit detail control and reduced-motion alternative.",
+      "idea_ids": [
+        "C03",
+        "C04",
+        "C14"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 13,
+      "id": "frosted-destination-carousel",
+      "name": "Frosted Destination Carousel",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/frosted-destination-carousel/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "Keep destination photography immersive while a bounded metadata panel makes name, location and CTA legible.",
+      "source_mapping": "events.tsx; rethink/rethink.css",
+      "existing_coverage": "Original feature metadata already exists; tokenized scrim/panel refinement is sufficient for the first experiment.",
+      "adaptation_constraints": "No invented hotel counts/ratings. Blur must not lower text contrast; do not turn every section into a rail.",
+      "idea_ids": [
+        "C01",
+        "C11",
+        "C17"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 14,
+      "id": "tilt-poster-parallax",
+      "name": "Tilt Poster Parallax",
+      "category": "gestures",
+      "url": "https://nativecook.dev/blocks/tilt-poster-parallax/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "A coherent layered event illustration reacts subtly to pointer/light; title, price and CTA remain outside the moving artwork.",
+      "source_mapping": "events.tsx; premium/use-holo-material.ts",
+      "existing_coverage": "Fine-pointer spring/reduced-motion hook already exists. Create depth only if art has genuine separated layers.",
+      "adaptation_constraints": "Do not reuse full shader physics over photos or force touch/device-orientation permission.",
+      "idea_ids": [
+        "C04",
+        "C15",
+        "C17"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 15,
+      "id": "city-event-hero",
+      "name": "City Event Hero",
+      "category": "cards",
+      "url": "https://nativecook.dev/blocks/city-event-hero/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "One branded event scene can lead the composition with title, venue/date, partner and action anchored around it.",
+      "source_mapping": "events.tsx; rethink/page.tsx:94",
+      "existing_coverage": "Editorial already places a feature first and account tray after it. Asset production could strengthen that decision.",
+      "adaptation_constraints": "Reject fake countdowns, attendance/social proof and unconnected fireworks; keep account/search reachable.",
+      "idea_ids": [
+        "C03",
+        "C10",
+        "C12"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 16,
+      "id": "chip-morph-menu",
+      "name": "Chip Morph Menu",
+      "category": "navigation",
+      "url": "https://nativecook.dev/blocks/chip-morph-menu/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily",
+        "editorial"
+      ],
+      "reason": "A selected category/filter chip becomes its bounded chooser and returns with the chosen value; origin continuity explains scope.",
+      "source_mapping": "events.tsx; siri-search.tsx",
+      "existing_coverage": "Search and destination filters already have owners; add only a needed experience filter, not a second global navigation.",
+      "adaptation_constraints": "Selection must actually filter the same five entities, with reset and result count.",
+      "idea_ids": [
+        "C13",
+        "C18"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 17,
+      "id": "liquid-search-morph",
+      "name": "Liquid Search Morph",
+      "category": "inputs",
+      "url": "https://nativecook.dev/blocks/liquid-search-morph/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier",
+        "daily",
+        "editorial"
+      ],
+      "reason": "One search origin expands into input/results and returns to the same slot, preserving query and focus.",
+      "source_mapping": "siri-search.tsx; rethink/page.tsx:34,101",
+      "existing_coverage": "Already implemented SiriSearch morph and committed-layout mounting fix. This is a benchmark for restraint, not justification to replace it.",
+      "adaptation_constraints": "Keep real input/IME, cancel and keyboard; never replace user text with scripted typing.",
+      "idea_ids": [
+        "C07",
+        "C12"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 18,
+      "id": "thinking-frame-search",
+      "name": "Thinking Frame Search",
+      "category": "inputs",
+      "url": "https://nativecook.dev/blocks/thinking-frame-search/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "atelier",
+        "daily",
+        "editorial"
+      ],
+      "reason": "Connect submitted query, honest busy state and results in one bounded frame instead of scattering spinners over the Home.",
+      "source_mapping": "siri-search.tsx",
+      "existing_coverage": "Existing thinking/answer states cover the mechanism; refine only if clearer with identical mock disclosure.",
+      "adaptation_constraints": "Do not claim sources are being searched or a model is working when the prototype uses fixed answers.",
+      "idea_ids": [
+        "C07",
+        "C12"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 19,
+      "id": "jelly-sheet",
+      "name": "Jelly Sheet",
+      "category": "sheets",
+      "url": "https://nativecook.dev/blocks/jelly-sheet/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial"
+      ],
+      "reason": "Maintain photo context as detail moves through peek/half/full detents, with price and action anchored independently.",
+      "source_mapping": "events.tsx; december/legacy-enhancements.tsx",
+      "existing_coverage": "Existing overlays/BottomSheet already provide detail and booking. Tune detents/damping rather than implement a new sheet stack.",
+      "adaptation_constraints": "Membrane motion is optional and must not move the hit target or delay dismissal; focus, inert and Escape retained.",
+      "idea_ids": [
+        "C15",
+        "C20"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 20,
+      "id": "detent-method-sheet",
+      "name": "Detent Method Sheet",
+      "category": "sheets",
+      "url": "https://nativecook.dev/blocks/detent-method-sheet/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily",
+        "atelier"
+      ],
+      "reason": "Choose a funding method through legible rows with speed/fee and stable selection across sheet sizes.",
+      "source_mapping": "@vinclub/components/mini-app/vinpay; december/legacy-enhancements.tsx",
+      "existing_coverage": "Funding belongs inside the existing VinPay host. Home should hand off, not duplicate wallet internals.",
+      "adaptation_constraints": "Conditional wallet-scope reference only. No native payment package, fake linked bank or confirmed top-up.",
+      "idea_ids": [
+        "C07",
+        "C18"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 21,
+      "id": "sheet-card-handoff",
+      "name": "Sheet Card Handoff",
+      "category": "sheets",
+      "url": "https://nativecook.dev/blocks/sheet-card-handoff/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily"
+      ],
+      "reason": "After a real state change, the same asset moves from completion sheet into its actual destination list; return and findability become visible.",
+      "source_mapping": "december/benefits.tsx; december/legacy-enhancements.tsx",
+      "existing_coverage": "Existing benefits store is the state owner. No new completion mutation authorized by this scan.",
+      "adaptation_constraints": "Only after persisted confirmation; never reward a tap with an unearned voucher. Destination must be inspectable afterwards.",
+      "idea_ids": [
+        "C18",
+        "C20"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 22,
+      "id": "wallet-transactions",
+      "name": "Wallet Transactions",
+      "category": "lists",
+      "url": "https://nativecook.dev/blocks/wallet-transactions/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily"
+      ],
+      "reason": "A concise account summary followed by a transaction sheet/list supplies hierarchy for actual wallet management.",
+      "source_mapping": "@vinclub/components/mini-app/vinpay; rethink/page.tsx:77,104",
+      "existing_coverage": "Existing wallet iframe owns ledger/actions. Home already exposes the balance and entry.",
+      "adaptation_constraints": "Borrow account hierarchy only on Home; do not create a competing ledger or simulated transactions.",
+      "idea_ids": [
+        "C07",
+        "C08"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 23,
+      "id": "folding-week-agenda",
+      "name": "Folding Week Agenda",
+      "category": "lists",
+      "url": "https://nativecook.dev/blocks/folding-week-agenda/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily"
+      ],
+      "reason": "If genuine reservations exist, next booking stays visible while its agenda compresses into a readable list on scroll.",
+      "source_mapping": "events.tsx; rethink/page.tsx",
+      "existing_coverage": "Current Home has discovery, not an owned-bookings feed. Conditional future composition, not an implemented feature.",
+      "adaptation_constraints": "Never relabel promotional events as booked. Calendar needs real dates/timezones/status plus explicit list alternative.",
+      "idea_ids": [
+        "C07",
+        "C14"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 24,
+      "id": "collapsing-player-header",
+      "name": "Collapsing Player Header",
+      "category": "navigation",
+      "url": "https://nativecook.dev/blocks/collapsing-player-header/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "daily",
+        "editorial"
+      ],
+      "reason": "Compress the same account/status object into a concise scroll header so context survives while discovery gets space.",
+      "source_mapping": "rethink/page.tsx; rethink/rethink.css",
+      "existing_coverage": "Existing header/account sections are static. Test account compression only where it does not compete with search.",
+      "adaptation_constraints": "No player metaphor. Stable target positions, visible balance privacy and reduced motion remain.",
+      "idea_ids": [
+        "C07",
+        "C10"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    },
+    {
+      "rank": 25,
+      "id": "event-pass-share",
+      "name": "Event Pass Share",
+      "category": "sheets",
+      "url": "https://nativecook.dev/blocks/event-pass-share/",
+      "decision": "prototype_or_refine_mechanism",
+      "layouts": [
+        "editorial",
+        "atelier"
+      ],
+      "reason": "Share an actual invitation/pass with clear title, place/date and explicit share/copy; glass is a framing material, not the information.",
+      "source_mapping": "events.tsx; december/legacy-enhancements.tsx",
+      "existing_coverage": "Current event detail exists; native share/export is not established here. Conditional extension requiring web share/clipboard fallback.",
+      "adaptation_constraints": "Event-information QR is not payment, admission proof or a valid redeemable ticket. Preserve truthful labeling.",
+      "idea_ids": [
+        "C09",
+        "C20"
+      ],
+      "evidence_level": "full_public_spec_read; no_current_scan_code_or_video_inspection",
+      "validation": "Same data and task versus existing layout; screenshot320/390/430; open/back/focus; keyboard/touch/reduced-motion; no unconfirmed data mutation."
+    }
+  ],
+  "traps": [
+    {
+      "id": "aura-wallet-widget",
+      "name": "Aura Wallet Widget",
+      "url": "https://nativecook.dev/blocks/aura-wallet-widget/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Dragging a recipient implies sending, increments amount and changes balance.",
+      "allowed_salvage": "Salvage glass/material only; explicit review plus real backend before any mutation.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "drag-card-to-send",
+      "name": "Drag Card to Send",
+      "url": "https://nativecook.dev/blocks/drag-card-to-send/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Release-to-send changes money with a gesture; accidental activation and fake transfer truth.",
+      "allowed_salvage": "Do not port send behavior. Existing VinPay remains owner.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "slingshot-send-money",
+      "name": "Slingshot Send Money",
+      "url": "https://nativecook.dev/blocks/slingshot-send-money/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Pull anywhere and release past threshold sends; main interaction substitutes choreography for transaction review.",
+      "allowed_salvage": "Reject Home integration; motion never constitutes financial authorization.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "send-money-cards",
+      "name": "Send Money Cards",
+      "url": "https://nativecook.dev/blocks/send-money-cards/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Money-card drag to contacts invites accidental sending and introduces unsupported recipient/transfer flows.",
+      "allowed_salvage": "Reject action semantics; if ever added, require actual payment product scope.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "perforated-coupon-tear",
+      "name": "Perforated Coupon Tear",
+      "url": "https://nativecook.dev/blocks/perforated-coupon-tear/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Tearing locally marks REDEEMED and flies ticket to wallet.",
+      "allowed_salvage": "Physical inspection may be decorative; redemption must be server-confirmed and recoverable.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "payment-check-burst",
+      "name": "Payment Check Burst",
+      "url": "https://nativecook.dev/blocks/payment-check-burst/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Payment-complete receipt plus peel-to-claim+400points implies two unverified business outcomes.",
+      "allowed_salvage": "Only animate real backend-confirmed receipt; reward policy must be real. Member eligibility differs.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "cashback-cloud-card",
+      "name": "Cashback Cloud Card",
+      "url": "https://nativecook.dev/blocks/cashback-cloud-card/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Squeezing a cloud transfers cashback to the main balance.",
+      "allowed_salvage": "Reject cashback/account mutation. No new budget or reward rule from a visual sample.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "lucky-task-hub",
+      "name": "Lucky Task Hub",
+      "url": "https://nativecook.dev/blocks/lucky-task-hub/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Spin/flip/ranking hub combines invented missions, chance and reward balances.",
+      "allowed_salvage": "No random reward just to make Home exciting; standalone game requires separate validated scope.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "tap-earn-coin",
+      "name": "Tap Earn Coin",
+      "url": "https://nativecook.dev/blocks/tap-earn-coin/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Repeated taps manufacture earnings and invites.",
+      "allowed_salvage": "Reject fabricated VPoint accrual and engagement bait.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "dice-board-rewards",
+      "name": "Dice Board Rewards",
+      "url": "https://nativecook.dev/blocks/dice-board-rewards/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Die outcome automatically pays out coins/gifts/coupons.",
+      "allowed_salvage": "Do not imply chance rewards, granted inventory or real payout.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "raffle-drum-spin",
+      "name": "Raffle Drum Spin",
+      "url": "https://nativecook.dev/blocks/raffle-drum-spin/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Bingo draw produces a gold ticket and claim state with no backend assurance.",
+      "allowed_salvage": "Material research only; reject random winning claim and entry numbering.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "confetti-gift-offer",
+      "name": "Confetti Gift Offer",
+      "url": "https://nativecook.dev/blocks/confetti-gift-offer/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Invented-70% countdown and guilt-framed exit sheet add pressure and false scarcity.",
+      "allowed_salvage": "Reject fake deadline, discount and obstructed dismissal.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "frost-wipe-alert",
+      "name": "Frost Wipe Alert",
+      "url": "https://nativecook.dev/blocks/frost-wipe-alert/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Critical advisory is unreadable until user wipes the screen, including controls.",
+      "allowed_salvage": "Reject content/interaction occlusion; important messages must be readable immediately.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "rotating-suggestions-input",
+      "name": "Rotating Suggestions Input",
+      "url": "https://nativecook.dev/blocks/rotating-suggestions-input/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Suggestion tap types and automatically sends the query; rotating content moves targets.",
+      "allowed_salvage": "Suggestions may populate a draft with explicit send; do not autosubmit.",
+      "evidence_level": "spec_only"
+    },
+    {
+      "id": "aquarium-feed-list",
+      "name": "Aquarium Feed List",
+      "url": "https://nativecook.dev/blocks/aquarium-feed-list/",
+      "decision": "reject_described_mechanism_for_home",
+      "reason": "Living fish, caustics and decorative physics dominate an information list.",
+      "allowed_salvage": "Reject ambient effect layer on daily Home; one coherent signature object is enough.",
+      "evidence_level": "spec_only"
+    }
+  ],
+  "unlisted_policy": "All remaining specs were read but are not endorsed. Not included does not mean universally bad; many fit unrelated products, marketing/onboarding or future scopes. No generic automated category routing is presented as individualized approval.",
+  "hard_gates": [
+    "Complete current information manifest and5 original experiences",
+    "Original flow owners and truthful unavailable states",
+    "No auto accrual, random rewards, autosubmit or fake successful/confirmed state",
+    "Tokenized coherent materials and existing component library",
+    "Keyboard/focus/inert/Escape and readable metadata; motion optional",
+    "Actual browser renders and state transitions required before scoring implementation"
+  ]
+}

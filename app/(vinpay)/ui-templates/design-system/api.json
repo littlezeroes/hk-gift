@@ -1,0 +1,1898 @@
+{
+  "button": {
+    "interfaces": [
+      {
+        "name": "ButtonProps",
+        "extends": "extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof buttonVariants>",
+        "properties": [
+          {
+            "name": "isLoading",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "leftIcon",
+            "type": "React.ReactNode",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "primary",
+        "secondary",
+        "surface"
+      ],
+      "intent": [
+        "default",
+        "danger"
+      ],
+      "size": [
+        "48",
+        "40",
+        "32"
+      ]
+    }
+  },
+  "button-group": {
+    "interfaces": [
+      {
+        "name": "ButtonGroupProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "layout",
+            "type": "\"horizontal\" | \"vertical\"",
+            "optional": true
+          },
+          {
+            "name": "size",
+            "type": "ButtonProps[\"size\"]",
+            "optional": true
+          },
+          {
+            "name": "primaryLabel",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "secondaryLabel",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "showSecondary",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "primaryProps",
+            "type": "Omit<ButtonProps, \"variant\" | \"size\" | \"children\">",
+            "optional": true
+          },
+          {
+            "name": "secondaryProps",
+            "type": "Omit<ButtonProps, \"variant\" | \"size\" | \"children\">",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "layout": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "text-button": {
+    "interfaces": [
+      {
+        "name": "TextButtonProps",
+        "extends": "extends React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof textButtonVariants>",
+        "properties": []
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "size": [
+        "24",
+        "20"
+      ]
+    }
+  },
+  "header": {
+    "interfaces": [
+      {
+        "name": "SearchBarProps",
+        "extends": "extends React.InputHTMLAttributes<HTMLInputElement>",
+        "properties": [
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "actionLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onAction",
+            "type": "() => void",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "TabItem",
+        "extends": "",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "TabBarProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "tabs",
+            "type": "TabItem[]",
+            "optional": false
+          },
+          {
+            "name": "activeTab",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onTabChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "HeaderProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "variant",
+            "type": "\"default\" | \"large-title\" | \"vp-header\"",
+            "optional": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "largeTitle",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "leading",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "trailing",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "showSearch",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "searchProps",
+            "type": "SearchBarProps",
+            "optional": true
+          },
+          {
+            "name": "tabs",
+            "type": "TabItem[]",
+            "optional": true
+          },
+          {
+            "name": "activeTab",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onTabChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "showStatusBar",
+            "type": "boolean",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "StatusBar({ variant = \"default\" }: { variant?: \"default\" | \"vp\" })",
+      "SearchBar({ wrapperClassName, className, actionLabel, onAction, ...props }: SearchBarProps)",
+      "TabBar({ tabs, activeTab, onTabChange, className }: TabBarProps)",
+      "Header({\n  variant = \"default\",\n  title,\n  largeTitle,\n  description,\n  leading,\n  trailing,\n  showSearch,\n  searchProps,\n  tabs,\n  activeTab,\n  onTabChange,\n  showStatusBar = true,\n  className,\n  ...props\n}: HeaderProps)"
+    ],
+    "variants": {
+      "variant": [
+        "default",
+        "large-title",
+        "vp-header"
+      ]
+    }
+  },
+  "text-field": {
+    "interfaces": [
+      {
+        "name": "TextFieldProps",
+        "extends": "extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\">",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "helpText",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "leadingIcon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "trailingIcon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "checkbox": {
+    "interfaces": [
+      {
+        "name": "CheckboxProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "checked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "defaultChecked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "indeterminate",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(checked: boolean) => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "item-list": {
+    "interfaces": [
+      {
+        "name": "ItemListItemProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "sublabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "subtitle",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "metadata",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "subMetadata",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "prefix",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "prefixType",
+            "type": "\"avatar\" | \"icon\"",
+            "optional": true
+          },
+          {
+            "name": "showChevron",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "suffix",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "divider",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onPress",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "ItemListProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "ItemListItem({\n  label,\n  sublabel,\n  subtitle,\n  metadata,\n  subMetadata,\n  prefix,\n  prefixType = \"avatar\",\n  showChevron = false,\n  suffix,\n  divider = false,\n  onPress,\n  className,\n}: ItemListItemProps)",
+      "ItemList({ className, children, ...props }: ItemListProps)"
+    ],
+    "variants": {
+      "prefixType": [
+        "avatar",
+        "icon"
+      ]
+    }
+  },
+  "dialog": {
+    "interfaces": [
+      {
+        "name": "DialogProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "open",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "type",
+            "type": "\"default\" | \"icon\" | \"image\"",
+            "optional": true
+          },
+          {
+            "name": "image",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "iconType",
+            "type": "\"warning\" | \"error\" | \"info\" | \"verify\"",
+            "optional": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "primaryLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "secondaryLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "footerProps",
+            "type": "Omit<ButtonGroupProps, \"layout\" | \"primaryLabel\" | \"secondaryLabel\">",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "Dialog({\n  open,\n  onClose,\n  type = \"default\",\n  image,\n  icon,\n  iconType,\n  title,\n  description,\n  primaryLabel = \"Confirm\",\n  secondaryLabel = \"Cancel\",\n  footerProps,\n  className,\n}: DialogProps)"
+    ],
+    "variants": {
+      "type": [
+        "default",
+        "icon",
+        "image"
+      ],
+      "iconType": [
+        "warning",
+        "error",
+        "info",
+        "verify"
+      ]
+    }
+  },
+  "bottom-sheet": {
+    "interfaces": [
+      {
+        "name": "BottomSheetProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "open",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "inline",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "showHomeIndicator",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "height",
+            "type": "\"hug\" | \"max\"",
+            "optional": true
+          },
+          {
+            "name": "slotLayout",
+            "type": "\"vertical\" | \"horizontal\"",
+            "optional": true
+          },
+          {
+            "name": "title",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "onBack",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "closeIcon",
+            "type": "\"chevron\" | \"x\"",
+            "optional": true
+          },
+          {
+            "name": "headerRight",
+            "type": "React.ReactNode",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "BottomSheet({\n  open,\n  onClose,\n  children,\n  className,\n  height = \"hug\",\n  slotLayout = \"vertical\",\n  title,\n  onBack,\n  closeIcon = \"chevron\",\n  headerRight,\n  inline = false,\n  showHomeIndicator = true,\n}: BottomSheetProps)"
+    ],
+    "variants": {
+      "height": [
+        "hug",
+        "max"
+      ],
+      "slotLayout": [
+        "vertical",
+        "horizontal"
+      ],
+      "closeIcon": [
+        "chevron",
+        "x"
+      ]
+    }
+  },
+  "feedback-state": {
+    "interfaces": [
+      {
+        "name": "FeedbackStateProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "actionLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "actionProps",
+            "type": "Omit<ButtonProps, \"children\" | \"variant\" | \"size\">",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "\"default\" | \"status\"",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "FeedbackState({\n  icon,\n  title,\n  description,\n  actionLabel,\n  actionProps,\n  variant = \"default\",\n  className,\n  ...props\n}: FeedbackStateProps)"
+    ],
+    "variants": {
+      "variant": [
+        "default",
+        "status"
+      ]
+    }
+  },
+  "inform-message": {
+    "interfaces": [
+      {
+        "name": "InformMessageProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof informMessageVariants>",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "body",
+            "type": "React.ReactNode",
+            "optional": false
+          },
+          {
+            "name": "actionLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onAction",
+            "type": "() => void",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "InformMessage({\n  hierarchy,\n  icon,\n  body,\n  actionLabel,\n  onAction,\n  className,\n  ...props\n}: InformMessageProps)"
+    ],
+    "variants": {
+      "hierarchy": [
+        "secondary",
+        "primary",
+        "warning",
+        "success",
+        "error"
+      ]
+    }
+  },
+  "toast-bar": {
+    "interfaces": [
+      {
+        "name": "ToastBarProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">,\n    VariantProps<typeof toastBarVariants>",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "body",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "actionLabel",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onAction",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "SolidStatusIcon({ kind, cut }: { kind: \"info\" | \"error\" | \"success\"; cut: string })",
+      "ToastBar({\n  type = \"default\",\n  icon,\n  title,\n  body,\n  actionLabel,\n  onAction,\n  onClose,\n  className,\n  ...props\n}: ToastBarProps)"
+    ],
+    "variants": {
+      "type": [
+        "default",
+        "error",
+        "success"
+      ]
+    }
+  },
+  "section": {
+    "interfaces": [
+      {
+        "name": "SectionProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+        "properties": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": false
+          },
+          {
+            "name": "variant",
+            "type": "\"card\" | \"page\"",
+            "optional": true
+          },
+          {
+            "name": "action",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onAction",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "titlePrefix",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "paddingTop",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "paddingBottom",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "layout",
+            "type": "\"vertical\" | \"horizontal\"",
+            "optional": true
+          },
+          {
+            "name": "contentClassName",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "Section({\n  title,\n  children,\n  variant = \"card\",\n  action,\n  onAction,\n  titlePrefix,\n  paddingTop = true,\n  paddingBottom = true,\n  layout = \"vertical\",\n  contentClassName,\n  className,\n  ...props\n}: SectionProps)"
+    ],
+    "variants": {
+      "variant": [
+        "card",
+        "page"
+      ],
+      "layout": [
+        "vertical",
+        "horizontal"
+      ]
+    }
+  },
+  "fixed-bottom": {
+    "interfaces": [
+      {
+        "name": "FixedBottomProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "showHomeIndicator",
+            "type": "boolean",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "tab": {
+    "interfaces": [
+      {
+        "name": "TabItem",
+        "extends": "",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "dot",
+            "type": "boolean",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "TabProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "tabs",
+            "type": "TabItem[]",
+            "optional": false
+          },
+          {
+            "name": "activeTab",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onTabChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "\"primary\" | \"secondary\"",
+            "optional": true
+          },
+          {
+            "name": "size",
+            "type": "\"40\" | \"32\"",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "primary",
+        "secondary"
+      ],
+      "size": [
+        "40",
+        "32"
+      ]
+    }
+  },
+  "search-bar": {
+    "interfaces": [
+      {
+        "name": "SearchBarProps",
+        "extends": "extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"onChange\">",
+        "properties": [
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onClear",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "trailing",
+            "type": "React.ReactNode",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "badge": {
+    "interfaces": [
+      {
+        "name": "BadgeProps",
+        "extends": "extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants>",
+        "properties": [
+          {
+            "name": "dot",
+            "type": "boolean",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "BadgeIndicatorProps",
+        "extends": "extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeIndicatorVariants>",
+        "properties": []
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "default",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "type": [
+        "label",
+        "number",
+        "dot"
+      ],
+      "outline": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "label": {
+    "interfaces": [
+      {
+        "name": "LabelProps",
+        "extends": "extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof labelVariants>",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "general",
+        "default",
+        "success",
+        "info",
+        "warning",
+        "error",
+        "danger",
+        "special"
+      ]
+    }
+  },
+  "tip": {
+    "interfaces": [],
+    "signatures": [
+      "Tip({\n  children,\n  text,\n  theme = \"default\",\n}: {\n  children: React.ReactNode\n  text: string\n  /** Figma \"◐ theme\" */\n  theme?: \"default\" | \"inverse\"\n})"
+    ],
+    "variants": {}
+  },
+  "skeleton": {
+    "interfaces": [
+      {
+        "name": "SkeletonProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof skeletonVariants>",
+        "properties": [
+          {
+            "name": "width",
+            "type": "string | number",
+            "optional": true
+          },
+          {
+            "name": "height",
+            "type": "string | number",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "Skeleton({\n  variant,\n  width,\n  height,\n  className,\n  style,\n  ...props\n}: SkeletonProps)"
+    ],
+    "variants": {
+      "variant": [
+        "shape",
+        "text",
+        "circle",
+        "rect",
+        "card"
+      ]
+    }
+  },
+  "divider": {
+    "interfaces": [
+      {
+        "name": "DividerProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof dividerVariants>",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "lineStyle",
+            "type": "\"solid\" | \"dash\" | \"big\"",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "Divider({\n  variant,\n  orientation = \"horizontal\",\n  lineStyle = \"solid\",\n  label,\n  className,\n  ...props\n}: DividerProps)"
+    ],
+    "variants": {
+      "lineStyle": [
+        "solid",
+        "dash",
+        "big"
+      ],
+      "variant": [
+        "full",
+        "inset"
+      ],
+      "orientation": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "device": {
+    "interfaces": [
+      {
+        "name": "StatusBarProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof statusBarVariants>",
+        "properties": [
+          {
+            "name": "time",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "HomeIndicatorProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof homeIndicatorVariants>",
+        "properties": []
+      }
+    ],
+    "signatures": [
+      "SignalIcon()",
+      "WifiIcon()",
+      "BatteryIcon()",
+      "StatusBar({\n  os = \"dynamic-island\",\n  theme,\n  transparent,\n  time = \"9:41\",\n  className,\n  ...props\n}: StatusBarProps)",
+      "HomeIndicator({ theme, transparent, className, ...props }: HomeIndicatorProps)"
+    ],
+    "variants": {
+      "os": [
+        "dynamic-island",
+        "notch",
+        "ios",
+        "android"
+      ],
+      "theme": [
+        "default",
+        "reverse"
+      ],
+      "transparent": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "toggle": {
+    "interfaces": [
+      {
+        "name": "ToggleProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "checked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "defaultChecked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(checked: boolean) => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "radio": {
+    "interfaces": [
+      {
+        "name": "RadioProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "checked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "defaultChecked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(checked: boolean) => void",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "\"aria-label\"",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "chip": {
+    "interfaces": [
+      {
+        "name": "ChipProps",
+        "extends": "extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"color\">,\n    Omit<VariantProps<typeof chipVariants>, \"selected\">",
+        "properties": [
+          {
+            "name": "selected",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "onClose",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "onPress",
+            "type": "() => void",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "filled",
+        "outline"
+      ],
+      "size": [
+        "sm",
+        "md"
+      ],
+      "selected": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "pin-input": {
+    "interfaces": [
+      {
+        "name": "PinInputProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "length",
+            "type": "4 | 6 | 8",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "secure",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "length": [
+        "4",
+        "6",
+        "8"
+      ]
+    }
+  },
+  "avatar": {
+    "interfaces": [],
+    "signatures": [
+      "Avatar({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Root> & {\n  size?: \"default\" | \"sm\" | \"lg\"\n})",
+      "AvatarImage({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Image>)",
+      "AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Fallback>)",
+      "AvatarBadge({ className, ...props }: React.ComponentProps<\"span\">)",
+      "AvatarGroup({ className, ...props }: React.ComponentProps<\"div\">)",
+      "AvatarGroupCount({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">)"
+    ],
+    "variants": {}
+  },
+  "card": {
+    "interfaces": [],
+    "signatures": [
+      "Card({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardHeader({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardTitle({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardDescription({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardAction({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardContent({ className, ...props }: React.ComponentProps<\"div\">)",
+      "CardFooter({ className, ...props }: React.ComponentProps<\"div\">)"
+    ],
+    "variants": {}
+  },
+  "glass-bar": {
+    "interfaces": [
+      {
+        "name": "GlassBarItem",
+        "extends": "",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": false
+          },
+          {
+            "name": "activeIcon",
+            "type": "React.ReactNode",
+            "optional": true
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "GlassBarMainItem",
+        "extends": "",
+        "properties": [
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "optional": false
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "onClick",
+            "type": "() => void",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "GlassBarProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "items",
+            "type": "GlassBarItem[]",
+            "optional": false
+          },
+          {
+            "name": "activeItem",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onItemChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "mainItem",
+            "type": "GlassBarMainItem",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "GlassBar({\n  items,\n  activeItem,\n  onItemChange,\n  mainItem,\n  className,\n  ...props\n}: GlassBarProps)"
+    ],
+    "variants": {}
+  },
+  "image-frame": {
+    "interfaces": [
+      {
+        "name": "ImageFrameProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">,\n    VariantProps<typeof imageFrameVariants>",
+        "properties": [
+          {
+            "name": "src",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "alt",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "ImageFrameContent({\n  src,\n  alt = \"\",\n  ratio,\n  scaleBy,\n  radius,\n  className,\n  ...props\n}: ImageFrameProps)",
+      "ImageFrame(props: ImageFrameProps)"
+    ],
+    "variants": {
+      "ratio": [
+        "1:1",
+        "1:2",
+        "9:16",
+        "2:3",
+        "3:4",
+        "4:5",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:9",
+        "2:1",
+        "3:1",
+        "4:1",
+        "square",
+        "wide",
+        "tall"
+      ],
+      "scaleBy": [
+        "width",
+        "height"
+      ],
+      "radius": [
+        "none",
+        "8",
+        "14",
+        "28"
+      ]
+    }
+  },
+  "pagination": {
+    "interfaces": [
+      {
+        "name": "PaginationProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+        "properties": [
+          {
+            "name": "total",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "current",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "onChange",
+            "type": "(index: number) => void",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "\"dot\" | \"slick\"",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "dot",
+        "slick"
+      ]
+    }
+  },
+  "terms": {
+    "interfaces": [
+      {
+        "name": "TermsProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">,\n    VariantProps<typeof termsVariants>",
+        "properties": [
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": false
+          },
+          {
+            "name": "withCheckbox",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "checked",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(checked: boolean) => void",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "TermsGroupProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "Terms({\n  children,\n  variant,\n  withCheckbox = false,\n  checked,\n  onChange,\n  className,\n  ...props\n}: TermsProps)",
+      "TermsGroup({ children, className, ...props }: TermsGroupProps)"
+    ],
+    "variants": {
+      "variant": [
+        "default",
+        "fixed-bottom"
+      ]
+    }
+  },
+  "uploader": {
+    "interfaces": [
+      {
+        "name": "UploaderProps",
+        "extends": "extends React.HTMLAttributes<HTMLDivElement>",
+        "properties": [
+          {
+            "name": "accept",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onUpload",
+            "type": "(file: File) => void",
+            "optional": true
+          },
+          {
+            "name": "preview",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onRemove",
+            "type": "() => void",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "\"tile\" | \"dropzone\"",
+            "optional": true
+          },
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [
+      "RemoveAction({ onClick }: { onClick: () => void })",
+      "Uploader({\n  accept,\n  onUpload,\n  preview,\n  onRemove,\n  disabled = false,\n  variant = \"dropzone\",\n  className,\n  children,\n  ...props\n}: UploaderProps)"
+    ],
+    "variants": {
+      "variant": [
+        "tile",
+        "dropzone"
+      ]
+    }
+  },
+  "dropdown": {
+    "interfaces": [
+      {
+        "name": "DropdownOption",
+        "extends": "",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "DropdownProps",
+        "extends": "",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "options",
+            "type": "DropdownOption[]",
+            "optional": false
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "helpText",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "date-field": {
+    "interfaces": [
+      {
+        "name": "DateFieldProps",
+        "extends": "extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "value",
+            "type": "Date",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(date: Date | undefined) => void",
+            "optional": true
+          },
+          {
+            "name": "min",
+            "type": "Date",
+            "optional": true
+          },
+          {
+            "name": "max",
+            "type": "Date",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "helpText",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "optional": true
+          },
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  },
+  "special-text-field": {
+    "interfaces": [
+      {
+        "name": "SpecialTextFieldProps",
+        "extends": "extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\" | \"onChange\">",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "helpText",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "\"field\" | \"amount\"",
+            "optional": true
+          },
+          {
+            "name": "format",
+            "type": "\"currency\" | \"phone\" | \"card\"",
+            "optional": true
+          },
+          {
+            "name": "currencySymbol",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "prefix",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {
+      "variant": [
+        "field",
+        "amount"
+      ],
+      "format": [
+        "currency",
+        "phone",
+        "card"
+      ]
+    }
+  },
+  "text-area": {
+    "interfaces": [
+      {
+        "name": "TextAreaProps",
+        "extends": "extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, \"onChange\">",
+        "properties": [
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "helpText",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "error",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "onChange",
+            "type": "(value: string) => void",
+            "optional": true
+          },
+          {
+            "name": "maxLength",
+            "type": "number",
+            "optional": true
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "optional": true
+          },
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "signatures": [],
+    "variants": {}
+  }
+}

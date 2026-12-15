@@ -1,0 +1,729 @@
+
+## 0. Document Setting
+Product Name | VinClub Mua sắm: Sự kiện và vé sự kiện
+Version | v0.2
+Author(s) | Khue Tran
+Last Updated | 2026-11-11
+Status | BẢN NHÁP
+Bộ tài liệu | VCL-WS3-Marketplace · PRD-MKP-01 đến PRD-MKP-07. PRD này tả hành trình UF_MEVT sau khi khách chạm một sự kiện; phụ thuộc PRD-MKP-01 (lối vào, thông báo), PRD-MKP-06 (cấu hình, vận hành), PRD-MKP-07 (soát vé) và Loyalty VX.
+### Table of Contents
+[TOC]
+## 1. Executive Summary
+Khách xem sự kiện của hệ sinh thái Vingroup trong tab Mua sắm, đặt nhắc mở bán, xếp hàng ở phòng chờ, chọn khu vực và chỗ, thanh toán và nhận vé có QR trên App VinClub. Hạn go-live: 31/12/2026.
+Sau mỗi thao tác, khách cần biết: sự kiện đã mở bán chưa, mình đang ở vị trí nào trong hàng đợi, chỗ được giữ tới khi nào, tiền và điểm đã bị trừ chưa, vé đã có QR chưa.
+### Phạm vi sản phẩm (Product Scope)
+  - Khám phá: danh sách, lọc trạng thái, chi tiết với một CTA theo trạng thái.
+  - Nhắc và lưu: “Nhắc tôi” khi mở bán, lưu sự kiện, thêm vào lịch.
+  - Mở bán: phòng chờ, presale hội viên theo hạng, nhiều đợt mở bán.
+  - Chọn vé: khu vực, chỗ ngồi hoặc số lượng vé đứng, giới hạn vé mỗi khách, giữ chỗ có đếm ngược.
+  - Thanh toán và vé: giỏ hàng, người nhận, ưu đãi, thanh toán, kết quả, “Vé của tôi”, QR, Pre-checkin.
+### Ngoài phạm vi (Out of Scope)
+  - Rail Sự kiện trên hub, chuông và danh sách thông báo: PRD-MKP-01 (EP_MRAI, EP_MNTF).
+  - Tạo, duyệt sự kiện; cấu hình đợt, khu vực, hàng đợi, presale; vận hành đơn mua vé: PRD-MKP-06 (EP_AEVT, EP_ATIX), PRD-MKP-07 (EP_PEVT). Soát vé tại cổng: PRD-MKP-07 (EP_PCHK).
+  - Hệ thống voucher, VPoint, hạng, eKYC (Loyalty VX), thanh toán VinPay: chỉ tham chiếu. Vé và phòng Vinpearl × VinWonders: ngoài bộ PRD.
+### Mục tiêu sản phẩm (Product Goals)
+  - Khách luôn thấy đúng trạng thái sự kiện, vị trí hàng đợi, thời gian giữ chỗ và kết quả thanh toán; việc gửi lại không tạo đơn hay vé thứ hai.
+  - Với thông tin chưa có, App ghi “chưa cập nhật” và không hiển thị số ước lượng.
+### Mục tiêu kinh doanh (Business Goals)
+  - Bán vé sự kiện của hệ sinh thái qua VinClub từ 31/12/2026.
+  - Dùng quyền ưu tiên mua vé làm quyền lợi của hạng hội viên.
+## 2. The Customer Problem
+### 2.1 Problem Statement
+Vé sự kiện lớn mở bán theo đợt và hết nhanh. Khách cần biết khi nào mở bán, mình có được ưu tiên không và giao dịch đang ở bước nào.
+  - Trước mở bán: khách cần biết lịch, các đợt mở bán và được nhắc đúng lúc.
+  - Lúc mở bán: khách cần biết vị trí của mình trong hàng đợi và thời gian chỗ được giữ.
+  - Sau thanh toán: khách cần biết đơn thành công, thất bại hay đang xử lý, và tìm lại được vé và QR.
+### 2.2 Customer Evidence
+Căn cứ: prototype tab Mua sắm; danh sách 8 sự kiện của team sự kiện ngày 06/11/2026 (7 sự kiện chưa cập nhật chi tiết, 2 không bán qua VinClub, GDA ghi 3.500–15.000 vé, 2 đợt mở bán, chưa chốt timeline); quyết định của chủ sản phẩm trong REWORK-PLAN.md §11. Chưa có nghiên cứu trên khách thật.
+Insight: Dữ liệu sự kiện đến dần và còn thiếu; sản phẩm phải hiển thị đúng phần đã có và giữ trạng thái giao dịch rõ ràng lúc tải cao nhất.
+## 3. Target Customers
+### 3.1 Primary Persona
+Các chân dung dưới đây minh họa nhu cầu sử dụng, chưa phải kết quả nghiên cứu trên khách hàng thật.
+Name & Role | Chị Lan, hội viên hạng Gold, mua vé sự kiện lớn ngay khi mở bán
+Goals | Được nhắc mở bán, chọn 2 chỗ cạnh nhau, chắc chắn có vé.
+Frustrations | Không rõ vị trí trong hàng; mất chỗ khi đang thanh toán; tiền đã trừ nhưng chưa thấy vé.
+Tech Savviness | Cao; quen mua vé và thanh toán trên điện thoại.
+### 3.2 Customer Journey
+#### UF_MEVT: Sự kiện và vé sự kiện
+  - Khách mở màn hình Sự kiện, lọc theo trạng thái và xem chi tiết.
+  - Khi sự kiện chưa mở bán, khách bật “Nhắc tôi”, lưu sự kiện hoặc thêm vào lịch.
+  - Khi mở bán, khách vào phòng chờ theo nhóm ưu tiên của hạng; tới lượt, khách chọn khu vực, chọn chỗ và giữ chỗ.
+  - Khách kiểm tra giỏ hàng, áp ưu đãi, thanh toán và nhận kết quả.
+  - Khách mở “Vé của tôi”, Pre-checkin nếu cần và đưa QR tại cổng.
+## 4. Solution Overview
+### 4.1 Product Vision
+Sự kiện của hệ sinh thái có một nơi xem lịch, mua vé và giữ vé trên VinClub; hạng hội viên quyết định mức ưu tiên khi mở bán; mỗi bước giao dịch có trạng thái mà khách đọc được.
+### 4.2 Key Benefits (Customer Value)
+  - Biết trước: khách biết lịch mở bán, các đợt và được nhắc đúng lúc.
+  - Rõ thứ tự: vị trí hàng đợi, nhóm ưu tiên theo hạng, giới hạn vé mỗi khách.
+  - Chắc chắn: chỗ được giữ có đồng hồ; kết quả phân biệt thành công, thất bại, đang xử lý.
+## 5. User Stories & Requirements
+### 5.1 Must-Have (MVP)
+#### 5.1.1 Epic 1 - Khám phá sự kiện
+Khách xem sự kiện chưa diễn ra, lọc theo trạng thái và mở chi tiết.
+Mã Epic: UF_MEVT.EP_EDIS
+#### US List
+US_ID | User Story | Priority | Effort
+EP_EDIS.US01 | Là khách hàng, tôi muốn lọc sự kiện theo trạng thái mở bán để biết sự kiện nào mua được. | P0 | M
+EP_EDIS.US02 | Là khách hàng, tôi muốn xem lịch, địa điểm, vé còn và một nút đúng trạng thái để biết bước tiếp theo. | P0 | M
+#### US Detail
+##### EP_EDIS.US01 - Danh sách và lọc sự kiện
+Mục | Nội dung
+Mã US | EP_EDIS.US01
+Tên US | Danh sách và lọc sự kiện
+Mục tiêu của User | Là khách hàng, tôi muốn lọc sự kiện theo trạng thái mở bán để biết sự kiện nào mua được.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Sự kiện; mở từ Gian hàng hoặc rail Sự kiện (PRD-MKP-01 EP_MSTO, EP_MRAI).
+  - Sự kiện đã được duyệt và ở trạng thái Đang hoạt động hoặc Tạm dừng (PRD-MKP-06 EP_AEVT); khách hàng vẫn thấy sự kiện đang tạm dừng bán.
+Post-condition | 
+  - Danh sách hiển thị đúng theo bộ lọc.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở màn hình Sự kiện.
+  - Khách chọn bộ lọc.
+  - Khách chạm một sự kiện.
+Design/Mockup | Prototype tab Mua sắm › Sự kiện (list.tsx, shows.ts).
+Acceptance Criteria | AC 01: Bộ lọc chọn một giá trị, gồm: Tất cả (mặc định), Đang mở bán, Sắp mở bán, Không bán qua VinClub. Sự kiện Đã diễn ra luôn bị ẩn. [Giả định] Sự kiện Tạm dừng bán và sự kiện “Chưa có lịch mở bán” chỉ hiển thị ở bộ lọc Tất cả. Sự kiện Đã hủy có còn nằm trong danh sách hay không: [TBU - Chủ sản phẩm].
+    AC 02: Mỗi dòng gồm: ảnh, tên, lịch diễn ra (ngày hoặc nhãn tháng), trạng thái, giá thấp nhất hoặc “Giá chưa cập nhật”, quy mô nếu có, “chưa cập nhật chi tiết” khi thuộc tính này được bật. App không hiển thị số liệu chưa được duyệt.
+    AC 03: Danh sách sắp theo ngày diễn ra tăng dần (sự kiện chỉ có tháng tính là ngày 1); số lượng “N sự kiện” khớp với danh sách và tính cả sự kiện đang làm poster (AC 04).
+    AC 04: Ở bộ lọc Tất cả, sự kiện nổi bật (sự kiện có nhãn HOT, EP_AEVT.US03) hiển thị thành poster ở đầu màn hình và không lặp bên dưới; nếu không có, App ẩn khối này. [Giả định] Khi có nhiều sự kiện có nhãn HOT, sự kiện làm poster là sự kiện có thời điểm mở bán sớm nhất; nếu tất cả đã mở bán thì là sự kiện diễn ra sớm nhất.
+    AC 05: Khi bộ lọc không có kết quả, App hiển thị “Chưa có sự kiện” và nút “Xem tất cả”. Lỗi tải hiện riêng, có “Thử lại”. Khi khách quay lại từ chi tiết, App giữ bộ lọc.
+    AC 06: Góc phải có nút “Vé của tôi” kèm số đơn mua vé khi lớn hơn 0.
+    AC 07: Trạng thái do hệ thống tính theo giờ máy chủ, không nhập tay, xét lần lượt: Đã hủy → Đã diễn ra (hết ngày diễn ra, hoặc hết tháng) → Không bán qua VinClub → Tạm dừng bán (việc bán bị tạm dừng cho cả sự kiện hoặc cho mọi đợt đang mở) → Đang mở bán (có ít nhất một đợt đã tới thời điểm mở, chưa đóng, khu vực, giá, điều khoản và tham số bán vé đã được duyệt) → “Chưa có lịch mở bán” (bán qua VinClub nhưng chưa có đợt mở bán) → Sắp mở bán · <nhãn thời điểm> (chưa có đợt nào mở, hoặc giữa hai đợt; khi đó hiển thị kèm đợt kế tiếp). Khi đợt đã tới thời điểm mở nhưng điều kiện bán chưa được duyệt, sự kiện hiển thị Sắp mở bán, không hiển thị thời điểm đã qua, kèm dòng báo rằng thời điểm mở bán sẽ được cập nhật (câu chữ [TBU - Design]).
+Logic xử lý | 
+  - [Giả định] Khi lịch mở bán chỉ có tháng, sự kiện vẫn ở trạng thái Sắp mở bán. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: bộ lọc.
+  - Đầu ra: tên, ảnh, lịch diễn ra, lịch và đợt mở bán, thuộc tính bán qua VinClub, thuộc tính chưa cập nhật, nhãn HOT, quy mô, giá thấp nhất, trạng thái.
+Corner Cases | 
+  - Khách hàng chạm một sự kiện vừa bị gỡ hoặc không còn xem được → App hiển thị thông báo và giữ nguyên danh sách; sự kiện còn xem được nhưng không còn mua được → App mở chi tiết với trạng thái hiện tại (PRD-MKP-01 EP_MHUB.US01 AC 06).
+##### EP_EDIS.US02 - Chi tiết sự kiện và CTA theo trạng thái
+Mục | Nội dung
+Mã US | EP_EDIS.US02
+Tên US | Chi tiết sự kiện và CTA theo trạng thái
+Mục tiêu của User | Là khách hàng, tôi muốn xem lịch, địa điểm, vé còn và một nút đúng trạng thái để biết bước tiếp theo.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chi tiết sự kiện.
+  - Sự kiện chưa diễn ra.
+Post-condition | 
+  - Khách đi tiếp theo đúng trạng thái.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm một sự kiện.
+  - Hệ thống hiển thị thông tin và CTA.
+  - Khách chạm CTA.
+Design/Mockup | Prototype tab Mua sắm › Chi tiết sự kiện (detail.tsx).
+Acceptance Criteria | AC 01: Màn hình hiển thị ảnh, trạng thái, tên, “Diễn ra”, “Mở bán” kèm từng đợt, “Địa điểm” (nếu thiếu: “Chưa cập nhật”), “Quy mô” nếu có, mô tả. App không hiển thị đơn vị sở hữu vé.
+    AC 02: Màn hình có một CTA chính theo trạng thái ở EP_EDIS.US01 AC 07, gồm: Đang mở bán: “Chọn khu vực” (qua phòng chờ nếu đợt bật hàng đợi); khi còn ít nhất một đợt chưa mở, “Nhắc tôi khi mở bán” là hành động phụ (EP_ERMD.US01 AC 01). Sắp mở bán: “Nhắc tôi khi mở bán”, hoặc “Vào phòng chờ” khi phòng chờ đã mở. Tạm dừng bán: nhãn “Tạm dừng bán”, nút mua bị khóa. “Chưa có lịch mở bán”: nhãn này, không có CTA mua. Không bán qua VinClub: không có CTA mua, hiện “Sự kiện không bán vé qua VinClub.” Đã hủy: không có CTA mua, màn hình nêu rõ sự kiện đã hủy. Có lượt giữ chỗ đang mở: “Tiếp tục thanh toán · mm:ss” dẫn tới giỏ hàng (EP_ESEL.US03 AC 09).
+    AC 03: Khi có khu vực đã duyệt, màn hình có khối “Khu vực còn vé” theo hạng vé (VVIP, VIP, PREMIUM, GA, CAT) với Còn vé / Sắp hết / Hết vé, giá thấp nhất, giới hạn vé mỗi khách. Khi chưa có, App ẩn khối này.
+    AC 04: Hạng vé Hết vé khi tổng số vé còn lại bằng 0; Còn vé khi có một khu Còn vé; còn lại là Sắp hết. [Giả định] Khi mọi hạng vé Hết vé, CTA đổi thành “Hết vé” và bị khóa.
+    AC 05: Với sự kiện có thuộc tính chưa cập nhật chi tiết, App hiển thị huy hiệu “Chưa cập nhật” và câu “Số vé, giá và chi tiết sẽ cập nhật khi ban tổ chức công bố.”; khi thiếu giá, hiển thị “Giá chưa cập nhật”. App không hiển thị số ước lượng.
+    AC 06: Khi khách chạm CTA mua mà chưa đăng nhập, App yêu cầu đăng nhập rồi đưa khách về đúng sự kiện.
+    AC 07: Lỗi tải khối khu vực không làm trống phần còn lại; khi lỗi cả màn hình, App có nút “Thử lại”.
+Logic xử lý | 
+  - CTA được lấy theo trạng thái tại lúc khách chạm. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã sự kiện.
+  - Đầu ra: các trường ở EP_EDIS.US01, thành phố, địa điểm, mô tả, thuộc tính yêu cầu Pre-checkin, hạng vé (trạng thái, giá).
+Corner Cases | 
+  - Trạng thái đổi khi khách đang ở màn hình → App xử lý theo trạng thái mới.
+#### 5.1.2 Epic 2 - Nhắc mở bán, lưu và thêm vào lịch
+Khách đặt nhắc mở bán, lưu sự kiện và thêm ngày diễn ra vào lịch.
+Mã Epic: UF_MEVT.EP_ERMD
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ERMD.US01 | Là khách hàng, tôi muốn được nhắc khi mở bán, lưu sự kiện và thêm vào lịch để không lỡ giờ mở bán. | P0 | M
+#### US Detail
+##### EP_ERMD.US01 - Nhắc mở bán, lưu và thêm vào lịch
+Mục | Nội dung
+Mã US | EP_ERMD.US01
+Tên US | Nhắc mở bán, lưu và thêm vào lịch
+Mục tiêu của User | Là khách hàng, tôi muốn được nhắc khi mở bán, lưu sự kiện và thêm vào lịch để không lỡ giờ mở bán.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chi tiết sự kiện.
+  - [Giả định] Khách đã đăng nhập, vì nhắc và lưu gắn với tài khoản.
+Post-condition | 
+  - Nhắc và lưu được giữ theo tài khoản.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm “Nhắc tôi khi mở bán”, tim hoặc “Thêm vào lịch”.
+  - Hệ thống lưu thao tác và đổi nhãn nút.
+  - Tới thời điểm nhắc, hệ thống gửi thông báo.
+Design/Mockup | Prototype tab Mua sắm › Chi tiết sự kiện (detail.tsx, events.tsx).
+Acceptance Criteria | AC 01: “Nhắc tôi khi mở bán” có ở sự kiện Sắp mở bán và, như hành động phụ, ở sự kiện Đang mở bán khi còn ít nhất một đợt chưa mở. Khi khách chạm, nút đổi thành “Đã bật nhắc” và bị khóa; hệ thống tạo thông báo loại nhắc “Sẽ nhắc khi mở bán” kèm tên sự kiện và nhãn thời điểm.
+    AC 02: Chạm lặp không tạo nhắc hay thông báo thứ hai. Nếu lưu lỗi, nút trở về trạng thái cũ và App báo lỗi.
+    AC 03: Tới thời điểm nhắc của đợt (mốc [TBU]), khách nhận thông báo mở bán; chạm thông báo mở chi tiết sự kiện. [Giả định] Một lần bật là đủ cho cả sự kiện; lời nhắc chỉ gửi cho đợt đầu tiên mà hạng của khách hàng được vào.
+    AC 04: Khi lịch mở bán đổi, hệ thống nhắc theo lịch mới. Khi sự kiện bị gỡ hoặc chuyển thành Không bán qua VinClub, hệ thống hủy nhắc.
+    AC 05: Nút tim dùng để lưu hoặc bỏ lưu sự kiện; trạng thái đổi ngay và được giữ theo tài khoản.
+    AC 06: “Thêm vào lịch” chỉ hiện khi sự kiện có ngày diễn ra cụ thể và chưa diễn ra; khi chạm, App tạo mục lịch (tên, ngày, địa điểm) và nút đổi thành “Đã tải lịch”; thêm lại không tạo mục trùng.
+Logic xử lý | 
+  - Prototype tải tệp lịch cả ngày; việc tắt nhắc và màn hình sự kiện đã lưu chưa có: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã sự kiện, thao tác.
+  - Đầu ra: trạng thái nhắc, lưu.
+Corner Cases | 
+  - Khách từ chối quyền lịch → App báo chưa thêm được. Ngày diễn ra đổi sau đó → mục lịch không tự cập nhật.
+#### 5.1.3 Epic 3 - Phòng chờ và presale hội viên
+Khi mở bán, khách xếp hàng theo nhóm ưu tiên của hạng và theo từng đợt.
+Mã Epic: UF_MEVT.EP_EQUE
+#### US List
+US_ID | User Story | Priority | Effort
+EP_EQUE.US01 | Là khách hàng, tôi muốn biết vị trí trong hàng và được báo khi tới lượt để vào chọn vé đúng lượt. | P0 | L
+EP_EQUE.US02 | Là khách hàng, tôi muốn biết nhóm ưu tiên của mình và đợt nào đang mở để dùng đúng quyền ưu tiên của hạng. | P0 | M
+#### US Detail
+##### EP_EQUE.US01 - Phòng chờ khi mở bán
+Mục | Nội dung
+Mã US | EP_EQUE.US01
+Tên US | Phòng chờ khi mở bán
+Mục tiêu của User | Là khách hàng, tôi muốn biết vị trí trong hàng và được báo khi tới lượt để vào chọn vé đúng lượt.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Phòng chờ.
+  - Khách đã đăng nhập; đợt mở bán có bật hàng đợi (EP_AEVT).
+Post-condition | 
+  - Khách tới lượt vào chọn vé hoặc mất lượt vào chọn vé.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm CTA mua hoặc “Vào phòng chờ”.
+  - Hệ thống xếp khách vào nhóm ưu tiên và cập nhật vị trí.
+  - Tới lượt, khách chạm “Vào chọn vé”.
+Design/Mockup | Prototype tab Mua sắm › Phòng chờ (tickets.tsx); nút “Bỏ qua chờ (bản demo)” không thuộc yêu cầu.
+Acceptance Criteria | AC 01: Màn hình hiển thị sự kiện, nhóm ưu tiên và hạng của khách, “Số người phía trước”, thời gian chờ ước tính, thanh tiến trình, khối “Cách xếp hàng”. Phòng chờ mở từ “Thời điểm mở phòng chờ trước giờ mở bán” (tham số bán vé, EP_AEVT.US03; giá trị [TBU - Chủ sản phẩm]); trước giờ mở bán, màn hình hiển thị đếm ngược và chưa có vị trí.
+    AC 02: Khách vào trước giờ mở bán không được ưu tiên: vị trí trong nhóm ưu tiên được xếp ngẫu nhiên tại giờ mở bán; khách vào sau được xếp cuối nhóm ưu tiên.
+    AC 03: Vị trí tự cập nhật; việc tải lại, mở lại App hay đổi thiết bị không đổi vị trí. [Giả định] Mỗi tài khoản một vị trí mỗi đợt.
+    AC 04: Khi tới lượt, màn hình hiển thị “Đến lượt bạn”, nêu thời gian giữ chỗ, giới hạn vé và nút “Vào chọn vé”; hệ thống gửi thông báo loại hàng đợi. Hạn vào chọn vé [TBU]; quá hạn thì khách hàng mất lượt vào chọn vé.
+    AC 05: Khi còn lượt vào chọn vé trong đợt, khách quay lại sự kiện sẽ vào thẳng Chọn khu vực. Khi hết thời gian giữ chỗ, lượt vào chọn vé kết thúc và khách hàng xếp hàng lại từ cuối hàng đợi, trừ khách hàng có hạng từ “Hạng tối thiểu được chọn lại ngay” trở lên (tham số bán vé do VinClub kiểm soát, EP_AEVT.US03; giá trị ví dụ Platinum, cần xác nhận), được chọn lại ngay khi lượt vào chọn vé còn hiệu lực (EP_ESEL.US03 AC 04).
+    AC 06: [Giả định] Khi khách rời màn hình hoặc mất kết nối, hệ thống giữ vị trí trong khoảng thời gian cấu hình; quá thì khách bị loại, vào lại xếp cuối nhóm ưu tiên.
+    AC 07: Hết vé hoặc tạm dừng bán khi khách đang chờ → App báo lý do và không cho vào chọn vé; khi việc bán bị tạm dừng, phòng chờ giữ vị trí và hiển thị trạng thái tạm dừng (mục 5.3).
+    AC 08: Lượt vào chọn vé kết thúc khi khách hàng quá hạn vào chọn vé (AC 04) hoặc khi hết thời gian giữ chỗ (AC 05). [Giả định] Với khách hàng được chọn lại ngay, lượt vào chọn vé kết thúc khi đợt mở bán đóng, khi một đơn Thành công, hoặc sau một khoảng thời gian [TBU - Chủ sản phẩm] ở Chọn khu vực mà không giữ chỗ.
+Logic xử lý | 
+  - Với đợt không bật hàng đợi, khách vào thẳng Chọn khu vực. Prototype mô phỏng hàng đợi 20 giây (dữ liệu mẫu). API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã sự kiện, đợt, hạng.
+  - Đầu ra: nhóm ưu tiên, vị trí, ước tính, trạng thái lượt vào chọn vé, hạn vào chọn vé.
+Corner Cases | 
+  - Khách chạm “Vào chọn vé” khi lượt vào chọn vé vừa hết → App báo mất lượt vào chọn vé và khách xếp hàng lại.
+##### EP_EQUE.US02 - Presale theo hạng và đợt mở bán
+Mục | Nội dung
+Mã US | EP_EQUE.US02
+Tên US | Presale theo hạng và đợt mở bán
+Mục tiêu của User | Là khách hàng, tôi muốn biết nhóm ưu tiên của mình và đợt nào đang mở để dùng đúng quyền ưu tiên của hạng.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chi tiết sự kiện, Phòng chờ.
+  - Đợt và nhóm ưu tiên do vận hành cấu hình (EP_AEVT).
+Post-condition | 
+  - Khách được xếp đúng nhóm ưu tiên và đúng đợt.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách xem các đợt.
+  - Khách vào phòng chờ.
+  - Hệ thống xếp nhóm ưu tiên theo hạng hiện tại.
+Design/Mockup | Prototype tab Mua sắm › Chi tiết sự kiện, Phòng chờ (detail.tsx, tickets.tsx).
+Acceptance Criteria | AC 01: Chi tiết sự kiện và phòng chờ liệt kê từng đợt: tên, nhãn thời điểm, trạng thái (“Sắp mở”; nhãn đang mở, đã đóng [TBU]). Giữa hai đợt, sự kiện hiển thị Sắp mở bán kèm đợt kế tiếp; đợt đã tới thời điểm mở nhưng điều kiện bán chưa được duyệt hiển thị theo EP_EDIS.US01 AC 07.
+    AC 02: Mỗi đợt có một hàng đợi riêng; vị trí và lượt vào chọn vé không được mang sang đợt khác.
+    AC 03: Hệ thống xếp nhóm ưu tiên theo hạng Loyalty VX (Member, Gold, Platinum, Diamond) tại lúc khách vào phòng chờ; màn hình nêu tên nhóm ưu tiên, hạng và quyền ưu tiên.
+    AC 04: Số nhóm ưu tiên, hạng của mỗi nhóm ưu tiên và thứ tự phục vụ là giá trị cấu hình. Cách chia của prototype, cần chốt: Diamond, Platinum vào ngay khi mở bán; Gold đứng trước hội viên thường.
+    AC 05: [Giả định] Khách lên hạng sau khi đã có vị trí không được đổi nhóm ưu tiên trong đợt.
+    AC 06: “Hạng tối thiểu của đợt” là tham số bán vé do VinClub kiểm soát (PRD-MKP-06 EP_AEVT.US03); đơn vị tổ chức không nhập trường này. Khách hàng chưa đủ hạng thấy điều kiện, không vào được phòng chờ của đợt đó và được mời bật nhắc (nhắc theo EP_ERMD.US01 AC 03).
+Logic xử lý | 
+  - Giới hạn vé có thể được đặt theo đợt; việc cộng dồn giữa các đợt: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã sự kiện.
+  - Đầu ra: đợt (tên, thời điểm, trạng thái, hạng tối thiểu), nhóm ưu tiên.
+Corner Cases | 
+  - Đợt đổi lịch → nhãn và lời nhắc được cập nhật theo lịch mới.
+#### 5.1.4 Epic 4 - Chọn khu vực, chọn chỗ và giữ chỗ
+Khách chọn khu vực, chỗ hoặc số lượng; chỗ được giữ có đếm ngược.
+Mã Epic: UF_MEVT.EP_ESEL
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ESEL.US01 | Là khách hàng, tôi muốn xem sơ đồ, giá và vé còn của từng khu để chọn khu phù hợp. | P0 | L
+EP_ESEL.US02 | Là khách hàng, tôi muốn chọn chỗ ngồi hoặc số vé đứng trong giới hạn để ngồi cạnh người đi cùng. | P0 | L
+EP_ESEL.US03 | Là khách hàng, tôi muốn chỗ đã chọn được giữ trong lúc thanh toán để không mất chỗ. | P0 | L
+#### US Detail
+##### EP_ESEL.US01 - Chọn khu vực
+Mục | Nội dung
+Mã US | EP_ESEL.US01
+Tên US | Chọn khu vực
+Mục tiêu của User | Là khách hàng, tôi muốn xem sơ đồ, giá và vé còn của từng khu để chọn khu phù hợp.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chọn khu vực.
+  - Khách đã đăng nhập, còn lượt vào chọn vé (nếu có hàng đợi); sự kiện Đang mở bán và có khu vực đã duyệt.
+Post-condition | 
+  - Khách sang chọn chỗ hoặc giỏ hàng.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chọn số lượng.
+  - Khách chạm một khu hoặc “Chọn tốt nhất”.
+  - Hệ thống mở chọn chỗ hoặc giữ chỗ.
+Design/Mockup | Prototype tab Mua sắm › Chọn khu vực (tickets.tsx, venue.ts); sơ đồ, số chỗ, giá là minh họa.
+Acceptance Criteria | AC 01: Hiện sơ đồ khu vực có sân khấu, phóng to được, chú giải Còn vé / Sắp hết / Hết vé; bảng “Giá theo khu vực” theo hạng vé: mô tả, số vé còn lại, các mức giá.
+    AC 02: Khu Hết vé mờ, ghi “HẾT VÉ”, không chọn được; khu Sắp hết có dấu riêng. Ngưỡng Sắp hết (giá trị prototype, cần chốt): số vé còn lại dưới 10% số lượng vé của khu vực hoặc ≤ 12 chỗ.
+    AC 03: Số lượng có nút tăng, giảm, từ 1 tới giới hạn còn lại của khách; màn hình ghi “Tối đa N vé / tài khoản”.
+    AC 04: Khách chạm khu ngồi → App mở chọn chỗ; chạm khu đứng → hệ thống giữ chỗ theo số lượng và mở giỏ hàng.
+    AC 05: Không có bước chọn rồi xác nhận: chạm một khu vực là đi tiếp theo AC 04. Phần cuối màn hình nêu thời gian giữ chỗ sẽ áp dụng (EP_ESEL.US03 AC 03) và câu “Chạm một khu vực còn vé”.
+    AC 06: “Chọn tốt nhất” đề xuất một khu ngồi còn vé và các chỗ liền nhau, khách sửa được. Quy tắc prototype, cần chốt: khu còn vé có giá cao nhất.
+    AC 07: Khu vừa hết khi khách chạm → App báo hết vé và cập nhật sơ đồ.
+Logic xử lý | 
+  - Số vé còn lại lấy từ hệ thống gốc (Q1). API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã sự kiện, đợt.
+  - Đầu ra: khu: hạng vé, ngồi hoặc đứng, giá, số lượng vé (số vé của khu vực do đơn vị tổ chức nhập), số vé còn lại (hệ thống tính), trạng thái, quyền lợi, vị trí.
+Corner Cases | 
+  - Chưa có khu vực → App hiển thị “Chưa thể mở luồng vé” và nút “Quay lại”.
+  - Việc bán bị tạm dừng khi khách hàng đang ở màn hình → App hiển thị Tạm dừng bán, khóa chọn khu vực, không nhận lượt giữ chỗ mới (mục 5.3).
+##### EP_ESEL.US02 - Chọn chỗ, số lượng và giới hạn vé
+Mục | Nội dung
+Mã US | EP_ESEL.US02
+Tên US | Chọn chỗ, số lượng và giới hạn vé
+Mục tiêu của User | Là khách hàng, tôi muốn chọn chỗ ngồi hoặc số vé đứng trong giới hạn để ngồi cạnh người đi cùng.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chọn ghế.
+  - Khách đã chọn khu và số lượng.
+Post-condition | 
+  - Khách có chỗ hoặc số lượng hợp lệ để giữ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Hệ thống hiện lưới chỗ.
+  - Khách chạm chỗ hoặc “Chọn giúp tôi”.
+  - Khách chạm “Tiếp tục”.
+Design/Mockup | Prototype tab Mua sắm › Chọn ghế (tickets.tsx, venue.ts).
+Acceptance Criteria | AC 01: Khu ngồi có lưới chỗ theo hàng, số, với ba trạng thái Còn trống, Đã bán / đang giữ, Bạn chọn; chỗ đã bán, đang giữ không chọn được.
+    AC 02: Khách chọn đúng số chỗ bằng số lượng vé; chọn thêm khi đủ thì thay chỗ chọn sớm nhất; chạm lại để bỏ. Nút “Tiếp tục” bật khi đã chọn đủ.
+    AC 03: “Chọn giúp tôi” chọn các chỗ liền nhau cùng hàng, hàng gần sân khấu nhất còn đủ, ưu tiên giữa hàng; nếu không có, App báo và khách tự chọn.
+    AC 04: Từ 2 chỗ, App báo “Ghế cạnh nhau” hoặc “Ghế không liền kề”, không chặn.
+    AC 05: Với khu đứng, khách chỉ chọn số lượng; vé ghi “Khu đứng · vào cửa theo khu”.
+    AC 06: Tổng vé của khách cho một sự kiện (đơn Thành công, Đang giữ chỗ, Chờ thanh toán) ≤ giới hạn; khi đạt giới hạn, khách không tăng được số lượng và App báo số vé đã có. Khi khách hàng đổi chỗ hoặc thanh toán, hệ thống không tính lượt giữ chỗ của chính khách hàng đang được thay thế hoặc thanh toán.
+    AC 07: Giới hạn được kiểm tra lại khi giữ chỗ và khi thanh toán; đổi chỗ cập nhật trên cùng đơn (EP_ESEL.US03 AC 06). Giá trị prototype, cần chốt: 2 vé mỗi tài khoản; tính theo sự kiện hay đợt: [TBU].
+Logic xử lý | 
+  - Chỗ bị giữ khi đang chọn: mục 5.3. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: khu, số lượng, chỗ.
+  - Đầu ra: lưới chỗ, số vé đã có, giới hạn.
+Corner Cases | 
+  - Không đủ chỗ trống cho số lượng → khách giảm số lượng hoặc đổi khu.
+##### EP_ESEL.US03 - Giữ chỗ và hết giờ giữ chỗ
+Mục | Nội dung
+Mã US | EP_ESEL.US03
+Tên US | Giữ chỗ và hết giờ giữ chỗ
+Mục tiêu của User | Là khách hàng, tôi muốn chỗ đã chọn được giữ trong lúc thanh toán để không mất chỗ.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chọn ghế, Giỏ hàng, Thanh toán.
+  - Khách đã chọn đủ chỗ hoặc số lượng.
+Post-condition | 
+  - Đơn Đang giữ chỗ; khi hết giờ, đơn chuyển sang Hết giờ giữ chỗ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm “Tiếp tục” hoặc một khu đứng.
+  - Hệ thống giữ chỗ, tạo đơn, đếm ngược.
+  - Khách thanh toán trước khi hết giờ.
+Design/Mockup | Prototype tab Mua sắm › Giỏ hàng (tickets.tsx).
+Acceptance Criteria | AC 01: Khi giữ chỗ xong, hệ thống tạo đơn Đang giữ chỗ; khách khác thấy chỗ đó là Đã bán / đang giữ.
+    AC 02: Đồng hồ phút:giây hiển thị ở Giỏ hàng, màn hình ưu đãi, Thanh toán; gần hết giờ, đồng hồ đổi kiểu cảnh báo (prototype: dưới 60 giây); tính theo máy chủ, mở lại App vẫn đúng.
+    AC 03: Thời gian giữ là cấu hình (giá trị prototype, cần chốt: 8 phút), nêu cho khách hàng ở Chọn khu vực trước khi giữ (EP_ESEL.US01 AC 05).
+    AC 04: Khi hết thời gian giữ chỗ, hệ thống chỉ chuyển đơn Đang giữ chỗ sang Hết giờ giữ chỗ (đơn Chờ thanh toán giữ chỗ tới khi VinPay trả kết quả, EP_EPAY.US03 AC 04), trả lại chỗ, hoàn lại ưu đãi và VPoint tạm áp. Lượt vào chọn vé kết thúc; khách hàng nhận thông báo “Hết thời gian giữ ghế” mở Phòng chờ và xếp hàng lại từ cuối hàng đợi. Khách hàng từ “Hạng tối thiểu được chọn lại ngay” trở lên được chọn lại ngay khi lượt vào chọn vé còn hiệu lực; với nhóm này thông báo mở Chọn khu vực (EP_EQUE.US01 AC 05).
+    AC 05: Khách chạm thanh toán khi đã hết giờ → hệ thống không thanh toán, không trừ tiền hay điểm, xử lý như AC 04.
+    AC 06: [Giả định] Mỗi khách hàng một lượt giữ chỗ đang mở mỗi sự kiện. Đổi chỗ cập nhật trên cùng đơn: hệ thống hủy lượt giữ chỗ cũ khi lượt giữ chỗ mới giữ xong và không tính lượt giữ chỗ cũ khi kiểm tra giới hạn (EP_ESEL.US02 AC 06). Đổi chỗ có đặt lại đồng hồ: [TBU] (prototype đặt lại).
+    AC 07: Gửi lại yêu cầu giữ chỗ không tạo lượt giữ chỗ thứ hai.
+    AC 08: Trước khi hết thời gian giữ chỗ, App cảnh báo rằng chỗ sẽ được trả lại và khách hàng sẽ phải xếp hàng lại; khi hết thời gian, App thông báo điều này. Thời điểm hiển thị cảnh báo: [TBU - Chủ sản phẩm].
+    AC 09: Khi khách hàng có lượt giữ chỗ đang mở, màn hình chi tiết sự kiện và Chọn khu vực hiển thị “Tiếp tục thanh toán · mm:ss” dẫn tới giỏ hàng; rời luồng không trả lại chỗ, đồng hồ chạy tiếp.
+Logic xử lý | 
+  - Đã chốt ngày 11/11/2026: khi hết thời gian giữ chỗ, khách hàng xếp hàng lại từ cuối hàng đợi, trừ nhóm khách hàng ở AC 04 (prototype cho mọi khách hàng chọn lại ngay, cần sửa). API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: khu, chỗ hoặc số lượng.
+  - Đầu ra: mã đơn, trạng thái, hạn giữ.
+Corner Cases | 
+  - Hệ thống gốc từ chối giữ → hệ thống không tạo đơn, App nêu lý do.
+#### 5.1.5 Epic 5 - Giỏ hàng, ưu đãi và thanh toán
+Khách kiểm tra giỏ, áp ưu đãi, thanh toán và nhận kết quả cuối.
+Mã Epic: UF_MEVT.EP_EPAY
+#### US List
+US_ID | User Story | Priority | Effort
+EP_EPAY.US01 | Là khách hàng, tôi muốn kiểm tra vé đang giữ, tổng tiền và người nhận để chắc chắn đơn đúng trước khi trả tiền. | P0 | M
+EP_EPAY.US02 | Là khách hàng, tôi muốn chọn một ưu đãi hoặc nhập mã cho đơn mua vé để biết đúng số tiền được giảm. | P0 | M
+EP_EPAY.US03 | Là khách hàng, tôi muốn trả bằng VPoint, tiền hoặc cả hai và thấy kết quả cuối để biết chắc đã có vé hay chưa. | P0 | L
+#### US Detail
+##### EP_EPAY.US01 - Giỏ hàng và thông tin người nhận
+Mục | Nội dung
+Mã US | EP_EPAY.US01
+Tên US | Giỏ hàng và thông tin người nhận
+Mục tiêu của User | Là khách hàng, tôi muốn kiểm tra vé đang giữ, tổng tiền và người nhận để chắc chắn đơn đúng trước khi trả tiền.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Giỏ hàng.
+  - Đơn Đang giữ chỗ còn hạn.
+Post-condition | 
+  - Khách sang thanh toán với đơn đã kiểm tra.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Hệ thống mở giỏ sau khi giữ chỗ.
+  - Khách xem vé, tóm tắt, người nhận.
+  - Khách chạm “Thanh toán”.
+Design/Mockup | Prototype tab Mua sắm › Giỏ hàng (tickets.tsx).
+Acceptance Criteria | AC 01: Giỏ hàng hiển thị sự kiện, lịch, địa điểm, dòng vé (số lượng, khu, danh sách chỗ hoặc “Khu đứng · vào cửa theo khu”), quyền lợi kèm theo của khu, đồng hồ giữ chỗ.
+    AC 02: “Tóm tắt” gồm: Tạm tính, dòng giảm của ưu đãi (nếu có), Tổng cộng (không âm). Phí, thuế khác [TBU]; nếu có phải là dòng riêng.
+    AC 03: “Người nhận vé” gồm: họ tên, số điện thoại, email từ hồ sơ VinClub. [Giả định] MVP không sửa người nhận trong giỏ.
+    AC 04: Điều khoản đổi, hủy, hoàn của sự kiện hiện trước nút “Thanh toán”; nội dung do đơn vị tổ chức cung cấp, VinClub duyệt (câu ở prototype là mẫu).
+    AC 05: Mỗi đơn gồm vé của một sự kiện, một khu (theo prototype). Quay lại từ giỏ về chọn chỗ (khu ngồi) hoặc Chọn khu vực (khu đứng).
+    AC 06: Khi lỗi tải giỏ hàng, App báo lỗi, có “Thử lại”; App không hiển thị tổng 0 ₫ khi chưa tải được.
+Logic xử lý | 
+  - Tổng cộng = Tạm tính − giảm của ưu đãi (EP_EPAY.US02), tính lại mỗi khi ưu đãi đổi. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã đơn.
+  - Đầu ra: dòng vé, tạm tính, giảm, tổng cộng, người nhận, điều khoản, hạn giữ.
+Corner Cases | 
+  - Hồ sơ thiếu email hoặc số điện thoại: trường nào bắt buộc để nhận vé [TBU].
+##### EP_EPAY.US02 - Áp ưu đãi cho đơn mua vé
+Mục | Nội dung
+Mã US | EP_EPAY.US02
+Tên US | Áp ưu đãi cho đơn mua vé
+Mục tiêu của User | Là khách hàng, tôi muốn chọn một ưu đãi hoặc nhập mã cho đơn mua vé để biết đúng số tiền được giảm.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Voucher & ưu đãi.
+  - Đơn Đang giữ chỗ còn hạn.
+Post-condition | 
+  - Đơn có tổng tiền sau ưu đãi.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở “Voucher & ưu đãi” từ giỏ.
+  - Khách chọn một ưu đãi hoặc nhập mã.
+  - Hệ thống kiểm tra điều kiện, cập nhật tổng.
+Design/Mockup | Prototype tab Mua sắm › Voucher & ưu đãi (tickets.tsx, venue.ts); mã và mức giảm trong prototype là dữ liệu mẫu.
+Acceptance Criteria | AC 01: Khối ưu đãi trong giỏ chỉ hiện khi đơn có ưu đãi áp được hoặc cho nhập mã; không có thì ẩn hẳn.
+    AC 02: Màn có ô “Nhập mã ưu đãi” với nút “Áp dụng” và danh sách “Dành cho bạn”; mỗi ưu đãi hiện tên, điều kiện, mức giảm ước tính trên đơn hiện tại.
+    AC 03: Ưu đãi chưa đủ điều kiện bị khóa kèm lý do: “Hạng <hạng> trở lên” hoặc “Mua từ <N> vé”.
+    AC 04: Mỗi đơn chỉ được áp một ưu đãi; chọn ưu đãi khác thì thay, chạm lại để bỏ. Nút cuối màn ghi “Áp dụng <mã>” hoặc “Không dùng voucher”.
+    AC 05: Nhập mã sai hoặc hết hạn, chưa đủ hạng, chưa đủ số vé → App báo đúng lý do, đơn giữ nguyên.
+    AC 06: Giảm theo phần trăm có trần hoặc số tiền cố định; ưu đãi không giảm giá (ví dụ nhân điểm tích) ghi “Không giảm giá”, không đổi tổng. Giỏ hiện dòng “Voucher <mã>” và số giảm.
+    AC 07: Ưu đãi được kiểm tra lại khi thanh toán theo trạng thái mới nhất (hạng, số vé, hạn, số lần dùng ưu đãi còn lại); ưu đãi hết hợp lệ → hệ thống gỡ ưu đãi, App báo lý do và hiển thị tổng mới trước khi khách xác nhận.
+    AC 08: Ưu đãi chỉ tính là đã dùng khi đơn Thành công. Khi một lần thanh toán thất bại mà thời gian giữ chỗ vẫn còn, đơn trở về Đang giữ chỗ và ưu đãi, VPoint đã áp dụng được giữ nguyên (EP_EPAY.US03 AC 06). Đơn Thanh toán thất bại, Hết giờ giữ chỗ hoặc Đã hủy thì ưu đãi được trả lại theo Loyalty VX.
+Logic xử lý | 
+  - Ưu đãi là mã khuyến mại, voucher của Loyalty VX (PRD02 EP_VCFG; PRD01 EP_VWAL, EP_VUSE); cách áp voucher trong ví cho đơn mua vé trực tuyến [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã đơn, mã ưu đãi.
+  - Đầu ra: danh sách ưu đãi kèm điều kiện, mức giảm, tổng cộng.
+Corner Cases | 
+  - Khách đổi khu sau khi áp ưu đãi → hệ thống gỡ ưu đãi, khách chọn lại.
+##### EP_EPAY.US03 - Thanh toán và màn kết quả
+Mục | Nội dung
+Mã US | EP_EPAY.US03
+Tên US | Thanh toán và màn kết quả
+Mục tiêu của User | Là khách hàng, tôi muốn trả bằng VPoint, tiền hoặc cả hai và thấy kết quả cuối để biết chắc đã có vé hay chưa.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Thanh toán, màn kết quả.
+  - Đơn Đang giữ chỗ còn hạn, kể cả đơn trở về Đang giữ chỗ sau một lần thanh toán thất bại; dùng VPoint cần eKYC (Loyalty VX PRD01 EP_BPAY).
+Post-condition | 
+  - Đơn Thành công, Chờ thanh toán, Thanh toán thất bại, hoặc trở về Đang giữ chỗ sau một lần thanh toán thất bại khi thời gian giữ chỗ vẫn còn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chọn VPoint, phương thức.
+  - Hệ thống kiểm tra lại giữ chỗ, giới hạn vé, ưu đãi rồi gọi VinPay.
+  - Hệ thống hiện màn kết quả.
+Design/Mockup | Prototype tab Mua sắm › Thanh toán, Đặt vé thành công (tickets.tsx); prototype chỉ có màn thành công và lỗi số dư.
+Acceptance Criteria | AC 01: Hiện Tổng tiền vé, khối “Dùng VPoint” (bật, tắt), phương thức trả phần tiền, “Tóm tắt”: Tạm tính, ưu đãi, VPoint khấu trừ, số còn phải trả.
+    AC 02: Dùng VPoint theo EP_BPAY: trước khi xác nhận khách thấy VPoint khả dụng, số tối đa cho đơn, giá trị khấu trừ, số điểm còn lại; chưa eKYC thì khối bị khóa, có liên kết tới bước xác minh. Tỷ lệ quy đổi và bước xác thực theo Loyalty VX (giá trị prototype, cần chốt: 1 VPoint = 10 ₫, không có bước OTP).
+    AC 03: Phần tiền trả qua VinPay; phương thức [TBU]. Nút chính ghi số tiền phải trả, hoặc số VPoint khi phần tiền bằng 0.
+    AC 04: Sau khi khách xác nhận, đơn chuyển sang Chờ thanh toán, chỗ được giữ tới khi VinPay trả kết quả cuối, kể cả khi đồng hồ giữ chỗ đã về 0 (hết giờ giữ chỗ chỉ chuyển đơn Đang giữ chỗ, EP_ESEL.US03 AC 04); chạm lặp hoặc gửi lại không tạo đơn hay giao dịch thứ hai.
+    AC 05: Khi thanh toán thành công, đơn chuyển sang Thành công, vé được phát hành; màn hình “Đặt vé thành công” hiển thị số vé, khu, chỗ, Mã đơn, cách thanh toán, ưu đãi, VPoint đã dùng, Tổng cộng, nút “Xem vé của tôi”; hiện QR, hoặc lời nhắc Pre-checkin nếu sự kiện yêu cầu.
+    AC 06: Khi thanh toán thất bại, tiền không bị trừ, màn hình nêu lý do được phép hiện. Nếu thời gian giữ chỗ vẫn còn, đơn trở về Đang giữ chỗ, ưu đãi và VPoint đã áp dụng được giữ nguyên, khách hàng thanh toán lại trên cùng đơn. Nếu kết quả thất bại đến sau hạn giữ chỗ, đơn chuyển sang Thanh toán thất bại, hệ thống trả lại chỗ và hoàn lại VPoint, ưu đãi đã áp dụng theo Loyalty VX; khách hàng nhận thông báo loại vé nêu lý do và khoản được trả lại, mở chi tiết đơn ở “Đã qua / đã hủy” (EP_ETIX.US02 AC 07).
+    AC 07: Khi chưa có kết quả cuối, App hiển thị màn hình “Đang xử lý”, không hiện QR, không báo thành công; đơn ở Chờ thanh toán trong “Vé của tôi”, tự cập nhật khi có kết quả.
+    AC 08: Đơn Thành công tạo thông báo loại vé; gửi xác nhận qua email: [TBU] (Q13).
+    AC 09: Phần tiền bằng 0 (VPoint hoặc ưu đãi đã trả hết): nút chính ghi số VPoint, hệ thống không gọi VinPay mà chỉ gọi Loyalty VX để trừ VPoint; quy tắc chống gửi trùng ở AC 04 vẫn áp dụng. Tổng cộng bằng 0 (ưu đãi trả hết, không dùng VPoint): không gọi VinPay, không trừ VPoint, đơn Thành công ngay khi hệ thống ghi nhận xác nhận; nhãn nút chính [TBU - Design]; chống gửi trùng như AC 04.
+Logic xử lý | 
+  - Đơn chỉ chuyển sang Thành công khi mọi phần thanh toán (VinPay cho phần tiền, Loyalty VX cho VPoint) có kết quả cuối thành công; chỉ kết quả cuối mới đổi trạng thái đơn. Đơn mua vé có tích VPoint và doanh số xét hạng theo cơ chế đơn hàng PnL (Loyalty VX PRD03) hay không: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã đơn, số VPoint, phương thức.
+  - Đầu ra: trạng thái đơn, giao dịch, VPoint đã dùng, vé.
+Corner Cases | 
+  - Số dư hoặc VPoint không đủ → hệ thống không tạo giao dịch, App báo lý do, khách đổi cách trả.
+#### 5.1.6 Epic 6 - Vé của tôi, QR và Pre-checkin
+Khách tìm lại vé, mở QR và lấy QR sớm khi sự kiện yêu cầu Pre-checkin.
+Mã Epic: UF_MEVT.EP_ETIX
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ETIX.US01 | Là khách hàng, tôi muốn xem lại các vé đã mua ở một chỗ để tìm đúng vé khi cần. | P0 | M
+EP_ETIX.US02 | Là khách hàng, tôi muốn xem chi tiết đơn và mở QR của vé để vào cổng. | P0 | M
+EP_ETIX.US03 | Là khách hàng, tôi muốn lấy QR trước ngày sự kiện để vào cổng nhanh hơn. | P0 | M
+#### US Detail
+##### EP_ETIX.US01 - Vé của tôi
+Mục | Nội dung
+Mã US | EP_ETIX.US01
+Tên US | Vé của tôi
+Mục tiêu của User | Là khách hàng, tôi muốn xem lại các vé đã mua ở một chỗ để tìm đúng vé khi cần.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Vé của tôi.
+  - Đã đăng nhập.
+Post-condition | 
+  - Khách thấy các đơn mua vé đúng trạng thái.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở “Vé của tôi” từ màn Sự kiện, màn kết quả hoặc thông báo.
+  - Khách chọn bộ lọc.
+  - Khách chạm một đơn.
+Design/Mockup | Prototype tab Mua sắm › Vé của tôi (tickets.tsx).
+Acceptance Criteria | AC 01: Lọc: “Sắp diễn ra” (mặc định) gồm đơn Thành công, Chờ thanh toán của sự kiện chưa diễn ra; “Đã qua / đã hủy” gồm sự kiện đã diễn ra, đơn Đã hủy và đơn Thanh toán thất bại; “Tất cả”.
+    AC 02: Mỗi dòng là một đơn mua vé: sự kiện, lịch diễn ra, số vé, khu, chỗ và trạng thái gộp của đơn (Chờ thanh toán, Chưa lấy QR, Đã lấy QR, Đã soát vé, Hết hiệu lực, Đã hủy, Thanh toán thất bại); khi các vé trong đơn khác trạng thái, dòng ghi số vé theo trạng thái (ví dụ “1/2 đã soát”). Đơn Đã hủy đang được hoàn tiền hiển thị kèm trạng thái hoàn tiền (EP_ETIX.US02 AC 08).
+    AC 03: Chỉ hiện đơn Thành công, Chờ thanh toán, Đã hủy, Thanh toán thất bại của tài khoản đang đăng nhập; đơn Thanh toán thất bại chỉ xem được, không có thao tác. [Giả định] Đơn Hết giờ giữ chỗ không hiện ở đây.
+    AC 04: Khi không có đơn nào, App hiển thị “Chưa có vé sắp tới” hoặc “Không có vé nào”, nút “Khám phá sự kiện” về màn hình Sự kiện. Lỗi tải hiện riêng, có “Thử lại”.
+    AC 05: Chuông mở danh sách thông báo (PRD-MKP-01 EP_MNTF), có chấm khi còn thông báo chưa đọc.
+Logic xử lý | 
+  - Đơn mới nhất xếp trước (theo prototype). API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: tài khoản, bộ lọc.
+  - Đầu ra: đơn: mã, sự kiện, lịch, số vé, khu, chỗ, trạng thái.
+Corner Cases | 
+  - Đơn Chờ thanh toán có kết quả khi khách đang xem → dòng tự cập nhật.
+##### EP_ETIX.US02 - Chi tiết vé và QR
+Mục | Nội dung
+Mã US | EP_ETIX.US02
+Tên US | Chi tiết vé và QR
+Mục tiêu của User | Là khách hàng, tôi muốn xem chi tiết đơn và mở QR của vé để vào cổng.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết vé.
+  - Đã đăng nhập; đơn thuộc tài khoản.
+Post-condition | 
+  - QR chỉ hiện khi vé hợp lệ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm một đơn.
+  - Hệ thống hiện chi tiết và QR theo trạng thái vé.
+  - Khách đưa QR tại cổng.
+Design/Mockup | Prototype tab Mua sắm › chi tiết vé (tickets.tsx).
+Acceptance Criteria | AC 01: Chi tiết hiện trạng thái của đơn và của từng vé, sự kiện, lịch, địa điểm, số vé, khu, chỗ hoặc “Khu đứng · vào cửa theo khu”, Mã đơn, Người nhận, Thanh toán, ưu đãi, VPoint đã dùng, Tổng cộng.
+    AC 02: Vé Đã lấy QR: App hiển thị QR và mã vé dạng chữ; mã gắn với tài khoản, dùng một lần tại cổng. [Giả định] Mỗi vé một QR riêng (prototype: một mã cho cả đơn).
+    AC 03: Vé Chưa lấy QR (cần Pre-checkin, EP_ETIX.US03) và đơn Chờ thanh toán: App không hiển thị QR. [Giả định] Với sự kiện không yêu cầu Pre-checkin, vé ở Đã lấy QR ngay khi đơn Thành công.
+    AC 04: Khi cổng soát xong (PRD-MKP-07 EP_PCHK), vé chuyển sang Đã soát vé, QR được ghi là đã dùng. Khi sự kiện chuyển sang Đã hủy (mục 5.3), mọi vé của sự kiện chuyển sang Hết hiệu lực ngay, App không hiển thị QR, và chi tiết sự kiện, chi tiết vé nêu rõ sự kiện đã hủy. [Giả định] Vé chưa soát của sự kiện đã diễn ra và vé của đơn Đã hủy chuyển sang Hết hiệu lực, không hiện QR.
+    AC 05: Khi tải QR lỗi, App hiển thị trạng thái đang tải rồi báo lỗi, có “Thử lại”; không hiện mã của vé khác.
+    AC 06: MVP: mục “Cần thay đổi?” chỉ có điều khoản và liên kết hỗ trợ; “Yêu cầu hủy vé” của prototype thuộc EP_ERFD.US01.
+    AC 07: Đơn Thanh toán thất bại: chi tiết chỉ xem, nêu lý do và khoản đã được trả lại, không có QR và không có thao tác; đích của thông báo thất bại (EP_EPAY.US03 AC 06).
+    AC 08: Đơn Đã hủy do sự kiện bị hủy hiển thị trạng thái hoàn tiền đi kèm (việc hoàn tiền theo PRD-MKP-06 EP_ATIX). [Giả định] Trạng thái hoàn tiền gồm: Chờ hoàn tiền, Đang hoàn tiền, Đã hoàn tiền, Hoàn tiền thất bại; đơn vẫn ở Đã hủy. Khi Đã hoàn tiền, chi tiết nêu số tiền, VPoint và ưu đãi đã hoàn; khách hàng nhận thông báo “Vé · đã hoàn tiền” (mục 5.4). [Giả định] VPoint và ưu đãi đã dùng được hoàn lại theo Loyalty VX (EP_BPAY, EP_VUSE). Tiền hoàn có thể được chuyển vào ví của khách hàng trong VinClub (ví ở tab Tiện ích) để hoàn tiền tự động; xây dựng trong giai đoạn này (31/12/2026) hoặc giai đoạn sau: [TBU - Chủ sản phẩm].
+    AC 09: Vé được cấp lại (qua duyệt, PRD-MKP-06 EP_ATIX) ở trạng thái Đã lấy QR với QR mới, chi tiết vé hiển thị QR mới; khi QR cũ được quét tại cổng, hệ thống trả kết quả “Mã QR đã được thay thế”. Khách hàng nhận thông báo “Vé được cấp lại” mở chi tiết vé. Sau “Hoàn tác soát vé” (qua duyệt, EP_ATIX), vé trở về Đã lấy QR và chi tiết vé hiển thị lại QR.
+    AC 10: Khi đơn bị VinClub hủy (thao tác qua duyệt, EP_ATIX), đơn chuyển sang Đã hủy, vé Hết hiệu lực, không hiện QR; khách hàng nhận thông báo “Đơn bị VinClub hủy” mở chi tiết vé, nêu lý do và khoản được trả lại.
+    AC 11: Trước giờ diễn ra (giá trị prototype, cần chốt: 24 giờ), khách hàng có đơn Thành công nhận thông báo nhắc trước sự kiện (lịch, địa điểm), chạm mở chi tiết vé (mục 5.4).
+Logic xử lý | 
+  - Trạng thái vé: Chưa lấy QR → Đã lấy QR → Đã soát vé; Hết hiệu lực. “Hoàn tác soát vé” (PRD-MKP-06 EP_ATIX) đưa vé từ Đã soát vé về Đã lấy QR; thời hạn [TBU]. QR tĩnh hay động, xem QR khi mất mạng: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã đơn.
+  - Đầu ra: đơn (tiền, ưu đãi, VPoint, người nhận); vé (mã vé, trạng thái, QR, giờ lấy QR, giờ soát).
+Corner Cases | 
+  - Sự kiện đổi thông tin sau khi mua → chi tiết vé hiện thông tin mới (mục 5.3).
+##### EP_ETIX.US03 - Pre-checkin lấy QR sớm
+Mục | Nội dung
+Mã US | EP_ETIX.US03
+Tên US | Pre-checkin lấy QR sớm
+Mục tiêu của User | Là khách hàng, tôi muốn lấy QR trước ngày sự kiện để vào cổng nhanh hơn.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết vé.
+  - Đơn Thành công, sự kiện yêu cầu Pre-checkin, vé Chưa lấy QR.
+Post-condition | 
+  - Vé Đã lấy QR, có thời điểm Pre-checkin.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở chi tiết vé.
+  - Khách chạm “Pre-checkin · lấy QR sớm”.
+  - Hệ thống phát QR, ghi thời điểm.
+Design/Mockup | Prototype tab Mua sắm › chi tiết vé (tickets.tsx).
+Acceptance Criteria | AC 01: Màn kết quả và chi tiết vé nêu vé cần Pre-checkin để có QR; dòng “Pre-checkin” ghi “Chưa thực hiện”.
+    AC 02: Khoảng thời gian Pre-checkin mở N ngày trước sự kiện (N, giờ đóng [TBU]); ngoài khoảng thời gian này nút bị khóa và ghi ngày mở.
+    AC 03: Trong khoảng thời gian này, chạm nút một lần → mọi vé Chưa lấy QR của đơn chuyển sang Đã lấy QR, QR hiện ngay, dòng “Pre-checkin” ghi “Đã lấy QR” kèm giờ và ngày; tạo thông báo loại vé “Đã lấy QR sớm”.
+    AC 04: Chạm lặp hoặc gửi lại không tạo mã thứ hai, không đổi thời điểm đã ghi.
+    AC 05: Chỉ đơn Thành công có nút; đơn Chờ thanh toán hoặc Đã hủy thì không.
+    AC 06: Khi khoảng thời gian Pre-checkin bắt đầu, khách chưa Pre-checkin nhận thông báo nhắc (mốc [TBU]).
+Logic xử lý | 
+  - Pre-checkin là lấy QR sớm (chủ sản phẩm chốt 06/11/2026), không phải xác nhận tham dự hay chọn cổng. Khách tới cổng khi chưa Pre-checkin: [TBU], cùng EP_PCHK. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã vé.
+  - Đầu ra: trạng thái vé, QR, thời điểm Pre-checkin.
+Corner Cases | 
+  - Phát QR lỗi → vé giữ Chưa lấy QR, khách thử lại.
+### 5.2 Nice-to-Have (Post-MVP)
+#### 5.2.1 Epic 1 - Đổi, hủy và hoàn vé
+Khách gửi yêu cầu hủy hoặc đổi vé và theo dõi khoản hoàn.
+Mã Epic: UF_MEVT.EP_ERFD
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ERFD.US01 | Là khách hàng, tôi muốn gửi yêu cầu hủy hoặc đổi vé để biết tiền và điểm được hoàn khi nào. | P1 | L
+#### US Detail
+##### EP_ERFD.US01 - Yêu cầu hủy, đổi vé và theo dõi hoàn
+Mục | Nội dung
+Mã US | EP_ERFD.US01
+Tên US | Yêu cầu hủy, đổi vé và theo dõi hoàn
+Mục tiêu của User | Là khách hàng, tôi muốn gửi yêu cầu hủy hoặc đổi vé để biết tiền và điểm được hoàn khi nào.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết vé.
+  - Đơn Thành công; chính sách đổi, hủy của sự kiện đã duyệt ([TBU]).
+Post-condition | 
+  - Yêu cầu được ghi một lần.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm “Yêu cầu hủy vé”.
+  - Vận hành xử lý (EP_ATIX).
+  - Khách xem kết quả.
+Design/Mockup | Prototype tab Mua sắm › chi tiết vé › “Cần thay đổi?” (tickets.tsx).
+Acceptance Criteria | AC 01: Khách gửi yêu cầu → App hiển thị “Đã gửi yêu cầu hủy”, hệ thống tạo thông báo “Đã nhận yêu cầu hủy”; không hiện như đã hủy hay đã hoàn; gửi lại không tạo yêu cầu thứ hai.
+    AC 02: Yêu cầu được chấp thuận → đơn Đã hủy, vé Hết hiệu lực, chỗ được trả lại; hoàn xong → Đã hoàn tiền, khách thấy tiền, VPoint, ưu đãi đã hoàn.
+    AC 03: Sự kiện bị hủy → mọi đơn Thành công được hủy, hoàn theo chính sách, khách không phải gửi yêu cầu.
+Logic xử lý | 
+  - Điều kiện, hạn, phí theo chính sách từng sự kiện; hoàn VPoint, ưu đãi theo Loyalty VX. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã đơn, lý do.
+  - Đầu ra: trạng thái yêu cầu, khoản hoàn.
+Corner Cases | 
+  - Vé Đã soát vé không hủy được.
+#### 5.2.2 Epic 2 - Chuyển/tặng vé
+Khách chuyển một vé cho hội viên VinClub khác.
+Mã Epic: UF_MEVT.EP_EGFT
+#### US List
+US_ID | User Story | Priority | Effort
+EP_EGFT.US01 | Là khách hàng, tôi muốn chuyển vé cho người đi cùng để mỗi người tự giữ QR. | P1 | L
+#### US Detail
+##### EP_EGFT.US01 - Chuyển hoặc tặng vé
+Mục | Nội dung
+Mã US | EP_EGFT.US01
+Tên US | Chuyển hoặc tặng vé
+Mục tiêu của User | Là khách hàng, tôi muốn chuyển vé cho người đi cùng để mỗi người tự giữ QR.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết vé.
+  - Đơn Thành công; sự kiện cho phép chuyển vé.
+Post-condition | 
+  - Vé thuộc người nhận sau khi họ xác nhận.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chọn vé và người nhận.
+  - Người nhận xác nhận.
+  - Hệ thống phát QR mới.
+Design/Mockup | Prototype tab Mua sắm › Đặt vé thành công, chỉ có câu “có thể chuyển cho người đi cùng” (tickets.tsx).
+Acceptance Criteria | AC 01: Người nhận là hội viên VinClub (cách xác định [TBU]). Khi người nhận xác nhận xong, vé chuyển sang “Vé của tôi” của người nhận, QR cũ mất hiệu lực.
+    AC 02: Người nhận chưa xác nhận, từ chối hoặc quá hạn → vé ở lại người chuyển. Vé Đã soát vé, Hết hiệu lực không chuyển được.
+Logic xử lý | 
+  - Vé đã chuyển tính vào giới hạn vé của ai: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã vé, người nhận.
+  - Đầu ra: trạng thái chuyển.
+Corner Cases | 
+  - Hai lệnh chuyển một vé → chỉ lệnh đầu có hiệu lực.
+#### 5.2.3 Epic 3 - Gói vé kèm dịch vụ (bundle)
+Khách mua một gói gồm vé và dịch vụ đi kèm.
+Mã Epic: UF_MEVT.EP_EBDL
+#### US List
+US_ID | User Story | Priority | Effort
+EP_EBDL.US01 | Là khách hàng, tôi muốn mua vé kèm dịch vụ trong một đơn để không phải đặt riêng từng phần. | P2 | L
+#### US Detail
+##### EP_EBDL.US01 - Mua gói vé kèm dịch vụ
+Mục | Nội dung
+Mã US | EP_EBDL.US01
+Tên US | Mua gói vé kèm dịch vụ
+Mục tiêu của User | Là khách hàng, tôi muốn mua vé kèm dịch vụ trong một đơn để không phải đặt riêng từng phần.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Chọn khu vực, Giỏ hàng.
+  - Sự kiện có gói đã duyệt (EP_AEVT).
+Post-condition | 
+  - Một đơn, mỗi thành phần có trạng thái riêng.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chọn gói.
+  - Khách thanh toán một lần.
+  - Hệ thống xác nhận từng thành phần.
+Design/Mockup | Prototype tab Mua sắm › mô hình đơn, chỉ có loại đơn “bundle” và danh sách thành phần (tickets.tsx).
+Acceptance Criteria | AC 01: Gói liệt kê từng thành phần, giá gói, điều kiện trước khi khách chọn.
+    AC 02: Một thành phần chưa xác nhận → App không báo cả gói thành công, nêu thành phần đang chờ. Vé trong gói dùng QR, Pre-checkin như vé thường.
+Logic xử lý | 
+  - Dịch vụ đi kèm, đơn vị cung cấp: [TBU]. API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã gói.
+  - Đầu ra: đơn, trạng thái từng thành phần.
+Corner Cases | 
+  - Hủy một thành phần: theo EP_ERFD.US01.
+### 5.3 Error & Handling
+Trường hợp | Hành động hệ thống | Khách tiếp tục thế nào
+Kết quả thanh toán chưa xác định | Hệ thống giữ đơn ở Chờ thanh toán, giữ chỗ kể cả khi đồng hồ giữ chỗ đã về 0, không phát vé; tra kết quả cuối từ VinPay rồi chuyển Thành công, hoặc khi thất bại: về Đang giữ chỗ nếu còn hạn giữ chỗ, Thanh toán thất bại nếu kết quả đến sau hạn (EP_EPAY.US03 AC 06). Quá thời gian chờ tối đa [TBU], đơn được đưa vào danh sách xử lý của EP_ATIX. | Xem trạng thái trong “Vé của tôi”; không thanh toán lại cho cùng chỗ.
+Chỗ bị người khác giữ khi đang chọn | Hệ thống từ chối giữ chỗ, không tạo đơn; App cập nhật lưới chỗ, nêu chỗ đã mất. | Chọn chỗ khác hoặc “Chọn giúp tôi”.
+Hết giờ giữ chỗ | Hệ thống chỉ chuyển đơn Đang giữ chỗ sang Hết giờ giữ chỗ, trả lại chỗ, hoàn lại ưu đãi và VPoint tạm áp; lượt vào chọn vé kết thúc. App cảnh báo trước khi hết giờ (thời điểm [TBU]) và gửi thông báo “Hết thời gian giữ ghế” khi hết giờ. | Xếp hàng lại từ cuối hàng đợi, trừ nhóm khách hàng được chọn lại ngay (EP_ESEL.US03 AC 04).
+Việc bán bị tạm dừng (EP_AEVT, PRD-MKP-06; EP_PEVT, PRD-MKP-07) | Sự kiện hiển thị Tạm dừng bán, nút mua bị khóa; hệ thống không nhận lượt giữ chỗ, thanh toán mới; phòng chờ giữ vị trí và hiển thị trạng thái tạm dừng; đơn Chờ thanh toán vẫn xử lý tới kết quả cuối. [Giả định] Khi tạm dừng, hệ thống không gửi thông báo; khi mở lại bán, hệ thống gửi thông báo cho khách hàng đã bật “Nhắc tôi” và khách hàng đang ở phòng chờ hoặc đang giữ chỗ lúc tạm dừng. Lượt giữ chỗ đang mở chạy tiếp hay dừng đồng hồ: [TBU]. | Chờ ở phòng chờ hoặc bật nhắc; nhận thông báo khi mở lại bán.
+Thông tin sự kiện đổi sau khi mua (lịch, địa điểm, khu vực) | Cập nhật chi tiết sự kiện và chi tiết vé, ghi nội dung đã đổi và thời điểm; gửi thông báo loại vé cho khách có đơn Thành công. Vé giữ hiệu lực. Quyền đổi, hoàn: chính sách [TBU]. | Mở chi tiết vé xem thông tin mới; liên hệ hỗ trợ nếu không tham dự được.
+Sự kiện bị hủy (Đã hủy, sau khi VinClub duyệt yêu cầu hủy sự kiện) | Mọi vé của sự kiện chuyển sang Hết hiệu lực ngay, App không hiển thị QR; chi tiết sự kiện và chi tiết vé nêu rõ sự kiện đã hủy; gửi thông báo loại vé (“Vé · sự kiện thay đổi”) cho khách hàng có đơn Thành công. Sau đó các đơn Thành công được hủy theo lô (EP_ATIX.US01 AC 07) và chuyển sang Đã hủy; việc hoàn tiền theo EP_ETIX.US02 AC 08. | Xem trạng thái hoàn tiền ở chi tiết vé; nhận thông báo “Vé · đã hoàn tiền” khi hoàn xong.
+Khách hàng rời luồng khi đang có lượt giữ chỗ | Hệ thống không trả lại chỗ, đồng hồ giữ chỗ chạy tiếp (EP_ESEL.US03 AC 09). | Chạm “Tiếp tục thanh toán · mm:ss” để về giỏ hàng.
+Mất kết nối trong phòng chờ | App báo mất kết nối, tự nối lại; hệ thống giữ vị trí trong khoảng thời gian cấu hình; nếu tới lượt khi mất kết nối, hệ thống vẫn gửi thông báo và tính hạn vào chọn vé. | Có mạng lại thấy đúng vị trí; quá hạn thì xếp hàng lại.
+Hết phiên đăng nhập giữa luồng | App yêu cầu đăng nhập lại; vị trí hàng đợi, lượt giữ chỗ gắn tài khoản nên còn tới hạn. | Đăng nhập rồi về đúng bước.
+Gửi lại yêu cầu (nhắc, giữ chỗ, thanh toán, Pre-checkin) | Hệ thống trả kết quả của lần đầu; không tạo nhắc, đơn, giao dịch hoặc vé thứ hai. | Xem trạng thái hiện có.
+Lỗi tải một khối hoặc cả màn | App phân biệt đang tải, không có dữ liệu và lỗi tải; lỗi một khối không làm trống khối khác; “đã tiếp nhận” không hiện như “đã hoàn tất”. | Chạm “Thử lại”.
+### 5.4 Engagement & Message Delivery
+Nhóm thông tin | Điều kiện phát sinh | Nội dung cần thấy | Điểm đến
+Nhắc · đã bật nhắc | Khách bật “Nhắc tôi” | “Sẽ nhắc khi mở bán”, tên sự kiện, nhãn thời điểm | Chi tiết sự kiện
+Nhắc · mở bán | Tới thời điểm nhắc của đợt; [Giả định] chỉ cho đợt đầu tiên mà hạng của khách hàng được vào (EP_ERMD.US01 AC 03) | Sự kiện, đợt, giờ mở bán | Chi tiết sự kiện
+Hàng đợi · tới lượt | Khách tới lượt | “Đến lượt bạn”, hạn vào chọn vé | Chọn khu vực
+Hàng đợi · hết giờ giữ chỗ | Đơn thành Hết giờ giữ chỗ | “Hết thời gian giữ ghế”, chỗ đã trả lại, khách hàng cần xếp hàng lại | Phòng chờ; Chọn khu vực cho nhóm khách hàng được chọn lại ngay (EP_ESEL.US03 AC 04)
+Hàng đợi · đợt mở bán | Mở lại bán, đổi lịch đợt; khi tạm dừng bán hệ thống không gửi thông báo (người nhận khi mở lại bán: mục 5.3) | Trạng thái và thời điểm mới | Chi tiết sự kiện
+Vé · kết quả thanh toán | Đơn Thành công hoặc Thanh toán thất bại (EP_EPAY.US03 AC 06) | “Đặt vé thành công”, số vé, khu, chỗ, mã; hoặc lý do và khoản được trả lại | Chi tiết vé (Thành công); chi tiết đơn ở “Đã qua / đã hủy” (Thanh toán thất bại, EP_ETIX.US02 AC 07)
+Nhắc · trước sự kiện | Trước giờ diễn ra (giá trị prototype, cần chốt: 24 giờ), khách hàng có đơn Thành công (EP_ETIX.US02 AC 11) | Lịch, địa điểm | Chi tiết vé
+Nhắc · Pre-checkin | Khoảng thời gian Pre-checkin bắt đầu, vé Chưa lấy QR | Hạn Pre-checkin | Chi tiết vé
+Vé · đã lấy QR | Pre-checkin xong | “Đã lấy QR sớm”, mã vé | Chi tiết vé
+Vé · sự kiện thay đổi | Đổi lịch, địa điểm, hoặc sự kiện chuyển sang Đã hủy | Nội dung đổi, việc khách cần làm; với sự kiện Đã hủy: vé Hết hiệu lực, việc hoàn tiền sẽ được thực hiện | Chi tiết vé
+Vé · đã hoàn tiền | Đơn Đã hủy của sự kiện Đã hủy được hoàn tiền xong (PRD-MKP-06 EP_ATIX) | Số tiền, VPoint, ưu đãi đã hoàn | Chi tiết đơn (EP_ETIX.US02 AC 08)
+Đơn bị VinClub hủy | VinClub hủy đơn, được duyệt (PRD-MKP-06 EP_ATIX.US01 AC 08) | Đơn đã bị hủy, lý do, khoản được trả lại | Chi tiết vé (EP_ETIX.US02 AC 10)
+Vé được cấp lại | Cấp lại vé, được duyệt (EP_ATIX.US01 AC 08) | Vé có QR mới; QR cũ không còn dùng được | Chi tiết vé (EP_ETIX.US02 AC 09)
+Mỗi thông báo mang màn hình đích riêng (cột “Điểm đến”); loại thông báo chỉ quyết định biểu tượng. Danh sách thông báo thuộc PRD-MKP-01 EP_MNTF. Kênh gửi và mẫu nội dung: [TBU] (Loyalty VX PRD06 EP_MTPL).
+## 6. Success Metrics
+### 6.1 Customer Success Metrics
+Metric | Current | Target
+Tỷ lệ khách xem chi tiết sự kiện Đang mở bán có đơn Thành công | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ lượt giữ chỗ kết thúc bằng đơn Thành công | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ khách tới lượt có vào chọn vé trong hạn | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ khách bật nhắc quay lại trong ngày mở bán | Chưa có số liệu ban đầu | [TBU]
+Số đơn Chờ thanh toán quá thời gian chờ tối đa; số đơn, vé trùng do gửi lại | Chưa có số liệu ban đầu | [TBU]; trùng: 0
+Tỷ lệ vé đã Pre-checkin trước ngày sự kiện | Chưa có số liệu ban đầu | [TBU]
+### 6.2 How We'll Measure
+  - Ghi nhận từng bước: xem danh sách, xem chi tiết, bật nhắc, vào phòng chờ, tới lượt, giữ chỗ, hết giờ, áp ưu đãi, thanh toán, kết quả, mở vé, Pre-checkin; kèm mã sự kiện, đợt, hạng.
+  - Đối chiếu đơn Thành công và số vé còn lại với hệ thống gốc và báo cáo vận hành (EP_ATIX).
+## 7. Risks & Assumptions
+### 7.1 Key Assumptions We're Making
+  - EP_EDIS: lịch mở bán chỉ có tháng thì vẫn Sắp mở bán; mọi hạng vé Hết vé thì CTA thành “Hết vé”; sự kiện Tạm dừng bán và “Chưa có lịch mở bán” chỉ hiển thị ở bộ lọc Tất cả; khi có nhiều sự kiện có nhãn HOT, sự kiện làm poster là sự kiện có thời điểm mở bán sớm nhất, nếu tất cả đã mở bán thì là sự kiện diễn ra sớm nhất.
+  - EP_ERMD.US01: nhắc, lưu cần đăng nhập; một lần bật nhắc là đủ cho cả sự kiện, lời nhắc chỉ gửi cho đợt đầu tiên mà hạng của khách hàng được vào.
+  - EP_EQUE: mỗi tài khoản một vị trí mỗi đợt; rời màn hoặc mất kết nối vẫn giữ vị trí trong khoảng cấu hình; lên hạng không đổi nhóm ưu tiên; với khách hàng được chọn lại ngay, lượt vào chọn vé kết thúc khi đợt mở bán đóng, khi một đơn Thành công, hoặc sau một khoảng thời gian ở Chọn khu vực mà không giữ chỗ.
+  - EP_ESEL.US03: mỗi khách một lượt giữ chỗ đang mở mỗi sự kiện. EP_EPAY.US01: MVP không sửa người nhận trong giỏ.
+  - EP_ETIX.US01: đơn Hết giờ giữ chỗ không hiện trong “Vé của tôi”. EP_ETIX.US02: mỗi vé một QR; không yêu cầu Pre-checkin thì vé Đã lấy QR ngay; vé chưa soát của sự kiện đã diễn ra và vé của đơn Đã hủy thành Hết hiệu lực; trạng thái hoàn tiền của đơn gồm Chờ hoàn tiền, Đang hoàn tiền, Đã hoàn tiền, Hoàn tiền thất bại; VPoint và ưu đãi đã dùng trên đơn được hoàn tiền được hoàn lại theo Loyalty VX.
+  - Mục 5.3, 5.4: khi việc bán bị tạm dừng, hệ thống không gửi thông báo; khi mở lại bán, hệ thống gửi thông báo cho khách hàng đã bật “Nhắc tôi” và khách hàng đang ở phòng chờ hoặc đang giữ chỗ lúc tạm dừng.
+  - Giá, sơ đồ chỗ và mọi con số trong prototype là dữ liệu mẫu.
+### 7.2 Risks & Mitigation
+Risk | Impact | Mitigation
+Chưa chốt hệ thống gốc của số vé còn lại, sơ đồ chỗ (Q1) | High | Yêu cầu viết ở mức nghiệp vụ, đúng cho cả hai phương án; chốt Q1 trước thiết kế kỹ thuật.
+Tải đột biến lúc mở bán (GDA ghi 3.500–15.000 vé) | High | Phòng chờ theo đợt, kiểm thử tải, kịch bản tạm dừng bán.
+Kết quả thanh toán không rõ: bán trùng chỗ hoặc trừ tiền mà không có vé | High | Trạng thái Chờ thanh toán, không tạo giao dịch trùng, đối soát ở EP_ATIX.
+Loyalty VX: EP_BPAY, EP_VUSE viết cho trang bán hàng và điểm bán của PnL; EP_HNOT là Post-MVP | High | Chốt Q5–Q7, Q12; nếu chưa sẵn sàng, MVP chỉ thanh toán bằng tiền.
+Dữ liệu sự kiện thiếu; hạn 31/12/2026 chưa có mốc trung gian | High | Hiện “chưa cập nhật”; chỉ mở bán sự kiện đủ dữ liệu; chốt mốc ở mục 8.
+MVP chưa có đổi, hủy, hoàn | Medium | Hiện điều khoản trước khi thanh toán; CSKH xử lý qua EP_ATIX.
+### 7.3 Open Questions
+# | Câu hỏi cần chốt | Ai trả lời | Ảnh hưởng tới
+Q1 | Hệ thống gốc của số vé còn lại và sơ đồ chỗ: VinClub hay hệ thống vé của đơn vị sở hữu vé (ví dụ VP-OTA)? | Kiến trúc, đơn vị sở hữu vé | EP_ESEL, EP_EPAY.US03
+Q2 | Giá trị thật: thời gian giữ chỗ; giới hạn vé mỗi khách và phạm vi tính (sự kiện hay đợt, có cộng dồn); ngưỡng Sắp hết; quy tắc “Chọn tốt nhất”. | Chủ sản phẩm, vận hành sự kiện | EP_ESEL
+Q3 | Phòng chờ: hạn vào chọn vé khi tới lượt; thời gian giữ vị trí khi rời màn, mất kết nối; giá trị “Thời điểm mở phòng chờ trước giờ mở bán”; thời điểm hiển thị cảnh báo trước khi hết giờ giữ chỗ; đổi chỗ có đặt lại đồng hồ không. (Đã chốt ngày 11/11/2026: hết giờ giữ chỗ thì khách hàng xếp hàng lại từ cuối hàng đợi, trừ khách hàng từ “Hạng tối thiểu được chọn lại ngay” trở lên.) | Chủ sản phẩm, Engineering | EP_EQUE.US01, EP_ESEL.US03
+Q4 | Presale: số nhóm ưu tiên, hạng từng nhóm ưu tiên; xử lý nhãn hạng “Bạc”, “Nhân viên” của prototype (không có trong Loyalty VX). (Đã chốt ngày 11/11/2026: đợt có thể giới hạn theo hạng bằng “Hạng tối thiểu của đợt”, tham số bán vé do VinClub kiểm soát ở EP_AEVT.US03.) | Chủ sản phẩm, Loyalty VX | EP_EQUE.US02
+Q5 | Phương thức thanh toán VinPay cho đơn mua vé; thời gian chờ tối đa cho kết quả; phí, thuế, hóa đơn. | VinPay, Tài chính | EP_EPAY
+Q6 | VPoint cho đơn mua vé mua trong App: tỷ lệ quy đổi, hạn mức, có OTP như EP_BPAY không? | Loyalty VX | EP_EPAY.US03
+Q7 | Ưu đãi cho đơn mua vé: loại nào áp được (mã khuyến mại, voucher trong ví), cách giữ và trả lại số lần dùng ưu đãi, ưu đãi nhân điểm tích. | Loyalty VX, Marketing | EP_EPAY.US02
+Q8 | Đơn mua vé có tích VPoint, doanh số xét hạng không; ghi cho PnL nào? | Loyalty VX, PnL | EP_EPAY.US03
+Q9 | Pre-checkin: N ngày, giờ đóng, dữ liệu cần thêm, khách tới cổng khi chưa Pre-checkin. | Đơn vị tổ chức, Chủ sản phẩm | EP_ETIX.US03
+Q10 | QR: một mã mỗi vé hay mỗi đơn; tĩnh hay động; xem khi mất mạng. | Engineering, đơn vị tổ chức | EP_ETIX.US02
+Q11 | Chính sách đổi, hủy, hoàn từng sự kiện. (Đã chốt ngày 11/11/2026: hủy vé và chuyển vé theo yêu cầu của khách hàng là Post-MVP; MVP không giữ nút “Yêu cầu hủy vé” của prototype, xem EP_ETIX.US02 AC 06.) | Đơn vị tổ chức, Pháp chế, Chủ sản phẩm | EP_EPAY.US01, EP_ERFD.US01
+Q12 | Kênh, mốc thông báo (nhắc mở bán, trước sự kiện, Pre-checkin); hạ tầng danh sách thông báo khi EP_HNOT là Post-MVP ở Loyalty VX. | Chủ sản phẩm, Loyalty VX | Mục 5.4
+Q13 | Người nhận vé có sửa được không; có gửi vé qua email không; có tắt nhắc và màn sự kiện đã lưu không? | Chủ sản phẩm | EP_EPAY.US01, EP_EPAY.US03, EP_ERMD.US01
+Q14 | Sự kiện không có sơ đồ chỗ (chỉ hạng vé, số lượng) có bán trong MVP không? | Vận hành sự kiện | EP_ESEL.US01
+Q15 | Các mốc trung gian trước 31/12/2026; sự kiện đầu tiên mở bán. | Chủ sản phẩm, PMO | Mục 8
+## 8. Timeline & Milestones
+Milestone | Key Deliverables | Target Date
+Chốt PRD | PRD-MKP-02 được duyệt; trả lời Q1, Q5–Q7 | [TBU]
+Thiết kế | UI; thiết kế kỹ thuật tích hợp số vé còn lại, VinPay, Loyalty VX | [TBU]
+Phát triển, tích hợp | 6 Epic MVP; phần phụ thuộc ở PRD-MKP-01, 06, 07 | [TBU]
+Kiểm thử | Chức năng, tải phòng chờ, UAT | [TBU]
+Go-live MVP | Bán vé sự kiện trên tab Mua sắm | 31/12/2026
+Post-MVP | EP_ERFD, EP_EGFT, EP_EBDL | [TBU]
+## 9. Stakeholders & Team
+Role | Name | Responsibility
+Product Owner tab Mua sắm | Khue Tran | Phạm vi, ưu tiên, duyệt PRD
+Product Design | [TBU] | Thiết kế màn sự kiện và vé
+Engineering | [TBU] | Thiết kế kỹ thuật, tích hợp
+QA | [TBU] | Kiểm thử chức năng và tải
+Team sự kiện, đơn vị tổ chức | [TBU] | Dữ liệu sự kiện, chính sách vé, soát vé
+Loyalty VX, VinPay | [TBU] | Voucher, VPoint, hạng; thanh toán
+Vận hành, CSKH | [TBU] | Cấu hình mở bán, xử lý đơn mua vé
+## 10. PRD Quality Checklist
+  -  Mỗi User Story có mục tiêu, điều kiện, luồng, AC, logic, dữ liệu và tình huống cần xử lý.
+  -  Trạng thái sự kiện, khu vực, đơn mua vé, vé dùng đúng nhãn chung của bộ PRD.
+  -  Số liệu prototype ghi là dữ liệu mẫu; mọi [TBU] quan trọng có trong mục 7.3; mọi [Giả định] có trong mục 7.1.
+## A. Competitive Analysis & UX Benchmark
+### A.1 Key Competitors
+Chưa có nghiên cứu đã xác nhận. Nên khảo sát: nền tảng bán vé có hàng đợi trực tuyến; ứng dụng hội viên có presale theo hạng.
+### A.2 User Journey Comparison
+Step | Hiện tại | Tab Mua sắm | Điều cần kiểm chứng
+Chờ mở bán | Chưa có trên VinClub | Lịch, đợt, “Nhắc tôi” | Khách bật nhắc có quay lại không
+Mua vé | Chưa có trên VinClub | Phòng chờ theo hạng, chọn chỗ, giữ chỗ | Khách có hiểu vị trí, nhóm ưu tiên, đồng hồ không
+### A.3 UX/UI Benchmark
+Chưa có benchmark; prototype là căn cứ thiết kế hiện có, cần kiểm thử với khách thật.
+### A.4 Opportunity & Differentiation
+  - Quyền ưu tiên mua vé gắn với hạng VinClub; vé, VPoint và ưu đãi trong cùng một tài khoản.
+## B. Evidences & Ref
+  - Prototype tab Mua sắm, nhánh mua-sam-review: experience/shows.ts, list.tsx, detail.tsx, tickets.tsx, venue.ts, events.tsx.
+  - REWORK-PLAN.md §0, §10, §11, §15, §17, §18; dữ liệu team sự kiện 06/11/2026.
+  - Loyalty VX PRD01 (EP_BPAY, EP_VUSE, EP_HNOT), PRD02 (EP_VCFG), PRD03, PRD06 (EP_MTPL); PRD-MKP-01, 06, 07; Project Charter VCL-WS3-Marketplace.
+

@@ -1,0 +1,22 @@
+{
+ "id": "color3-app-core-globals-css-2",
+ "title": "colour: app/(core)/globals.css part 2",
+ "prompt": "Colour packet color3-app-core-globals-css-2. In `app/(core)/globals.css` handle EVERY one of these lines (40 colour uses):\n- 77: `--color-blue-50:  var(--vp-palette-blue-50);`\n- 78: `--color-blue-100: var(--vp-palette-blue-50);`\n- 79: `--color-blue-200: var(--vp-palette-blue-200);`\n- 80: `--color-blue-300: var(--vp-palette-blue-300);`\n- 81: `--color-blue-400: var(--vp-palette-blue-400);`\n- 82: `--color-blue-450: var(--vp-palette-blue-450);`\n- 83: `--color-blue-500: var(--vp-palette-blue-500);`\n- 84: `--color-blue-600: var(--vp-palette-blue-600);`\n- 85: `--color-blue-700: var(--vp-palette-blue-600);`\n- 86: `--color-blue-800: var(--vp-palette-blue-800);`\n- 87: `--color-blue-900: var(--vp-palette-blue-900);`\n- 88: `--color-blue-950: var(--vp-palette-blue-950);`\n- 91: `--color-yellow-50:  var(--vp-palette-yellow-50);`\n- 92: `--color-yellow-100: var(--vp-palette-yellow-100);`\n- 93: `--color-yellow-200: var(--vp-palette-yellow-200);`\n- 94: `--color-yellow-300: var(--vp-palette-yellow-300);`\n- 95: `--color-yellow-400: var(--vp-palette-yellow-400);`\n- 96: `--color-yellow-500: var(--vp-palette-yellow-500);`\n- 97: `--color-yellow-600: var(--vp-palette-yellow-600);`\n- 98: `--color-yellow-700: var(--vp-palette-yellow-700);`\n- 99: `--color-yellow-800: var(--vp-palette-yellow-800);`\n- 100: `--color-yellow-900: var(--vp-palette-yellow-900);`\n- 101: `--color-yellow-950: var(--vp-palette-yellow-950);`\n- 104: `--color-rose-50:  var(--vp-palette-rose-50);`\n- 105: `--color-rose-100: var(--vp-palette-rose-100);`\n- 106: `--color-rose-200: var(--vp-palette-rose-200);`\n- 107: `--color-rose-300: var(--vp-palette-rose-300);`\n- 108: `--color-rose-400: var(--vp-palette-rose-400);`\n- 109: `--color-rose-500: var(--vp-palette-rose-500);`\n- 110: `--color-rose-600: var(--vp-palette-rose-600);`\n- 111: `--color-rose-700: var(--vp-palette-rose-700);`\n- 112: `--color-rose-800: var(--vp-palette-rose-800);`\n- 113: `--color-rose-900: var(--vp-palette-rose-900);`\n- 114: `--color-rose-950: var(--vp-palette-rose-950);`\n- 116: `--color-orange-50:  var(--vp-palette-orange-50);`\n- 117: `--color-orange-100: var(--vp-palette-orange-100);`\n- 118: `--color-orange-200: var(--vp-palette-orange-200);`\n- 119: `--color-orange-300: var(--vp-palette-orange-300);`\n- 120: `--color-orange-400: var(--vp-palette-orange-400);`\n- 121: `--color-orange-500: var(--vp-palette-orange-500);`\nFor each colour value: (a) if the variable it defines is unused anywhere (grep app/ apps/ registry/ packages/ incl. this file) delete the declaration; (b) else replace the value with the DLS colour token of the same MEANING and same value: a Semantic --vp-color-* token, or a color.extra token (packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose}, named by purpose, palette primitive per mode vp-light/vp-dark/gsm, $description; reuse an existing one). Legacy names like --background/--foreground/--primary point at the same token as app/dls-bridge.css does. Gradient/shadow stops: give each stop a token if its role is clear, else leave and note in docs/ui/token-questions/color3-app-core-globals-css-2.md. Never change a rendered value. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 24,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

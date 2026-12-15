@@ -1,0 +1,217 @@
+/* GENERATED — do not edit */
+{
+  "id": "checkbox",
+  "name": "Checkbox",
+  "tier": "base",
+  "purpose": "Select an independent option or a mixed group.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "checkbox.khi-dung-4c1c03",
+        "rule": "Dùng checkbox khi người dùng được chọn nhiều lựa chọn, mỗi ô không ảnh hưởng ô khác.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "checkbox.thay-bang-518cce",
+        "rule": "Chỉ được chọn một trong nhiều thì dùng radio; một ô bật/tắt đơn lẻ thì dùng checkbox.",
+        "related": [
+          "radio"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "phan-biet": [
+      {
+        "code": "checkbox.phan-biet-f28631",
+        "rule": "Cài đặt phải lưu mới có hiệu lực, hoặc phụ thuộc cài đặt khác, thì dùng checkbox thay toggle.",
+        "related": [
+          "toggle"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "checkbox.ghep-81baab",
+        "rule": "Ô tích đặt bên trái nhãn; nhóm checkbox có tiêu đề khi mối liên hệ giữa các ô không rõ.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "checkbox.ghep-371f20",
+        "rule": "Trong luồng thanh toán, checkbox chỉ dùng để chọn nhiều, đặt ở cuối một dòng danh sách.",
+        "related": [
+          "item-list"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "checkbox.trang-thai-bdc94f",
+        "rule": "Ô 'chọn tất cả' hiện trạng thái chọn một phần khi danh sách mới tích một số mục.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "checkbox.truy-cap-18c782",
+        "rule": "Checkbox luôn có nhãn chữ, và tên đọc cho trình đọc màn hình trùng nhãn đó.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "checkbox.truy-cap-2a7813",
+        "rule": "Không chỉ dựa vào màu hay hình dạng ô để báo trạng thái hoặc số lựa chọn được chọn.",
+        "related": [
+          "radio"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "checkbox.noi-dung-b4b486",
+        "rule": "Nhãn ngắn, rõ, nói theo hướng tích cực, không bị cắt, xếp theo thứ tự dễ hiểu; không dựa vào tooltip để giải thích.",
+        "related": [
+          "tooltip"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "item-list",
+        "rule": "checkbox.ghep-371f20"
+      },
+      {
+        "relation": "confused-with",
+        "to": "toggle",
+        "rule": "checkbox.phan-biet-f28631"
+      },
+      {
+        "relation": "related-to",
+        "to": "radio",
+        "rule": "checkbox.truy-cap-2a7813"
+      },
+      {
+        "relation": "related-to",
+        "to": "tooltip",
+        "rule": "checkbox.noi-dung-b4b486"
+      },
+      {
+        "relation": "use-instead",
+        "to": "radio",
+        "rule": "checkbox.thay-bang-518cce"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "radio",
+        "rule": "radio.ghep-754774"
+      },
+      {
+        "relation": "use-instead",
+        "from": "radio",
+        "rule": "radio.thay-bang-afa5f6"
+      },
+      {
+        "relation": "use-instead",
+        "from": "select",
+        "rule": "select.thay-bang-8efd01"
+      },
+      {
+        "relation": "related-to",
+        "from": "terms",
+        "rule": "terms.trang-thai-bb6b3b"
+      },
+      {
+        "relation": "use-instead",
+        "from": "toggle",
+        "rule": "toggle.thay-bang-0bce76"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-inverse",
+    "color-background-surface-primary",
+    "color-background-surface-tertiary",
+    "color-border-bold-primary",
+    "color-disabled-foreground",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-tertiary",
+    "radius-checkbox",
+    "size-focus-offset",
+    "size-focus-ring",
+    "size-icon-stroke-base",
+    "size-selection",
+    "size-selection-glyph",
+    "size-selection-stroke",
+    "size-touch-target"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

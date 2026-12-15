@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-core-wallet-flows-model-ts-1",
+ "title": "DLS final: app/(core)/(vsp)/core-wallet/flows/_model.ts part 1",
+ "prompt": "DLS packet final-app-core-vsp-core-wallet-flows-model-ts-1. In `app/(core)/(vsp)/core-wallet/flows/_model.ts` replace EVERY literal on these lines (1 uses) with DLS tokens:\n- 129 [color]: `browser seed the same draft — reading window.location here made them differ (React #418). */`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-core-wallet-flows-model-ts-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/_model.ts"
+ ],
+ "uses": 1,
+ "minDrop": 1,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/flows/_model.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/_model.ts"
+ ]
+}

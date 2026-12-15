@@ -1,0 +1,674 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "text-field",
+  "name": "TextField",
+  "tier": "composite",
+  "purpose": "Enter a labeled value with clear, helper and error feedback.",
+  "props": {
+    "variant": {
+      "type": "string",
+      "description": "Use vinclub for the always-visible label and input used by the VinClub field.",
+      "default": "default"
+    },
+    "label": {
+      "type": "string",
+      "description": "Label that floats when focused or filled."
+    },
+    "helpText": {
+      "type": "string",
+      "description": "Supporting text beneath the field."
+    },
+    "error": {
+      "type": "string",
+      "description": "Error copy that replaces help text and marks the field invalid."
+    },
+    "leadingIcon": {
+      "type": "object",
+      "description": "Icon before the field content."
+    },
+    "trailingIcon": {
+      "type": "object",
+      "description": "Icon after the field content; suppresses the clear action."
+    },
+    "clearable": {
+      "type": "boolean",
+      "description": "Allows clearing a focused, nonempty value.",
+      "default": true
+    },
+    "onClear": {
+      "type": "object",
+      "description": "Handles the clear action before focus returns to the input."
+    },
+    "wrapperClassName": {
+      "type": "string",
+      "description": "Compatibility classes for the outer field."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes for the value wrapper and native input."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Inherited native input contract."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "description": "Inherited native input contract."
+    },
+    "value": {
+      "type": "object",
+      "description": "Inherited native input contract."
+    },
+    "defaultValue": {
+      "type": "object",
+      "description": "Inherited native input contract."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Inherited native input contract."
+    },
+    "onFocus": {
+      "type": "object",
+      "description": "Inherited native input contract."
+    },
+    "onBlur": {
+      "type": "object",
+      "description": "Inherited native input contract."
+    },
+    "type": {
+      "type": "string",
+      "description": "Inherited native input contract."
+    },
+    "autoFocus": {
+      "type": "boolean",
+      "description": "Inherited native input contract."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Inherited native input contract."
+    }
+  },
+  "states": [
+    "outfocus",
+    "resting",
+    "focus",
+    "typing",
+    "filled",
+    "filled-disabled",
+    "error",
+    "read-only",
+    "clear-visible",
+    "preview-focus",
+    "disabled",
+    "easing",
+    "placeholder"
+  ],
+  "tokens": {
+    "container.min-height": "x-text-field-field-height",
+    "container.gap": "space-stack-lg",
+    "container.radius": "radius-field",
+    "container.stroke-width": "x-text-field-stroke",
+    "container.stroke": "color-border-primary",
+    "container.padding-inline": "space-input-inline-inset",
+    "container.padding-block": "space-input-block-inset",
+    "container.motion": "motion-input-control-duration",
+    "container.motion@easing": "motion-control-easing",
+    "container.stroke@disabled": "color-disabled-border",
+    "container.fill@disabled": "color-background-surface-secondary",
+    "container.stroke@focus": "color-border-focus-ring",
+    "container.stroke@error": "color-background-contextual-danger",
+    "leading.icon-size": "size-icon-lg",
+    "leading.icon-color": "color-foreground-secondary",
+    "content.gap": "space-input-label-gap",
+    "label.text": "type-input-helper",
+    "label.text-color": "color-foreground-secondary",
+    "label.text@resting": "type-body-m",
+    "label.min-height@resting": "type-input-helper",
+    "label.text-color@disabled": "color-disabled-foreground",
+    "value.text": "type-control-label",
+    "input.text": "type-control-label",
+    "input.text-color": "color-foreground-primary",
+    "input.text-color@placeholder": "color-foreground-placeholder",
+    "input.text@placeholder": "type-input-helper",
+    "input.text-color@disabled": "color-disabled-foreground",
+    "clear.size": "size-icon-sm",
+    "clear.icon-color": "color-foreground-tertiary",
+    "clear.padding-inline": "space-clear-hit",
+    "clear.stroke-width@focus": "size-focus-ring",
+    "clear.gap@focus": "size-clear-focus-offset",
+    "trailing.icon-size": "size-icon-sm",
+    "trailing.icon-color": "color-foreground-secondary",
+    "help.gap": "space-inline-xs",
+    "help.padding-inline": "space-input-inline-inset",
+    "help.text": "type-input-helper",
+    "help.text-color": "color-foreground-secondary",
+    "help.text-color@error": "color-background-contextual-danger",
+    "container.stroke@resting": "color-border-bold-primary",
+    "label.text-color@error": "color-foreground-danger",
+    "container.stroke@vinclub-focus": "color-border-inverse-strong",
+    "container.stroke@vinclub-error": "color-border-danger"
+  },
+  "spacing": [
+    {
+      "relation": "container edge ↔ content",
+      "level": 3,
+      "token": "space-input-inline-inset"
+    },
+    {
+      "relation": "container top/bottom ↔ content",
+      "level": 3,
+      "token": "space-input-block-inset"
+    },
+    {
+      "relation": "label ↔ value",
+      "level": 1,
+      "token": "space-input-label-gap"
+    },
+    {
+      "relation": "icon ↔ content",
+      "level": 2,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "container ↔ help",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "clear glyph ↔ hit area edge",
+      "level": 0,
+      "token": "space-clear-hit"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target",
+    "R-spacing-proximity"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06",
+    "DS-20261124-02"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve the caller’s native input accessible name, disabled/readOnly attributes, focus callbacks, and localized clear-action label.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "container",
+      "required": true
+    },
+    {
+      "slot": "leading",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "input",
+      "required": true
+    },
+    {
+      "slot": "preview-caret",
+      "required": false,
+      "component": "input-caret"
+    },
+    {
+      "slot": "clear",
+      "required": false
+    },
+    {
+      "slot": "clear-glyph",
+      "required": false,
+      "component": "clear-icon"
+    },
+    {
+      "slot": "trailing",
+      "required": false
+    },
+    {
+      "slot": "help",
+      "required": false
+    }
+  ],
+  "hierarchy": [
+    [
+      "label ↔ value",
+      "<=",
+      "icon ↔ content"
+    ]
+  ],
+  "componentRules": [
+    {
+      "code": "text-field.trang-thai-efc9ce",
+      "rule": "Lỗi của ô nhập báo ngay dưới ô đó, không dùng toast hay dialog.",
+      "type": "trang-thai",
+      "related": [
+        "toast-bar",
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/144707"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/3015"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 · F07,F13,F18,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/inline-error.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/validation/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.ghep-42be19",
+      "rule": "Ô nhập nào cũng có nhãn luôn hiện; không dùng placeholder hay dòng gợi ý thay cho nhãn.",
+      "type": "ghep",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 7/7 · F07,F13,F18,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/text-input/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.ghep-1d7fbb",
+      "rule": "Bàn phím hợp với nội dung; ô chỉ nhập số như số tài khoản dùng bàn phím số gắn ở chân màn.",
+      "type": "ghep",
+      "related": [
+        "keypad-ios",
+        "fixed-bottom"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F07,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        }
+      ]
+    },
+    {
+      "code": "text-field.trang-thai-00dba8",
+      "rule": "Dòng lỗi hiện thay chỗ dòng gợi ý và mất ngay khi đã nhập đúng.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/form/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/inline-error.mdx"
+        }
+      ]
+    },
+    {
+      "code": "text-field.noi-dung-e5a1b7",
+      "rule": "Câu báo lỗi ngắn (một câu), lời nhẹ nhàng, chỉ rõ cách sửa; ô bỏ trống thì nhắc cần nhập gì.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/inline-error.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/error-message/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.trang-thai-587168",
+      "rule": "Chỉ kiểm lỗi khi người dùng đã nhập xong ô, không bắt lỗi lúc đang gõ dở.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/validation/"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/entering-data"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/inline-error.mdx"
+        }
+      ]
+    },
+    {
+      "code": "text-field.thay-bang-615c61",
+      "rule": "Nội dung dài, có thể nhiều dòng thì dùng ô nhiều dòng; ô nhập chỉ cho câu trả lời ngắn.",
+      "type": "thay-bang",
+      "related": [
+        "text-area"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/text-input/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.noi-dung-228f45",
+      "rule": "Đa số ô bắt buộc thì chỉ ghi '(không bắt buộc)' ở ô còn lại, không dùng dấu sao.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/text-field.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/question-pages/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.noi-dung-e7a121",
+      "rule": "Nhãn ngắn, viết hoa chữ đầu, không có dấu hai chấm, không bị cắt hay xuống dòng.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/text-input/"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "text-field.thay-bang-aa22ac",
+      "rule": "Chọn từ danh sách có sẵn thì dùng ô chọn, không bắt người dùng gõ.",
+      "type": "thay-bang",
+      "related": [
+        "dropdown",
+        "select"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/entering-data"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "text-field.trang-thai-4223da",
+      "rule": "Nút xoá nhanh ở cuối ô chỉ hiện khi ô đã có chữ.",
+      "type": "trang-thai",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "text-field.noi-dung-b940bb",
+      "rule": "Dòng gợi ý chỉ dùng khi thật cần: một câu ngắn, không dấu chấm cuối, không chứa link.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/text-input/"
+        }
+      ]
+    },
+    {
+      "code": "text-field.trang-thai-d1a791",
+      "rule": "Ô nhập đã đủ độ dài thì không cho gõ thêm, hiện dòng gợi ý, không báo lỗi.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F13,F18"
+        }
+      ]
+    },
+    {
+      "code": "text-field.ghep-e71eae",
+      "rule": "Thông tin tra cứu được mà người dùng không sửa (vd tên người nhận) hiện trong ô nhập bị khoá; đang tải thì hiện khung chờ.",
+      "type": "ghep",
+      "related": [
+        "skeleton"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F07"
+        }
+      ]
+    }
+  ]
+}

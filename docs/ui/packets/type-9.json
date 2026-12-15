@@ -1,0 +1,33 @@
+{
+ "id": "type-9",
+ "title": "typography 100%: app/(core)/(vsp)/core-wallet/_page-header.tsx, registry/features/utilities/voucher/_redeem.tsx, registry/features/utilities/voucher/_mine.tsx, app/(core)/(vsp)/insurance/entry/entry-card.tsx, registry/features/utilities/vpoint/_info.tsx",
+ "prompt": "Typography packet type-9. Replace EVERY typography literal (12) in:\n- app/(core)/(vsp)/core-wallet/_page-header.tsx\n- registry/features/utilities/voucher/_redeem.tsx\n- registry/features/utilities/voucher/_mine.tsx\n- app/(core)/(vsp)/insurance/entry/entry-card.tsx\n- registry/features/utilities/vpoint/_info.tsx\nTypography rules (user 26/11/2026): typography must be 100% DLS text styles. Text styles live in packages/tokens/source/typography.tokens.json and are published as --vp-type-<style>-{font-size|line-height|font-weight|letter-spacing|font-family} (see packages/tokens/generated/ and ARCHITECTURE.md §3).\n- For every text: pick the DLS text style for its ROLE (title / body / caption / label, size L/M/S) and use ALL its properties (size, line-height, weight, letter-spacing) via var(--vp-type-…) or the DLS text class/component.\n- If the current value is not exactly a DLS style, SNAP to the closest style for that role (e.g. 15px → body-m 14 or 16 whichever is the matching role; 13px caption → caption-m). A small visual shift is accepted; layout must not break (no overflow, no truncation of important text).\n- Tailwind text-[Npx], leading-[..], tracking-[..], text-sm/text-xs/…, legacy typo-* classes → DLS text style.\n- Theme/global files: legacy typography variables become aliases of the DLS --vp-type-* tokens (keep names still used, delete unused ones after grep).\n- Never add a new text style. If a text truly matches none (display numbers, art), use the closest style and add a line to docs/ui/token-questions/<packet id>.md.\nRun npx tsc --noEmit -p . && npm run ds:check at the end.\nThe gate requires every one of them gone (at least 11 replaced).",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/_page-header.tsx",
+  "registry/features/utilities/voucher/_redeem.tsx",
+  "registry/features/utilities/voucher/_mine.tsx",
+  "app/(core)/(vsp)/insurance/entry/entry-card.tsx",
+  "registry/features/utilities/vpoint/_info.tsx"
+ ],
+ "uses": 12,
+ "minDrop": 11,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/_page-header.tsx",
+  "registry/features/utilities/voucher/_redeem.tsx",
+  "registry/features/utilities/voucher/_mine.tsx",
+  "app/(core)/(vsp)/insurance/entry/entry-card.tsx",
+  "registry/features/utilities/vpoint/_info.tsx",
+  "docs/ui/",
+  "packages/design-system/generated/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/_page-header.tsx",
+  "registry/features/utilities/voucher/_redeem.tsx",
+  "registry/features/utilities/voucher/_mine.tsx",
+  "app/(core)/(vsp)/insurance/entry/entry-card.tsx",
+  "registry/features/utilities/vpoint/_info.tsx"
+ ]
+}

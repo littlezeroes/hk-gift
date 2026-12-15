@@ -1,0 +1,1 @@
+app/(core)/(vsp)/vas/_components/payment-sheet.tsx:165 rounded-8 — góc vùng bấm xem chi tiết số tiền — chưa có token semantic cho góc vùng tương tác không có nền; các token surface và option mô tả bề mặt hoặc lựa chọn khác vai trò.

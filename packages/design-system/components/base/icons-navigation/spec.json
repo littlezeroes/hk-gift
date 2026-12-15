@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "icons-navigation",
+  "name": "HomeStrokeIcon",
+  "tier": "base",
+  "purpose": "Expose the existing cached navigation stroke and solid artwork.",
+  "props": {},
+  "states": [
+    "stroke",
+    "solid"
+  ],
+  "tokens": {},
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  }
+}

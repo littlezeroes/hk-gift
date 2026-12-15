@@ -1,0 +1,384 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "bank-link-content",
+  "name": "AutomaticBankLinkCard",
+  "tier": "composite",
+  "purpose": "Render the existing automatic-link benefits, bank OTP steps, mismatch recovery and linked-account summary.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "benefit",
+      "required": false
+    },
+    {
+      "slot": "check",
+      "required": false
+    },
+    {
+      "slot": "span",
+      "required": false
+    },
+    {
+      "slot": "step",
+      "required": false
+    },
+    {
+      "slot": "number",
+      "required": false
+    },
+    {
+      "slot": "step-body",
+      "required": false
+    },
+    {
+      "slot": "instruction",
+      "required": false
+    },
+    {
+      "slot": "div",
+      "required": false
+    },
+    {
+      "slot": "strong",
+      "required": false
+    },
+    {
+      "slot": "br",
+      "required": false
+    },
+    {
+      "slot": "bank",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "step-2",
+      "required": false
+    },
+    {
+      "slot": "number-2",
+      "required": false
+    },
+    {
+      "slot": "step-body-2",
+      "required": false
+    },
+    {
+      "slot": "mismatch-intro",
+      "required": false
+    },
+    {
+      "slot": "img",
+      "required": false
+    },
+    {
+      "slot": "h2",
+      "required": false
+    },
+    {
+      "slot": "p",
+      "required": false
+    },
+    {
+      "slot": "recovery-card",
+      "required": false
+    },
+    {
+      "slot": "recovery-text",
+      "required": false
+    },
+    {
+      "slot": "h3",
+      "required": false
+    },
+    {
+      "slot": "p-2",
+      "required": false
+    },
+    {
+      "slot": "recovery-logo",
+      "required": false
+    },
+    {
+      "slot": "recovery-card-2",
+      "required": false
+    },
+    {
+      "slot": "recovery-text-2",
+      "required": false
+    },
+    {
+      "slot": "h3-2",
+      "required": false
+    },
+    {
+      "slot": "p-3",
+      "required": false
+    },
+    {
+      "slot": "recovery-action",
+      "required": false
+    },
+    {
+      "slot": "recovery-logo-2",
+      "required": false
+    },
+    {
+      "slot": "account-identity",
+      "required": false
+    },
+    {
+      "slot": "recovery-logo-3",
+      "required": false
+    },
+    {
+      "slot": "div-2",
+      "required": false
+    },
+    {
+      "slot": "issuer",
+      "required": false
+    },
+    {
+      "slot": "masked-account",
+      "required": false
+    }
+  ],
+  "props": {
+    "bank": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "guide": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "openApp": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "field": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "bankLogo": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "otherBankLogo": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "action": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "account": {
+      "type": "string"
+    }
+  },
+  "states": [
+    "automatic-benefits",
+    "otp-steps",
+    "mismatch-recovery",
+    "account-summary"
+  ],
+  "tokens": {
+    "color-background-contextual-brand-secondary-subtle": "color-background-contextual-brand-secondary-subtle",
+    "color-background-contextual-overlay-btn": "color-background-contextual-overlay-btn",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-background-surface-sub-primary": "color-background-surface-sub-primary",
+    "color-border-primary": "color-border-primary",
+    "color-foreground-brand-secondary": "color-foreground-brand-secondary",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "radius-field": "radius-field",
+    "size-product-art-inset": "size-product-art-inset",
+    "size-product-badge-icon": "size-product-badge-icon",
+    "size-product-bank-icon": "size-product-bank-icon",
+    "size-product-bank-logo": "size-product-bank-logo",
+    "size-product-bank-tile": "size-product-bank-tile",
+    "size-product-benefit-icon": "size-product-benefit-icon",
+    "size-product-icon": "size-product-icon",
+    "size-product-menu-icon": "size-product-menu-icon",
+    "size-product-mismatch-art-height": "size-product-mismatch-art-height",
+    "size-product-mismatch-art-width": "size-product-mismatch-art-width",
+    "size-product-small-icon": "size-product-small-icon",
+    "size-product-stroke": "size-product-stroke",
+    "space-button-press-block": "space-button-press-block",
+    "space-inline-sm": "space-inline-sm",
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "space-stack-sm": "space-stack-sm",
+    "space-surface-amount-inset": "space-surface-amount-inset",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "space-surface-inline-inset": "space-surface-inline-inset",
+    "type-body-s": "type-body-s",
+    "type-body-xs": "type-body-xs",
+    "type-title-m": "type-title-m",
+    "type-title-m-subtle": "type-title-m-subtle",
+    "type-title-s": "type-title-s",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": ".benefits: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".benefits: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".benefits: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".benefit: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".steps: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".steps: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".steps: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".step: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".stepBody: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".instruction: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".stepBody :global([data-code-field]): gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".mismatch: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".mismatchIntro: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-amount-inset"
+    },
+    {
+      "relation": ".mismatchIntro: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".mismatchIntro: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".mismatchIntro: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".mismatchIntro > img: margin-bottom frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".recoveryCard: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".recoveryCard: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".recoveryText: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": ".recoveryAction: margin-top frame/content or adjacent content",
+      "level": 2,
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".accountSummary: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".accountSummary: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-inline-inset"
+    },
+    {
+      "relation": ".accountSummary: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".accountSummary: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".accountIdentity: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".maskedAccount: margin frame/content or adjacent content",
+      "level": 2,
+      "token": "space-button-press-block"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

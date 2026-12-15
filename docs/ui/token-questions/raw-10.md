@@ -1,0 +1,4 @@
+app/(core)/(vsp)/core-wallet/flows/_ios-native.tsx:19 — ảnh màn hình cài đặt iOS — ảnh chụp toàn màn có các vùng chạm được đặt theo khung nguồn; ImageFrame dùng object-cover có thể cắt ảnh và làm lệch vùng chạm.
+app/(core)/(vsp)/core-wallet/flows/_ios-native.tsx:39 — ảnh bảng chia sẻ iOS — ảnh chụp giao diện hệ điều hành có các vùng chạm theo khung nguồn; ImageFrame dùng object-cover có thể cắt ảnh và làm lệch vùng chạm.
+app/(core)/(vsp)/core-wallet/flows/_qr-codes.tsx:223 — ảnh logo đối tác VietQR và Napas — artwork thương hiệu ghép, không phải icon Hugeicons; ImageFrame cắt ảnh theo khung và thêm nền.
+app/(core)/(vsp)/vas/_components/bill-input-screen.tsx:78 — ảnh hướng dẫn hóa đơn có phóng to — ImageFrame không hỗ trợ chuyển trạng thái khi ảnh lỗi và dùng object-cover thay vì giữ kích thước ảnh tự nhiên khi phóng to.

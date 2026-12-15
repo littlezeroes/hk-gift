@@ -1,0 +1,592 @@
+[
+  {
+    "id": "C-money-format",
+    "scope": "money",
+    "rule": "Giá trị tiền Việt: đ liền số, dấu chấm hàng nghìn, không thập phân; cho phép dấu + hoặc - sát số. Áp dụng cho toàn bộ giá trị tiền, không áp vào câu.",
+    "pattern": "^[+-]?(?:0|[1-9][0-9]{0,2}(?:\\.[0-9]{3})*)đ$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "1.000.000đ",
+        "0đ",
+        "-50.000đ",
+        "+1.200.000đ",
+        "500đ"
+      ],
+      "bad": [
+        "1.000.000 đ",
+        "1,000,000đ",
+        "500.000,00đ",
+        "1000đ",
+        "01.000đ",
+        "- 50.000đ",
+        "500.000₫",
+        "1.000đ\n"
+      ]
+    }
+  },
+  {
+    "id": "C-foreign-money-format",
+    "scope": "money",
+    "rule": "Ngoại tệ giữ dấu phẩy hàng nghìn, dấu chấm và đúng 2 chữ số thập phân; một dấu cách trước mã tiền 3 chữ hoa. Không xác minh danh mục mã tiền.",
+    "pattern": "^[+-]?(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*)\\.[0-9]{2} [A-Z]{3}$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "423,200.00 USD",
+        "0.00 USD",
+        "-1,200.50 EUR"
+      ],
+      "bad": [
+        "423.200,00 USD",
+        "423,200 USD",
+        "423,200.00USD",
+        "012.00 USD"
+      ]
+    }
+  },
+  {
+    "id": "C-account-grouping",
+    "scope": "account",
+    "rule": "Toàn bộ số tài khoản: nhóm 4 từ trái sang phải, nhóm cuối 1–4 chữ số; giữ số 0 đầu. Dấu cách thường hoặc U+00A0 giữa nhóm; không kiểm tra độ dài theo ngân hàng.",
+    "pattern": "^(?:[0-9]{4}[ \\u00a0])*[0-9]{1,4}$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "0531 0022 2300 8",
+        "1162 1632 8080 19",
+        "3909 6729",
+        "0044 1923 0008",
+        "0531 0022 2300 8"
+      ],
+      "bad": [
+        "053 100 222 3008",
+        "0531002223008",
+        "0531  0022",
+        "0531-0022-2300-8"
+      ]
+    }
+  },
+  {
+    "id": "C-card-grouping",
+    "scope": "card",
+    "rule": "Số thẻ 16 chữ số: 4-4-4-4, dấu cách thường hoặc U+00A0; định dạng thẻ khác cần xác nhận riêng, không cắt số để vừa nhóm.",
+    "pattern": "^[0-9]{4}(?:[ \\u00a0][0-9]{4}){3}$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "5362 8705 5368 8574",
+        "5362 8705 5368 8574"
+      ],
+      "bad": [
+        "5362870553688574",
+        "5362 8705 5368 857",
+        "5362-8705-5368-8574"
+      ]
+    }
+  },
+  {
+    "id": "C-phone-grouping",
+    "scope": "phone",
+    "rule": "Điện thoại: quốc tế +mã quốc gia 3-3-n, nội địa 3-3-n; n = 4 ở di động nội địa, 3 ở di động +84 và có thể 4 ở cố định. +84 không kèm số 0 nội địa. Regex chỉ kiểm tra nhóm, không xác minh thuê bao/mã vùng.",
+    "pattern": "^(?:\\+[1-9][0-9]{0,2}[ \\u00a0][1-9][0-9]{2}[ \\u00a0][0-9]{3}[ \\u00a0][0-9]{3,4}|0[0-9]{2}[ \\u00a0][0-9]{3}[ \\u00a0][0-9]{4,5})$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "+84 904 555 699",
+        "090 455 5699",
+        "+84 243 768 8998",
+        "024 376 88998",
+        "+84 904 555 699"
+      ],
+      "bad": [
+        "0904555699",
+        "+84 090 455 5699",
+        "090 45 55699",
+        "+84 904555699"
+      ]
+    }
+  },
+  {
+    "id": "C-date-format",
+    "scope": "date",
+    "rule": "Trường ngày dd/mm/yyyy có số 0 đầu. Regex chỉ kiểm tra hình thức và miền ngày/tháng; ngày tồn tại và thứ phải được xác minh bằng lịch.",
+    "pattern": "^(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "24/11/2026",
+        "05/01/2026",
+        "29/02/2024"
+      ],
+      "bad": [
+        "5/1/26",
+        "24-11-2026",
+        "00/11/2026",
+        "24/13/2026"
+      ]
+    }
+  },
+  {
+    "id": "C-time-format",
+    "scope": "time",
+    "rule": "Trường giờ giao dịch theo 24 giờ hh:mm; không áp dụng cho thời lượng hay cách viết giờ tròn trong câu.",
+    "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "14:30",
+        "00:00",
+        "23:59",
+        "10:00"
+      ],
+      "bad": [
+        "14:3",
+        "24:00",
+        "9:30",
+        "14h30"
+      ]
+    }
+  },
+  {
+    "id": "C-time-prose-hour",
+    "scope": "time",
+    "rule": "Mốc giờ tròn trong câu có thể dùng 0h–23h; dữ liệu giao dịch ưu tiên hh:mm.",
+    "pattern": "^(?:[0-9]|1[0-9]|2[0-3])h$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "10h",
+        "0h",
+        "23h"
+      ],
+      "bad": [
+        "24h",
+        "10 h",
+        "10H"
+      ]
+    }
+  },
+  {
+    "id": "C-duration-format",
+    "scope": "time",
+    "rule": "Thời lượng là số và đơn vị có khoảng cách, bảo vệ nhóm bằng U+00A0 hoặc nowrap khi render.",
+    "pattern": "^[0-9]+[ \\u00a0](?:phút|giờ(?:[ \\u00a0]làm[ \\u00a0]việc)?|ngày(?:[ \\u00a0]làm[ \\u00a0]việc)?)$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "5 phút",
+        "24 giờ làm việc",
+        "5 phút"
+      ],
+      "bad": [
+        "5phút",
+        "24:00",
+        "5\nphút"
+      ]
+    }
+  },
+  {
+    "id": "C-line-no-orphan",
+    "scope": "line-break",
+    "rule": "Review tiêu đề/nút qua các dòng đã render, cách nhau bằng LF hoặc CRLF: dòng cuối không chỉ có một từ/âm tiết. Regex chỉ phát hiện dòng cuối đơn token; cần review ngữ nghĩa và ảnh render.",
+    "forbid": "\\r?\\n[^\\S\\r\\n]*\\S+[^\\S\\r\\n]*$",
+    "examples": {
+      "good": [
+        "Liên kết\nngân hàng",
+        "Chào mừng\nđến VinPay",
+        "Chuyển tiền"
+      ],
+      "bad": [
+        "Liên kết ngân\nhàng",
+        "Chào mừng đến\nVinPay",
+        "Chuyển\ntiền"
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "fixed-bottom",
+      "button",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-line-title-count",
+    "scope": "line-break",
+    "rule": "Tiêu đề tối đa 2 dòng đã render, dùng text-wrap: balance; chuỗi nguồn một dòng không chứng minh đạt khi render.",
+    "pattern": "^[^\\r\\n]+(?:\\r?\\n[^\\r\\n]+)?$",
+    "examples": {
+      "good": [
+        "Liên kết ngân hàng",
+        "Chào mừng\nđến VinPay"
+      ],
+      "bad": [
+        "Liên kết\nngân\nhàng",
+        "Chào\nmừng\nđến VinPay"
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-line-button-single",
+    "scope": "line-break",
+    "rule": "Nút đúng một dòng đã render; rút gọn hoặc đổi bố cục nếu tràn, không cắt nhãn.",
+    "pattern": "^[^\\r\\n]+$",
+    "examples": {
+      "good": [
+        "Liên kết",
+        "Chuyển tiền"
+      ],
+      "bad": [
+        "Chuyển\ntiền",
+        "Tiếp\r\ntục"
+      ]
+    },
+    "appliesTo": [
+      "button",
+      "fixed-bottom"
+    ]
+  },
+  {
+    "id": "C-line-protected-groups",
+    "scope": "line-break",
+    "rule": "Không ngắt các nhóm nghĩa: chuyển tiền, tài khoản, ngân hàng, xác thực, liên kết, chính chủ; tên VinPay, VinClub; OTP; số + đơn vị (phút, giờ, ngày, triệu, đồng, lần); tiền + đ; ngày dd/mm/yyyy; giờ hh:mm. Đầu vào là dòng đã render. Danh sách hữu hạn, phân biệt hoa/thường được liệt kê; tên sản phẩm mới cần bổ sung hoặc bảo vệ trọn nhóm bằng nowrap. Body dùng text-wrap: pretty. Không ngắt giữa các ký tự của cùng giá trị số, ngày, giờ; nhận diện các ranh giới chữ số và dấu phân cách.",
+    "forbid": "(?:[Cc]huyển\\r?\\n[ \\u00a0]*tiền|[Tt]ài\\r?\\n[ \\u00a0]*khoản|[Nn]gân\\r?\\n[ \\u00a0]*hàng|[Xx]ác\\r?\\n[ \\u00a0]*thực|[Ll]iên\\r?\\n[ \\u00a0]*kết|[Cc]hính\\r?\\n[ \\u00a0]*chủ|Vin\\r?\\n[ \\u00a0]*(?:Pay|Club)|(?:O\\r?\\n[ \\u00a0]*TP|OT\\r?\\n[ \\u00a0]*P)|[0-9]\\r?\\n[ \\u00a0]*(?:đ|phút|giờ|ngày|triệu|đồng|lần)|[0-9]{2}/\\r?\\n[ \\u00a0]*[0-9]{2}/[0-9]{4}|[0-9]{2}/[0-9]{2}/\\r?\\n[ \\u00a0]*[0-9]{4}|[0-9]{2}:\\r?\\n[ \\u00a0]*[0-9]{2}|[0-9./:]\\r?\\n[ \\u00a0]*[0-9./:đ])",
+    "examples": {
+      "good": [
+        "Liên kết tài khoản chính chủ\nđể sử dụng Chuyển tiền",
+        "Chuyển tiền\nđến ngân hàng",
+        "5 phút",
+        "10 triệu",
+        "500.000đ",
+        "24/11/2026 lúc 14:30",
+        "VinPay trong VinClub",
+        "Mã OTP"
+      ],
+      "bad": [
+        "chuyển\ntiền",
+        "Chuyển\ntiền",
+        "tài\nkhoản",
+        "ngân\nhàng",
+        "xác\nthực",
+        "liên\nkết",
+        "chính\nchủ",
+        "Vin\nPay",
+        "Vin\nClub",
+        "O\nTP",
+        "OT\nP",
+        "5\nphút",
+        "10\ntriệu",
+        "500.000\nđ",
+        "24/11/\n2026",
+        "24/\n11/2026",
+        "14:\n30",
+        "500.\n000đ",
+        "24/1\n1/2026",
+        "14\n:30"
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "fixed-bottom",
+      "button",
+      "dialog",
+      "toast-bar"
+    ]
+  },
+  {
+    "id": "C-line-identifiers",
+    "scope": "line-break",
+    "rule": "Trường định danh tài khoản/thẻ/điện thoại phải giữ nguyên cả các nhóm trên một dòng; nowrap toàn trường, không ellipsis ở xác nhận. Áp dụng trên các dòng thực tế của trường, không lên cả đoạn chứa định danh.",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "0531 0022 2300 8",
+        "5362 8705 5368 8574",
+        "+84 904 555 699"
+      ],
+      "bad": [
+        "0531 0022\n2300 8",
+        "5362 8705\n5368 8574",
+        "+84 904\n555 699"
+      ]
+    }
+  },
+  {
+    "id": "C-title-length",
+    "scope": "template",
+    "rule": "Tiêu đề tối đa 140 ký tự Unicode gồm khoảng cách; luôn kiểm tra thêm tối đa 2 dòng và ưu tiên ngắn trên di động.",
+    "pattern": "^[\\s\\S]{1,140}$",
+    "examples": {
+      "good": [
+        "Liên kết ngân hàng",
+        "Hủy liên kết ngân hàng?"
+      ],
+      "bad": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        ""
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-button-label",
+    "scope": "template",
+    "rule": "Nhãn nút bắt đầu bằng động từ, ưu tiên ≤ 3 từ cách nhau bằng khoảng trắng, một dòng, không dấu câu cuối. Regex chỉ nhận danh sách động từ phổ biến; ngoại lệ và động từ mới cần review, không ép rút gọn gây mất nghĩa.",
+    "pattern": "^(?=[^\\r\\n]*$)(?:Chuyển|Liên|Hủy|Thử|Tiếp|Xác|Đồng|Giữ|Lưu|Nhập|Chọn|Xem|Nạp|Rút|Nhận|Đóng|Mở|Quay|Gửi|Thanh|Cập|Yêu|Đổi)(?:[ \\u00a0][\\p{L}\\p{N}]+){0,2}$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "Chuyển tiền",
+        "Liên kết",
+        "Hủy liên kết",
+        "Thử lại",
+        "Tiếp tục",
+        "Xác nhận",
+        "Đồng ý",
+        "Giữ liên kết"
+      ],
+      "bad": [
+        "Bạn tiếp tục",
+        "OK",
+        "Chuyển tiền ngay bây giờ",
+        "Tiếp tục!",
+        "Chuyển\ntiền"
+      ]
+    },
+    "appliesTo": [
+      "button",
+      "fixed-bottom",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-pronouns",
+    "scope": "tone",
+    "rule": "Xưng VinPay/chúng tôi và gọi người dùng là bạn; viết bạn thường giữa câu. Bộ từ cấm là gợi ý hữu hạn, cần review ngữ cảnh, không áp vào trích dẫn giải thích quy tắc.",
+    "forbid": "(?:[Qq]uý khách(?: hàng)?|[Cc]húng em|[^.!?\\r\\n][ \\u00a0]+Bạn\\b)",
+    "examples": {
+      "good": [
+        "VinPay đã nhận yêu cầu của bạn.",
+        "Chúng tôi đang kiểm tra sự cố.",
+        "Bạn có thể thử lại."
+      ],
+      "bad": [
+        "Kính gửi Quý khách.",
+        "Cảm ơn Bạn.",
+        "Chúng em đã nhận yêu cầu.",
+        "Quý khách hàng hãy tiếp tục."
+      ]
+    }
+  },
+  {
+    "id": "C-error-no-blame",
+    "scope": "error",
+    "rule": "Mô tả vấn đề và cách sửa, không đổ lỗi người dùng; không hài hước khi có lỗi. Regex chỉ phát hiện vài cách đổ lỗi, vẫn cần review ngữ nghĩa.",
+    "forbid": "(?:[Bb]ạn (?:đã nhập sai|quên|nhập sai)|[Dd]o bạn)",
+    "examples": {
+      "good": [
+        "Mã OTP chưa chính xác. Nhập lại mã.",
+        "Nhập số điện thoại để tiếp tục."
+      ],
+      "bad": [
+        "Bạn đã nhập sai mã OTP.",
+        "Bạn quên nhập số điện thoại.",
+        "Do bạn thao tác quá nhanh."
+      ]
+    },
+    "appliesTo": [
+      "dialog",
+      "toast-bar",
+      "text-field"
+    ]
+  },
+  {
+    "id": "C-error-no-codes",
+    "scope": "error",
+    "rule": "Thông báo lỗi nói rõ vấn đề và bước tiếp theo bằng ngôn ngữ thường; mã kỹ thuật chỉ ở log hỗ trợ, không trong nội dung người dùng. Bộ cấm không phát hiện được mọi mã.",
+    "forbid": "(?:[Ll]ỗi[ :]*[0-9]{3,}|HTTP[ :]*[0-9]{3}|ERR_[A-Z_]+|[Rr]equest timeout)",
+    "examples": {
+      "good": [
+        "Chưa thể kết nối. Kiểm tra mạng và thử lại.",
+        "Mã OTP đã hết hạn. Yêu cầu mã mới."
+      ],
+      "bad": [
+        "Lỗi 500. Thử lại.",
+        "HTTP 503: Service unavailable.",
+        "ERR_NETWORK",
+        "Request timeout."
+      ]
+    },
+    "appliesTo": [
+      "dialog",
+      "toast-bar",
+      "text-field"
+    ]
+  },
+  {
+    "id": "C-error-no-jokes",
+    "scope": "error",
+    "rule": "Không đùa, đe dọa hoặc hứa suông khi lỗi; regex là danh sách cụm cần review, không kiểm định toàn bộ tông giọng.",
+    "forbid": "(?:[Tt]iền đi lạc|[Yy]ên tâm tuyệt đối|[Cc]hắc bạn sẽ không bị cắt điện)",
+    "examples": {
+      "good": [
+        "Chưa thể thanh toán. Thử lại sau.",
+        "Giao dịch đang xử lý. Kiểm tra Lịch sử giao dịch."
+      ],
+      "bad": [
+        "Tiền đi lạc rồi!",
+        "Yên tâm tuyệt đối, cứ chuyển lại.",
+        "Chắc bạn sẽ không bị cắt điện đâu."
+      ]
+    },
+    "appliesTo": [
+      "dialog",
+      "toast-bar"
+    ]
+  },
+  {
+    "id": "C-casing-brand",
+    "scope": "casing",
+    "rule": "Giữ chính xác VinPay, VinClub, OTP. Regex chặn biến thể thường gặp; sentence case của cả câu và tên tính năng cần review.",
+    "forbid": "(?:Vinpay|vinpay|VINPAY|Vinclub|vinclub|VINCLUB|\\botp\\b)",
+    "examples": {
+      "good": [
+        "VinPay trong VinClub",
+        "Nhập mã OTP."
+      ],
+      "bad": [
+        "Vinpay",
+        "vinpay",
+        "Vinclub",
+        "VINPAY",
+        "Nhập mã otp."
+      ]
+    }
+  },
+  {
+    "id": "C-title-sentence-case",
+    "scope": "casing",
+    "rule": "Tiêu đề dùng kiểu câu, không toàn chữ hoa hoặc viết hoa mọi từ. Regex chỉ chặn ví dụ phổ biến; các tên riêng và tiêu đề khác cần review.",
+    "forbid": "(?:LIÊN KẾT NGÂN HÀNG|Liên Kết Ngân Hàng|Chuyển Tiền Thành Công)",
+    "examples": {
+      "good": [
+        "Liên kết ngân hàng",
+        "Chuyển tiền thành công",
+        "VinPay"
+      ],
+      "bad": [
+        "LIÊN KẾT NGÂN HÀNG",
+        "Liên Kết Ngân Hàng",
+        "Chuyển Tiền Thành Công"
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-spacing",
+    "scope": "punctuation",
+    "rule": "Một dấu cách giữa các từ, dấu câu sát từ trước; U+00A0 được phép bảo vệ nhóm. Rule hình thức không áp vào mã nguồn hay bố cục thụt dòng.",
+    "forbid": "(?:[ \\u00a0]{2,}|[ \\u00a0]+[,.!?;:])",
+    "examples": {
+      "good": [
+        "Xin lỗi, hãy thử lại.",
+        "Chọn người nhận",
+        "5 phút"
+      ],
+      "bad": [
+        "Chọn  người nhận",
+        "Xin lỗi , hãy thử lại.",
+        "Đã lưu ."
+      ]
+    }
+  },
+  {
+    "id": "C-title-punctuation",
+    "scope": "punctuation",
+    "rule": "Tiêu đề không chấm cuối; câu hỏi thật được dùng ?, không dùng ! để thúc ép.",
+    "forbid": "[.,;:!…]$",
+    "examples": {
+      "good": [
+        "Liên kết ngân hàng",
+        "Hủy liên kết ngân hàng?"
+      ],
+      "bad": [
+        "Liên kết ngân hàng.",
+        "Thử lại!",
+        "Chuyển tiền,"
+      ]
+    },
+    "appliesTo": [
+      "header",
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-body-punctuation",
+    "scope": "punctuation",
+    "rule": "Diễn giải, lỗi inline và toast có dấu kết câu; dùng dấu chấm cho câu kể, ? cho câu hỏi thật. Không áp rule này vào nút, nhãn hoặc tiêu đề.",
+    "pattern": "^[\\s\\S]+[.?]$",
+    "forbid": "[\\r\\n]$",
+    "examples": {
+      "good": [
+        "Đã lưu người nhận.",
+        "Kiểm tra kết nối và thử lại.",
+        "Bạn muốn chuyển tiền cho ai?"
+      ],
+      "bad": [
+        "Đã lưu người nhận",
+        "Kiểm tra kết nối"
+      ]
+    },
+    "appliesTo": [
+      "toast-bar",
+      "text-field"
+    ]
+  },
+  {
+    "id": "C-dialog-body-length",
+    "scope": "template",
+    "rule": "Body dialog tối đa 150 ký tự Unicode, kết thúc bằng dấu chấm hoặc dấu hỏi đúng ngữ cảnh; kiểm tra độ dài riêng với ngắt dòng.",
+    "pattern": "^[\\s\\S]{1,149}[.?]$",
+    "examples": {
+      "good": [
+        "Bạn có thể liên kết lại khi cần.",
+        "Kiểm tra kết nối và thử lại."
+      ],
+      "bad": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.",
+        "Bạn có thể liên kết lại khi cần"
+      ]
+    },
+    "appliesTo": [
+      "dialog"
+    ]
+  },
+  {
+    "id": "C-sms-identity",
+    "scope": "template",
+    "rule": "Mẫu SMS nhận diện VinPay ở đầu, có dấu hai chấm và khoảng cách; kiểm tra encoding/phân đoạn trên gateway riêng. Giữ đ trong giá trị tiền, không áp regex này cho push hoặc in-app.",
+    "pattern": "^VinPay: [^\\r\\n]+$",
+    "forbid": "[\\r\\n]",
+    "examples": {
+      "good": [
+        "VinPay: Ban da nhan 500.000đ.",
+        "VinPay: Ma OTP cua ban la {otp}. Khong chia se ma nay."
+      ],
+      "bad": [
+        "Ban da nhan 500.000đ.",
+        "VINPAY: Ban da nhan tien."
+      ]
+    }
+  }
+]

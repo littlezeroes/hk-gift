@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "dropdown-menu",
+  "name": "DropdownMenu",
+  "tier": "composite",
+  "purpose": "Compose the existing Radix action menu primitives.",
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "sideOffset": {
+      "type": "number",
+      "default": 4,
+      "description": "Existing Radix content offset; default is space-inline-xs. Existing caller numeric offsets remain supported."
+    },
+    "inset": {
+      "type": "boolean",
+      "description": "Existing label/item/subtrigger inset."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": ["default", "destructive"],
+      "default": "default",
+      "description": "DropdownMenuItem only."
+    },
+    "checked": {
+      "type": "object",
+      "description": "Existing Radix checkbox checked/unchecked/indeterminate state."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "highlighted",
+    "checked",
+    "unchecked",
+    "disabled",
+    "destructive",
+    "submenu-open"
+  ],
+  "tokens": {
+    "color-background-contextual-brand-subtle-alt": "color-background-contextual-brand-subtle-alt",
+    "color-background-contextual-danger": "color-background-contextual-danger",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-primary": "color-border-primary",
+    "color-component-input-shadow-soft": "color-component-input-shadow-soft",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "motion-input-control-duration": "motion-input-control-duration",
+    "motion-tooltip-easing": "motion-tooltip-easing",
+    "radius-input-corner": "radius-input-corner",
+    "radius-input-corner-small": "radius-input-corner-small",
+    "size-inputs-connector-offset": "size-inputs-connector-offset",
+    "size-inputs-focus-halo": "size-inputs-focus-halo",
+    "size-inputs-focus-stroke": "size-inputs-focus-stroke",
+    "size-inputs-icon": "size-inputs-icon",
+    "size-inputs-key-caption": "size-inputs-key-caption",
+    "size-inputs-key-gap": "size-inputs-key-gap",
+    "size-inputs-key-inset": "size-inputs-key-inset",
+    "size-inputs-menu-minimum": "size-inputs-menu-minimum",
+    "size-inputs-shadow-blur": "size-inputs-shadow-blur",
+    "size-inputs-small-icon": "size-inputs-small-icon",
+    "size-inputs-stroke": "size-inputs-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-input-menu-indent": "space-input-menu-indent",
+    "space-stack-sm": "space-stack-sm",
+    "type-control-label-weight": "type-control-label-weight",
+    "type-input-caption-line-height": "type-input-caption-line-height",
+    "type-input-caption-size": "type-input-caption-size",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within dropdown-menu",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within dropdown-menu",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "input menu indent within dropdown-menu",
+      "level": 1,
+      "token": "space-input-menu-indent"
+    },
+    {
+      "relation": "stack sm within dropdown-menu",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency", "R-touch-target"],
+  "componentRules": [
+    {
+      "code": "dropdown-menu.khi-dung-09e982",
+      "rule": "Menu chỉ chứa hành động phụ; hành động chính hay cần luôn thấy thì để ngoài, không giấu vào menu.",
+      "type": "khi-dung",
+      "related": ["button"],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/menus/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/lists/action-list.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+        }
+      ]
+    },
+    {
+      "code": "dropdown-menu.ghep-3eddfb",
+      "rule": "Menu chỉ chứa các mục liên quan nhau; mục gần nhau xếp chung nhóm, ngăn bằng đường kẻ.",
+      "type": "ghep",
+      "related": ["divider"],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/menus"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/menus/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/lists/action-list.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+        }
+      ]
+    },
+    {
+      "code": "dropdown-menu.trang-thai-8b6fc4",
+      "rule": "Mục tạm không dùng được thì làm mờ, không giấu; chỉ giấu mục người dùng không bao giờ có quyền.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/menus"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/menus/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/menu/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dropdown-menu.thay-bang-d7efa3",
+      "rule": "Menu có từ 3 đến 12 mục; chỉ một hai hành động thì để thành nút.",
+      "type": "thay-bang",
+      "related": ["button"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/menu/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dropdown-menu.ghep-b39410",
+      "rule": "Mục xoá đặt cuối menu, đánh dấu là nguy hiểm và hỏi lại trước khi làm.",
+      "type": "ghep",
+      "related": ["dialog"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/patterns/common-actions/variants/overview.mdx"
+        }
+      ]
+    }
+  ],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "portal",
+      "required": false
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "group",
+      "required": false
+    },
+    {
+      "slot": "item",
+      "required": false
+    },
+    {
+      "slot": "checkbox-item",
+      "required": false
+    },
+    {
+      "slot": "dropdownmenuprimitive-itemindicator-2",
+      "required": false
+    },
+    {
+      "slot": "checkicon-3",
+      "required": false
+    },
+    {
+      "slot": "radio-group",
+      "required": false
+    },
+    {
+      "slot": "radio-item",
+      "required": false
+    },
+    {
+      "slot": "span-4",
+      "required": false
+    },
+    {
+      "slot": "dropdownmenuprimitive-itemindicator-5",
+      "required": false
+    },
+    {
+      "slot": "circleicon-6",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "shortcut",
+      "required": false
+    },
+    {
+      "slot": "sub",
+      "required": false
+    },
+    {
+      "slot": "sub-trigger",
+      "required": false
+    },
+    {
+      "slot": "chevronrighticon-7",
+      "required": false
+    },
+    {
+      "slot": "sub-content",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "service-artwork",
+  "name": "ServiceArtwork",
+  "tier": "composite",
+  "purpose": "Render the existing paired VSP/GSM service images selected by the existing name aliases.",
+  "props": {
+    "name": {
+      "type": "string"
+    },
+    "size": {
+      "type": "number",
+      "default": 44,
+      "description": "Existing numeric size override retained; default comes from the generated semantic size token."
+    },
+    "className": {
+      "type": "string"
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing TypeScript signature: CSSProperties."
+    }
+  },
+  "states": [
+    "vsp",
+    "gsm"
+  ],
+  "tokens": {
+    "size-rest-service": "size-rest-service"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "img-2",
+      "required": false
+    },
+    {
+      "slot": "img-3",
+      "required": false
+    }
+  ]
+}

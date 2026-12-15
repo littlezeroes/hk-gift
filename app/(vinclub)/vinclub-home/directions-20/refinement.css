@@ -1,0 +1,85 @@
+/* Shared spacing and typography pass for the two approved structures. */
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-greeting-quiet{padding:8px 0 0}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-greeting-quiet>small:empty{display:none}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-greeting-quiet h1{font-size:24px;line-height:32px;letter-spacing:-.65px;font-weight:600}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-scene{gap:20px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-heading small{font-size:11px;line-height:16px;letter-spacing:.05px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-heading>span{gap:4px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-heading strong{font-size:26px;line-height:32px;letter-spacing:-.6px;font-weight:600}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-holder{font-size:10px;line-height:16px;letter-spacing:1px;bottom:44px;font-weight:500}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-hint{font-size:11px;line-height:16px;bottom:20px;gap:4px}
+.d20-phone[data-option="17"] .s20-carousel-dots{height:24px}
+.d20-phone[data-option="17"] .s20-carousel-portrait .s20-club-portrait .s20-card-heading{gap:20px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-utility-deck-header strong{font-size:15px;line-height:24px;font-weight:600;letter-spacing:-.2px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-utility-balances{margin-top:24px;gap:16px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-balance-entry{min-height:64px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-balance-entry>span:last-child>span{gap:8px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-balance-entry small{font-size:12px;line-height:16px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-balance-entry strong{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.45px;gap:5px}
+.d20-phone[data-option="17"] .s20-utility-clean .s20-balance-entry strong>span{font-size:11px;line-height:16px;font-weight:400}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-rail{margin-top:4px;gap:12px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image>span:not(.s20-save){left:20px;right:48px;top:20px;gap:8px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image small{font-size:10px;line-height:16px;letter-spacing:1.2px;font-weight:500}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image strong{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.5px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer{gap:12px;min-height:68px;padding:12px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer strong{font-size:12px;line-height:16px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer small{font-size:11px;line-height:16px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-club{border-radius:var(--radius-28)}
+/* Floating search needs a reserved zone at the foot of the landscape card. */
+.d20-phone[data-option="19"] .s20-card-holder{bottom:72px}
+.d20-phone[data-option="19"] .s20-card-hint{bottom:48px}
+
+/* Design Taste: a membership credential + editorial photography, within the approved UI. */
+.d20-phone:is([data-option="17"],[data-option="19"]){--d20-display:Georgia,"Times New Roman",serif}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-heading strong{font-family:var(--d20-display);font-size:30px;line-height:36px;font-weight:400;letter-spacing:-.8px;text-rendering:optimizeLegibility}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-heading small{font-size:12px;line-height:16px;letter-spacing:.24px;font-weight:400}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-holder{font-size:11px;line-height:16px;letter-spacing:1.1px;font-weight:500}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-hint{font-size:12px;line-height:16px;letter-spacing:.24px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-engraving{display:none}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-club:not(.s20-utility-deck)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/vinclub-visual-10/assets/brand-icon.svg') right -30px bottom 22px/164px 164px no-repeat;opacity:.035}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-utility-clean{box-shadow:none}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-utility-clean .s20-balance-entry small{letter-spacing:.24px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-utility-clean .s20-balance-entry strong>span{font-size:12px;line-height:16px;letter-spacing:.24px;opacity:1;color:var(--color-grey-600)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image>span:not(.s20-save){left:20px;right:20px;top:20px;bottom:24px;gap:8px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image small{font-size:11px;line-height:16px;letter-spacing:1.5px;font-weight:500}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image strong{margin-top:auto;max-width:250px;font-family:var(--d20-display);font-size:30px;line-height:32px;letter-spacing:-.6px;font-weight:400;text-align:left;text-wrap:balance;text-rendering:optimizeLegibility}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image::after{background:linear-gradient(180deg,color-mix(in srgb,var(--color-grey-1000) 32%,transparent),transparent 35%,color-mix(in srgb,var(--color-grey-1000) 12%,transparent) 50%,color-mix(in srgb,var(--color-grey-1000) 78%,transparent))}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer{min-height:72px;background:var(--color-grey-50)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer strong{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-footer small{font-size:12px;line-height:16px;letter-spacing:.24px;color:var(--color-grey-600)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-price{font-size:12px;line-height:16px;letter-spacing:.24px;white-space:nowrap;font-weight:400}
+@media(prefers-reduced-motion:reduce){.d20-phone:is([data-option="17"],[data-option="19"]) .s20-carousel-rail{scroll-behavior:auto}}
+
+/* Material reference: vinclub-design-main / Anodized Glyph final tier faceplates. */
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-source{position:absolute;inset:0;display:block;pointer-events:none;z-index:-3;background-image:url('/vinclub-visual-10/source-card/member.png');background-size:133.86% 126.1%;background-position:center;opacity:1}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-source[data-metal="gold"]{background-image:url('/vinclub-visual-10/source-card/gold.png');background-size:131.62% 128%}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-source[data-metal="platinum"]{background-image:url('/vinclub-visual-10/source-card/platinum.png');background-size:126.89% 119.63%}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-card-source[data-metal="diamond"]{background-image:url('/vinclub-visual-10/source-card/diamond.png');background-size:132.81% 128.64%}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-club:not(.s20-utility-deck)>.s20-shader{opacity:.22;mix-blend-mode:soft-light}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-club:has(>.s20-card-source[data-metal="diamond"]){--s20-card-ink:var(--color-grey-00)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-club:has(>.s20-card-source[data-metal="diamond"]) :is(.s20-card-heading small,.s20-card-hint){color:var(--color-grey-200)}
+/* In the taller portrait layout, show the story title before the fixed navigation. */
+.d20-phone[data-option="17"] .s20-poster-image strong{margin-top:0}
+.d20-phone[data-option="17"] .s20-poster-image::after{background:linear-gradient(180deg,color-mix(in srgb,var(--color-grey-1000) 58%,transparent),color-mix(in srgb,var(--color-grey-1000) 15%,transparent) 65%,color-mix(in srgb,var(--color-grey-1000) 40%,transparent))}
+
+/* Layout 2: floating glass search capsule. Native search behavior stays intact. */
+.vk-page .d20-phone[data-option="19"] .s20-native-search-floating .ss-root.ss-light[data-state="idle"] .ss-shell,
+.d20-phone[data-option="19"] .s20-ai-floating{border-radius:var(--radius-28);corner-shape:round;background:color-mix(in srgb,var(--color-grey-00) 56%,transparent);border:1px solid color-mix(in srgb,var(--color-grey-00) 78%,transparent);backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 85%,transparent),0 8px 24px color-mix(in srgb,var(--color-grey-1000) 9%,transparent)}
+.vk-page .d20-phone[data-option="19"] .s20-native-search-floating .ss-root.ss-light[data-state="idle"] .ss-pill{color:var(--color-grey-700)}
+.vk-page .d20-phone[data-option="19"] .s20-native-search-floating .ss-root.ss-light[data-state="idle"] .ss-shell::after{opacity:.22}
+.vk-page .d20-phone[data-option="19"] .s20-native-search-floating .ss-root.ss-light[data-state="idle"] .ss-idle-glow{opacity:.08}
+
+/* User correction: retain Google Sans Flex; reproduce the source card front, without tier glyphs. */
+.d20-phone:is([data-option="17"],[data-option="19"]){--d20-display:var(--font-google-sans-flex),Arial,sans-serif}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-poster-image strong{font-family:var(--font-google-sans-flex),Arial,sans-serif;font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.5px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-source-card{font-family:var(--font-google-sans-flex),Arial,sans-serif;color:var(--color-grey-950);box-shadow:none}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-source-card::before,
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-source-card::after{display:none}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-original-logo{position:absolute;top:20px;left:20px;width:56px;height:35px;object-fit:contain;z-index:1}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-source-card .s20-chip{top:20px;right:20px;width:41px;height:27px;object-fit:contain}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-original-data{position:absolute;left:20px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;line-height:18px;font-weight:400;letter-spacing:1px;z-index:1;font-variant-numeric:tabular-nums}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-original-data strong{font-weight:500;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.d20-phone[data-option="19"] .s20-original-data{bottom:52px}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-source-card:has(>.s20-card-source[data-metal="diamond"]){color:var(--color-grey-00)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-original-back-logo{position:absolute;left:calc(50% - 28px);top:32%;width:56px;height:35px;object-fit:contain}
+.d20-phone:is([data-option="17"],[data-option="19"]) .s20-original-back-tier{position:absolute;top:58%;left:20px;right:20px;text-align:center;text-transform:uppercase;font-size:12px;line-height:16px;font-weight:600;letter-spacing:2px}

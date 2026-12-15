@@ -1,0 +1,84 @@
+/* GENERATED — do not edit */
+{
+  "id": "section",
+  "name": "Section",
+  "tier": "composite",
+  "purpose": "Group a titled section with an optional trailing action and directional content.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "section.khi-dung-37e454",
+        "rule": "Nhóm nội dung có tiêu đề dùng khối nhóm dạng trang.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": [
+      {
+        "relation": "use-instead",
+        "from": "card",
+        "rule": "card.thay-bang-b1d7f8"
+      },
+      {
+        "relation": "related-to",
+        "from": "divider",
+        "rule": "divider.khi-dung-8d7faa"
+      },
+      {
+        "relation": "composition",
+        "from": "inform-message",
+        "rule": "inform-message.ghep-643551"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-secondary",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "radius-card",
+    "size-icon-lg",
+    "size-icon-md",
+    "size-surface-stroke",
+    "space-card-padding",
+    "space-inline-md",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-stack-xs",
+    "type-caption-m-caps",
+    "type-control-caption",
+    "type-surface-caption",
+    "type-title-s"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

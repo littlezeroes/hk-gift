@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-globals-css-3",
+ "title": "DLS final: app/(vinpay)/globals.css part 3",
+ "prompt": "DLS packet final-app-vinpay-globals-css-3. In `app/(vinpay)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 246 [color]: `--color-foreground:          var(--foreground);`\n- 247 [color]: `--color-card:                var(--card);`\n- 248 [color]: `--color-card-foreground:     var(--card-foreground);`\n- 249 [color]: `--color-popover:             var(--popover);`\n- 250 [color]: `--color-popover-foreground:  var(--popover-foreground);`\n- 251 [color]: `--color-primary:             var(--primary);`\n- 252 [color]: `--color-primary-foreground:  var(--primary-foreground);`\n- 253 [color]: `--color-secondary:           var(--secondary);`\n- 254 [color]: `--color-secondary-foreground: var(--secondary-foreground);`\n- 255 [color]: `--color-muted:               var(--muted);`\n- 256 [color]: `--color-muted-foreground:    var(--muted-foreground);`\n- 257 [color]: `--color-accent:              var(--accent);`\n- 258 [color]: `--color-accent-foreground:   var(--accent-foreground);`\n- 259 [color]: `--color-destructive:         var(--destructive);`\n- 260 [color]: `--color-border:              var(--border);`\n- 261 [color]: `--color-border-bold:         var(--border-bold);`\n- 262 [color]: `--color-input:               var(--input);`\n- 263 [color]: `--color-ring:                var(--ring);`\n- 274 [color]: `--color-brand-secondary:     var(--brand-secondary);`\n- 275 [color]: `/* Figma foreground/secondary — #262626 light / #a1a1a1 dark */`\n- 362 [radius]: `.rounded-8 { border-radius: var(--vp-radius-surface-compact); }`\n- 363 [radius]: `.rounded-14 { border-radius: var(--radius-14); }`\n- 364 [radius]: `.rounded-16 { border-radius: var(--vp-radius-card-compact); }`\n- 365 [radius]: `.rounded-20 { border-radius: var(--vp-radius-card-medium); }`\n- 366 [radius]: `.rounded-28 { border-radius: var(--radius-28); }`\n- 367 [radius]: `.rounded-t-28 { border-top-left-radius: var(--radius-28); border-top-right-radius: var(--radius-28); }`\n- 373 [radius]: `.rounded-8,`\n- 374 [radius]: `.rounded-14,`\n- 375 [radius]: `.rounded-28,`\n- 377 [radius]: `[class*=\"rounded-[20px]\"],`\n- 378 [radius]: `[class*=\"rounded-[28px]\"] {`\n- 712 [typography]: `@utility typo-heading-xl { font-family: var(--vp-type-heading-xl-family); font-size: var(--vp-type-heading-xl-size); line-height: var(--vp-type-heading-xl-line-`\n- 713 [typography]: `@utility typo-heading-l { font-family: var(--vp-type-heading-l-family); font-size: var(--vp-type-heading-l-size); line-height: var(--vp-type-heading-l-line-heig`\n- 714 [typography]: `@utility typo-heading-m { font-family: var(--vp-type-heading-m-family); font-size: var(--vp-type-heading-m-size); line-height: var(--vp-type-heading-m-line-heig`\n- 715 [typography]: `@utility typo-title-xl { font-family: var(--vp-type-title-xl-family); font-size: var(--vp-type-title-xl-size); line-height: var(--vp-type-title-xl-line-height);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Typography → the DLS text style (--vp-type-<style>-*) for the text role, all its properties; snap near values to the closest style.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-globals-css-3.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(vinpay)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/globals.css"
+ ]
+}

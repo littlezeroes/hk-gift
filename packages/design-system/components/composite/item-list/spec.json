@@ -1,0 +1,496 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "item-list",
+  "name": "ItemList",
+  "tier": "composite",
+  "purpose": "Present labeled rows with optional prefixes, metadata and trailing actions.",
+  "anatomy": [
+    {
+      "slot": "recipient",
+      "required": false
+    },
+    {
+      "slot": "recipient-copy",
+      "required": false
+    },
+    {
+      "slot": "recipient-label",
+      "required": false
+    },
+    {
+      "slot": "recipient-detail",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "item",
+      "required": false
+    },
+    {
+      "slot": "prefix",
+      "required": false
+    },
+    {
+      "slot": "label-group",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "sublabel",
+      "required": false
+    },
+    {
+      "slot": "subtitle-label",
+      "required": false
+    },
+    {
+      "slot": "subtitle",
+      "required": false
+    },
+    {
+      "slot": "metadata-group",
+      "required": false
+    },
+    {
+      "slot": "metadata",
+      "required": false
+    },
+    {
+      "slot": "sub-metadata",
+      "required": false
+    },
+    {
+      "slot": "suffix",
+      "required": false
+    },
+    {
+      "slot": "chevron",
+      "required": false
+    },
+    {
+      "slot": "payment-recipient",
+      "required": false
+    },
+    {
+      "slot": "payment-recipient-inner",
+      "required": false
+    },
+    {
+      "slot": "payment-recipient-name",
+      "required": false
+    },
+    {
+      "slot": "payment-recipient-account",
+      "required": false
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Rows rendered by the list container."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes for the item or list root."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "label": {
+      "type": "string",
+      "description": "Primary row label."
+    },
+    "sublabel": {
+      "type": "string",
+      "description": "Secondary label beneath the primary label."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Optional additional descriptive line."
+    },
+    "subtitleTone": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "warning"
+      ],
+      "default": "default",
+      "description": "Default or warning presentation for the subtitle."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prevents row activation when disabled."
+    },
+    "metadata": {
+      "type": "string",
+      "description": "Primary trailing metadata."
+    },
+    "subMetadata": {
+      "type": "string",
+      "description": "Secondary trailing metadata."
+    },
+    "prefix": {
+      "type": "object",
+      "description": "Content displayed in the leading avatar-sized frame."
+    },
+    "showChevron": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a chevron when no suffix is supplied."
+    },
+    "suffix": {
+      "type": "object",
+      "description": "Custom trailing content in place of the chevron."
+    },
+    "divider": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the existing bottom divider."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Makes the row an interactive button and handles activation."
+    },
+    "prefixType": {
+      "type": "enum",
+      "enum": [
+        "avatar",
+        "icon"
+      ],
+      "description": "Recipient rows keep the circular avatar frame. The icon presentation uses the compact, unframed leading slot."
+    },
+    "leading": {
+      "type": "object",
+      "description": "TransferRecipientRow leading artwork."
+    },
+    "detail": {
+      "type": "object",
+      "description": "TransferRecipientRow detail, including highlighted matches."
+    },
+    "trailing": {
+      "type": "object",
+      "description": "TransferRecipientRow destination badge or chevron."
+    },
+    "density": {
+      "type": "enum",
+      "description": "Transfer recipient row vertical spacing.",
+      "enum": [
+        "compact",
+        "regular"
+      ]
+    },
+    "inset": {
+      "type": "enum",
+      "description": "Transfer recipient row horizontal spacing.",
+      "enum": [
+        "none",
+        "screen"
+      ]
+    },
+    "truncateLabel": {
+      "type": "boolean",
+      "description": "Truncate the recipient label when necessary."
+    },
+    "truncateDetail": {
+      "type": "boolean",
+      "description": "Truncate the recipient detail when necessary."
+    }
+  },
+  "states": [
+    "static",
+    "interactive",
+    "disabled",
+    "subtitle",
+    "warning-subtitle",
+    "metadata",
+    "divider",
+    "chevron",
+    "payment-header-recipient"
+  ],
+  "tokens": {
+    "recipient.gap": "space-inline-lg",
+    "recipient.padding-block": "space-surface-block-inset",
+    "recipient.padding-inline@inset": "space-card-padding",
+    "recipient.motion": "motion-button-press-duration",
+    "recipient-label.text": "x-item-list-recipient-label-size",
+    "recipient-label.text@line": "x-item-list-recipient-label-line",
+    "recipient-label.text@weight": "type-button-s",
+    "recipient-detail.text": "x-item-list-recipient-detail-size",
+    "recipient-detail.text@line": "x-item-list-recipient-detail-line",
+    "recipient-detail.text@weight": "type-body-s",
+    "label.text-color@disabled": "color-foreground-tertiary",
+    "sublabel.text-color@disabled": "color-foreground-tertiary",
+    "item.gap": "space-stack-md",
+    "item.padding-block": "space-stack-md",
+    "prefix.size": "size-avatar",
+    "prefix.radius": "radius-chip",
+    "prefix.fill": "color-background-surface-secondary",
+    "label-group.gap": "space-inline-xs",
+    "label.text": "type-title-s",
+    "label.text-color": "color-foreground-primary",
+    "sublabel.text": "type-body-m",
+    "sublabel.text-color": "color-foreground-secondary",
+    "subtitle.text": "type-body-s",
+    "subtitle.gap@subtitle": "space-inline-xs",
+    "subtitle.text-color@warning-subtitle": "color-foreground-warning",
+    "metadata-group.gap": "space-inline-xs",
+    "metadata.text": "type-title-s",
+    "metadata.text-color": "color-foreground-primary",
+    "sub-metadata.text": "type-body-m",
+    "sub-metadata.text-color": "color-foreground-secondary",
+    "chevron.size": "size-icon-lg",
+    "chevron.icon-color": "color-foreground-secondary",
+    "item.stroke-width@divider": "size-surface-stroke",
+    "item.stroke@divider": "color-border-primary",
+    "item.radius@interactive": "radius-surface-corner-small",
+    "item.motion@interactive": "x-item-list-press-duration",
+    "item.motion@pressed": "motion-control-easing",
+    "item.fill@pressed": "color-background-surface-secondary",
+    "item.stroke-width@focus-visible": "size-surface-focus-stroke",
+    "item.stroke@focus-visible": "color-component-surface-ring",
+    "prefix.size@icon": "size-surface-leading-icon",
+    "prefix.icon-color@icon": "color-foreground-primary",
+    "payment-recipient-name.text": "type-title-xs",
+    "payment-recipient-account.text": "type-body-xs",
+    "payment-recipient.fill": "color-background-surface-primary",
+    "payment-recipient.stroke": "color-foreground-white",
+    "payment-recipient.shadow@stroke": "size-surface-stroke",
+    "payment-recipient.shadow@offset": "size-surface-focus-stroke",
+    "payment-recipient.shadow@blur": "size-surface-key-inset",
+    "payment-recipient-inner.shadow@blur": "size-surface-connector-offset",
+    "payment-recipient-inner.gap": "space-inline-md"
+  },
+  "spacing": [
+    {
+      "relation": "label ↔ sublabel",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "metadata ↔ sub-metadata",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "prefix ↔ label ↔ suffix",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "row boundary ↔ content",
+      "level": 3,
+      "token": "space-stack-md"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "item-list.trang-thai-8d8245",
+      "rule": "Dòng bấm vào để mở màn khác thì có mũi tên phải và bấm được cả dòng.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 10/10 · F06,F07,F10,F20,F21,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+        }
+      ]
+    },
+    {
+      "code": "item-list.ghep-c23943",
+      "rule": "Chọn một trong nhiều thì nút radio nằm cuối dòng; radio không đứng ngoài dòng, mỗi lúc chỉ chọn một.",
+      "type": "ghep",
+      "related": [
+        "radio"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F01,F19,F26"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "item-list.trang-thai-b831e2",
+      "rule": "Lựa chọn không dùng được vẫn nằm trong danh sách, bị mờ, bỏ radio và ghi lý do.",
+      "type": "trang-thai",
+      "related": [
+        "radio",
+        "badge"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F07,F19"
+        }
+      ]
+    },
+    {
+      "code": "item-list.trang-thai-4490c7",
+      "rule": "Bấm vào đâu trên dòng cũng thực hiện việc của dòng; trạng thái chọn áp cho cả dòng.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/lists/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/lists/resource-list.mdx"
+        }
+      ]
+    },
+    {
+      "code": "item-list.noi-dung-912639",
+      "rule": "Chữ trong dòng ngắn gọn, không nhiều đoạn, viết hoa đầu câu.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/lists/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/contained-list/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "item-list.trang-thai-830121",
+      "rule": "Dòng chọn người nhận hay ngân hàng rồi đi tiếp luôn thì bấm được nhưng không có mũi tên.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds all direct-pick rows read (8 sites) · F06,F07,F08,F09"
+        }
+      ]
+    },
+    {
+      "code": "item-list.ghep-592e02",
+      "rule": "Thao tác riêng của một dòng là nút phụ cỡ nhỏ ở cuối dòng.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/5 · F01,F08,F09,F19"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/lists/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "item-list.ghep-c9750d",
+      "rule": "Các dòng cùng danh sách có cùng bố cục; hình đặt ở đầu dòng, không canh giữa.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/lists/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/contained-list/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype retains bare icon prefixes, unframed 3D artwork and disabled text treatment. Custom suffix wins over chevron.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "label ↔ sublabel",
+      "<=",
+      "prefix ↔ label ↔ suffix"
+    ],
+    [
+      "metadata ↔ sub-metadata",
+      "<=",
+      "row boundary ↔ content"
+    ]
+  ]
+}

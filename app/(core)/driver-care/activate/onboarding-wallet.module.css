@@ -1,0 +1,18 @@
+/* user 2026-11-25 "thiếu animation con heo và xu": xu VPoint + vé bật ra khỏi túi ví, rồi heo Sinh lời hiện (xu rơi vào), lặp 6s.
+   Ảnh giống animation cũ (WalletUnpackWelcome). Toạ độ theo ví gốc 349×294 (khung cha có zoom). */
+.stage{position:relative;width:349px;padding-top:calc(var(--vp-space-section-display-gap) + var(--vp-space-stack-sm))} /* user 2026-11-25 "xu/heo sai vị trí": bay lên phía trên ví, chui ra từ sau mép trên */
+.stage>:global(.vh-phone){position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.point{position:absolute;left:calc(50% - 88px);top:0;width:180px;height:110px;animation:point 6s cubic-bezier(.2,.8,.2,1) 1.2s infinite both}
+.point>img{position:absolute;left:0;top:0;width:88px;height:88px;object-fit:contain}
+.point>.ticket{left:70px;top:22px;width:112px;height:90px;rotate:8deg}
+.pig{position:absolute;left:calc(50% - 56px);top:0;width:112px;height:112px;opacity:0;animation:pig 6s cubic-bezier(.2,.8,.2,1) 1.2s infinite both;filter:drop-shadow(0 8px 8px var(--vp-color-component-authen-pig-shadow))}
+@keyframes point{0%,6%{opacity:0;translate:0 70px;scale:.8}13%,38%{opacity:1;translate:0 0;scale:1}44%,100%{opacity:0;translate:0 60px;scale:.85}}
+@keyframes pig{0%,52%{opacity:0;translate:0 60px;scale:.8}59%,88%{opacity:1;translate:0 0;scale:1}95%,100%{opacity:0;translate:0 60px;scale:.85}}
+.stage[data-still] .point{animation:none;opacity:1}
+.stage[data-still] .pig{animation:none;opacity:0}
+.stage[data-still] :global(.vsp-earn-pig-coin){animation:none}
+@media(prefers-reduced-motion:reduce){.point{animation:none;opacity:1}.pig{animation:none}}
+:global(.flow-body) .stage .point.point{animation:none!important;opacity:1!important;translate:none!important;scale:none!important}
+:global(.flow-body) .stage .pig.pig{animation:none!important;opacity:0!important}
+.mark{position:absolute;left:calc(50% - 28px);top:calc(72px + 294px - 72px);width:56px;height:46px;object-fit:contain;z-index:2;pointer-events:none}

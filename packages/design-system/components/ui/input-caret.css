@@ -1,0 +1,49 @@
+/* input-caret styles; see ../base/input-caret/spec.json (ARCHITECTURE §4). */
+:where(input, textarea) {
+  caret-color: var(--vp-color-foreground-caret);
+}
+.vsp-field-clear {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--vp-size-icon-sm);
+  height: var(--vp-size-icon-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-color-foreground-tertiary);
+  cursor: pointer;
+}
+.vsp-field-clear::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--vp-space-clear-hit));
+}
+.vsp-field-clear:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-border-focus-ring);
+  outline-offset: var(--vp-size-clear-focus-offset);
+}
+.vsp-preview-input-caret {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  line-height: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+.vsp-preview-input-caret[data-multiline] {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.vsp-preview-input-caret > i {
+  display: inline-block;
+  width: calc(var(--vp-size-caret-stroke-base) / 2);
+  height: calc(1em * 1.2);
+  margin-inline: 0;
+  vertical-align: calc(-0.16 * 1em);
+  background: var(--vp-color-foreground-caret);
+}

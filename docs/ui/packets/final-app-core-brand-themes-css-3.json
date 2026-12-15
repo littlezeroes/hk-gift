@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-brand-themes-css-3",
+ "title": "DLS final: app/(core)/brand-themes.css part 3",
+ "prompt": "DLS packet final-app-core-brand-themes-css-3. In `app/(core)/brand-themes.css` replace EVERY literal on these lines (23 uses) with DLS tokens:\n- 359 [color]: `--wallet-home-light-base: var(--background);`\n- 360 [color]: `--wallet-home-accent: var(--wallet-background-accent, var(--brand-secondary));`\n- 361 [color]: `--wallet-home-crest: color-mix(in srgb, var(--wallet-home-accent) 72%, var(--surface-black));`\n- 365 [color]: `color-mix(in srgb, var(--surface-black) var(--wallet-canvas-shade, 40%), transparent) 0%,`\n- 374 [color]: `--wallet-home-base: var(--background);`\n- 375 [color]: `--wallet-home-surface: var(--card);`\n- 376 [color]: `--wallet-home-text: var(--color-grey-25);`\n- 377 [color]: `--wallet-home-text-secondary: var(--color-grey-300);`\n- 379 [color]: `color-mix(in srgb, var(--wallet-home-accent) 72%, var(--surface-black)) 0%,`\n- 380 [color]: `color-mix(in srgb, var(--wallet-home-accent) 66%, var(--surface-black)) 6.34%,`\n- 381 [color]: `color-mix(in srgb, var(--wallet-home-accent) 58%, var(--surface-black)) 17.61%,`\n- 382 [color]: `color-mix(in srgb, var(--wallet-home-accent) 42%, var(--surface-black)) 29.34%,`\n- 383 [color]: `color-mix(in srgb, var(--wallet-home-accent) 30%, var(--surface-black)) 35.21%,`\n- 384 [color]: `color-mix(in srgb, var(--wallet-home-accent) 20%, var(--surface-black)) 46.95%,`\n- 385 [color]: `color-mix(in srgb, var(--wallet-home-accent) 12%, var(--surface-black)) 58.69%,`\n- 398 [color]: `--wallet-glass-button-background: color-mix(in srgb, var(--foreground) 6%, transparent);`\n- 402 [color]: `--wallet-shader-a: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 12%, var(--surface-black));`\n- 403 [color]: `--wallet-shader-b: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 24%, var(--surface-black));`\n- 404 [color]: `--wallet-shader-c: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 64%, var(--surface-black));`\n- 405 [color]: `--wallet-shader-d: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 80%, var(--vp-color-background-contextual-white));`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-brand-themes-css-3.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/brand-themes.css"
+ ],
+ "uses": 23,
+ "minDrop": 19,
+ "allowedPaths": [
+  "app/(core)/brand-themes.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/brand-themes.css"
+ ]
+}

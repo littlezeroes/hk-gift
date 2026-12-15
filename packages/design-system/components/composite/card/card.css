@@ -1,0 +1,132 @@
+/* Card surface and composition contract: spec.json. */
+.vp-surface-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-stack-md);
+  background: var(--vp-color-background-surface-primary);
+  color: var(--vp-color-foreground-primary);
+  padding: var(--vp-space-stack-md);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--vp-radius-card);
+}
+.vp-surface-card-media {
+  margin: calc(-1 * var(--vp-space-stack-md));
+  margin-bottom: 0;
+  overflow: hidden;
+  border-radius: var(--vp-radius-card) var(--vp-radius-card) 0 0;
+}
+[data-slot="card-header"]:not([data-card-part]) {
+  display: grid;
+  gap: var(--vp-space-inline-xs);
+}
+[data-slot="card-footer"]:not([data-card-part]) {
+  display: flex;
+  align-items: center;
+}
+.vp-surface-card[data-tone="secondary"] {
+  background: var(--vp-color-background-surface-secondary);
+}
+.vp-surface-card[data-padding="lg"] {
+  padding: var(--vp-space-stack-lg);
+}
+.vp-surface-card[data-padding="lg"] > .vp-surface-card-media {
+  margin: calc(-1 * var(--vp-space-stack-lg));
+  margin-bottom: 0;
+}
+.vp-surface-card[data-padding="none"] {
+  padding: 0;
+}
+.vp-surface-card[data-padding="none"] > .vp-surface-card-media {
+  margin: 0;
+}
+.vp-surface-card[data-bordered] {
+  border: var(--vp-size-surface-stroke) solid var(--vp-color-border-primary);
+}
+
+.vp-surface-card[data-layout="funding"] { gap: var(--vp-space-stack-sm); border-radius: var(--vp-radius-list-group); }
+:root[data-radius-profile="revolut"] .vp-surface-card[data-layout="funding"] { border-radius: var(--vp-radius-field); }
+
+.vp-surface-card[data-gap="none"] { gap: 0; }
+
+@layer utilities {
+  :where([data-card-part="card"]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vp-space-section-gap);
+    padding-block: var(--vp-space-section-gap);
+    border: var(--vp-size-surface-stroke) solid var(--vp-color-border-primary);
+    border-radius: var(--vp-radius-surface-inset);
+    background: var(--vp-color-background-surface-primary);
+    color: var(--vp-color-foreground-primary);
+    box-shadow: var(--vp-elevation-small);
+  }
+  :where([data-card-part="card-header"], [data-card-part="card-content"], [data-card-part="card-footer"]) {
+    padding-inline: var(--vp-space-section-gap);
+  }
+  :where([data-card-part="card-header"]) {
+    container: card-header / inline-size;
+    display: grid;
+    grid-auto-rows: min-content;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: var(--vp-space-inline-md);
+  }
+  :where([data-card-part="card-header"]:has([data-slot="card-action"])) { grid-template-columns: 1fr auto; }
+  :where([data-card-part="card-header"].border-b) { padding-bottom: var(--vp-space-section-gap); }
+  :where([data-card-part="card-title"]) { font-weight: var(--vp-type-title-s-weight); line-height: 1; }
+  :where([data-card-part="card-description"]) {
+    font-size: var(--vp-type-body-s-size);
+    line-height: var(--vp-type-body-s-line-height);
+    color: var(--vp-color-foreground-tertiary);
+  }
+  :where([data-card-part="card-action"]) { grid-column-start: 2; grid-row: 1 / span 2; align-self: start; justify-self: end; }
+  :where([data-card-part="card-footer"]) { display: flex; align-items: center; }
+  :where([data-card-part="card-footer"].border-t) { padding-top: var(--vp-space-section-gap); }
+}
+
+@layer components {
+  [data-slot="card-wallet-action"] {
+    width: 100%; text-align: left; padding: var(--vp-space-surface-inline-inset);
+    background: var(--vp-color-background-surface-secondary); border-radius: var(--vp-radius-card-medium);
+  }
+  [data-slot="card-wallet-action"]:is([data-layout="notice"], [data-layout="compact"], [data-layout="featured"]) {
+    display: flex; align-items: center; gap: var(--vp-space-inline-lg);
+  }
+  [data-slot="card-wallet-action"]:is([data-layout="featured"], [data-layout="compact"]) {
+    background: var(--vp-color-background-surface-primary); border-radius: var(--vp-radius-list-group);
+  }
+  [data-slot="card-wallet-action"][data-layout="featured"] {
+    gap: normal; justify-content: space-between; margin-bottom: var(--vp-space-stack-sm);
+  }
+  [data-slot="card-wallet-action"][data-layout="compact"] {
+    width: auto; padding: var(--vp-space-surface-block-inset); gap: var(--vp-space-inline-md);
+  }
+  [data-slot="card-wallet-action"][data-layout="carousel"] { width: var(--vp-x-card-carousel-width); flex-shrink: 0; }
+  [data-slot="card-wallet-leading"] {
+    display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+    width: var(--vp-size-control-md); height: var(--vp-size-control-md); border-radius: var(--vp-radius-control-round);
+    background: color-mix(in oklab, var(--vp-color-foreground-primary) 8%, transparent);
+  }
+  [data-slot="card-wallet-leading"] > svg { width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); }
+  [data-slot="card-wallet-action"][data-layout="compact"] > [data-slot="card-wallet-leading"] {
+    width: var(--vp-x-card-compact-leading); height: var(--vp-x-card-compact-leading);
+    border-radius: var(--vp-radius-control-option); background: var(--vp-color-background-surface-secondary);
+  }
+  [data-slot="card-wallet-action"][data-layout="compact"] [data-slot="card-wallet-leading"] > svg {
+    width: var(--vp-x-card-compact-glyph); height: var(--vp-x-card-compact-glyph);
+  }
+  [data-slot="card-wallet-copy"] { flex: 1; min-width: 0; }
+  [data-layout="featured"] > [data-slot="card-wallet-copy"] { flex: initial; min-width: auto; }
+  [data-slot="card-wallet-title"] { font-size: var(--vp-type-body-s-size); font-weight: var(--vp-type-title-s-weight); }
+  [data-layout="featured"] > [data-slot="card-wallet-copy"] > [data-slot="card-wallet-title"] {
+    font-size: var(--vp-type-title-s-size); font-weight: var(--vp-type-product-bold-weight);
+  }
+  [data-layout="compact"] > [data-slot="card-wallet-copy"] > [data-slot="card-wallet-title"] {
+    font-size: var(--vp-x-card-compact-title); line-height: var(--vp-x-card-compact-leading-factor);
+  }
+  [data-slot="card-wallet-description"] { font-size: var(--vp-type-body-xs-size); color: var(--vp-color-foreground-secondary); }
+  [data-layout="compact"] > [data-slot="card-wallet-copy"] > [data-slot="card-wallet-description"] {
+    font-size: var(--vp-type-caption-s-size); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+}

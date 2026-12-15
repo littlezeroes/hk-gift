@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "figma-embed",
+  "name": "FigmaEmbed",
+  "tier": "composite",
+  "purpose": "Render the existing Figma embed URL in its iframe.",
+  "props": {
+    "url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "height": {
+      "type": "number",
+      "default": 450,
+      "description": "Existing caller height in px retained; default comes from size-rest-embed."
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "color-border-primary": "color-border-primary",
+    "radius-input": "radius-input",
+    "size-product-stroke": "size-product-stroke",
+    "size-rest-embed": "size-rest-embed"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "iframe-2",
+      "required": false
+    }
+  ]
+}

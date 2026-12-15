@@ -1,0 +1,95 @@
+[data-slot="service-grid-action"] {
+  display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-xs);
+}
+[data-slot="service-grid-artwork"] {
+  display: flex; justify-content: center; align-items: center;
+  width: var(--vp-size-touch-target); height: var(--vp-size-touch-target);
+  border-radius: var(--vp-radius-input); background: var(--vp-color-background-surface-secondary);
+}
+[data-slot="service-grid-artwork"] > svg { width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); }
+[data-slot="service-grid-label"] { font-size: var(--vp-type-caption-s-size); font-weight: var(--vp-type-control-label-weight); }
+[data-slot="service-grid-label"][data-tight] { text-align: center; line-height: var(--vp-x-service-grid-tight-leading); }
+[data-slot="service-grid-action"][data-appearance="compact"] [data-slot="service-grid-artwork"] {
+  width: var(--vp-x-service-grid-compact-tile); height: var(--vp-x-service-grid-compact-tile);
+}
+[data-slot="service-grid-action"][data-appearance="compact"] svg { width: var(--vp-x-service-grid-compact-glyph); height: var(--vp-x-service-grid-compact-glyph); }
+[data-slot="service-grid-action"][data-appearance="round"] { width: var(--vp-x-service-grid-round-width); gap: var(--vp-space-detail-stack); }
+[data-appearance="round"] > [data-slot="service-grid-artwork"] { width: var(--vp-size-control-lg); height: var(--vp-size-control-lg); border-radius: var(--vp-radius-control-round); }
+[data-slot="service-grid-action"][data-appearance="round"] svg { width: var(--vp-size-button-icon-lg); height: var(--vp-size-button-icon-lg); }
+[data-appearance="round"] > [data-slot="service-grid-label"] { font-size: var(--vp-x-service-grid-round-label); }
+
+[data-slot="service-grid-action"][data-appearance="small"] [data-slot="service-grid-artwork"] {
+  width: var(--vp-size-control-md); height: var(--vp-size-control-md); border-radius: var(--vp-radius-control-option);
+}
+[data-slot="service-grid-action"][data-appearance="small"] svg { width: var(--vp-size-icon-sm); height: var(--vp-size-icon-sm); }
+
+
+/* Bento services (ref style): big number, large object bleeding off the corner. */
+.vh-page .bt{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"bill ins" "bill loan" "train train";gap:var(--vp-space-item-gap-compact)}
+.vh-page .bt-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-detail-gap);min-height:calc(var(--vp-x-service-grid-bento-dimension-120) + var(--vp-space-detail-gap) + var(--vp-space-detail-gap));padding:var(--vp-space-surface-inline-inset);border:0;border-radius:var(--vp-radius-card-panel);background:var(--vp-color-background-contextual-white);color:var(--vp-color-foreground-black);font:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+.vh-page .bt-tile:active{transform:scale(.98)}
+.vh-page .bt-bill{grid-area:bill;min-height:calc(var(--vp-x-service-grid-bento-dimension-256) + var(--vp-space-detail-gap))}
+.vh-page .bt-ins{grid-area:ins}.vh-page .bt-loan{grid-area:loan}
+.vh-page .bt-train{grid-area:train;min-height:var(--vp-x-service-grid-bento-dimension-112)}
+.vh-page .bt-title{position:relative;z-index:1;font-size:var(--vp-x-service-grid-bento-dimension-14);line-height:var(--vp-x-service-grid-bento-dimension-19);font-weight:500;color:color-mix(in srgb,var(--vp-color-foreground-black) 60%,transparent)}
+.vh-page .bt-num{position:relative;z-index:1;margin-top:var(--vp-space-stack-xs);font-size:var(--vp-x-service-grid-bento-dimension-24);line-height:var(--vp-x-service-grid-bento-dimension-28);font-weight:700;letter-spacing:-.03em}
+.vh-page .bt-num-muted{color:var(--vp-color-foreground-black)}
+.vh-page .bt-sub{position:relative;z-index:1;font-size:var(--vp-x-service-grid-bento-dimension-12);line-height:var(--vp-x-service-grid-bento-dimension-16);color:color-mix(in srgb,var(--vp-color-foreground-black) 50%,transparent)}
+.vh-page .bt-sub[data-warn]{color:var(--vp-color-foreground-warning);font-weight:600}
+.vh-page .bt .bx-kinds{position:relative;z-index:1;flex-direction:column;align-items:flex-start;gap:var(--vp-space-stack-xs);margin-top:var(--vp-space-item-gap-compact)}
+.vh-page .bt-tile[data-due]{box-shadow:inset 0 0 0 calc(var(--vp-x-service-grid-bento-dimension-3) / 2) var(--vp-color-border-warning)}
+.vh-page .bt-art{position:absolute;pointer-events:none;object-fit:contain;filter:drop-shadow(0 var(--vp-x-service-grid-bento-dimension-10) var(--vp-x-service-grid-bento-dimension-14) color-mix(in srgb,var(--vp-color-background-contextual-black) 16%,transparent))}
+.vh-page .bt-art-bill{width:var(--vp-x-service-grid-bento-dimension-150);height:var(--vp-x-service-grid-bento-dimension-150);right:calc(-1 * var(--vp-x-service-grid-bento-dimension-30));bottom:calc(-1 * var(--vp-x-service-grid-bento-dimension-26));transform:rotate(-8deg)}
+.vh-page .bt-art-ins{width:var(--vp-x-service-grid-bento-dimension-96);height:var(--vp-x-service-grid-bento-dimension-96);right:calc(-1 * var(--vp-x-service-grid-bento-dimension-18));bottom:calc(-1 * var(--vp-x-service-grid-bento-dimension-22));transform:rotate(8deg)}
+.vh-page .bt-art-loan{width:var(--vp-x-service-grid-bento-dimension-92);height:var(--vp-x-service-grid-bento-dimension-92);right:calc(-1 * var(--vp-x-service-grid-bento-dimension-16));bottom:calc(-1 * var(--vp-x-service-grid-bento-dimension-20))}
+.vh-page .bt-art-train{width:calc(var(--vp-x-service-grid-bento-dimension-256) - var(--vp-x-service-grid-bento-dimension-26));height:calc(var(--vp-x-service-grid-bento-dimension-120) - var(--vp-x-service-grid-bento-dimension-5));right:calc(-1 * var(--vp-x-service-grid-bento-dimension-46));bottom:calc(-1 * var(--vp-x-service-grid-bento-dimension-14));animation:bt-train 5s cubic-bezier(.32,.72,0,1) infinite}
+@keyframes bt-train{0%{transform:translateX(calc(var(--vp-x-service-grid-bento-dimension-72) - var(--vp-space-detail-gap)));opacity:0}14%{opacity:1}30%,82%{transform:translateX(0)}100%{transform:translateX(calc(-1 * var(--vp-x-service-grid-bento-dimension-12)))}}
+.vh-page .bt-tile[data-due] .bt-art{animation:bt-wiggle 3.2s ease-in-out 1s infinite}
+@keyframes bt-wiggle{0%,20%,100%{rotate:0deg}5%{rotate:-4deg}10%{rotate:3deg}15%{rotate:-1deg}}
+@media (prefers-reduced-motion:reduce){.vh-page .bt-art{animation:none!important}}
+
+/* WalletUtilityTile surface="pastel" (user 14/12 "mấy cái widget làm lại style này"): nền gradient pastel đậm vừa — trộn màu decor theo accent
+   vào nền decor subtle (đỉnh trái đậm, đáy phải nhạt dần); tên title-s; ảnh 3D size-128 neo góc phải dưới, tràn mép (ô cắt overflow), nằm dưới chữ.
+   Bán kính giữ card-medium (luật Tiện ích 27/11). */
+html body [data-slot="service-grid-utility"][data-surface="pastel"]{--pastel-ink:var(--vp-color-decor-foreground-purple);--pastel-ink-2:var(--vp-color-decor-foreground-blue);--pastel-a:var(--vp-color-decor-background-purple-subtle);--pastel-b:var(--vp-color-decor-background-blue-subtle);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--pastel-ink) 30%,var(--pastel-a)),transparent 70%),linear-gradient(155deg,color-mix(in srgb,var(--pastel-ink) 16%,var(--pastel-a)),color-mix(in srgb,var(--pastel-ink-2) 14%,var(--pastel-b)))!important;box-shadow:none!important}
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-accent="mint"]{--pastel-ink:var(--vp-color-decor-foreground-teal);--pastel-ink-2:var(--vp-color-decor-foreground-green);--pastel-a:var(--vp-color-decor-background-teal-subtle);--pastel-b:var(--vp-color-decor-background-green-subtle)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-accent="rose"]{--pastel-ink:var(--vp-color-decor-foreground-rose);--pastel-ink-2:var(--vp-color-decor-foreground-yellow);--pastel-a:var(--vp-color-decor-background-rose-subtle);--pastel-b:var(--vp-color-decor-background-yellow-subtle)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-accent="sky"]{--pastel-ink:var(--vp-color-decor-foreground-cyan);--pastel-ink-2:var(--vp-color-decor-foreground-indigo);--pastel-a:var(--vp-color-decor-background-cyan-subtle);--pastel-b:var(--vp-color-decor-background-indigo-subtle)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"]>b{position:relative;z-index:2;max-width:90%;color:var(--vp-color-foreground-primary);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight);letter-spacing:var(--vp-type-title-s-letter-spacing)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"]>small{position:relative;z-index:2;max-width:90%}
+html body [data-slot="service-grid-utility"][data-surface="pastel"] .fw-vis{position:absolute;z-index:0;right:calc(-1 * var(--vp-space-stack-lg));bottom:calc(-1 * var(--vp-space-stack-lg));width:var(--vp-size-128);height:var(--vp-size-128);margin:0;padding:0;justify-content:flex-end}
+html body [data-slot="service-grid-utility"][data-surface="pastel"] .fw-vis :is(img,.fw-slide,.fw-slide-img){width:var(--vp-size-128)!important;height:var(--vp-size-128)!important}
+/* 2 ô (user 14/12, ảnh mẫu "Create 3D Object"): ảnh 3D to hơn, chiếm nửa dưới ô và tràn mép dưới. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]){min-height:var(--vp-size-200)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]) .fw-vis{right:calc(-1 * var(--vp-space-stack-sm));bottom:calc(-1 * var(--vp-space-stack-xl));width:var(--vp-size-128);height:var(--vp-size-128)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]) .fw-vis :is(img,.fw-slide,.fw-slide-img){width:var(--vp-size-128)!important;height:var(--vp-size-128)!important}
+/* 1 ô (layout="wide", ảnh mẫu "A Second of Eternity"): thẻ ngang nền trắng surface-primary, tên title-m 2 dòng bên trái (rộng 55%),
+   đáy trái = nút tròn gradient pastel có mũi tên ↗ + dòng trạng thái; ảnh 3D size-144 bên phải, tràn mép phải và dưới. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-layout="wide"]{grid-column:1/-1;min-height:var(--vp-size-144);background:var(--vp-color-background-surface-primary)!important;padding:var(--vp-space-card-padding)!important}
+html body [data-slot="service-grid-utility"][data-layout="wide"]>b{max-width:55%;font-family:var(--vp-type-title-m-family);font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);font-weight:var(--vp-type-title-m-weight);letter-spacing:var(--vp-type-title-m-letter-spacing)}
+html body [data-slot="service-grid-utility-cta"]{position:relative;z-index:2;display:flex;align-items:center;gap:var(--vp-space-inline-md);max-width:60%;margin-top:auto}
+html body [data-slot="service-grid-utility-cta"]>i{display:grid;place-items:center;flex:none;width:var(--vp-size-32);height:var(--vp-size-32);border-radius:var(--vp-radius-full);color:var(--vp-color-foreground-primary);background:linear-gradient(135deg,color-mix(in srgb,var(--pastel-ink) 30%,var(--pastel-a)),color-mix(in srgb,var(--pastel-ink-2) 24%,var(--pastel-b)))}
+html body [data-slot="service-grid-utility-cta"]>small{color:var(--vp-color-foreground-secondary)}
+html body [data-slot="service-grid-utility"][data-layout="wide"] .fw-vis{right:calc(-1 * var(--vp-space-stack-lg));top:50%;bottom:auto;translate:0 -50%;width:var(--vp-size-144);height:var(--vp-size-144)}
+html body [data-slot="service-grid-utility"][data-layout="wide"] .fw-vis :is(img,.fw-slide,.fw-slide-img){width:var(--vp-size-144)!important;height:var(--vp-size-144)!important}
+/* accent="neutral" (user 14/12 "màu trắng thôi màu mè quá"): giữ bố cục pastel (tên lớn, ảnh 3D tràn góc) nhưng nền trắng surface-primary, nút ↗ nền xám nhạt. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-accent="neutral"]{background:var(--vp-color-background-surface-primary)!important}
+html body [data-slot="service-grid-utility"][data-accent="neutral"] [data-slot="service-grid-utility-cta"]>i{background:var(--vp-color-background-surface-secondary)}
+/* user 14/12 "icon to quá": icon glass (họ Smart OTP) nằm gọn trong ô, không tràn mép — ô vuông size-84 neo góc phải dưới cách mép card-padding,
+   thẻ ngang size-96 bên phải căn giữa dọc. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]) .fw-vis{right:var(--vp-space-card-padding);bottom:var(--vp-space-card-padding);width:var(--vp-size-84);height:var(--vp-size-84)}
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]) .fw-vis :is(img,.fw-slide,.fw-slide-img){width:var(--vp-size-84)!important;height:var(--vp-size-84)!important}
+html body [data-slot="service-grid-utility"][data-layout="wide"] .fw-vis{right:var(--vp-space-card-padding);width:var(--vp-size-96);height:var(--vp-size-96)}
+html body [data-slot="service-grid-utility"][data-layout="wide"] .fw-vis :is(img,.fw-slide,.fw-slide-img){width:var(--vp-size-96)!important;height:var(--vp-size-96)!important}
+/* ô vuông cao size-190: tên 2 dòng (title-s) + icon size-84 ở góc dưới không chồng nhau. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"]:not([data-layout]){min-height:var(--vp-size-190)}
+/* accent="neutral" trên nền trắng (user 14/12 "nền của tiện ích cho màu trắng"): ô có viền mảnh border-primary như thẻ nhắc để tách khỏi nền. */
+html body [data-slot="service-grid-utility"][data-surface="pastel"][data-accent="neutral"]{border:var(--vp-size-surface-stroke) solid var(--vp-color-border-primary)!important}
+/* user 14/12 "& điện thoại xuống hàng": tên ô pastel giữ ngắt dòng có chủ ý trong title (\n) — "Hóa đơn" / "& điện thoại". */
+html body [data-slot="service-grid-utility"][data-surface="pastel"]>b{white-space:pre-line}
+/* user 14/12 "sắp ra mắt là badge": Badge nằm ngay dưới tên ô, ôm chữ. */
+/* user 14/12 "sắp ra mắt bỏ xuống dưới trái bên dưới" (trước đó "góc phải bên trên"): mọi ô (vuông / ngang) đặt badge cùng chỗ — góc dưới trái, cách mép card-padding. */
+[data-slot="service-grid-utility"]:has(> [data-slot="service-grid-utility-badge"]){position:relative}
+[data-slot="service-grid-utility"] > [data-slot="service-grid-utility-badge"]{position:absolute;bottom:var(--vp-space-card-padding);left:var(--vp-space-card-padding);width:max-content;margin:0;z-index:1}
+/* user 14/12 "glass arrow circle": nút tròn ↗ của ô neutral (vuông + ngang) là kính — trắng mờ, viền mảnh, bóng nhẹ, nền sau làm mờ. */
+html body [data-slot="service-grid-utility"][data-accent="neutral"] [data-slot="service-grid-utility-cta"]>i{background:color-mix(in srgb,var(--vp-color-background-contextual-white) 72%,transparent);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-border-primary),var(--vp-elevation-subtle);-webkit-backdrop-filter:blur(var(--vp-size-10)) saturate(1.4);backdrop-filter:blur(var(--vp-size-10)) saturate(1.4)}

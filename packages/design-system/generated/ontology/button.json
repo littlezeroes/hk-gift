@@ -1,0 +1,500 @@
+/* GENERATED — do not edit */
+{
+  "id": "button",
+  "name": "Button",
+  "tier": "base",
+  "purpose": "Trigger one user action with consistent intent, size and busy feedback.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "button.khi-dung-d12e2c",
+        "rule": "Nút đỏ chỉ cho việc xoá, huỷ không hoàn tác được, và luôn hỏi lại bằng dialog.",
+        "related": [
+          "dialog"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "button.ghep-5beb33",
+        "rule": "Nút chính dành cho việc chính của bước; mỗi màn chỉ có một nút chính.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-c9d76d",
+        "rule": "Nút chốt bước đặt ở vùng đáy cố định, là nút chính cỡ 48, rộng hết màn.",
+        "related": [
+          "fixed-bottom"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-0a63fa",
+        "rule": "Hai nút nằm ngang thì nút phụ bên trái, nút chính bên phải.",
+        "related": [
+          "button-group"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-3feae4",
+        "rule": "Nút cỡ 32 chỉ dùng trong nội dung (dòng, thẻ, thân sheet), kiểu nút phụ; không đặt ở đáy màn.",
+        "related": [
+          "fixed-bottom",
+          "item-list",
+          "card",
+          "bottom-sheet"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-d49293",
+        "rule": "Một cụm không quá 3 nút; việc ít quan trọng đưa vào menu hoặc tách sang màn khác.",
+        "related": [
+          "dropdown-menu",
+          "button-group"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-118bcb",
+        "rule": "Hai nút xếp dọc thì nút chính ở trên, nút phụ ở dưới.",
+        "related": [
+          "button-group"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.ghep-7c4df1",
+        "rule": "Sheet chỉ để xem thông tin kết thúc bằng một nút phụ 'Đóng' rộng hết sheet.",
+        "related": [
+          "bottom-sheet"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "button.trang-thai-ed6681",
+        "rule": "Khi hệ thống đang kiểm tra, nút giữ nguyên chỗ và hiện trạng thái loading, không bị thay bằng thứ khác.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.trang-thai-15b1ae",
+        "rule": "Việc chưa làm được thì nút vẫn hiện ở trạng thái tắt, không ẩn đi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.trang-thai-8b6de2",
+        "rule": "Màn ngắn (nhập số tiền, OTP, đặt mật khẩu) được tắt nút chính tới khi đủ điều kiện, và phải thấy rõ còn thiếu gì; form dài thì để nút bật, bấm mới báo lỗi tại ô.",
+        "related": [
+          "text-field",
+          "payment-amount"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-05"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "button.noi-dung-b4a813",
+        "rule": "Nhãn nút viết hoa chữ đầu, bắt đầu bằng động từ, không có dấu chấm cuối.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.noi-dung-5997d6",
+        "rule": "Nhãn nút ngắn (1–3 từ), nói đúng việc sẽ xảy ra và không bị cắt chữ.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "button.noi-dung-964e89",
+        "rule": "Nút ở màn nhập số tiền ghi tên giao dịch ('Nạp tiền', 'Chuyển tiền'), không ghi số tiền.",
+        "related": [
+          "payment-amount"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-scale",
+      "description": "Only values on the scale (even, exception 22)"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    },
+    {
+      "code": "R-one-primary",
+      "description": "At most one primary button per screen"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "bottom-sheet",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "to": "bottom-sheet",
+        "rule": "button.ghep-7c4df1"
+      },
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "button.ghep-0a63fa"
+      },
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "button.ghep-118bcb"
+      },
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "button.ghep-d49293"
+      },
+      {
+        "relation": "composition",
+        "to": "card",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "to": "dropdown-menu",
+        "rule": "button.ghep-d49293"
+      },
+      {
+        "relation": "composition",
+        "to": "fixed-bottom",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "to": "fixed-bottom",
+        "rule": "button.ghep-c9d76d"
+      },
+      {
+        "relation": "composition",
+        "to": "item-list",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "related-to",
+        "to": "dialog",
+        "rule": "button.khi-dung-d12e2c"
+      },
+      {
+        "relation": "related-to",
+        "to": "payment-amount",
+        "rule": "button.noi-dung-964e89"
+      },
+      {
+        "relation": "related-to",
+        "to": "payment-amount",
+        "rule": "button.trang-thai-8b6de2"
+      },
+      {
+        "relation": "related-to",
+        "to": "text-field",
+        "rule": "button.trang-thai-8b6de2"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "bottom-sheet",
+        "rule": "bottom-sheet.ghep-4ba71b"
+      },
+      {
+        "relation": "composition",
+        "from": "button-group",
+        "rule": "button-group.ghep-019219"
+      },
+      {
+        "relation": "composition",
+        "from": "button-group",
+        "rule": "button-group.ghep-20055d"
+      },
+      {
+        "relation": "composition",
+        "from": "button-group",
+        "rule": "button-group.ghep-59032c"
+      },
+      {
+        "relation": "composition",
+        "from": "card",
+        "rule": "card.ghep-ad62aa"
+      },
+      {
+        "relation": "composition",
+        "from": "card",
+        "rule": "card.ghep-b0da8f"
+      },
+      {
+        "relation": "use-instead",
+        "from": "chip",
+        "rule": "chip.thay-bang-08645a"
+      },
+      {
+        "relation": "composition",
+        "from": "dialog",
+        "rule": "dialog.ghep-0f2969"
+      },
+      {
+        "relation": "related-to",
+        "from": "dropdown-menu",
+        "rule": "dropdown-menu.khi-dung-09e982"
+      },
+      {
+        "relation": "use-instead",
+        "from": "dropdown-menu",
+        "rule": "dropdown-menu.thay-bang-d7efa3"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-06564e"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-1c0519"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-4182e9"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-554e41"
+      },
+      {
+        "relation": "composition",
+        "from": "fixed-bottom",
+        "rule": "fixed-bottom.ghep-b1fe58"
+      },
+      {
+        "relation": "composition",
+        "from": "fixed-bottom",
+        "rule": "fixed-bottom.ghep-bcb76c"
+      },
+      {
+        "relation": "composition",
+        "from": "fixed-bottom",
+        "rule": "fixed-bottom.ghep-df8f59"
+      },
+      {
+        "relation": "composition",
+        "from": "fixed-bottom",
+        "rule": "fixed-bottom.ghep-vertical-actions"
+      },
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-db273b"
+      },
+      {
+        "relation": "composition",
+        "from": "item-list",
+        "rule": "item-list.ghep-592e02"
+      },
+      {
+        "relation": "related-to",
+        "from": "payment-amount",
+        "rule": "payment-amount.trang-thai-1fccf8"
+      },
+      {
+        "relation": "related-to",
+        "from": "pin-input",
+        "rule": "pin-input.trang-thai-2aaa56"
+      },
+      {
+        "relation": "composition",
+        "from": "template-result",
+        "rule": "template-result.ghep-4067db"
+      },
+      {
+        "relation": "related-to",
+        "from": "terms",
+        "rule": "terms.trang-thai-bb6b3b"
+      },
+      {
+        "relation": "use-instead",
+        "from": "text-button",
+        "rule": "text-button.thay-bang-98b37b"
+      },
+      {
+        "relation": "composition",
+        "from": "toast-bar",
+        "rule": "toast-bar.ghep-19c5f9"
+      },
+      {
+        "relation": "use-instead",
+        "from": "toggle",
+        "rule": "toggle.thay-bang-e8edb4"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-danger",
+    "color-background-contextual-danger-subtle",
+    "color-background-contextual-white",
+    "color-background-surface-primary",
+    "color-button-outlined-disabled-background",
+    "color-button-primary-background",
+    "color-button-primary-border-color",
+    "color-button-primary-foreground",
+    "color-button-secondary-background",
+    "color-button-secondary-foreground",
+    "color-button-secondary-outline",
+    "color-disabled-background",
+    "color-disabled-foreground",
+    "color-foreground-black",
+    "color-foreground-brand-secondary",
+    "color-foreground-danger",
+    "color-foreground-primary",
+    "color-foreground-white",
+    "elevation-button-drop",
+    "elevation-button-inner",
+    "motion-button-press-duration",
+    "motion-button-press-easing",
+    "motion-button-spin-duration",
+    "motion-button-spin-easing",
+    "radius-button-primary",
+    "radius-button-secondary",
+    "size-button-backdrop-blur",
+    "size-button-border-primary",
+    "size-button-border-secondary",
+    "size-button-icon-lg",
+    "size-button-stroke",
+    "size-focus-offset",
+    "size-focus-ring",
+    "size-icon-lg",
+    "size-icon-md",
+    "size-icon-sm",
+    "space-button-padding-lg-block",
+    "space-button-padding-lg-inline",
+    "space-button-padding-md-block",
+    "space-button-padding-md-inline",
+    "space-button-padding-sm-block",
+    "space-button-padding-sm-inline",
+    "space-button-press-block",
+    "space-button-press-inline",
+    "space-button-press-sm-inline",
+    "space-inline-sm",
+    "space-inline-xs",
+    "type-button-s",
+    "type-button-xs",
+    "x-button-club-danger-fill",
+    "x-button-club-danger-fill-dark",
+    "x-button-club-danger-ink-dark",
+    "x-button-glow-blur",
+    "x-button-glow-duration",
+    "x-button-glow-inset",
+    "x-button-loading-gap",
+    "x-button-motion-easing",
+    "x-button-opacity-hidden",
+    "x-button-opacity-visible",
+    "x-button-pulse-duration",
+    "x-button-pulse-inset",
+    "x-button-pulse-opacity-end",
+    "x-button-pulse-opacity-start",
+    "x-button-pulse-scale-end",
+    "x-button-pulse-scale-start",
+    "x-button-reduced-glow-opacity",
+    "x-button-reduced-pulse-opacity",
+    "x-button-spin-turn"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-02",
+      "decision": "Typography follows Figma. Only the web (JS) set is kept as the standard; the native set (23 styles) is dropped."
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    },
+    {
+      "id": "DS-20261123-09",
+      "decision": "Radius scale = Figma (0,4,6,8,12,16,20,24,28,32,100,full) + 14 (used 350× in code). Roles: radius-card 28, radius-list-group 14, radius-button-primary full (VP)/12 (GSM), radius-button-secondary 100 (VP)/12 (GSM), radius-chip full, radius-sheet 24, radius-input 12. Shadow = Figma effect styles: elevation-border, -subtle, -card, -sheet, -glass. Size: touch-target 44, icon sm/md/lg 16/20/24, control sm/md/lg 32/40/48, avatar 44. Layout: screen-width 390, inset 22, status-bar 54, nav-bar 56, tab-bar 64, home-indicator 34, clearance-tabbar = tab-bar + home-indicator + space-24."
+    }
+  ]
+}

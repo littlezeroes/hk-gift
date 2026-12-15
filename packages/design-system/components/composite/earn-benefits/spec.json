@@ -1,0 +1,365 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "earn-benefits",
+  "name": "EarnRankIcon",
+  "tier": "composite",
+  "purpose": "Render the existing rank artwork, benefit summary and controlled benefit sheet.",
+  "props": {
+    "benefit": {
+      "type": "object",
+      "description": "Existing TypeScript signature: EarnBenefit."
+    },
+    "size": {
+      "type": "number",
+      "default": 44,
+      "description": "Existing numeric size override retained; default comes from the generated semantic size token."
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "current": {
+      "type": "object",
+      "description": "Existing TypeScript signature: EarnBenefit."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "levels": {
+      "type": "array",
+      "description": "Existing TypeScript signature: readonly EarnBenefit[]."
+    },
+    "upgrade": {
+      "type": "array",
+      "description": "Existing TypeScript signature: readonly EarnUpgradeCondition[]."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    }
+  },
+  "states": [
+    "summary",
+    "sheet-closed",
+    "sheet-open",
+    "next-rank",
+    "highest-rank",
+    "conditions-present",
+    "conditions-empty",
+    "condition-met",
+    "condition-unmet",
+    "disclosure-closed",
+    "disclosure-open"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-border-primary": "color-border-primary",
+    "color-button-primary-background": "color-button-primary-background",
+    "color-foreground-info": "color-foreground-info",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "color-foreground-success": "color-foreground-success",
+    "radius-field": "radius-field",
+    "radius-tooltip-arrow-base": "radius-tooltip-arrow-base",
+    "size-button-stroke": "size-button-stroke",
+    "size-focus-offset": "size-focus-offset",
+    "size-inputs-pin-dot": "size-inputs-pin-dot",
+    "size-rest-benefit-glyph-action": "size-rest-benefit-glyph-action",
+    "size-rest-benefit-glyph-condition": "size-rest-benefit-glyph-condition",
+    "size-rest-benefit-glyph-note": "size-rest-benefit-glyph-note",
+    "size-rest-benefits-sheet-maximum": "size-rest-benefits-sheet-maximum",
+    "size-rest-rank-current": "size-rest-rank-current",
+    "size-rest-rank-icon": "size-rest-rank-icon",
+    "size-rest-rank-list": "size-rest-rank-list",
+    "size-rest-rank-summary": "size-rest-rank-summary",
+    "size-status-battery-cap-height": "size-status-battery-cap-height",
+    "size-status-battery-cap-width": "size-status-battery-cap-width",
+    "size-surface-glass-maximum": "size-surface-glass-maximum",
+    "size-touch-target": "size-touch-target",
+    "space-card-padding": "space-card-padding",
+    "space-inline-sm": "space-inline-sm",
+    "space-input-amount-inset": "space-input-amount-inset",
+    "space-screen-inset": "space-screen-inset",
+    "space-screen-top": "space-screen-top",
+    "space-section-gap": "space-section-gap",
+    "space-section-title": "space-section-title",
+    "space-stack-xs": "space-stack-xs",
+    "type-body-s": "type-body-s",
+    "type-body-xs": "type-body-xs",
+    "type-caption-2xs": "type-caption-2xs",
+    "type-caption-s": "type-caption-s",
+    "type-control-label": "type-control-label",
+    "type-rest-earn-heading": "type-rest-earn-heading",
+    "type-rest-earn-note": "type-rest-earn-note",
+    "type-rest-earn-summary": "type-rest-earn-summary",
+    "type-title-l": "type-title-l",
+    "type-title-m": "type-title-m",
+    "type-title-m-subtle": "type-title-m-subtle",
+    "type-title-s": "type-title-s",
+    "type-title-xl": "type-title-xl",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": "Existing card padding",
+      "level": 2,
+      "token": "space-card-padding"
+    },
+    {
+      "relation": "Existing inline sm",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "Existing input amount inset",
+      "level": 2,
+      "token": "space-input-amount-inset"
+    },
+    {
+      "relation": "Existing screen inset",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "Existing screen top",
+      "level": 2,
+      "token": "space-screen-top"
+    },
+    {
+      "relation": "Existing section gap",
+      "level": 2,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "Existing section title",
+      "level": 2,
+      "token": "space-section-title"
+    },
+    {
+      "relation": "Existing stack xs",
+      "level": 2,
+      "token": "space-stack-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "img-2",
+      "required": false
+    },
+    {
+      "slot": "button-3",
+      "required": false
+    },
+    {
+      "slot": "span-4",
+      "required": false
+    },
+    {
+      "slot": "small-5",
+      "required": false
+    },
+    {
+      "slot": "span-6",
+      "required": false
+    },
+    {
+      "slot": "b-7",
+      "required": false
+    },
+    {
+      "slot": "small-8",
+      "required": false
+    },
+    {
+      "slot": "span-9",
+      "required": false
+    },
+    {
+      "slot": "span-10",
+      "required": false
+    },
+    {
+      "slot": "div-11",
+      "required": false
+    },
+    {
+      "slot": "section-12",
+      "required": false
+    },
+    {
+      "slot": "div-13",
+      "required": false
+    },
+    {
+      "slot": "small-14",
+      "required": false
+    },
+    {
+      "slot": "h3-15",
+      "required": false
+    },
+    {
+      "slot": "span-16",
+      "required": false
+    },
+    {
+      "slot": "p-17",
+      "required": false
+    },
+    {
+      "slot": "section-18",
+      "required": false
+    },
+    {
+      "slot": "h3-19",
+      "required": false
+    },
+    {
+      "slot": "ol-20",
+      "required": false
+    },
+    {
+      "slot": "li-21",
+      "required": false
+    },
+    {
+      "slot": "b-22",
+      "required": false
+    },
+    {
+      "slot": "span-23",
+      "required": false
+    },
+    {
+      "slot": "small-24",
+      "required": false
+    },
+    {
+      "slot": "section-25",
+      "required": false
+    },
+    {
+      "slot": "div-26",
+      "required": false
+    },
+    {
+      "slot": "div-27",
+      "required": false
+    },
+    {
+      "slot": "small-28",
+      "required": false
+    },
+    {
+      "slot": "h3-29",
+      "required": false
+    },
+    {
+      "slot": "strong-30",
+      "required": false
+    },
+    {
+      "slot": "p-31",
+      "required": false
+    },
+    {
+      "slot": "progress-32",
+      "required": false
+    },
+    {
+      "slot": "ul-33",
+      "required": false
+    },
+    {
+      "slot": "li-34",
+      "required": false
+    },
+    {
+      "slot": "span-35",
+      "required": false
+    },
+    {
+      "slot": "div-36",
+      "required": false
+    },
+    {
+      "slot": "span-37",
+      "required": false
+    },
+    {
+      "slot": "b-38",
+      "required": false
+    },
+    {
+      "slot": "details-39",
+      "required": false
+    },
+    {
+      "slot": "summary-40",
+      "required": false
+    },
+    {
+      "slot": "span-41",
+      "required": false
+    },
+    {
+      "slot": "ul-42",
+      "required": false
+    },
+    {
+      "slot": "li-43",
+      "required": false
+    },
+    {
+      "slot": "div-44",
+      "required": false
+    },
+    {
+      "slot": "div-45",
+      "required": false
+    },
+    {
+      "slot": "h4-46",
+      "required": false
+    },
+    {
+      "slot": "b-47",
+      "required": false
+    },
+    {
+      "slot": "p-48",
+      "required": false
+    },
+    {
+      "slot": "p-49",
+      "required": false
+    },
+    {
+      "slot": "p-50",
+      "required": false
+    },
+    {
+      "slot": "span-51",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+/* FeedbackState layout contract: spec.json. Child components own their paint.
+   Root rules also match the wallet slots: WalletFeedbackState / WalletEmptyState rename the root data-slot, which
+   used to drop the centred layout. :not(img): the wallet image also carries data-slot="feedback-state" and must not take the root padding (it hid the 64px illustration) (user 2026-11-26 "xấu quá … phải đồng bộ"). */
+:is([data-slot="feedback-state"], [data-slot="feedback-state-wallet"], [data-slot="feedback-state-wallet-empty"]):not(img) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vp-space-section-gap);
+  padding-top: var(--vp-x-feedback-state-block-inset);
+  padding-bottom: var(--vp-x-feedback-state-block-inset);
+  text-align: center;
+}
+[data-slot="feedback-state-content"] {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: center;
+  gap: var(--vp-space-stack-lg);
+}
+[data-slot="feedback-state-visual"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vp-size-surface-feedback-icon);
+  height: var(--vp-size-surface-feedback-icon);
+  stroke-width: calc(var(--vp-x-feedback-state-visual-stroke) / 2);
+}
+[data-slot="feedback-state-text"] {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--vp-space-inline-xs);
+  padding-inline: var(--vp-space-section-gap);
+}
+[data-slot="feedback-state-title"],
+[data-slot="feedback-state-description"] {
+  margin: 0;
+}
+/* Sub message reads secondary to the title (comment VS-card-no-denomination, user 2026-11-26 "phải đồng bộ"). */
+[data-slot="feedback-state-description"] {
+  color: var(--vp-color-foreground-secondary);
+}
+[data-slot="feedback-state-text-action"] {
+  padding-top: var(--vp-space-stack-sm);
+}
+:is([data-slot="feedback-state"], [data-slot="feedback-state-wallet"], [data-slot="feedback-state-wallet-empty"]):not(img)[data-size="screen"] {
+  padding-top: calc(var(--vp-x-feedback-state-screen-inset) * 2);
+  padding-bottom: 0;
+}
+:is([data-slot="feedback-state"], [data-slot="feedback-state-wallet"], [data-slot="feedback-state-wallet-empty"]):not(img)[data-size="screen"] > [data-slot="feedback-state-content"] {
+  gap: var(--vp-x-feedback-state-screen-gap);
+  padding-inline: var(--vp-x-feedback-state-screen-gap);
+}
+[data-size="screen"] > [data-slot="feedback-state-content"] > [data-slot="feedback-state-text"] {
+  gap: var(--vp-x-feedback-state-text-gap);
+  padding-inline: 0;
+}
+[data-slot="feedback-state-visual"][data-visual-kind="illustration"] {
+  width: var(--vp-size-surface-feedback-illustration);
+  height: var(--vp-size-surface-feedback-illustration);
+}
+[data-slot="feedback-state-visual"][data-visual-kind="empty"] {
+  width: var(--vp-size-surface-empty-visual);
+  height: var(--vp-size-surface-empty-visual);
+}
+[data-slot="feedback-state-visual"][data-visual-kind="custom"] {
+  width: attr(data-visual-size px);
+  height: attr(data-visual-size px);
+}
+
+:where([data-slot="feedback-state-wallet"], [data-slot="feedback-state-wallet-empty"]) { width: 100%; }
+/* Wallet hosts reserve the visual slot while an illustration is absent. */
+:is([data-slot="feedback-state"], [data-slot="feedback-state-wallet"], [data-slot="feedback-state-wallet-empty"]):not(img)[data-wallet-image] { width: 100%; height: 100%; object-fit: contain; }
+[data-slot="feedback-state-wallet-icon"] { display: contents; }
+[data-slot="feedback-state-wallet-icon"]:not([data-screen]) { color: var(--vp-color-foreground-secondary); }

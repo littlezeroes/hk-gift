@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-globals-css-2",
+ "title": "DLS final: app/(core)/globals.css part 2",
+ "prompt": "DLS packet final-app-core-globals-css-2. In `app/(core)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 122 [color]: `--color-lime-50:  var(--vp-palette-lime-50);`\n- 123 [color]: `--color-lime-200: var(--vp-palette-lime-200);`\n- 124 [color]: `--color-lime-300: var(--vp-palette-lime-300);`\n- 128 [color]: `--color-teal-200: var(--vp-palette-teal-200);`\n- 135 [color]: `--color-cyan-200: var(--vp-palette-cyan-200);`\n- 139 [color]: `--color-indigo-50:  var(--vp-palette-indigo-50);`\n- 140 [color]: `--color-indigo-100: var(--vp-palette-indigo-100);`\n- 142 [color]: `--color-indigo-500: var(--vp-palette-indigo-500);`\n- 144 [color]: `--color-purple-100: var(--vp-palette-purple-100);`\n- 146 [color]: `--color-purple-300: var(--vp-palette-purple-300);`\n- 147 [color]: `--color-purple-400: var(--vp-palette-purple-400);`\n- 148 [color]: `--color-purple-500: var(--vp-palette-purple-500);`\n- 149 [color]: `--color-purple-600: var(--vp-palette-purple-600);`\n- 152 [color]: `--color-purple-950: var(--vp-palette-purple-950);`\n- 155 [color]: `--color-dark-matter-25:    var(--vp-palette-dark-matter-25);`\n- 156 [color]: `--color-dark-matter-50:    var(--vp-palette-dark-matter-50);`\n- 157 [color]: `--color-dark-matter-100:   var(--vp-palette-dark-matter-100);`\n- 158 [color]: `--color-dark-matter-200:   var(--vp-palette-dark-matter-200);`\n- 159 [color]: `--color-dark-matter-300:   var(--vp-palette-dark-matter-300);`\n- 160 [color]: `--color-dark-matter-400:   var(--vp-palette-dark-matter-400);`\n- 161 [color]: `--color-dark-matter-500:   var(--vp-palette-dark-matter-500);`\n- 162 [color]: `--color-dark-matter-600:   var(--vp-palette-dark-matter-600);`\n- 163 [color]: `--color-dark-matter-700:   var(--vp-palette-dark-matter-700);`\n- 241 [color]: `--color-input:               var(--input);`\n- 242 [color]: `--color-ring:                var(--ring);`\n- 382 [radius]: `.rounded-8 { border-radius: var(--vp-radius-surface-compact); }`\n- 383 [radius]: `.rounded-14 { border-radius: var(--radius-14); }`\n- 384 [radius]: `.rounded-16 { border-radius: var(--vp-radius-card-compact); }`\n- 385 [radius]: `.rounded-20 { border-radius: var(--vp-radius-card-medium); }`\n- 386 [radius]: `.rounded-28 { border-radius: var(--radius-28); }`\n- 387 [radius]: `.rounded-t-28 { border-top-left-radius: var(--radius-28); border-top-right-radius: var(--radius-28); }`\n- 409 [color]: `--primary: var(--vp-palette-grey-850);              /* BG.Contextual.Brand = Grey.850 */`\n- 424 [color]: `--accent: var(--vp-palette-grey-50);               /* BG.Contextual.Brand-subtle = Grey.50 */`\n- 428 [color]: `--destructive: var(--vp-palette-red-500);          /* FG.Danger / Red.500 */`\n- 429 [color]: `--danger: var(--vp-palette-red-500);`\n- 432 [color]: `--success: var(--vp-palette-green-600);              /* FG.Success = Green.600 */`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-globals-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

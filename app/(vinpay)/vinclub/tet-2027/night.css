@@ -1,0 +1,112 @@
+/* Phố Lộc · a lantern-lit board-game world. Colour values live in globals.css. */
+.nl-compare { display: inline-flex; margin-top: var(--vp-space-section-gap); color: var(--foreground-brand); font-size: 11px; padding-block: var(--vp-space-stack-sm); }
+[data-tet-visual="night"].pl-preview { background: radial-gradient(ellipse at 49% 48%, var(--secondary), var(--festival-surround) 68%); }
+[data-tet-visual="night"] .pl-editorial h2 { color: var(--foreground); font-size: 49px; font-weight: 650; letter-spacing: -.055em; }
+[data-tet-visual="night"] .pl-editorial-flower { color: var(--festival-gold); opacity: .22; }
+[data-tet-visual="night"] .pl-device { box-shadow: 0 35px 100px var(--festival-stage-scrim), 0 0 0 1px color-mix(in srgb, var(--nl-jade) 20%, transparent); }
+[data-tet-visual="night"] .pl-app { background: var(--background); }
+[data-tet-visual="night"] .pl-nav { background: var(--background); }
+[data-tet-visual="night"] .pl-nav-brand strong { color: var(--foreground-brand); }
+[data-tet-visual="night"] .pl-icon > span:first-child { background: var(--secondary); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nl-jade) 20%, transparent); }
+[data-tet-visual="night"] .pl-main { position: relative; }
+.nl-world { position: relative; height: auto; padding-bottom: var(--vp-space-detail-gap); isolation: isolate; }
+.nl-world-art { object-fit: cover; object-position: center 56%; z-index: -3; }
+.nl-world-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(var(--background) 0%, color-mix(in srgb, var(--background) 80%, transparent) 13%, transparent 42%, color-mix(in srgb, var(--background) 25%, transparent) 69%, var(--background) 100%); }
+.nl-heading { padding-top: var(--vp-space-stack-md); }
+.nl-season { display: flex; justify-content: space-between; align-items: center; font-size: 8px; letter-spacing: .14em; color: var(--foreground-brand); }
+.nl-season > span, .nl-season a { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); }
+.nl-season a { letter-spacing: 0; color: var(--foreground-secondary); font-size: 9px; padding: var(--vp-space-stack-xs) 0; }
+.nl-heading h1 { font-family: var(--festival-display); font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -.055em; margin-top: var(--vp-space-stack-xs); text-shadow: 0 2px 18px var(--festival-shade); }
+.nl-heading h1 em { color: var(--foreground-brand); font-style: normal; }
+.nl-heading p { font-size: 10px; color: var(--foreground); margin-top: var(--vp-space-detail-stack); text-shadow: 0 1px 8px var(--festival-shade); }
+.nl-map { height: 225px; position: relative; margin: var(--vp-space-section-gap) var(--vp-space-item-gap) 0; }
+.nl-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nl-route path { fill: none; stroke: var(--festival-gold); stroke-width: 2; stroke-dasharray: 3 7; opacity: .75; stroke-linecap: round; }
+.nl-gate { position: absolute; width: 104px; min-height: 80px; padding: 0; transform: translate(-50%, -50%); transition: translate 180ms; }
+.nl-gate > span:first-child { background: transparent; box-shadow: none; }
+.nl-gate > span:last-child { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; overflow: visible; }
+.nl-gate-0 { left: 21%; top: 83%; z-index: 5; }
+.nl-gate-1 { left: 74%; top: 65%; z-index: 4; }
+.nl-gate-2 { left: 26%; top: 47%; z-index: 3; }
+.nl-gate-3 { left: 72%; top: 29%; z-index: 2; }
+.nl-gate-4 { left: 46%; top: 10%; z-index: 1; }
+.nl-gate-building { display: flex; align-items: center; flex-direction: column; width: 65px; height: 54px; position: relative; filter: drop-shadow(0 5px 5px var(--festival-stage-scrim)); }
+.nl-gate-roof { position: absolute; top: 0; width: 65px; height: 16px; background: var(--nl-coral); clip-path: polygon(0 0, 18% 24%, 50% 0, 82% 24%, 100% 0, 93% 75%, 50% 100%, 7% 75%); box-shadow: inset 0 -4px 0 var(--nl-coral-shade); }
+.nl-gate-arch { position: absolute; top: 10px; width: 48px; height: 39px; display: grid; place-items: center; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 50% 60%, var(--festival-gold), var(--nl-coral)); color: var(--nl-ink); box-shadow: inset 0 0 0 5px var(--nl-coral), inset 0 0 0 6px var(--festival-gold); }
+.nl-gate-step { position: absolute; width: 61px; height: 9px; background: var(--nl-coral); bottom: 0; border-radius: var(--vp-radius-surface-compact); box-shadow: 0 3px 0 var(--nl-coral-shade); }
+.nl-gate-label { display: flex; gap: var(--vp-space-inline-xs); align-items: center; padding: var(--vp-space-stack-xs) var(--vp-space-inline-sm); background: var(--nl-night); color: var(--foreground); border-radius: var(--vp-radius-surface-compact); white-space: nowrap; box-shadow: 0 2px 5px var(--festival-stage-scrim); margin-top: var(--vp-space-detail-stack); }
+.nl-gate-label strong { font-size: 10px; font-weight: 650; }
+.nl-gate-label small { font-size: 8px; color: var(--foreground-secondary); }
+.nl-gate-index { display: grid; place-items: center; font-size: 8px; color: var(--foreground-brand); }
+.nl-gate.is-locked .nl-gate-building { filter: saturate(.55) brightness(.9) drop-shadow(0 5px 5px var(--festival-stage-scrim)); }
+.nl-gate.is-locked .nl-gate-arch { background: var(--secondary); color: var(--foreground-secondary); box-shadow: inset 0 0 0 5px var(--border), inset 0 0 0 6px var(--nl-jade); }
+.nl-gate.is-locked .nl-gate-roof, .nl-gate.is-locked .nl-gate-step { background: var(--border); box-shadow: 0 3px 0 var(--nl-night); }
+.nl-gate.is-active .nl-gate-building { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--festival-gold) 55%, transparent)); }
+.nl-gate.is-active .nl-gate-label { background: var(--festival-gold); color: var(--nl-ink); }
+.nl-gate.is-active .nl-gate-label small, .nl-gate.is-active .nl-gate-index { color: var(--nl-ink); }
+.nl-you-are-here { position: absolute; top: 22px; left: calc(100% - 6px); white-space: nowrap; background: var(--nl-cream); color: var(--nl-ink); padding: var(--vp-space-stack-xs) var(--vp-space-inline-sm); font-size: 7px; letter-spacing: .04em; border-radius: var(--vp-radius-surface-compact); box-shadow: 0 3px 6px var(--festival-stage-scrim); animation: nl-float 2.8s ease-in-out infinite; }
+.nl-you-are-here::after { content: ''; position: absolute; width: 7px; height: 7px; left: -3px; top: 9px; background: inherit; transform: rotate(45deg); }
+.nl-map-caption { position: absolute; bottom: calc(-1 * var(--vp-space-detail-gap)); right: 5px; font-size: 7px; letter-spacing: .09em; color: var(--foreground-brand); }
+.nl-mission { padding-top: var(--vp-space-stack-md); position: relative; z-index: 6; }
+.nl-mission-card { padding: var(--vp-space-card-padding-compact) var(--vp-space-card-padding-compact); display: flex; align-items: center; gap: var(--vp-space-inline-lg); background: color-mix(in srgb, var(--secondary) 92%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nl-jade) 30%, transparent), 0 6px 16px var(--festival-stage-scrim); backdrop-filter: blur(12px); }
+.nl-mission-icon { width: 43px; height: 46px; display: grid; place-items: center; border-radius: var(--vp-radius-list-group); background: var(--nl-jade); color: var(--nl-ink); box-shadow: inset 0 1px 0 var(--success-subtle), 0 3px 0 var(--background); flex-shrink: 0; }
+.nl-mission .pl-eyebrow { font-size: 7px; letter-spacing: .05em; color: var(--foreground-secondary); }
+.nl-mission h2 { font-size: 15px; font-weight: 650; line-height: 1.6; color: var(--foreground); }
+.nl-mission p { font-size: 9px; line-height: 1.6; color: var(--foreground-secondary); }
+.nl-collection { padding-top: var(--vp-space-section-gap); padding-bottom: var(--vp-space-stack-md); }
+.nl-collection .pl-section-heading { padding-bottom: var(--vp-space-stack-md); }
+.nl-collection .pl-section-heading h2 { font-size: 12px; }
+.nl-collection .pl-section-heading h2 > svg { color: var(--foreground-brand); }
+.nl-treasures { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--vp-space-inline-md); }
+.nl-treasure { height: 48px; background: var(--secondary); position: relative; display: grid; place-items: center; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nl-jade) 20%, transparent); }
+.nl-treasure .pl-food { height: 40px; width: 44px; opacity: .28; filter: grayscale(1); }
+.nl-treasure > svg { position: absolute; bottom: 6px; right: 6px; color: var(--foreground-secondary); }
+.nl-treasure.is-filled .pl-food { opacity: 1; filter: none; }
+.nl-treasure.is-filled > svg { color: var(--festival-gold); }
+[data-tet-visual="night"] .pl-fixed { padding-top: var(--vp-space-detail-stack); background: var(--background); }
+[data-tet-visual="night"] .pl-primary > span:first-child { background: linear-gradient(var(--warning-subtle), var(--brand)); box-shadow: 0 4px 0 var(--nl-gold-shade), inset 0 2px 0 var(--nl-cream); }
+[data-tet-visual="night"] .pl-primary > span:last-child { color: var(--brand-foreground); font-weight: 750; }
+[data-tet-visual="night"] .pl-primary:disabled > span:first-child { background: var(--disabled-bg); box-shadow: none; }
+[data-tet-visual="night"] .pl-primary:disabled > span:last-child { color: var(--disabled-fg); }
+[data-tet-visual="night"] .pl-fixed > p.pl-footnote { font-size: 8px; margin-top: var(--vp-space-item-gap-compact); color: var(--foreground-secondary); }
+[data-tet-visual="night"] .pl-bottom-meta button { color: var(--foreground); }
+[data-tet-visual="night"] .pl-bottom-meta svg { color: var(--festival-gold); }
+[data-tet-visual="night"] .pl-side-note > p { color: var(--foreground); }
+[data-tet-visual="night"] .pl-side-note > p em { color: var(--foreground-brand); }
+[data-tet-visual="night"] .pl-food { background-image: url('/vinclub/tet-2027/festival/food.webp'); }
+/* The same playable puzzle, now a glowing confectionery tray. */
+[data-tet-visual="night"] .pl-app[data-phase="play"] { background: radial-gradient(ellipse at 50% 42%, var(--secondary), var(--background) 80%); }
+[data-tet-visual="night"] .pl-app[data-phase="play"] .pl-main::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--background), color-mix(in srgb, var(--background) 88%, transparent)), url('/vinclub/tet-2027/night/tet-town.webp') center / cover; z-index: -1; }
+[data-tet-visual="night"] .pl-play-heading { padding-top: var(--vp-space-section-gap); }
+[data-tet-visual="night"] .pl-play-heading h1 { font-size: 26px; color: var(--foreground); font-weight: 650; margin-bottom: var(--vp-space-stack-lg); }
+[data-tet-visual="night"] .pl-play-heading .pl-eyebrow { color: var(--foreground-brand); }
+[data-tet-visual="night"] .pl-objective { background: var(--background-muted); box-shadow: inset 0 1px 0 var(--border), 0 3px 0 var(--nl-night); }
+[data-tet-visual="night"] .pl-moves { background: var(--festival-gold); color: var(--nl-ink); box-shadow: 0 3px 0 var(--nl-gold-shade); }
+[data-tet-visual="night"] .pl-moves[data-low="true"] { background: var(--nl-coral); }
+[data-tet-visual="night"] .pl-board-label { color: var(--foreground-brand); margin-top: var(--vp-space-item-content-gap); margin-bottom: var(--vp-space-stack-md); }
+[data-tet-visual="night"] .pl-board { background: var(--nl-night); padding: var(--vp-space-surface-block-inset); gap: var(--vp-space-inline-sm); max-width: 324px; box-shadow: inset 0 2px 0 var(--border), 0 7px 0 var(--festival-shade), 0 12px 22px var(--festival-stage-scrim); }
+[data-tet-visual="night"] .pl-tile { padding: var(--vp-space-detail-gap); }
+[data-tet-visual="night"] .pl-tile[data-kind="0"] { --pl-tile-surface: var(--nl-tile-a); }
+[data-tet-visual="night"] .pl-tile[data-kind="1"] { --pl-tile-surface: var(--nl-tile-b); }
+[data-tet-visual="night"] .pl-tile[data-kind="2"] { --pl-tile-surface: var(--nl-tile-c); }
+[data-tet-visual="night"] .pl-tile[data-kind="3"] { --pl-tile-surface: var(--nl-tile-d); }
+[data-tet-visual="night"] .pl-tile[data-kind="4"] { --pl-tile-surface: var(--nl-tile-e); }
+[data-tet-visual="night"] .pl-tile > span:first-child { background: linear-gradient(color-mix(in srgb, var(--pl-tile-surface) 65%, var(--nl-cream)), var(--pl-tile-surface)); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--nl-cream) 85%, transparent), 0 3px 0 color-mix(in srgb, var(--pl-tile-surface) 60%, var(--nl-ink)); }
+[data-tet-visual="night"] .pl-tile .pl-food { filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--nl-ink) 20%, transparent)); }
+[data-tet-visual="night"] .pl-tile.is-hint > span:first-child { outline: 3px solid var(--festival-gold); outline-offset: 1px; }
+[data-tet-visual="night"] .pl-board-caption { padding-top: var(--vp-space-stack-lg); }
+[data-tet-visual="night"] .pl-round-progress { padding-top: var(--vp-space-stack-lg); padding-bottom: var(--vp-space-stack-md); }
+[data-tet-visual="night"] .pl-result h1 { color: var(--foreground-brand); }
+[data-tet-visual="night"] .pl-result-rays { background: repeating-conic-gradient(from 0deg, var(--festival-gold) 0 12deg, transparent 12deg 24deg); opacity: .3; }
+[data-tet-visual="night"] .g3-primary > span:first-child { background: var(--brand); }
+[data-tet-visual="night"] .g3-primary > span:last-child { color: var(--brand-foreground); }
+.nl-gate-1 .nl-you-are-here, .nl-gate-3 .nl-you-are-here { left: auto; right: calc(100% - 6px); }
+.nl-gate-1 .nl-you-are-here::after, .nl-gate-3 .nl-you-are-here::after { left: auto; right: -3px; }
+@keyframes nl-float { 50% { translate: 0 -3px; } }
+@media (max-width: 1250px) { [data-tet-visual="night"] .pl-editorial h2 { font-size: 40px; } }
+@media (max-height: 820px) {
+  .nl-map { height: 220px; }
+  [data-tet-visual="night"] .pl-play-heading h1 { font-size: 24px; margin-bottom: var(--vp-space-stack-md); }
+  [data-tet-visual="night"] .pl-board { max-width: 294px; }
+}
+@media (prefers-reduced-motion: reduce) { .nl-you-are-here { animation: none; } }

@@ -1,0 +1,239 @@
+/* Family quality corrections. Native screen geometry, artwork and balances stay intact. */
+:root .fam-screen,
+:root .fam-modal-screen {
+  --fam-quality-grey-secondary: var(--vp-palette-reference-family-quality-grey-secondary);
+  --fam-quality-grey-secondary-dark: var(--vp-palette-reference-family-quality-grey-secondary-dark);
+  --fam-quality-warning-text: var(--vp-palette-reference-family-quality-warning-text);
+  --fam-quality-warning-text-dark: var(--vp-palette-reference-family-quality-warning-text-dark);
+  --fam-quality-blue-action: var(--vp-palette-reference-family-quality-blue-action);
+  --fam-quality-blue-link: var(--vp-palette-reference-family-quality-blue-link);
+  --fam-quality-blue-link-dark: var(--vp-palette-reference-family-quality-blue-link-dark);
+  --fam-quality-red-action: var(--vp-palette-reference-family-quality-red-action);
+  --fam-quality-green-text: var(--vp-palette-reference-family-quality-green-text);
+  --fam-quality-green-text-dark: var(--vp-palette-reference-family-quality-green-text-dark);
+  --fam-muted: var(--fam-quality-grey-secondary);
+  --fam-label-secondary: var(--fam-muted);
+  --fam-label-warning: var(--fam-quality-warning-text);
+  --fam-action-fill: var(--fam-quality-blue-action);
+  --fam-action-danger-fill: var(--fam-quality-red-action);
+  --fam-link-text: var(--fam-quality-blue-link);
+  --fam-positive-text: var(--fam-quality-green-text);
+  --fam-negative-text: var(--fam-quality-red-action);
+}
+
+:root [data-ui-mode="dark"] .fam-screen,
+:root [data-ui-mode="dark"] .fam-modal-screen {
+  --fam-muted: var(--fam-quality-grey-secondary-dark);
+  --fam-label-warning: var(--fam-quality-warning-text-dark);
+  --fam-link-text: var(--fam-quality-blue-link-dark);
+  --fam-positive-text: var(--fam-quality-green-text-dark);
+  --fam-negative-text: var(--fam-color-dark-danger);
+}
+
+/* Repeated labels and prices use the same optical baseline. */
+:root .fam-screen .fam-row-title,
+:root .fam-screen .fam-token-copy > b,
+:root .fam-screen .fam-price,
+:root .fam-screen .fam-detail,
+:root .fam-screen .fam-group b,
+:root .fam-modal-screen .fam-confirm-wallet b,
+:root .fam-screen .fam-passkey-benefits b {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+  color: var(--fam-fg);
+}
+
+:root .fam-screen .fam-token-copy,
+:root .fam-screen .fam-row-copy,
+:root .fam-screen .fam-group > span,
+:root .fam-modal-screen .fam-confirm-wallet > span,
+:root .fam-screen .fam-passkey-benefits > div > span {
+  min-width: 0;
+}
+
+:root .fam-screen .fam-price,
+:root .fam-screen .fam-detail {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+:root .fam-screen .fam-token-copy small,
+:root .fam-screen .fam-price small,
+:root .fam-screen .fam-row-copy small,
+:root .fam-screen .fam-group small,
+:root .fam-modal-screen .fam-confirm-wallet small,
+:root .fam-screen .fam-form > small,
+:root .fam-screen .fam-passkey-note,
+:root .fam-screen .fam-passkey-benefits p,
+:root .fam-screen .fam-welcome-bottom small,
+:root .fam-modal-screen .fam-logout-sheet > small,
+:root .fam-screen .fam-empty-search p,
+:root .fam-screen .fam-form .fam-resend,
+:root .fam-screen .fam-password-strength {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+  color: var(--fam-label-secondary);
+}
+
+:root .fam-screen .fam-token-copy small,
+:root .fam-screen .fam-price small,
+:root .fam-screen .fam-group small,
+:root .fam-modal-screen .fam-confirm-wallet small,
+:root .fam-screen .fam-passkey-benefits p {
+  margin-top: var(--vp-space-stack-xs);
+}
+
+:root .fam-screen .fam-row-copy small {
+  margin-top: var(--vp-space-stack-sm);
+}
+
+:root .fam-screen .fam-account-rows .fam-row-copy strong {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+}
+
+/* Navigation titles stay centered in the original navigation bar. */
+:root .fam-screen .fam-nav > b,
+:root .fam-screen .fam-wallet-nav > b {
+  font-size: var(--uit-type-nav-size);
+  line-height: var(--uit-type-nav-leading);
+  font-weight: var(--uit-type-nav-weight);
+  color: var(--fam-fg);
+}
+
+:root .fam-screen .fam-keep h1,
+:root .fam-screen .fam-form h1,
+:root .fam-modal-screen .fam-logout-sheet h2 {
+  font-size: var(--uit-type-section-size);
+  line-height: var(--uit-type-section-leading);
+  font-weight: var(--uit-type-section-weight);
+  color: var(--fam-fg);
+}
+
+/* Uppercase group captions remain captions, rather than new large headings. */
+:root .fam-screen .fam-section-label {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-section-weight);
+  color: var(--fam-label-secondary);
+}
+
+:root .fam-screen .fam-row,
+:root .fam-screen .fam-token-row {
+  gap: var(--vp-space-inline-lg);
+}
+
+:root .fam-screen .fam-row-icon {
+  flex-shrink: 0;
+  color: var(--fam-fg);
+}
+
+:root .fam-screen .fam-row-icon > svg,
+:root .fam-screen .fam-passkey-benefits > div > svg {
+  width: var(--uit-space-24);
+  height: var(--uit-space-24);
+  flex-shrink: 0;
+  color: var(--fam-fg);
+}
+
+:root .fam-screen .fam-row-title {
+  gap: var(--vp-space-inline-xs);
+}
+
+:root .fam-screen .fam-empty-search p {
+  opacity: 1;
+}
+
+:root .fam-screen .fam-row-title em {
+  color: var(--fam-label-warning);
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+}
+
+/* Action colors are independent from the brighter decorative Family palette. */
+
+:root .fam-screen .fam-resend button {
+  color: var(--fam-link-text);
+}
+
+:root .fam-screen .fam-price small.fam-up,
+:root .fam-screen .fam-password-strength.strong {
+  color: var(--fam-positive-text);
+}
+
+:root .fam-screen .fam-password-strength.weak {
+  color: var(--fam-negative-text);
+}
+
+:root .fam-screen .fam-nav .fam-icon-button > svg,
+:root .fam-screen .fam-wallet-nav .fam-icon-button > svg {
+  width: var(--uit-space-24);
+  height: var(--uit-space-24);
+  flex-shrink: 0;
+}
+
+/* Enlarge only the password eye's hit box; its glyph remains at the same coordinates. */
+:root .fam-screen .fam-password {
+  position: relative;
+}
+
+:root .fam-screen .fam-password button {
+  position: absolute;
+  right: calc(var(--uit-space-4) * -1);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--uit-space-24);
+  height: var(--uit-space-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+:root .fam-screen .fam-password input {
+  padding-right: var(--vp-space-section-gap);
+}
+
+/* Preserve native geometry while keeping text and keyboard focus inside their columns. */
+:root .fam-screen .fam-token-copy > small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+:root .fam-screen .fam-price { text-align:right; }
+:root .fam-screen .fam-price small.fam-down { color:var(--fam-negative-text); }
+:root .fam-screen .fam-content:focus-visible { outline:2px solid var(--fam-link-text); outline-offset:-2px; }
+:root .fam-screen button:focus-visible, :root .fam-screen input:focus-visible { outline:2px solid var(--fam-link-text); outline-offset:2px; }
+:root .fam-screen .fam-otp { position:relative; }
+:root .fam-screen .fam-otp .fam-otp-input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:text; }
+:root .fam-screen .fam-otp:focus-within { outline:2px solid var(--fam-link-text); outline-offset:4px; border-radius:var(--vp-radius-list-group); }
+:root .fam-screen .fam-otp:has(input:not(:placeholder-shown)) > span { font-variant-numeric:tabular-nums; }
+:root .fam-modal-screen .fam-logout-sheet:focus { outline:none; }
+:root .fam-modal-screen .fam-logout-sheet button:focus-visible { outline:2px solid var(--fam-link-text); outline-offset:2px; }
+
+:root .fam-component-samples { display:grid; gap:var(--vp-space-section-gap); }
+:root .fam-component-samples section { display:grid; gap:var(--vp-space-inline-lg); }
+:root .fam-component-samples h3 { margin:0; font-size:var(--uit-type-nav-size); line-height:var(--uit-type-nav-leading); font-weight:var(--uit-type-nav-weight); }
+
+/* Selected check uses the existing native ink on the unchanged product accent. */
+:root .fam-screen .fam-group > i.selected { color:var(--fam-color-ink); }
+
+/* Shared four-pixel typography roles; artwork and device glyphs remain optical exceptions. */
+:root .fam-screen { font-size:var(--uit-type-body-size); line-height:var(--uit-type-body-leading); }
+:root .fam-screen .fam-status,
+:root .fam-screen .fam-nav { font-size:var(--uit-type-nav-size); line-height:var(--uit-type-nav-leading); }
+:root .fam-screen .fam-wallet-switch button,
+:root .fam-screen .fam-search input,
+:root .fam-screen .fam-search button,
+:root .fam-screen .fam-google > span,
+:root .fam-screen .fam-form input { font-size:var(--uit-type-body-size); line-height:var(--uit-type-body-leading); }
+:root .fam-screen .fam-keep > p,
+:root .fam-screen .fam-form > p,
+:root .fam-screen .fam-welcome-copy > p,
+:root .fam-modal-screen .fam-logout-sheet > p { font-size:var(--uit-type-body-size); line-height:var(--uit-type-body-leading); }
+:root .fam-screen .fam-chips button,
+:root .fam-screen .fam-form-action > p { font-size:var(--uit-type-list-secondary-size); line-height:var(--uit-type-list-secondary-leading); }
+:root .fam-screen .fam-keyboard span { font-size:var(--uit-type-size-20); line-height:var(--uit-type-leading-24); }
+:root .fam-screen .fam-key-bottom span { font-size:var(--uit-type-size-28); line-height:var(--uit-space-grid-32); }
+:root .fam-screen .fam-number-keyboard button { font-size:var(--uit-type-size-24); line-height:var(--uit-type-section-leading); }
+:root .fam-screen .fam-number-keyboard small { line-height:var(--uit-space-grid-8); }
+:root .fam-screen .fam-welcome-copy h1 { line-height:var(--uit-type-leading-40); }

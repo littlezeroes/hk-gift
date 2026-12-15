@@ -1,0 +1,118 @@
+/* GENERATED — do not edit */
+{
+  "id": "divider",
+  "name": "Divider",
+  "tier": "base",
+  "purpose": "Separate adjacent content groups with an optional label.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "divider.khi-dung-4b3322",
+        "rule": "Giữa các dòng chi tiết và dòng tổng tiền dùng đường kẻ nét đứt.",
+        "related": [
+          "item-list"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "divider.khi-dung-8d7faa",
+        "rule": "Các nhóm nội dung lớn, khác nhau trên một màn ngăn bằng đường kẻ dày kéo hết bề ngang.",
+        "related": [
+          "item-list",
+          "section"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "divider.khi-dung-606270",
+        "rule": "Trong menu, các nhóm thao tác liên quan tách nhau bằng đường kẻ hoặc khoảng trống.",
+        "related": [
+          "dropdown-menu"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "related-to",
+        "to": "dropdown-menu",
+        "rule": "divider.khi-dung-606270"
+      },
+      {
+        "relation": "related-to",
+        "to": "item-list",
+        "rule": "divider.khi-dung-4b3322"
+      },
+      {
+        "relation": "related-to",
+        "to": "item-list",
+        "rule": "divider.khi-dung-8d7faa"
+      },
+      {
+        "relation": "related-to",
+        "to": "section",
+        "rule": "divider.khi-dung-8d7faa"
+      }
+    ],
+    "in": [
+      {
+        "relation": "use-instead",
+        "from": "card",
+        "rule": "card.thay-bang-b1d7f8"
+      },
+      {
+        "relation": "composition",
+        "from": "dropdown-menu",
+        "rule": "dropdown-menu.ghep-3eddfb"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-secondary",
+    "color-border-primary",
+    "color-component-control-background",
+    "color-component-control-foreground-secondary",
+    "size-divider-block",
+    "size-divider-stroke",
+    "space-divider-inset",
+    "space-divider-label",
+    "space-inline-xs",
+    "space-stack-sm",
+    "type-body-xs",
+    "type-divider-label"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "table",
+  "name": "Table",
+  "tier": "composite",
+  "purpose": "Compose the existing data table primitives.",
+  "anatomy": [
+    {
+      "slot": "container",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "header",
+      "required": false
+    },
+    {
+      "slot": "body",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    },
+    {
+      "slot": "row",
+      "required": false
+    },
+    {
+      "slot": "head",
+      "required": false
+    },
+    {
+      "slot": "cell",
+      "required": false
+    },
+    {
+      "slot": "caption",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    }
+  },
+  "states": ["default", "selected", "expanded", "hover", "checkbox-cell"],
+  "tokens": {
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-component-surface-muted": "color-component-surface-muted",
+    "color-foreground-primary": "color-foreground-primary",
+    "motion-control-duration": "motion-control-duration",
+    "motion-control-easing": "motion-control-easing",
+    "size-surface-focus-stroke": "size-surface-focus-stroke",
+    "size-surface-medium-control": "size-surface-medium-control",
+    "space-inline-xs": "space-inline-xs",
+    "space-screen-inset": "space-screen-inset",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-sm": "space-stack-sm",
+    "type-control-label-weight": "type-control-label-weight",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline xs within table",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "screen inset within table",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "stack lg within table",
+      "level": 1,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "stack sm within table",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "componentRules": [
+    {
+      "code": "table.noi-dung-350a5f",
+      "rule": "Bảng chỉ chứa dữ liệu phục vụ mục đích của nó; càng ít càng tốt.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/tables/data-table.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/table/"
+        }
+      ]
+    }
+  ],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep semantic table elements, row state styling and existing checkbox alignment.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

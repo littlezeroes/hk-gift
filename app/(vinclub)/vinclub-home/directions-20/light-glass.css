@@ -1,0 +1,95 @@
+/* Bright home sheets and pearl shader backgrounds. */
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .s20-premium-background>.s20-shader{--s1:var(--color-grey-00);--s2:var(--color-grey-100);--s3:var(--color-orange-50);--s4:var(--color-grey-50)}
+html[data-v10="V12"] .home-copy .d20-phone .s20-premium-background>.s20-shader{--s2:var(--color-blue-50);--s3:var(--color-grey-100)}
+html[data-v10="V13"] .home-copy .d20-phone .s20-premium-background>.s20-shader{--s2:var(--color-orange-50);--s3:var(--color-orange-100)}
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .d20-fixed-header{--d-header-fg:var(--color-grey-950)}
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone :is(.s20-greeting,.s20-carousel-pagination){color:var(--color-grey-950);--foreground:var(--color-grey-950);--foreground-secondary:var(--color-grey-600)}
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .s20-content-sheet{--background:var(--color-grey-00);--foreground:var(--color-grey-950);--foreground-secondary:var(--color-grey-600);--secondary:var(--color-grey-100);background:var(--background);color:var(--foreground)}
+.d20-phone:is([data-option="17"],[data-option="19"]) .d20-dialog{--background:var(--color-grey-00);--foreground:var(--color-grey-950);--foreground-secondary:var(--color-grey-600);--secondary:var(--color-grey-100);background:var(--background);color:var(--foreground)}
+.vk-page .ss-root.ss-light{--ss-detail-paper:color-mix(in srgb,var(--color-grey-00) 96%,transparent)}
+/* Real refraction from rdev/liquid-glass-react; original search handles all interaction. */
+.ss-liquid-surface{position:absolute;inset:0;pointer-events:none;z-index:0}
+.ss-liquid-search>.glass{width:100%;height:100%;box-shadow:none!important;border-radius:var(--radius-28)!important}
+.vk-page .ss-root.ss-light[data-state="idle"] .ss-shell:has(.ss-liquid-surface){background:color-mix(in srgb,var(--color-grey-00) 12%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:var(--radius-28);corner-shape:round;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 80%,transparent),0 6px 24px color-mix(in srgb,var(--color-grey-1000) 7%,transparent)}
+.ss-shell:has(.ss-liquid-surface) .ss-pill{position:relative;z-index:1}
+/* Light refraction needs dark credential text, independent of the previous dark study. */
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .s20-club:not(.s20-utility-deck) .s20-original-data{color:var(--color-grey-950)}
+
+/* V11 uses the VinClub gold ground requested for this option. */
+html[data-v10="V11"] .home-copy .d20-phone .s20-premium-background>.s20-shader{--s1:var(--vinpay-champagne);--s2:var(--color-orange-200);--s3:var(--color-yellow-100);--s4:var(--vinpay-champagne)}
+html[data-v10="V11"] .ss-liquid-search>.glass{border-radius:1000px!important;corner-shape:round}
+
+/* Bound the scrolling viewport below the fixed 110px header. */
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .d20-scroll{position:absolute;inset:110px 0 0;height:auto;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+
+
+/* V11: one optical layer per surface; geometry matches its containing card. */
+html[data-v10="V11"] .home-copy .d20-phone .s20-club{border-radius:var(--radius-28);corner-shape:superellipse(1.6);background:transparent;box-shadow:none;overflow:hidden;isolation:isolate}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club:not(.s20-utility-deck){background:transparent;box-shadow:none}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club::after,html[data-v10="V11"] .home-copy .d20-phone .s20-club:not(.s20-utility-deck)::before{display:none}
+.s20-real-card-glass{position:absolute!important;inset:0;z-index:-1;pointer-events:none;border-radius:var(--radius-28);background:color-mix(in srgb,var(--color-grey-00) 30%,transparent)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean{background:transparent;box-shadow:none;padding:20px 12px!important;gap:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-carousel-portrait .s20-carousel-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:4px 0;overflow:visible;width:100%}
+html[data-v10="V11"] .home-copy .d20-phone .s20-carousel-portrait .s20-carousel-card{width:auto;min-width:0;max-width:none;flex:initial}
+html[data-v10="V11"] .home-copy .d20-phone .s20-carousel-portrait .s20-carousel-card>.s20-club{width:100%;height:264px;margin:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-carousel-dots{display:none}
+html[data-v10="V11"] .home-copy .d20-phone .s20-carousel{margin:0;padding:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-scene{gap:16px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-greeting{padding:8px 0 0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club-portrait .s20-original-logo{left:12px;top:20px;width:56px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club-portrait .s20-chip{right:12px;top:20px;width:28px;height:22px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club-portrait .s20-original-data{left:12px;right:12px;bottom:20px;font-size:10px;line-height:18px;letter-spacing:.025em;gap:4px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-utility-deck-header{height:24px;flex:none}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-utility-deck-header strong{font-size:14px;line-height:24px;font-weight:600}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-utility-balances{margin-top:28px;gap:24px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-balance-entry{min-height:48px;width:100%;min-width:0;gap:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-balance-entry>span{min-width:0;display:flex;flex-direction:column;gap:4px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-balance-entry small{font-size:12px;line-height:16px;color:var(--color-grey-700)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-balance-entry strong{font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.5px;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-clean .s20-balance-entry strong>span{font-size:10px;line-height:16px;color:var(--color-grey-700);letter-spacing:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-content-sheet{margin-top:4px;padding:24px 22px 120px;gap:24px}
+/* Both banners share one image size and one inset glass information panel. */
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-28);corner-shape:superellipse(1.6);background:var(--color-grey-50)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster>.s20-tap{position:relative;height:332px;width:100%;padding:0;display:block;overflow:hidden;border-radius:inherit}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-image{height:332px;width:100%;border-radius:inherit}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-image>span:not(.s20-save){left:12px;right:12px;top:20px;bottom:auto;gap:8px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-image strong{font-size:24px;line-height:28px;font-weight:500;letter-spacing:-.5px;max-width:250px;margin:0}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer-glass{position:absolute;left:12px;right:12px;bottom:12px;height:80px;min-height:80px;padding:12px;gap:8px;display:flex;align-items:center;isolation:isolate;overflow:visible;background:transparent;border-radius:var(--radius-28);color:var(--color-grey-950)}
+.s20-banner-glass{position:absolute!important;inset:0;z-index:-1;pointer-events:none;border-radius:var(--radius-28);background:color-mix(in srgb,var(--color-grey-00) 48%,transparent)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer>img{flex:none;width:32px;height:32px;padding:4px;border-radius:var(--radius-8)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer>span:nth-of-type(1){flex:1;min-width:0;gap:2px}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer strong{font-size:13px;line-height:20px;white-space:nowrap}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer small{font-size:10px;line-height:16px;color:var(--color-grey-700);white-space:nowrap}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-footer-glass .s20-price{flex:none;padding:8px;font-size:10px;line-height:16px;border-radius:1000px;background:color-mix(in srgb,var(--color-grey-00) 45%,transparent);color:var(--color-grey-950);white-space:nowrap}
+html[data-v10="V11"] .home-copy .d20-phone .s20-poster-rail{gap:12px;padding-bottom:8px}
+
+/* V11: black shader ground. */
+html[data-v10="V11"] .home-copy .d20-phone .s20-premium-background>.s20-shader{--s1:var(--color-grey-1000);--s2:var(--color-grey-850);--s3:var(--color-grey-700);--s4:var(--color-grey-950)}
+html[data-v10="V11"] .home-copy .d20-phone .d20-fixed-header{--d-header-fg:var(--color-grey-00);color:var(--color-grey-00)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-greeting{color:var(--color-grey-00)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club{--v10-ink:var(--color-grey-00);--v10-sub:var(--color-grey-300);--s20-card-ink:var(--color-grey-00);color:var(--color-grey-00);background:color-mix(in srgb,var(--color-grey-00) 9%,transparent)!important;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-00) 32%,transparent)!important}
+html[data-v10="V11"] .home-copy .d20-phone .s20-real-card-glass{width:100%;height:100%;z-index:0;background:color-mix(in srgb,var(--color-grey-00) 8%,transparent)}
+html[data-v10="V11"] .home-copy .d20-phone .s20-utility-deck-header,html[data-v10="V11"] .home-copy .d20-phone .s20-utility-balances{position:relative;z-index:1}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club :is(.s20-original-data,.s20-utility-deck-header strong,.s20-balance-entry strong){color:var(--color-grey-00)!important}
+html[data-v10="V11"] .home-copy .d20-phone .s20-club :is(.s20-balance-entry small,.s20-balance-entry strong>span){color:var(--color-grey-300)!important}
+html[data-v10="V11"] .home-copy .d20-phone .s20-balance-entry{background:transparent!important;box-shadow:none}
+html[data-v10="V11"] .home-copy .d20-phone .s20-banner-glass{background:color-mix(in srgb,var(--color-grey-00) 24%,transparent)}
+
+/* Restore the original source membership card. */
+html[data-v10="V11"] .home-copy .d20-phone .s20-source-card .s20-real-card-glass{display:none}
+html[data-v10="V11"] .home-copy .d20-phone .s20-source-card .s20-card-source{display:block;opacity:1;mix-blend-mode:normal;z-index:0;background-image:var(--v10-source);background-size:131.62% 128%;background-position:center}
+html[data-v10="V11"] .home-copy .d20-phone .s20-source-card{--v10-ink:var(--color-grey-950);--s20-card-ink:var(--color-grey-950);background:var(--vinpay-champagne)!important;box-shadow:none!important}
+html[data-v10="V11"] .home-copy .d20-phone .s20-source-card .s20-original-data{color:var(--color-grey-950)!important}
+
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-card-source{display:block!important;background-image:url('/vinclub-visual-10/source-card/gold.png')!important;background-size:131.62% 128%!important;opacity:1!important;z-index:0!important}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-original-data{color:var(--color-grey-950)!important}
+
+/* Original Gold card artwork: Vietnamese lacquer, torn gold leaf and pearl inlay. */
+.s20-created-tier{display:none}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-card-source{display:block!important;background-image:url('/vinclub-visual-10/assets/gold-lacquer-river-v1.webp')!important;background-size:100% 100%!important;background-position:center;opacity:1!important;z-index:0!important}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card{background:var(--color-grey-50)!important;box-shadow:none!important}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-original-logo{left:12px;top:16px;width:56px;height:35px}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-chip{display:none}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-original-data{left:12px;right:12px;bottom:16px;gap:3px;color:var(--color-grey-950)!important;letter-spacing:.02em;font-size:10px;line-height:16px}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-created-tier{display:block;font-size:20px;line-height:24px;font-weight:500;letter-spacing:.04em;margin-bottom:4px}
+html[data-v10="V11"] #vinclub-home .home-copy .s20-source-card .s20-original-data>span:last-child{display:none}

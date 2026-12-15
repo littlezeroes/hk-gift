@@ -1,0 +1,32 @@
+/* Danh sách sự kiện · redesign 2026-11-12 (cùng hệ Hub: trang sáng, lề 22, thẻ bo 14, thẻ Today). Token-only; prefix xl-. */
+.xh.xh-light.xl { padding-bottom: 0; }
+
+/* Chip lọc dính khi cuộn (một giá trị, AC 01). */
+.xl-chips { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 8px 22px 12px; scroll-padding-inline: 22px; scrollbar-width: none; background: var(--background); }
+.xl-chips::-webkit-scrollbar { display: none; }
+.xl-chips > * { flex: none; }
+
+.xl-block { padding: 0 22px; }
+.xl-block + .xl-block { margin-top: 0; }
+.xl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 24px 0 12px; }
+.xl-head h2 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--foreground); }
+.xl-count { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xl-list { display: flex; flex-direction: column; gap: 12px; }
+.xl-note { margin: 0; padding: 16px 0 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xl .feedback-state, .xl [data-slot="feedback-state"] { padding-inline: 0; }
+
+/* ── Thẻ Today (bản local của thẻ Sự kiện Hub · nên gom vào ui.tsx) ── */
+.xl-today { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border-radius: 14px; corner-shape: round; background: var(--vinclub-key-black); text-align: left; white-space: normal; }
+.xl-today.xl-today-hero { aspect-ratio: 4 / 5; }
+.xl-today > span[aria-hidden="true"] { display: none; }
+.xl-today > span:last-child { display: block; width: 100%; height: 100%; }
+.xl-today * { white-space: normal; }
+.xl-today .xl-today-image { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.xl-today-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 30%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / .2) 66%, rgb(0 0 0 / .72) 100%); }
+.xl-today-top { position: absolute; z-index: 2; top: 14px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.xl-today-top small { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgb(255 255 255 / .72); }
+.xl-today-top strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--foreground); }
+.xl-today-bottom { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.xl-today-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.xl-today-bottom em { font-style: normal; font-size: 13px; line-height: 18px; color: rgb(255 255 255 / .8); }

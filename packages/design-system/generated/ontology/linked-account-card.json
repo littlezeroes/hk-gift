@@ -1,0 +1,74 @@
+/* GENERATED — do not edit */
+{
+  "id": "linked-account-card",
+  "name": "BankLinkScope",
+  "tier": "composite",
+  "purpose": "Render the existing issuer shader account card and bank-link scope.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-contextual-overlay-btn",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-background-surface-sub-primary",
+    "color-border-primary",
+    "color-border-secondary",
+    "color-component-bank-card-accent-bidv",
+    "color-component-bank-card-accent-lpbank",
+    "color-component-bank-card-accent-mb",
+    "color-component-bank-card-accent-techcombank",
+    "color-component-bank-card-accent-vietcombank",
+    "color-component-bank-card-accent-vietinbank",
+    "color-component-product-account-fallback-accent",
+    "color-component-product-account-vinpay-accent",
+    "color-foreground-info",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "radius-field",
+    "size-product-account-card",
+    "size-product-bank-icon",
+    "size-product-bank-logo",
+    "size-product-change-toast-clearance",
+    "size-product-focus-stroke",
+    "size-product-menu-icon",
+    "size-product-small-inset",
+    "size-product-stroke",
+    "size-product-toast-clearance",
+    "space-inline-xs",
+    "space-product-account-identity-offset",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "type-body-xs",
+    "type-title-l",
+    "type-title-m",
+    "type-title-s",
+    "type-title-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

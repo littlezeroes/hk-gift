@@ -1,0 +1,551 @@
+{
+  "_doc": "Sổ quyết định của chủ dự án cho màn thanh toán. Thứ tự ưu tiên: quyết định ở đây > PRD > Figma. Mỗi lần chủ dự án sửa: thêm 1 dòng (id mới, không xoá dòng cũ — quyết định bị thay thì ghi supersedes). scope: payment = mọi flow thanh toán; <flow> = qr | transfer | deposit | history | insurance; screen:<case id>. gate: luật tự động đang chặn (để trống = kiểm bằng mắt).",
+  "decisions": [
+    {
+      "id": "D001",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "amount",
+      "decision": "Một màn số tiền dùng chung (MoneyScreen) cho Nạp, Rút, Chuyển tiền, mọi loại QR, merchant, LAK. Không tách màn theo luồng.",
+      "quote": "các UI màn hình chung nạp rút chuyển, QR",
+      "gate": ""
+    },
+    {
+      "id": "D002",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "amount",
+      "decision": "Hàng số tiền: nhãn trái, số phải. Nhãn \"Số tiền\" (Nạp: \"Số tiền nạp\", Rút: \"Số tiền rút\"). Không dùng \"Số tiền chuyển\" / \"Số tiền thanh toán\".",
+      "quote": "số tiền ko phải số tiền chuyển",
+      "gate": ""
+    },
+    {
+      "id": "D003",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "amount",
+      "decision": "Số tiền nhập 28px bold (typo-title-xl), bằng dòng Số tiền cố định trong tờ hoá đơn. Chữ \"đ\" nhỏ hơn số.",
+      "quote": "số tiền nhập nhỏ hơn 1 xíu… bằng số tiền ở màn kia; mấy chữ đ nhỏ thôi",
+      "gate": "token-typo"
+    },
+    {
+      "id": "D004",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "bill",
+      "decision": "Phí + Tổng nằm trong tờ hoá đơn (PayBill) ngay dưới số tiền, không nằm trên nút. Gạch đứt giữa phí và tổng, đáy răng cưa.",
+      "quote": "áp dụng cái bill được in ra nhưng ko có máy laser",
+      "gate": ""
+    },
+    {
+      "id": "D005",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "bill",
+      "decision": "Không tính phí realtime: ngừng gõ 0,9s → skeleton 0,6s → hiện Phí + Tổng. Chưa nhập / sai hạn mức: tờ hoá đơn ẩn nhưng giữ chỗ, nội dung bên dưới không giật.",
+      "quote": "phải nhập xong vài s mới load ra ko realtime; cố định vị trí nội dung chuyển khoản để ko giật",
+      "gate": ""
+    },
+    {
+      "id": "D006",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "bill",
+      "decision": "QR có sẵn số tiền: số tiền là dòng đậm trong tờ hoá đơn (không phải ô nhập). Sai hạn mức: Phí/Tổng \"—\", nền tờ hoá đơn Danger-subtle.",
+      "quote": "bên ko sửa dc nằm trong cái bill luôn; nếu lỗi thì background chuyển qua đỏ",
+      "gate": ""
+    },
+    {
+      "id": "D007",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "bill",
+      "decision": "Tổng thanh toán dùng token riêng Foreground/Amount-total (VinClub xanh dương đậm, GreenSM Cyan.80), không theo màu Info của brand. Dưới Tổng có \"ⓘ Xem chi tiết đơn hàng\" (merchant) / \"giao dịch\", chữ đen.",
+      "quote": "màu xanh đậm là 1 token riêng; xem chi tiết màu đen",
+      "gate": "token-color"
+    },
+    {
+      "id": "D008",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "bill",
+      "decision": "LAK: hai dòng riêng \"Tỷ giá\" và \"Số tiền quy đổi\", Tổng bằng VND. Sheet chi tiết ghi \"Tổng thanh toán\".",
+      "quote": "cái này ko gom dc chia 2 dòng; tổng thanh toán",
+      "gate": ""
+    },
+    {
+      "id": "D009",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "amount",
+      "decision": "Lỗi số tiền: số vẫn đen, dòng lỗi đỏ căn phải ngay dưới. Dưới tối thiểu khi đang gõ: gợi ý xám \"Tối thiểu …đ\", ngừng gõ 2s mới đỏ. Vượt tối đa / hạn mức / thiếu số dư: đỏ ngay.",
+      "quote": "thôi nên đen ko nên đỏ; hạn mức tối thiểu ko cần hiện nhỉ vì UX ko tốt; ok note trên UI",
+      "gate": ""
+    },
+    {
+      "id": "D010",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "note",
+      "decision": "Nội dung / ghi chú: chỉ nội dung mặc định + icon bút (NoteButton), không nhãn \"Nội dung\", cùng một dạng ở mọi màn.",
+      "quote": "chi cần nội dung defaul và nút edit",
+      "gate": ""
+    },
+    {
+      "id": "D011",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "source",
+      "decision": "Nguồn tiền luôn dùng SourceCards + SourcePicker (kể cả Mã thanh toán). Thẻ chưa chọn: logo + số cuối, không tên. Thẻ đang chọn: tên + số dư/số, viền + tick màu Inverse (đen) ở mọi brand.",
+      "quote": "dùng chung với nguồn thanh toán ở scan QR; back chưa select ko có tên bank; select box màu đen",
+      "gate": "brand"
+    },
+    {
+      "id": "D012",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "selection",
+      "decision": "Mọi ô chọn (Radio, Checkbox, SelectBox, thẻ nguồn, tab chế độ QR) dùng token Background/Contextual/Inverse + Foreground/Inverse, sửa ở component DLS để đổi một chỗ là đổi hết.",
+      "quote": "nhiều box check vẫn là xanh; các block component phải đồng bộ để đổi dc",
+      "gate": "brand"
+    },
+    {
+      "id": "D013",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "cta",
+      "decision": "Nút chính ghi đúng loại giao dịch (Thanh toán / Chuyển tiền / Nạp tiền / Tiếp tục), không icon khiên, không kèm số tiền. Một nút primary mỗi màn.",
+      "quote": "ko có check nhé ở nút chuyển tiền; ko bỏ tổng vào button",
+      "gate": ""
+    },
+    {
+      "id": "D014",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "header",
+      "decision": "Header thanh toán theo token Header/Payment/*: VinClub nền đen + shader vàng + chữ trắng; GreenSM gradient mint phẳng, không shader, chữ + icon + logo đen.",
+      "quote": "header GSM… màu này nhưng logo VINPAY; đơn giản hơn đừng dùng shader; nền sáng thì các thứ phải đen",
+      "gate": "brand"
+    },
+    {
+      "id": "D015",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "header",
+      "decision": "Tab Nạp/Rút đang chọn: viên trắng, chữ đen ở mọi brand. Avatar trên header: VinClub trắng đặc, GreenSM trắng mờ.",
+      "quote": "tab màu trắng chữ màu đen; cái này phải là light opacity",
+      "gate": ""
+    },
+    {
+      "id": "D016",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "header",
+      "decision": "GreenSM: tiêu đề header căn giữa màn; nút bên phải vẫn bám mép phải.",
+      "quote": "bên GreenSM tất cả center title header; cái flash bên phải chứ",
+      "gate": ""
+    },
+    {
+      "id": "D017",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "art",
+      "decision": "Logo VinPay: 3D vàng; trên header GreenSM và thẻ Mã nhận tiền GreenSM là mark đen phẳng. Ảnh cửa hàng: glass, mái hiên vàng (VinClub) / teal (GreenSM), dùng ở header và Kết quả / Lịch sử. Hình theo brand bằng cặp class.",
+      "quote": "logo vinpay gold 3D -> black; glass và cái nóc nhà theo brand",
+      "gate": "brand"
+    },
+    {
+      "id": "D018",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "token",
+      "decision": "Màu nền subtle (Info/Danger/Warning/Success) cùng độ sáng OKLCH L≈0.97, giữ hue theo brand; chỉnh ở token, không pha màu trong code.",
+      "quote": "màu đỏ phải đổi token; ngang light ko phải đặt giống",
+      "gate": "token-color"
+    },
+    {
+      "id": "D019",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "mode",
+      "decision": "Chế độ tối tạm ẩn: chọn Tối hiện dialog \"Sắp ra mắt\". Token tối giữ lại.",
+      "quote": "tạm thời ẩn darkmode -> để là sắp ra mắt trong dialog",
+      "gate": ""
+    },
+    {
+      "id": "D020",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "brand",
+      "decision": "Brand chỉ có VinClub (mặc định) và Green SM. Đổi brand chỉ đổi token, không nhân bản màn hay source.",
+      "quote": "chỉ có VinClub và GreenSM thôi; ý là 1 màn chỉ switch token thôi",
+      "gate": "brand"
+    },
+    {
+      "id": "D021",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "layout",
+      "decision": "Trục chữ 22px; chữ trong card 34px (lề 22 + đệm 12). Radius lồng: R trong = max(0, R ngoài − đệm), viết bằng calc() từ token.",
+      "quote": "check lại rule radius, bỏ rule vào; alignment rule",
+      "gate": "layout"
+    },
+    {
+      "id": "D022",
+      "date": "2026-11-19",
+      "scope": "qr",
+      "area": "scan",
+      "decision": "Chạm vùng camera ở màn Quét QR = quét xong mã mẫu đầu và chuyển màn.",
+      "quote": "màn QR click vào tự chuyển qua",
+      "gate": "runtime"
+    },
+    {
+      "id": "D023",
+      "date": "2026-11-19",
+      "scope": "qr",
+      "area": "scan",
+      "decision": "Chưa cấp quyền camera: cả màn tối, một cụm (icon tròn · tiêu đề · 1 dòng phụ · nút trắng \"Mở cài đặt\"); không chip mã hỗ trợ, không hàng cờ, không Tải ảnh lên.",
+      "quote": "xấu rối và ko có chính phụ; ko up dc camera khi chưa có phép camera",
+      "gate": ""
+    },
+    {
+      "id": "D024",
+      "date": "2026-11-19",
+      "scope": "qr",
+      "area": "code-card",
+      "decision": "Thẻ Mã thanh toán: shader đen ánh bạc. Thẻ Mã nhận tiền: shader đen ánh vàng (VinClub) / đen ánh teal (GreenSM) qua token Card/Receive/*.",
+      "quote": "mã nhận tiền và thanh toán phải là shader đen: 1 gold, 2 silver; GSM thì shader màu GSM dark",
+      "gate": ""
+    },
+    {
+      "id": "D025",
+      "date": "2026-11-19",
+      "scope": "qr",
+      "area": "auth",
+      "decision": "Ô nhập PIN Smart OTP theo Figma pinAsterisk (chấm tròn, ô đang nhập viền xanh có glow); màn Kích hoạt Smart OTP: cụm hạ xuống gần giữa.",
+      "quote": "nhìn ko giống figma; center 1 chút",
+      "gate": ""
+    },
+    {
+      "id": "D026",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "process",
+      "decision": "Mọi thay đổi màu / spacing / chữ / radius sửa ở token DLS (overrides.json → tokens:generate → dls:bridge), không tạo lớp CSS riêng.",
+      "quote": "màu phải đảm bảo dùng design token ko tạo ra 1 lớp mới",
+      "gate": "token"
+    },
+    {
+      "id": "D027",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "process",
+      "decision": "Ảnh không còn dùng phải xoá để source nhẹ.",
+      "quote": "các ảnh thừa sai phải dc remove để nhạ source",
+      "gate": ""
+    },
+    {
+      "id": "D028",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "chart",
+      "decision": "Chart flow: ghi rõ hành vi ngay trên nhãn màn (vd \"Ngừng gõ 0,9s · đang tính phí\"), không khối ghi chú rời.",
+      "quote": "note rõ là nhập xong mới load ra",
+      "gate": ""
+    },
+    {
+      "id": "D029",
+      "date": "2026-11-19",
+      "scope": "deposit, link",
+      "area": "process",
+      "decision": "PRD và Figma lệch nhau thì bám PRD (câu chữ, có/không có màn, số liệu, phạm vi). Quyết định trong sổ này vẫn ưu tiên cao nhất. Case chỉ có ở Figma mà PRD không nói → giữ, ghi nguồn Figma.",
+      "quote": "bám theo PRD",
+      "gate": ""
+    },
+    {
+      "id": "D030",
+      "date": "2026-11-19",
+      "scope": "link",
+      "area": "process",
+      "decision": "Liên kết dựng mới trong core-wallet/flows bằng mảnh dùng chung (đổi brand chỉ đổi token). Driver Care nằm ngoài phạm vi payment, không dùng/tham chiếu. Giữ 'Đổi tài khoản liên kết' và 'Liên kết tự động' (chỉ có ở Figma) trong flow.",
+      "quote": "1 giữ; 2 A; remove driver care khỏi scope này vì ko liên quan",
+      "gate": ""
+    },
+    {
+      "id": "D031",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "auth",
+      "decision": "Xác thực theo PRD Soft OTP (mới nhất): Nạp/Rút ví, Chuyển tiền, mọi thanh toán (QR, Mã thanh toán, Hoá đơn, Bảo hiểm…), Nạp/Rút sinh lời dùng Smart OTP: Face ID (sai 2 lần / chưa bật → PIN Smart OTP) → màn mã OTP 6 số + đếm ngược + Xác nhận. Chưa kích hoạt → luồng kích hoạt. Bước xác thực của ngân hàng (TCB, Napas) đến SAU Smart OTP. Nguồn: PRD Soft OTP v63 (2026-07-03) mục 4.3 Impacted Features",
+      "quote": "sao cái QR thanh toán mở sotp nhỉ, xem lại PRD → Áp PRD mới",
+      "gate": ""
+    },
+    {
+      "id": "D032",
+      "date": "2026-11-19",
+      "scope": "link",
+      "area": "auth",
+      "decision": "Huỷ liên kết và Đăng ký/Huỷ sinh lời: xác thực thiết bị (Face ID / Passcode), không Smart OTP. Liên kết ngân hàng: giữ xác thực của đối tác. Nguồn: PRD Soft OTP v63 (2026-07-03) mục 4.3 Impacted Features",
+      "quote": "Theo PRD mới",
+      "gate": "",
+      "supersedes": "answer huỷ liên kết trong flows/link/brief.json"
+    },
+    {
+      "id": "D033",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "process",
+      "decision": "Hai PRD lệch nhau thì theo bản cập nhật mới hơn (ngày trên Confluence).",
+      "quote": "Áp PRD mới",
+      "gate": ""
+    },
+    {
+      "id": "D034",
+      "date": "2026-11-19",
+      "scope": "qr",
+      "area": "auth",
+      "decision": "Mã thanh toán: Face ID chỉ mở khoá Smart OTP → màn xác nhận Smart OTP (bắt buộc, không bỏ) → sinh mã. Phiên xác thực 600 s hoặc 10 lần tạo mã; hết thì Face ID + Smart OTP lại. Mã hiện ra thì app tăng độ sáng 100%; có kết quả thanh toán thì rung — hai ý này ghi trên nhãn chart + spec app (web không làm được).",
+      "quote": "ý tao là cái mã thanh toán đang làm faceID -> sOTP; ok note vào hết",
+      "gate": ""
+    },
+    {
+      "id": "D035",
+      "date": "2026-11-19",
+      "scope": "insurance",
+      "area": "process",
+      "decision": "Bảo hiểm cũng bám PRD (thay quyết định 2026-11-11 'theo Figma tuyệt đối'). Figma nguồn chính: [Handoff] Insurance - Vehicle 61BEI0v00V6pcV0XxcLyvy (node 1:3). Case chỉ có ở Figma mà PRD không nói → giữ, ghi nguồn Figma.",
+      "quote": "rule vẫn là bám PRD và xem figma",
+      "gate": "",
+      "supersedes": "memory insurance-follow-figma-strictly (2026-11-11)"
+    },
+    {
+      "id": "D036",
+      "date": "2026-11-19",
+      "scope": "vas",
+      "area": "process",
+      "decision": "VAS: dùng UI hiện tại (kiểu màn Chuyển tiền, tờ hoá đơn in ra), KHÔNG sửa UI. Figma [Handoff] VAS vgYqlku5tKjoq4y0e4aqWd + PRD chỉ dùng để đủ case: case thiếu thêm bằng state trên màn hiện có. Lệch PRD ↔ Figma → bám PRD.",
+      "quote": "làm luôn cho vas; Dùng UI hiện tại; ko sửa UI; xem figma và PRD để đủ case",
+      "gate": ""
+    },
+    {
+      "id": "D037",
+      "date": "2026-11-19",
+      "scope": "insurance",
+      "area": "scope",
+      "decision": "Bảo hiểm chỉ TNDS (xe máy + ô tô), không có Vật chất ô tô. Thanh toán dùng như VAS: trang hoá đơn = tờ hoá đơn + thẻ nguồn + Thanh toán → Face ID → Smart OTP → kết quả chung. TNDS xe máy theo Figma. Thông tin chủ xe tự điền từ eKYC nhưng sửa được (Figma 1:14735).",
+      "quote": "vật chất o ko có chỉ có TNDS thôi; dùng như VAS; Dựng theo Figma; xem figma đi",
+      "gate": ""
+    },
+    {
+      "id": "D038",
+      "date": "2026-11-19",
+      "scope": "deposit",
+      "area": "amount",
+      "decision": "Bỏ hàng gợi ý số tiền (100k/200k/500k/1M) ở Nạp/Rút — không yêu cầu. Toggle 'Nạp vào Sinh lời' là dòng trần (không nền, không bo góc) trên trục 22px.",
+      "quote": "remove cái này ra tao ko yêu cầu; cái này bỏ box",
+      "gate": "",
+      "supersedes": "answer câu 7 phiếu deposit (gợi ý số tiền)"
+    },
+    {
+      "id": "D039",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "chart",
+      "decision": "Mọi chart flow thanh toán dùng chuẩn R19 simple (simpleChart trong DS/public/r19-simple.js; skill flow-r19): bước ngang đánh số, happy hàng trên, trường hợp khác lưới dưới, 2a/2b, link module xác thực/kết quả, màn tự thêm viền xanh. Không dùng kiểu cây cũ. Sửa UI xong phải chụp lại toàn bộ ảnh case của flow (?fresh=1 + mid + thumb, 2 brand).",
+      "quote": "các flow tao yêu cầu có những flow vẫn chưa dc xếp flow theo chuẩn; sai rồi nè ko có cái này (ảnh cũ)",
+      "gate": ""
+    },
+    {
+      "id": "D040",
+      "date": "2026-11-19",
+      "scope": "insurance",
+      "area": "flow",
+      "decision": "Flow Bảo hiểm giữ ĐÚNG Figma ([Handoff] Insurance - Vehicle 61BEI0v00V6pcV0XxcLyvy): thứ tự màn, số bước, UI từng màn như Figma. Chỉ khác Figma một điểm: bỏ màn xác nhận giao dịch (confirm thanh toán) — đi thẳng sang xác thực. Thay phần 'thanh toán như VAS' và 'gộp xác nhận + điều khoản' của D037; D035 (PRD cho câu chữ/case lỗi) vẫn áp khi Figma không vẽ.",
+      "quote": "flow bảo hiểm đừng đổi so với figma nhé, chỉ bỏ màn confirm giao dịch đi thôi",
+      "gate": "",
+      "supersedes": "D037 (phần thanh toán như VAS, gộp xác nhận)"
+    },
+    {
+      "id": "D041",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "token",
+      "decision": "Token header thanh toán khoá theo brand (D014): VinClub #100f0c / chữ trắng; Green SM mint #d3f5f0 → #9fe2d8 / chữ #080808. Không đổi sang token chung (Background/Surface/Primary). payment-gate kiểm giá trị này ở mọi màn.",
+      "quote": "bug ở nhiều màn (header GSM đen/trắng)",
+      "gate": "brand"
+    },
+    {
+      "id": "D042",
+      "date": "2026-11-19",
+      "scope": "deposit",
+      "area": "bill",
+      "decision": "Nạp/Rút ví luôn miễn phí (PRD Nạp/Rút: phí cố định Miễn phí; giao dịch TCB không Fee/Tax/Discount). Tờ hoá đơn ghi 'Phí giao dịch · Miễn phí'; Design Engine không có Type 'Có phí' cho Nạp/Rút. Nạp/Rút Sinh lời giữ theo PRD riêng.",
+      "quote": "xem lại nạp rút có phí ko nhé hay lúc nào cũng miễn phí",
+      "gate": ""
+    },
+    {
+      "id": "D043",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "source",
+      "decision": "Hàng thẻ nguồn không để thẻ nào bị mép màn cắt: khi có 'Xem tất cả' chỉ bày thẻ đang chọn + 1 nguồn khác + ô Thêm liên kết 52px chỉ icon; thẻ chưa chọn ôm nội dung; khoảng cách 8px. Nguồn còn lại trong sheet Xem tất cả.",
+      "quote": "bug bị cắt",
+      "gate": "layout"
+    },
+    {
+      "id": "D044",
+      "date": "2026-11-19",
+      "scope": "payment",
+      "area": "keypad",
+      "decision": "Bàn phím iOS (KeypadIOS) nền xám tràn xuống vùng home indicator, không dải trắng dưới bàn phím.",
+      "quote": "bug (dải trắng dưới bàn phím)",
+      "gate": ""
+    },
+    {
+      "id": "D045",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "bill",
+      "decision": "Tạm ẩn khối PayBill, Tổng số tiền và link chi tiết trên màn Nạp/Rút ví; giữ dòng Phí giao dịch. Số tiền input dùng cùng cỡ chữ 32px của tổng trước đó. Áp dụng riêng Nạp/Rút ví; các flow còn lại giữ thiết kế hiện tại.",
+      "quote": "ok vậy tạm ảnh cái bill; số tiền input to bằng số tiền xanh dương; giữ lại item phí giao dịch",
+      "supersedes": "D003, D004 — chỉ phạm vi Nạp/Rút ví, tạm thời",
+      "gate": ""
+    },
+    {
+      "id": "D046",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Đổi dòng giới thiệu Sinh lời sang pattern ảnh tham chiếu: lợi ích theo ngày, nút Chi tiết mở sheet so sánh Số dư ví / Số dư sinh lời, giữ toggle. Nội dung theo VinClub; ảnh ZaloPay là tham chiếu trình bày.",
+      "quote": "chỗ nạp tiền sinh lời 5.7% sửa thành cái này",
+      "gate": ""
+    },
+    {
+      "id": "D047",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "amount",
+      "decision": "Bỏ dòng hiển thị Rút tối đa ở màn Rút tiền. Giữ kiểm tra số dư và hạn mức trong logic giao dịch.",
+      "quote": "Rút tiền bỏ rút tối đa",
+      "gate": ""
+    },
+    {
+      "id": "D048",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Dòng ước tính lợi ích, Chi tiết và toggle nằm sát nhau thành một cụm. Chi tiết dùng vàng đậm. Sau khi nhập xong, hiển thị nguyên câu Miễn phí giao dịch dưới số tiền, thay hàng phí hai cột.",
+      "quote": "cái này cho thành 1 cụm; dưới số tiền khi nhập xong viết chữ miễn phí giao dịch; chi tiết màu vàng đậm",
+      "gate": ""
+    },
+    {
+      "id": "D049",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Chi tiết dùng xanh dương đậm (Foreground/Info), không dùng vàng. Gom số dư và ước tính nhận thêm cùng toggle vào một card. Miễn phí giao dịch nằm ngay dưới input số tiền, chỉ hiện sau khi nhập xong theo nhịp phản hồi hiện có. Hướng dẫn DLS cho inline action Chi tiết: xanh dương đậm hoặc đen secondary.",
+      "quote": "xanh đậm mà; xanh dương đậm; gom cụm số dư và ước tính nhận thêm lại 1 card; dưới số tiền input viết text Miễn phí giao dịch khi nhập xong",
+      "supersedes": "D048 — màu Chi tiết và bố cục số dư / ước tính",
+      "gate": ""
+    },
+    {
+      "id": "D050",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn-sheet",
+      "decision": "Sheet Sinh lời: X ở bên trái header, hero shader xanh lá dùng palette Sinh lời có sẵn; bảng so sánh căn cột và baseline, bỏ các ngắt dòng tự phát ở tiêu đề / lợi suất. Giữ nội dung theo chính sách hiện hành.",
+      "quote": "toàn bộ sheet X bên trái; text rớt dòng và ko alignment; design lại cho premium dùng shader xanh lá",
+      "gate": ""
+    },
+    {
+      "id": "D051",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Trong card số dư, thay ước tính lợi ích theo ngày bằng Sinh lời 5,7%/năm, lấy mức hiện hành từ EARN_RATE. Toggle căn sát phải, Chi tiết xanh dương đậm giữ ở cụm chữ bên trái. Miễn phí giao dịch hiển thị ngay dưới ô tiền sau khi nhập xong.",
+      "quote": "toggle sát phải nhé; Ước tính +0đ/ngày viết thành gì đó khác Sinh lời 5.7% năm",
+      "gate": ""
+    },
+    {
+      "id": "D052",
+      "date": "2026-11-20",
+      "scope": "payment",
+      "area": "source",
+      "decision": "Nút thêm tài khoản ở hàng nguồn là ô vuông 52×52, bo 14px, chỉ icon + 24px; thay icon ngân hàng. Dòng Sinh lời, lợi suất và Chi tiết căn giữa cùng hàng, toggle căn phải. Cập nhật toàn bộ ảnh Flow Nạp/Rút sau các chỉnh sửa.",
+      "quote": "bug cái nút thêm tài khoản sửa thành icon + thôi vuông; alignment text; update tất cả vào flow nhé",
+      "gate": "layout"
+    },
+    {
+      "id": "D053",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Chưa nhập số tiền: Sinh lời 5,7%/năm. Đã nhập: Nhận thêm +<lãi ước tính>đ/ngày, tính từ số tiền và EARN_RATE. Giữ Chi tiết xanh đậm và toggle căn phải trong card số dư.",
+      "quote": "ý là nếu chưa input hiện % đã input hiện lãi",
+      "gate": ""
+    },
+    {
+      "id": "D054",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "layout",
+      "decision": "Căn chữ trong card số dư / Sinh lời với nhãn Số tiền nạp trên cùng trục trái 22px. Nền card nới ra hai bên 12px, giữ padding trong card 12px; số dư và toggle cùng trục phải của số tiền input.",
+      "quote": "alignment text với text",
+      "gate": "layout"
+    },
+    {
+      "id": "D055",
+      "date": "2026-11-20",
+      "scope": "payment",
+      "area": "source",
+      "decision": "Thông báo ngân hàng gián đoạn ghi: Ngân hàng gián đoạn. Vui lòng đổi nguồn tiền.",
+      "quote": "đổi nguồn tiền",
+      "gate": ""
+    },
+    {
+      "id": "D056",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Card số dư và Sinh lời dùng shader xanh lá nhạt, thay nền xám. Chữ giữ màu tối và các trục chữ đã căn; sheet giới thiệu vẫn dùng shader xanh đậm.",
+      "quote": "xám hơi xấu cho shader xanh nhạt dc ko",
+      "gate": ""
+    },
+    {
+      "id": "D057",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "earn",
+      "decision": "Card số dư quay về xám nhạt, giữ trục chữ 22px. Toggle có viền xanh lá chạy vòng quanh; không chuyển động khi Reduce Motion bật. Sheet Sinh lời giữ shader xanh đậm.",
+      "quote": "thôi back lại xám nhạt đi; toggle thì border xanh lá xoay vòng",
+      "gate": ""
+    },
+    {
+      "id": "D058",
+      "date": "2026-11-20",
+      "scope": "insurance",
+      "area": "flow",
+      "decision": "Tạm bỏ toàn bộ bước Điểm vào khỏi flow mua bảo hiểm TNDS. Flow và Prototype bắt đầu từ danh sách sản phẩm Bảo hiểm, không bắt đầu từ Home/Tiện ích. Giữ case cũ để không làm hỏng link review.",
+      "quote": "bảo hiểm tạm remove điểm vào ra ko bắt đầu từ home đâu",
+      "gate": "runtime"
+    },
+    {
+      "id": "D059",
+      "date": "2026-11-20",
+      "scope": "deposit",
+      "area": "amount",
+      "decision": "Nạp/Rút: khi có lỗi số tiền thì ẩn dòng Miễn phí giao dịch, giữ chỗ để bố cục không nhảy. Bỏ dòng Thời gian xử lý dự kiến trên màn rút tiền.",
+      "quote": "chỉ hiện 1 trong 2; có lỗi thì ko hiện miễn phí; bỏ [Thời gian xử lý dự kiến]",
+      "gate": "utility-materials"
+    },
+    {
+      "id": "D060",
+      "date": "2026-11-20",
+      "scope": "payment",
+      "area": "amount",
+      "decision": "Số tiền đang nhập và đơn vị đ dùng font-semibold (600), giảm từ font-bold (700), áp dụng trong AmountHero dùng chung.",
+      "quote": "chữ giảm font weight",
+      "gate": "amount-font-weight"
+    }
+  ]
+}

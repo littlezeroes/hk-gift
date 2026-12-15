@@ -1,0 +1,329 @@
+/* GENERATED — do not edit */
+{
+  "id": "header",
+  "name": "Header",
+  "tier": "composite",
+  "purpose": "Present status, navigation, expanded title, optional search and tabs at the top of a screen.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "header.khi-dung-f30ea3",
+        "rule": "Màn chọn người nhận chuyển tiền dùng header tiêu đề lớn 'Chuyển tiền' + nơi nhận, back ở đầu.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "header.khi-dung-0ae82e",
+        "rule": "Màn xác thực (OTP, PIN, mã ngân hàng, chờ ngân hàng) chỉ có back, không có tiêu đề trên header; tên màn là tiêu đề lớn kèm mô tả.",
+        "related": [
+          "pin-input"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "header.khi-dung-68920b",
+        "rule": "Màn nhập số tiền dùng chung header đen, giữa là người nhận hoặc tab Nạp/Rút, không đặt tiêu đề riêng theo luồng.",
+        "related": [
+          "payment-amount",
+          "tab"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "header.ghep-e4fc30",
+        "rule": "Màn kết quả không có nút back hay X trên header; người dùng rời màn bằng nút ở cuối.",
+        "related": [
+          "template-result",
+          "fixed-bottom"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "header.ghep-866547",
+        "rule": "Màn mở ra như lối rẽ (webview, hướng dẫn, bộ lọc, mã toàn màn) dùng X; màn là một bước của luồng dùng back.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "header.ghep-58a4c7",
+        "rule": "Nút đầu header chỉ để điều hướng (back hoặc X), dùng icon chuẩn, không ghi chữ 'Quay lại'.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "header.ghep-db273b",
+        "rule": "Header có một nút hành động bên phải, nhiều nhất hai; không đặt nhiều nút nền đặc.",
+        "related": [
+          "icon-button",
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "header.noi-dung-c5aa6e",
+        "rule": "Tiêu đề header ngắn (dưới 15 ký tự), không phải tên app, không bị cắt; dài thì dùng tiêu đề lớn.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "header.ink-alignment",
+        "rule": "Current app Header is the visual source; preserve 22px ink alignment.",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261120-06"
+        }
+      },
+      {
+        "code": "header.title-centred",
+        "rule": "The header title is centred, for every brand.",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-23",
+          "quote": "header có title căn giữa (mọi brand)"
+        }
+      },
+      {
+        "code": "header.back-icon",
+        "rule": "Back is the Hugeicons ArrowLeft02Icon.",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-23",
+          "quote": "back = Hugeicons `ArrowLeft02Icon`"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-scale",
+      "description": "Only values on the scale (even, exception 22)"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    },
+    {
+      "code": "R-no-back-and-close",
+      "description": "In-flow screens never show × next to ←"
+    },
+    {
+      "code": "R-title-left",
+      "description": "Large titles are left-aligned"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "header.ghep-db273b"
+      },
+      {
+        "relation": "composition",
+        "to": "fixed-bottom",
+        "rule": "header.ghep-e4fc30"
+      },
+      {
+        "relation": "composition",
+        "to": "icon-button",
+        "rule": "header.ghep-58a4c7"
+      },
+      {
+        "relation": "composition",
+        "to": "icon-button",
+        "rule": "header.ghep-866547"
+      },
+      {
+        "relation": "composition",
+        "to": "icon-button",
+        "rule": "header.ghep-db273b"
+      },
+      {
+        "relation": "composition",
+        "to": "template-result",
+        "rule": "header.ghep-e4fc30"
+      },
+      {
+        "relation": "related-to",
+        "to": "icon-button",
+        "rule": "header.khi-dung-f30ea3"
+      },
+      {
+        "relation": "related-to",
+        "to": "payment-amount",
+        "rule": "header.khi-dung-68920b"
+      },
+      {
+        "relation": "related-to",
+        "to": "pin-input",
+        "rule": "header.khi-dung-0ae82e"
+      },
+      {
+        "relation": "related-to",
+        "to": "tab",
+        "rule": "header.khi-dung-68920b"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "bottom-sheet",
+        "rule": "bottom-sheet.ghep-506d74"
+      },
+      {
+        "relation": "related-to",
+        "from": "icon-button",
+        "rule": "icon-button.noi-dung-59d6e8"
+      },
+      {
+        "relation": "composition",
+        "from": "inform-message",
+        "rule": "inform-message.ghep-643551"
+      },
+      {
+        "relation": "composition",
+        "from": "tab",
+        "rule": "tab.ghep-daa1d8"
+      },
+      {
+        "relation": "related-to",
+        "from": "tab",
+        "rule": "tab.khi-dung-30b1a2"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-overlay-btn",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-primary",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-white",
+    "layout-nav-bar",
+    "layout-status-bar",
+    "motion-button-press-duration",
+    "radius-chip",
+    "radius-indicator-round",
+    "size-control-md",
+    "size-divider-stroke",
+    "size-icon-lg",
+    "size-status-battery-cap-height",
+    "size-status-battery-height",
+    "size-status-battery-radius",
+    "size-status-battery-stroke",
+    "size-status-battery-width",
+    "size-status-glyph-height",
+    "size-status-signal-width",
+    "size-status-wifi-width",
+    "size-touch-target",
+    "space-card-padding",
+    "space-card-padding-compact",
+    "space-header-back-inset",
+    "space-header-close-offset",
+    "space-header-search-leading",
+    "space-header-trailing-offset",
+    "space-inline-md",
+    "space-inline-xs",
+    "space-item-gap",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "type-body-m",
+    "type-header-body-m",
+    "type-header-status-time",
+    "type-header-title-l",
+    "type-header-title-m",
+    "type-header-title-xl",
+    "type-header-title-xs-subtle",
+    "type-title-l",
+    "type-title-m",
+    "type-title-xl",
+    "type-title-xs-subtle",
+    "x-header-battery-cap-opacity",
+    "x-header-club-heading-tracking",
+    "x-header-club-tab-stroke-scale"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-02",
+      "decision": "Typography follows Figma. Only the web (JS) set is kept as the standard; the native set (23 styles) is dropped."
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    },
+    {
+      "id": "DS-20261123-09",
+      "decision": "Radius scale = Figma (0,4,6,8,12,16,20,24,28,32,100,full) + 14 (used 350× in code). Roles: radius-card 28, radius-list-group 14, radius-button-primary full (VP)/12 (GSM), radius-button-secondary 100 (VP)/12 (GSM), radius-chip full, radius-sheet 24, radius-input 12. Shadow = Figma effect styles: elevation-border, -subtle, -card, -sheet, -glass. Size: touch-target 44, icon sm/md/lg 16/20/24, control sm/md/lg 32/40/48, avatar 44. Layout: screen-width 390, inset 22, status-bar 54, nav-bar 56, tab-bar 64, home-indicator 34, clearance-tabbar = tab-bar + home-indicator + space-24."
+    },
+    {
+      "id": "DS-20261124-header-status-time",
+      "decision": "Bundle the shipped Header system clock metrics as type-header-status-time."
+    }
+  ]
+}

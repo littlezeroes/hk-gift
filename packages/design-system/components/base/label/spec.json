@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "label",
+  "name": "Label",
+  "tier": "base",
+  "purpose": "Display a compact status with a smooth background.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "background",
+      "required": false
+    },
+    {
+      "slot": "text",
+      "required": true
+    }
+  ],
+  "props": {
+    "type": {
+      "type": "string",
+      "description": "Existing appearance map: general, success, info, warning, error, special."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "description": "Legacy appearance alias; explicit type takes precedence."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    }
+  },
+  "states": [
+    "general",
+    "success",
+    "info",
+    "warning",
+    "error",
+    "special",
+    "unmeasured",
+    "measured"
+  ],
+  "tokens": {
+    "root.padding-block": "space-inline-xs",
+    "root.padding-inline": "space-stack-sm",
+    "root.radius": "radius-label",
+    "text.text": "type-button-xs",
+    "root.fill@general": "color-background-surface-secondary",
+    "background.fill@general": "color-background-surface-secondary",
+    "text.text-color@general": "color-foreground-primary",
+    "root.fill@success": "color-background-contextual-success-subtle",
+    "background.fill@success": "color-background-contextual-success-subtle",
+    "text.text-color@success": "color-foreground-success",
+    "root.fill@info": "color-background-contextual-info-subtle",
+    "background.fill@info": "color-background-contextual-info-subtle",
+    "text.text-color@info": "color-foreground-info",
+    "root.fill@warning": "color-background-contextual-warning-subtle",
+    "background.fill@warning": "color-background-contextual-warning-subtle",
+    "text.text-color@warning": "color-foreground-warning",
+    "root.fill@error": "color-background-contextual-danger-subtle",
+    "background.fill@error": "color-background-contextual-danger-subtle",
+    "text.text-color@error": "color-foreground-danger",
+    "root.fill@special": "color-background-inverse-strong",
+    "background.fill@special": "color-background-inverse-strong",
+    "text.text-color@special": "color-foreground-inverse"
+  },
+  "spacing": [
+    {
+      "relation": "inline xs ↔ control",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stack sm ↔ control",
+      "level": 0,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "label.trang-thai-d6209f",
+      "rule": "Nhãn chỉ để phân loại, báo trạng thái; không bấm được, không có trạng thái nhấn.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    },
+    {
+      "code": "label.noi-dung-32e2c3",
+      "rule": "Chữ trên nhãn ngắn (vài từ), mô tả trạng thái đã có, không dùng động từ ra lệnh.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tag/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    },
+    {
+      "code": "label.truy-cap-695555",
+      "rule": "Không báo trạng thái chỉ bằng màu; chấm màu luôn đi kèm chữ.",
+      "type": "truy-cap",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    },
+    {
+      "code": "label.khi-dung-bc9075",
+      "rule": "Chỉ gắn nhãn khi trạng thái thật sự quan trọng; hạn chế nhãn cảnh báo và lỗi.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        }
+      ]
+    },
+    {
+      "code": "label.ghep-996eda",
+      "rule": "Đặt nhãn sát nội dung nó mô tả.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        }
+      ]
+    },
+    {
+      "code": "label.noi-dung-f99525",
+      "rule": "Chỉ dùng các kiểu nhãn có sẵn; cùng trạng thái giữ cùng màu ở mọi nơi.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/badge.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tag/"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Explicit type wins over the legacy variant alias. ResizeObserver measures the background; radius comes from the semantic CSS token.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

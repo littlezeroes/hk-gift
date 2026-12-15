@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "sidebar",
+  "name": "Sidebar",
+  "tier": "composite",
+  "purpose": "Render the existing responsive controlled or uncontrolled sidebar and its menu primitives.",
+  "props": {
+    "open": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "default": true
+    },
+    "onOpenChange": {
+      "type": "object",
+      "description": "Existing TypeScript signature: (open: boolean) => void."
+    },
+    "side": {
+      "type": "enum",
+      "enum": [
+        "left",
+        "right"
+      ],
+      "default": "left"
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "sidebar",
+        "floating",
+        "inset",
+        "default",
+        "outline"
+      ],
+      "description": "Sidebar: sidebar (default), floating, inset. SidebarMenuButton: default (default), outline."
+    },
+    "collapsible": {
+      "type": "enum",
+      "enum": [
+        "offcanvas",
+        "icon",
+        "none"
+      ],
+      "default": "offcanvas"
+    },
+    "asChild": {
+      "type": "boolean",
+      "default": false
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": false
+    },
+    "tooltip": {
+      "type": "object",
+      "description": "Existing TypeScript signature: string | React.ComponentProps<typeof TooltipContent>."
+    },
+    "showOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "showIcon": {
+      "type": "boolean",
+      "default": false
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "sm",
+        "lg",
+        "md"
+      ],
+      "description": "SidebarMenuButton: default (default), sm, lg. SidebarMenuSubButton: sm, md (default)."
+    }
+  },
+  "states": [
+    "desktop",
+    "mobile",
+    "expanded",
+    "collapsed",
+    "offcanvas",
+    "icon",
+    "none",
+    "sidebar",
+    "floating",
+    "inset",
+    "left",
+    "right",
+    "active",
+    "disabled",
+    "skeleton"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-border-primary": "color-border-primary",
+    "color-component-control-ring": "color-component-control-ring",
+    "color-component-rest-shadow": "color-component-rest-shadow",
+    "color-component-rest-sidebar": "color-component-rest-sidebar",
+    "color-component-rest-sidebar-foreground": "color-component-rest-sidebar-foreground",
+    "motion-button-press-duration": "motion-button-press-duration",
+    "motion-button-spin-easing": "motion-button-spin-easing",
+    "motion-control-easing": "motion-control-easing",
+    "motion-rest-sidebar-duration": "motion-rest-sidebar-duration",
+    "radius-checkbox": "radius-checkbox",
+    "radius-label": "radius-label",
+    "radius-tooltip-arrow-base": "radius-tooltip-arrow-base",
+    "size-button-stroke": "size-button-stroke",
+    "size-chip-sm": "size-chip-sm",
+    "size-control-lg": "size-control-lg",
+    "size-control-sm": "size-control-sm",
+    "size-focus-offset": "size-focus-offset",
+    "size-icon-md": "size-icon-md",
+    "size-icon-sm": "size-icon-sm",
+    "size-product-focus-stroke": "size-product-focus-stroke",
+    "size-rest-sidebar": "size-rest-sidebar",
+    "size-rest-sidebar-icon": "size-rest-sidebar-icon",
+    "size-rest-sidebar-mobile": "size-rest-sidebar-mobile",
+    "size-status-battery-cap-width": "size-status-battery-cap-width",
+    "space-button-press-block": "space-button-press-block",
+    "space-card-padding": "space-card-padding",
+    "space-header-search-leading": "space-header-search-leading",
+    "space-header-trailing-offset": "space-header-trailing-offset",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-input-menu-indent": "space-input-menu-indent",
+    "space-screen-top": "space-screen-top",
+    "space-section-title": "space-section-title",
+    "type-body-xs": "type-body-xs",
+    "type-caption-2xs": "type-caption-2xs",
+    "type-title-m-subtle": "type-title-m-subtle",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": "Existing button press block",
+      "level": 2,
+      "token": "space-button-press-block"
+    },
+    {
+      "relation": "Existing card padding",
+      "level": 2,
+      "token": "space-card-padding"
+    },
+    {
+      "relation": "Existing header search leading",
+      "level": 2,
+      "token": "space-header-search-leading"
+    },
+    {
+      "relation": "Existing header trailing offset",
+      "level": 2,
+      "token": "space-header-trailing-offset"
+    },
+    {
+      "relation": "Existing inline sm",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "Existing inline xs",
+      "level": 2,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "Existing input menu indent",
+      "level": 2,
+      "token": "space-input-menu-indent"
+    },
+    {
+      "relation": "Existing screen top",
+      "level": 2,
+      "token": "space-screen-top"
+    },
+    {
+      "relation": "Existing section title",
+      "level": 2,
+      "token": "space-section-title"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "wrapper",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "gap",
+      "required": false
+    },
+    {
+      "slot": "container",
+      "required": false
+    },
+    {
+      "slot": "inner",
+      "required": false
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "span-2",
+      "required": false
+    },
+    {
+      "slot": "rail",
+      "required": false
+    },
+    {
+      "slot": "inset",
+      "required": false
+    },
+    {
+      "slot": "input",
+      "required": false
+    },
+    {
+      "slot": "header",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "group",
+      "required": false
+    },
+    {
+      "slot": "group-label",
+      "required": false
+    },
+    {
+      "slot": "group-action",
+      "required": false
+    },
+    {
+      "slot": "group-content",
+      "required": false
+    },
+    {
+      "slot": "menu",
+      "required": false
+    },
+    {
+      "slot": "menu-item",
+      "required": false
+    },
+    {
+      "slot": "menu-button",
+      "required": false
+    },
+    {
+      "slot": "menu-action",
+      "required": false
+    },
+    {
+      "slot": "menu-badge",
+      "required": false
+    },
+    {
+      "slot": "menu-skeleton",
+      "required": false
+    },
+    {
+      "slot": "menu-sub",
+      "required": false
+    },
+    {
+      "slot": "menu-sub-item",
+      "required": false
+    },
+    {
+      "slot": "menu-sub-button",
+      "required": false
+    }
+  ]
+}

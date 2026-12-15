@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "input",
+  "name": "Input",
+  "tier": "base",
+  "purpose": "Render a native single-line form control.",
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "type": {
+      "type": "string",
+      "description": "Selects the native input type, including file selection."
+    }
+  },
+  "states": [
+    "default",
+    "focus-visible",
+    "disabled",
+    "invalid",
+    "file",
+    "desktop",
+    "placeholder",
+    "selection",
+    "easing",
+    "shadow"
+  ],
+  "tokens": {
+    "root.height": "x-input-control",
+    "root.stroke-width": "x-input-stroke",
+    "root.radius": "radius-input-corner",
+    "root.stroke": "color-border-primary",
+    "root.fill": "x-input-transparent",
+    "root.padding-inline": "space-stack-md",
+    "root.padding-block": "space-inline-xs",
+    "root.text": "type-input-base",
+    "root.text@desktop": "type-input-text",
+    "root.text-color@placeholder": "color-foreground-tertiary",
+    "root.fill@selection": "color-background-inverse-strong",
+    "root.text-color@selection": "color-component-input-on-brand",
+    "root.shadow": "color-component-input-shadow-faint",
+    "root.motion": "motion-control-duration",
+    "root.motion@easing": "motion-control-easing",
+    "root.stroke@focus-visible": "color-border-focus-ring",
+    "root.stroke@invalid": "color-background-contextual-danger",
+    "root.stroke-width@focus-visible": "x-input-focus-halo",
+    "root.stroke-width@shadow": "x-input-focus-stroke",
+    "root.height@file": "x-input-file-height",
+    "root.opacity@disabled": "x-input-disabled-opacity",
+    "root.text-color@file": "color-foreground-primary",
+    "root.text@file": "type-control-label"
+  },
+  "spacing": [
+    {
+      "relation": "inline xs within input",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stack md within input",
+      "level": 1,
+      "token": "space-stack-md"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ]
+}

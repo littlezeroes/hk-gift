@@ -1,0 +1,161 @@
+.scope {
+  display: contents;
+}
+.scope :global(.vsp-text-button:not(:disabled)) > span {
+  color: var(
+    --vp-color-foreground-info,
+    var(--vp-color-foreground-info)
+  ) !important;
+}
+.scope :global([data-link-consent]) a {
+  color: var(--vp-color-foreground-info) !important;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--vp-size-product-account-card);
+  padding: var(--vp-space-surface-block-inset);
+  border: 0;
+  border-radius: var(--vp-radius-field);
+  background: var(--vp-color-background-surface-primary);
+  box-shadow: inset 0 0 0 var(--vp-size-product-stroke)
+      var(--vp-color-border-secondary),
+    0 var(--vp-size-product-small-inset) var(--vp-size-product-bank-icon)
+      var(--vp-color-background-contextual-overlay-btn);
+  color: var(--vp-color-foreground-primary);
+}
+.shader {
+  position: absolute;
+  inset: -70%;
+  z-index: -1;
+  background: radial-gradient(
+      ellipse at 70% 25%,
+      color-mix(in srgb, var(--bank-card-accent) 24%, transparent),
+      transparent 42%
+    ),
+    conic-gradient(
+      from 60deg at 65% 42%,
+      transparent 30%,
+      color-mix(in srgb, var(--bank-card-accent) 10%, transparent),
+      transparent 75%
+    );
+  pointer-events: none;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vp-size-product-bank-logo);
+  height: var(--vp-size-product-bank-logo);
+  border-radius: 50%;
+  background: var(--vp-color-background-surface-secondary);
+}
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vp-size-product-bank-logo);
+  height: var(--vp-size-product-bank-logo);
+  margin: calc(-1 * var(--vp-space-stack-sm))
+    calc(-1 * var(--vp-space-stack-sm)) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-color-foreground-primary);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.menu:focus-visible {
+  outline: var(--vp-size-product-focus-stroke) solid
+    var(--vp-color-foreground-info);
+}
+.menu:disabled {
+  visibility: hidden;
+}
+.identity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-inline-xs);
+  margin-top: var(--vp-space-product-account-identity-offset);
+}
+.label {
+  margin: 0;
+  font-size: var(--vp-type-title-s-size);
+  line-height: var(--vp-type-title-m-line-height);
+  font-weight: var(--vp-type-title-xs-weight);
+  color: var(--vp-color-foreground-secondary);
+}
+.value {
+  margin: 0;
+  font-size: var(--vp-type-title-l-size);
+  line-height: var(--vp-type-title-l-line-height);
+  font-weight: var(--vp-type-title-xs-weight);
+  letter-spacing: var(--vp-type-title-l-letter-spacing);
+}
+.pending {
+  margin: var(--vp-space-stack-sm) 0 0;
+  font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+  color: var(--vp-color-foreground-secondary);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-stack-md);
+  margin-inline: calc(-1 * var(--vp-space-stack-md));
+}
+.list > div,
+.list > button {
+  padding: var(--vp-space-stack-md);
+  border-radius: var(--vp-radius-field);
+  background: var(--vp-color-background-surface-sub-primary);
+}
+.list p {
+  font-size: var(--vp-type-title-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+}
+.toast {
+  position: absolute;
+  z-index: 30;
+  left: var(--vp-space-screen-inset);
+  right: var(--vp-space-screen-inset);
+  bottom: var(--vp-size-product-toast-clearance);
+  pointer-events: auto;
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-section-gap);
+  padding: var(--vp-space-stack-md) var(--vp-space-surface-block-inset)
+    var(--vp-space-section-gap);
+}
+.panel {
+  border-radius: var(--vp-radius-field);
+  background: var(--vp-color-background-surface-sub-primary);
+  padding: var(--vp-space-stack-sm) 0;
+}
+.panel > dl {
+  gap: 0;
+}
+.panel > dl > div {
+  padding: var(--vp-space-stack-sm) var(--vp-space-surface-block-inset);
+}
+.panel > dl > div:nth-child(3) {
+  border-top: var(--vp-size-product-stroke) dashed
+    var(--vp-color-border-primary);
+  margin-top: var(--vp-space-stack-sm);
+  padding-top: var(--vp-space-stack-lg);
+}
+
+.detail > div > p {
+  padding-inline: var(--vp-space-surface-block-inset);
+}
+.changeToast {
+  bottom: var(--vp-size-product-change-toast-clearance);
+}

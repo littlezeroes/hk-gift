@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "slot-popup",
+  "name": "SlotPopup",
+  "tier": "base",
+  "purpose": "Semantic glyph for the Dialog icon slot. Figma [VSP] Slot Popup 4451:494.",
+  "props": {
+    "type": {
+      "type": "enum",
+      "enum": [
+        "warning",
+        "error",
+        "info",
+        "verify"
+      ],
+      "description": "Selects the warning, error, info or verification glyph."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility class hook."
+    }
+  },
+  "states": [
+    "warning",
+    "error",
+    "info",
+    "verify"
+  ],
+  "tokens": {
+    "root.width": "size-surface-dialog-icon",
+    "root.icon-color@warning": "color-foreground-warning",
+    "root.icon-color@error": "color-foreground-danger",
+    "root.icon-color@info": "color-foreground-info",
+    "root.icon-color@verify": "color-foreground-info"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Decorative glyph, hidden from assistive technology; Dialog owns the accessible title and message."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "glyph",
+      "required": true
+    }
+  ]
+}

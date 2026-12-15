@@ -1,0 +1,42 @@
+:where(.vp-radio).vsp-selection {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+:where(.vp-radio).vsp-selection::before {
+  content: "";
+  position: absolute;
+  inset: calc(
+    -1 * (var(--vp-size-touch-target) - var(--vp-size-selection)) / 2
+  );
+  border-radius: inherit;
+}
+:where(.vp-radio).vsp-selection:disabled {
+  cursor: default;
+}
+:where(.vp-radio).vsp-selection:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-foreground-primary);
+  outline-offset: var(--vp-size-focus-offset);
+}
+.vp-radio {
+  width: var(--vp-size-selection);
+  height: var(--vp-size-selection);
+}
+
+.vp-radio {
+  border-radius: var(--vp-radius-control-round);
+}
+
+.vp-radio [data-slot="radio-outline"] { fill: var(--vp-color-foreground-tertiary); }
+.vp-radio [data-slot="radio-surface"] { fill: var(--vp-color-background-surface-primary); }
+.vp-radio[aria-checked="true"] [data-slot="radio-outline"],
+.vp-radio [data-slot="radio-dot"] { fill: var(--vp-color-background-contextual-inverse); }
+.vp-radio:disabled [data-slot="radio-outline"],
+.vp-radio:disabled [data-slot="radio-dot"] { fill: var(--vp-color-border-bold-primary); }

@@ -1,0 +1,23 @@
+{
+ "id": "final-n-system-src-react-dom-styles-utilities-option2-material-css-2",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/option2-material.css part 2",
+ "prompt": "DLS packet final-n-system-src-react-dom-styles-utilities-option2-material-css-2. In `packages/design-system/src/react-dom/styles/utilities/option2-material.css` replace EVERY literal on these lines (11 uses) with DLS tokens:\n- 174 [color]: `border-color:color-mix(in srgb,var(--vinclub-primary-gold) 62%,var(--color-grey-00))!important;box-shadow:inset 0 var(--vsp-v15-dimension-point-5px) 0 color-mix`\n- 179 [color]: `& .vh-phone .vh-all-cards>span:first-child { inset:var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-10px)!important;border-radius:var(--vp-radius-list-group`\n- 204 [radius]: `& .vh-phone .vh-pocket { clip-path:var(--utility-pocket-cutout)!important;border-radius:0 0 var(--radius-14) var(--radius-14)!important;background:color-mix(in `\n- 210 [color]: `.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui=\"v15\"] .vh-phone .vh-card-logo[data-kind=\"vpoint\"] .vh-car`\n- 216 [color]: `& .vh-phone .vh-all-cards>span:first-child { background:color-mix(in srgb,var(--color-grey-00) 76%,var(--vinclub-primary-gold))!important;box-shadow:inset 0 0 0`\n- 229 [color]: `& .vh-phone .vh-all-cards>span:first-child { border-radius:var(--vp-radius-button-secondary)!important;corner-shape:round;background:color-mix(in srgb,var(--vin`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-n-system-src-react-dom-styles-utilities-option2-material-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/option2-material.css"
+ ],
+ "uses": 11,
+ "minDrop": 9,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/option2-material.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/option2-material.css"
+ ]
+}

@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "payment-amount",
+  "name": "AmountHero",
+  "tier": "composite",
+  "purpose": "Render the shipped payment amount field with inline label, fitted digits, unit, caret and existing input behavior.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "field",
+      "required": false
+    },
+    {
+      "slot": "hero",
+      "required": true
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "digit",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "spoken-value",
+      "required": false
+    },
+    {
+      "slot": "caret",
+      "required": false
+    },
+    {
+      "slot": "unit",
+      "required": true
+    },
+    {
+      "slot": "input",
+      "required": true
+    }
+  ],
+  "props": {
+    "value": {
+      "type": "string",
+      "description": "Formatted amount supplied by the screen controller."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Currency unit from the existing transaction."
+    },
+    "label": {
+      "type": "string",
+      "description": "Visible inline label and accessible input name."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Reports native input text; the transaction controller keeps filtering and validation."
+    },
+    "describedBy": {
+      "type": "string",
+      "description": "ID of screen-owned amount validation."
+    },
+    "inlineLabel": {
+      "type": "boolean",
+      "default": false
+    },
+    "align": {
+      "type": "enum",
+      "enum": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "description": "AmountHero compatibility alignment."
+    },
+    "amountSize": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "total"
+      ],
+      "default": "default",
+      "description": "Shipped transfer amount or funding/total number scale."
+    }
+  },
+  "states": [
+    "empty",
+    "filled",
+    "read-only",
+    "invalid",
+    "inline-label",
+    "start",
+    "end",
+    "default",
+    "total",
+    "fitted",
+    "reduced-motion"
+  ],
+  "tokens": {
+    "root.gap": "space-stack-md",
+    "root.padding-inline": "space-screen-inset",
+    "label.text": "type-body-m",
+    "label.text-color": "color-foreground-secondary",
+    "hero.height": "x-payment-amount-hero-height",
+    "hero.gap": "space-inline-sm",
+    "hero.padding-inline": "space-screen-inset",
+    "hero.gap@end": "x-payment-amount-inline-gap",
+    "value.text": "type-heading-l",
+    "value.text@default": "type-title-xl",
+    "value.text@total": "type-heading-m",
+    "value.text-color": "color-foreground-primary",
+    "value.text-color@empty": "color-disabled-foreground",
+    "value.motion": "motion-product-amount-resize-duration",
+    "value.motion@fitted": "motion-product-resize-easing",
+    "value.motion@invalid": "motion-product-amount-error-duration",
+    "value.motion@filled": "motion-button-press-easing",
+    "value.min-font-size@fitted": "x-payment-amount-min-font",
+    "caret.width": "x-payment-amount-caret-width",
+    "caret.height": "x-payment-amount-caret-height",
+    "caret.height@end": "x-payment-amount-inline-caret-height",
+    "caret.padding-block": "x-payment-amount-caret-offset",
+    "caret.radius": "radius-indicator-round",
+    "caret.fill": "color-foreground-caret",
+    "unit.width": "x-payment-amount-unit-width",
+    "unit.padding-block": "x-payment-amount-unit-offset",
+    "unit.text": "type-title-l",
+    "unit.text@end": "type-title-m",
+    "unit.text-color": "color-foreground-tertiary",
+    "unit.text-color@end": "color-foreground-primary",
+    "unit.padding-inline": "space-inline-xs",
+    "digit.motion": "motion-product-digit-enter-duration",
+    "digit.motion@filled": "motion-product-digit-enter-easing",
+    "digit.size": "x-payment-amount-motion-distance",
+    "spoken-value.width": "x-payment-amount-sr-size",
+    "spoken-value.height": "x-payment-amount-sr-size",
+    "spoken-value.padding-inline": "x-payment-amount-sr-size"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge ↔ inline amount row",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "inline label ↔ amount",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "digits ↔ caret ↔ unit in inline row",
+      "level": 0,
+      "token": "x-payment-amount-inline-gap"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "payment-amount.noi-dung-a015e9",
+      "rule": "Số tiền viết dấu chấm ngăn hàng nghìn, liền chữ 'đ' (1.000.000đ); ngoại tệ thì cách một khoảng rồi ghi mã.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds all amount strings read (>30) · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F20,F21,F22"
+        }
+      ]
+    },
+    {
+      "code": "payment-amount.noi-dung-2b8a65",
+      "rule": "Phí bằng 0 thì ghi 'Miễn phí', không ghi '0đ'.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 7/7 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F21"
+        }
+      ]
+    },
+    {
+      "code": "payment-amount.trang-thai-1fccf8",
+      "rule": "Lỗi số tiền (dưới tối thiểu, vượt tối đa, vượt hạn mức, không đủ để rút) báo đỏ ngay dưới số tiền, nút chính bị khoá.",
+      "type": "trang-thai",
+      "related": [
+        "button",
+        "dialog"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/7 error types · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        }
+      ]
+    },
+    {
+      "code": "payment-amount.khi-dung-abf2b9",
+      "rule": "Màn nhập số tiền dùng component nhập số tiền của DLS, không tự dựng ô và bàn phím riêng.",
+      "type": "khi-dung",
+      "related": [
+        "special-text-field",
+        "keypad-ios"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 0 usages of payment-amount; 1 of special-text-field · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F13"
+        }
+      ]
+    },
+    {
+      "code": "payment-amount.trang-thai-bae2ba",
+      "rule": "Chưa có số tiền hợp lệ thì chưa hiện phí và tổng, nhưng giữ chỗ (skeleton hoặc gạch ngang) để màn không nhảy.",
+      "type": "trang-thai",
+      "related": [
+        "skeleton"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 shared screen (14 flows) · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

@@ -1,0 +1,8 @@
+/* Figma V-Smart Earn (VSP x GSM) dùng status bar iOS 44px; Header dùng chung đang để 54px → ép 44px trong riêng V-Smart Earn. */
+.flow {
+  --wallet-background-accent: var(--color-green-600);
+  --wallet-home-accent: var(--wallet-background-accent);
+  --wallet-home-crest: color-mix(in srgb, var(--wallet-home-accent) 72%, var(--surface-black));
+  --wallet-canvas-gradient: linear-gradient(180deg, var(--wallet-home-crest) 0%, var(--wallet-home-crest) 22%, transparent 55%);
+}
+.flow :global(div[aria-hidden="true"].shrink-0.h-\[54px\]) { height: 44px; }

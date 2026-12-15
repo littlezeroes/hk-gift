@@ -1,0 +1,20 @@
+.graphic {
+  --graphic-accent: var(--vp-color-background-inverse-strong);
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin:0 auto;
+  isolation: isolate;
+  flex-shrink: 0;
+}
+.graphic[data-tone="danger"] { --graphic-accent: var(--vp-color-foreground-danger); }
+.graphic[data-tone="warning"] { --graphic-accent: var(--vp-color-foreground-warning); }
+.graphic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.canvas { position: absolute; inset: -25%; width: 150%; height: 150%; pointer-events: none; opacity: 0; }
+.graphic[data-native="true"] .canvas { opacity: 1; }
+.graphic[data-native="true"] > img { opacity: 0; }
+.graphic[data-native="true"] { animation: none !important; }
+/* user 2026-11-26 "sao bị bể vậy": trên chart Design Engine (.flow-body) ô màn được phóng to nhưng canvas Rive chỉ vẽ theo khung gốc (~480px) → vỡ hạt.
+   Chart vốn tắt animation, nên trong chart bỏ canvas, hiện ảnh tĩnh 1254px. */
+:global(.flow-body) .canvas { display: none !important; }
+:global(.flow-body) .graphic > img { opacity: 1 !important; }

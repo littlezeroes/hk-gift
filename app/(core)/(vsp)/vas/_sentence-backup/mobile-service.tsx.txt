@@ -1,0 +1,94 @@
+"use client"
+import { useEffect,useRef,useState } from "react"
+import { Button } from "@core/components/ui/button"
+import { TextButton } from "@core/components/ui/text-button"
+import { IconButton } from "@core/components/ui/icon-button"
+import { CancelCircleIcon } from "@hugeicons/core-free-icons"
+import { ItemListItem } from "@core/components/ui/item-list"
+import { KeypadIOS } from "@core/components/ui/keypad-ios"
+import { FeedbackState } from "@core/components/ui/feedback-state"
+import { Skeleton } from "@core/components/ui/skeleton"
+import { money } from "@core/lib/money"
+import { VasScreen } from "./vas-screen"
+import { VasSheet } from "./vas-sheet"
+import { SentenceField,ServiceTitle } from "./sentence-field"
+import { CarrierLogo } from "./carrier-logo"
+import { ServiceSwitchSheet } from "./service-switch-sheet"
+import { MaintenanceDialog } from "./confirm-dialogs"
+import { usePayment } from "./payment-sheet"
+import { useVasParams,useVasRouter } from "../_lib/nav"
+import { useSavedPhones,useVasStore,vasStore } from "../_lib/store"
+import { dataPackageName,dataPackagesOf,detectCarrier,digitsOf,getCarrier,isValidPhone,SELLABLE_CARRIERS,WALLET,CARD_DENOMINATIONS,type Carrier } from "../_lib/data"
+type MobileKind="topup"|"data"|"card"
+type LoadState="ok"|"loading"|"maintenance"|"unknown"|"unsupported"
+export function MobileService({service}:{service:MobileKind}){
+ const p=useVasParams(),r=useVasRouter(),phones=useSavedPhones(),stored=useVasStore();const s=p.state??"autofill"
+ const firstPhone=p.get("phone")??(s==="prefilled"?"0939399222":s==="typing"?"098765":s==="cleared"?"":s==="chip-selected"?"0912345678":WALLET.phone)
+ const [phone,setPhone]=useState(firstPhone)
+ const [carrierId,setCarrierId]=useState(p.get("carrier")??(s==="updated"||s==="tap"?"mobifone":s==="maintenance"?(service==="card"?"vinaphone":"gmobile"):s==="unsupported"?"itel":detectCarrier(firstPhone,service).carrier?.id??"viettel"))
+ const [status,setStatus]=useState<LoadState>(["loading","maintenance","unknown","unsupported"].includes(s)?s as LoadState:"ok")
+ const carrier=getCarrier(carrierId)
+ const [amount,setAmount]=useState(Number(p.get("amount"))||(service==="card"?100000:50000))
+ const [packId,setPackId]=useState<string|null>(null)
+ const [keyboard,setKeyboard]=useState(["keyboard","cleared","typing","complete"].includes(s))
+ const [maintenanceDialog,setMaintenanceDialog]=useState(false)
+ const chips=useRef<HTMLDivElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null)
+ const initialized=useRef(false)
+ useEffect(()=>{if(initialized.current)return;initialized.current=true
+  if(p.live&&!p.get("amount")&&stored.tx?.kind===service&&(service==="card"||stored.tx.phone===firstPhone)){setAmount(stored.tx.amount);if(service==="card"&&stored.tx.carrierId)setCarrierId(stored.tx.carrierId)}
+  if(s==="chips-swiped"&&chips.current)chips.current.scrollLeft=chips.current.scrollWidth
+ },[p.live,p,stored.tx,service,firstPhone,s])
+ useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[])
+ const packages=dataPackagesOf(carrierId),pack=packages.find(x=>x.id===packId)??packages[0]
+ const valid=service==="card"||isValidPhone(phone)
+ const denominations=service==="card"?CARD_DENOMINATIONS:carrier?.denominations??[]
+ const selectedAmount=denominations.includes(amount)?amount:denominations.includes(50000)?50000:denominations[0]??0
+ const payable=valid&&status==="ok"&&!!carrier&&!carrier.unsupported&&!carrier.maintenance[service]
+ const payment=usePayment({service,amount:service==="data"?pack.price:selectedAmount,carrierId,phone:service==="card"?undefined:phone,packageName:service==="data"?dataPackageName(pack):undefined,saved:phones.some(x=>x.phone===phone),back:`/vas/${service}?phone=${phone}&carrier=${carrierId}&amount=${selectedAmount}`})
+ const close=()=>r.set({sheet:null})
+ const detect=(value:string,manual?:Carrier)=>{
+  if(timer.current)clearTimeout(timer.current)
+  setStatus("loading");setPackId(null)
+  timer.current=setTimeout(()=>{timer.current=null;const result=manual?{carrier:manual,status:manual.maintenance[service]?"maintenance" as const:"ok" as const}:detectCarrier(value,service)
+   setCarrierId(result.carrier?.id??"");setStatus(result.status)
+   if(service==="topup"&&result.status==="maintenance")setMaintenanceDialog(true)
+  },500)
+ }
+ const change=(value:string)=>{const next=digitsOf(value).slice(0,10);setPhone(next);setKeyboard(true)
+  if(timer.current){clearTimeout(timer.current);timer.current=null}
+  if(isValidPhone(next))detect(next);else{setStatus("ok");setCarrierId("")}
+ }
+ const pick=(c:Carrier)=>{if(c.maintenance[service])return;close();setKeyboard(false);detect(phone,c)}
+ const choosePhone=(value:string)=>{change(value);setKeyboard(false);vasStore.touchPhone(value)}
+ const footer=<Button variant="primary" className="w-full" disabled={!payable} onClick={()=>{setKeyboard(false);payment.start()}}>{s==="prefilled"&&service==="topup"?"Nạp ngay":"Tiếp tục"}</Button>
+ let overlay=payment.overlay
+ if(p.sheet==="service")overlay=<ServiceSwitchSheet current={service} onClose={close}/>
+ if(p.sheet==="carrier"||p.sheet==="carrier-pick")overlay=<VasSheet title={p.sheet==="carrier-pick"?"Chọn nhà mạng":"Thay đổi nhà mạng"} onClose={close}>
+  <p className="typo-body-s rounded-14 bg-info-subtle p-[12px] my-[16px]">Vui lòng chỉ thay đổi nhà mạng khi bạn đã đăng ký chuyển mạng giữ số.</p>
+  <div className="pb-[8px]">{SELLABLE_CARRIERS.map(c=><ItemListItem key={c.id} label={c.name} prefix={<CarrierLogo carrierId={c.id}/>} suffix={c.maintenance[service]?<span className="typo-body-xs rounded-8 bg-secondary px-[8px]">Bảo trì</span>:<span aria-hidden className={c.id===carrierId?"text-foreground-success":"text-foreground-tertiary"}>{c.id===carrierId?"●":"○"}</span>} onPress={c.maintenance[service]?undefined:()=>pick(c)}/>)}</div>
+ </VasSheet>
+ if(p.sheet==="contacts")overlay=<VasSheet title="Danh bạ đã lưu" onClose={close}>{phones.length?phones.map(x=><ItemListItem key={x.id} label={x.nickname??x.phone} sublabel={x.nickname?x.phone:undefined} prefix={<CarrierLogo carrierId={x.carrierId}/>} onPress={()=>{close();choosePhone(x.phone)}}/>):<FeedbackState title="Chưa có số điện thoại đã lưu" description="Nhập số điện thoại để tiếp tục."/>}</VasSheet>
+ if(maintenanceDialog)overlay=<MaintenanceDialog carrierName={carrier?.name??""} onClose={()=>setMaintenanceDialog(false)} onBuyCard={()=>r.push("/vas/card",{carrier:carrierId,amount:selectedAmount})}/>
+ const error=service!=="card"&&!isValidPhone(phone)?phone.length<10?"Số điện thoại chưa đủ 10 số":"Số điện thoại không hợp lệ":undefined
+ return <VasScreen id={service} largeTitle={<ServiceTitle service={service} onClick={()=>r.set({sheet:"service"})}/>} overlay={overlay} footer={footer}
+ keyboard={keyboard&&service!=="card"?<div><TextButton className="ml-[22px]" onClick={()=>setKeyboard(false)}>Xong</TextButton><KeypadIOS onPress={digit=>change(phone+digit)} onDel={()=>change(phone.slice(0,-1))}/></div>:undefined}>
+ {service!=="card"?<>
+  <div className="flex items-center gap-[6px]"><span className="typo-title-xl">Cho</span><SentenceField aria-label="Số điện thoại" placeholder="số điện thoại" inputMode="numeric" value={phone} onChange={e=>change(e.target.value)} onFocus={()=>setKeyboard(true)} trailingIcon={keyboard&&phone?<IconButton icon={CancelCircleIcon} label="Xóa số điện thoại" size="24" onClick={()=>change("")}/>:undefined}/>
+   {status==="loading"?<Skeleton variant="circle" width={44} height={44}/>:<Button variant="secondary" size="48" className="vas-mobile-carrier w-[44px] shrink-0 p-0" aria-label="Thay đổi nhà mạng" onClick={()=>r.set({sheet:"carrier"})}><CarrierLogo carrierId={carrierId}/></Button>}
+  </div>
+  {error&&<p role="alert" className="typo-body-xs text-foreground-danger">{error}</p>}
+  <div ref={chips} className="vas-phone-chips -mx-[22px] flex gap-[8px] overflow-x-auto px-[22px] py-[24px]">
+   <Button variant="secondary" size="32" className="shrink-0" onClick={()=>r.set({sheet:"contacts"})}>Mở danh bạ</Button>
+   {phones.map(x=><Button key={x.id} size="32" variant="secondary" className="shrink-0" aria-pressed={x.phone===phone} onClick={()=>choosePhone(x.phone)}>{x.nickname??x.phone}</Button>)}
+  </div>
+ </>:<div className="-mx-[22px] flex gap-[10px] overflow-x-auto px-[22px] py-[16px]">{SELLABLE_CARRIERS.map(c=><Button variant="secondary" motion="none" key={c.id} aria-label={c.name} aria-pressed={c.id===carrierId} disabled={c.maintenance.card} className="vas-choice relative h-[64px] w-[72px] shrink-0 p-[6px]" onClick={()=>pick(c)}><CarrierLogo carrierId={c.id}/>{c.maintenance.card&&<span className="typo-body-xs absolute left-0 top-0 rounded-8 bg-secondary">Bảo trì</span>}</Button>)}</div>}
+ <div className="pt-[24px] pb-[24px]">
+ {status==="loading"?<div role="status" aria-label="Đang tải nhà mạng" className="grid grid-cols-3 gap-[10px]">{Array.from({length:9},(_,i)=><Skeleton key={i} variant="rect" height={58}/>)}</div>
+ :status==="maintenance"?<FeedbackState imageSrc="/vas/illustrations/carrier-maintenance.svg" title={`Nhà mạng ${carrier?.name??""} đang bảo trì dịch vụ`} description="Bạn hãy quay lại sau nhé!"/>
+ :status==="unknown"?<FeedbackState imageSrc="/vas/illustrations/carrier-unknown.svg" title="Chưa xác định được nhà mạng" description="Bạn hãy chọn nhà mạng từ danh sách nhé!" actionLabel="Chọn nhà mạng" actionProps={{onClick:()=>r.set({sheet:"carrier-pick"})}}/>
+ :status==="unsupported"?<FeedbackState imageSrc="/vas/illustrations/carrier-unknown.svg" title="Nhà mạng chưa hỗ trợ" description="Vui lòng sử dụng số điện thoại thuộc nhà mạng khác."/>
+ :service==="data"?<div className="flex flex-col gap-[24px]">{[...new Set(packages.map(x=>x.group))].map(group=><section key={group}><h2 className="typo-title-s pb-[12px]">{group}</h2><div className="grid grid-cols-3 gap-[10px]">{packages.filter(x=>x.group===group).map(x=><Button key={x.id} variant="secondary" motion="none" className="vas-choice flex-col gap-0 px-[4px]" aria-pressed={x.id===pack.id} onClick={()=>{setPackId(x.id);setKeyboard(false)}}><span className="flex flex-col items-center"><span className="typo-title-xs">{x.volume}</span><span className="typo-body-xs text-foreground-secondary">{money(x.price)}</span></span></Button>)}</div></section>)}</div>
+ :<div className="grid grid-cols-3 gap-[10px]">{denominations.map(value=><Button key={value} variant="secondary" motion="none" className="vas-choice px-[4px]" aria-pressed={value===selectedAmount} onClick={()=>{setAmount(value);setKeyboard(false)}}>{money(value)}</Button>)}</div>}
+ </div>
+ </VasScreen>
+}

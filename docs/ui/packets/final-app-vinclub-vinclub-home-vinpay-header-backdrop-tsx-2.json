@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-2",
+ "title": "DLS final: app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx part 2",
+ "prompt": "DLS packet final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-2. In `app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx` replace EVERY literal on these lines (21 uses) with DLS tokens:\n- 73 [color]: `: tab === \"offers\" ? [\"#100b04\", \"#5c3f17\", \"#241707\", \"#d9b06f\"]`\n- 74 [color]: `: member ? [\"#390c19\", \"#9e0025\", \"#5c1429\", \"#b32c4d\"]`\n- 75 [color]: `: page?.dataset.tier === \"Kim Cương\" ? [\"#11121c\", \"#6d4ab0\", \"#2e70ad\", \"#388b8b\", \"#a99c51\", \"#b87553\", \"#a54c81\"]`\n- 76 [color]: `: [\"#171006\", \"#62451d\", \"#2b1d0c\", \"#d9b06f\"];`\n- 80 [color]: `const hex = generated ? \"#caa973\" : style.getPropertyValue(\"--home-header-gold\").trim();`\n- 114 [color]: `return <div ref={host} className=\"vk-vinpay-header-backdrop\" style={(tierBg || !image) && shaderHeight ? { height: shaderHeight, maskImage: \"linear-gradient(var`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinclub-vinclub-home-vinpay-header-backdrop-tsx-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx"
+ ],
+ "uses": 21,
+ "minDrop": 17,
+ "allowedPaths": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/vinclub-home/vinpay-header-backdrop.tsx"
+ ]
+}

@@ -1,0 +1,167 @@
+/* GENERATED — do not edit */
+{
+  "id": "segment-tab",
+  "name": "SegmentTab",
+  "tier": "base",
+  "purpose": "Switch between existing controlled segmented options.",
+  "componentRules": {
+    "phan-biet": [
+      {
+        "code": "segment-tab.phan-biet-a68568",
+        "rule": "Có/không, bật/tắt thì dùng toggle; hai phương án đối lập như danh sách/bản đồ thì dùng segment-tab.",
+        "related": [
+          "toggle"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "segment-tab.ghep-352188",
+        "rule": "Các lựa chọn rộng bằng nhau.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "segment-tab.ghep-442028",
+        "rule": "Từ hai đến năm lựa chọn; nhiều hơn thì dùng chip.",
+        "related": [
+          "chip"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "segment-tab.trang-thai-fb6e8c",
+        "rule": "Luôn có đúng một lựa chọn được chọn; lựa chọn mặc định cố định, thường là ô đầu.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "segment-tab.trang-thai-5a08f2",
+        "rule": "Mọi ô đều là lựa chọn giữ trạng thái chọn; không đặt ô làm hành động vào cùng.",
+        "related": [
+          "button-group"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "segment-tab.noi-dung-f81332",
+        "rule": "Nhãn là danh từ ngắn, hai đến ba chữ, không xuống dòng; dùng toàn chữ hoặc toàn icon, không trộn.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "chip",
+        "rule": "segment-tab.ghep-442028"
+      },
+      {
+        "relation": "confused-with",
+        "to": "toggle",
+        "rule": "segment-tab.phan-biet-a68568"
+      },
+      {
+        "relation": "related-to",
+        "to": "button-group",
+        "rule": "segment-tab.trang-thai-5a08f2"
+      }
+    ],
+    "in": [
+      {
+        "relation": "confused-with",
+        "from": "toggle",
+        "rule": "toggle.phan-biet-0406a6"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-white",
+    "color-background-surface-primary",
+    "color-component-camera-segment-track",
+    "color-component-qr-preview-disabled-tab-ink",
+    "color-component-rest-shadow",
+    "color-component-surface-highlight-pigment",
+    "color-disabled-foreground",
+    "color-foreground-info",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-white",
+    "motion-input-segment-duration",
+    "motion-input-segment-easing",
+    "radius-action-pill",
+    "radius-chip",
+    "size-inputs-connector-offset",
+    "size-inputs-control",
+    "size-inputs-focus-stroke",
+    "size-inputs-key-gap",
+    "size-inputs-key-inset",
+    "size-inputs-pin-dot",
+    "size-inputs-segment-track",
+    "size-inputs-stroke",
+    "size-touch-target",
+    "space-button-padding-md-block",
+    "space-button-padding-md-inline",
+    "space-card-padding-spacious",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-stack-md",
+    "space-stack-sm",
+    "type-body-s",
+    "type-inputnative-title-xs",
+    "type-title-s",
+    "type-title-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

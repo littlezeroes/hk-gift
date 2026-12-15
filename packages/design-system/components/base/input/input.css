@@ -1,0 +1,53 @@
+/* Native input paint and states; contract: ./spec.json (ARCHITECTURE §4). */
+@import '../../../../tokens/generated/number.css';
+@layer components {
+  .vp-native-input {
+    height: var(--vp-x-input-control);
+    width: 100%;
+    min-width: 0;
+    border: var(--vp-x-input-stroke) solid var(--vp-color-border-primary);
+    border-radius: var(--vp-radius-input-corner);
+    background: var(--vp-x-input-transparent);
+    padding-inline: var(--vp-space-stack-md);
+    padding-block: var(--vp-space-inline-xs);
+    font-size: var(--vp-type-input-base-size);
+    line-height: var(--vp-type-input-base-line-height);
+    --input-rest-shadow: 0 var(--vp-x-input-stroke) var(--vp-x-input-focus-stroke) 0 var(--vp-color-component-input-shadow-faint);
+    box-shadow: var(--input-rest-shadow);
+    transition-property: color, box-shadow;
+    transition-duration: var(--vp-motion-control-duration);
+    transition-timing-function: var(--vp-motion-control-easing);
+  }
+  .vp-native-input::selection {
+    background: var(--vp-color-background-inverse-strong);
+    color: var(--vp-color-component-input-on-brand);
+  }
+  .vp-native-input::placeholder { color: var(--vp-color-foreground-tertiary); }
+  .vp-native-input::file-selector-button {
+    display: inline-flex;
+    height: var(--vp-x-input-file-height);
+    border: 0;
+    background: var(--vp-x-input-transparent);
+    font-size: var(--vp-type-input-text-size);
+    line-height: var(--vp-type-input-text-line-height);
+    font-weight: var(--vp-type-control-label-weight);
+    color: var(--vp-color-foreground-primary);
+  }
+  .vp-native-input:focus-visible {
+    border-color: var(--vp-color-border-focus-ring);
+    --input-focus-color: color-mix(in oklab, var(--vp-color-border-focus-ring) 50%, transparent);
+    box-shadow: 0 0 0 var(--vp-x-input-focus-halo) var(--input-focus-color), var(--input-rest-shadow);
+  }
+  .vp-native-input[aria-invalid="true"] { border-color: var(--vp-color-background-contextual-danger); }
+  .vp-native-input[aria-invalid="true"]:focus-visible {
+    --input-focus-color: color-mix(in oklab, var(--vp-color-background-contextual-danger) 20%, transparent);
+  }
+  .vp-native-input:disabled { opacity: var(--vp-x-input-disabled-opacity); pointer-events: none; cursor: not-allowed; }
+  @media (width >= 48rem) {
+    .vp-native-input { font-size: var(--vp-type-input-text-size); line-height: var(--vp-type-input-text-line-height); }
+  }
+  .vp-native-input:is(.dark *) { background: color-mix(in oklab, var(--vp-color-border-primary) 30%, transparent); }
+  .vp-native-input:is(.dark *)[aria-invalid="true"]:focus-visible {
+    --input-focus-color: color-mix(in oklab, var(--vp-color-background-contextual-danger) 40%, transparent);
+  }
+}

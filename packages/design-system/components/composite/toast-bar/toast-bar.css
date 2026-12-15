@@ -1,0 +1,19 @@
+[data-slot="toast-bar"] {
+  width: 100%; display: flex; align-items: flex-start; gap: var(--vp-space-stack-md);
+  border-radius: var(--vp-radius-input); padding: var(--vp-space-surface-inline-inset);
+  background: var(--vp-color-foreground-secondary); color: var(--vp-color-foreground-inverse);
+}
+[data-slot="toast-bar"][data-type="error"] { background: var(--vp-color-decor-background-rose-subtle); color: var(--vp-color-foreground-primary); }
+[data-slot="toast-bar"][data-type="success"] { background: var(--vp-color-decor-background-green-subtle); color: var(--vp-color-foreground-primary); }
+/* Icon centred on the title's first line (user 2026-11-26 "lệch"): frame = one title line, glyph centred in it. */
+[data-slot="toast-bar-icon-frame"] { flex-shrink: 0; display: flex; align-items: center; height: var(--vp-type-title-xs-line-height); }
+[data-slot="toast-bar-icon"] { display: flex; width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); color: var(--vp-color-background-surface-primary); }
+[data-type="error"] > [data-slot="toast-bar-icon-frame"] > span { color: var(--vp-color-foreground-danger); }
+[data-type="success"] > [data-slot="toast-bar-icon-frame"] > span { color: var(--vp-color-foreground-success); }
+[data-slot="toast-bar-content"] { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: var(--vp-space-inline-xs); }
+[data-slot="toast-bar-title"] { font: var(--vp-type-title-xs-weight) var(--vp-type-title-xs-size) / var(--vp-type-title-xs-line-height) var(--vp-type-title-xs-family); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-slot="toast-bar-body"] { font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+[data-slot="toast-bar"]:not([data-type="default"]) [data-slot="toast-bar-body"] { color: var(--vp-color-foreground-secondary); }
+[data-slot="toast-bar-close"] { display: inline-flex; flex: none; margin-top: var(--vp-space-button-press-block); border-radius: var(--vp-radius-surface-corner-small); color: inherit; }
+[data-slot="toast-bar-close-glyph"] { width: var(--vp-size-icon-sm); height: var(--vp-size-icon-sm); }
+[data-slot="toast-bar-close"]:focus-visible { outline: var(--vp-size-surface-stroke) solid var(--vp-color-component-surface-ring); }

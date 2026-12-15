@@ -1,0 +1,104 @@
+/* Badge slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  :where(.vp-badge-layout) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    height: var(--vp-size-badge);
+    padding-inline: var(--vp-space-badge-inset);
+    border-radius: var(--vp-radius-chip);
+    font-size: var(--vp-type-control-caption-size);
+    line-height: var(--vp-type-control-caption-line-height);
+    font-weight: var(--vp-type-control-caption-weight);
+  }
+  :where(.vp-badge-dot-layout) {
+    flex-shrink: 0;
+    width: var(--vp-size-badge-dot);
+    height: var(--vp-size-badge-dot);
+    border-radius: var(--vp-radius-indicator-round);
+    margin-right: var(--vp-space-inline-xs);
+  }
+  :where(.vp-badge-indicator-layout) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-radius: var(--vp-radius-indicator-round);
+    background-color: var(--vp-color-component-control-foreground-danger);
+    color: var(--vp-color-foreground-inverse);
+    font-family: var(--vp-type-caption-s-family);
+    font-size: var(--vp-type-caption-s-size);
+    line-height: var(--vp-type-caption-s-line-height);
+    font-weight: var(--vp-type-caption-s-weight);
+  }
+  :where(.vp-badge-default) {
+    background-color: var(--vp-color-background-surface-secondary);
+    color: var(--vp-color-component-control-foreground);
+  }
+  .vp-badge-bg-foreground { background-color: var(--vp-color-component-control-foreground); }
+  :where(.vp-badge-success) {
+    background-color: var(--vp-color-background-contextual-success-subtle);
+    color: var(--vp-color-foreground-success);
+  }
+  .vp-badge-success-dot { background-color: var(--vp-color-background-contextual-success); }
+  :where(.vp-badge-warning) {
+    background-color: var(--vp-color-background-contextual-warning-subtle);
+    color: var(--vp-color-foreground-warning);
+  }
+  .vp-badge-warning-dot { background-color: var(--vp-color-background-contextual-warning); }
+  :where(.vp-badge-danger) {
+    background-color: var(--vp-color-background-contextual-danger-subtle);
+    color: var(--vp-color-foreground-danger);
+  }
+  .vp-badge-danger-dot { background-color: var(--vp-color-background-contextual-danger); }
+  :where(.vp-badge-info) {
+    background-color: var(--vp-color-background-contextual-info-subtle);
+    color: var(--vp-color-foreground-info);
+  }
+  .vp-badge-info-dot { background-color: var(--vp-color-background-contextual-info); }
+  .vp-badge-indicator-label, .vp-badge-indicator-number {
+    height: var(--vp-size-badge-indicator);
+    padding-inline: var(--vp-space-inline-xs);
+  }
+  .vp-badge-indicator-number { min-width: var(--vp-size-badge-indicator); }
+  .vp-badge-indicator-dot {
+    width: var(--vp-size-badge-indicator-dot);
+    height: var(--vp-size-badge-indicator-dot);
+  }
+  .vp-badge-indicator-outline {
+    box-shadow: 0 0 0 var(--vp-size-focus-ring) var(--vp-color-border-on-surface);
+  }
+}
+
+
+@layer components {
+  [data-slot="badge-destination"] {
+    padding-inline: var(--vp-space-badge-inset);
+    padding-block: var(--vp-space-detail-gap);
+    border-radius: var(--vp-radius-chip);
+    font-size: var(--vp-type-transfer-destination-compact-size);
+    line-height: var(--vp-type-transfer-destination-compact-line-height);
+    font-weight: var(--vp-type-transfer-destination-compact-weight);
+  }
+  [data-slot="badge-destination"][data-destination="wallet"] {
+    background-color: var(--vp-color-component-transfer-destination-wallet-fill);
+    color: var(--vp-color-component-transfer-destination-wallet-ink);
+  }
+  [data-slot="badge-destination"][data-destination="bank"] {
+    background-color: var(--vp-color-component-transfer-destination-bank-fill);
+    color: var(--vp-color-component-transfer-destination-bank-ink);
+  }
+  [data-slot="badge-destination"][data-presentation="detected"] {
+    padding-inline: var(--vp-space-badge-detected-inset);
+    padding-block: var(--vp-space-stack-xs);
+  }
+  [data-slot="badge-destination"][data-presentation="hint"] {
+    padding-inline: var(--vp-space-chip-inset);
+    padding-block: var(--vp-space-detail-stack);
+    font-size: var(--vp-type-transfer-destination-hint-size);
+    line-height: var(--vp-type-transfer-destination-hint-line-height);
+    font-weight: var(--vp-type-transfer-destination-hint-weight);
+  }
+}

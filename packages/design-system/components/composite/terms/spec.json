@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "terms",
+  "name": "Terms",
+  "tier": "composite",
+  "purpose": "Render the existing terms text and optional controlled checkbox.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "div",
+      "required": false
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Terms copy and caller-owned links."
+    },
+    "withCheckbox": {
+      "type": "boolean",
+      "description": "Shows the controlled checkbox beside the terms copy."
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Controlled checkbox state."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Called with the checkbox state after activation."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "fixed-bottom"
+      ],
+      "default": "default",
+      "description": "Selects the standard or fixed-bottom terms presentation."
+    }
+  },
+  "states": [
+    "text",
+    "checkbox",
+    "checked",
+    "unchecked",
+    "prototype-default",
+    "prototype-fixed-bottom",
+    "prototype-group",
+    "fixed-bottom"
+  ],
+  "tokens": {
+    "root.text": "type-body-xs",
+    "root.text-color": "color-foreground-secondary",
+    "root.gap@checkbox": "space-stack-md",
+    "content.text": "type-body-xs",
+    "content.text-color": "color-foreground-secondary",
+    "content.text@link": "type-caption-m-subtle",
+    "content.text-color@link": "color-foreground-primary",
+    "root.padding-block@checkbox": "space-button-press-block",
+    "content.text@fixed-bottom": "type-caption-s",
+    "content.text-color@fixed-bottom": "color-foreground-success",
+    "content.text@fixed-bottom-family": "type-heading-xl",
+    "content.text@fixed-bottom-line-height": "size-product-icon",
+    "content.text@fixed-bottom-weight": "type-title-m-subtle",
+    "root.gap@fixed-bottom": "space-stack-sm",
+    "root.padding-block@fixed-bottom": "space-stack-sm",
+    "div.fill": "color-background-surface-sub-primary",
+    "div.radius": "radius-input",
+    "div.padding-inline": "space-surface-inline-inset",
+    "div.padding-block": "space-inline-xs",
+    "div.padding-block@row": "space-surface-block-inset"
+  },
+  "spacing": [
+    {
+      "relation": ".vp-product-mt-2px: margin-top frame/content or adjacent content",
+      "level": 2,
+      "token": "space-button-press-block"
+    },
+    {
+      "relation": ".vp-product-gap-3: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "terms.trang-thai-bb6b3b",
+      "rule": "Xin đồng ý bằng dòng điều khoản có ô tích, mặc định chưa tích; nút tiếp tục khoá đến khi tích đủ.",
+      "type": "trang-thai",
+      "related": [
+        "checkbox",
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F26"
+        }
+      ]
+    },
+    {
+      "code": "terms.ghep-5d58fb",
+      "rule": "Dòng dẫn tới chính sách là dòng điều khoản không có ô tích, đặt trên các ô đồng ý.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 block (2 placements) · F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

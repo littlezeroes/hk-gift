@@ -1,0 +1,41 @@
+/* Payment room · extras on top of the shared iteration-room shell (../utilities-room/room.css). */
+.pr-state-nav{display:grid;grid-template-columns:32px 1fr 32px;gap:6px;align-items:center}
+.pr-state-nav select{min-width:0}
+.pr-state-nav .ir-btn{padding:0;height:36px}
+.pr-state-title{color:var(--ir-fg);font-size:12px;line-height:16px}
+.pr-state-title small{display:block;color:var(--ir-muted);font-size:11px}
+
+/* decision axes (left) */
+.pr-axis{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ir-line);border-radius:12px}
+.pr-axis[data-on]{border-color:var(--ir-line-strong);background:var(--ir-hover)}
+.pr-axis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;font-weight:600;text-align:left}
+.pr-axis-head small{color:var(--ir-muted);font-size:11px;font-weight:500}
+.pr-axis[data-on] .pr-axis-head small{color:var(--ir-pin)}
+.pr-axis-hint{margin:0;color:var(--ir-muted);font-size:12px;line-height:16px}
+.pr-options{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.pr-options button{width:100%;display:flex;align-items:flex-start;gap:8px;padding:6px;border:0;border-radius:8px;background:transparent;text-align:left}
+.pr-options button:hover{background:var(--ir-sel)}
+.pr-options b{display:block;font-size:13px;line-height:18px;font-weight:600}
+.pr-options small{display:block;color:var(--ir-muted);font-size:12px;line-height:16px}
+.pr-options button[aria-checked=true] small{color:#d4d4d8}
+.pr-mark{flex:none;width:14px;height:14px;margin-top:2px;border:1.5px solid var(--ir-line-strong);border-radius:50%}
+.pr-mark[data-multi]{border-radius:4px}
+.pr-options button[aria-checked=true] .pr-mark{border-color:var(--ir-fg);background:radial-gradient(circle,var(--ir-fg) 0 3.5px,transparent 4px)}
+.pr-options button[aria-checked=true] .pr-mark[data-multi]{background:var(--ir-fg);box-shadow:inset 0 0 0 2.5px var(--ir-panel)}
+
+/* canvas (centre): every option of the axis side by side + Kết hợp */
+.pr-canvas{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;padding:20px 24px 88px}
+.pr-row{display:flex;align-items:flex-start;gap:24px;width:max-content;margin-inline:auto}
+.pr-phone{margin:0;display:flex;flex-direction:column;gap:10px}
+.pr-phone figcaption{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pr-phone-head{display:flex;align-items:center;justify-content:center;gap:8px}
+.pr-phone-head strong{font-size:14px}
+.pr-phone figcaption p{margin:0;color:var(--ir-muted);font-size:12px;line-height:16px}
+.pr-phone-actions{display:flex;gap:6px;margin-top:auto}
+.pr-tag{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ir-done) 18%,transparent);color:var(--ir-done);font-size:11px;font-weight:600}
+
+.pr-phone[data-combined] .ir-device{box-shadow:0 0 0 2px var(--ir-pin),0 24px 60px -24px rgba(0,0,0,.6)}
+.pr-phone[data-combined] .pr-phone-head strong{color:var(--ir-pin)}
+.pr-sep{align-self:stretch;width:1px;margin-top:4px;background:var(--ir-line-strong)}
+.ir-device .pr-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+.pr-phone figcaption p{min-height:32px}

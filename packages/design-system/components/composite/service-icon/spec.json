@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "service-icon",
+  "name": "ServiceIcon",
+  "tier": "composite",
+  "purpose": "Render the existing host-styled decorative service glyph.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "treatment": {
+      "type": "enum",
+      "enum": [
+        "outline",
+        "duotone"
+      ]
+    }
+  },
+  "states": [
+    "outline",
+    "duotone"
+  ],
+  "tokens": {},
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

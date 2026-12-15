@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "pay-bill",
+  "name": "PayBill",
+  "tier": "composite",
+  "purpose": "Display the payment breakdown, optional total and optional details action.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "paper",
+      "required": true
+    },
+    {
+      "slot": "rows",
+      "required": true
+    },
+    {
+      "slot": "row",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": true
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "unit",
+      "required": false
+    },
+    {
+      "slot": "divider",
+      "required": false
+    },
+    {
+      "slot": "summary",
+      "required": false
+    },
+    {
+      "slot": "total-label",
+      "required": false
+    },
+    {
+      "slot": "total",
+      "required": false
+    },
+    {
+      "slot": "loading",
+      "required": false
+    },
+    {
+      "slot": "details",
+      "required": false
+    }
+  ],
+  "props": {
+    "invalid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Reports the validation state. The surface remains the neutral paper color in the shipped flow."
+    },
+    "details": {
+      "type": "object",
+      "description": "Existing TypeScript signature: { label: string; onPress: () => void }."
+    },
+    "rows": {
+      "type": "array",
+      "description": "Existing TypeScript signature: { label: string; value: React.ReactNode; strong?: boolean }[]."
+    },
+    "total": {
+      "type": "object",
+      "description": "Omit the total block with null, or pass { label, value }. A null value reserves a visible dash."
+    },
+    "state": {
+      "type": "enum",
+      "enum": [
+        "shown",
+        "loading",
+        "hidden"
+      ],
+      "default": "shown"
+    }
+  },
+  "states": [
+    "shown",
+    "loading",
+    "hidden",
+    "invalid",
+    "strong",
+    "empty"
+  ],
+  "tokens": {
+    "root.padding-block": "space-stack-md",
+    "root.padding-inline": "space-surface-block-inset",
+    "paper.padding-inline": "space-stack-md",
+    "paper.padding-block": "space-stack-lg",
+    "paper.padding-block@strong": "space-button-press-block",
+    "paper.fill": "color-background-surface-sub-primary",
+    "paper.stroke": "color-component-glass-ink",
+    "paper.height": "size-product-bill-tooth-height",
+    "paper.radius": "size-product-bill-tooth-radius",
+    "paper.stroke-width": "size-product-stroke",
+    "paper.width": "size-product-caption",
+    "paper.motion": "motion-product-bill-print-duration",
+    "paper.motion@shown": "motion-product-bill-print-easing",
+    "rows.gap": "space-stack-sm",
+    "row.gap": "space-stack-lg",
+    "row.height": "type-body-s",
+    "row.height@strong": "size-product-amount-size",
+    "row.padding-block@strong": "space-stack-xs",
+    "label.text": "type-body-s",
+    "label.text@strong": "type-body-m",
+    "label.text-color": "color-foreground-secondary",
+    "value.text": "type-title-xs",
+    "value.text@strong": "type-title-xl",
+    "value.text-color": "color-foreground-primary",
+    "total-label.text": "type-body-m",
+    "total-label.text-color": "color-foreground-primary",
+    "divider.gap": "space-surface-block-inset",
+    "summary.gap": "space-inline-lg",
+    "summary.height": "size-product-amount-size",
+    "total.text": "type-heading-m",
+    "total.text@shown": "type-product-bold",
+    "total.text@empty": "type-product-extrabold",
+    "total.text-color": "color-foreground-amount-total",
+    "total.text-color@empty": "color-foreground-tertiary",
+    "details.height": "size-text-button-lg",
+    "details.padding-block": "space-stack-xs"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge to bill",
+      "token": "space-surface-block-inset",
+      "level": "frame"
+    },
+    {
+      "relation": "bill top to rows",
+      "token": "space-stack-md",
+      "level": "frame"
+    },
+    {
+      "relation": "payment breakdown rows",
+      "token": "space-stack-sm",
+      "level": 1
+    },
+    {
+      "relation": "total label to value",
+      "token": "space-inline-lg",
+      "level": 1
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Loading announces a fee check. Hidden bills retain space and are hidden from accessibility. Details keeps its position during loading."
+  }
+}

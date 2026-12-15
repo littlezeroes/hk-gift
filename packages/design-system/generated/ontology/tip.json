@@ -1,0 +1,123 @@
+/* GENERATED — do not edit */
+{
+  "id": "tip",
+  "name": "Tip",
+  "tier": "composite",
+  "purpose": "Render the existing click-toggle text tip and outside-click dismissal.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "tip.khi-dung-1895a4",
+        "rule": "Dùng tiết chế; cần nhiều gợi ý tức là câu chữ trên màn cần rõ hơn.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "tip.thay-bang-a204a4",
+        "rule": "Chỉ chứa chữ; không link, không nút, không tiêu đề — cần thế thì dùng khung nổi.",
+        "related": [
+          "popover"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "tip.thay-bang-6b6fb8",
+        "rule": "Không để thông tin quan trọng hay lỗi chỉ trong gợi ý; cần thì dùng dialog hoặc báo tại chỗ.",
+        "related": [
+          "dialog"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "tip.trang-thai-ae7cc3",
+        "rule": "Gợi ý không che cụm chữ của nó hay nội dung người dùng đang cần.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "tip.noi-dung-297df6",
+        "rule": "Nội dung gợi ý một–hai câu, nói rõ cụm chữ nó giải thích, không quảng cáo.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "use-instead",
+        "to": "dialog",
+        "rule": "tip.thay-bang-6b6fb8"
+      },
+      {
+        "relation": "use-instead",
+        "to": "popover",
+        "rule": "tip.thay-bang-a204a4"
+      }
+    ],
+    "in": []
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "radius-input",
+    "size-product-art-inset",
+    "size-product-badge-icon",
+    "size-product-benefit-gap",
+    "size-product-motion-distance",
+    "size-product-small-inset",
+    "size-product-stroke",
+    "size-product-tip-shadow-blur",
+    "size-product-tip-text",
+    "size-product-tip-width",
+    "space-button-press-block",
+    "space-inline-sm",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "type-body-l"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

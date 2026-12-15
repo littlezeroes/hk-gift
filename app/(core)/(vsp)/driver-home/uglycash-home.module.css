@@ -1,0 +1,158 @@
+/* UGLYCASH reference structure, with VSP brand tokens and existing navigation. */
+.screen[data-home-concept="uglycash"] { position: relative; width: 100%; max-width: 390px; min-height: 100dvh; margin: 0 auto; overflow-x: clip; background: var(--wallet-ugly-canvas); --wallet-home-content-surface: var(--wallet-ugly-canvas); }
+.header { background: transparent; }
+.earningBack[data-slot="button"] { width: 100%; height: 96px; align-items: flex-start; padding: var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-md-inline); color: var(--foreground-white); border-radius: var(--app-radius-card); }
+.earningBack[data-slot="button"] > span:first-child { background: linear-gradient(135deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-white) 3%, transparent)); border-radius: inherit; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent); }
+.earningBack[data-slot="button"] > span:last-child { width: 100%; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.earningLabel { display: inline-flex; align-items: center; gap: var(--vp-space-inline-md); }
+.balanceSection { position: relative; margin-top: calc(-1 * var(--vp-space-section-group-gap)); }
+.bodySheet { position: relative; margin-top: 0; padding-top: 0; background: transparent; }
+.balanceCard { padding: var(--vp-space-card-padding); border-radius: var(--app-radius-card); background: var(--card); }
+.eye[data-slot="button"] { width: 24px; height: 24px; padding: 0; }
+.eye[data-slot="button"] > span:first-child { background: transparent; }
+.amount { margin: var(--vp-space-stack-sm) 0 var(--vp-space-stack-md); font-family: var(--font-title-family); font-size: clamp(32px, 10vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -1.8px; font-variant-numeric: tabular-nums; }
+.serviceCard { display: flex; align-items: center; gap: var(--vp-space-inline-md); padding: var(--vp-space-card-padding); border-radius: var(--app-radius-card); background: var(--card); }
+.serviceCta[data-slot="button"] { --btn-primary-bg: var(--wallet-home-crest); --btn-primary-fg: var(--foreground-white); padding-inline: var(--vp-space-button-padding-md-inline); box-shadow: none; }
+
+/* Continuous Revolut canvas, with no independent sheet surface. */
+.screen.homeCanvas[data-home-concept="uglycash"] {
+  background-color: var(--wallet-ugly-canvas);
+  background-image: var(--wallet-canvas-gradient);
+  background-repeat: no-repeat;
+  background-size: var(--wallet-canvas-gradient-size);
+}
+.header { position: relative; --foreground: var(--foreground-white); color: var(--foreground); }
+.screen > section { position: relative; }
+.screen .actions { --foreground: var(--foreground-white); color: var(--foreground); padding-bottom: 0; }
+
+.screen[data-home-concept="uglycash"] .actions nav[aria-label="Thao tác ví"] { margin-top: 0; }
+
+.screen.homeCanvas[data-home-concept="uglycash"] {
+  --wallet-home-accent: var(--wallet-background-accent);
+  --wallet-home-crest: oklch(from var(--wallet-background-accent) .42 calc(c * .35) h);
+  --wallet-hero-effect-height: calc(var(--ugly-hero-end, 400px) + 8px);
+  --wallet-canvas-gradient: linear-gradient(to bottom,
+    var(--wallet-home-crest) 0px,
+    var(--wallet-home-crest) calc(var(--ugly-hero-end, 400px) - 8px),
+    color-mix(in srgb, var(--wallet-home-crest) 12%, transparent) calc(var(--ugly-hero-end, 400px) + 8px),
+    transparent calc(var(--ugly-hero-end, 400px) + 56px));
+  --wallet-shader-a: color-mix(in srgb, var(--wallet-home-crest) 65%, var(--surface-black));
+  --wallet-shader-b: color-mix(in srgb, var(--wallet-home-crest) 90%, var(--surface-black));
+  --wallet-shader-c: var(--wallet-home-crest);
+  --wallet-shader-d: color-mix(in srgb, var(--wallet-home-crest) 80%, var(--vp-color-background-contextual-white));
+}
+
+.screen.homeCanvas[data-home-concept="uglycash"] { background-size: 100% 100%; }
+.homeCanvas [data-wallet-shader-state="ready"] { opacity: .32; }
+.bodySheet section[aria-label="Dành cho bạn"] h3 { font-size: 24px; line-height: 28px; letter-spacing: -.6px; }
+
+/* Reminder stays part of the content rhythm, with a quieter glass stack. */
+.screen .reminderCompact[class] [data-reminder-stack] { padding-bottom: var(--vp-space-stack-sm); }
+.screen .reminderCompact[class] [data-reminder-stack] > div [data-reminder-card],
+.screen .reminderCompact[class] [data-reminder-stack] > div [data-reminder-layer] {
+  min-height: 64px;
+  border-radius: var(--app-radius-card);
+  border: 0;
+  background: var(--wallet-quiet-reminder-glass);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--surface-black) 4%, transparent);
+}
+.screen .reminderCompact[class] [data-reminder-stack] > div [data-reminder-card] { padding: var(--vp-space-stack-sm) var(--vp-space-card-padding-compact); }
+.reminderCompact [data-reminder-stack] > div [data-reminder-card] > img { width: 32px; height: 32px; }
+.reminderCompact [data-reminder-stack] > div [data-reminder-card] .typo-body-s { font-size: 12px; line-height: 16px; }
+.screen .reminderCompact[class] [data-reminder-stack] > div [data-reminder-layer="2"] { top: 4px; opacity: .45; }
+.screen .reminderCompact[class] [data-reminder-stack] > div [data-reminder-layer="3"] { top: 8px; opacity: .25; box-shadow: none; }
+
+.screen.homeCanvas[data-background-tone="mono"] {
+  --wallet-home-crest: var(--wallet-mono-crest);
+  --wallet-shader-a: var(--wallet-mono-shader-a);
+  --wallet-shader-b: var(--wallet-mono-shader-b);
+  --wallet-shader-c: var(--wallet-mono-shader-c);
+  --wallet-shader-d: var(--wallet-mono-shader-d);
+}
+.screen[data-background-tone="mono"] .header,
+.screen[data-background-tone="mono"] .actions {
+  --foreground: var(--wallet-balance-card-ink);
+  --foreground-secondary: var(--wallet-balance-card-secondary);
+  color: var(--foreground);
+}
+.screen[data-background-tone="mono"] .earningBack[data-slot="button"] { color: var(--wallet-balance-card-ink); }
+.screen[data-background-tone="mono"] .earningBack[data-slot="button"] > span:first-child { background: color-mix(in srgb, var(--card) 35%, transparent); }
+.screen[data-background-tone="mono"] .serviceCta[data-slot="button"] { --btn-primary-bg: var(--brand); --btn-primary-fg: var(--brand-foreground); }
+
+/* Flat layout study: balance first, earning attached below, equal action weights. */
+.screen.homeCanvas[data-background-tone="layout"] {
+  background: var(--wallet-ugly-canvas);
+  --wallet-home-crest: var(--wallet-mono-crest);
+}
+.screen[data-background-tone="layout"] .header,
+.screen[data-background-tone="layout"] .actions {
+  --foreground: var(--wallet-balance-card-ink);
+  --foreground-secondary: var(--wallet-balance-card-secondary);
+  color: var(--foreground);
+}
+.screen[data-background-tone="layout"] .balanceSection { margin-top: var(--vp-space-stack-lg); z-index: 1; }
+.screen[data-background-tone="layout"] .balanceCard { padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); }
+.screen[data-background-tone="layout"] .balanceCard > div > div { width: 100%; justify-content: space-between; }
+.screen[data-background-tone="layout"] .amount { margin: var(--vp-space-stack-md) 0 0; font-size: 36px; letter-spacing: -1.2px; }
+.screen[data-background-tone="layout"] .earningSection { margin-top: calc(-1 * var(--vp-space-stack-xl)); }
+.screen[data-background-tone="layout"] .earningBack[data-slot="button"] {
+  margin-top: 0; height: 84px; padding: var(--vp-space-section-group-gap) var(--vp-space-button-padding-md-inline) var(--vp-space-button-padding-lg-block); align-items: center;
+  color: var(--wallet-balance-card-ink);
+}
+.screen[data-background-tone="layout"] .serviceCta[data-slot="button"] {
+  --btn-primary-bg: var(--wallet-balance-card-ink);
+  --btn-primary-fg: var(--card);
+}
+.screen[data-background-tone="layout"] *,
+.screen[data-background-tone="layout"] *::before,
+.screen[data-background-tone="layout"] *::after {
+  animation: none !important; backdrop-filter: none !important; box-shadow: none !important;
+}
+.screen[data-background-tone="layout"] [data-deposit-glass]::after { content: none !important; }
+.screen[data-background-tone="layout"] [data-slot="button"] > span:first-child {
+  background: var(--card) !important; border: 0 !important;
+}
+.screen[data-background-tone="layout"] .earningBack[data-slot="button"] > span:first-child { background: var(--wallet-earning-surface) !important; }
+.screen[data-background-tone="layout"] .serviceCta[data-slot="button"] > span:first-child { background: var(--wallet-balance-card-ink) !important; }
+.screen[data-background-tone="layout"] .eye[data-slot="button"] > span:first-child { background: transparent !important; }
+.screen[data-background-tone="layout"] .reminderCompact[class] [data-reminder-stack] > div [data-reminder-card],
+.screen[data-background-tone="layout"] .reminderCompact[class] [data-reminder-stack] > div [data-reminder-layer] { background: var(--card); }
+.screen[data-background-tone="layout"] .bodySheet :global(.bg-background) { background: var(--card); }
+.screen[data-background-tone="layout"] .actions { padding-top: var(--vp-space-section-gap); }
+.screen[data-background-tone="layout"] .actions nav > div:first-child { gap: var(--vp-space-inline-lg); }
+.screen[data-background-tone="layout"] .actions nav > div:first-child > div > [data-slot="button"] { width: 48px; height: 48px; }
+.screen[data-background-tone="layout"] .actions nav > div:first-child > div > span { font-size: 12px; line-height: 18px; font-weight: 500; }
+.screen[data-background-tone="layout"] [data-deposit-glass][data-slot="button"] { color: var(--wallet-balance-card-ink) !important; }
+.screen[data-background-tone="layout"] .actions nav > div:first-child > [data-deposit-glass][data-slot="button"] { color: var(--card) !important; }
+.screen[data-background-tone="layout"] .actions nav > div:first-child > [data-deposit-glass][data-slot="button"] > span:first-child { background: var(--wallet-balance-card-ink) !important; }
+
+/* Navigation keeps its original glass material in the flat layout study. */
+.screen[data-background-tone="layout"] [data-home-navigation] {
+  background: var(--overlay-evaluated);
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  box-shadow: var(--shadow-sheet) !important;
+}
+
+/* Wealthsimple Cash reference: equal square controls, separate compact labels. */
+.screen.homeCanvas[data-background-tone="fintech"] { background: var(--wallet-ugly-canvas); }
+.screen[data-background-tone="fintech"] .serviceCta[data-slot="button"] { color: var(--foreground); }
+.screen[data-background-tone="fintech"] .serviceCta[data-slot="button"] > span:first-child { background: var(--secondary); }
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] > div:first-child {
+  gap: var(--vp-space-inline-lg); justify-content: space-between;
+}
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] > div:first-child > div {
+  gap: var(--vp-space-inline-lg);
+}
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] > div:first-child > div > [data-slot="button"] {
+  width: 100%; max-width: 80px; height: auto; aspect-ratio: 1;
+  border-radius: var(--vp-radius-list-group);
+}
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] > div:first-child > div > [data-slot="button"] > span:first-child {
+  border: 1px solid var(--border) !important;
+  border-radius: inherit;
+}
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] > div:first-child > div > span {
+  font-size: 12px; line-height: 18px; font-weight: 600;
+}
+.screen[data-background-tone="layout"] .actions nav[data-action-layout="wealthsimple"] [data-slot="button"] svg { width: 24px; height: 24px; }

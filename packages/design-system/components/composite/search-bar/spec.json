@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "search-bar",
+  "name": "SearchBar",
+  "tier": "composite",
+  "purpose": "Enter and clear a search query.",
+  "props": {
+    "value": {
+      "type": "string",
+      "description": "Controlled search query."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Receives the updated search query."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Prompt shown when the query is empty.",
+      "default": "Search"
+    },
+    "onClear": {
+      "type": "object",
+      "description": "Called when the clear action is pressed."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes on the search container."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "transfer-compact",
+        "transfer-recipient"
+      ],
+      "default": "default",
+      "description": "Uses the standard search bar or the compact transfer sheet treatments."
+    },
+    "trailing": {
+      "type": "object",
+      "description": "Optional content beside the search field in the core compatibility composition."
+    },
+    "action": {
+      "type": "object",
+      "description": "Action shown inside the field while the query is empty."
+    },
+    "glass": {
+      "type": "boolean",
+      "default": false,
+      "description": "Apply the glass material to the field."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Closes the GlassSearchBar row."
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Đóng tìm kiếm",
+      "description": "Accessible label for the glass row close button."
+    },
+    "rowClassName": {
+      "type": "string",
+      "description": "Compatibility classes on the glass row."
+    },
+    "rowProps": {
+      "type": "object",
+      "description": "Native attributes on the glass row."
+    }
+  },
+  "states": [
+    "empty",
+    "focus",
+    "typing",
+    "filled",
+    "disabled",
+    "read-only",
+    "placeholder",
+    "easing"
+  ],
+  "tokens": {
+    "root.height": "size-touch-target",
+    "root.radius": "radius-chip",
+    "root.fill": "color-component-background-search",
+    "root.gap": "space-stack-sm",
+    "root.padding-inline": "space-stack-lg",
+    "root.motion": "motion-input-control-duration",
+    "root.motion@easing": "motion-control-easing",
+    "root.stroke-width@focus": "x-search-bar-focus-stroke",
+    "root.stroke@focus": "color-border-focus-ring",
+    "leading.icon-size": "size-icon-md",
+    "leading.icon-color": "color-foreground-secondary",
+    "search-glyph.icon-size": "size-icon-md",
+    "value.text": "type-input-text",
+    "input.text": "type-input-text",
+    "input.text-color": "color-foreground-primary",
+    "input.opacity": "x-search-bar-input-opacity",
+    "input.text-color@placeholder": "color-foreground-placeholder",
+    "clear.icon-size": "size-icon-sm",
+    "clear.icon-color": "color-foreground-tertiary",
+    "root.gap@transfer": "space-item-gap-compact",
+    "root.padding-block@transfer": "space-surface-block-inset",
+    "root.padding-inline@transfer": "space-surface-inline-inset",
+    "root.padding-block@transfer-recipient": "space-stack-md",
+    "root.radius@transfer": "radius-surface-inset",
+    "root.fill@transfer": "color-background-surface-secondary",
+    "leading.icon-size@transfer-recipient": "size-product-status-badge",
+    "clear.icon-size@transfer": "size-chip-close",
+    "root.gap@trailing": "space-stack-md",
+    "root.padding-inline@action": "space-stack-lg",
+    "root.gap@action": "space-stack-sm",
+    "input.text@transfer": "type-body-s",
+    "input.text@transfer-recipient": "type-home-membership-action",
+    "root.height@glass": "size-inputs-search-dock",
+    "root.gap@glass": "space-stack-sm",
+    "clear.fill@glass": "color-background-contextual-overlay-evaluated",
+    "input.text@transfer-weight": "type-title-xs-subtle",
+    "root.padding-block@glass": "space-input-block-inset",
+    "input.gap@transfer-recipient": "space-detail-gap"
+  },
+  "spacing": [
+    {
+      "relation": "root edge ↔ content",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "icon ↔ input ↔ clear",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "search-bar.noi-dung-d013f6",
+      "rule": "Placeholder bắt đầu bằng 'Tìm kiếm' rồi nói rõ tìm gì.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/6 · F06,F07,F08,F23,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/search-fields"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/search/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/app-bars/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "search-bar.ghep-6638a8",
+      "rule": "Ô tìm người nhận có nút 'Dán' bên trong.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F06,F08"
+        }
+      ]
+    },
+    {
+      "code": "search-bar.khi-dung-3336da",
+      "rule": "Chỉ đặt ô tìm kiếm khi có nhiều mục; ít dữ liệu, nhìn một lần là thấy thì không cần.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/search/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/search/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "search-bar.core-composition",
+      "rule": "Hiển thị action khi ô tìm kiếm trống.",
+      "type": "ghep",
+      "strength": "manh",
+      "source": {
+        "type": "screen",
+        "ref": "app/(core)/(vsp)/core-wallet/flows/_quick-transfer.tsx"
+      }
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "leading",
+      "required": true
+    },
+    {
+      "slot": "search-glyph",
+      "required": false,
+      "component": "icon"
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "input",
+      "required": true
+    },
+    {
+      "slot": "preview-caret",
+      "required": false,
+      "component": "input-caret"
+    },
+    {
+      "slot": "clear",
+      "required": false
+    },
+    {
+      "slot": "clear-glyph",
+      "required": false,
+      "component": "clear-icon"
+    }
+  ]
+}

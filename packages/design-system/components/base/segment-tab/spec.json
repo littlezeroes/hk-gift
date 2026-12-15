@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "segment-tab",
+  "name": "SegmentTab",
+  "tier": "base",
+  "purpose": "Switch between existing controlled segmented options.",
+  "props": {
+    "items": {
+      "type": "array",
+      "description": "Existing items API: SegmentTabItem[]."
+    },
+    "value": {
+      "type": "string",
+      "description": "Existing value API: string."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Existing onChange API: (value: string) => void."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Existing disabled API: boolean."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "camera"
+      ],
+      "description": "The camera profile uses intrinsic-width options over the scanner feed."
+    }
+  },
+  "states": [
+    "selected",
+    "unselected",
+    "disabled",
+    "focus-visible",
+    "reduced-motion"
+  ],
+  "tokens": {
+    "root.width": "size-inputs-segment-track",
+    "root.min-height": "size-touch-target",
+    "root.padding-inline": "space-inline-sm",
+    "root.fill": "color-background-surface-primary",
+    "root.stroke-width": "size-inputs-stroke",
+    "root.stroke": "color-foreground-primary",
+    "root.radius": "radius-action-pill",
+    "root.shadow": "color-foreground-white",
+    "root.height@blur": "size-inputs-pin-dot",
+    "root.stroke-width@shadow": "size-inputs-focus-stroke",
+    "root.gap@shadow": "size-inputs-key-inset",
+    "thumb.width": "size-inputs-key-gap",
+    "thumb.fill": "color-background-surface-primary",
+    "thumb.gap@shadow": "size-inputs-connector-offset",
+    "thumb.motion": "motion-input-segment-duration",
+    "thumb.motion@easing": "motion-input-segment-easing",
+    "option.min-height": "size-inputs-control",
+    "option.padding-block": "space-stack-sm",
+    "option.padding-inline": "space-stack-md",
+    "option.text-color": "color-foreground-secondary",
+    "option.text": "type-inputnative-title-xs",
+    "option.text@normal": "type-body-s",
+    "option.text@selected": "type-title-xs",
+    "option.text-color@selected": "color-foreground-primary",
+    "option.text-color@disabled": "color-disabled-foreground",
+    "option.stroke@focus": "color-foreground-info",
+    "root.fill@camera": "color-component-camera-segment-track",
+    "root.radius@camera": "radius-chip",
+    "root.padding-inline@camera": "space-inline-xs",
+    "option.padding-inline@camera": "space-button-padding-md-inline",
+    "option.padding-block@camera": "space-button-padding-md-block",
+    "option.text-color@camera": "color-component-qr-preview-disabled-tab-ink",
+    "option.padding-inline@camera-selected": "space-card-padding-spacious",
+    "option.text@camera": "type-title-s",
+    "option.fill@camera-selected": "color-background-contextual-white",
+    "option.stroke@camera-selected": "color-component-surface-highlight-pigment",
+    "option.shadow@camera-selected": "color-component-rest-shadow"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within segment-tab",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "stack md within segment-tab",
+      "level": 1,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "stack sm within segment-tab",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "segment-tab.ghep-352188",
+      "rule": "Các lựa chọn rộng bằng nhau.",
+      "type": "ghep",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/tabs.mdx"
+        }
+      ]
+    },
+    {
+      "code": "segment-tab.noi-dung-f81332",
+      "rule": "Nhãn là danh từ ngắn, hai đến ba chữ, không xuống dòng; dùng toàn chữ hoặc toàn icon, không trộn.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/segmented-buttons/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "segment-tab.phan-biet-a68568",
+      "rule": "Có/không, bật/tắt thì dùng toggle; hai phương án đối lập như danh sách/bản đồ thì dùng segment-tab.",
+      "type": "phan-biet",
+      "related": [
+        "toggle"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "segment-tab.ghep-442028",
+      "rule": "Từ hai đến năm lựa chọn; nhiều hơn thì dùng chip.",
+      "type": "ghep",
+      "related": [
+        "chip"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/segmented-buttons/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "segment-tab.trang-thai-fb6e8c",
+      "rule": "Luôn có đúng một lựa chọn được chọn; lựa chọn mặc định cố định, thường là ô đầu.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/tabs.mdx"
+        }
+      ]
+    },
+    {
+      "code": "segment-tab.trang-thai-5a08f2",
+      "rule": "Mọi ô đều là lựa chọn giữ trạng thái chọn; không đặt ô làm hành động vào cùng.",
+      "type": "trang-thai",
+      "related": [
+        "button-group"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/button-groups/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "thumb",
+      "required": false
+    },
+    {
+      "slot": "option",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+/* Màn O2O mini app VinFast (Huy 07/12). Chỉ token. */
+.vfo-try { position: absolute; inset: 0; background: var(--vp-color-background-contextual-inverse); overflow: hidden; }
+.vfo-try-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--vp-motion-duration-medium, .35s) ease; }
+.vfo-try-img[data-on] { opacity: 1; }
+.vfo-try-top { position: relative; z-index: 2; }
+.vfo-try-top [data-slot="header-title-text"], .vfo-try-top button { color: var(--vp-color-foreground-inverse); }
+.vfo-try-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--vp-space-stack-xs);
+  padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) calc(var(--vp-size-44) * 2 + var(--vp-space-stack-lg));
+  background: linear-gradient(to top, rgb(from var(--vp-color-background-contextual-inverse) r g b / .8), transparent); }
+.vfo-on-dark { color: var(--vp-color-foreground-inverse); }
+.vfo-on-dark-2 { color: var(--vp-color-foreground-inverse); opacity: .8; }
+.vfo-chips { display: flex; gap: var(--vp-space-inline-sm); overflow-x: auto; scrollbar-width: none; padding-top: var(--vp-space-stack-sm); }
+.vfo-chips > * { flex: none; }
+.vfo-center { justify-content: center; padding-top: 0; }
+.vfo-custom { display: flex; flex-direction: column; gap: var(--vp-space-section-gap); padding-bottom: calc(var(--vp-size-44) * 2); }
+.vfo-stage { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; margin: 0 var(--vp-space-screen-inset); border-radius: var(--vp-radius-12); corner-shape: superellipse(1.6); overflow: hidden; background: var(--vp-color-background-surface-secondary); }
+.vfo-car { width: 92%; object-fit: contain; }
+.vfo-inner, .vfo-hero { width: 100%; height: 100%; object-fit: cover; }
+.vfo-hero { height: auto; aspect-ratio: 16 / 10; width: auto; margin: 0 var(--vp-space-screen-inset); border-radius: var(--vp-radius-12); corner-shape: superellipse(1.6); }
+.vfo-block { display: flex; flex-direction: column; gap: var(--vp-space-detail-gap); padding: 0 var(--vp-space-screen-inset); }
+.vfo-swatches { display: flex; gap: var(--vp-space-inline-md); padding-top: var(--vp-space-stack-sm); }
+.vfo-swatch { width: var(--vp-size-44); height: var(--vp-size-44); border-radius: var(--vp-radius-full); background: var(--sw); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); box-shadow: 0 0 0 calc(var(--vp-size-divider-stroke) * 3) var(--vp-color-background-surface-primary); cursor: pointer; }
+.vfo-swatch[data-on] { box-shadow: 0 0 0 calc(var(--vp-size-divider-stroke) * 2) var(--vp-color-background-surface-primary), 0 0 0 calc(var(--vp-size-divider-stroke) * 4) var(--vp-color-foreground-primary); }
+/* chữ và chip đứng trên vùng nút, nút không bị lớp mờ phủ */
+.vfo-try-foot { bottom: calc(var(--vp-size-44) * 2); padding-bottom: var(--vp-space-stack-md); }
+.vfo-try::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--vp-size-44) * 2); background: rgb(from var(--vp-color-background-contextual-inverse) r g b / .8); }
+/* Huy 07/12: chip trên ảnh bị chìm → đặt tên tính năng + chip trên tấm kính sáng (khung chứa, không đè màu component) */
+.vfo-try-foot { left: var(--vp-space-screen-inset); right: var(--vp-space-screen-inset); bottom: calc(var(--vp-size-44) * 2 + var(--vp-space-stack-sm)); padding: var(--vp-space-stack-md);
+  border-radius: var(--vp-radius-card, 20px); background: rgb(from var(--vp-color-background-surface-primary) r g b / .78);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+.vfo-try-foot .vfo-on-dark, .vfo-try-foot .vfo-on-dark-2 { color: var(--vp-color-foreground-primary); }
+.vfo-try-foot .vfo-on-dark-2 { color: var(--vp-color-foreground-secondary); opacity: 1; }
+/* Huy 07/12: màn Thử xe theo đúng khuôn màn xem căn sa bàn (sa-ban.css .sb-buy-view*) */
+.vfo-view { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: var(--vp-color-background-contextual-black); }
+.vfo-view-tour { position: absolute; inset: 0; }
+.vfo-view-top { position: absolute; z-index: 2; top: calc(var(--app-safe-top, 0px) + var(--vp-space-stack-md)); left: var(--vp-space-screen-inset); right: var(--vp-space-screen-inset); display: flex; gap: var(--vp-space-inline-sm); align-items: center; }
+.vfo-glass { display: inline-flex; align-items: center; justify-content: center; gap: var(--vp-space-inline-sm); height: 44px; border: 0; color: var(--vp-color-foreground-white); background: rgb(from var(--vp-color-background-contextual-black) r g b / .42); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.vfo-round { flex: none; width: 44px; border-radius: 50%; }
+.vfo-pill { flex: 1; min-width: 0; justify-content: flex-start; padding: 0 var(--vp-space-inline-md); border-radius: var(--vp-radius-round); font: var(--vp-type-title-s-weight) var(--vp-type-title-s-size) / var(--vp-type-title-s-line-height) var(--vp-type-title-s-family); }
+.vfo-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vfo-view-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: var(--vp-space-stack-md) var(--vp-space-screen-inset) 0; background: linear-gradient(to bottom, transparent, rgb(from var(--vp-color-background-contextual-black) r g b / .55)); }
+.vfo-view-foot { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); }
+.vfo-view-chips { display: flex; gap: var(--vp-space-inline-sm); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--vp-space-screen-inset)); padding-inline: var(--vp-space-screen-inset);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--vp-space-screen-inset) * 2.5), #000 calc(100% - var(--vp-space-screen-inset) * 2.5), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--vp-space-screen-inset) * 2.5), #000 calc(100% - var(--vp-space-screen-inset) * 2.5), transparent 100%); }
+.vfo-view-chips::-webkit-scrollbar { display: none; }
+.vfo-view-chips > *, .vfo-view-cta > :first-child { flex: none; background: rgb(from var(--vp-color-background-contextual-black) r g b / .42); color: var(--vp-color-foreground-white); border: var(--vp-size-divider-stroke) solid rgb(from var(--vp-color-foreground-white) r g b / .18); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.vfo-view-chips > .vp-chip-bg-foreground { background: var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-primary); border-color: transparent; }
+.vfo-view-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vp-space-inline-sm); }
+.vfo-view-cta > :first-child * { color: inherit; }
+.vfo-view-home { display: flex; justify-content: center; padding: var(--vp-space-stack-md) 0 var(--vp-space-stack-sm); }
+/* Huy 07/12: màn chọn xe tĩnh — một màn, không animation */
+.vfo-config { display: flex; flex-direction: column; gap: var(--vp-space-section-gap); padding: 0 var(--vp-space-screen-inset) var(--vp-space-section-gap); }
+.vfo-config-car { display: flex; justify-content: center; }
+.vfo-config-car img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.vfo-config-sec { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.vfo-config-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--vp-space-inline-sm); }
+.vfo-config-list { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.vfo-config-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vp-space-inline-sm); }
+.vfo-config-opt { display: flex; justify-content: space-between; align-items: center; gap: var(--vp-space-inline-sm); width: 100%; }
+.vfo-config-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vp-space-inline-sm); width: 100%; }
+/* Huy 07/12 "thiếu status bar": status bar trắng trên ảnh, hàng nút kính nằm dưới */
+.vfo-view-status { position: absolute; z-index: 3; top: 0; left: 0; right: 0; }
+.vfo-view-top { top: calc(var(--app-safe-top, 0px) + var(--vp-space-48) + var(--vp-space-stack-xs)); }

@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "special-text-field",
+  "name": "SpecialTextField",
+  "tier": "composite",
+  "purpose": "Enter formatted currency, phone or card digits in the existing amount view.",
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Accessible label for the numeric input.",
+      "default": "Số tiền"
+    },
+    "helpText": {
+      "type": "string",
+      "description": "Supporting copy below the formatted amount."
+    },
+    "error": {
+      "type": "object",
+      "description": "Marks invalid content and optionally replaces supporting copy."
+    },
+    "format": {
+      "type": "enum",
+      "enum": [
+        "currency",
+        "phone",
+        "card"
+      ],
+      "default": "currency",
+      "description": "Formats digits as currency, phone or card number."
+    },
+    "prefix": {
+      "type": "string",
+      "description": "Optional text before the formatted value."
+    },
+    "value": {
+      "type": "string",
+      "description": "Controlled digit value."
+    },
+    "defaultValue": {
+      "type": "string",
+      "description": "Initial digits for uncontrolled usage.",
+      "default": ""
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Receives only unformatted digits."
+    },
+    "wrapperClassName": {
+      "type": "string",
+      "description": "Compatibility classes on the field root."
+    },
+    "forceFocus": {
+      "type": "boolean",
+      "description": "Shows the focused appearance in previews.",
+      "default": false
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "field",
+        "amount"
+      ],
+      "default": "field",
+      "description": "Selects the original numeric field or the direct, content-sized amount input."
+    },
+    "currencySymbol": {
+      "type": "string",
+      "default": "đ",
+      "description": "Currency suffix for the amount variant."
+    }
+  },
+  "states": [
+    "empty",
+    "focus",
+    "typing",
+    "filled",
+    "error",
+    "disabled",
+    "fitted"
+  ],
+  "tokens": {
+    "root.padding-inline": "space-input-amount-inset",
+    "root.text-color@disabled": "color-disabled-foreground",
+    "row.min-height": "x-special-text-field-row-height",
+    "caret.radius": "radius-input-corner-small",
+    "caret.width": "x-special-text-field-caret-width",
+    "caret.height": "x-special-text-field-empty-caret-height",
+    "caret.padding-block": "space-inline-sm",
+    "caret.padding-inline": "x-special-text-field-caret-overlap",
+    "caret.fill": "color-foreground-caret",
+    "caret.height@typing": "x-special-text-field-typing-caret-height",
+    "caret.padding-block@typing": "space-input-block-inset",
+    "prefix.text": "type-inputnative-body-m",
+    "prefix.text-color": "color-foreground-secondary",
+    "value.text": "type-inputnative-heading-xl",
+    "value.text-color": "color-foreground-primary",
+    "typing-caret.padding-inline": "space-inline-xs",
+    "currency.text": "type-inputnative-title-l",
+    "currency.text-color": "color-foreground-primary",
+    "currency.opacity": "x-special-text-field-hint-opacity",
+    "currency.padding-block": "space-input-amount-inset",
+    "empty-caret.padding-inline": "space-inline-xs",
+    "placeholder-value.text": "type-inputnative-heading-xl",
+    "placeholder-value.text-color": "color-foreground-tertiary",
+    "placeholder-value.opacity": "x-special-text-field-hint-opacity",
+    "placeholder-currency.text": "type-inputnative-title-m",
+    "placeholder-currency.text-color": "color-foreground-primary",
+    "placeholder-currency.opacity": "x-special-text-field-hint-opacity",
+    "placeholder-currency.gap": "space-input-label-gap",
+    "placeholder-currency.padding-block": "space-section-gap",
+    "placeholder-currency.padding-inline": "space-inline-xs",
+    "currency-spacer.width": "x-special-text-field-currency-spacer",
+    "help-container.min-height": "size-icon-md",
+    "help-container.padding-inline": "space-inline-xs",
+    "help.text": "type-inputnative-body-xs",
+    "help.text-color": "color-foreground-secondary",
+    "help.text-color@error": "color-foreground-danger",
+    "value.size@fitted": "x-special-text-field-fit",
+    "value.padding-inline@fit": "space-stack-md",
+    "currency.width@fit": "size-icon-lg",
+    "amount-label.gap": "space-inline-xs",
+    "amount-sizer.padding-inline": "space-input-label-gap",
+    "amount-input.text": "type-inputnative-heading-xl",
+    "amount-input.text-color": "color-foreground-primary",
+    "amount-input.text-color@disabled": "color-disabled-foreground",
+    "amount-currency.text": "type-inputnative-title-l",
+    "amount-currency.text-color": "color-foreground-primary",
+    "amount-currency.opacity": "x-special-text-field-hint-opacity",
+    "amount-help.text": "type-inputnative-body-xs",
+    "amount-help.text-color": "color-foreground-secondary",
+    "amount-help.text-color@error": "color-foreground-danger",
+    "amount-help.padding-inline": "space-inline-xs"
+  },
+  "spacing": [
+    {
+      "relation": "field edge ↔ amount",
+      "level": 3,
+      "token": "space-input-amount-inset"
+    },
+    {
+      "relation": "amount ↔ caret",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "help container ↔ text",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "placeholder ↔ currency suffix",
+      "level": 0,
+      "token": "space-input-label-gap"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "special-text-field.unboxed-amount",
+      "rule": "Large unboxed amount input from Figma 3667:3230; not the generic boxed TextField.",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261120-04"
+      }
+    },
+    {
+      "code": "special-text-field.amount-variant",
+      "rule": "Biến thể amount hiển thị input theo độ rộng nội dung, định dạng nhóm ba chữ số và hiển thị đơn vị cùng dòng; lời nhắc chỉ xuất hiện khi có nội dung.",
+      "source": {
+        "type": "screen",
+        "ref": "app/(core)/(vsp)/core-wallet/flows/_qr-codes.tsx"
+      }
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "row",
+      "required": true
+    },
+    {
+      "slot": "caret",
+      "required": false
+    },
+    {
+      "slot": "prefix",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": false
+    },
+    {
+      "slot": "typing-caret",
+      "required": false
+    },
+    {
+      "slot": "currency",
+      "required": false
+    },
+    {
+      "slot": "empty-caret",
+      "required": false
+    },
+    {
+      "slot": "placeholder",
+      "required": false
+    },
+    {
+      "slot": "placeholder-value",
+      "required": false
+    },
+    {
+      "slot": "placeholder-currency",
+      "required": false
+    },
+    {
+      "slot": "currency-spacer",
+      "required": false
+    },
+    {
+      "slot": "input",
+      "required": true
+    },
+    {
+      "slot": "help-container",
+      "required": true
+    },
+    {
+      "slot": "help",
+      "required": false
+    },
+    {
+      "slot": "amount-root",
+      "required": false
+    },
+    {
+      "slot": "amount-label",
+      "required": false
+    },
+    {
+      "slot": "amount-measure",
+      "required": false
+    },
+    {
+      "slot": "amount-sizer",
+      "required": false
+    },
+    {
+      "slot": "amount-input",
+      "required": false
+    },
+    {
+      "slot": "amount-currency",
+      "required": false
+    },
+    {
+      "slot": "amount-help",
+      "required": false
+    }
+  ]
+}

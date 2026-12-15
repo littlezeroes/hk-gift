@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-wallet-radius-css-1",
+ "title": "DLS final: app/(core)/wallet-radius.css part 1",
+ "prompt": "DLS packet final-app-core-wallet-radius-css-1. In `app/(core)/wallet-radius.css` replace EVERY literal on these lines (9 uses) with DLS tokens:\n- 14 [radius]: `:root[data-radius-profile=\"revolut\"] :is(.rounded-14, .rounded-16, .rounded-20, .rounded-28) {`\n- 17 [radius]: `:root[data-radius-profile=\"revolut\"] :is(.vsp-text-field-control, .rounded-12:has(textarea), button.rounded-12) {`\n- 20 [radius]: `:root[data-radius-profile=\"revolut\"] :is(.rounded-t-28, [data-payment-layout=\"true\"] > div.rounded-t-28) {`\n- 24 [radius]: `:root[data-radius-profile=\"revolut\"] [role=\"dialog\"].rounded-28 {`\nRules:\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-wallet-radius-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/wallet-radius.css"
+ ],
+ "uses": 9,
+ "minDrop": 8,
+ "allowedPaths": [
+  "app/(core)/wallet-radius.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/wallet-radius.css"
+ ]
+}

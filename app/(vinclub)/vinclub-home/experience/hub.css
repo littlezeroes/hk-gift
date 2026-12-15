@@ -1,0 +1,273 @@
+/* web-v15-22: full-bleed sections; headings and rail frames begin at x=22. */
+.xh.vr-stack { margin-top: 0; padding-top: 0; min-height: 100%; --background: inherit; --foreground: inherit; --foreground-secondary: inherit; --secondary: inherit; --btn-secondary-bg: inherit; background: transparent; color: var(--foreground); }
+.xh > .xh-sheet > .xs-section { padding-inline: 0; }
+.xh .xs-section-head { padding-inline: 22px; }
+.xh .xs-section-head h2 { font-weight: 650; }
+.xh-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; padding: 4px 22px 8px; scrollbar-width: none; }
+.xh-rail::-webkit-scrollbar { display: none; }
+.xh-rail > * { flex: 0 0 321px; scroll-snap-align: start; }
+.xh-rail .xs-poster { height: 180.56px; }
+.xh-grid { display: flex; flex-wrap: wrap; gap: 12px 0; padding-block: 12px; }
+.xh .xs-poster { background: var(--background); }
+/* Editorial images carry their own quiet upper-left; only a light veil behind the copy block, never a full wash. */
+.xh .xs-poster-image::after { content: ""; position: absolute; inset: 0 0 auto; height: 56%; background: linear-gradient(180deg, color-mix(in srgb, var(--background) 32%, transparent), transparent); }
+.xh .xs-poster-copy { gap: 2px; }
+.xh-rail .xs-poster-copy strong { font-size: 18px; line-height: 22px; }
+.xh .xs-poster-copy small { letter-spacing: .3px; }
+.xh-rail .xs-poster-copy small { font-size: 10px; line-height: 12px; }
+.xh-rail .xs-poster:has(.xs-poster-badge) .xs-poster-copy small { max-width: 145px; }
+.xh .xs-poster-footer { height: 44px; min-height: 44px; padding: 6px 12px 6px 6px; gap: 8px; font-size: 12px; line-height: 16px; }
+.xh .xs-poster-badge { top: 16px; right: 12px; }
+.xh .xs-row > div:first-child { border-radius: var(--radius-14); }
+.xh .xs-row p { white-space: normal; overflow: visible; }
+.xh .xs-row p:first-child { font-size: 14px; line-height: 20px; }
+.xh .xs-row p + p { font-size: 12px; line-height: 18px; }
+.xh .xs-poster[data-tone=illus] { background: var(--background); }
+.xh .xs-poster[data-tone=illus] .xs-poster-image img { width: 60%; height: 60%; inset: auto 0 24px auto; object-fit: contain; }
+.xh .xs-poster[data-tone=illus] .xs-poster-image::after { background: none; }
+.xh-rail .xh-offer { flex-basis: 160px; }
+.xh-offer { width: 160px; height: auto; padding: 12px; background: var(--background); color: var(--foreground); white-space: normal; text-align: left; corner-shape: round; }
+.xh-offer > span[aria-hidden="true"] { display: none; }
+.xh-offer > span:last-child { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 4px; }
+.xh-offer-image { width: 64px; height: 64px; object-fit: contain; margin-bottom: 4px; }
+.xh-offer-brand { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--foreground-secondary); font-weight: 400; }
+.xh-offer-brand img { width: 20px; height: 20px; object-fit: contain; }
+.xh-offer-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 40px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.xh-offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.xh-offer-price b { font-size: 15px; line-height: 20px; font-weight: 700; }
+.xh-offer-price small { font-size: 11px; line-height: 16px; color: var(--foreground-secondary); font-weight: 400; }
+/* Brand hero: VinClub Key Black (Brand Guideline p.9, token --vinclub-key-black), with the banner in view as a blurred ambient layer behind the rail. */
+.xh { --xh-hero-bg: var(--vinclub-key-black); }
+.xh-hero { position: relative; isolation: isolate; overflow: hidden; padding: 0 0 44px; background: var(--xh-hero-bg); color: var(--foreground); }
+.xh-hero > div:first-child:not(.xh-ambient), .xh-hero > .xh-ambient + div { background: transparent; }
+.xh-ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.xh-ambient img { position: absolute; left: -15%; top: 30%; width: 130%; height: 90%; object-fit: cover; opacity: 0; filter: blur(44px) saturate(1.5); transform: scale(1.15); transition: opacity .6s cubic-bezier(.32,.72,0,1); }
+.xh-ambient img[data-on] { opacity: .75; }
+/* Key Black stays the dominant field: the art only tints it, strongest behind the rail, fading out toward the title. */
+.xh-ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--xh-hero-bg) 0%, color-mix(in srgb, var(--xh-hero-bg) 55%, transparent) 45%, color-mix(in srgb, var(--xh-hero-bg) 35%, transparent) 100%); }
+@media (prefers-reduced-motion: reduce) { .xh-ambient img { transition: none; } }
+.xh-hero > .xs-section { padding-inline: 0; }
+/* Nav row kept: it holds the notification bell (PO hub). */
+
+/* "Dành cho bạn": simple 160px white card — photo, small reason line, 2-line title (same frame as the offer cards). */
+.xh-rail .xh-pick { flex-basis: 160px; }
+.xh-pick { width: 160px; height: auto; padding: 12px; background: var(--background); color: var(--foreground); white-space: normal; text-align: left; corner-shape: round; }
+.xh-pick > span[aria-hidden="true"] { display: none; }
+.xh-pick > span:last-child { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 4px; }
+.xh-pick .xh-pick-image { width: 100%; aspect-ratio: 4 / 3; border-radius: calc(var(--radius-28) - 12px); margin-bottom: 4px; }
+.xh-pick .xh-pick-illus img { object-fit: contain; padding: 12px; }
+.xh-pick-why { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--foreground-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xh-pick-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 40px; font-size: 15px; line-height: 20px; font-weight: 600; }
+
+/* "Sự kiện": portrait 3:4 cards, copy over a bottom scrim (dark scope). */
+.xh-rail .xh-event { flex-basis: 200px; }
+.xh-event { position: relative; display: block; width: 200px; aspect-ratio: 3 / 4; height: auto; padding: 0; overflow: hidden; isolation: isolate; white-space: normal; text-align: left; corner-shape: round; }
+.xh-event > span[aria-hidden="true"] { display: none; }
+.xh-event > span:last-child { display: contents; }
+.xh-event .xh-event-image { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.xh-event .xh-event-image::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--background) 85%, transparent)); }
+.xh-event-badge { position: absolute; top: 12px; left: 12px; }
+.xh-event-copy { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 2px; color: var(--foreground); }
+.xh-event-copy small { font-size: 10px; line-height: 12px; font-weight: 650; letter-spacing: .3px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xh-event-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 17px; line-height: 22px; font-weight: 650; }
+.xh-event-copy span { font-size: 12px; line-height: 16px; color: var(--foreground-secondary); }
+/* Grey sheet with white cards (Tiện ích .vh-sheet: secondary surface, 32px top corners). */
+.xh-sheet { position: relative; z-index: 1; margin-top: -32px; padding: 4px 0 120px; min-height: calc(100% - 200px); background: var(--secondary); color: var(--foreground); border-radius: 32px 32px 0 0; corner-shape: round; }
+.xh-sheet .xs-panel { background: var(--background); }
+.xh-sheet .xh-chips [aria-pressed="false"] { background: var(--background); }
+.xh-stores { padding-block: 4px; }
+.vk-page[data-mode] .vk-phone[data-tab=events]:has(.xh[data-commerce-hub]) .vk-scroll > .vk-status { position: relative; z-index: 2; background: transparent; }
+.vk-page .vk-phone[data-tab=events]:has(.xh[data-commerce-hub]) .vk-scroll { padding-bottom: 0; }
+/* The hero scene runs under the transparent status strip, instead of leaving Home's forced scroll colour showing above it. Strip height = max(54px, safe area) on every viewport. */
+.vk-phone[data-tab=events] .vk-scroll > .vk-status + * .xh-hero:first-child,
+.vk-phone[data-tab=events] .vk-scroll > .vk-status + .xs-inline > .xh-hero:first-child { margin-top: calc(-1 * max(54px, env(safe-area-inset-top))); padding-top: max(54px, env(safe-area-inset-top)); }
+
+/* Tile labels wrap by word on two lines; never split a word. */
+.xh .xs-tile .xs-tile-label { white-space: normal; overflow-wrap: normal; word-break: keep-all; text-align: center; max-width: 100%; }
+.xh .xs-tile { height: auto; min-height: 88px; align-items: flex-start; }
+
+/* Category filter above the offers rail: same Chip pattern as .xl-chips; row starts at x=22 and scrolls past the right edge. */
+.xh-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 22px 8px; scroll-padding-inline: 22px; scrollbar-width: none; }
+.xh-chips::-webkit-scrollbar { display: none; }
+
+/* Banner card (Nổi bật): 321×240 full-bleed art; chrome sits on the art, copy at the bottom over a scrim. */
+.xh-banners > * { flex-basis: 321px; }
+.xh-banner { position: relative; display: block; width: 321px; height: 240px; padding: 0; overflow: hidden; isolation: isolate; white-space: normal; text-align: left; corner-shape: round; }
+.xh-banner > span[aria-hidden="true"] { display: none; }
+.xh-banner > span:last-child { display: contents; }
+.xh-banner .xh-banner-image { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.xh-banner .xh-banner-image::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--background) 82%, transparent)); }
+.xh-banner-brand { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 4px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--foreground); background: color-mix(in srgb, var(--background) 40%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.xh-banner-brand img { width: 24px; height: 24px; padding: 2px; object-fit: contain; border-radius: 50%; background: var(--foreground); }
+/* Centre-aligned with the 32px brand chip: 12 + (32 − 22) / 2. */
+.xh-banner-badge { position: absolute; top: 17px; right: 12px; }
+.xh-banner-copy { position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; flex-direction: column; gap: 4px; color: var(--foreground); }
+.xh-banner-copy small { font-size: 11px; line-height: 16px; font-weight: 650; letter-spacing: 1px; color: var(--foreground-secondary); }
+.xh-banner-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: -.3px; }
+/* Page dots under the banner rail. */
+.xh-dots { display: flex; justify-content: center; gap: 6px; padding-top: 4px; }
+.xh-dots i { width: 6px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--foreground) 30%, transparent); transition: width .3s cubic-bezier(.32,.72,0,1), background-color .3s; }
+.xh-dots i[data-on] { width: 18px; background: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { .xh-dots i { transition: none; } }
+
+/* PO copy restored (mua-sam-review): banner meta + CTA, pick price/footer, store group heads, notification bell. */
+.xh-banner-copy .xh-banner-meta { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xh-banner-copy .xh-banner-cta { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--foreground); }
+.xh-pick-meta { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--foreground); }
+.xh-pick-foot { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; line-height: 16px; color: var(--foreground-secondary); }
+.xh-pick-foot img { width: 20px; height: 20px; flex: none; object-fit: contain; border-radius: 6px; }
+.xh-pick-foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xh-why { margin: -4px 0 12px; padding: 0 22px; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xh-store-groups { display: flex; flex-direction: column; gap: 16px; }
+.xh-store-groups .xh-group-head { margin: 0 0 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--foreground-secondary); }
+.xh-bell { position: relative; display: inline-flex; }
+.xh-bell .xh-dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: var(--danger, var(--foreground)); box-shadow: 0 0 0 2px var(--xh-hero-bg); pointer-events: none; }
+
+/* ── Redesign 2026-11-12 · hướng A "giống Tiện ích" (số đo lấy từ trang Tiện ích: vh-sheet, vh-service-grid, vh-promo) ── */
+.xh .xh-sheet { background: var(--background); border-radius: 32px 32px 0 0; box-shadow: 0 -8px 28px color-mix(in srgb, var(--foreground) 8%, transparent); padding: 16px 0 120px; }
+.xh .xh-sheet .xs-section-title, .xh .xh-sheet h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+.xh-services { display: flex; flex-direction: column; gap: 20px; padding: 0 22px 8px; }
+.xh-service-group .xh-h2 { margin: 0 0 12px; }
+.xh-services .xh-grid { row-gap: 16px; }
+.xh .xh-services .xs-tile .xs-tile-label { font-size: 13px; line-height: 18px; font-weight: 400; }
+/* Feature card = Tiện ích "Dành cho bạn" */
+.xf-card { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: 12px; width: 100%; height: auto; min-height: 128px; padding: 14px 12px; border-radius: 14px; background: var(--background); text-align: left; white-space: normal;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 3%, transparent), 0 6px 16px color-mix(in srgb, var(--foreground) 5%, transparent); }
+.xf-card > span[aria-hidden="true"] { display: none; }
+.xf-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; flex: 1; }
+.xf-eyebrow { font-size: 10px; line-height: 15px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xf-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 19px; line-height: 24px; font-weight: 550; letter-spacing: -0.4px; color: var(--foreground); }
+.xf-sub { font-style: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xf-link { display: inline-flex; align-items: center; gap: 2px; margin-top: auto; padding-top: 12px; font-size: 13px; line-height: 19px; font-weight: 600; color: var(--foreground); }
+.xf-art { flex: none; align-self: center; width: 96px; height: 96px; border-radius: 12px; }
+.xf-art-contain img { object-fit: contain; }
+.xh-stack { display: flex; flex-direction: column; gap: 12px; padding: 0 22px; }
+.xh-feature-rail .xh-pick-card { flex: 0 0 300px; width: 300px; }
+/* Sự kiện: ảnh trên, chữ dưới (không đặt chữ lên ảnh) — cùng bề mặt với Feature card. */
+.xh .xh-event.xh-event-card { flex: 0 0 220px; width: 220px; height: auto; aspect-ratio: auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border-radius: 14px; overflow: hidden; background: var(--background); white-space: normal; text-align: left;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 3%, transparent), 0 6px 16px color-mix(in srgb, var(--foreground) 5%, transparent); }
+.xh .xh-event.xh-event-card::after { display: none; }
+.xh .xh-event-card .xh-event-image { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.xh .xh-event-card .xh-event-copy { position: static; padding: 12px; gap: 4px; color: var(--foreground); }
+.xh .xh-event-card .xh-event-copy small { font-size: 10px; line-height: 15px; letter-spacing: 1.2px; color: var(--foreground-secondary); }
+.xh .xh-event-card .xh-event-copy strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+.xh .xh-event-card .xh-event-copy span { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+
+/* ═══ Redesign 2026-11-12 · design-taste · trang sáng như Tiện ích ═══
+   Read: tab mua sắm của super-app hội viên — mặt sáng, nhiều khoảng trống, 1 vật thể chính, chữ ít, accent đỏ chỉ cho trạng thái nóng. */
+/* Nền sáng thay Key Black ép từ Home → status bar Home (mực tối) đọc được, đồng bộ các tab. */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xh-light),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xh-light) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xh-light) .vk-scroll { background: var(--background) !important; }
+.xh.xh-light { background: var(--background); color: var(--foreground); padding-bottom: 120px; }
+/* Header dính kiểu Tiện ích: tiêu đề 24/500 trái, nút tròn phải. */
+#vinclub-home .vk-phone[data-tab="events"] .vr-stack.xh-light > .xh-top, .xh.xh-light > .xh-top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 8px 22px; background: var(--background); }
+.xh.xh-light .xh-title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.6px; color: var(--foreground); }
+.xh.xh-light .xh-bell .xh-dot { top: 8px; right: 8px; box-shadow: 0 0 0 2px var(--background); background: var(--danger, var(--foreground)); }
+/* Nổi bật: 1 thẻ lớn, chữ trên vùng tối dưới ảnh (không blur nền). */
+.xh.xh-light .xh-featured { padding: 4px 0 0; }
+.xh.xh-light .xh-banners { gap: 12px; padding: 0 22px; scroll-padding-inline: 22px; }
+.xh.xh-light .xh-banner { width: 349px; height: 220px; border-radius: 20px; background: var(--vinclub-key-black); }
+.xh.xh-light .xh-banner-copy small { display: none; }
+.xh.xh-light .xh-banner-copy strong { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.3px; }
+.xh.xh-light .xh-dots { padding-top: 10px; }
+.xh.xh-light .xh-dots i { background: color-mix(in srgb, var(--foreground) 18%, transparent); }
+.xh.xh-light .xh-dots i[data-on] { background: var(--foreground); }
+/* Gian hàng */
+.xh.xh-light .xh-services { padding: 24px 22px 4px; }
+/* Khu nội dung: thanh chọn dính dưới header. */
+.xh.xh-light .xh-content { padding-top: 20px; }
+.xh.xh-light .xh-tabs { position: sticky; top: 56px; z-index: 5; display: flex; gap: 8px; padding: 8px 22px 12px; overflow-x: auto; scrollbar-width: none; background: var(--background); }
+.xh.xh-light .xh-tabs::-webkit-scrollbar { display: none; }
+.xh.xh-light .xh-pane { display: flex; flex-direction: column; gap: 12px; padding: 4px 22px 0; }
+.xh.xh-light .xh-pane > .xs-link { align-self: center; }
+/* Dành cho bạn: danh sách gọn — ảnh 64 · thương hiệu · tên (2 dòng) · giá. */
+.xh.xh-light .xh-list { list-style: none; margin: 0; padding: 0; }
+.xh.xh-light .xh-list li + li { border-top: 1px solid var(--border); }
+.xh.xh-light .xh-row { display: flex; align-items: center; gap: 12px; width: 100%; height: auto; padding: 12px 0; background: transparent; text-align: left; white-space: normal; color: var(--foreground); }
+.xh.xh-light .xh-row > span[aria-hidden="true"] { display: none; }
+.xh.xh-light .xh-row-art { flex: none; width: 64px; height: 64px; border-radius: 12px; }
+.xh.xh-light .xh-art-contain img { object-fit: contain; }
+.xh.xh-light .xh-row-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.xh.xh-light .xh-row-copy small, .xh.xh-light .xh-ev-copy small { font-size: 10px; line-height: 15px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xh.xh-light .xh-row-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xh.xh-light .xh-row-copy em, .xh.xh-light .xh-ev-copy em { font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Sự kiện: thẻ dọc cả bề rộng, ảnh 16:9 trên, chữ dưới. */
+.xh.xh-light .xh-event-list { display: flex; flex-direction: column; gap: 20px; }
+.xh.xh-light .xh-ev { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; height: auto; padding: 0; background: transparent; text-align: left; white-space: normal; color: var(--foreground); }
+.xh.xh-light .xh-ev > span[aria-hidden="true"] { display: none; }
+.xh.xh-light .xh-ev-image { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 16px; }
+.xh.xh-light .xh-ev-badge { position: absolute; top: 12px; left: 12px; }
+.xh.xh-light .xh-ev-copy { display: flex; flex-direction: column; gap: 2px; }
+.xh.xh-light .xh-ev-copy strong { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.2px; }
+/* Ưu đãi: lưới 2 cột. */
+.xh.xh-light .xh-offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.xh.xh-light .xh-offer-grid .xh-offer { width: 100%; background: var(--secondary); }
+
+/* Sticky header thắng rule ".vr-stack > *{position:relative}" của Home (#vinclub-home …). */
+.xh.xh-light .xh-banners > * { flex-basis: 349px; }
+.xh.xh-light .xs-section, .xh.xh-light section { scroll-margin-top: 56px; }
+.xh.xh-light .xh-ev-rail .xh-ev { flex: 0 0 260px; width: 260px; }
+.xh.xh-light .xh-ev-rail .xh-ev-image { aspect-ratio: 4 / 3; }
+.xh.xh-light .xh-list { padding: 0 22px; }
+.xh.xh-light .xh-banner, .xh.xh-light .xh-offer { corner-shape: round; }
+/* DLS Button = [lớp nền aria-hidden] + [span nội dung co theo chữ, căn giữa]. Thẻ dạng Button phải cho span nội dung giãn hết bề ngang. */
+.xh.xh-light :is(.xh-row, .xh-ev) > span:last-child { display: flex; width: 100%; justify-content: flex-start; align-items: center; gap: 12px; text-align: left; }
+.xh.xh-light .xh-ev > span:last-child { flex-direction: column; align-items: stretch; gap: 10px; }
+.xf-card > span:last-child { display: flex; width: 100%; justify-content: space-between; align-items: stretch; gap: 12px; text-align: left; }
+.xh.xh-light .xh-list { padding: 0 22px; margin: 0; }
+.xh.xh-light .xh-ev-image { display: block; width: 100%; }
+/* Lề: Section của tab có px-22 ở cả vỏ lẫn đầu section → tiêu đề x=44. Hub sáng bỏ lề vỏ; từng khối tự đặt lề 22 (rail, list, stack, grid, chips). */
+.xh.xh-light > .xs-section { padding-inline: 0; }
+/* Góc: superellipse trên ảnh/thẻ nhỏ làm méo góc → bo tròn chuẩn. */
+.xh.xh-light :is(.xh-ev-image, .xh-row-art, .xf-art, .xh-offer) { corner-shape: round; }
+/* Vòng sửa 2: DLS Button mặc định bo viên thuốc + nowrap → thẻ phải tự đặt bo và cho chữ xuống dòng. */
+.xh.xh-light .xh-ev { border-radius: 16px; overflow: visible; background: transparent; }
+.xh.xh-light .xh-ev *, .xh.xh-light .xh-row *, .xf-card * { white-space: normal; }
+.xh.xh-light .xh-ev-copy { width: 100%; min-width: 0; align-items: flex-start; text-align: left; }
+.xh.xh-light .xh-ev-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.xh.xh-light .xh-ev-copy em { display: block; width: 100%; white-space: nowrap; }
+.xh.xh-light .xh-offer-grid .xh-offer { border-radius: 14px; }
+.xh.xh-light .xh-ev-image { border-radius: 16px; overflow: hidden; }
+/* Quy tắc thẻ thống nhất (vòng 3): mọi thẻ trên nền trắng = bề mặt --secondary, bo 14, không bóng; chữ trong thẻ x=34 (inset 12). */
+.xf-card { background: var(--secondary); box-shadow: none; min-height: 0; padding: 12px; border-radius: 14px; corner-shape: round; }
+.xf-art { width: 80px; height: 80px; }
+.xf-title { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.2px; }
+.xf-link { padding-top: 8px; }
+/* ── Quy tắc bo góc DUY NHẤT của tab (lỗi lặp 2026-11-12): thẻ/ảnh đứng riêng = 14 · ảnh nằm trong thẻ = 8 · luôn corner-shape round. ── */
+.xh.xh-light :is(.xh-banner, .xh-ev-image, .xh-card, .xf-card, .xh-offer, .xh-ev) { border-radius: 14px; corner-shape: round; }
+.xh.xh-light :is(.xf-art, .xh-card-art) { border-radius: 8px; corner-shape: round; }
+/* Thẻ vuốt ngang (ưu tiên rail): cùng bề mặt --secondary, inset 12, ảnh trên. */
+.xh.xh-light .xh-card { flex: 0 0 200px; width: 200px; height: auto; padding: 12px; background: var(--secondary); white-space: normal; text-align: left; color: var(--foreground); }
+.xh.xh-light .xh-card > span[aria-hidden="true"] { display: none; }
+.xh.xh-light .xh-card > span:last-child { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+.xh.xh-light .xh-card-art { width: 100%; aspect-ratio: 4 / 3; height: auto; }
+.xh.xh-light .xh-card-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xh.xh-light .xh-card-copy small { font-size: 10px; line-height: 15px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xh.xh-light .xh-card-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 44px; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xh.xh-light .xh-card-copy em { font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xh.xh-light .xh-feature-rail .xf-card { flex: 0 0 300px; width: 300px; }
+.xh.xh-light .xh-rail .xh-offer { flex: 0 0 160px; width: 160px; background: var(--secondary); }
+/* Thẻ Sự kiện theo cùng quy tắc thẻ: bề mặt --secondary, inset 12, ảnh trong thẻ bo 8. */
+.xh.xh-light .xh-ev-rail .xh-ev { padding: 12px; background: var(--secondary); }
+.xh.xh-light .xh-ev-rail .xh-ev-image { border-radius: 8px; }
+.xh.xh-light .xh-ev-rail .xh-ev-badge { top: 20px; left: 20px; }
+/* ── Thẻ Sự kiện kiểu App Store Today (user 2026-11-12) ── */
+.xh.xh-light .xh-ev-rail .xh-ev.xh-today { position: relative; flex: 0 0 272px; width: 272px; height: auto; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border-radius: 14px; corner-shape: round; background: var(--vinclub-key-black); }
+.xh.xh-light .xh-today > span:last-child { display: block; width: 100%; height: 100%; }
+.xh.xh-light .xh-today-image { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.xh.xh-light .xh-today::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .55) 0%, rgb(0 0 0 / 0) 38%, rgb(0 0 0 / 0) 58%, rgb(0 0 0 / .6) 100%); }
+.xh.xh-light .xh-today-top { position: absolute; z-index: 2; top: 16px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.xh.xh-light .xh-today-top small { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgb(255 255 255 / .72); }
+.xh.xh-light .xh-today-top strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--foreground); }
+.xh.xh-light .xh-today-bottom { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.xh.xh-light .xh-today-bottom em { font-style: normal; font-size: 13px; line-height: 18px; color: rgb(255 255 255 / .8); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Khoảng cách giữa Gian hàng và section sau (vòng chấm: quá rộng). */
+.xh.xh-light > .xs-section + .xs-section { margin-top: 0; }
+.xh.xh-light .xh-today::before { display: none; }
+.xh.xh-light .xh-today-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 30%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / .2) 66%, rgb(0 0 0 / .72) 100%); }
+/* Chữ trong thẻ Today: inset 12 (x=34) theo quy tắc chung, cùng màn Sự kiện. */
+.xh.xh-light .xh-today-top { top: 12px; left: 12px; right: 12px; }
+.xh.xh-light .xh-today-bottom { left: 12px; right: 12px; bottom: 12px; }

@@ -1,0 +1,28 @@
+{
+ "id": "raw2-4",
+ "title": "raw UI → DLS: apps/vinclub/dls/react/payment-guide.tsx, apps/core/components/ui/device.tsx, registry/blocks/phone-frame/background.tsx, registry/blocks/receipt/asset.tsx",
+ "prompt": "Raw-UI packet raw2-4. Goal (docs/dls/SCOPE.md): every screen element that IS a DLS component must render through that component (@vsp/design-system/components/{base|composite}/<name>/<name>), so Flutter can map component → widget. Replace hand-built HTML in these files:\n- apps/vinclub/dls/react/payment-guide.tsx: 1× dialog, 3× item-list row\n- apps/core/components/ui/device.tsx: 3× icon (Hugeicons)\n- registry/blocks/phone-frame/background.tsx: 1× image-frame / icon, 1× icon (Hugeicons)\n- registry/blocks/receipt/asset.tsx: 2× image-frame / icon\nDLS components: base/avatar, base/badge, base/button, base/checkbox, base/chip, base/clear-icon, base/divider, base/icon, base/icon-button, base/icons-home, base/icons-navigation, base/icons-solid, base/input, base/input-caret, base/label, base/otp-phone, base/radio, base/segment-tab, base/separator, base/skeleton, base/slot-popup, base/text, base/text-button, base/toggle, base/tooltip, composite/bank-link-content, composite/bank-logo, composite/bottom-sheet, composite/breadcrumb, composite/button-group, composite/calendar, composite/card, composite/chart, composite/command, composite/date-field, composite/date-wheel, composite/dialog, composite/dropdown, composite/dropdown-menu, composite/earn-benefits, composite/earn-pig, composite/empty-visual, composite/feedback-state, composite/figma-embed, composite/fixed-bottom, composite/funding-summary, composite/glass-bar, composite/glass-surface, composite/header, composite/history-transaction-row, composite/image-frame, composite/inform-message, composite/item-list, composite/keyboard, composite/keypad-ios, composite/linked-account-card, composite/linked-bank-picker, composite/onboarding, composite/pay-bill, composite/payment-amount, composite/payment-note, composite/payment-parts, composite/payment-sources, composite/pin-input, composite/popover, composite/preview-context, composite/qr-graphic, composite/receipt-header, composite/receipt-status, composite/screen, composite/scroll-area, composite/search-bar, composite/section, composite/select, composite/select-box, composite/service-artwork, composite/service-grid, composite/service-icon, composite/sheet, composite/sheet-header, composite/sidebar, composite/sonner, composite/special-text-field, composite/stepper, composite/tab, composite/table, composite/tabs, composite/template-form, composite/template-result, composite/terms, composite/text-area, composite/text-field, composite/tip, composite/toast-bar, composite/visual-artwork, composite/wallet-actions, composite/wallet-asset-card.\nRules:\n- Read the component's props first; use existing variants only. DLS originals are read-only (do not edit packages/design-system/components/**).\n- Icons: Hugeicons via the DLS icon component only, no inline <svg> icons, no lucide.\n- Keep layout, order, text and behaviour (handlers, state). A small visual shift from using the correct component is accepted; a broken layout is not.\n- If no DLS component fits an element (decorative art, canvas, illustration), leave it and add \"file:line — element — why\" to docs/ui/token-questions/raw2-4.md.\n- Money format 500.000đ.\nPrevious run left elements unreplaced. Replace every element that has a fitting DLS component (buttons, list rows, headers, icons, inputs). For EACH element you leave, add one line to docs/ui/token-questions/raw2-4.md (file:line — element — why no DLS component fits). Gate: at least 3 raw elements replaced. Then run npx tsc --noEmit -p . and fix what you broke.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "rawFiles": [
+  "apps/vinclub/dls/react/payment-guide.tsx",
+  "apps/core/components/ui/device.tsx",
+  "registry/blocks/phone-frame/background.tsx",
+  "registry/blocks/receipt/asset.tsx"
+ ],
+ "minRawDrop": 3,
+ "allowedPaths": [
+  "apps/vinclub/dls/react/payment-guide.tsx",
+  "apps/core/components/ui/device.tsx",
+  "registry/blocks/phone-frame/background.tsx",
+  "registry/blocks/receipt/asset.tsx",
+  "docs/ui/token-questions/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/dls/react/payment-guide.tsx",
+  "apps/core/components/ui/device.tsx",
+  "registry/blocks/phone-frame/background.tsx",
+  "registry/blocks/receipt/asset.tsx"
+ ]
+}

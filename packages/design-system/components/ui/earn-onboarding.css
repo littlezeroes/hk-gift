@@ -1,0 +1,16 @@
+/* Use existing surface tokens: a light header fade and a white chart card. */
+[data-earn-onboarding][data-earn-tone="light"]:not([data-brand=gsm] *):not([data-theme=gsm] *){
+ --earn-hero-start:var(--vp-color-background-surface-secondary);
+ --earn-hero-middle:var(--vp-color-background-surface-primary);
+ --earn-chart-bg:var(--vp-color-background-surface-primary);
+}
+
+[data-earn-onboarding] .earn-benefit-art{display:inline-flex;width:var(--vp-size-product-bank-tile);height:var(--vp-size-product-bank-tile);flex:none;align-items:center;justify-content:center}
+.earn-benefit-art img{width:var(--vp-size-product-bank-tile);height:var(--vp-size-product-bank-tile);object-fit:contain}
+.earn-benefit-art [data-earn-art=gsm]{display:none}
+:is([data-brand=gsm],[data-theme=gsm]) .earn-benefit-art [data-earn-art=vsp]{display:none}
+:is([data-brand=gsm],[data-theme=gsm]) .earn-benefit-art [data-earn-art=gsm]{display:block}
+
+.earn-hero-art [data-earn-art=gsm]{display:none}
+:is([data-brand=gsm],[data-theme=gsm]) .earn-hero-art [data-earn-art=vsp]{display:none}
+:is([data-brand=gsm],[data-theme=gsm]) .earn-hero-art [data-earn-art=gsm]{display:block}

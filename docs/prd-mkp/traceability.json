@@ -1,0 +1,6036 @@
+{
+  "schema": "prd-mkp-traceability/1",
+  "set": "PRD-MKP (VCL-WS3-Marketplace)",
+  "source": {
+    "drafts": "prd/PRD-MKP-0N.html",
+    "prototype": "app/(vinclub)/vinclub-home",
+    "kitCatalog": "vsp-design-kit/ui/catalog.json",
+    "componentImportPrefix": "@vinclub/components/ui/"
+  },
+  "counts": {
+    "userStories": 99,
+    "acceptanceCriteria": 631,
+    "epics": 52
+  },
+  "epics": [
+    {
+      "id": "UF_MHUB.EP_MEXP",
+      "name": "Trải nghiệm trước khi mua",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MFEA",
+      "name": "Nổi bật",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MHUB",
+      "name": "Bố cục tab và điều hướng",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MNTF",
+      "name": "Thông báo của tab Mua sắm",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MPIK",
+      "name": "VinClub chọn cho bạn",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MRAI",
+      "name": "Rail Sự kiện và Tất cả ưu đãi trên hub",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MSRC",
+      "name": "Tìm kiếm trong tab",
+      "prd": "PRD-MKP-01",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MHUB.EP_MSTO",
+      "name": "Gian hàng",
+      "prd": "PRD-MKP-01",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_EBDL",
+      "name": "Gói vé kèm dịch vụ (bundle)",
+      "prd": "PRD-MKP-02",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_EDIS",
+      "name": "Khám phá sự kiện",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_EGFT",
+      "name": "Chuyển/tặng vé",
+      "prd": "PRD-MKP-02",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_EPAY",
+      "name": "Giỏ hàng, ưu đãi và thanh toán",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_EQUE",
+      "name": "Phòng chờ và presale hội viên",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_ERFD",
+      "name": "Đổi, hủy và hoàn vé",
+      "prd": "PRD-MKP-02",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_ERMD",
+      "name": "Nhắc mở bán, lưu và thêm vào lịch",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_ESEL",
+      "name": "Chọn khu vực, chọn chỗ và giữ chỗ",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MEVT.EP_ETIX",
+      "name": "Vé của tôi, QR và Pre-checkin",
+      "prd": "PRD-MKP-02",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_ODIS",
+      "name": "Khám phá ưu đãi theo loại và thương hiệu",
+      "prd": "PRD-MKP-03",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_OMIN",
+      "name": "Ưu đãi của tôi và sắp hết hạn",
+      "prd": "PRD-MKP-03",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_OPER",
+      "name": "Ưu đãi gợi ý theo khách",
+      "prd": "PRD-MKP-03",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_OPRM",
+      "name": "Ưu đãi nổi bật và flash sale của thương hiệu",
+      "prd": "PRD-MKP-03",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_ORDM",
+      "name": "Đổi ưu đãi từ Mua sắm",
+      "prd": "PRD-MKP-03",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOFR.EP_OSAV",
+      "name": "Lưu ưu đãi và nhắc",
+      "prd": "PRD-MKP-03",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BADV",
+      "name": "Chọn tư vấn viên và quyền lợi khi đến xem",
+      "prd": "PRD-MKP-04",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BBOK",
+      "name": "Đặt lịch xem nhà mẫu",
+      "prd": "PRD-MKP-04",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BDIS",
+      "name": "Lối vào và thông tin dự án/nhà mẫu",
+      "prd": "PRD-MKP-04",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BMNG",
+      "name": "Theo dõi, đổi và hủy lịch hẹn",
+      "prd": "PRD-MKP-04",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BREG",
+      "name": "Đăng ký xem nhà mẫu qua form",
+      "prd": "PRD-MKP-04",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MBDS.EP_BSAB",
+      "name": "Từ Sa bàn ảo tới đặt lịch (phần lối vào)",
+      "prd": "PRD-MKP-04",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CAFT",
+      "name": "Sau lái thử",
+      "prd": "PRD-MKP-05",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CBOK",
+      "name": "Đặt lịch lái thử",
+      "prd": "PRD-MKP-05",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CCAR",
+      "name": "Lối vào, mẫu xe và xem xe 3D",
+      "prd": "PRD-MKP-05",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CMNG",
+      "name": "Theo dõi, đổi và hủy lịch hẹn",
+      "prd": "PRD-MKP-05",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CREG",
+      "name": "Đăng ký lái thử qua form",
+      "prd": "PRD-MKP-05",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MCAR.EP_CSHR",
+      "name": "Chọn showroom",
+      "prd": "PRD-MKP-05",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_ABKG",
+      "name": "Dịch vụ đặt lịch và lịch hẹn",
+      "prd": "PRD-MKP-06",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_AEVT",
+      "name": "Quản lý sự kiện và cấu hình bán vé",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_AHUB",
+      "name": "Cấu hình hub và Nổi bật",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_ALED",
+      "name": "Vận hành yêu cầu đăng ký",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_AMER",
+      "name": "Merchant/PnL tham gia Mua sắm và duyệt nội dung",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_AOFR",
+      "name": "Ưu đãi trên Mua sắm",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_APIK",
+      "name": "Tuyển chọn \"VinClub chọn cho bạn\"",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_ARPT",
+      "name": "Báo cáo tab Mua sắm",
+      "prd": "PRD-MKP-06",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_ASTO",
+      "name": "Quản lý Gian hàng",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MOPS.EP_ATIX",
+      "name": "Vận hành đơn mua vé",
+      "prd": "PRD-MKP-06",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PACC",
+      "name": "Truy cập và phạm vi chức năng Mua sắm",
+      "prd": "PRD-MKP-07",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PBKG",
+      "name": "Khung giờ và xử lý lịch hẹn",
+      "prd": "PRD-MKP-07",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PCHK",
+      "name": "Soát vé tại cổng",
+      "prd": "PRD-MKP-07",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PEVT",
+      "name": "Sự kiện của đơn vị tổ chức",
+      "prd": "PRD-MKP-07",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MMER.EP_POFR",
+      "name": "Ưu đãi và poster của thương hiệu",
+      "prd": "PRD-MKP-07",
+      "phase": "MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PRPT",
+      "name": "Báo cáo cho Merchant",
+      "prd": "PRD-MKP-07",
+      "phase": "Post-MVP"
+    },
+    {
+      "id": "UF_MMER.EP_PSTO",
+      "name": "Hồ sơ gian hàng",
+      "prd": "PRD-MKP-07",
+      "phase": "Post-MVP"
+    }
+  ],
+  "userStories": [
+    {
+      "id": "EP_MHUB.US01",
+      "name": "Mở tab Mua sắm và xem hub",
+      "epic": "UF_MHUB.EP_MHUB",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MHUB.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub ( experience/hub.tsx , events.tsx ). Prototype chưa có trạng thái đang tải và lỗi.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MHUB.US02",
+      "name": "Deep link và quay lại đúng vị trí",
+      "epic": "UF_MHUB.EP_MHUB",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MHUB.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MHUB.US02.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub ( events.tsx › EventsPage ); liên kết thử tab=events .",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_MFEA.US01",
+      "name": "Xem rail Nổi bật và mở đích",
+      "epic": "UF_MHUB.EP_MFEA",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MFEA.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MFEA.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MFEA.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MFEA.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MFEA.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Nổi bật ( experience/hub.tsx ; experience/ui.tsx › Poster ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/experience/ui.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "card",
+        "chip",
+        "fixed-bottom",
+        "header",
+        "image-frame",
+        "inform-message",
+        "item-list"
+      ]
+    },
+    {
+      "id": "EP_MSTO.US01",
+      "name": "Xem Gian hàng theo nhóm và mở gian hàng",
+      "epic": "UF_MHUB.EP_MSTO",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MSTO.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Gian hàng ( experience/hub.tsx ; events.tsx › STORE_GROUPS , goStore ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MSTO.US02",
+      "name": "Ô \"Sắp có\"",
+      "epic": "UF_MHUB.EP_MSTO",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MSTO.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US02.AC04",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Gian hàng ( experience/ui.tsx › Tile , sticker ; events.tsx › onSoon ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/ui.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "fixed-bottom",
+        "header",
+        "image-frame",
+        "item-list"
+      ]
+    },
+    {
+      "id": "EP_MPIK.US01",
+      "name": "Xem \"VinClub chọn cho bạn\" (danh sách chọn thủ công)",
+      "epic": "UF_MHUB.EP_MPIK",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MPIK.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US01.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › VinClub chọn cho bạn ( experience/hub.tsx ; events.tsx › PICKS ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MEXP.US01",
+      "name": "Xem khối \"Trải nghiệm trước khi mua\"",
+      "epic": "UF_MHUB.EP_MEXP",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MEXP.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_MEXP.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Trải nghiệm trước khi mua ( experience/hub.tsx ; sheet BOOKING , hubSlots trong events.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MRAI.US01",
+      "name": "Rail Sự kiện trên hub",
+      "epic": "UF_MHUB.EP_MRAI",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MRAI.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Sự kiện ( experience/hub.tsx ; experience/shows.ts ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/experience/shows.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MRAI.US02",
+      "name": "Rail \"Tất cả ưu đãi\" với chip Loại ưu đãi",
+      "epic": "UF_MHUB.EP_MRAI",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MRAI.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MRAI.US02.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Tất cả ưu đãi ( experience/hub.tsx ; experience/offers.ts ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/experience/offers.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_MNTF.US01",
+      "name": "Chuông và danh sách thông báo của tab",
+      "epic": "UF_MHUB.EP_MNTF",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MNTF.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Thông báo ( experience/tickets.tsx : bước notifications , Notice , pushNotice ; chuông ở experience/hub.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx",
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "feedback-state",
+        "header",
+        "image-frame",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_MNTF.US02",
+      "name": "Mở đúng đích từ thông báo",
+      "epic": "UF_MHUB.EP_MNTF",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MNTF.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_MNTF.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Thông báo ( experience/tickets.tsx ); trong prototype các mục chưa chạm được.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_MSRC.US01",
+      "name": "Tìm kiếm trong tab",
+      "epic": "UF_MHUB.EP_MSRC",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MSRC.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MSRC.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MSRC.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có màn tìm kiếm; IA.md (02/11/2026) ghi ô \"Tìm vé, gian hàng, dự án\".",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_MPIK.US02",
+      "name": "Gợi ý cá nhân hóa theo hành vi",
+      "epic": "UF_MHUB.EP_MPIK",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MPIK.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MPIK.US02.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › VinClub chọn cho bạn ( events.tsx › PICKS ; \"Bạn đã xem 2 lần\", \"Showroom gần bạn\" là dữ liệu mẫu).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_MSTO.US03",
+      "name": "Mở gian hàng có loại đích mới không cần phát hành App",
+      "epic": "UF_MHUB.EP_MSTO",
+      "journey": "UF_MHUB",
+      "prd": "PRD-MKP-01",
+      "channel": "App VinClub",
+      "confluencePageId": "3332704320",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_MSTO.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_MSTO.US03.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Hub › Gian hàng ( events.tsx › STORE_GROUPS ; danh sách ô đang gắn trong mã nguồn).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_EDIS.US01",
+      "name": "Danh sách và lọc sự kiện",
+      "epic": "UF_MEVT.EP_EDIS",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EDIS.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Sự kiện ( list.tsx, shows.ts ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/list.tsx",
+        "app/(vinclub)/vinclub-home/experience/shows.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "feedback-state",
+        "image-frame"
+      ]
+    },
+    {
+      "id": "EP_EDIS.US02",
+      "name": "Chi tiết sự kiện và CTA theo trạng thái",
+      "epic": "UF_MEVT.EP_EDIS",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EDIS.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_EDIS.US02.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Chi tiết sự kiện ( detail.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/detail.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_ERMD.US01",
+      "name": "Nhắc mở bán, lưu và thêm vào lịch",
+      "epic": "UF_MEVT.EP_ERMD",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ERMD.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ERMD.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ERMD.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ERMD.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ERMD.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ERMD.US01.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Chi tiết sự kiện ( detail.tsx, events.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/detail.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_EQUE.US01",
+      "name": "Phòng chờ khi mở bán",
+      "epic": "UF_MEVT.EP_EQUE",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EQUE.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Phòng chờ ( tickets.tsx ); nút “Bỏ qua chờ (bản demo)” không thuộc yêu cầu.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EQUE.US02",
+      "name": "Presale theo hạng và đợt mở bán",
+      "epic": "UF_MEVT.EP_EQUE",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EQUE.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EQUE.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Chi tiết sự kiện, Phòng chờ ( detail.tsx, tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/detail.tsx",
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "header",
+        "image-frame",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ESEL.US01",
+      "name": "Chọn khu vực",
+      "epic": "UF_MEVT.EP_ESEL",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ESEL.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Chọn khu vực ( tickets.tsx, venue.ts ); sơ đồ, số chỗ, giá là minh họa.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx",
+        "app/(vinclub)/vinclub-home/experience/venue.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ESEL.US02",
+      "name": "Chọn chỗ, số lượng và giới hạn vé",
+      "epic": "UF_MEVT.EP_ESEL",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ESEL.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US02.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Chọn ghế ( tickets.tsx, venue.ts ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx",
+        "app/(vinclub)/vinclub-home/experience/venue.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ESEL.US03",
+      "name": "Giữ chỗ và hết giờ giữ chỗ",
+      "epic": "UF_MEVT.EP_ESEL",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ESEL.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_ESEL.US03.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Giỏ hàng ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EPAY.US01",
+      "name": "Giỏ hàng và thông tin người nhận",
+      "epic": "UF_MEVT.EP_EPAY",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EPAY.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US01.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Giỏ hàng ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EPAY.US02",
+      "name": "Áp ưu đãi cho đơn mua vé",
+      "epic": "UF_MEVT.EP_EPAY",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EPAY.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Voucher & ưu đãi ( tickets.tsx, venue.ts ); mã và mức giảm trong prototype là dữ liệu mẫu.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx",
+        "app/(vinclub)/vinclub-home/experience/venue.ts"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EPAY.US03",
+      "name": "Thanh toán và màn kết quả",
+      "epic": "UF_MEVT.EP_EPAY",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EPAY.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_EPAY.US03.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Thanh toán, Đặt vé thành công ( tickets.tsx ); prototype chỉ có màn thành công và lỗi số dư.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ETIX.US01",
+      "name": "Vé của tôi",
+      "epic": "UF_MEVT.EP_ETIX",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ETIX.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Vé của tôi ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ETIX.US02",
+      "name": "Chi tiết vé và QR",
+      "epic": "UF_MEVT.EP_ETIX",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ETIX.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC09",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC10",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US02.AC11",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chi tiết vé ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ETIX.US03",
+      "name": "Pre-checkin lấy QR sớm",
+      "epic": "UF_MEVT.EP_ETIX",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ETIX.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ETIX.US03.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chi tiết vé ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ERFD.US01",
+      "name": "Yêu cầu hủy, đổi vé và theo dõi hoàn",
+      "epic": "UF_MEVT.EP_ERFD",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ERFD.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ERFD.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ERFD.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chi tiết vé › “Cần thay đổi?” ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EGFT.US01",
+      "name": "Chuyển hoặc tặng vé",
+      "epic": "UF_MEVT.EP_EGFT",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EGFT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EGFT.US01.AC02",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Đặt vé thành công, chỉ có câu “có thể chuyển cho người đi cùng” ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_EBDL.US01",
+      "name": "Mua gói vé kèm dịch vụ",
+      "epic": "UF_MEVT.EP_EBDL",
+      "journey": "UF_MEVT",
+      "prd": "PRD-MKP-02",
+      "channel": "App VinClub",
+      "confluencePageId": "3333194506",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_EBDL.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_EBDL.US01.AC02",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › mô hình đơn, chỉ có loại đơn “bundle” và danh sách thành phần ( tickets.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_ODIS.US01",
+      "name": "Xem màn Ưu đãi trong Mua sắm",
+      "epic": "UF_MOFR.EP_ODIS",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ODIS.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US01.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi ( experience/vouchers.tsx , experience/offers.ts ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx",
+        "app/(vinclub)/vinclub-home/experience/offers.ts"
+      ],
+      "kitComponents": [
+        "button",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_ODIS.US02",
+      "name": "Lọc theo Loại ưu đãi kết hợp thương hiệu",
+      "epic": "UF_MOFR.EP_ODIS",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ODIS.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › chip loại, rail Thương hiệu ( experience/vouchers.tsx ; REWORK-PLAN.md §25).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_ODIS.US03",
+      "name": "Xem chi tiết và điều kiện ưu đãi từ Mua sắm",
+      "epic": "UF_MOFR.EP_ODIS",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ODIS.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ODIS.US03.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › \"Đổi ngay\" ( experience/vouchers.tsx , december/benefits.tsx ); màn đích theo Loyalty VX.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx",
+        "app/(vinclub)/vinclub-home/december/benefits.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip",
+        "text-field"
+      ]
+    },
+    {
+      "id": "EP_ORDM.US01",
+      "name": "Đổi ưu đãi bằng VPoint và quay lại Mua sắm",
+      "epic": "UF_MOFR.EP_ORDM",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ORDM.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › \"Đổi ngay\" → \"Đổi ưu đãi\" ( december/benefits.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/december/benefits.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "text-field"
+      ]
+    },
+    {
+      "id": "EP_ORDM.US02",
+      "name": "Không đủ điều kiện đổi ưu đãi",
+      "epic": "UF_MOFR.EP_ORDM",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ORDM.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ORDM.US02.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › \"Đổi ưu đãi\", trạng thái \"Chưa đủ VPoint\" ( december/benefits.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/december/benefits.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "text-field"
+      ]
+    },
+    {
+      "id": "EP_OMIN.US01",
+      "name": "Mở \"Ưu đãi của tôi\" từ Mua sắm",
+      "epic": "UF_MOFR.EP_OMIN",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OMIN.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US01.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › ô \"Ưu đãi của tôi\" ( experience/vouchers.tsx , december/benefits.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx",
+        "app/(vinclub)/vinclub-home/december/benefits.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip",
+        "text-field"
+      ]
+    },
+    {
+      "id": "EP_OMIN.US02",
+      "name": "Xem \"Sắp hết hạn\" và dùng ưu đãi",
+      "epic": "UF_MOFR.EP_OMIN",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OMIN.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_OMIN.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi › \"Sắp hết hạn\" ( experience/vouchers.tsx , december/benefits.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx",
+        "app/(vinclub)/vinclub-home/december/benefits.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip",
+        "text-field"
+      ]
+    },
+    {
+      "id": "EP_OPRM.US01",
+      "name": "Poster ưu đãi nổi bật và flash sale",
+      "epic": "UF_MOFR.EP_OPRM",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OPRM.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › hub › Nổi bật, hai poster đầu ( experience/hub.tsx ; PROMOS , promoLive , promoMeta trong experience/partner/ ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_OPRM.US02",
+      "name": "Trang ưu đãi của thương hiệu",
+      "epic": "UF_MOFR.EP_OPRM",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OPRM.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Nổi bật › poster → trang ưu đãi ( experience/partner/web.tsx ; REWORK-PLAN.md §22).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/partner/web.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message",
+        "radio",
+        "skeleton",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_OPRM.US03",
+      "name": "\"Nhắc tôi\" khi flash sale mở",
+      "epic": "UF_MOFR.EP_OPRM",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "MVP",
+      "priority": "P1",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OPRM.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_OPRM.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › trang ưu đãi flash sale › \"Nhắc tôi khi mở bán\" ( experience/partner/web.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/partner/web.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message",
+        "radio",
+        "skeleton",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_OPER.US01",
+      "name": "Ưu đãi gợi ý theo khách",
+      "epic": "UF_MOFR.EP_OPER",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OPER.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OPER.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OPER.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi ( experience/vouchers.tsx ); prototype chưa có nhóm gợi ý.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_OSAV.US01",
+      "name": "Lưu ưu đãi và nhắc trước khi hết hạn",
+      "epic": "UF_MOFR.EP_OSAV",
+      "journey": "UF_MOFR",
+      "prd": "PRD-MKP-03",
+      "channel": "App VinClub",
+      "confluencePageId": "3333260497",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_OSAV.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_OSAV.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_OSAV.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_OSAV.US01.AC04",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › Ưu đãi ( experience/vouchers.tsx ); prototype chưa có thao tác lưu.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/vouchers.tsx"
+      ],
+      "kitComponents": [
+        "button",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BDIS.US01",
+      "name": "Vào đăng ký hoặc đặt lịch xem nhà mẫu từ tab Mua sắm",
+      "epic": "UF_MBDS.EP_BDIS",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BDIS.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › hub: Gian hàng, \"VinClub chọn cho bạn\", \"Trải nghiệm trước khi mua\" ( experience/hub.tsx ; goStore , PICKS trong events.tsx ). Màn Dự án BĐS (giai đoạn sau) chưa có trên prototype.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_BREG.US01",
+      "name": "Gửi yêu cầu đăng ký xem nhà mẫu qua form",
+      "epic": "UF_MBDS.EP_BREG",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BREG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BREG.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype; màn hình form theo US_FRM_03 . Sheet chọn giờ trên prototype ( events.tsx ) thuộc giai đoạn sau.",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BBOK.US01",
+      "name": "Chọn khung giờ xem nhà mẫu",
+      "epic": "UF_MBDS.EP_BBOK",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BBOK.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › sheet \"Xem nhà mẫu Đảo Ngọc\" ( events.tsx : BOOKING , hubSlots ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BBOK.US02",
+      "name": "Xác nhận thông tin liên hệ và đồng ý chia sẻ dữ liệu",
+      "epic": "UF_MBDS.EP_BBOK",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BBOK.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype, cần thiết kế mới. Sheet trên prototype ( events.tsx ) chỉ có bước chọn giờ và nút \"Gửi lịch hẹn\".",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BBOK.US03",
+      "name": "Gửi lịch hẹn và xem kết quả",
+      "epic": "UF_MBDS.EP_BBOK",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BBOK.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BBOK.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › nút \"Gửi lịch hẹn\" ( events.tsx : booked ) và dòng \"Đã hẹn … · Vinhomes sẽ gọi xác nhận\" trên hub ( experience/hub.tsx ). Màn kết quả chưa có.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx",
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_BMNG.US01",
+      "name": "Xem lịch hẹn và trạng thái",
+      "epic": "UF_MBDS.EP_BMNG",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS",
+        "RL_SUP"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BMNG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US01.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype, cần thiết kế mới. Prototype tab Mua sắm › hub chỉ có dòng mô tả \"Đã hẹn … · Vinhomes sẽ gọi xác nhận\" ( experience/hub.tsx ).",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_BMNG.US02",
+      "name": "Đổi hoặc hủy lịch hẹn",
+      "epic": "UF_MBDS.EP_BMNG",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BMNG.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype, cần thiết kế mới. Sheet trên prototype ( events.tsx ) cho phép khách mở lại và ghi đè khung giờ nhưng chưa có thao tác hủy.",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BMNG.US03",
+      "name": "Nhận nhắc lịch và thông báo thay đổi từ Vinhomes",
+      "epic": "UF_MBDS.EP_BMNG",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS",
+        "RL_MER",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BMNG.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BMNG.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › màn Thông báo ( experience/tickets.tsx , mô tả \"Vé, lịch hẹn và hàng đợi.\"). Prototype chưa tạo thông báo nào cho lịch hẹn.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_BSAB.US01",
+      "name": "Mở sa bàn và đi tới đặt lịch xem nhà mẫu",
+      "epic": "UF_MBDS.EP_BSAB",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BSAB.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › màn hình \"Sa Bàn Đảo Ngọc\" ( events.tsx , trang nhúng /vinclub/world-3d ). Prototype chỉ có nút đóng; nội dung nhúng là bản 3D minh họa, chưa phải sa bàn dự án. Nút đặt lịch cần thiết kế mới.",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_BSAB.US02",
+      "name": "Lưu căn ưng ý trên sa bàn và mang vào lịch hẹn",
+      "epic": "UF_MBDS.EP_BSAB",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BSAB.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BSAB.US02.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype. Khối \"Trải nghiệm trước khi mua\" ( experience/hub.tsx ) đã viết \"lưu căn ưng ý\" nhưng sa bàn chưa có thao tác lưu căn.",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_BADV.US01",
+      "name": "Chọn tư vấn viên và xem quyền lợi khi đến xem",
+      "epic": "UF_MBDS.EP_BADV",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BADV.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BADV.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BADV.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_BDIS.US02",
+      "name": "Xem dự án và nhà mẫu đang nhận lịch",
+      "epic": "UF_MBDS.EP_BDIS",
+      "journey": "UF_MBDS",
+      "prd": "PRD-MKP-04",
+      "channel": "App VinClub",
+      "confluencePageId": "3332573505",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_BDIS.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_BDIS.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Chưa có trên prototype, cần thiết kế mới. Prototype tab Mua sắm › khối \"Trải nghiệm trước khi mua\" chỉ có thẻ mẫu \"Vinhomes Ocean Park 3 · Đảo Ngọc\" ( experience/hub.tsx ).",
+      "designStatus": "partial-on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CCAR.US01",
+      "name": "Lối vào từ Gian hàng, khối Trải nghiệm, gợi ý và Trang chủ",
+      "epic": "UF_MCAR.EP_CCAR",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CCAR.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US01.AC02",
+          "label": "Giai đoạn sau"
+        },
+        {
+          "id": "EP_CCAR.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US01.AC04",
+          "label": "Giai đoạn sau"
+        },
+        {
+          "id": "EP_CCAR.US01.AC05",
+          "label": "Giai đoạn sau"
+        },
+        {
+          "id": "EP_CCAR.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › hub ( experience/hub.tsx , events.tsx ). Prototype mở thẳng sheet chọn giờ; chưa có màn Lái thử VinFast.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CREG.US01",
+      "name": "Gửi yêu cầu đăng ký lái thử",
+      "epic": "UF_MCAR.EP_CREG",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CREG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CREG.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype chưa có form; màn hình form theo Loyalty VX PRD_Form_thu_lead.",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_CCAR.US02",
+      "name": "Chọn mẫu xe muốn lái thử",
+      "epic": "UF_MCAR.EP_CCAR",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CCAR.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có; sheet \"Lái thử VinFast\" ( events.tsx ) không hỏi mẫu xe.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_CCAR.US03",
+      "name": "Xem xe 3D trước khi hẹn",
+      "epic": "UF_MCAR.EP_CCAR",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CCAR.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CCAR.US03.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › hub, dòng \"Lái thử VinFast\" có nhãn \"Showroom gần bạn · xem xe 3D\" ( experience/hub.tsx ). Prototype chỉ có nhãn, không có màn xem xe 3D.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CSHR.US01",
+      "name": "Chọn showroom gần bạn",
+      "epic": "UF_MCAR.EP_CSHR",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CSHR.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CSHR.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chỉ có nhãn \"Showroom gần bạn\" trên hub, thẻ gợi ý và Trang chủ ( experience/hub.tsx , events.tsx ); chưa có màn chọn showroom.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx",
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CBOK.US01",
+      "name": "Chọn khung giờ",
+      "epic": "UF_MCAR.EP_CBOK",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CBOK.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › sheet \"Lái thử VinFast\" (\"Chọn giờ, VinFast sẽ gọi để xác nhận\"), hubSlots ( events.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_CBOK.US02",
+      "name": "Xác nhận thông tin liên hệ, điều kiện lái thử và đồng ý chia sẻ dữ liệu",
+      "epic": "UF_MCAR.EP_CBOK",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CBOK.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có; sheet \"Lái thử VinFast\" ( events.tsx ) gửi ngay sau khi chọn giờ.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_CBOK.US03",
+      "name": "Gửi lịch hẹn và xem kết quả",
+      "epic": "UF_MCAR.EP_CBOK",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_CUS",
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CBOK.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CBOK.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › sheet \"Lái thử VinFast\", nút \"Gửi lịch hẹn\"; hub: dòng \"Lái thử VinFast\" hiện \"Đã hẹn <khung giờ>\" kèm badge \"Đã hẹn\", và một thông báo riêng phía trên các dòng ghi \"Hẹn lái thử <khung giờ>. VinFast sẽ gọi xác nhận.\" ( events.tsx , experience/hub.tsx ).",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx",
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CMNG.US01",
+      "name": "Xem lịch hẹn và trạng thái",
+      "epic": "UF_MCAR.EP_CMNG",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CMNG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › hub, dòng \"Lái thử VinFast\" với \"Đã hẹn <khung giờ>\" ( experience/hub.tsx ); chưa có màn danh sách và chi tiết lịch hẹn.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/hub.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "chip",
+        "header",
+        "image-frame",
+        "inform-message"
+      ]
+    },
+    {
+      "id": "EP_CMNG.US02",
+      "name": "Đổi hoặc hủy lịch hẹn",
+      "epic": "UF_MCAR.EP_CMNG",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CMNG.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US02.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có. Trong prototype, chạm lại dòng \"Lái thử VinFast\" mở lại sheet và ghi đè khung giờ ( events.tsx ); đây không phải hành vi yêu cầu.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/events.tsx"
+      ],
+      "kitComponents": [
+        "bottom-sheet",
+        "button",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "id": "EP_CMNG.US03",
+      "name": "Nhắc lịch và thông báo thay đổi từ showroom",
+      "epic": "UF_MCAR.EP_CMNG",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_CUS",
+        "RL_MER",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CMNG.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_CMNG.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › màn \"Thông báo\" (\"Vé, lịch hẹn và hàng đợi.\", loại booking và reminder ) ( experience/tickets.tsx ); chưa có nội dung thông báo lái thử.",
+      "designStatus": "on-prototype",
+      "prototypeFiles": [
+        "app/(vinclub)/vinclub-home/experience/tickets.tsx"
+      ],
+      "kitComponents": [
+        "badge",
+        "button",
+        "feedback-state",
+        "inform-message",
+        "text-field",
+        "toggle"
+      ]
+    },
+    {
+      "id": "EP_CAFT.US01",
+      "name": "Đánh giá sau lái thử",
+      "epic": "UF_MCAR.EP_CAFT",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "S",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CAFT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CAFT.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CAFT.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có.",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_CAFT.US02",
+      "name": "Ưu đãi và liên hệ tư vấn sau lái thử",
+      "epic": "UF_MCAR.EP_CAFT",
+      "journey": "UF_MCAR",
+      "prd": "PRD-MKP-05",
+      "channel": "App VinClub",
+      "confluencePageId": "3332115093",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "M",
+      "roles": [
+        "RL_CUS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_CAFT.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_CAFT.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_CAFT.US02.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Prototype tab Mua sắm › chưa có.",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AHUB.US01",
+      "name": "Cấu hình bố cục hub và poster Nổi bật",
+      "epic": "UF_MOPS.EP_AHUB",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AHUB.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_AHUB.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ASTO.US01",
+      "name": "Quản lý nhóm và ô Gian hàng",
+      "epic": "UF_MOPS.EP_ASTO",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ASTO.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ASTO.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ASTO.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ASTO.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ASTO.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_APIK.US01",
+      "name": "Tuyển chọn thẻ \"VinClub chọn cho bạn\"",
+      "epic": "UF_MOPS.EP_APIK",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_APIK.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_APIK.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_APIK.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_APIK.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_APIK.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AEVT.US01",
+      "name": "Danh sách sự kiện, vòng đời và duyệt",
+      "epic": "UF_MOPS.EP_AEVT",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AEVT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Danh sách chiến dịch (list → detail).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AEVT.US02",
+      "name": "Tạo, sửa sự kiện, khu vực, giá và số lượng vé",
+      "epic": "UF_MOPS.EP_AEVT",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AEVT.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Tạo chiến dịch mới (type-picker → wizard).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AEVT.US03",
+      "name": "Tham số bán vé, tạm dừng và mở lại bán",
+      "epic": "UF_MOPS.EP_AEVT",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AEVT.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_AEVT.US03.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Chi tiết chiến dịch (detail + tab).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ATIX.US01",
+      "name": "Tra cứu đơn mua vé, vé và xử lý thủ công có duyệt",
+      "epic": "UF_MOPS.EP_ATIX",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS",
+        "RL_SUP"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ATIX.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC08",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US01.AC09",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Quản lý đơn hàng (list → detail).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AOFR.US01",
+      "name": "Loại ưu đãi và ưu đãi hiển thị trên Mua sắm",
+      "epic": "UF_MOPS.EP_AOFR",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AOFR.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US01.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Chi tiết chiến dịch › tab \"Cài đặt chiến dịch\"; Quản lý hiển thị (list → detail); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AOFR.US02",
+      "name": "Duyệt poster, trang ưu đãi và flash sale của thương hiệu",
+      "epic": "UF_MOPS.EP_AOFR",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AOFR.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AOFR.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Quản lý hiển thị, Trung tâm phê duyệt (list → detail).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_AMER.US01",
+      "name": "Bật chức năng Mua sắm cho Merchant/PnL và tab danh sách chờ duyệt",
+      "epic": "UF_MOPS.EP_AMER",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_AMER.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_AMER.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Chi tiết Merchant (detail + tab); Trung tâm phê duyệt (list; detail là [catalog] ); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ALED.US01",
+      "name": "Form và yêu cầu đăng ký",
+      "epic": "UF_MOPS.EP_ALED",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "S",
+      "roles": [
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ALED.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ALED.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ALED.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ALED.US01.AC04",
+          "label": null
+        }
+      ],
+      "designReference": "Theo PRD_Form_thu_lead; không có màn hình mới.",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ARPT.US01",
+      "name": "Báo cáo tab Mua sắm",
+      "epic": "UF_MOPS.EP_ARPT",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ARPT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ARPT.US01.AC02",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Báo cáo tích tiêu điểm (report).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_APIK.US02",
+      "name": "Quy tắc gợi ý tự động",
+      "epic": "UF_MOPS.EP_APIK",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_APIK.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_APIK.US02.AC02",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ATIX.US02",
+      "name": "Hoàn tiền và đối soát đơn mua vé",
+      "epic": "UF_MOPS.EP_ATIX",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "Post-MVP",
+      "priority": "P1",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ATIX.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ATIX.US02.AC02",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Đối soát nạp điểm (report).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ABKG.US01",
+      "name": "Dịch vụ đặt lịch, quy tắc chung và duyệt điểm hẹn",
+      "epic": "UF_MOPS.EP_ABKG",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ABKG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Quản lý Scheme (list → detail có tab).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_ABKG.US02",
+      "name": "Tra cứu và can thiệp lịch hẹn",
+      "epic": "UF_MOPS.EP_ABKG",
+      "journey": "UF_MOPS",
+      "prd": "PRD-MKP-06",
+      "channel": "Admin Portal",
+      "confluencePageId": "3332639071",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_ADMIN",
+        "RL_OPS",
+        "RL_SUP"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_ABKG.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_ABKG.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe; mẫu: Wireframe kit › Quản lý đơn hàng (list → detail).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PACC.US01",
+      "name": "Mục nav mới theo chức năng được bật và cửa hàng làm việc",
+      "epic": "UF_MMER.EP_PACC",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PACC.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US01.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Merchant Portal › shell, “Đăng nhập”, OTP, “Chọn cửa hàng làm việc”, màn hình chặn “Chưa được cấp cửa hàng” (hiện có); mục nav mới cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PACC.US02",
+      "name": "Phân việc Mua sắm theo vai trò do BO cấp",
+      "epic": "UF_MMER.EP_PACC",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER",
+        "RL_OPS"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PACC.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PACC.US02.AC06",
+          "label": null
+        }
+      ],
+      "designReference": "Wireframe kit › Admin Portal › “Quản lý Merchant” › tab “Nhân viên” (archetype detail + tab).",
+      "designStatus": "reference-only",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PEVT.US01",
+      "name": "Tạo, sửa sự kiện và gửi VinClub duyệt",
+      "epic": "UF_MMER.EP_PEVT",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PEVT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (list → detail có tab; wizard theo mẫu tạo chiến dịch của Admin Portal).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PEVT.US02",
+      "name": "Cập nhật sự kiện đang hoạt động",
+      "epic": "UF_MMER.EP_PEVT",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PEVT.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US02.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (list → detail có tab).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PEVT.US03",
+      "name": "Theo dõi bán vé theo đợt và khu vực",
+      "epic": "UF_MMER.EP_PEVT",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PEVT.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PEVT.US03.AC05",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (list → detail có tab).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PCHK.US01",
+      "name": "Soát vé tại cổng bằng quét QR",
+      "epic": "UF_MMER.EP_PCHK",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PCHK.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (lookup + queue như “Tra cứu Voucher”).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PCHK.US02",
+      "name": "Soát vé khi mạng yếu, mất kết nối và tra cứu thủ công",
+      "epic": "UF_MMER.EP_PCHK",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PCHK.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_PCHK.US02.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (lookup + queue như “Tra cứu Voucher”).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_POFR.US01",
+      "name": "Soạn poster, trang ưu đãi thương hiệu, gửi duyệt và theo dõi kết quả",
+      "epic": "UF_MMER.EP_POFR",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_POFR.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_POFR.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (list → detail có tab).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PBKG.US01",
+      "name": "Khai báo điểm hẹn, mẫu xe, khung giờ, sức chứa và ngày nghỉ",
+      "epic": "UF_MMER.EP_PBKG",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PBKG.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US01.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (archetype list).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PBKG.US02",
+      "name": "Hàng đợi lịch hẹn và xác nhận sau khi gọi khách",
+      "epic": "UF_MMER.EP_PBKG",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PBKG.US02.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US02.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (lookup + queue như “Tra cứu Voucher”).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PBKG.US03",
+      "name": "Đổi lịch hoặc hủy có lý do khi không phục vụ được",
+      "epic": "UF_MMER.EP_PBKG",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PBKG.US03.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US03.AC07",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (lookup + queue như “Tra cứu Voucher”).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PBKG.US04",
+      "name": "Phân công, ghi chú nội bộ và ghi kết quả buổi hẹn",
+      "epic": "UF_MMER.EP_PBKG",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P0",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PBKG.US04.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC04",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC05",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC06",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC07",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US04.AC08",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe (lookup + queue như “Tra cứu Voucher”).",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PSTO.US01",
+      "name": "Hồ sơ gian hàng của Merchant",
+      "epic": "UF_MMER.EP_PSTO",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "M",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PSTO.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PSTO.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PSTO.US01.AC03",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PRPT.US01",
+      "name": "Báo cáo bán vé, ưu đãi và lịch hẹn",
+      "epic": "UF_MMER.EP_PRPT",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PRPT.US01.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PRPT.US01.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PRPT.US01.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PRPT.US01.AC04",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    },
+    {
+      "id": "EP_PBKG.US05",
+      "name": "Đồng bộ lịch hẹn sang CRM của đơn vị",
+      "epic": "UF_MMER.EP_PBKG",
+      "journey": "UF_MMER",
+      "prd": "PRD-MKP-07",
+      "channel": "Merchant Portal",
+      "confluencePageId": "3332606439",
+      "phase": "Post-MVP",
+      "priority": "P2",
+      "effort": "L",
+      "roles": [
+        "RL_MER"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "EP_PBKG.US05.AC01",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US05.AC02",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US05.AC03",
+          "label": null
+        },
+        {
+          "id": "EP_PBKG.US05.AC04",
+          "label": null
+        }
+      ],
+      "designReference": "Mới, cần wireframe.",
+      "designStatus": "new-design-needed",
+      "prototypeFiles": [],
+      "kitComponents": []
+    }
+  ],
+  "byKitComponent": {
+    "badge": [
+      "EP_MHUB.US01",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EDIS.US01",
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BDIS.US01",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BMNG.US03",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01",
+      "EP_CMNG.US03"
+    ],
+    "bottom-sheet": [
+      "EP_MHUB.US01",
+      "EP_MHUB.US02",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MPIK.US02",
+      "EP_MSTO.US03",
+      "EP_ERMD.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BDIS.US01",
+      "EP_BREG.US01",
+      "EP_BBOK.US01",
+      "EP_BBOK.US02",
+      "EP_BBOK.US03",
+      "EP_BMNG.US02",
+      "EP_BSAB.US01",
+      "EP_CCAR.US01",
+      "EP_CCAR.US02",
+      "EP_CSHR.US01",
+      "EP_CBOK.US01",
+      "EP_CBOK.US02",
+      "EP_CBOK.US03",
+      "EP_CMNG.US02"
+    ],
+    "button": [
+      "EP_MHUB.US01",
+      "EP_MHUB.US02",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_MPIK.US02",
+      "EP_MSTO.US03",
+      "EP_EDIS.US01",
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_ODIS.US01",
+      "EP_ODIS.US02",
+      "EP_ODIS.US03",
+      "EP_ORDM.US01",
+      "EP_ORDM.US02",
+      "EP_OMIN.US01",
+      "EP_OMIN.US02",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_OPER.US01",
+      "EP_OSAV.US01",
+      "EP_BDIS.US01",
+      "EP_BREG.US01",
+      "EP_BBOK.US01",
+      "EP_BBOK.US02",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BMNG.US02",
+      "EP_BMNG.US03",
+      "EP_BSAB.US01",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US02",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US01",
+      "EP_CBOK.US02",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01",
+      "EP_CMNG.US02",
+      "EP_CMNG.US03"
+    ],
+    "card": [
+      "EP_MHUB.US01",
+      "EP_MHUB.US02",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MPIK.US02",
+      "EP_MSTO.US03",
+      "EP_ERMD.US01",
+      "EP_BDIS.US01",
+      "EP_BREG.US01",
+      "EP_BBOK.US01",
+      "EP_BBOK.US02",
+      "EP_BBOK.US03",
+      "EP_BMNG.US02",
+      "EP_BSAB.US01",
+      "EP_CCAR.US01",
+      "EP_CCAR.US02",
+      "EP_CSHR.US01",
+      "EP_CBOK.US01",
+      "EP_CBOK.US02",
+      "EP_CBOK.US03",
+      "EP_CMNG.US02"
+    ],
+    "chip": [
+      "EP_MHUB.US01",
+      "EP_MHUB.US02",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_MPIK.US02",
+      "EP_MSTO.US03",
+      "EP_EDIS.US01",
+      "EP_ERMD.US01",
+      "EP_ODIS.US01",
+      "EP_ODIS.US02",
+      "EP_ODIS.US03",
+      "EP_OMIN.US01",
+      "EP_OMIN.US02",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_OPER.US01",
+      "EP_OSAV.US01",
+      "EP_BDIS.US01",
+      "EP_BREG.US01",
+      "EP_BBOK.US01",
+      "EP_BBOK.US02",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BMNG.US02",
+      "EP_BSAB.US01",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US02",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US01",
+      "EP_CBOK.US02",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01",
+      "EP_CMNG.US02"
+    ],
+    "feedback-state": [
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EDIS.US01",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_BMNG.US03",
+      "EP_CMNG.US03"
+    ],
+    "fixed-bottom": [
+      "EP_MFEA.US01",
+      "EP_MSTO.US02"
+    ],
+    "header": [
+      "EP_MHUB.US01",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US02",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BDIS.US01",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01"
+    ],
+    "image-frame": [
+      "EP_MHUB.US01",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_EDIS.US01",
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US02",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BDIS.US01",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01"
+    ],
+    "inform-message": [
+      "EP_MHUB.US01",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_OPRM.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BDIS.US01",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BMNG.US03",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01",
+      "EP_CMNG.US03"
+    ],
+    "item-list": [
+      "EP_MFEA.US01",
+      "EP_MSTO.US02"
+    ],
+    "radio": [
+      "EP_OPRM.US02",
+      "EP_OPRM.US03"
+    ],
+    "skeleton": [
+      "EP_OPRM.US02",
+      "EP_OPRM.US03"
+    ],
+    "text-field": [
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_ODIS.US03",
+      "EP_ORDM.US01",
+      "EP_ORDM.US02",
+      "EP_OMIN.US01",
+      "EP_OMIN.US02",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BMNG.US03",
+      "EP_CMNG.US03"
+    ],
+    "toggle": [
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_OPRM.US02",
+      "EP_OPRM.US03",
+      "EP_BMNG.US03",
+      "EP_CMNG.US03"
+    ]
+  },
+  "byPrototypeFile": {
+    "app/(vinclub)/vinclub-home/december/benefits.tsx": [
+      "EP_ODIS.US03",
+      "EP_ORDM.US01",
+      "EP_ORDM.US02",
+      "EP_OMIN.US01",
+      "EP_OMIN.US02"
+    ],
+    "app/(vinclub)/vinclub-home/events.tsx": [
+      "EP_MHUB.US01",
+      "EP_MHUB.US02",
+      "EP_MSTO.US01",
+      "EP_MSTO.US02",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MPIK.US02",
+      "EP_MSTO.US03",
+      "EP_ERMD.US01",
+      "EP_BDIS.US01",
+      "EP_BREG.US01",
+      "EP_BBOK.US01",
+      "EP_BBOK.US02",
+      "EP_BBOK.US03",
+      "EP_BMNG.US02",
+      "EP_BSAB.US01",
+      "EP_CCAR.US01",
+      "EP_CCAR.US02",
+      "EP_CSHR.US01",
+      "EP_CBOK.US01",
+      "EP_CBOK.US02",
+      "EP_CBOK.US03",
+      "EP_CMNG.US02"
+    ],
+    "app/(vinclub)/vinclub-home/experience/detail.tsx": [
+      "EP_EDIS.US02",
+      "EP_ERMD.US01",
+      "EP_EQUE.US02"
+    ],
+    "app/(vinclub)/vinclub-home/experience/hub.tsx": [
+      "EP_MHUB.US01",
+      "EP_MFEA.US01",
+      "EP_MSTO.US01",
+      "EP_MPIK.US01",
+      "EP_MEXP.US01",
+      "EP_MRAI.US01",
+      "EP_MRAI.US02",
+      "EP_MNTF.US01",
+      "EP_OPRM.US01",
+      "EP_BDIS.US01",
+      "EP_BBOK.US03",
+      "EP_BMNG.US01",
+      "EP_BSAB.US02",
+      "EP_BDIS.US02",
+      "EP_CCAR.US01",
+      "EP_CCAR.US03",
+      "EP_CSHR.US01",
+      "EP_CBOK.US03",
+      "EP_CMNG.US01"
+    ],
+    "app/(vinclub)/vinclub-home/experience/list.tsx": [
+      "EP_EDIS.US01"
+    ],
+    "app/(vinclub)/vinclub-home/experience/offers.ts": [
+      "EP_MRAI.US02",
+      "EP_ODIS.US01"
+    ],
+    "app/(vinclub)/vinclub-home/experience/partner/web.tsx": [
+      "EP_OPRM.US02",
+      "EP_OPRM.US03"
+    ],
+    "app/(vinclub)/vinclub-home/experience/shows.ts": [
+      "EP_MRAI.US01",
+      "EP_EDIS.US01"
+    ],
+    "app/(vinclub)/vinclub-home/experience/tickets.tsx": [
+      "EP_MNTF.US01",
+      "EP_MNTF.US02",
+      "EP_EQUE.US01",
+      "EP_EQUE.US02",
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_ESEL.US03",
+      "EP_EPAY.US01",
+      "EP_EPAY.US02",
+      "EP_EPAY.US03",
+      "EP_ETIX.US01",
+      "EP_ETIX.US02",
+      "EP_ETIX.US03",
+      "EP_ERFD.US01",
+      "EP_EGFT.US01",
+      "EP_EBDL.US01",
+      "EP_BMNG.US03",
+      "EP_CMNG.US03"
+    ],
+    "app/(vinclub)/vinclub-home/experience/ui.tsx": [
+      "EP_MFEA.US01",
+      "EP_MSTO.US02"
+    ],
+    "app/(vinclub)/vinclub-home/experience/venue.ts": [
+      "EP_ESEL.US01",
+      "EP_ESEL.US02",
+      "EP_EPAY.US02"
+    ],
+    "app/(vinclub)/vinclub-home/experience/vouchers.tsx": [
+      "EP_ODIS.US01",
+      "EP_ODIS.US02",
+      "EP_ODIS.US03",
+      "EP_OMIN.US01",
+      "EP_OMIN.US02",
+      "EP_OPER.US01",
+      "EP_OSAV.US01"
+    ]
+  }
+}

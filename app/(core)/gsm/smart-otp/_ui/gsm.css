@@ -1,0 +1,11 @@
+/* GSM Smart OTP · khung màn. Chỉ giữ kích thước khung 390x844 như Figma (k8O71GbRiiWsL0xG0f1qSh, trang "Smart OTP").
+   Màu, chữ, bo góc đều do token DS (?brand=gsm → html[data-brand="gsm"]); không khai báo lại ở đây.
+   `contain: layout paint` để FixedBottom (position: fixed của DS) neo vào khung thay vì viewport. */
+.gsm-root {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--vp-color-background-surface-primary);
+}

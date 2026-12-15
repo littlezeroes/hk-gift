@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "input-caret",
+  "name": "InputCaret",
+  "tier": "base",
+  "purpose": "Show an inert preview caret aligned with input text.",
+  "anatomy": [
+    {
+      "slot": "value",
+      "required": false
+    },
+    {
+      "slot": "bar",
+      "required": true
+    }
+  ],
+  "props": {
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "multiline": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": ["empty", "value", "multiline"],
+  "tokens": {
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-foreground-caret": "color-foreground-caret",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "size-caret-stroke-base": "size-caret-stroke-base",
+    "size-clear-focus-offset": "size-clear-focus-offset",
+    "size-focus-ring": "size-focus-ring",
+    "size-icon-sm": "size-icon-sm",
+    "space-clear-hit": "space-clear-hit"
+  },
+  "spacing": [
+    {
+      "relation": "clear hit \u2194 control",
+      "level": 0,
+      "token": "space-clear-hit"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "labels": "The hidden mirror uses inherited type; the decorative overlay remains aria-hidden and never starts a timer.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

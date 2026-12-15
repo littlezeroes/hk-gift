@@ -1,0 +1,22 @@
+{
+ "id": "color2-theme-app-vinpay-globals-css",
+ "title": "colour: app/(vinpay)/globals.css",
+ "prompt": "Colour packet color2-theme-app-vinpay-globals-css. `app/(vinpay)/globals.css` defines legacy colour variables in parallel to the DLS (504 colour literals / palette refs). Do what was done for app/dls-bridge.css: (1) delete every variable nothing uses (grep app/ apps/ registry/ packages/ and this file itself before deleting); (2) every remaining variable becomes an alias of the DLS token with the same meaning, per mode/brand block: var(--vp-color-…). Keep selectors, !important, and every variable name still used. Screens must look the same.\nToken rules: docs/dls/ARCHITECTURE.md §3.2–3.3. Choose by MEANING. Use a Semantic token (--vp-color-{foreground|background|border|decor}-*) when its role and description fit. If none fits but the role is clear (text, surface, border), add a token to packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose} (published --vp-color-extra-…), named by purpose, $value = palette primitive in every mode (vp-light, vp-dark, gsm), $description = what + where used; reuse an existing extra token with the same purpose and value. Missing palette value → add the primitive on the standard grid step, never a near colour. Never change a rendered value. Gradients/shadows: replace each colour stop that has a clear role, else leave it and note it in docs/ui/token-questions/<packet id>.md. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/globals.css"
+ ],
+ "minDrop": 252,
+ "uses": 504,
+ "allowedPaths": [
+  "app/(vinpay)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/globals.css"
+ ]
+}

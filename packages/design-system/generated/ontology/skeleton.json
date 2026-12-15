@@ -1,0 +1,111 @@
+/* GENERATED — do not edit */
+{
+  "id": "skeleton",
+  "name": "Skeleton",
+  "tier": "base",
+  "purpose": "Represent content that is still loading.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "skeleton.khi-dung-b71a9b",
+        "rule": "Đang tải thì hiện khung chờ đúng chỗ và gần đúng hình nội dung, không dùng vòng xoay cho cả màn.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "skeleton.ghep-af8ef4",
+        "rule": "Khung chờ bắt chước bố cục sắp hiện, số dòng khớp với nội dung, rồi được thay dần bằng nội dung thật.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "skeleton.ghep-1d9c70",
+        "rule": "Không hiện nhiều chỉ báo tải cùng lúc; nhiều thứ tải chung dùng một chỉ báo.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "skeleton.trang-thai-5394e5",
+        "rule": "Khung chờ chỉ nên hiện vài giây; chờ lâu hoặc bị kẹt thì phải báo tiến độ hay lý do.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "skeleton.trang-thai-31e24c",
+        "rule": "Cùng một kiểu chờ thì dùng cùng một cách báo tải, ở cùng một chỗ trong app.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "payment-amount",
+        "rule": "payment-amount.trang-thai-bae2ba"
+      },
+      {
+        "relation": "composition",
+        "from": "text-field",
+        "rule": "text-field.ghep-e71eae"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-secondary",
+    "motion-skeleton-duration",
+    "motion-skeleton-easing",
+    "radius-card",
+    "radius-indicator-round",
+    "radius-list-group",
+    "radius-skeleton-card",
+    "radius-skeleton-rect",
+    "radius-skeleton-text",
+    "radius-surface-compact",
+    "size-icon-sm",
+    "size-skeleton-text",
+    "x-skeleton-pulse-dim",
+    "x-skeleton-visible"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

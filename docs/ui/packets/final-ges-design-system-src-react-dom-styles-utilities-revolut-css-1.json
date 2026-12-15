@@ -1,0 +1,23 @@
+{
+ "id": "final-ges-design-system-src-react-dom-styles-utilities-revolut-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/revolut.css part 1",
+ "prompt": "DLS packet final-ges-design-system-src-react-dom-styles-utilities-revolut-css-1. In `packages/design-system/src/react-dom/styles/utilities/revolut.css` replace EVERY literal on these lines (19 uses) with DLS tokens:\n- 3 [color]: `.vh-rv { position: relative; padding-bottom: var(--vp-space-surface-inline-inset); color: var(--ink); }`\n- 7 [color]: `.vh-page .vh-rv-top > button { display: flex; flex: none; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-36px); height: var(--vsp-`\n- 14 [color]: `.vh-page .vh-rv-pill { display: flex; align-items: center; gap: var(--vp-space-inline-sm); height: var(--vsp-v15-dimension-40px); margin-top: var(--vp-space-sta`\n- 18 [color]: `.vh-rv-dots i { width: var(--vsp-v15-dimension-6px); height: var(--vsp-v15-dimension-6px); border-radius: var(--vp-radius-indicator-round); background: color-mi`\n- 19 [color]: `.vh-rv-dots i[aria-current] { background: var(--ink); }`\n- 29 [color]: `.vh-rv-actions button > span { background: var(--ink); color: var(--vsp-v15-material-fff); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-mate`\n- 31 [color]: `.vh-page .vh-rv-top > button svg { color: var(--ink); }`\n- 41 [color]: `.vh-page .vh-rv-top > button, .vh-page .vh-rv-pill { color: var(--ink); box-shadow: none; -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(`\n- 44 [color]: `.vh-rv-dots i { background: color-mix(in srgb, var(--ink) 28%, transparent); }`\n- 45 [color]: `.vh-rv-dots i[aria-current] { background: var(--ink); }`\n- 47 [color]: `.vh-page .vh-rv-actions button { color: var(--ink); }`\n- 50 [color]: `.vh-page .vh-rv-actions button > span { color: var(--ink); background: linear-gradient(var(--vsp-v15-angle-140deg), var(--vsp-v15-material-233cda85), var(--vsp-`\n- 55 [color]: `Light mode: the wallet's brand colour taken near-black (--wallet). Dark mode, as Revolut: a white veil (~30%, #585871 over #010030 on the source). */`\n- 68 [color]: `.vh-page[data-visual=\"revolut\"] .vh-sheet { display: flow-root; min-height: var(--vsp-v15-dimension-420px); margin-top: var(--vp-space-section-gap); padding-top`\n- 84 [color]: `.vh-page .vh-rv-start .vh-rv-cta2 { color: var(--ink); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(160%); backdrop-filter: blur(var(--`\n- 90 [color]: `Light mode, VinClub style for the primary buttons only (action discs, Nạp tiền); secondary buttons keep their glass: brown-black fill, VinClub gold lifted to #E`\n- 112 [color]: `.vh-page[data-visual=\"revolut\"][data-mode=\"dark\"] .vh-rv .vh-rv-actions button > span { background: color-mix(in srgb, var(--brand-bright, var(--icon-accent, va`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-ges-design-system-src-react-dom-styles-utilities-revolut-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/revolut.css"
+ ],
+ "uses": 19,
+ "minDrop": 16,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/revolut.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/revolut.css"
+ ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiện ích config</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;padding:24px 16px;background:#f2f2f2;font:14px/20px system-ui,sans-serif;color:#080808}
+  .phone{width:393px;height:852px;border:10px solid #080808;border-radius:48px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgb(0 0 0 / .15);flex:none}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  aside{width:320px;max-width:100%;display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .08)}
+  h1{font-size:18px;line-height:24px;margin:0}
+  fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  legend{font-weight:600;padding:0;margin-bottom:8px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{font:inherit;font-weight:600;min-height:36px;padding:6px 14px;border-radius:10px;border:1px solid #dcdcdc;background:#fff;color:#444;cursor:pointer}
+  .seg button[aria-pressed=true]{background:#080808;border-color:#080808;color:#fff}
+  .seg button:focus-visible{outline:2px solid #2b7fff;outline-offset:2px}
+  .note{font-size:12px;line-height:16px;color:#666;margin:0}
+  a{color:inherit}
+</style>
+</head>
+<body>
+  <!-- Config màn Tiện ích (user 2026-11-25): theme · reminder · số action (1–2 = CTA, 3–4 = nút tròn) · số widget (0 = lịch sử 5 giao dịch).
+       Tham số màn: brand=gsm&vpoint=0&history=0 (GreenSM) · rem=0 · acts=N · wn=N. Lựa chọn nằm trên URL trang này để gửi link. -->
+  <div class="phone"><iframe id="screen" title="Tiện ích"></iframe></div>
+  <aside>
+    <h1>Tiện ích · config</h1>
+    <fieldset><legend>Theme</legend><div class="seg" data-key="theme"></div></fieldset>
+    <fieldset><legend>Reminder</legend><div class="seg" data-key="rem"></div></fieldset>
+    <fieldset><legend>Action</legend><div class="seg" data-key="acts"></div></fieldset>
+    <fieldset><legend>Widget</legend><div class="seg" data-key="wn"></div></fieldset>
+    <fieldset><legend>Bar</legend><div class="seg" data-key="nav"></div></fieldset>
+    <fieldset><legend>Thẻ</legend><div class="seg" data-key="card"></div></fieldset>
+    <p class="note">1–2 action hiện thành nút CTA, 3–4 action là nút tròn. Có widget thì Lịch sử nằm trên header; không widget thì hiện card 5 giao dịch gần nhất. 1 widget thì ô rộng hết hàng.</p>
+    <p class="note"><a id="open" target="_blank" rel="noopener">Mở màn riêng</a></p>
+  </aside>
+  <script>
+    const BASE = '/ui-templates/sumeria/vsp?visual=V15&layout=2&tier=V%C3%A0ng&bar=labels&host=vinclub&header=glass&walletLook=whiteglass&homeUI=v15&reminders=0&embedded=1&hostBack=1&hostTab=1&mode=light&previewHostBar=1&walletDesign=noir';
+    const OPTIONS = {
+      theme: [['gsm', 'GreenSM'], ['dark', 'Tối']],
+      rem: [['1', 'Có'], ['0', 'Không']],
+      acts: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']],
+      nav: [['0', 'OFF'], ['1', 'ON']],
+      card: [['', 'Mặc định'], ['graphite', 'Graphite'], ['obsidian', 'Obsidian'], ['midnight', 'Midnight'], ['teal', 'Deep teal'], ['forest', 'Forest']],
+      wn: [['0', 'Không · lịch sử'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']],
+    };
+    const DEFAULTS = { theme: 'gsm', rem: '1', acts: '3', wn: '0', card: '', nav: '0' };
+    const page = new URLSearchParams(location.search);
+    const state = Object.fromEntries(Object.keys(OPTIONS).map(k => [k, OPTIONS[k].some(([v]) => v === page.get(k)) ? page.get(k) : DEFAULTS[k]]));
+    function screenUrl() {
+      let q = BASE;
+      /* có widget: nút Lịch sử trên header; không widget: card lịch sử 5 giao dịch thay nút */
+      if (state.theme === 'gsm') q += '&brand=gsm&vpoint=0' + (state.wn === '0' ? '&history=0' : '');
+      if (state.rem === '0') q += '&rem=0';
+      q += '&acts=' + state.acts + '&wn=' + state.wn;
+      if (state.card) q += '&card=' + state.card;
+      if (state.nav === '1') q += '&nav=1';
+      return q;
+    }
+    function render() {
+      for (const el of document.querySelectorAll('.seg')) {
+        const key = el.dataset.key;
+        el.innerHTML = '';
+        for (const [value, label] of OPTIONS[key]) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(state[key] === value));
+          b.addEventListener('click', () => { if (state[key] === value) return; state[key] = value; update(); });
+          el.appendChild(b);
+        }
+      }
+    }
+    function update() {
+      render();
+      const url = screenUrl();
+      document.getElementById('screen').src = url;
+      document.getElementById('open').href = url;
+      const next = new URL(location.href);
+      for (const k of Object.keys(state)) next.searchParams.set(k, state[k]);
+      history.replaceState(null, '', next);
+    }
+    update();
+  </script>
+</body>
+</html>

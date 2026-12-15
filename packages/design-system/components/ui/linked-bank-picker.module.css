@@ -1,0 +1,127 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  color: var(--vp-color-foreground-primary);
+}
+:global([data-core-phone]):has(.root) :global([data-status-bar]) {
+  height: var(--vp-size-product-bank-logo);
+  padding-left: var(--vp-size-product-mismatch-art-height);
+}
+.search {
+  padding: var(--vp-space-stack-sm) var(--vp-space-surface-block-inset) 0;
+}
+.search > div {
+  height: var(--vp-size-product-amount-size);
+  padding-inline: var(--vp-space-surface-inline-inset) var(--vp-space-stack-md);
+  gap: var(--vp-space-stack-md);
+}
+.search > div > span:first-child {
+  width: var(--vp-size-product-bank-icon);
+  height: var(--vp-size-product-bank-icon);
+}
+.search svg {
+  width: var(--vp-size-product-bank-icon);
+  height: var(--vp-size-product-bank-icon);
+}
+.search input {
+  font-weight: var(--vp-type-control-label-weight);
+  color: var(--vp-color-foreground-secondary);
+}
+.search input::placeholder {
+  color: var(--vp-color-foreground-secondary);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-stack-md);
+  padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) 0;
+}
+/* User 2026-11-30 "check lại spacing": nhóm sau cách nhóm trước 32 (section-group-gap) > tiêu đề → nội dung 22 (12 + row 10),
+   để tiêu đề "Các ngân hàng khác" thuộc rõ danh sách bên dưới (hierarchy theo khoảng cách). */
+.section + .section {
+  padding-top: var(--vp-space-section-group-gap);
+}
+.heading {
+  margin: 0;
+  font-size: var(--vp-type-inputnative-title-s-size);
+  line-height: var(--vp-type-inputnative-title-s-line-height);
+  font-weight: var(--vp-type-title-xs-weight);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vp-space-stack-sm);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-inline-sm);
+  min-width: 0;
+  height: var(--vp-size-product-popular-bank-tile);
+  padding: var(--vp-space-surface-block-inset) var(--vp-space-stack-md)
+    var(--vp-space-inline-sm);
+  border: 0;
+  border-radius: var(--vp-radius-field);
+  background: var(--vp-color-background-surface-sub-primary);
+  color: inherit;
+  cursor: pointer;
+}
+.tile:focus-visible {
+  outline: var(--vp-size-product-focus-stroke) solid
+    var(--vp-color-border-focus-ring);
+  outline-offset: var(--vp-size-product-focus-stroke);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--vp-size-product-bank-logo);
+  height: var(--vp-size-product-bank-logo);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--vp-color-background-surface-secondary);
+}
+.caption {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--vp-type-inputnative-caption-m-size);
+  line-height: var(--vp-type-inputnative-caption-m-line-height);
+  font-weight: var(--vp-type-title-xs-weight);
+}
+.row {
+  height: var(--vp-size-product-bank-tile);
+  padding-block: var(--vp-space-surface-block-inset);
+}
+.row p {
+  font-size: var(
+    --vp-type-inputnative-title-xs-size,
+    var(--vp-type-title-xs-size)
+  );
+  line-height: var(--vp-type-title-xs-line-height);
+}
+.disabled .row p,
+.tile:disabled {
+  color: var(--vp-color-disabled-foreground);
+}
+.disabled .row > div:first-child,
+.tile:disabled .logo {
+  opacity: 0.4;
+}
+.maintenance {
+  display: block;
+  padding: var(--vp-space-inline-xs) var(--vp-space-stack-sm);
+  border-radius: var(--vp-radius-label);
+  background: var(--vp-color-background-contextual-overlay);
+  color: var(--vp-color-foreground-inverse);
+  font-size: var(--vp-type-title-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+  font-weight: var(--vp-type-title-xs-weight);
+}
+.feedback {
+  padding: var(--vp-space-section-gap) var(--vp-space-screen-inset);
+}

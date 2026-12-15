@@ -1,0 +1,100 @@
+.page {
+  isolation: isolate;
+  --member-stage-background: var(--color-grey-1000);
+  --member-stage-foreground: var(--color-grey-00);
+}
+
+.stage {
+  --foreground: var(--member-stage-foreground);
+  --foreground-secondary: color-mix(in srgb, var(--member-stage-foreground) 65%, transparent);
+  color: var(--foreground);
+}
+
+.rankStage {
+  --member-rank-glow: var(--brand-secondary);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Màu hạng theo Figma Driver App (171:39886): Xuất sắc teal · Tốt xanh lá · Đạt vàng · Cần cải thiện cam */
+.rankStage[data-rank-glow="1"] {
+  --member-rank-glow: var(--color-orange-500);
+}
+
+.rankStage[data-rank-glow="2"] {
+  --member-rank-glow: var(--color-yellow-500);
+}
+
+.rankStage[data-rank-glow="3"] {
+  --member-rank-glow: var(--color-green-500);
+}
+
+.rankStage[data-rank-glow="4"] {
+  --member-rank-glow: var(--color-teal-500);
+}
+
+.rankDetails {
+  --member-score-color: var(--foreground-brand);
+}
+.rankDetails [data-score-met="true"] {
+  --member-score-color: var(--foreground-success);
+}
+.scoreValue {
+  color: var(--member-score-color);
+  transition: color 300ms ease;
+}
+.scoreBar {
+  background-color: var(--member-score-color);
+  transition: background-color 300ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scoreValue { transition: none; }
+  .scoreBar { transition: none; }
+}
+
+.rankStage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 320px;
+  height: 280px;
+  bottom: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background-color: var(--member-rank-glow);
+  opacity: .28;
+  filter: blur(56px);
+  transition: background-color 400ms ease;
+}
+
+.rankStage[data-rank-glow="0"]::before {
+  opacity: .08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankStage::before { transition: none; }
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 620px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 35% at 50% 8%, color-mix(in srgb, var(--member-stage-foreground) 8%, transparent), transparent 90%),
+    var(--member-stage-background);
+}
+
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .025;
+  background: url('/driver-care/visuals/member-grain.svg');
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, currentColor, transparent 85%);
+}

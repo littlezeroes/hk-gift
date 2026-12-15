@@ -1,0 +1,11 @@
+/* Placeholder for a Figma state that has no matching UI in the prototype yet ("Cần Figma"). */
+export default async function NeedFigma({ searchParams }: { searchParams: Promise<{ title?: string; node?: string; file?: string }> }) {
+  const q = await searchParams
+  const href = q.node && q.file ? `https://www.figma.com/design/${q.file}/?node-id=${q.node.replace(":", "-")}` : undefined
+  return <main data-core-phone style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "var(--vp-space-stack-md)", padding: "var(--vp-space-section-group-gap)", textAlign: "center", background: "var(--vp-color-background-surface-primary)", color: "var(--vp-color-foreground-primary)" }}>
+    <span className="[font-family:var(--vp-type-caption-m-family)] text-[length:var(--vp-type-caption-m-size)] leading-[var(--vp-type-caption-m-line-height)] font-[number:var(--vp-type-caption-m-weight)] tracking-[var(--vp-type-caption-m-letter-spacing)]" style={{ padding: "var(--vp-space-stack-xs) var(--vp-space-card-padding-compact)", borderRadius: "var(--vp-radius-chip)", background: "var(--vp-color-background-contextual-warning-subtle)", color: "var(--vp-color-foreground-warning)" }}>Cần Figma</span>
+    <h1 className="[font-family:var(--vp-type-title-l-family)] text-[length:var(--vp-type-title-l-size)] leading-[var(--vp-type-title-l-line-height)] font-[number:var(--vp-type-title-l-weight)] tracking-[var(--vp-type-title-l-letter-spacing)]">{q.title ?? "State chưa có UI"}</h1>
+    <p className="[font-family:var(--vp-type-body-s-family)] text-[length:var(--vp-type-body-s-size)] leading-[var(--vp-type-body-s-line-height)] font-[number:var(--vp-type-body-s-weight)] tracking-[var(--vp-type-body-s-letter-spacing)]" style={{ color: "var(--vp-color-foreground-secondary)" }}>State này có trên Figma nhưng chưa có UI đúng trong prototype.</p>
+    {href && <a className="[font-family:var(--vp-type-title-s-family)] text-[length:var(--vp-type-title-s-size)] leading-[var(--vp-type-title-s-line-height)] font-[number:var(--vp-type-title-s-weight)] tracking-[var(--vp-type-title-s-letter-spacing)]" href={href} target="_blank" rel="noreferrer" style={{ color: "var(--vp-color-foreground-info)" }}>Mở frame Figma ↗</a>}
+  </main>
+}

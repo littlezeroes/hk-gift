@@ -1,0 +1,221 @@
+/* GENERATED — do not edit */
+{
+  "id": "tab",
+  "name": "Tab",
+  "tier": "composite",
+  "purpose": "Switch controlled standard/compact underline tabs or secondary pills using the core payment presentation.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "tab.khi-dung-8f4826",
+        "rule": "Không dùng tab khi người dùng cần so sánh, đọc hết theo thứ tự hoặc phải qua lại giữa tab để làm xong việc.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "tab.khi-dung-30b1a2",
+        "rule": "Tab danh mục lọc danh sách đặt ngay dưới header, kiểu chính cao 40; chuyển hai chế độ thì dùng kiểu phụ.",
+        "related": [
+          "header"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "tab.khi-dung-c6bdcb",
+        "rule": "Thanh tab kiểu chính có đúng 2 tab thì chia đều bề ngang (fill); từ 3 tab trở lên tab ôm theo chữ.",
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Tab kiểu chính có đúng 2 tab thì fill (chia đều bề ngang); từ 3 tab trở lên tab ôm theo chữ."
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "tab.thay-bang-38b00d",
+        "rule": "Tab không dùng làm điều hướng chính hay chuyển trang; khu vực chính của app dùng glass-bar.",
+        "related": [
+          "glass-bar"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "tab.ghep-daa1d8",
+        "rule": "Tab fill vẫn giữ lề màn: gạch chân bắt đầu và kết thúc thẳng hàng với icon header, ô tìm kiếm và nội dung bên dưới.",
+        "related": [
+          "header",
+          "search-bar"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Tab fill vẫn giữ lề màn: gạch chân thẳng hàng với icon header và ô tìm kiếm."
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "tab.trang-thai-f9e54f",
+        "rule": "Luôn có đúng một tab được chọn; tab đầu là phần người dùng cần nhất.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "tab.trang-thai-cd50a0",
+        "rule": "Đổi tab thì gạch chân trượt từ tab cũ sang tab mới (một gạch chung cho cả thanh), không nhảy; máy bật giảm chuyển động thì đổi ngay.",
+        "related": [],
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Đổi tab thì gạch chân trượt từ tab cũ sang tab mới, không nhảy."
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "tab.noi-dung-e09ab0",
+        "rule": "Nhãn tab một đến hai chữ, không bị cắt; các tab cùng kiểu nhãn (cùng có icon hoặc cùng không).",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "header",
+        "rule": "tab.ghep-daa1d8"
+      },
+      {
+        "relation": "composition",
+        "to": "search-bar",
+        "rule": "tab.ghep-daa1d8"
+      },
+      {
+        "relation": "related-to",
+        "to": "header",
+        "rule": "tab.khi-dung-30b1a2"
+      },
+      {
+        "relation": "use-instead",
+        "to": "glass-bar",
+        "rule": "tab.thay-bang-38b00d"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "header",
+        "rule": "header.khi-dung-68920b"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-danger",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-focus-ring",
+    "color-border-inverse-strong",
+    "color-border-primary",
+    "color-border-secondary",
+    "color-component-header-payment-foreground",
+    "color-foreground-black",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-white",
+    "motion-control-easing",
+    "motion-input-segment-duration",
+    "motion-input-segment-easing",
+    "motion-input-segment-label-duration",
+    "motion-input-tab-duration",
+    "radius-action-pill",
+    "radius-indicator-round",
+    "radius-surface-corner",
+    "size-divider-stroke",
+    "size-home-indicator-frame",
+    "size-inputs-control",
+    "size-inputs-focus-stroke",
+    "size-inputs-segment-track",
+    "size-inputs-stroke",
+    "size-selection-stroke",
+    "size-touch-target",
+    "space-card-padding",
+    "space-detail-gap",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-input-inline-inset",
+    "space-item-gap",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-stack-xs",
+    "type-body-s",
+    "type-body-xs",
+    "type-button-xs",
+    "type-caption-m",
+    "type-caption-m-subtle",
+    "type-caption-s",
+    "type-control-label",
+    "type-title-xs",
+    "type-title-xs-subtle",
+    "x-tab-alternate-inset",
+    "x-tab-compact-padding",
+    "x-tab-navigation-glyph",
+    "x-tab-navigation-height",
+    "x-tab-navigation-ink-fraction",
+    "x-tab-navigation-min-width",
+    "x-tab-notification-size"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

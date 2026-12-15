@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-core-wallet-flows-flows-module-css-1",
+ "title": "DLS final: app/(core)/(vsp)/core-wallet/flows/flows.module.css part 1",
+ "prompt": "DLS packet final-app-core-vsp-core-wallet-flows-flows-module-css-1. In `app/(core)/(vsp)/core-wallet/flows/flows.module.css` replace EVERY literal on these lines (3 uses) with DLS tokens:\n- 62 [color]: `background: radial-gradient(60% 100% at 50% 100%, color-mix(in srgb, var(--color-green-400) 60%, transparent), transparent 72%);`\n- 104 [radius]: `.scanArea::after { content: \"\"; position: absolute; inset: 32px; border: 2px solid var(--vp-color-border-success); border-radius: var(--radius-14); pointer-even`\n- 181 [color]: `--funding-gradient: linear-gradient(115deg, var(--vp-palette-wallet-funding-gradient-stop-1) 0%, var(--funding-brand-gold) 100%); /* dls-allow: hex-color — artw`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-core-wallet-flows-flows-module-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/flows.module.css"
+ ],
+ "uses": 3,
+ "minDrop": 3,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/flows/flows.module.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/flows/flows.module.css"
+ ]
+}

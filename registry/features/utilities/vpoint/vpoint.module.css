@@ -1,0 +1,30 @@
+/* VPoint flows: the few pieces the Core Wallet parts don't already provide. Tokens only. */
+
+/* Payment method tile (v1 list, shown as a 2×2 grid). Selected = ink border + check badge, like MethodCards. */
+.method { position: relative; display: flex; align-items: center; gap: var(--vp-space-inline-md); height: 52px; min-width: 0; padding: 0 var(--vp-space-inline-lg); border-radius: var(--vp-radius-action-tile); background: var(--vp-color-background-surface-primary); box-shadow: inset 0 0 0 1px var(--vp-color-border-primary); color: var(--vp-color-foreground-primary); text-align: left; cursor: pointer; transition: transform .15s; }
+.method:active { transform: scale(.98); }
+.methodOn { box-shadow: inset 0 0 0 1.5px var(--vp-color-foreground-primary); }
+.methodCheck { position: absolute; top: -1px; right: -1px; display: grid; place-items: center; width: 20px; height: 18px; border-radius: 0 var(--vp-radius-action-tile) 0 var(--vp-radius-checkbox); background: var(--vp-color-foreground-primary); color: var(--vp-color-foreground-inverse); }
+@media (prefers-reduced-motion: reduce) { .method { transition: none; } }
+
+/* Summary card on a sub-screen (Tiện ích look: surface card, 16px inset). */
+.card { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); padding: var(--vp-space-card-padding); border-radius: var(--vp-radius-card); background: var(--vp-color-background-surface-primary); box-shadow: inset 0 0 0 1px var(--vp-color-border-primary); min-width: 0; }
+.card[data-flush] { padding: 0 var(--vp-space-inline-xs); gap: 0; }
+
+.qr { margin: 0 auto; width: 200px; height: 200px; padding: var(--vp-space-inline-md); border-radius: var(--vp-radius-card); background: var(--vp-color-background-contextual-white); box-shadow: inset 0 0 0 1px var(--vp-color-border-primary); }
+.qr svg { display: block; width: 184px; height: 184px; }
+
+/* Opened on its own (not inside Tiện ích): a fixed 393×852 phone, centred; the page never reflows with the window. */
+.stage { min-height: 100dvh; display: grid; place-items: center; padding: var(--vp-space-section-gap) 0; background: var(--vp-color-background-contextual-black); }
+/* Neutral preview backing; the shared payment/history header owns its surface. */
+.device { position: relative; width: 393px; height: 852px; flex: none; overflow: hidden;  background: var(--vp-color-background-surface-primary); box-shadow: 0 0 0 10px var(--vp-color-component-vpoint-device-shadow-stone), 0 30px 80px color-mix(in srgb, var(--vp-color-background-contextual-black) 45%, transparent); transform: translateZ(0); } /* dls-allow: hex-color — artwork: desktop iPhone bezel 1c1c1e (outside phone UI) */
+.device > main { width: 393px !important; max-width: none !important; height: 852px !important; }
+.device [data-core-phone] { height: 852px !important; }
+
+/* Header/status ink belongs to the shared Phone headerTone, as in Nạp/Rút.
+   The desktop member-card tier must not override black payment / white history headers. */
+
+/* Bảng Tổng trên màn số tiền mới: PayBill tự có lề màn → bỏ lề của khối review (một chủ lề), chừa khoảng dưới bảng. */
+.review[class] { padding-inline: 0; margin-bottom: var(--vp-space-stack-md); }
+/* Chuyển VPoint giữ bảng + cảnh báo + điều khoản trên cùng màn: khối số bớt khoảng trên để cụm đáy (cảnh báo, điều khoản) không bị cắt. */
+.amount[class] { padding-block: var(--vp-space-stack-xl) var(--vp-space-stack-md); }

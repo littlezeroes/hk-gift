@@ -1,0 +1,652 @@
+
+## 0. Document Setting
+Product Name | VinClub Mua sắm: Xe điện - Lái thử VinFast
+Version | v0.3
+Author(s) | Khue Tran
+Last Updated | 2026-11-11
+Status | BẢN NHÁP
+Bộ tài liệu | VCL-WS3-Marketplace · PRD-MKP-01 đến PRD-MKP-07. PRD này mô tả hành trình UF_MCAR của khách; lối vào trên hub thuộc PRD-MKP-01. Giai đoạn 1: đăng ký lái thử qua form thu lead (Loyalty VX PRD_Form_thu_lead), vận hành ở PRD-MKP-06 (EP_ALED). Giai đoạn sau: mẫu xe, showroom và khung giờ do VinFast soạn ở PRD-MKP-07 EP_PBKG.US01 và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01; quy tắc dịch vụ thuộc PRD-MKP-06 (EP_ABKG); xử lý lịch hẹn tại showroom thuộc PRD-MKP-07 (EP_PBKG); mô hình Lịch hẹn dùng chung với PRD-MKP-04.
+### Table of Contents
+[TOC]
+## 1. Executive Summary
+Trong giai đoạn 1 (hạn 31/12/2026), khách VinClub gửi yêu cầu đăng ký lái thử xe điện VinFast qua form "Đăng ký lái thử" trong tab Mua sắm; nhân sự vận hành VinClub tiếp nhận và xử lý yêu cầu.
+Giai đoạn sau bổ sung mô hình "Lịch hẹn" (mục 5.2). Prototype mới có luồng đặt lịch cơ bản (chọn một trong bốn khung giờ mẫu, gửi, thấy "Đã hẹn"); "Showroom gần bạn" và "xem xe 3D" mới là nhãn. PRD này bổ sung phần còn thiếu ở mức nghiệp vụ; chính sách của VinFast để [TBU].
+### Phạm vi sản phẩm (Product Scope)
+  - Giai đoạn 1 (MVP): từ dòng trên hub, ô Gian hàng hoặc thẻ gợi ý, khách hàng mở thẳng form "Đăng ký lái thử" (EP_CCAR.US01) và gửi yêu cầu đăng ký lái thử (EP_CREG); khách hàng chọn mẫu xe và showroom ngay trong form.
+  - Giai đoạn sau (Post-MVP): khách vào màn Lái thử VinFast, chọn mẫu xe, xem xe 3D (EP_CCAR.US02, EP_CCAR.US03), chọn showroom, đặt lịch, theo dõi, đổi hoặc hủy lịch hẹn (EP_CSHR, EP_CBOK, EP_CMNG); sau lái thử có đánh giá, ưu đãi và tư vấn.
+### Ngoài phạm vi (Out of Scope)
+  - Bố cục hub, các lối vào và danh sách thông báo: PRD-MKP-01 (EP_MSTO, EP_MEXP, EP_MPIK, EP_MNTF). Rail ở Trang chủ: Loyalty VX PRD01 EP_NHOME.
+  - Giai đoạn 1: màn hình form và lead thuộc Loyalty VX PRD_Form_thu_lead; việc tạo form và xử lý yêu cầu thuộc PRD-MKP-06 EP_ALED. Giai đoạn sau: cấu hình và xử lý lịch hẹn thuộc PRD-MKP-06 EP_ABKG và PRD-MKP-07 EP_PBKG.
+  - Đặt cọc, mua xe, báo giá, bảo dưỡng; nội dung 3D (VinFast cung cấp); đẩy lịch hẹn sang CRM của VinFast (Post-MVP, Loyalty VX PRD06 EP_MWHK).
+### Mục tiêu sản phẩm (Product Goals)
+  - Giai đoạn 1: khách hàng gửi được yêu cầu đăng ký lái thử ngay trong App.
+  - Giai đoạn sau: khách gửi được lịch hẹn đủ thông tin, phân biệt được "đã gửi" với "đã được VinFast xác nhận", tự đổi hoặc hủy trong thời hạn cho phép; không có lịch hẹn trùng, không nhận quá sức chứa của khung giờ.
+### Mục tiêu kinh doanh (Business Goals)
+  - Giai đoạn 1: chuyển cho VinFast yêu cầu đăng ký lái thử của hội viên có nhu cầu.
+  - Giai đoạn sau: đưa hội viên tới showroom với lịch hẹn đủ dữ liệu; giảm số lịch hẹn mà khách không đến nhờ xác nhận, nhắc lịch và cho phép khách tự đổi hoặc hủy.
+## 2. The Customer Problem
+### 2.1 Problem Statement
+Khách muốn lái thử cần biết mẫu nào lái thử được, ở showroom nào, giờ nào còn chỗ, và lịch của mình đã được nhận hay chưa.
+  - Trước khi hẹn: khách chọn đúng mẫu xe và tìm showroom thuận đường, kể cả khi không chia sẻ vị trí với App.
+  - Khi hẹn: khách thấy khung giờ còn chỗ, biết điều kiện lái thử và thông tin nào được chuyển cho VinFast.
+  - Sau khi gửi: khách biết lịch đã được xác nhận hay còn chờ cuộc gọi và được báo trước nếu showroom thay đổi lịch hẹn.
+### 2.2 Customer Evidence
+Căn cứ hiện có là prototype tab Mua sắm và nhật ký quyết định (REWORK-PLAN.md §13, §21, §25; IA.md mục 4). Chưa có nghiên cứu trên khách thật và chưa có số liệu lái thử từ VinFast. Prototype không có backend: lịch hẹn chỉ được lưu trong bộ nhớ của màn hình.
+Insight: Lái thử là một lịch hẹn với người và xe cụ thể. Khách và showroom phải cùng thấy một trạng thái đúng, từ lúc gửi tới lúc khách đến nơi.
+## 3. Target Customers
+### 3.1 Primary Persona
+Các chân dung dưới đây minh họa nhu cầu sử dụng, chưa phải kết quả nghiên cứu trên khách hàng thật.
+Name & Role | Anh Minh, hội viên hạng Gold, đang cân nhắc mua xe điện đầu tiên
+Goals | Lái thử một mẫu cụ thể vào cuối tuần ở showroom gần nhà; biết chắc lịch đã được nhận; đổi giờ được khi bận.
+Frustrations | Để lại số điện thoại rồi không rõ ai gọi, khi nào gọi; tới nơi mới biết không có xe của mẫu muốn thử.
+Tech Savviness | Cao; thận trọng khi chia sẻ vị trí và số điện thoại.
+### 3.2 Customer Journey
+#### UF_MCAR: Xe điện - Lái thử VinFast
+  - Giai đoạn 1: khách hàng chạm dòng trên hub, ô Gian hàng hoặc thẻ gợi ý; App mở thẳng form "Đăng ký lái thử".
+  - Giai đoạn 1: khách hàng chọn mẫu xe và showroom trong form rồi gửi yêu cầu đăng ký lái thử; nhân sự vận hành VinClub liên hệ khách hàng.
+  - Giai đoạn sau: khách mở màn Lái thử VinFast từ hub hoặc Trang chủ, chọn mẫu xe, có thể xem xe 3D, chọn showroom và khung giờ, gửi lịch hẹn, chờ VinFast xác nhận, có thể đổi hoặc hủy (mục 5.2).
+## 4. Solution Overview
+### 4.1 Product Vision
+Giai đoạn 1: một form cho mọi lối vào, mở thẳng từ lối vào. Giai đoạn sau: một luồng đặt lịch cho mọi lối vào: mẫu xe → showroom → khung giờ → xác nhận. Lịch hẹn có mã và trạng thái mà khách và showroom cùng thấy. App không trình bày "đã gửi" như "đã xác nhận" và không nêu chính sách VinFast chưa cung cấp.
+### 4.2 Key Benefits (Customer Value)
+  - Giai đoạn sau, hẹn đúng xe, đúng nơi, rõ trạng thái: khách chỉ thấy showroom nhận lái thử mẫu đã chọn và khung giờ còn chỗ; App phân biệt rõ Chờ xác nhận và Đã xác nhận; khách có thể đổi hoặc hủy trong App.
+  - Kiểm soát dữ liệu: khách biết thông tin nào được chuyển cho VinFast và phải đồng ý trước khi gửi.
+## 5. User Stories & Requirements
+### 5.1 Must-Have (MVP)
+Giai đoạn 1 (MVP, hạn 31/12/2026). Khách hàng gửi yêu cầu đăng ký lái thử qua form thu lead của Loyalty VX. Nhân sự vận hành VinClub tiếp nhận và xử lý yêu cầu trên Admin Portal (Quản lý Form), liên hệ khách hàng, và chuyển yêu cầu cho VinFast theo cách thủ công. Trong giai đoạn 1, App không có khung giờ có sức chứa, không có trạng thái Chờ xác nhận hoặc Đã xác nhận, không cho khách hàng xem lại, đổi hoặc hủy yêu cầu, và không gửi thông báo về yêu cầu. Ở giai đoạn 1, dòng trên hub, ô Gian hàng và thẻ gợi ý đều mở thẳng form "Đăng ký lái thử". Màn hình Lái thử VinFast (danh sách mẫu xe) và xem xe 3D thuộc giai đoạn sau. Danh sách mẫu xe và showroom mà khách hàng chọn nằm trong form và do nhân sự vận hành nhập.
+Giai đoạn sau (mục 5.2). Mô hình "Lịch hẹn" và quy tắc 1–quy tắc 11 dưới đây chỉ áp dụng từ giai đoạn sau, làm cùng lúc với webhook chuyển lead sang hệ thống của VinFast (US_FRM_08 đến US_FRM_10). Chữ "MVP" trong các quy tắc và các Epic ở mục 5.2 giữ nguyên như v0.2.
+Lịch hẹn (dùng chung BĐS và xe điện; theo Quy ước chung (PRD-MKP-00) mục 4.4, giống PRD-MKP-04). Trường: mã lịch hẹn, dịch vụ (Xem nhà mẫu hoặc Lái thử), điểm hẹn (nhà mẫu hoặc showroom), mẫu xe (chỉ với Lái thử), khung giờ, thông tin liên hệ, ghi chú, nguồn. Giá trị của nguồn gồm: ô Gian hàng, khối Trải nghiệm, sa bàn, gợi ý, khác (lịch hẹn không bắt đầu từ một lối vào trên hub); [Giả định] Trang chủ (mục 7.1, Q16). Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ.
+  - Trạng thái: Chờ xác nhận (khách vừa gửi; prototype hiện badge "Đã hẹn" và câu "<Đơn vị> sẽ gọi xác nhận") → Đã xác nhận → Hoàn tất (khách đã đến) hoặc Khách không đến; Đã hủy từ Chờ xác nhận hoặc Đã xác nhận, có lý do. Đổi lịch giữ nguyên mã lịch hẹn.
+  - Đơn vị (Vinhomes, VinFast) gọi xác nhận; "đã gửi" không được trình bày như "đã xác nhận": lịch hẹn mà đơn vị chưa xác nhận hiển thị "Chờ xác nhận" ở mọi nơi, không dùng "Đã hẹn".
+  - Sau khi khách đổi giờ, lịch hẹn trở về Chờ xác nhận. Sau khi đơn vị đổi giờ, lịch hẹn ở Đã xác nhận. Sau khi nhân sự vận hành VinClub đổi giờ, trạng thái của lịch hẹn không đổi. Trong cả hai trường hợp sau, khách vẫn đổi hoặc hủy được trong hạn.
+  - Khách thấy đúng bên đã thực hiện thay đổi trên lịch hẹn. Bên thực hiện gồm bốn giá trị: khách hàng, đơn vị (hiển thị bằng tên đơn vị: VinFast hoặc showroom), VinClub, hệ thống (thao tác tự động). Thao tác của VinClub và thao tác tự động của hệ thống không được hiển thị như thao tác của đơn vị.
+  - Showroom "đang nhận lịch" khi dịch vụ Lái thử bật, showroom đã được duyệt và không tạm dừng nhận lịch (PRD-MKP-06 EP_ABKG.US01 AC 08). PRD này dùng "đang nhận lịch" và "tạm dừng nhận lịch" thay cho "đang hoạt động", "ngừng nhận", "bị tắt". Showroom tạm dừng nhận lịch vẫn nằm trong danh sách, không chọn được, kèm nhãn "Tạm ngừng nhận lịch". Khách hủy được lịch hẹn đang có tại showroom đó nhưng không đổi được sang khung giờ khác; showroom hoặc VinClub đổi giờ hoặc hủy.
+  - Prototype: bottom sheet chọn 1 trong 4 khung giờ cuối tuần mẫu, nút xác nhận, sau đó hub hiện "Đã hẹn <khung giờ>". Danh sách khung giờ, sức chứa, thời hạn đặt trước/hủy là cấu hình, giá trị [TBU].
+Quy tắc đặt lịch dùng chung cho PRD-MKP-04 và 05 (theo Quy ước chung (PRD-MKP-00) mục 4.4; quy tắc 1–quy tắc 11 đánh theo thứ tự của Quy ước chung (PRD-MKP-00) để tham chiếu):
+  - Quy tắc 1. Khách đã đăng nhập. Thông tin liên hệ lấy từ hồ sơ VinClub; khách sửa được số điện thoại nhận cuộc gọi cho riêng lịch hẹn này.
+  - Quy tắc 2. Trước khi gửi, khách phải đồng ý chia sẻ thông tin liên hệ với đơn vị tiếp nhận (văn bản consent theo Loyalty VX PRD01 EP_ICNS và PRD04 EP_ACNS). Không đồng ý thì không gửi lịch hẹn.
+  - Quy tắc 3. Khung giờ hết chỗ không chọn được. Hai khách gửi cùng lúc cho chỗ cuối cùng: người gửi sau được báo và chọn lại.
+  - Quy tắc 4. [Giả định] Mỗi khách có tối đa một lịch hẹn đang mở (Chờ xác nhận hoặc Đã xác nhận) cho mỗi điểm hẹn. Lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được tính là lịch hẹn đang mở (quy tắc 9).
+  - Quy tắc 5. Gửi lại do mất mạng không tạo lịch hẹn thứ hai.
+  - Quy tắc 6. Khách đổi hoặc hủy được tới trước giờ hẹn một khoảng [TBU]; sau mốc đó liên hệ đơn vị.
+  - Quy tắc 7. Nhắc lịch trước giờ hẹn; thời điểm nhắc [TBU].
+  - Quy tắc 8. [Giả định] MVP: nhân sự đơn vị nhận và xử lý lịch hẹn trên Merchant Portal (PRD-MKP-07 EP_PBKG); đẩy tự động sang CRM của đơn vị là Post-MVP.
+  - Quy tắc 9. Lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được coi là lịch hẹn đang mở ở bất kỳ nơi nào (quy tắc 4, dòng trên hub, câu "Bạn đang có lịch hẹn tại đây"). Lịch hẹn này vẫn nằm trong danh sách lịch hẹn, kèm dòng trạng thái "Đã qua giờ hẹn"; nút "Đặt lịch khác" thay cho "Đổi lịch" và "Hủy lịch", và mở lại màn hình đặt lịch. Đơn vị vẫn được ghi kết quả hoặc hủy lịch hẹn này, nhưng không được đổi giờ.
+  - Quy tắc 10. Khi hết khung giờ hẹn mà lịch hẹn vẫn ở Chờ xác nhận, hệ thống tự động hủy lịch hẹn. Cho tới lúc đó, đơn vị được ghi Hoàn tất trực tiếp từ Chờ xác nhận; trong trường hợp này hệ thống không gửi thông báo xác nhận. Quy tắc này có thể thay đổi, tùy theo API của Vinhomes và VinFast.
+  - Quy tắc 11. Hệ thống tạo thông báo cho khách khi: khách gửi lịch hẹn thành công, đơn vị xác nhận, bất kỳ bên nào đổi giờ, bất kỳ bên nào hủy (kể cả khi hệ thống tự động hủy), tới thời điểm nhắc lịch, và khi đơn vị ghi Khách không đến. Hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất.
+#### 5.1.1 Epic 1 - Lối vào, mẫu xe và xem xe 3D
+Giai đoạn 1: mọi lối vào mở thẳng form "Đăng ký lái thử". Việc chọn mẫu xe trên màn hình Lái thử VinFast và xem xe 3D (EP_CCAR.US02, EP_CCAR.US03) thuộc giai đoạn sau (mục 5.2).
+Mã Epic: UF_MCAR.EP_CCAR
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CCAR.US01 | Là khách hàng, tôi muốn mọi lối vào lái thử dẫn tới cùng một màn để không phải tìm lại. | P0 | S
+#### US Detail
+##### EP_CCAR.US01 - Lối vào từ Gian hàng, khối Trải nghiệm, gợi ý và Trang chủ
+Mục | Nội dung
+Mã US | EP_CCAR.US01
+Tên US | Lối vào từ Gian hàng, khối Trải nghiệm, gợi ý và Trang chủ
+Mục tiêu của User | Là khách hàng, tôi muốn mọi lối vào lái thử dẫn tới cùng một màn để không phải tìm lại.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › hub và Trang chủ. Giai đoạn 1: nhân sự vận hành đã bật form "Đăng ký lái thử" và gắn Form ID vào hub (PRD-MKP-06 EP_ALED, EP_AHUB). Giai đoạn sau: dịch vụ Lái thử đang bật (EP_ABKG).
+Post-condition | 
+  - Giai đoạn 1: khách hàng đến form "Đăng ký lái thử". Giai đoạn sau: khách đến màn Lái thử VinFast; App giữ thông tin về nguồn lối vào.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm một lối vào; chưa đăng nhập thì đăng nhập trước (Loyalty VX PRD01 EP_IAUT).
+  - Giai đoạn 1: App mở thẳng form "Đăng ký lái thử" (EP_CREG.US01). Giai đoạn sau: App mở màn Lái thử VinFast, hiển thị danh sách mẫu xe và lịch hẹn đang mở.
+Design/Mockup | Prototype tab Mua sắm › hub (experience/hub.tsx, events.tsx). Prototype mở thẳng sheet chọn giờ; chưa có màn Lái thử VinFast.
+Acceptance Criteria | AC 01: Bốn lối vào gồm: ô "Xe điện" của Gian hàng, dòng "Lái thử VinFast" của khối Trải nghiệm trước khi mua, thẻ lái thử trong "VinClub chọn cho bạn", và [Giả định] thẻ lái thử ở Trang chủ (Q16; rail Trang chủ thuộc Loyalty VX EP_NHOME). Trong giai đoạn 1, mọi lối vào này mở thẳng form "Đăng ký lái thử" (EP_CREG.US01); màn hình Lái thử VinFast (danh sách mẫu xe) và xem xe 3D thuộc giai đoạn sau. Giai đoạn sau: bốn lối vào mở cùng một màn Lái thử VinFast với cùng dữ liệu khi khách hàng chưa có lịch hẹn đang mở. Khi khách hàng có lịch hẹn đang mở, dòng "Lái thử VinFast" của khối Trải nghiệm trước khi mua mở chi tiết lịch hẹn nếu có một lịch hẹn đang mở, hoặc mở danh sách lịch hẹn (EP_CMNG.US01) nếu có nhiều lịch hẹn đang mở; dòng hiển thị lịch hẹn có giờ hẹn sắp tới gần nhất, kèm số lịch hẹn còn lại. Ô Gian hàng, thẻ gợi ý và thẻ ở Trang chủ luôn mở màn Lái thử VinFast với khối lịch hẹn ở trên cùng (AC 04). Vị trí, nhãn và việc bật/tắt từng lối vào tuân theo PRD-MKP-01 (EP_MSTO, EP_MEXP, EP_MPIK) và cấu hình Trang chủ.
+    AC 02: (Giai đoạn sau) Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ (PRD-MKP-00 mục 4.4) và được lưu vào lịch hẹn khi khách gửi thành công. Với lái thử, giá trị của nguồn gồm: ô Gian hàng, khối Trải nghiệm, gợi ý, khác (lịch hẹn không bắt đầu từ một lối vào trên hub); [Giả định] Trang chủ (Q16).
+    AC 03: Khách chưa đăng nhập hoặc hết phiên được yêu cầu đăng nhập; đăng nhập xong, App mở đúng form "Đăng ký lái thử" (giai đoạn 1) hoặc màn Lái thử VinFast (giai đoạn sau), không về hub.
+    AC 04: (Giai đoạn sau) Nếu khách có lịch hẹn lái thử đang mở, màn Lái thử VinFast (mở từ ô Gian hàng, thẻ gợi ý hoặc Trang chủ) hiển thị khối lịch hẹn ở trên cùng màn hình, kèm trạng thái; khách vẫn đặt được lịch ở showroom khác theo quy tắc 4, và lịch hẹn thứ hai được đặt từ màn hình này.
+    AC 05: (Giai đoạn sau) Khi dịch vụ Lái thử bị tắt trong cấu hình, hoặc khi không có showroom nào đang nhận lịch: dòng "Lái thử VinFast" trên hub bị ẩn, trừ khi khách hàng có lịch hẹn đang mở; khi đó dòng chỉ hiển thị trạng thái và mở chi tiết lịch hẹn, nơi khách hàng vẫn đổi và hủy được trong hạn. Thẻ gợi ý lái thử rời khỏi rail "VinClub chọn cho bạn". Ô "Xe điện" của Gian hàng giữ trạng thái đã đặt thủ công và mở màn hình "Dịch vụ tạm ngừng nhận lịch" (PRD-MKP-01). Khách hàng mở từ thông báo hoặc liên kết cũ cũng thấy màn hình "Dịch vụ tạm ngừng nhận lịch" và vẫn xem được lịch hẹn đã có.
+    AC 06: Trong lúc tải, App hiển thị trạng thái đang tải. Nếu tải lỗi, App hiển thị thông báo lỗi và nút "Thử lại", không hiển thị danh sách rỗng.
+    AC 07: Trong giai đoạn 1, lối vào không hiển thị nhãn "xem xe 3D" vì xem xe 3D thuộc giai đoạn sau. Giai đoạn sau: App tự tính các nhãn "xem xe 3D" và "Miễn phí" trên lối vào từ dữ liệu mẫu xe và cấu hình chính sách phí; không ai nhập tay các nhãn này. "xem xe 3D" chỉ hiển thị khi có ít nhất một mẫu xe có nội dung 3D đang bật. Ở cả hai giai đoạn, "Miễn phí" (nhãn prototype) chỉ hiển thị khi VinFast đã xác nhận chính sách phí [TBU - VinFast].
+Logic xử lý | 
+  - Giai đoạn 1: mọi lối vào mở cùng một form theo Form ID (EP_AHUB). Giai đoạn sau: mọi lối vào dùng chung một luồng; chỉ khác giá trị nguồn và mẫu xe được chọn sẵn (nếu có).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: khách, nguồn lối vào, mẫu xe chọn sẵn nếu lối vào gắn một mẫu.
+  - Đầu ra: Form ID của form (giai đoạn 1); trạng thái dịch vụ, lịch hẹn đang mở, danh sách mẫu xe (giai đoạn sau).
+Corner Cases | 
+  - (Giai đoạn sau) Khách vào từ nhiều lối vào trong một phiên → nguồn được ghi nhận là lối vào gần nhất trước bước chọn giờ của lần gửi thành công.
+  - (Giai đoạn sau) Thẻ gợi ý gắn một mẫu xe đã bị tắt → mở màn Lái thử VinFast không chọn sẵn mẫu.
+#### 5.1.2 Epic 2 - Đăng ký lái thử qua form
+Khách hàng gửi yêu cầu đăng ký lái thử qua form "Đăng ký lái thử" của Loyalty VX.
+Mã Epic: UF_MCAR.EP_CREG
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CREG.US01 | Là khách hàng, tôi muốn gửi yêu cầu đăng ký lái thử qua form để được liên hệ. | P0 | M
+#### US Detail
+##### EP_CREG.US01 - Gửi yêu cầu đăng ký lái thử
+Mục | Nội dung
+Mã US | EP_CREG.US01
+Tên US | Gửi yêu cầu đăng ký lái thử
+Mục tiêu của User | Là khách hàng, tôi muốn gửi yêu cầu đăng ký lái thử qua form để được liên hệ.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm. Nhân sự vận hành đã bật form và gắn Form ID vào hub (PRD-MKP-06 EP_ALED, EP_AHUB).
+Post-condition | 
+  - Loyalty VX tạo một yêu cầu đăng ký (lead); nhân sự vận hành VinClub xử lý yêu cầu trên Admin Portal (EP_ALED).
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách hàng chạm một lối vào ở AC 01 và đăng nhập nếu chưa đăng nhập.
+  - Khách hàng kiểm tra thông tin, đánh dấu đồng ý và chạm "Gửi"; App hiển thị màn hình gửi thành công.
+Design/Mockup | Prototype chưa có form; màn hình form theo Loyalty VX PRD_Form_thu_lead.
+Acceptance Criteria | AC 01: Dòng "Lái thử VinFast" trên hub, ô "Xe điện" của Gian hàng và thẻ gợi ý lái thử đều mở thẳng form "Đăng ký lái thử" (đã chốt ngày 11/11/2026); thẻ lái thử ở Trang chủ theo EP_CCAR.US01 AC 01. Màn hình Lái thử VinFast (danh sách mẫu xe) và xem xe 3D thuộc giai đoạn sau, không phải lối vào của giai đoạn 1. Mọi lối vào mở cùng một form cố định, theo Form ID gắn ở EP_AHUB.
+    AC 02: Khách hàng phải đăng nhập để mở và gửi form.
+    AC 03: App điền sẵn họ tên, số điện thoại, email từ hồ sơ VinClub khi form có trường tương ứng; khách hàng sửa được.
+    AC 04: [Giả định] Các trường của form gồm: họ và tên, số điện thoại, email, mẫu xe quan tâm, ngày lái thử mong muốn, showroom. Đã chốt ngày 11/11/2026: danh sách mẫu xe và showroom mà khách hàng chọn nằm trong form và do nhân sự vận hành nhập (PRD-MKP-06 EP_ALED); trong giai đoạn 1, App không có màn hình danh sách mẫu xe.
+    AC 05: Form có nhận được giá trị chọn sẵn (mẫu xe) từ lối vào hay không: [TBU - Product Loyalty VX]; nếu không, khách hàng tự chọn trong form.
+    AC 06: Nút "Gửi" chỉ bật khi khách hàng đã đánh dấu đồng ý Chính sách quyền riêng tư của VinClub. Nội dung đồng ý phải bao gồm việc chia sẻ thông tin liên hệ với VinFast: [TBU - Pháp chế].
+    AC 07: Sau khi gửi, khách hàng chỉ thấy màn hình gửi thành công. [Giả định] Dòng của dịch vụ trên hub không đổi; hub không hiển thị trạng thái của yêu cầu.
+    AC 08: Khi form ở trạng thái Ngừng hoạt động hoặc không tồn tại, App báo form không khả dụng và không hiển thị nút "Gửi". Cho tới khi Loyalty VX xử lý D-02 của PRD_Form_thu_lead, một khách hàng có thể tạo hai yêu cầu; nhân sự vận hành gộp khi liên hệ.
+Logic xử lý | 
+  - Loyalty VX hiển thị form, kiểm tra dữ liệu và tạo lead; App không tạo lịch hẹn.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: Form ID, hồ sơ khách hàng, mẫu xe chọn sẵn (nếu có). Đầu ra: yêu cầu đăng ký (lead).
+Corner Cases | 
+  - Hồ sơ thiếu email hoặc số điện thoại → App để trống trường đó; khách hàng tự nhập.
+### 5.2 Nice-to-Have (Post-MVP)
+#### 5.2.1 Epic 1 - Lối vào, mẫu xe và xem xe 3D (các story của giai đoạn sau)
+Các story này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Mã Epic: UF_MCAR.EP_CCAR
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CCAR.US02 | Là khách hàng, tôi muốn chọn mẫu xe muốn lái thử để showroom chuẩn bị đúng xe. | P0 | M
+EP_CCAR.US03 | Là khách hàng, tôi muốn xem xe 3D trước khi hẹn để chắc mình muốn thử mẫu này. | P1 | M
+#### US Detail
+##### EP_CCAR.US02 - Chọn mẫu xe muốn lái thử
+Mục | Nội dung
+Mã US | EP_CCAR.US02
+Tên US | Chọn mẫu xe muốn lái thử
+Mục tiêu của User | Là khách hàng, tôi muốn chọn mẫu xe muốn lái thử để showroom chuẩn bị đúng xe.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn Lái thử VinFast. Danh sách mẫu xe do VinFast soạn ở PRD-MKP-07 EP_PBKG.US01 và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01.
+Post-condition | 
+  - Một mẫu xe được chọn cho lịch hẹn đang tạo.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách xem danh sách mẫu xe nhận lái thử.
+  - Khách chọn một mẫu và sang bước chọn showroom.
+Design/Mockup | Prototype tab Mua sắm › chưa có; sheet "Lái thử VinFast" (events.tsx) không hỏi mẫu xe.
+Acceptance Criteria | AC 01: Danh sách chỉ gồm mẫu xe đang bật lái thử trong cấu hình; mỗi mẫu hiện tên, ảnh, mô tả ngắn và dấu "Có xem 3D" nếu có. PRD này không liệt kê mẫu xe: danh sách mẫu xe do VinFast soạn ở PRD-MKP-07 EP_PBKG.US01 và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01; thứ tự mẫu xe do nhân sự vận hành VinClub đặt (EP_ABKG).
+    AC 02: [Giả định] Mỗi lịch hẹn gắn đúng một mẫu xe. Khách có thể đổi mẫu trước khi gửi. Khi khách hàng đổi mẫu xe, App giữ showroom đã chọn nếu showroom đó nhận lái thử mẫu xe mới và giữ khung giờ đã chọn nếu khung giờ còn chỗ; lựa chọn không còn hợp lệ bị xóa kèm một thông báo ngắn.
+    AC 03: Mẫu xe chưa có showroom nào nhận lái thử được hiển thị mờ kèm "Chưa có showroom nhận lái thử" và không thể chọn. Danh sách mẫu xe tại từng showroom: [TBU - VinFast].
+    AC 04: Nếu không có mẫu xe nào đang bật, App hiển thị "Hiện chưa có mẫu xe nhận lái thử" và không hiển thị nút tiếp tục. Nếu tải lỗi, App hiển thị lỗi riêng, kèm "Thử lại".
+    AC 05: Màn hình không hiển thị giá xe, khuyến mại hay thông số do VinClub tự soạn. Nếu VinFast cung cấp liên kết chi tiết mẫu xe thì mở trang của VinFast [TBU - VinFast].
+    AC 06: Mẫu bị tắt trong lúc khách đang đặt: ở bước kế tiếp hoặc khi gửi, App báo mẫu không còn nhận lái thử và đưa khách về chọn mẫu khác; không tạo lịch hẹn.
+Logic xử lý | 
+  - Mẫu xe "chọn được" khi đang bật và có ít nhất một showroom đang nhận lịch nhận lái thử mẫu đó.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: cấu hình mẫu xe (mã, tên, ảnh, mô tả ngắn, trạng thái, có nội dung 3D, liên kết chi tiết).
+  - Đầu ra: mã mẫu xe đã chọn.
+Corner Cases | 
+  - Chỉ có một mẫu → vẫn hiện để khách xác nhận, không tự bỏ qua bước.
+  - Ảnh mẫu xe bị lỗi → App hiển thị khung thay thế; khách vẫn đọc được tên mẫu xe.
+##### EP_CCAR.US03 - Xem xe 3D trước khi hẹn
+Mục | Nội dung
+Mã US | EP_CCAR.US03
+Tên US | Xem xe 3D trước khi hẹn
+Mục tiêu của User | Là khách hàng, tôi muốn xem xe 3D trước khi hẹn để chắc mình muốn thử mẫu này.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn Lái thử VinFast. Mẫu xe có nội dung 3D đang bật; nội dung 3D (kèm bật/tắt) do VinFast nhập ở PRD-MKP-07 EP_PBKG.US01 và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01.
+Post-condition | 
+  - Khi chạm "Đặt lịch lái thử", khách quay lại luồng đặt lịch với mẫu xe vừa xem được chọn sẵn. Khi đóng màn hình 3D, khách quay về đúng vị trí trước đó với các lựa chọn đã có.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm "Xem xe 3D" ở một mẫu xe; App mở nội dung 3D toàn màn.
+  - Khách chạm "Đặt lịch lái thử" hoặc đóng để quay lại.
+Design/Mockup | Prototype tab Mua sắm › hub, dòng "Lái thử VinFast" có nhãn "Showroom gần bạn · xem xe 3D" (experience/hub.tsx). Prototype chỉ có nhãn, không có màn xem xe 3D.
+Acceptance Criteria | AC 01: Nút "Xem xe 3D" chỉ hiện ở mẫu có nội dung 3D đang bật; mẫu không có thì không hiện nút, kể cả dạng mờ.
+    AC 02: App hiển thị chỉ báo trong lúc tải. Nếu tải lỗi hoặc quá thời gian chờ, App hiển thị thông báo, "Thử lại" và "Tiếp tục đặt lịch". Lỗi 3D không chặn việc đặt lịch.
+    AC 03: Từ màn 3D, nút "Đặt lịch lái thử" đưa khách về luồng đặt lịch với đúng mẫu xe đang xem được chọn sẵn. [Giả định] Nếu mẫu xe này khác mẫu xe đã chọn trước đó, showroom và khung giờ đã chọn được giữ hoặc xóa theo EP_CCAR.US02 AC 02.
+    AC 04: Khi đóng màn 3D mà không chạm "Đặt lịch lái thử", khách quay về đúng vị trí trước đó; App giữ mẫu xe, showroom và khung giờ đã chọn.
+    AC 05: Màn 3D không thu thập thông tin liên hệ của khách và không tự tạo lịch hẹn.
+Logic xử lý | 
+  - Nội dung 3D do VinFast nhập ở PRD-MKP-07 EP_PBKG.US01 (kèm bật/tắt) và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01; App chỉ mở nội dung và giữ ngữ cảnh đặt lịch. Dạng nội dung và cách nhúng: [TBU - VinFast, thiết kế kỹ thuật].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã mẫu xe, địa chỉ nội dung 3D trong cấu hình.
+  - Đầu ra: mã mẫu xe chọn sẵn khi quay lại; sự kiện mở, đóng, chuyển sang đặt lịch.
+Corner Cases | 
+  - Thiết bị không hiển thị được nội dung 3D → báo không hỗ trợ, khách tiếp tục đặt lịch.
+  - Hết phiên khi đang xem → khách đăng nhập lại rồi tiếp tục bước đang dở (mục 5.3); App giữ mẫu xe đã chọn.
+#### 5.2.2 Epic 3 - Chọn showroom
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách chọn showroom nhận lái thử mẫu xe đã chọn, dù có cấp quyền vị trí hay không.
+Mã Epic: UF_MCAR.EP_CSHR
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CSHR.US01 | Là khách hàng, tôi muốn chọn showroom thuận tiện, kể cả khi không chia sẻ vị trí để hẹn ở nơi tôi đến được. | P0 | L
+#### US Detail
+##### EP_CSHR.US01 - Chọn showroom gần bạn
+Mục | Nội dung
+Mã US | EP_CSHR.US01
+Tên US | Chọn showroom gần bạn
+Mục tiêu của User | Là khách hàng, tôi muốn chọn showroom thuận tiện, kể cả khi không chia sẻ vị trí để hẹn ở nơi tôi đến được.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Lái thử VinFast › Chọn showroom. Khách đã chọn mẫu xe; showroom do VinFast soạn ở PRD-MKP-07 EP_PBKG.US01 và VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01.
+Post-condition | 
+  - Một showroom được chọn làm điểm hẹn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App kiểm tra quyền vị trí. Nếu chưa từng xin quyền, App giải thích mục đích rồi mới yêu cầu khách cấp quyền.
+  - Nếu có quyền vị trí, App hiển thị showroom theo khoảng cách. Nếu không có quyền, khách chọn tỉnh/thành.
+  - Khách chọn một showroom và sang bước chọn khung giờ.
+Design/Mockup | Prototype tab Mua sắm › chỉ có nhãn "Showroom gần bạn" trên hub, thẻ gợi ý và Trang chủ (experience/hub.tsx, events.tsx); chưa có màn chọn showroom.
+Acceptance Criteria | AC 01: Danh sách chỉ gồm showroom nhận lái thử mẫu xe đã chọn. Showroom đang nhận lịch chọn được; showroom tạm dừng nhận lịch vẫn nằm trong danh sách, không chọn được, kèm nhãn "Tạm ngừng nhận lịch". Mỗi showroom hiện tên, địa chỉ, giờ mở cửa và khung giờ trống gần nhất, hoặc "Chưa có khung giờ trống".
+    AC 02: Khi có quyền vị trí, App sắp xếp danh sách theo khoảng cách tăng dần và hiển thị khoảng cách. App không tự chọn showroom thay khách.
+    AC 03: Nếu chưa từng xin quyền, App giải thích rằng vị trí được dùng để sắp xếp showroom theo khoảng cách tới khách, rồi mới hiển thị yêu cầu cấp quyền của hệ điều hành. Khách chọn "Để sau" thì đi theo AC 04; App không hỏi lại quyền trong phiên đó.
+    AC 04: Khi không có quyền hoặc không lấy được vị trí (khách từ chối, tắt định vị hoặc quá thời gian chờ), khách chọn tỉnh/thành; danh sách hiện showroom trong tỉnh/thành đó, không hiện khoảng cách và không dùng chữ "gần bạn". Có nút "Bật vị trí" dẫn tới cài đặt; sau khi khách chọn "Để sau", App chỉ hỏi lại quyền khi khách chạm "Bật vị trí".
+    AC 05: Không có showroom phù hợp (tỉnh/thành không có showroom nhận lái thử mẫu này, hoặc không có showroom nào đang nhận lịch cho mẫu này): hiện trạng thái không có dữ liệu nêu lý do, kèm "Chọn tỉnh/thành khác" và "Chọn mẫu xe khác"; showroom tạm dừng nhận lịch, nếu có, vẫn hiển thị theo AC 01. Không hiện showroom không nhận mẫu xe đã chọn.
+    AC 06: Tại showroom mà khách đang có lịch hẹn mở, App hiển thị "Bạn đang có lịch hẹn tại đây" và nút mở lịch hẹn đó; không cho đặt thêm (quy tắc 4). Lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được tính là lịch hẹn đang mở (quy tắc 9).
+    AC 07: [Giả định] Vị trí thiết bị chỉ dùng để sắp xếp trong phiên; không được lưu ở bất kỳ đâu (kể cả trong lịch hẹn) và không gửi cho VinFast.
+    AC 08: Trong lúc tải, App hiển thị trạng thái đang tải. Nếu tải lỗi, App hiển thị thông báo và "Thử lại", khác với trạng thái không có dữ liệu ở AC 05.
+Logic xử lý | 
+  - [Giả định] Không có quyền vị trí thì lọc theo tỉnh/thành do khách chọn; không suy đoán vị trí từ hồ sơ hay địa chỉ mạng.
+  - Cách tính khoảng cách và bán kính tìm kiếm: [TBU - thiết kế kỹ thuật]. Dữ liệu showroom (địa chỉ, tọa độ, giờ mở cửa): [TBU - VinFast].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã mẫu xe; vị trí thiết bị hoặc tỉnh/thành; cấu hình showroom (mã, tên, địa chỉ, tỉnh/thành, tọa độ, giờ mở cửa, số liên hệ, trạng thái nhận lịch (đang nhận lịch hoặc tạm dừng nhận lịch), mẫu xe nhận lái thử).
+  - Đầu ra: mã showroom đã chọn.
+Corner Cases | 
+  - Khách cấp quyền rồi thu hồi giữa chừng → danh sách chuyển sang chọn tỉnh/thành, giữ mẫu xe.
+  - Showroom tạm dừng nhận lịch sau khi khách đã chọn → App thông báo ở bước kế tiếp và đưa khách về bước chọn showroom.
+  - Vị trí ở ngoài Việt Nam hoặc quá xa mọi showroom → xử lý như AC 05, có nút chọn tỉnh/thành.
+#### 5.2.3 Epic 4 - Đặt lịch lái thử
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách chọn khung giờ, xác nhận thông tin, đồng ý chia sẻ dữ liệu và gửi lịch hẹn.
+Mã Epic: UF_MCAR.EP_CBOK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CBOK.US01 | Là khách hàng, tôi muốn chọn một khung giờ còn chỗ để đến vào lúc showroom có thể tiếp đón. | P0 | M
+EP_CBOK.US02 | Là khách hàng, tôi muốn kiểm tra thông tin liên hệ, đọc điều kiện lái thử và quyết định chia sẻ dữ liệu để biết VinFast sẽ nhận những thông tin nào. | P0 | M
+EP_CBOK.US03 | Là khách hàng, tôi muốn gửi lịch hẹn và thấy ngay kết quả để biết lịch đã được nhận và đang chờ ai. | P0 | L
+#### US Detail
+##### EP_CBOK.US01 - Chọn khung giờ
+Mục | Nội dung
+Mã US | EP_CBOK.US01
+Tên US | Chọn khung giờ
+Mục tiêu của User | Là khách hàng, tôi muốn chọn một khung giờ còn chỗ để đến vào lúc showroom có thể tiếp đón.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Lái thử VinFast › Chọn khung giờ. Khung giờ và sức chứa do showroom cập nhật trên Merchant Portal (PRD-MKP-07 EP_PBKG); EP_ABKG chỉ giữ các giá trị quy tắc của dịch vụ.
+Post-condition | 
+  - Khách đã chọn một khung giờ; hệ thống chưa giữ chỗ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiển thị các ngày trong khoảng thời gian cho phép đặt trước và khung giờ của từng ngày.
+  - Khách chọn một khung giờ còn chỗ và sang bước xác nhận.
+Design/Mockup | Prototype tab Mua sắm › sheet "Lái thử VinFast" ("Chọn giờ, VinFast sẽ gọi để xác nhận"), hubSlots (events.tsx).
+Acceptance Criteria | AC 01: App hiển thị khung giờ theo ngày cho đúng showroom và mẫu xe đã chọn, dùng giờ Việt Nam và ghi rõ thứ, ngày, giờ bắt đầu.
+    AC 02: Danh sách khung giờ, sức chứa và thời hạn đặt trước là cấu hình, giá trị [TBU]. Bốn khung giờ (Thứ Bảy 09:00, Thứ Bảy 14:00, Chủ nhật 10:00, Thứ Bảy tuần kế 09:00) là giá trị prototype, cần chốt.
+    AC 03: Khung giờ hết chỗ không chọn được: hiện mờ kèm nhãn "Hết chỗ". Khung giờ đã qua hoặc nằm trong khoảng đặt trước tối thiểu không hiện.
+    AC 04: Khách chọn đúng một khung giờ; nút tiếp tục chỉ bật khi đã chọn.
+    AC 05: Với ngày không có khung giờ, App hiển thị "Không có khung giờ". Nếu toàn bộ khoảng thời gian cho phép đặt trước không còn chỗ, App hiển thị trạng thái không có dữ liệu kèm "Chọn showroom khác".
+    AC 06: [Giả định] Chọn khung giờ chưa giữ chỗ; chỗ chỉ được ghi nhận khi gửi lịch hẹn thành công (EP_CBOK.US03).
+    AC 07: Danh sách được tải lại khi khách quay lại bước này. Nếu khung giờ đang chọn vừa hết chỗ, App bỏ chọn và báo cho khách.
+    AC 08: Thời lượng một lượt lái thử chỉ hiện khi VinFast cấu hình [TBU - VinFast]; App không tự suy ra giờ kết thúc.
+Logic xử lý | 
+  - [Giả định] Lịch hẹn Chờ xác nhận và Đã xác nhận tính vào sức chứa của khung giờ; lịch hẹn Đã hủy trả chỗ.
+  - Sức chứa tính theo showroom hay theo từng mẫu xe/từng xe: [TBU - VinFast].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã showroom, mã mẫu xe, cấu hình khung giờ (ngày, giờ bắt đầu, sức chứa, trạng thái), khoảng thời gian cho phép đặt trước.
+  - Đầu ra: khung giờ đã chọn, số chỗ còn lại tại thời điểm tải.
+Corner Cases | 
+  - Showroom đóng một khung giờ sau khi khách đã chọn → hệ thống từ chối khi khách gửi lịch hẹn; khách chọn lại khung giờ.
+  - Đồng hồ thiết bị sai → hệ thống xác định khung giờ hợp lệ theo giờ hệ thống.
+##### EP_CBOK.US02 - Xác nhận thông tin liên hệ, điều kiện lái thử và đồng ý chia sẻ dữ liệu
+Mục | Nội dung
+Mã US | EP_CBOK.US02
+Tên US | Xác nhận thông tin liên hệ, điều kiện lái thử và đồng ý chia sẻ dữ liệu
+Mục tiêu của User | Là khách hàng, tôi muốn kiểm tra thông tin liên hệ, đọc điều kiện lái thử và quyết định chia sẻ dữ liệu để biết VinFast sẽ nhận những thông tin nào.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Lái thử VinFast › Xác nhận lịch hẹn. Văn bản consent chia sẻ dữ liệu với VinFast đã được Pháp chế duyệt và có hiệu lực (Loyalty VX PRD04 EP_ACNS).
+Post-condition | 
+  - Khi thông tin liên hệ hợp lệ và khách đã đồng ý, nút "Gửi lịch hẹn" được bật. Nếu chưa đồng ý, khách không thể gửi lịch hẹn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiện tóm tắt lịch hẹn và thông tin liên hệ từ hồ sơ.
+  - Khách sửa số điện thoại nhận cuộc gọi nếu cần, thêm ghi chú.
+  - Khách đọc điều kiện lái thử và đánh dấu đồng ý chia sẻ thông tin với VinFast.
+Design/Mockup | Prototype tab Mua sắm › chưa có; sheet "Lái thử VinFast" (events.tsx) gửi ngay sau khi chọn giờ.
+Acceptance Criteria | AC 01: Màn hình hiển thị tóm tắt mẫu xe, showroom (tên, địa chỉ) và khung giờ. Mỗi mục có nút chỉnh sửa đưa khách về đúng bước; App giữ các lựa chọn khác. Khi khách đổi mẫu xe từ đây, showroom và khung giờ được giữ hoặc xóa theo EP_CCAR.US02 AC 02.
+    AC 02: Thông tin liên hệ lấy từ hồ sơ VinClub; khách sửa được số điện thoại nhận cuộc gọi cho riêng lịch hẹn này. Việc sửa số điện thoại không làm thay đổi hồ sơ. Nếu số điện thoại bị bỏ trống hoặc sai định dạng, khách chưa thể gửi lịch hẹn và App chỉ rõ trường cần sửa.
+    AC 03: Ghi chú không bắt buộc, có giới hạn độ dài [TBU].
+    AC 04: App hiển thị điều kiện lái thử (giấy phép lái xe, độ tuổi, giấy tờ cần mang, phí nếu có) đúng theo nội dung VinFast cung cấp qua cấu hình. PRD này không quy định nội dung: [TBU - VinFast]. Nội dung điều kiện lái thử do nhân sự vận hành VinClub nhập một lần cho dịch vụ Lái thử ở PRD-MKP-06 EP_ABKG (tab "Quy tắc"), theo nội dung VinFast cung cấp; VinFast chỉ xem nội dung này trên Merchant Portal. App chỉ hiển thị nội dung; App không kiểm tra điều kiện của khách hàng. Dịch vụ chỉ được bật khi đã có nội dung này (EP_ABKG.US01 AC 03).
+    AC 05: Trước khi gửi, khách phải đồng ý chia sẻ thông tin liên hệ với đơn vị tiếp nhận (văn bản consent theo Loyalty VX PRD01 EP_ICNS và PRD04 EP_ACNS). Không đồng ý thì không gửi lịch hẹn. Ô đồng ý không được chọn sẵn; khách mở được toàn văn.
+    AC 06: Phần đồng ý nêu bên nhận là VinFast, dữ liệu được chia sẻ (họ tên, số điện thoại, mẫu xe, showroom, khung giờ, ghi chú) và mục đích (xác nhận và phục vụ lịch lái thử). Consent của mục đích khác không thay thế được (EP_ICNS.US01).
+    AC 07: Nếu không có phiên bản văn bản hiện hành cho ngôn ngữ đang dùng hoặc không xác định được trạng thái consent, App vô hiệu hóa nút gửi và hiển thị thông báo; không dùng bản của ngôn ngữ khác (EP_ACNS.US01).
+    AC 08: Bản ghi đồng ý chia sẻ thông tin (khách, bên nhận, phạm vi, phiên bản văn bản, thời điểm) được ghi cùng bước với lịch hẹn khi khách gửi thành công (EP_CBOK.US03) và mang mã lịch hẹn; việc đánh dấu ô đồng ý chưa ghi nhận gì (EP_ICNS.US01).
+Logic xử lý | 
+  - Lịch hẹn là đối tượng riêng theo mô hình dùng chung, không phải bản ghi Form. Dữ liệu khách nhập tuân theo quy tắc của Loyalty VX PRD06 EP_MFRM: chỉ khách VinClub đã xác thực mới được gửi và phải xác nhận quyền riêng tư trước khi gửi; các trường riêng tư được che với người không có quyền. Có dùng lại EP_MFRM để lưu hay không: [TBU - thiết kế kỹ thuật].
+  - Khách thu hồi consent khi còn lịch hẹn mở: cách xử lý [TBU - Pháp chế].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: họ tên và số điện thoại từ hồ sơ, số điện thoại cho lịch hẹn, ghi chú, nội dung điều kiện lái thử, văn bản consent (loại, phiên bản, ngôn ngữ).
+  - Đầu ra: thông tin liên hệ của lịch hẹn, dữ liệu đồng ý chia sẻ thông tin để ghi cùng lịch hẹn ở EP_CBOK.US03.
+Corner Cases | 
+  - Hồ sơ không có số điện thoại (đăng ký bằng email) → bắt buộc nhập số cho lịch hẹn.
+  - Văn bản consent có phiên bản mới khi khách đang ở màn hình → khi gửi, khách được yêu cầu đọc và đồng ý lại với bản hiện hành.
+  - Khách bỏ đánh dấu đồng ý → App vô hiệu hóa nút gửi và giữ nguyên dữ liệu đã nhập.
+##### EP_CBOK.US03 - Gửi lịch hẹn và xem kết quả
+Mục | Nội dung
+Mã US | EP_CBOK.US03
+Tên US | Gửi lịch hẹn và xem kết quả
+Mục tiêu của User | Là khách hàng, tôi muốn gửi lịch hẹn và thấy ngay kết quả để biết lịch đã được nhận và đang chờ ai.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Lái thử VinFast › Xác nhận lịch hẹn và hub. Đủ điều kiện của EP_CBOK.US02.
+Post-condition | 
+  - Khi gửi thành công, hệ thống tạo một lịch hẹn có mã và trạng thái Chờ xác nhận; số chỗ còn lại của khung giờ giảm một. Showroom thấy lịch hẹn vừa tạo.
+  - Khi gửi thất bại, hệ thống không tạo lịch hẹn; khách biết lý do và bước tiếp theo.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub · nhân sự showroom (RL_MER).
+  - Khách chạm "Gửi lịch hẹn".
+  - Hệ thống kiểm tra phiên, consent, quy tắc 4, sức chứa rồi ghi lịch hẹn.
+  - App hiện kết quả; hub hiện trạng thái lịch hẹn.
+Design/Mockup | Prototype tab Mua sắm › sheet "Lái thử VinFast", nút "Gửi lịch hẹn"; hub: dòng "Lái thử VinFast" hiện "Đã hẹn <khung giờ>" kèm badge "Đã hẹn", và một thông báo riêng phía trên các dòng ghi "Hẹn lái thử <khung giờ>. VinFast sẽ gọi xác nhận." (events.tsx, experience/hub.tsx).
+Acceptance Criteria | AC 01: Sau khi khách chạm "Gửi lịch hẹn", nút chuyển sang "Đang gửi" và không thể chạm lần thứ hai. Kết quả thành công chỉ hiện sau khi hệ thống đã ghi lịch hẹn và trả mã lịch hẹn.
+    AC 02: Màn kết quả hiện mã lịch hẹn, mẫu xe, showroom, khung giờ, số điện thoại nhận cuộc gọi, trạng thái Chờ xác nhận và câu "VinFast sẽ gọi xác nhận". Không dùng chữ, màu hay biểu tượng khiến khách hiểu là lịch đã được xác nhận.
+    AC 03: Trên hub, dòng "Lái thử VinFast" hiện khung giờ và trạng thái của lịch hẹn đang mở có giờ hẹn sắp tới gần nhất; lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được tính (quy tắc 9). Lịch hẹn chưa được xác nhận hiển thị "Chờ xác nhận" ở mọi nơi, không dùng "Đã hẹn" (PRD-MKP-00 mục 4.4). Trạng thái lấy từ hệ thống nên giống nhau ở hub và sau khi mở lại App; [Giả định] giống nhau cả ở Trang chủ (Q16).
+    AC 04: Hai khách gửi cùng lúc cho chỗ cuối cùng: người gửi sau được báo và chọn lại. App giữ mẫu xe, showroom, thông tin liên hệ và đưa khách về bước chọn khung giờ đã tải lại; không tạo lịch hẹn.
+    AC 05: Gửi lại do mất mạng không tạo lịch hẹn thứ hai. Khi không nhận được phản hồi, App hiện "Đang kiểm tra" và kiểm tra lại kết quả với hệ thống trước khi cho phép khách gửi lại.
+    AC 06: Khách đã có lịch hẹn đang mở tại showroom này (quy tắc 4): không tạo lịch mới; App dẫn tới lịch hẹn hiện có.
+    AC 07: Hệ thống từ chối vì dịch vụ tắt, mẫu xe không còn nhận lái thử, showroom tạm dừng nhận lịch, consent không hợp lệ hoặc hết phiên: App nêu lý do và bước kế tiếp; dữ liệu đã nhập được giữ trong phiên App.
+    AC 08: Lịch hẹn vừa tạo xuất hiện cho nhân sự showroom trên Merchant Portal (EP_PBKG) và tạo một thông báo "Lịch hẹn đã gửi" trong danh sách thông báo của tab (EP_MNTF, mục 5.4).
+Logic xử lý | 
+  - Mỗi lần gửi có một mã chống gửi trùng; hệ thống kiểm tra quy tắc 4 và sức chứa trong cùng bước ghi lịch hẹn. Bản ghi đồng ý chia sẻ thông tin được ghi cùng bước với lịch hẹn và mang mã lịch hẹn (EP_CBOK.US02 AC 08).
+  - Theo quy tắc 8, MVP không đẩy sang CRM của VinFast; Post-MVP dùng Loyalty VX PRD06 EP_MWHK. Hệ thống gốc của lịch showroom: [TBU - VinFast] (mục 7.3).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mẫu xe, showroom, khung giờ, thông tin liên hệ, ghi chú, nguồn, dữ liệu đồng ý chia sẻ thông tin (bên nhận, phạm vi, phiên bản văn bản, thời điểm đồng ý), mã chống gửi trùng.
+  - Đầu ra: mã lịch hẹn, dịch vụ = Lái thử, trạng thái, thời điểm tạo, mã bản ghi đồng ý chia sẻ thông tin.
+Corner Cases | 
+  - Khách thoát App khi đang gửi → lần mở sau, App hiển thị lịch hẹn nếu hệ thống đã ghi nhận; nếu chưa, App không hiển thị lịch hẹn.
+  - Gửi từ hai thiết bị cùng lúc cho cùng showroom → chỉ một lịch hẹn được tạo.
+#### 5.2.4 Epic 5 - Theo dõi, đổi và hủy lịch hẹn
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách xem trạng thái, đổi hoặc hủy lịch hẹn, nhận nhắc lịch và thông báo khi showroom thay đổi lịch hẹn.
+Mã Epic: UF_MCAR.EP_CMNG
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CMNG.US01 | Là khách hàng, tôi muốn xem lịch hẹn và trạng thái hiện tại để biết lịch đã chốt chưa. | P0 | M
+EP_CMNG.US02 | Là khách hàng, tôi muốn tự đổi giờ hoặc hủy lịch hẹn để không phải gọi điện khi kế hoạch thay đổi. | P0 | M
+EP_CMNG.US03 | Là khách hàng, tôi muốn được nhắc trước giờ hẹn và được báo khi showroom thay đổi lịch hẹn để không đến nhầm giờ. | P0 | M
+#### US Detail
+##### EP_CMNG.US01 - Xem lịch hẹn và trạng thái
+Mục | Nội dung
+Mã US | EP_CMNG.US01
+Tên US | Xem lịch hẹn và trạng thái
+Mục tiêu của User | Là khách hàng, tôi muốn xem lịch hẹn và trạng thái hiện tại để biết lịch đã chốt chưa.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › Lái thử VinFast › Lịch hẹn lái thử và chi tiết lịch hẹn.
+  - Khách đã đăng nhập.
+Post-condition | 
+  - Khách thấy trạng thái mới nhất và những thao tác còn được phép thực hiện.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở lịch hẹn từ hub, màn Lái thử VinFast hoặc thông báo.
+  - App tải trạng thái mới nhất và hiện chi tiết theo trạng thái.
+Design/Mockup | Prototype tab Mua sắm › hub, dòng "Lái thử VinFast" với "Đã hẹn <khung giờ>" (experience/hub.tsx); chưa có màn danh sách và chi tiết lịch hẹn.
+Acceptance Criteria | AC 01: Danh sách được chia thành "Đang mở" (Chờ xác nhận, Đã xác nhận) và "Lịch sử" (Hoàn tất, Khách không đến, Đã hủy), sắp theo giờ hẹn. [Giả định] Lịch hẹn đã qua giờ hẹn mà chưa có kết quả (quy tắc 9) không nằm trong "Đang mở" mà nằm trong "Lịch sử", kèm dòng trạng thái "Đã qua giờ hẹn". Nếu chưa có lịch hẹn, App hiển thị lời mời đặt lịch. Nếu tải lỗi, App hiển thị lỗi riêng, kèm "Thử lại".
+    AC 02: Chi tiết luôn hiện mã lịch hẹn, mẫu xe, showroom và địa chỉ, khung giờ, số điện thoại nhận cuộc gọi và trạng thái bằng đúng nhãn của mô hình Lịch hẹn.
+    AC 03: Chờ xác nhận: hiện "VinFast sẽ gọi xác nhận" kèm số điện thoại sẽ được gọi và dòng "Lịch chưa được chốt cho tới khi VinFast xác nhận". Thời hạn VinFast gọi chỉ hiện khi VinFast công bố [TBU - VinFast].
+    AC 04: Đã xác nhận: hiện thời điểm xác nhận, nút chỉ đường tới showroom (mở ứng dụng bản đồ), số liên hệ showroom và những thứ cần mang theo theo nội dung điều kiện của VinFast.
+    AC 05: Đã hủy: hiện bên hủy theo đúng bên đã thực hiện (khách hàng; VinFast hoặc showroom; VinClub; hệ thống khi tự động hủy), lý do và thời điểm. Hoàn tất và Khách không đến: hiện thời điểm ghi nhận. Ở cả ba trạng thái, App hiển thị "Đặt lịch mới" với mẫu xe và showroom cũ được chọn sẵn.
+    AC 06: Nếu khách cho rằng trạng thái bị ghi nhận sai (ví dụ bị ghi Khách không đến), khách có thể gọi showroom và gửi yêu cầu hỗ trợ (Loyalty VX PRD01 EP_HSUP). Khách không tự sửa trạng thái. Showroom được sửa kết quả đã ghi (Hoàn tất, Khách không đến) một lần cho mỗi lịch hẹn, trong thời hạn [TBU]; sau đó kết quả là cuối cùng trong MVP (PRD-MKP-07 EP_PBKG). Mỗi lần sửa, khách nhận một thông báo (mục 5.4).
+    AC 07: Khi hết khung giờ hẹn mà lịch hẹn vẫn ở trạng thái Chờ xác nhận, hệ thống tự động hủy lịch hẹn (quy tắc 10): bên thực hiện là hệ thống, lý do hiển thị cho khách là "Chưa được xác nhận trước giờ hẹn", và khách nhận thông báo "Lịch hẹn bị hủy". Cho tới lúc đó, showroom được ghi Hoàn tất trực tiếp từ Chờ xác nhận; trong trường hợp này hệ thống không gửi thông báo xác nhận. Quy tắc này có thể thay đổi, tùy theo API của VinFast.
+    AC 08: Với lịch hẹn đã qua giờ hẹn mà showroom chưa ghi kết quả (quy tắc 9), App hiển thị dòng trạng thái "Đã qua giờ hẹn" và nút "Đặt lịch khác" thay cho "Đổi lịch" và "Hủy lịch"; nút này mở lại màn hình đặt lịch. Lịch hẹn này không được tính là lịch hẹn đang mở ở bất kỳ nơi nào (quy tắc 4, dòng trên hub, câu "Bạn đang có lịch hẹn tại đây"). Showroom vẫn được ghi kết quả hoặc hủy lịch hẹn này, nhưng không được đổi giờ.
+Logic xử lý | 
+  - App đọc trạng thái từ hệ thống mỗi lần mở màn hình, không tự suy ra trạng thái từ giờ thiết bị.
+  - Chính sách với khách không đến: [TBU - VinFast]; MVP không tự hạn chế khách đặt lại.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: khách, mã lịch hẹn.
+  - Đầu ra: các trường của Lịch hẹn, mẫu xe, lịch sử trạng thái (trạng thái, thời điểm, bên thực hiện, lý do), số liên hệ showroom.
+Corner Cases | 
+  - Khách có lịch hẹn đang mở ở nhiều showroom → dòng trên hub hiển thị lịch hẹn có giờ hẹn sắp tới gần nhất kèm số lịch hẹn còn lại; khách chạm để mở danh sách lịch hẹn (EP_CCAR.US01 AC 01).
+  - Showroom tạm dừng nhận lịch hoặc mẫu xe bị tắt sau khi lịch hẹn đã tạo → lịch hẹn vẫn hiện với tên đã lưu.
+##### EP_CMNG.US02 - Đổi hoặc hủy lịch hẹn
+Mục | Nội dung
+Mã US | EP_CMNG.US02
+Tên US | Đổi hoặc hủy lịch hẹn
+Mục tiêu của User | Là khách hàng, tôi muốn tự đổi giờ hoặc hủy lịch hẹn để không phải gọi điện khi kế hoạch thay đổi.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết lịch hẹn lái thử. Lịch hẹn ở trạng thái Chờ xác nhận hoặc Đã xác nhận và còn trong thời hạn đổi/hủy.
+Post-condition | 
+  - Khi đổi lịch, lịch hẹn giữ nguyên mã, có khung giờ mới và chuyển sang Chờ xác nhận; chỗ ở khung giờ cũ được trả lại.
+  - Khi hủy lịch, lịch hẹn chuyển sang Đã hủy (do khách); chỗ được trả lại.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm "Đổi lịch" hoặc "Hủy lịch" trên chi tiết lịch hẹn.
+  - Nếu đổi lịch, khách chọn khung giờ mới rồi xác nhận. Nếu hủy lịch, khách chọn lý do rồi xác nhận.
+  - Hệ thống ghi thay đổi, báo showroom, tạo thông báo "Đổi khung giờ" hoặc "Lịch hẹn bị hủy" cho khách (mục 5.4) và hiện kết quả.
+Design/Mockup | Prototype tab Mua sắm › chưa có. Trong prototype, chạm lại dòng "Lái thử VinFast" mở lại sheet và ghi đè khung giờ (events.tsx); đây không phải hành vi yêu cầu.
+Acceptance Criteria | AC 01: Khách đổi hoặc hủy được tới trước giờ hẹn một khoảng [TBU]; sau mốc đó, khách cần liên hệ đơn vị. App ẩn hai nút, hiển thị số liên hệ showroom và câu giải thích. Sau giờ hẹn mà chưa có kết quả, App hiển thị "Đặt lịch khác" theo EP_CMNG.US01 AC 08.
+    AC 02: [Giả định] Đổi lịch là chọn khung giờ khác tại cùng showroom và giữ nguyên mẫu xe, theo quy tắc của EP_CBOK.US01. Muốn đổi showroom hoặc mẫu xe thì hủy rồi đặt mới. Khi showroom tạm dừng nhận lịch, khách không đổi được lịch hẹn tại showroom đó, chỉ hủy được (EP_CMNG.US03 AC 08).
+    AC 03: Đổi lịch giữ nguyên mã lịch hẹn. Sau khi khách đổi, lịch hẹn về Chờ xác nhận cho khung giờ mới (PRD-MKP-00 mục 4.4). Lịch sử ghi giờ cũ, giờ mới, bên đổi và thời điểm; hệ thống tạo thông báo "Đổi khung giờ" (mục 5.4).
+    AC 04: Chỗ ở khung giờ cũ chỉ được trả khi khung giờ mới đã được ghi nhận thành công. Nếu khung giờ mới vừa hết chỗ, App thông báo cho khách và giữ nguyên lịch cũ.
+    AC 05: Trước khi hủy, App yêu cầu khách xác nhận và nêu rõ thao tác này không thể hoàn tác. Khách chọn lý do từ danh sách cấu hình, có "Khác" [TBU]. Sau khi hủy: Đã hủy (do khách), chỗ được trả, hệ thống tạo thông báo "Lịch hẹn bị hủy" (mục 5.4); khách đặt lịch mới được ngay.
+    AC 06: Gửi lại yêu cầu đổi hoặc hủy do mất mạng không tạo thay đổi thứ hai; nếu kết quả chưa rõ, App kiểm tra lại trạng thái với hệ thống trước khi cho phép khách thao tác tiếp.
+    AC 07: Showroom đã đổi trạng thái trong lúc khách thao tác (vừa hủy, vừa ghi Hoàn tất): yêu cầu bị từ chối, App tải lại và hiện trạng thái mới.
+    AC 08: Showroom thấy thay đổi của khách trên Merchant Portal (EP_PBKG) kèm giờ cũ, giờ mới hoặc lý do hủy.
+    AC 09: Khi đạt số lần đổi tối đa, App ẩn "Đổi lịch", giữ "Hủy lịch" và hiển thị số điện thoại của showroom; chỉ các lần đổi do khách thực hiện được tính.
+Logic xử lý | 
+  - Mốc cuối đổi/hủy và số lần đổi tối đa là cấu hình (EP_ABKG), giá trị [TBU].
+  - [Giả định] Đổi và hủy lịch hẹn không yêu cầu đồng ý chia sẻ thông tin lại vì bên nhận và phạm vi dữ liệu không đổi, kể cả khi showroom hoặc VinClub đổi giờ.
+  - Việc đổi lịch phải được thực hiện trọn vẹn: ghi nhận khung giờ mới và trả chỗ ở khung giờ cũ phải cùng thành công hoặc đều không được thực hiện.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã lịch hẹn, khung giờ mới hoặc lý do hủy, mã chống gửi trùng.
+  - Đầu ra: trạng thái mới, khung giờ hiện hành, bản ghi lịch sử thay đổi.
+Corner Cases | 
+  - Khách mở màn đổi lịch trước mốc cuối đổi/hủy nhưng xác nhận sau mốc đó → hệ thống từ chối yêu cầu; App hiển thị số liên hệ showroom.
+  - Không còn khung giờ nào khác → màn đổi lịch hiển thị trạng thái không có dữ liệu; lịch cũ được giữ nguyên và khách vẫn có thể hủy.
+##### EP_CMNG.US03 - Nhắc lịch và thông báo thay đổi từ showroom
+Mục | Nội dung
+Mã US | EP_CMNG.US03
+Tên US | Nhắc lịch và thông báo thay đổi từ showroom
+Mục tiêu của User | Là khách hàng, tôi muốn được nhắc trước giờ hẹn và được báo khi showroom thay đổi lịch hẹn để không đến nhầm giờ.
+Pre-condition | 
+  - Platform: App VinClub, danh sách thông báo của tab Mua sắm, Push, chi tiết lịch hẹn. Nhân sự showroom xử lý lịch hẹn trên Merchant Portal (EP_PBKG).
+Post-condition | 
+  - Khách biết thay đổi mới nhất và mở được đúng lịch hẹn từ thông báo.
+User Flow (Steps) | Actor: Hệ thống VinClub · nhân sự showroom (RL_MER) · nhân sự vận hành VinClub (RL_OPS) · Khách (RL_CUS).
+  - Luồng bắt đầu khi một bên xác nhận, đổi giờ, hủy, ghi Khách không đến hoặc sửa kết quả lịch hẹn (quy tắc 11), hoặc khi đến thời điểm nhắc lịch.
+  - Hệ thống tạo thông báo và gửi Push nếu khách bật.
+  - Khách chạm thông báo, App mở chi tiết lịch hẹn.
+Design/Mockup | Prototype tab Mua sắm › màn "Thông báo" ("Vé, lịch hẹn và hàng đợi.", loại booking và reminder) (experience/tickets.tsx); chưa có nội dung thông báo lái thử.
+Acceptance Criteria | AC 01: Khách nhận thông báo theo bảng mục 5.4 (quy tắc 11): khi gửi lịch hẹn thành công, khi showroom xác nhận, khi bất kỳ bên nào đổi giờ (khách, showroom, VinClub), khi bất kỳ bên nào hủy (kể cả khi hệ thống tự động hủy), khi tới thời điểm nhắc lịch, khi showroom ghi Khách không đến và khi showroom sửa kết quả đã ghi. Hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất. Nội dung từng thông báo theo mục 5.4; thông báo đổi giờ và hủy nêu bên thực hiện theo mục 5.1. Mỗi thông báo mở đúng chi tiết lịch hẹn.
+    AC 02: Nhắc lịch trước giờ hẹn; thời điểm nhắc [TBU]. [Giả định] Hệ thống chỉ gửi nhắc lịch cho lịch hẹn Đã xác nhận. Với lịch đã hủy hoặc đã đổi giờ, hệ thống không gửi nhắc theo giờ cũ.
+    AC 03: [Giả định] Khi showroom không giữ được khung giờ, MVP có hai cách xử lý trên Merchant Portal: đổi khung giờ sau khi đã thống nhất với khách qua điện thoại, hoặc hủy có lý do. App chưa có bước showroom đề xuất và khách chấp nhận.
+    AC 04: Showroom hoặc VinClub đổi giờ: mã lịch hẹn giữ nguyên; khách thấy cả giờ cũ lẫn giờ mới và bên thực hiện. Sau khi showroom đổi giờ, lịch hẹn ở Đã xác nhận; sau khi nhân sự vận hành VinClub đổi giờ, trạng thái của lịch hẹn không đổi. Trong cả hai trường hợp, khách vẫn có thể đổi hoặc hủy trong hạn theo EP_CMNG.US02 nếu giờ mới không phù hợp.
+    AC 05: Showroom, VinClub hoặc hệ thống hủy: trạng thái Đã hủy, bên thực hiện hiển thị đúng theo mục 5.1; lý do hiện cho khách là nội dung dành cho khách, không lộ ghi chú nội bộ; kèm "Đặt lịch mới".
+    AC 06: Thông báo được đưa vào danh sách thông báo của tab (EP_MNTF, loại "lịch hẹn" và "nhắc") và [Giả định] gửi Push theo mẫu của Loyalty VX PRD06 EP_MTPL (PRD-MKP-00 Q11; Q10); SMS [TBU]. Khách tắt Push vẫn thấy thông báo trong danh sách và trạng thái trên chi tiết lịch hẹn.
+    AC 07: Một thay đổi chỉ tạo một thông báo; gửi lại do lỗi không tạo bản trùng. Khi một thao tác đổi cả khung giờ và trạng thái, hệ thống gửi một thông báo "Đổi khung giờ" nêu trạng thái mới. Mở thông báo cũ luôn thấy trạng thái hiện tại của lịch hẹn.
+    AC 08: Khi showroom tạm dừng nhận lịch hoặc dịch vụ bị tắt trong khi khách còn lịch hẹn đang mở, App vẫn hiển thị lịch hẹn với trạng thái hiện tại. Khi showroom tạm dừng nhận lịch, khách hủy được lịch hẹn nhưng không đổi được sang khung giờ khác: App ẩn "Đổi lịch", giữ "Hủy lịch" và hiển thị số liên hệ showroom; việc đổi giờ hoặc hủy do showroom hoặc VinClub thực hiện (EP_PBKG, EP_ABKG) và khách nhận thông báo theo mục 5.4. Khi dịch vụ bị tắt, khách vẫn đổi và hủy được trong hạn.
+Logic xử lý | 
+  - Hệ thống tạo thông báo theo bảng mục 5.4 (quy tắc 11), không dựa vào thao tác trên màn hình; hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất.
+  - Khi khung giờ thay đổi (do bất kỳ bên nào), lời nhắc của khung giờ cũ bị hủy và thời điểm nhắc được đặt lại cho khung giờ mới khi lịch hẹn ở Đã xác nhận. Khi lịch hẹn bị hủy, hệ thống hủy lời nhắc.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: thay đổi của lịch hẹn (loại, giờ cũ, giờ mới, bên thực hiện, lý do cho khách), cấu hình thời điểm nhắc, lựa chọn nhận Push của khách.
+  - Đầu ra: thông báo (loại, tiêu đề, nội dung, mã lịch hẹn, thời điểm, đã đọc).
+Corner Cases | 
+  - Lịch được xác nhận sau thời điểm nhắc → gửi một thông báo xác nhận có giờ hẹn, không gửi thêm nhắc.
+  - Showroom đổi giờ sang khung mà khách không đến được và đã quá hạn đổi/hủy → khách gọi showroom theo số điện thoại trên màn chi tiết lịch hẹn.
+#### 5.2.5 Epic 6 - Sau lái thử
+Sau khi lịch hẹn chuyển sang Hoàn tất, khách có thể đánh giá, xem ưu đãi và yêu cầu tư vấn.
+Mã Epic: UF_MCAR.EP_CAFT
+#### US List
+US_ID | User Story | Priority | Effort
+EP_CAFT.US01 | Là khách đã lái thử, tôi muốn đánh giá buổi lái thử để VinFast biết trải nghiệm của tôi. | P2 | S
+EP_CAFT.US02 | Là khách đã lái thử, tôi muốn xem ưu đãi và yêu cầu tư vấn để tiếp tục khi tôi sẵn sàng. | P2 | M
+#### US Detail
+##### EP_CAFT.US01 - Đánh giá sau lái thử
+Mục | Nội dung
+Mã US | EP_CAFT.US01
+Tên US | Đánh giá sau lái thử
+Mục tiêu của User | Là khách đã lái thử, tôi muốn đánh giá buổi lái thử để VinFast biết trải nghiệm của tôi.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết lịch hẹn. Lịch hẹn ở trạng thái Hoàn tất.
+Post-condition | 
+  - Đánh giá được lưu và gắn với mã lịch hẹn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở lời mời đánh giá, chấm điểm, ghi nhận xét và gửi.
+Design/Mockup | Prototype tab Mua sắm › chưa có.
+Acceptance Criteria | AC 01: Chỉ lịch hẹn ở trạng thái Hoàn tất mới có lời mời đánh giá; khách chỉ được đánh giá một lần cho mỗi lịch hẹn.
+    AC 02: Nhận xét không bắt buộc. Việc bỏ qua đánh giá không ảnh hưởng đến lịch hẹn; lời mời hết hạn sau [TBU].
+    AC 03: Đánh giá chỉ được chuyển cho VinFast trong phạm vi khách đã đồng ý (EP_ICNS).
+Logic xử lý | 
+  - [Giả định] Bộ câu hỏi là một Form của Loyalty VX PRD06 EP_MFRM, loại chỉ dành cho khách VinClub.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã lịch hẹn, điểm, nhận xét. Đầu ra: bản ghi đánh giá.
+Corner Cases | 
+  - Gửi lại do mất mạng → không tạo đánh giá thứ hai.
+##### EP_CAFT.US02 - Ưu đãi và liên hệ tư vấn sau lái thử
+Mục | Nội dung
+Mã US | EP_CAFT.US02
+Tên US | Ưu đãi và liên hệ tư vấn sau lái thử
+Mục tiêu của User | Là khách đã lái thử, tôi muốn xem ưu đãi và yêu cầu tư vấn để tiếp tục khi tôi sẵn sàng.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết lịch hẹn. Lịch hẹn ở trạng thái Hoàn tất.
+Post-condition | 
+  - Khách mở được ưu đãi hoặc đã gửi một yêu cầu tư vấn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở ưu đãi, hoặc chạm "Yêu cầu tư vấn", đồng ý và gửi.
+Design/Mockup | Prototype tab Mua sắm › chưa có.
+Acceptance Criteria | AC 01: Khối ưu đãi chỉ hiển thị khi có ưu đãi của VinFast đang có hiệu lực (PRD-MKP-03); không có thì ẩn hẳn. Ưu đãi nào áp dụng: [TBU - VinFast].
+    AC 02: "Yêu cầu tư vấn" cần một lần đồng ý riêng cho mục đích tư vấn (EP_ICNS); không dùng lại consent của lịch hẹn.
+    AC 03: Sau khi gửi, khách thấy "Đã gửi yêu cầu", không thấy "đã có tư vấn viên" cho tới khi VinFast phản hồi.
+Logic xử lý | 
+  - Kênh chuyển yêu cầu tư vấn tới VinFast: [TBU - VinFast] (PRD-MKP-07 chưa có Epic tiếp nhận yêu cầu này).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã lịch hẹn, thông tin liên hệ, bản ghi consent. Đầu ra: yêu cầu tư vấn và trạng thái.
+Corner Cases | 
+  - Gửi hai lần cho cùng lịch hẹn → chỉ giữ một yêu cầu đang mở.
+### 5.3 Error & Handling
+Các dòng về lịch hẹn, khung giờ, showroom, mẫu xe, quyền vị trí, nội dung 3D, consent và đổi/hủy áp dụng từ giai đoạn sau; giai đoạn 1 xem EP_CREG.US01 AC 08.
+Trường hợp | Hành động hệ thống | Khách tiếp tục thế nào
+Lỗi tải ở bất kỳ màn nào | Hiện thông báo lỗi và "Thử lại"; không hiện như trạng thái không có dữ liệu. | Thử lại.
+Mất mạng khi gửi, đổi hoặc hủy | App không báo thành công mà kiểm tra lại kết quả với hệ thống theo mã chống gửi trùng. | Chờ kiểm tra; thử lại không tạo bản thứ hai.
+Khung giờ hết chỗ lúc gửi | Từ chối, tải lại khung giờ, giữ dữ liệu đã nhập. | Chọn khung giờ khác.
+Đã có lịch hẹn mở tại showroom | Không tạo lịch mới. | Mở lịch hiện có để đổi hoặc hủy.
+Không có quyền vị trí hoặc không lấy được vị trí | Chuyển sang chọn tỉnh/thành; không hiện khoảng cách. | Chọn tỉnh/thành hoặc bật vị trí trong cài đặt.
+Không có showroom hoặc mẫu xe phù hợp | Hiện trạng thái không có dữ liệu có lý do. | Chọn tỉnh/thành hoặc mẫu xe khác.
+Không xác định được consent | Khóa nút gửi, không chia sẻ dữ liệu. | Thử lại sau hoặc liên hệ hỗ trợ.
+Hết phiên giữa luồng | Yêu cầu đăng nhập lại; giữ lựa chọn trong phiên App. | Đăng nhập rồi tiếp tục bước đang dở.
+Quá hạn đổi/hủy | Ẩn Đổi và Hủy; hiện số liên hệ showroom. | Gọi showroom.
+Đạt số lần đổi tối đa | Ẩn "Đổi lịch", giữ "Hủy lịch"; hiện số điện thoại showroom. | Hủy lịch hẹn hoặc gọi showroom.
+Showroom tạm dừng nhận lịch khi khách còn lịch hẹn | Giữ lịch hẹn; ẩn "Đổi lịch", giữ "Hủy lịch"; hiện số liên hệ showroom. | Hủy lịch hẹn, hoặc chờ showroom hay VinClub đổi giờ hoặc hủy (có thông báo).
+Nội dung 3D không tải được | Báo lỗi, không chặn đặt lịch. | Thử lại hoặc tiếp tục đặt lịch.
+### 5.4 Engagement & Message Delivery
+Giai đoạn 1 không gửi thông báo về yêu cầu đăng ký; các thông báo dưới đây áp dụng từ giai đoạn sau. Mỗi thông báo mang màn hình đích riêng của nó; loại thông báo (lịch hẹn, nhắc nhở) chỉ quyết định biểu tượng (PRD-MKP-01 EP_MNTF). Bảng dưới đây quy định đích của từng thông báo của PRD này; hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất.
+Nhóm thông tin | Điều kiện phát sinh | Nội dung cần thấy | Điểm đến
+Lịch hẹn đã gửi | Khách gửi lịch hẹn thành công | Mẫu xe, showroom, khung giờ; trạng thái Chờ xác nhận | Chi tiết lịch hẹn
+Đã xác nhận | Showroom xác nhận lịch hẹn | Mẫu xe, khung giờ, địa chỉ showroom | Chi tiết lịch hẹn
+Đổi khung giờ | Bất kỳ bên nào đổi giờ (khách, showroom, VinClub) | Mẫu xe, showroom, giờ cũ, giờ mới, bên thực hiện; trạng thái mới nếu thao tác đổi cả trạng thái | Chi tiết lịch hẹn
+Lịch hẹn bị hủy | Bất kỳ bên nào hủy, kể cả khi hệ thống tự động hủy lúc hết khung giờ hẹn mà lịch hẹn còn Chờ xác nhận (quy tắc 10) | Mẫu xe, showroom, khung giờ, bên thực hiện, lý do dành cho khách; nút "Đặt lịch mới" | Chi tiết lịch hẹn
+Nhắc lịch | Tới thời điểm nhắc [TBU] | Mẫu xe, showroom, khung giờ | Chi tiết lịch hẹn
+Khách không đến | Showroom ghi Khách không đến | Mẫu xe, showroom, khung giờ, trạng thái; nút "Đặt lịch mới", liên kết hỗ trợ | Chi tiết lịch hẹn
+Kết quả buổi hẹn được sửa | Showroom sửa kết quả đã ghi (Hoàn tất, Khách không đến), một lần cho mỗi lịch hẹn, trong thời hạn [TBU] | Mẫu xe, showroom, khung giờ, trạng thái mới | Chi tiết lịch hẹn
+## 6. Success Metrics
+### 6.1 Customer Success Metrics
+Metric | Current | Target
+Giai đoạn 1: số yêu cầu đăng ký lái thử được gửi | Chưa có số liệu ban đầu | [TBU]
+Giai đoạn sau (từ dòng này): tỷ lệ gửi lịch hẹn thành công trên số lượt mở màn Lái thử VinFast, theo lối vào | Chưa có baseline (tính năng mới) | [TBU]
+Tỷ lệ rời luồng ở bước chọn showroom, tách theo trường hợp có và không có quyền vị trí | Chưa có baseline | [TBU]
+Tỷ lệ lịch hẹn được xác nhận và thời gian từ lúc gửi tới lúc xác nhận | Chưa có baseline | [TBU]
+Tỷ lệ Hoàn tất, Khách không đến, Đã hủy (do khách, do đơn vị) trên lịch hẹn Đã xác nhận | Chưa có baseline | [TBU]
+Tỷ lệ lịch hẹn được khách tự đổi hoặc hủy trong App | Chưa có baseline | [TBU]
+Số lần gửi bị từ chối vì hết chỗ; số lịch hẹn trùng được tạo | Chưa có baseline | Lịch hẹn trùng: 0; còn lại [TBU]
+### 6.2 How We'll Measure
+  - Giai đoạn 1: ghi sự kiện mở form (kèm lối vào), gửi form (thành công hoặc lý do từ chối) và form không khả dụng. Hai mục dưới đây áp dụng từ giai đoạn sau.
+  - Ghi sự kiện theo bước: mở màn (kèm nguồn), chọn mẫu xe, mở 3D, kết quả xin quyền vị trí, chọn showroom, chọn khung giờ, đồng ý chia sẻ dữ liệu, gửi lịch hẹn (thành công hoặc lý do từ chối).
+  - Ghi mọi lần đổi trạng thái lịch hẹn kèm thời điểm, bên thực hiện, lý do. Mục tiêu được chốt sau khi có số liệu lái thử hiện tại của VinFast.
+## 7. Risks & Assumptions
+### 7.1 Key Assumptions We're Making
+  - [Giả định] Giai đoạn 1: các trường của form "Đăng ký lái thử" (EP_CREG.US01 AC 04).
+  - [Giả định] Sau khi gửi, hub không hiển thị trạng thái của yêu cầu.
+  - [Giả định] Áp dụng quy tắc 4 và quy tắc 8 ở mục 5.1, theo Quy ước chung (PRD-MKP-00).
+  - [Giả định] Mỗi lịch hẹn gắn đúng một mẫu xe.
+  - [Giả định] Giá trị nguồn "Trang chủ" cho lịch hẹn bắt đầu từ thẻ lái thử ở Trang chủ, và trạng thái lịch hẹn hiển thị giống nhau cả ở Trang chủ (Q16; rail Trang chủ thuộc Loyalty VX EP_NHOME).
+  - [Giả định] Khi khách đổi mẫu xe (kể cả từ màn 3D), App giữ showroom nếu showroom đó nhận lái thử mẫu xe mới và giữ khung giờ nếu còn chỗ; lựa chọn không còn hợp lệ bị xóa kèm một thông báo ngắn.
+  - [Giả định] Vị trí chỉ được dùng để sắp xếp showroom trong phiên, không được lưu ở bất kỳ đâu và không gửi cho VinFast; App không suy đoán vị trí từ hồ sơ hay địa chỉ mạng; nếu không có quyền vị trí, khách chọn tỉnh/thành.
+  - [Giả định] Chọn khung giờ chưa giữ chỗ; lịch ở trạng thái Chờ xác nhận và Đã xác nhận được tính vào sức chứa; lịch Đã hủy được trả chỗ.
+  - [Giả định] Đổi lịch là đổi khung giờ tại cùng showroom và giữ nguyên mẫu xe.
+  - [Giả định] Đổi và hủy lịch hẹn không yêu cầu đồng ý chia sẻ thông tin lại vì bên nhận và phạm vi dữ liệu không đổi, kể cả khi showroom hoặc VinClub đổi giờ.
+  - [Giả định] Lịch hẹn đã qua giờ hẹn mà chưa có kết quả nằm trong nhóm "Lịch sử" của danh sách lịch hẹn, kèm dòng trạng thái "Đã qua giờ hẹn".
+  - [Giả định] Chỉ nhắc lịch hẹn Đã xác nhận.
+  - [Giả định] MVP gửi Push theo mẫu của Loyalty VX PRD06 EP_MTPL (PRD-MKP-00 Q11; Q10 của PRD này).
+  - [Giả định] Showroom không giữ được khung giờ thì đổi giờ sau khi thống nhất qua điện thoại hoặc hủy có lý do; MVP không có bước đề xuất và chấp nhận trong App.
+  - [Giả định] (Post-MVP) Bộ câu hỏi đánh giá là một Form của EP_MFRM.
+Điểm nguồn lệch với Quy ước chung (PRD-MKP-00) hoặc tự mâu thuẫn (cần chủ sản phẩm quyết):
+  - Prototype hiện badge "Đã hẹn" màu thành công cho lịch vừa gửi; dòng "Lái thử VinFast" chỉ ghi "Đã hẹn <khung giờ>", câu "VinFast sẽ gọi xác nhận" nằm ở một thông báo riêng phía trên các dòng. Quy ước chung (PRD-MKP-00) yêu cầu "đã gửi" không trình bày như "đã xác nhận"; PRD này dùng nhãn Chờ xác nhận.
+  - "Đã hẹn" ở hub và ở Trang chủ là hai trạng thái riêng trong bộ nhớ, không đồng bộ; không có mã lịch hẹn, không có đổi/hủy.
+  - Thẻ gợi ý ghi "Miễn phí" và hub ghi "xem xe 3D" dù chưa có chính sách phí và chưa có màn 3D. REWORK-PLAN.md §21 nêu VF 8 làm mẫu vẽ icon ô "Xe điện", không phải danh sách mẫu lái thử.
+  - IA.md (02/11/2026) còn gọi tab là "Trải nghiệm" và xếp "Lái thử" vào B3 2.2.1 hạn 31/12/2026; hạn này đã được chốt cho giai đoạn 1 (Q1).
+  - Loyalty VX: EP_ICNS.US02 ghi API chia sẻ dữ liệu với PnL đang là bản mô phỏng; EP_MWHK và EP_HNOT là Post-MVP. Bước consent và thông báo của PRD này phụ thuộc các phần đó.
+### 7.2 Risks & Mitigation
+Risk | Impact | Mitigation
+Loyalty VX chưa xử lý D-01, D-02, D-03 và nút "Xuất dữ liệu" (US_FRM_07) của PRD_Form_thu_lead trước go-live giai đoạn 1 | High | Chốt với Product Loyalty VX. Các rủi ro về khung giờ và lịch hẹn bên dưới thuộc giai đoạn sau.
+VinFast chưa cung cấp chính sách, mẫu xe, showroom, khung giờ | High | VinFast soạn các thông tin này ở PRD-MKP-07 EP_PBKG.US01, VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01; chốt mục 7.3 trước khi thiết kế chi tiết.
+Showroom không xử lý kịp, lịch hẹn của khách ở trạng thái Chờ xác nhận kéo dài | High | Thống nhất thời hạn xác nhận; cảnh báo lịch quá hạn cho showroom (EP_PBKG) và vận hành.
+Showroom nhận lịch từ kênh khác, sức chứa trên App sai | High | Chốt hệ thống gốc của lịch showroom (Q9); MVP để showroom tự đóng khung giờ trên Merchant Portal.
+Chưa có căn cứ pháp lý và kỹ thuật để chia sẻ dữ liệu khách với VinFast | High | Pháp chế duyệt văn bản và phạm vi trước khi phát triển; không gửi khi không xác định được consent.
+Khách hiểu "đã gửi" là "đã chốt" và tới showroom khi chưa được xác nhận | Medium | Hiển thị nhãn Chờ xác nhận ở mọi nơi (đã chốt ngày 11/11/2026, PRD-MKP-00 mục 4.4) và gửi thông báo riêng khi lịch hẹn được xác nhận; không dùng badge "Đã hẹn" cho lịch chưa xác nhận.
+Khách đặt rồi không đến | Medium | Nhắc lịch và hiển thị rõ thao tác đổi/hủy; đo tỷ lệ khách không đến; chính sách do VinFast quyết định (Q8).
+### 7.3 Open Questions
+# | Câu hỏi cần chốt | Ai trả lời | Ảnh hưởng tới
+Q1 | Thời hạn go-live là khi nào? Đã chốt ngày 11/11/2026: giai đoạn 1 có hạn 31/12/2026; giai đoạn sau: [TBU - chủ sản phẩm]. | Chủ sản phẩm | Mục 8
+Q2 | Điều kiện lái thử: giấy phép lái xe, độ tuổi tối thiểu, giấy tờ cần mang, người đi cùng (nội dung còn [TBU - VinFast]). Đã chốt ngày 11/11/2026: App chỉ hiển thị nội dung điều kiện, không kiểm tra và không yêu cầu khách tự khai; nhân sự vận hành VinClub nhập nội dung ở EP_ABKG theo nội dung VinFast cung cấp. | VinFast | EP_CBOK.US02
+Q3 | Lái thử có phí hoặc đặt cọc không? Prototype ghi "Miễn phí". | VinFast | EP_CCAR.US01, EP_CBOK.US02
+Q4 | Danh sách mẫu xe nhận lái thử; mẫu nào có ở showroom nào; một lịch có được thử nhiều mẫu không? Đã chốt ngày 11/11/2026 cho giai đoạn 1: danh sách mẫu xe và showroom nằm trong form, do nhân sự vận hành nhập (EP_CREG.US01 AC 04); câu hỏi này còn mở cho giai đoạn sau. | VinFast | EP_CCAR.US02
+Q5 | Danh sách showroom tham gia; nguồn dữ liệu địa chỉ, tọa độ, giờ mở cửa, số liên hệ. | VinFast | EP_CSHR.US01
+Q6 | Khung giờ: thời lượng một lượt, sức chứa (theo showroom, mẫu xe hay từng xe), đặt trước tối thiểu và tối đa. | VinFast | EP_CBOK.US01
+Q7 | Thời hạn VinFast gọi xác nhận; giá trị mốc cuối đổi/hủy và số lần đổi tối đa. Đã chốt ngày 11/11/2026: khi hết khung giờ hẹn mà lịch hẹn còn Chờ xác nhận, hệ thống tự động hủy (quy tắc 10, có thể thay đổi theo API của VinFast); khi đạt số lần đổi tối đa, App ẩn "Đổi lịch", giữ "Hủy lịch". | VinFast, chủ sản phẩm | EP_CMNG.US01, EP_CMNG.US02
+Q8 | Chính sách với khách không đến; có giới hạn tổng số lịch hẹn mở của một khách không? | VinFast | EP_CMNG.US01
+Q9 | Hệ thống gốc của lịch showroom là VinClub hay hệ thống của VinFast? Showroom có nhận lịch từ kênh khác không? | VinFast, Engineering | EP_CBOK.US03
+Q10 | Thời điểm nhắc lịch và kênh gửi (Push, SMS). | Chủ sản phẩm, VinFast | EP_CMNG.US03
+Q11 | Nội dung 3D: dạng nào, cho mẫu nào? Đã chốt ngày 11/11/2026: VinFast nhập nội dung 3D của mẫu xe (kèm bật/tắt) ở PRD-MKP-07 EP_PBKG.US01, VinClub duyệt ở PRD-MKP-06 EP_ABKG.US01; xem xe 3D thuộc giai đoạn sau. | VinFast, Engineering | EP_CCAR.US03
+Q12 | Văn bản consent chia sẻ dữ liệu với VinFast: loại văn bản, phạm vi, thời hạn lưu; khách thu hồi khi còn lịch hẹn mở thì xử lý thế nào? | Pháp chế | EP_CBOK.US02
+Q13 | Khách có được đặt hộ người khác (người lái không phải chủ tài khoản) và nhập số điện thoại khác hồ sơ mà không xác thực không? | VinFast, Pháp chế | EP_CBOK.US02
+Q14 | Đã chốt ngày 11/11/2026: lịch hẹn mà đơn vị chưa xác nhận hiển thị "Chờ xác nhận" ở mọi nơi; không dùng "Đã hẹn" của prototype (PRD-MKP-00 mục 4.4). | Chủ sản phẩm, Design | EP_CBOK.US03, EP_MEXP
+Q15 | Đã chốt ngày 11/11/2026: không có màn hình chung; khi có nhiều lịch hẹn đang mở, dòng "Lái thử VinFast" trên hub mở danh sách lịch hẹn lái thử (EP_CMNG.US01), dòng của BĐS mở màn hình Dự án BĐS tại khối "Lịch hẹn của tôi" (PRD-MKP-04). | Chủ sản phẩm | EP_CMNG.US01, PRD-MKP-01, PRD-MKP-04
+Q16 | Chủ sản phẩm có xác nhận giá trị nguồn "Trang chủ" không? Đã chốt ngày 11/11/2026: rail Trang chủ thuộc Loyalty VX EP_NHOME; Quy ước chung (PRD-MKP-00) mục 4.4 ghi "Trang chủ" là giá trị [Giả định] của PRD này. | Chủ sản phẩm | EP_CCAR.US01
+Q17 | Ưu đãi và quy trình tư vấn sau lái thử do ai cung cấp? | VinFast | EP_CAFT.US02
+Q18 | Nội dung đồng ý trên form có bao gồm việc chia sẻ thông tin liên hệ với VinFast không? | Pháp chế | EP_CREG.US01
+Q19 | Form có nhận được giá trị chọn sẵn (mẫu xe) từ lối vào hay không? | Product Loyalty VX | EP_CREG.US01
+## 8. Timeline & Milestones
+Đã chốt ngày 11/11/2026: giai đoạn 1 có hạn 31/12/2026. Giai đoạn sau (màn hình Lái thử VinFast, xem xe 3D, mô hình "Lịch hẹn" và webhook) chưa có hạn: [TBU - chủ sản phẩm].
+Milestone | Key Deliverables | Target Date
+Chốt phạm vi và hạn | Chủ sản phẩm duyệt PRD | [TBU - cần chủ sản phẩm xác nhận]
+VinFast trả lời câu hỏi mở | Q2–Q9, Q11, Q13; mẫu xe và showroom thí điểm | [TBU]
+Thiết kế, phát triển, kiểm thử | Giai đoạn 1: EP_CCAR.US01, EP_CREG.US01 cùng EP_ALED của PRD-MKP-06 | [TBU]
+Go-live giai đoạn 1 | Hai Epic MVP của UF_MCAR | 31/12/2026
+## 9. Stakeholders & Team
+Role | Name | Responsibility
+Product Owner tab Mua sắm | Khue Tran | Phạm vi, ưu tiên, hạn; duyệt PRD
+Đầu mối kinh doanh VinFast | [TBU] | Chính sách lái thử, mẫu xe, showroom, nội dung 3D
+Vận hành showroom VinFast | [TBU] | Khung giờ, sức chứa, xử lý lịch hẹn
+Design | [TBU] | Thiết kế các màn chưa có trong prototype
+Engineering, QA | [TBU] | Thiết kế kỹ thuật, phát triển, kiểm thử theo AC
+Pháp chế | [TBU] | Văn bản consent, phạm vi chia sẻ dữ liệu
+Vận hành VinClub, CSKH | [TBU] | Cấu hình dịch vụ, theo dõi lịch quá hạn, hỗ trợ khách
+## 10. PRD Quality Checklist
+  -  Mỗi User Story có mục tiêu, điều kiện, luồng, AC, logic, dữ liệu và tình huống cần xử lý.
+  -  Mô hình Lịch hẹn và quy tắc 1–quy tắc 11 theo Quy ước chung (PRD-MKP-00) mục 4.4 và khớp với PRD-MKP-04.
+  -  Mọi chính sách của VinFast ở dạng [TBU] và có trong mục 7.3; mọi [Giả định] ở mục 5 có trong mục 7.1.
+  -  Mỗi đối tượng cấu hình (mẫu xe, nội dung 3D, thứ tự mẫu xe, showroom, khung giờ, điều kiện lái thử, hạn đổi/hủy, thời điểm nhắc) có nơi soạn thảo và nơi phê duyệt ở PRD-MKP-06 hoặc PRD-MKP-07.
+  -  Chủ sản phẩm đã xác nhận hạn giai đoạn 1 (31/12/2026) ở mục 8.
+## A. Competitive Analysis & UX Benchmark
+### A.1 Key Competitors
+Chưa có nghiên cứu đã xác nhận. Nên khảo sát kênh đặt lịch lái thử của các hãng xe và ứng dụng đặt lịch dịch vụ có bước xác nhận của bên cung cấp. Tài liệu này không nhận định về sản phẩm cụ thể.
+### A.2 User Journey Comparison
+Step | Hiện tại | Tab Mua sắm | Điều cần kiểm chứng
+Đăng ký lái thử | [TBU - VinFast] | Chọn mẫu xe, showroom, khung giờ trong App | Tỷ lệ hoàn tất khi không phải nhập lại thông tin
+Chờ xác nhận, đổi, hủy | [TBU - VinFast] | Trạng thái trong App; tự đổi hoặc hủy | Thời gian xác nhận thực tế; tỷ lệ khách không đến
+### A.3 UX/UI Benchmark
+Chưa có kết quả đối chiếu UX/UI. Khi khảo sát, cần xem cách xin quyền vị trí, phân biệt lịch chờ xác nhận với lịch đã chốt và thông báo khi bên cung cấp đổi lịch.
+### A.4 Opportunity & Differentiation
+  - Khách không phải nhập lại họ tên và số điện thoại vì đã có hồ sơ VinClub.
+  - Một mô hình Lịch hẹn cho xem nhà mẫu và lái thử, mở rộng được cho dịch vụ đặt lịch khác.
+## B. Evidences & Ref
+  - Quy ước chung (PRD-MKP-00) dùng chung VCL-WS3-Marketplace (10/11/2026).
+  - Prototype, nhánh mua-sam-review: app/(vinclub)/vinclub-home/events.tsx (EventsPage, BOOKING, hubSlots, goStore, PICKS, ExperienceRail), experience/hub.tsx, experience/tickets.tsx.
+  - REWORK-PLAN.md §13, §21, §25; IA.md mục 4 và bảng đối chiếu B3 (2.2.1).
+  - Loyalty VX: PRD01 EP_ICNS, EP_IAUT, EP_HSUP, EP_NHOME; PRD04 EP_ACNS; PRD06 EP_MFRM, EP_MWHK, EP_MTPL; PRD_Form_thu_lead.
+

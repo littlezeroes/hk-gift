@@ -1,0 +1,37 @@
+/* Semantic styles for adapter-text-button; see ../base/text-button/spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  .vp-adapter-text-button-gap-4 {
+    gap: var(--vp-space-inline-xs);
+  }
+  .vp-adapter-text-button-text-foreground {
+    color: var(--vp-color-component-control-foreground);
+  }
+  .vp-adapter-text-button-h-24 {
+    height: var(--vp-size-text-button-lg);
+  }
+  .vp-adapter-text-button-typo-title-s {
+    font-family: var(--vp-type-title-s-family);
+    font-size: var(--vp-type-title-s-size);
+    line-height: var(--vp-type-title-s-line-height);
+    font-weight: var(--vp-type-title-s-weight);
+  }
+  .vp-adapter-text-button-h-20 {
+    height: var(--vp-size-text-button-sm);
+  }
+  .vp-adapter-text-button-typo-title-xs {
+    font-family: var(--vp-type-title-xs-family);
+    font-size: var(--vp-type-title-xs-size);
+    line-height: var(--vp-type-title-xs-line-height);
+    font-weight: var(--vp-type-title-xs-weight);
+  }
+}
+
+@layer utilities {
+  .vp-adapter-text-button-inherit-color > span {
+    color: inherit !important;
+  }
+  .vp-adapter-text-button-inherit-font > span {
+    font: inherit !important;
+    letter-spacing: inherit !important;
+  }
+}

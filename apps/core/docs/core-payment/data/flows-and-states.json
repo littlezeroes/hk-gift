@@ -1,0 +1,3798 @@
+[
+  {
+    "id": "F01",
+    "title": "Nạp tiền qua OTP / Smart OTP",
+    "source": "nap-rut",
+    "steps": "GSM hoặc VSP → nhập tiền → chọn ngân hàng → kiểm tra kích hoạt Smart OTP → biometric/PIN hoặc OTP ngân hàng → kết quả.",
+    "states": [
+      {
+        "id": "F01-S01",
+        "label": "Chưa nhập tiền; trường tiền focus, CTA disabled",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030127:163147"
+          }
+        ]
+      },
+      {
+        "id": "F01-S02",
+        "label": "Đã nhập tiền, có nguồn nạp và phí",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030127:163353"
+          }
+        ]
+      },
+      {
+        "id": "F01-S03",
+        "label": "Biometric đang xác thực trên màn nạp",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184536"
+          }
+        ]
+      },
+      {
+        "id": "F01-S04",
+        "label": "Biometric không nhận diện, cho thử lại",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184539"
+          }
+        ]
+      },
+      {
+        "id": "F01-S05",
+        "label": "Biometric sai lần hai, chuyển nhánh PIN",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184551"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40026645:184559"
+          }
+        ]
+      },
+      {
+        "id": "F01-S06",
+        "label": "Chưa kích hoạt Smart OTP; màn giới thiệu kích hoạt",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40049721:185513"
+          }
+        ]
+      },
+      {
+        "id": "F01-S07",
+        "label": "OTP chưa nhập",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184587"
+          }
+        ]
+      },
+      {
+        "id": "F01-S08",
+        "label": "OTP nhập một phần",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184574"
+          }
+        ]
+      },
+      {
+        "id": "F01-S09",
+        "label": "OTP sai có thông báo số lần còn lại",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184573"
+          }
+        ]
+      },
+      {
+        "id": "F01-S10",
+        "label": "OTP sai và đã clear các ô",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184584"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40026645:184585"
+          }
+        ]
+      },
+      {
+        "id": "F01-S11",
+        "label": "Điểm quyết định OTP còn hiệu lực",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184586"
+          }
+        ]
+      },
+      {
+        "id": "F01-S12",
+        "label": "Điểm quyết định quá giới hạn thử OTP",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184579"
+          }
+        ]
+      },
+      {
+        "id": "F01-S13",
+        "label": "Tiền dưới tối thiểu",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:264202"
+          }
+        ]
+      },
+      {
+        "id": "F01-S14",
+        "label": "Tiền vượt tối đa mỗi giao dịch",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:264444"
+          }
+        ]
+      },
+      {
+        "id": "F01-S15",
+        "label": "Tiền vượt tối đa mỗi ngày",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:264680"
+          }
+        ]
+      },
+      {
+        "id": "F01-S16",
+        "label": "Tiền vượt tối đa mỗi tháng (dialog hạn mức như P2P)",
+        "evidence": [
+          {
+            "source": "nap-rut-cu",
+            "node": "40020881:181181"
+          }
+        ]
+      },
+      {
+        "id": "F01-S17",
+        "label": "Ngân hàng nguồn nạp lỗi / tạm gián đoạn",
+        "evidence": []
+      },
+      {
+        "id": "F01-S18",
+        "label": "OTP ngân hàng 8 số chưa nhập",
+        "evidence": [
+          {
+            "source": "nap-rut-cu",
+            "node": "40020881:181186"
+          }
+        ]
+      },
+      {
+        "id": "F01-S19",
+        "label": "OTP 8 số nhập sai, báo số lần còn lại",
+        "evidence": [
+          {
+            "source": "nap-rut-cu",
+            "node": "40020884:195606"
+          }
+        ]
+      },
+      {
+        "id": "F01-S20",
+        "label": "Back khi nhập OTP: dialog Chưa hoàn tất nạp tiền (Thoát / Tiếp tục)",
+        "evidence": [
+          {
+            "source": "nap-rut-cu",
+            "node": "40020881:181184"
+          }
+        ]
+      },
+      {
+        "id": "F01-S21",
+        "label": "Đối tác Xanh SM: Home có widget ví + Nạp / Rút",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:207605"
+          }
+        ]
+      },
+      {
+        "id": "F01-S22",
+        "label": "Đối tác: Phương thức thanh toán, link Nạp tiền ở ví",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:208881"
+          }
+        ]
+      },
+      {
+        "id": "F01-S23",
+        "label": "Đối tác: màn Thanh toán có header ví + Nạp / Rút",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:209353"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "title": "Nạp tiền xác thực qua ứng dụng ngân hàng",
+    "source": "nap-rut",
+    "steps": "Nhập tiền → Smart OTP theo nhánh được vẽ → mở ứng dụng ngân hàng → xác nhận tại ngân hàng → quay về → kết quả.",
+    "states": [
+      {
+        "id": "F02-S01",
+        "label": "Chưa nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:265172"
+          }
+        ]
+      },
+      {
+        "id": "F02-S02",
+        "label": "Đã nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:265174"
+          }
+        ]
+      },
+      {
+        "id": "F02-S03",
+        "label": "Smart OTP trước bước ngân hàng",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40033162:156912"
+          }
+        ]
+      },
+      {
+        "id": "F02-S04",
+        "label": "Chờ xác thực ngân hàng, có countdown và nút mở app",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030320:88908"
+          }
+        ]
+      },
+      {
+        "id": "F02-S05",
+        "label": "Thành công sau khi quay về",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:398181"
+          }
+        ]
+      },
+      {
+        "id": "F02-S06",
+        "label": "Đang xử lý sau khi quay về",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:399317"
+          }
+        ]
+      },
+      {
+        "id": "F02-S07",
+        "label": "Thất bại sau khi quay về",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:398746"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "title": "Nạp tiền bằng mã xác thực từ ngân hàng",
+    "source": "nap-rut",
+    "steps": "Nhập tiền → lấy mã ở ứng dụng ngân hàng → deeplink/auto-fill hoặc nhập 8 số → kiểm tra mã → kết quả.",
+    "states": [
+      {
+        "id": "F03-S01",
+        "label": "Chưa nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:265887"
+          }
+        ]
+      },
+      {
+        "id": "F03-S02",
+        "label": "Đã nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:265889"
+          }
+        ]
+      },
+      {
+        "id": "F03-S03",
+        "label": "Màn hướng dẫn lấy mã từ ngân hàng",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40038858:62874"
+          }
+        ]
+      },
+      {
+        "id": "F03-S04",
+        "label": "Bottom sheet đếm ngược trước khi mở app ngân hàng",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184816"
+          }
+        ]
+      },
+      {
+        "id": "F03-S05",
+        "label": "Auto-fill mã và hiện CTA tiếp tục theo annotation",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184799"
+          }
+        ]
+      },
+      {
+        "id": "F03-S06",
+        "label": "Nhập mã thủ công chưa đủ 8 chữ số",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40039345:195875"
+          }
+        ]
+      },
+      {
+        "id": "F03-S07",
+        "label": "Nhập đủ 8 chữ số",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40039345:196346"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40026645:184823"
+          }
+        ]
+      },
+      {
+        "id": "F03-S08",
+        "label": "Biến thể cho phép dán mã tùy ngân hàng",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40039592:125846"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40039592:126261"
+          }
+        ]
+      },
+      {
+        "id": "F03-S09",
+        "label": "Mã sai và clear textfield",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40039345:199916"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40026645:184867"
+          }
+        ]
+      },
+      {
+        "id": "F03-S10",
+        "label": "Mã sai khi vẫn thấy dãy số trong fixture",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40039345:199463"
+          }
+        ]
+      },
+      {
+        "id": "F03-S11",
+        "label": "Thiết bị nhỏ cần giữ trường nhập khỏi bị bàn phím che",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184863"
+          }
+        ]
+      },
+      {
+        "id": "F03-S12",
+        "label": "Hướng dẫn mở bằng webview",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184801"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "title": "Nạp tiền theo nhánh Auto topup",
+    "source": "nap-rut",
+    "steps": "Nhập tiền → kiểm tra tiền theo điểm quyết định trên canvas → xác thực → kết quả. Không có đủ bằng chứng về flow cài lịch/quy tắc auto topup.",
+    "states": [
+      {
+        "id": "F04-S01",
+        "label": "Chưa nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:267149"
+          }
+        ]
+      },
+      {
+        "id": "F04-S02",
+        "label": "Đã nhập tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030242:267152"
+          }
+        ]
+      },
+      {
+        "id": "F04-S03",
+        "label": "Điểm quyết định kiểm tra còn tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:185073"
+          }
+        ]
+      },
+      {
+        "id": "F04-S04",
+        "label": "Smart OTP",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40033162:157191"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "title": "Rút tiền từ ví",
+    "source": "nap-rut",
+    "steps": "Chọn tab Rút tiền → nhập tiền → chọn tài khoản nhận liên kết → xác nhận → Smart OTP → kết quả.",
+    "states": [
+      {
+        "id": "F05-S01",
+        "label": "Chưa nhập tiền rút",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030127:168127"
+          }
+        ]
+      },
+      {
+        "id": "F05-S02",
+        "label": "Đã nhập tiền rút",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40030127:168137"
+          }
+        ]
+      },
+      {
+        "id": "F05-S03",
+        "label": "Biến thể chỉ có nguồn ngân hàng",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40049829:230049"
+          }
+        ]
+      },
+      {
+        "id": "F05-S04",
+        "label": "Chọn tài khoản rút về trong bottom sheet",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40049055:416431"
+          }
+        ]
+      },
+      {
+        "id": "F05-S05",
+        "label": "Xem xác nhận rút tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40035441:57008"
+          }
+        ]
+      },
+      {
+        "id": "F05-S06",
+        "label": "Biến thể xác nhận cùng nội dung",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40035441:62296"
+          }
+        ]
+      },
+      {
+        "id": "F05-S07",
+        "label": "Smart OTP xác thực rút tiền",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40033162:157330"
+          }
+        ]
+      },
+      {
+        "id": "F05-S08",
+        "label": "Rút dưới hạn mức tối thiểu",
+        "evidence": []
+      },
+      {
+        "id": "F05-S09",
+        "label": "Rút vượt hạn mức mỗi giao dịch",
+        "evidence": []
+      },
+      {
+        "id": "F05-S10",
+        "label": "Rút vượt hạn mức mỗi ngày",
+        "evidence": []
+      },
+      {
+        "id": "F05-S11",
+        "label": "Rút vượt hạn mức mỗi tháng",
+        "evidence": []
+      },
+      {
+        "id": "F05-S12",
+        "label": "Rút: số tiền lớn hơn số dư ví",
+        "evidence": []
+      },
+      {
+        "id": "F05-S13",
+        "label": "Rút: chưa có tài khoản ngân hàng liên kết",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "title": "Chuyển tiền trong ví VinPay / P2P",
+    "source": "chuyen-tien",
+    "steps": "Chọn người nhận gần đây/danh bạ hoặc tìm theo tên/số → nhập tiền → kiểm tra tiền/nguồn → xác thực → kết quả.",
+    "states": [
+      {
+        "id": "F06-S01",
+        "label": "Mở tìm người nhận với bàn phím",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47107"
+          },
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47101"
+          }
+        ]
+      },
+      {
+        "id": "F06-S02",
+        "label": "Tìm theo tên có kết quả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47204"
+          }
+        ]
+      },
+      {
+        "id": "F06-S03",
+        "label": "Tìm theo số có kết quả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47219"
+          }
+        ]
+      },
+      {
+        "id": "F06-S04",
+        "label": "Không tìm thấy người nhận",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47220"
+          }
+        ]
+      },
+      {
+        "id": "F06-S05",
+        "label": "Tìm kiếm đang chờ dữ liệu",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47218"
+          }
+        ]
+      },
+      {
+        "id": "F06-S06",
+        "label": "Dán thay toàn bộ từ khóa đang có",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47223"
+          }
+        ]
+      },
+      {
+        "id": "F06-S07",
+        "label": "Mặc định tối đa 4 người nhận gần đây",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47586"
+          }
+        ]
+      },
+      {
+        "id": "F06-S08",
+        "label": "Mở rộng người nhận gần đây tối đa 10",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47669"
+          },
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47585"
+          }
+        ]
+      },
+      {
+        "id": "F06-S09",
+        "label": "Không có người nhận gần đây",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47668"
+          },
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47587"
+          }
+        ]
+      },
+      {
+        "id": "F06-S10",
+        "label": "Chưa nhập số tiền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40030242:247421"
+          }
+        ]
+      },
+      {
+        "id": "F06-S11",
+        "label": "Đã nhập số tiền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40030242:247420"
+          }
+        ]
+      },
+      {
+        "id": "F06-S12",
+        "label": "Số dư không đủ, có lối sang nạp tiền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:255712"
+          }
+        ]
+      },
+      {
+        "id": "F06-S13",
+        "label": "Ví người nhận không đủ điều kiện",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:253570"
+          }
+        ]
+      },
+      {
+        "id": "F06-S14",
+        "label": "Tiền dưới tối thiểu",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40030242:246273"
+          }
+        ]
+      },
+      {
+        "id": "F06-S15",
+        "label": "Tiền vượt tối đa giao dịch",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40030242:246274"
+          }
+        ]
+      },
+      {
+        "id": "F06-S16",
+        "label": "Vượt hạn mức ngày",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:253572"
+          }
+        ]
+      },
+      {
+        "id": "F06-S17",
+        "label": "Vượt hạn mức tháng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:253573"
+          }
+        ]
+      },
+      {
+        "id": "F06-S18",
+        "label": "Cuộn danh sách: ô tìm kiếm dính dưới header",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47108"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "title": "Chuyển tiền tới ngân hàng",
+    "source": "chuyen-tien",
+    "steps": "Chọn/tìm ngân hàng → nhập tài khoản → kiểm tra tên người nhận → nhập tiền → xác thực → kết quả.",
+    "states": [
+      {
+        "id": "F07-S01",
+        "label": "Danh sách ngân hàng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:172403"
+          }
+        ]
+      },
+      {
+        "id": "F07-S02",
+        "label": "Tìm ngân hàng có kết quả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:212742"
+          }
+        ]
+      },
+      {
+        "id": "F07-S03",
+        "label": "Tìm ngân hàng không có kết quả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:213072"
+          }
+        ]
+      },
+      {
+        "id": "F07-S04",
+        "label": "Tìm ngân hàng đang chờ kết quả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:212399"
+          }
+        ]
+      },
+      {
+        "id": "F07-S05",
+        "label": "Chưa nhập số tài khoản",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:172580"
+          }
+        ]
+      },
+      {
+        "id": "F07-S06",
+        "label": "Tài khoản hợp lệ, có tên người nhận",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:195117"
+          }
+        ]
+      },
+      {
+        "id": "F07-S07",
+        "label": "Biến thể lưu thông tin người nhận",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:214093"
+          }
+        ]
+      },
+      {
+        "id": "F07-S08",
+        "label": "Số tài khoản không tồn tại",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:195267"
+          }
+        ]
+      },
+      {
+        "id": "F07-S09",
+        "label": "Đã nhập số tiền chuyển đến ngân hàng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40030173:239903"
+          }
+        ]
+      },
+      {
+        "id": "F07-S10",
+        "label": "Hạn mức ngày/tháng là nhánh lỗi riêng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:248447"
+          }
+        ]
+      },
+      {
+        "id": "F07-S11",
+        "label": "Tiền dưới tối thiểu là nhánh lỗi riêng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:248431"
+          }
+        ]
+      },
+      {
+        "id": "F07-S12",
+        "label": "Tiền vượt tối đa là nhánh lỗi riêng",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:248439"
+          }
+        ]
+      },
+      {
+        "id": "F07-S13",
+        "label": "Vượt hạn mức tháng (ngân hàng)",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:248375"
+          }
+        ]
+      },
+      {
+        "id": "F07-S14",
+        "label": "Lỗi khác: tài khoản nhận chưa đủ điều kiện",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027734:248372"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "title": "Đồng bộ danh bạ và cấp quyền",
+    "source": "chuyen-tien",
+    "steps": "Yêu cầu đồng bộ → hộp thoại hệ điều hành → cấp toàn bộ/cấp giới hạn/từ chối → tải danh bạ hoặc mở cài đặt để cấp lại.",
+    "states": [
+      {
+        "id": "F08-S01",
+        "label": "Chưa có quyền: hộp thoại đề nghị đồng bộ trên màn người nhận",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40028800:78595"
+          },
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47360"
+          }
+        ]
+      },
+      {
+        "id": "F08-S02",
+        "label": "Android: yêu cầu quyền hệ thống",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47349"
+          }
+        ]
+      },
+      {
+        "id": "F08-S03",
+        "label": "Android: quay về với danh bạ",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47358"
+          }
+        ]
+      },
+      {
+        "id": "F08-S04",
+        "label": "iOS: hộp thoại xin quyền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47365"
+          }
+        ]
+      },
+      {
+        "id": "F08-S05",
+        "label": "iOS: cho phép tất cả",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40028800:81927"
+          },
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47364"
+          }
+        ]
+      },
+      {
+        "id": "F08-S06",
+        "label": "iOS: đang đồng bộ, spinner",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47446"
+          }
+        ]
+      },
+      {
+        "id": "F08-S07",
+        "label": "iOS: chỉ chọn một số liên hệ",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47466"
+          }
+        ]
+      },
+      {
+        "id": "F08-S08",
+        "label": "iOS: danh bạ theo quyền giới hạn",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47477"
+          }
+        ]
+      },
+      {
+        "id": "F08-S09",
+        "label": "iOS: từ chối quyền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47479"
+          }
+        ]
+      },
+      {
+        "id": "F08-S10",
+        "label": "Hộp thoại giải thích và yêu cầu cấp lại quyền",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47480"
+          }
+        ]
+      },
+      {
+        "id": "F08-S11",
+        "label": "Lần mở thứ hai tự focus bàn phím theo annotation",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47572"
+          }
+        ]
+      },
+      {
+        "id": "F08-S12",
+        "label": "Hộp thoại chưa thể đồng bộ danh bạ (Để sau / Thử lại)",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47443"
+          }
+        ]
+      },
+      {
+        "id": "F08-S13",
+        "label": "Danh bạ lỗi đồng bộ, có nút Thử lại",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47376"
+          }
+        ]
+      },
+      {
+        "id": "F08-S14",
+        "label": "Danh bạ chưa có người nhận nào",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47375"
+          }
+        ]
+      },
+      {
+        "id": "F08-S15",
+        "label": "Cài đặt iOS › V-Smart Pay (Danh bạ: Không có)",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47487"
+          }
+        ]
+      },
+      {
+        "id": "F08-S16",
+        "label": "Cài đặt iOS › Danh bạ: chọn lại quyền rồi quay về app",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47483"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "title": "Mời bạn bè từ danh bạ",
+    "source": "chuyen-tien",
+    "steps": "Chọn người chưa dùng ví → mời → share sheet hệ điều hành.",
+    "states": [
+      {
+        "id": "F09-S01",
+        "label": "Danh bạ có đối tượng có thể mời",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47582"
+          }
+        ]
+      },
+      {
+        "id": "F09-S02",
+        "label": "Share sheet mời bạn bè",
+        "evidence": [
+          {
+            "source": "chuyen-tien",
+            "node": "40027148:47578"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "title": "Quét QR hoặc tải ảnh QR",
+    "source": "scan-qr",
+    "steps": "Mở scanner → cấp quyền camera hoặc chọn ảnh → đọc/kiểm tra QR → phân loại mã và chuyển sang flow phù hợp.",
+    "states": [
+      {
+        "id": "F10-S01",
+        "label": "Scanner camera chờ quét, có tải ảnh lên",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40038403:314070"
+          }
+        ]
+      },
+      {
+        "id": "F10-S02",
+        "label": "Giới thiệu thanh toán tại cửa hàng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028823:270379"
+          }
+        ]
+      },
+      {
+        "id": "F10-S03",
+        "label": "Chưa có quyền camera, hướng dẫn mở cài đặt",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219889"
+          }
+        ]
+      },
+      {
+        "id": "F10-S04",
+        "label": "QR không hợp lệ",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219887"
+          }
+        ]
+      },
+      {
+        "id": "F10-S05",
+        "label": "Dịch vụ quét tạm gián đoạn",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219888"
+          }
+        ]
+      },
+      {
+        "id": "F10-S06",
+        "label": "Mất kết nối mạng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140708"
+          }
+        ]
+      },
+      {
+        "id": "F10-S07",
+        "label": "Ảnh không có mã QR",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140743"
+          }
+        ]
+      },
+      {
+        "id": "F10-S08",
+        "label": "Người nhận chưa thể nhận tiền",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140778"
+          }
+        ]
+      },
+      {
+        "id": "F10-S09",
+        "label": "QR mờ hoặc nghiêng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140825"
+          }
+        ]
+      },
+      {
+        "id": "F10-S10",
+        "label": "Nhiều QR trong khung hình",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140860"
+          }
+        ]
+      },
+      {
+        "id": "F10-S11",
+        "label": "Loại mã chưa được hỗ trợ",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40035377:140926"
+          }
+        ]
+      },
+      {
+        "id": "F10-S12",
+        "label": "VietQR global: sheet Quốc gia hỗ trợ",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026276:80339"
+          }
+        ]
+      },
+      {
+        "id": "F10-S13",
+        "label": "VNPAY: Chưa hỗ trợ thanh toán bằng nguồn tiền hiện có",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018993:26565"
+          }
+        ]
+      },
+      {
+        "id": "F10-S14",
+        "label": "Sheet Mã QR được hỗ trợ (chạm chip thông tin)",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "40019676:43363"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "title": "Chuyển tiền bằng QR có sẵn số tiền",
+    "source": "scan-qr",
+    "steps": "Đọc QR → nhận sẵn người nhận/số tiền/nội dung → kiểm tra nguồn và phí → xác thực → kết quả.",
+    "states": [
+      {
+        "id": "F11-S01",
+        "label": "Người nhận là ví",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:284965"
+          }
+        ]
+      },
+      {
+        "id": "F11-S02",
+        "label": "Người nhận là ngân hàng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:292725"
+          }
+        ]
+      },
+      {
+        "id": "F11-S03",
+        "label": "Nguồn thanh toán đã chuyển sang ngân hàng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:292961"
+          }
+        ]
+      },
+      {
+        "id": "F11-S04",
+        "label": "Không đủ số dư, thông báo lỗi và disable CTA",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:293329"
+          },
+          {
+            "source": "scan-qr",
+            "node": "40028124:19190"
+          }
+        ]
+      },
+      {
+        "id": "F11-S05",
+        "label": "Có phí giao dịch",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032883:146827"
+          }
+        ]
+      },
+      {
+        "id": "F11-S06",
+        "label": "Tiền dưới tối thiểu",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030411:297948"
+          }
+        ]
+      },
+      {
+        "id": "F11-S07",
+        "label": "Tiền vượt tối đa",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030411:298221"
+          }
+        ]
+      },
+      {
+        "id": "F11-S08",
+        "label": "Ví nhận không đáp ứng điều kiện",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028124:19130"
+          }
+        ]
+      },
+      {
+        "id": "F11-S09",
+        "label": "Vượt hạn mức ngày",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219682"
+          }
+        ]
+      },
+      {
+        "id": "F11-S10",
+        "label": "Vượt hạn mức tháng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219683"
+          }
+        ]
+      },
+      {
+        "id": "F11-S11",
+        "label": "Tooltip lần đầu dòng Tổng (hiện 4s tự tắt)",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F12",
+    "title": "Chuyển tiền bằng QR chưa có số tiền",
+    "source": "scan-qr",
+    "steps": "Đọc QR → focus trường tiền, mở bàn phím → nhập tiền → tính phí → chọn nguồn → xác thực → kết quả.",
+    "states": [
+      {
+        "id": "F12-S01",
+        "label": "Chưa nhập tiền, bàn phím mở",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:285442"
+          },
+          {
+            "source": "scan-qr",
+            "node": "40026645:219786"
+          }
+        ]
+      },
+      {
+        "id": "F12-S02",
+        "label": "Đang kiểm tra phí, skeleton",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032883:144846"
+          },
+          {
+            "source": "scan-qr",
+            "node": "40032883:146391"
+          }
+        ]
+      },
+      {
+        "id": "F12-S03",
+        "label": "Đã nhập tiền, miễn phí",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032883:146490"
+          }
+        ]
+      },
+      {
+        "id": "F12-S04",
+        "label": "Đã nhập tiền, có phí",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:285706"
+          }
+        ]
+      },
+      {
+        "id": "F12-S05",
+        "label": "Tiền dưới tối thiểu",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:288032"
+          }
+        ]
+      },
+      {
+        "id": "F12-S06",
+        "label": "Tiền vượt tối đa",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:287358"
+          }
+        ]
+      },
+      {
+        "id": "F12-S07",
+        "label": "Ví người nhận không đủ điều kiện",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:220030"
+          }
+        ]
+      },
+      {
+        "id": "F12-S08",
+        "label": "Vượt hạn mức ngày",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:220032"
+          }
+        ]
+      },
+      {
+        "id": "F12-S09",
+        "label": "Vượt hạn mức tháng",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:220033"
+          }
+        ]
+      },
+      {
+        "id": "F12-S10",
+        "label": "Không đủ số dư: lỗi inline + Nạp thêm, CTA disabled (cùng UI QR có số tiền)",
+        "evidence": []
+      },
+      {
+        "id": "F12-S11",
+        "label": "Vượt số dư ví, còn ngân hàng → tự chọn ngân hàng (PRD nguồn tiền)",
+        "evidence": []
+      },
+      {
+        "id": "F12-S12",
+        "label": "Tooltip lần đầu chỉ vào dòng Tổng thanh toán",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "title": "Tạo, lưu và chia sẻ mã nhận tiền",
+    "source": "handoff-qr",
+    "steps": "Mở mã nhận tiền → tùy chọn số tiền/ghi chú → cập nhật QR → lưu ảnh hoặc chia sẻ.",
+    "states": [
+      {
+        "id": "F13-S01",
+        "label": "QR nhận tiền chưa gắn số tiền",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14267"
+          }
+        ]
+      },
+      {
+        "id": "F13-S02",
+        "label": "QR nhận tiền có số tiền và ghi chú",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14269"
+          }
+        ]
+      },
+      {
+        "id": "F13-S03",
+        "label": "Biến thể số điện thoại được che",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14277"
+          }
+        ]
+      },
+      {
+        "id": "F13-S04",
+        "label": "Thêm số tiền: chưa nhập",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:10933"
+          }
+        ]
+      },
+      {
+        "id": "F13-S05",
+        "label": "Thêm số tiền: dưới tối thiểu hiển thị",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:12090"
+          }
+        ]
+      },
+      {
+        "id": "F13-S06",
+        "label": "Thêm số tiền: fixture mang thông báo tối đa",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:13724"
+          }
+        ]
+      },
+      {
+        "id": "F13-S07",
+        "label": "Thêm số tiền: giá trị đã nhập và nút lưu",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:13923"
+          }
+        ]
+      },
+      {
+        "id": "F13-S08",
+        "label": "Ghi chú đang nhập",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:14716"
+          }
+        ]
+      },
+      {
+        "id": "F13-S09",
+        "label": "Ghi chú đã nhập",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4010:23246"
+          }
+        ]
+      },
+      {
+        "id": "F13-S10",
+        "label": "Lưu ảnh thành công",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "I4002:14273;5122:14353"
+          }
+        ]
+      },
+      {
+        "id": "F13-S11",
+        "label": "Lưu ảnh thất bại",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "I4002:14275;5122:14095"
+          }
+        ]
+      },
+      {
+        "id": "F13-S12",
+        "label": "Ảnh xuất có số điện thoại che",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14475"
+          }
+        ]
+      },
+      {
+        "id": "F13-S13",
+        "label": "Share sheet hệ điều hành",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14481"
+          }
+        ]
+      },
+      {
+        "id": "F13-S14",
+        "label": "Chưa có tài khoản nhận (VA): không hiển thị QR (PRD 9)",
+        "evidence": []
+      },
+      {
+        "id": "F13-S15",
+        "label": "Lưu ảnh: thiết bị không đủ dung lượng (PRD 9)",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "title": "Hiển thị mã thanh toán QR / barcode",
+    "source": "handoff-qr",
+    "steps": "Mở mã thanh toán → xác thực theo flow → chọn nguồn → tạo/làm mới mã → xem QR hoặc barcode.",
+    "states": [
+      {
+        "id": "F14-S01",
+        "label": "Đang tạo mã / biến thể trước khi mã sẵn sàng",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14258"
+          }
+        ]
+      },
+      {
+        "id": "F14-S02",
+        "label": "Mã tạo lỗi, có nút tạo lại",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14260"
+          }
+        ]
+      },
+      {
+        "id": "F14-S03",
+        "label": "Mã sẵn sàng, đếm ngược làm mới 59 giây",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14261"
+          }
+        ]
+      },
+      {
+        "id": "F14-S04",
+        "label": "Biometric trên flow hiển thị mã",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14262"
+          }
+        ]
+      },
+      {
+        "id": "F14-S05",
+        "label": "Biến thể biometric thứ hai",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14263"
+          }
+        ]
+      },
+      {
+        "id": "F14-S06",
+        "label": "Xem mã QR",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4007:55141"
+          }
+        ]
+      },
+      {
+        "id": "F14-S07",
+        "label": "Xem barcode",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4007:55142"
+          }
+        ]
+      },
+      {
+        "id": "F14-S08",
+        "label": "Cảnh báo khi chụp màn hình mã thanh toán",
+        "evidence": [
+          {
+            "source": "handoff-qr",
+            "node": "4002:14257"
+          },
+          {
+            "source": "handoff-qr",
+            "node": "4002:14265"
+          }
+        ]
+      },
+      {
+        "id": "F14-S09",
+        "label": "Merchant báo mã hết hiệu lực: Thử lại tạo mã mới (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S10",
+        "label": "Merchant báo mã không hợp lệ: Thử lại (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S11",
+        "label": "Điểm thanh toán không hợp lệ (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S12",
+        "label": "Số dư ví không đủ: Nạp thêm / Thoát (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S13",
+        "label": "Thanh toán thất bại: vượt hạn mức ngày (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S14",
+        "label": "Thanh toán thất bại: vượt hạn mức tháng (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S15",
+        "label": "Thanh toán thất bại: vượt tối đa mỗi giao dịch (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S16",
+        "label": "Thanh toán thất bại: ví chưa đủ điều kiện (PRD 10)",
+        "evidence": []
+      },
+      {
+        "id": "F14-S17",
+        "label": "Thanh toán thất bại: lỗi hệ thống (PRD 10)",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "title": "Thanh toán VNPAY QR Type 1",
+    "source": "handoff-vnpay-qr",
+    "steps": "Quét → kiểm tra loại mã/đã thanh toán → nhập tiền nếu cần hoặc nhận số tiền → xác nhận → kiểm tra số dư → Smart OTP → kết quả.",
+    "states": [
+      {
+        "id": "F15-S01",
+        "label": "Scanner của nhánh Type 1",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018595:38161"
+          }
+        ]
+      },
+      {
+        "id": "F15-S02",
+        "label": "Xác nhận khoản thanh toán nhập số tiền",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:44986"
+          }
+        ]
+      },
+      {
+        "id": "F15-S03",
+        "label": "Không đủ số dư: lỗi inline + Nạp thêm, CTA disabled (dùng chung UI P2P)",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:47780"
+          }
+        ]
+      },
+      {
+        "id": "F15-S04",
+        "label": "Nạp thêm trong nhánh thanh toán",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:47813"
+          }
+        ]
+      },
+      {
+        "id": "F15-S05",
+        "label": "QR có sẵn số tiền, hiển thị xác nhận",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018649:25623"
+          }
+        ]
+      },
+      {
+        "id": "F15-S06",
+        "label": "Mã QR đã được thanh toán: dialog phủ màn thanh toán, Đã hiểu → quay lại scanner",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032956:295558"
+          },
+          {
+            "source": "scan-qr",
+            "node": "40032956:295559"
+          }
+        ]
+      },
+      {
+        "id": "F15-S07",
+        "label": "Vượt hạn mức ngày: dialog P2P",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032956:299847"
+          }
+        ]
+      },
+      {
+        "id": "F15-S08",
+        "label": "Vượt hạn mức tháng: dialog P2P",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032956:299848"
+          }
+        ]
+      },
+      {
+        "id": "F15-S09",
+        "label": "Ví nhận không đủ điều kiện: dialog P2P",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F16",
+    "title": "Thanh toán VNPAY QR Type 4",
+    "source": "handoff-vnpay-qr",
+    "steps": "Quét → kiểm tra mã, số tiền và hạn thanh toán → xác nhận → xác thực → kết quả.",
+    "states": [
+      {
+        "id": "F16-S01",
+        "label": "Scanner của nhánh Type 4",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:53475"
+          }
+        ]
+      },
+      {
+        "id": "F16-S02",
+        "label": "Xác nhận có thời hạn thanh toán",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:53497"
+          }
+        ]
+      },
+      {
+        "id": "F16-S03",
+        "label": "Biến thể thông tin thời gian hết hạn và mô tả",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018649:29118"
+          }
+        ]
+      },
+      {
+        "id": "F16-S04",
+        "label": "Mã QR hết hạn",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018636:45310"
+          }
+        ]
+      },
+      {
+        "id": "F16-S05",
+        "label": "Không đủ số dư: lỗi inline + Nạp thêm, CTA disabled (dùng chung UI P2P)",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:53515"
+          }
+        ]
+      },
+      {
+        "id": "F16-S06",
+        "label": "Nạp thêm",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:53516"
+          }
+        ]
+      },
+      {
+        "id": "F16-S07",
+        "label": "QR luôn có số tiền: màn thanh toán số tiền cố định (alias F16-S02; Type 4 không có nhập tiền)",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018601:53498"
+          }
+        ]
+      },
+      {
+        "id": "F16-S08",
+        "label": "Vượt hạn mức ngày: dialog P2P",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032956:301458"
+          }
+        ]
+      },
+      {
+        "id": "F16-S09",
+        "label": "Vượt hạn mức tháng: dialog P2P",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40032956:301459"
+          }
+        ]
+      },
+      {
+        "id": "F16-S10",
+        "label": "Ví nhận không đủ điều kiện: dialog P2P",
+        "evidence": []
+      },
+      {
+        "id": "F16-S11",
+        "label": "VNPAY Type 4: QR có số tiền dưới hạn mức tối thiểu",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018649:31098"
+          }
+        ]
+      },
+      {
+        "id": "F16-S12",
+        "label": "VNPAY Type 4: QR có số tiền vượt hạn mức tối đa",
+        "evidence": [
+          {
+            "source": "handoff-vnpay-qr",
+            "node": "40018649:31165"
+          }
+        ]
+      },
+      {
+        "id": "F16-S13",
+        "label": "VNPAY Type 4: vượt số dư ví → tự chọn ngân hàng (PRD nguồn tiền)",
+        "evidence": []
+      },
+      {
+        "id": "F16-S14",
+        "label": "Tooltip lần đầu dòng Tổng (hiện 4s tự tắt)",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F17",
+    "title": "Thanh toán VietQR Pay và biến thể tiền tệ",
+    "source": "scan-qr",
+    "steps": "Quét/nhận thông tin merchant → nhập hoặc nhận số tiền → tính phí/thu hộ → xem chi tiết phí → xác nhận.",
+    "states": [
+      {
+        "id": "F17-S01",
+        "label": "Chưa nhập số tiền",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40050945:109313"
+          }
+        ]
+      },
+      {
+        "id": "F17-S02",
+        "label": "Đã nhập số tiền, miễn phí",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40050945:111847"
+          }
+        ]
+      },
+      {
+        "id": "F17-S03",
+        "label": "Có phí giao dịch",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40050945:112186"
+          }
+        ]
+      },
+      {
+        "id": "F17-S04",
+        "label": "Bottom sheet chi tiết phí",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40050945:146877"
+          }
+        ]
+      },
+      {
+        "id": "F17-S05",
+        "label": "QR có sẵn số tiền, mô tả và thời hạn",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40050945:146908"
+          }
+        ]
+      },
+      {
+        "id": "F17-S06",
+        "label": "VietQR global: chọn LAK/VND, đang ở LAK (Figma 138476, bản mới)",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40052173:138476"
+          }
+        ]
+      },
+      {
+        "id": "F17-S07",
+        "label": "VietQR global: đổi sang VND (cùng màn 138476)",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40052173:138476"
+          }
+        ]
+      },
+      {
+        "id": "F17-S08",
+        "label": "Vượt hạn mức ngày: dialog P2P",
+        "evidence": []
+      },
+      {
+        "id": "F17-S09",
+        "label": "Vượt hạn mức tháng: dialog P2P",
+        "evidence": []
+      },
+      {
+        "id": "F17-S10",
+        "label": "Ví nhận không đủ điều kiện: dialog P2P",
+        "evidence": []
+      },
+      {
+        "id": "F17-S11",
+        "label": "VietQR global · QR có số tiền LAK, có phí (≈ VND, không bàn phím)",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:52206"
+          }
+        ]
+      },
+      {
+        "id": "F17-S12",
+        "label": "VietQR global · QR có số tiền LAK, miễn phí",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025687:77438"
+          }
+        ]
+      },
+      {
+        "id": "F17-S13",
+        "label": "VietQR global · nhập LAK dưới hạn mức tối thiểu",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026078:36080"
+          }
+        ]
+      },
+      {
+        "id": "F17-S14",
+        "label": "VietQR global · nhập LAK vượt hạn mức tối đa",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026086:68248"
+          }
+        ]
+      },
+      {
+        "id": "F17-S15",
+        "label": "VietQR global · QR có số tiền LAK dưới hạn mức tối thiểu",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026086:69418"
+          }
+        ]
+      },
+      {
+        "id": "F17-S16",
+        "label": "VietQR global · QR có số tiền LAK vượt hạn mức tối đa",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026086:69724"
+          }
+        ]
+      },
+      {
+        "id": "F17-S17",
+        "label": "VietQR global · QR có số tiền LAK, không đủ số dư + Nạp thêm",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026668:38890"
+          }
+        ]
+      },
+      {
+        "id": "F17-S18",
+        "label": "VietQR global · nhập LAK, không đủ số dư + Nạp thêm",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026668:39097"
+          }
+        ]
+      },
+      {
+        "id": "F17-S19",
+        "label": "VietQR Pay: dưới hạn mức tối thiểu (VND)",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026078:33803"
+          }
+        ]
+      },
+      {
+        "id": "F17-S20",
+        "label": "VietQR Pay: vượt hạn mức tối đa (VND)",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40026086:68247"
+          }
+        ]
+      },
+      {
+        "id": "F17-S21",
+        "label": "Tooltip lần đầu dòng Tổng (hiện 4s tự tắt)",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "title": "Sửa nội dung chuyển tiền / ghi chú",
+    "source": "scan-qr",
+    "steps": "Mở nội dung → nhập/sửa → kiểm tra bắt buộc và giới hạn → lưu → thu gọn nội dung trên màn chuyển.",
+    "states": [
+      {
+        "id": "F18-S01",
+        "label": "Nội dung trống",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40033469:87356"
+          }
+        ]
+      },
+      {
+        "id": "F18-S02",
+        "label": "Nội dung trống bị báo lỗi bắt buộc",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030173:238070"
+          }
+        ]
+      },
+      {
+        "id": "F18-S03",
+        "label": "Đang sửa nội dung đã có",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030173:238077"
+          }
+        ]
+      },
+      {
+        "id": "F18-S04",
+        "label": "Nội dung dài trong trường nhập",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030173:238084"
+          }
+        ]
+      },
+      {
+        "id": "F18-S05",
+        "label": "Nội dung dài sau outfocus, có rút gọn",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:289360"
+          }
+        ]
+      },
+      {
+        "id": "F18-S06",
+        "label": "QR chưa có nội dung: dùng nội dung mặc định",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219995"
+          }
+        ]
+      },
+      {
+        "id": "F18-S07",
+        "label": "Đạt giới hạn ký tự thì ngừng nhập, không báo inline",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219962"
+          }
+        ]
+      },
+      {
+        "id": "F18-S08",
+        "label": "Chuyển đến ngân hàng: backend loại dấu",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030173:238018"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F19",
+    "title": "Chọn nguồn thanh toán và xử lý thiếu số dư",
+    "source": "scan-qr",
+    "steps": "Mở nguồn → liệt kê nguồn hợp lệ → chọn nguồn → kiểm tra số dư → thêm liên kết/nạp thêm nếu cần → quay về giao dịch.",
+    "states": [
+      {
+        "id": "F19-S01",
+        "label": "Sheet nguồn gồm ngân hàng và ví thiếu số dư",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028124:19345"
+          }
+        ]
+      },
+      {
+        "id": "F19-S02",
+        "label": "Sheet mở rộng có Earn / Pay Later và trạng thái thiếu số dư",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028124:19348"
+          }
+        ]
+      },
+      {
+        "id": "F19-S03",
+        "label": "Nguồn ngân hàng đang được chọn",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:292961"
+          }
+        ]
+      },
+      {
+        "id": "F19-S04",
+        "label": "Không đủ tiền, cảnh báo và CTA disabled",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40030343:293329"
+          },
+          {
+            "source": "scan-qr",
+            "node": "40028124:19190"
+          }
+        ]
+      },
+      {
+        "id": "F19-S05",
+        "label": "Tự chọn ngân hàng giao dịch gần nhất theo annotation",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028124:19221"
+          }
+        ]
+      },
+      {
+        "id": "F19-S06",
+        "label": "Lối sang flow nạp tiền dùng chung",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40028124:19342"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F20",
+    "title": "Hiển thị kết quả giao dịch",
+    "source": "nap-rut",
+    "steps": "Nhận kết quả xử lý → hiển thị success/pending/failure → đóng, làm tiếp, thử lại hoặc yêu cầu hỗ trợ tùy dịch vụ.",
+    "states": [
+      {
+        "id": "F20-S01",
+        "label": "Giao dịch thành công",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:396385"
+          }
+        ]
+      },
+      {
+        "id": "F20-S02",
+        "label": "Giao dịch đang xử lý",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:396399"
+          }
+        ]
+      },
+      {
+        "id": "F20-S03",
+        "label": "Giao dịch thất bại",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:396413"
+          }
+        ]
+      },
+      {
+        "id": "F20-S04",
+        "label": "Kết quả · Nạp tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44518"
+          }
+        ]
+      },
+      {
+        "id": "F20-S05",
+        "label": "Kết quả · Nạp tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44519"
+          }
+        ]
+      },
+      {
+        "id": "F20-S06",
+        "label": "Kết quả · Nạp tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44520"
+          }
+        ]
+      },
+      {
+        "id": "F20-S07",
+        "label": "Kết quả · Chuyển tiền P2P · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44542"
+          }
+        ]
+      },
+      {
+        "id": "F20-S08",
+        "label": "Kết quả · Chuyển tiền P2P · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44543"
+          }
+        ]
+      },
+      {
+        "id": "F20-S09",
+        "label": "Kết quả · Chuyển tiền P2P · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44544"
+          }
+        ]
+      },
+      {
+        "id": "F20-S10",
+        "label": "Kết quả · Chuyển tiền ví & ngân hàng khác · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44550"
+          }
+        ]
+      },
+      {
+        "id": "F20-S11",
+        "label": "Kết quả · Chuyển tiền ví & ngân hàng khác · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44551"
+          }
+        ]
+      },
+      {
+        "id": "F20-S12",
+        "label": "Kết quả · Chuyển tiền ví & ngân hàng khác · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44552"
+          }
+        ]
+      },
+      {
+        "id": "F20-S13",
+        "label": "Kết quả · VinPay Earn · Nạp tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:106017"
+          }
+        ]
+      },
+      {
+        "id": "F20-S14",
+        "label": "Kết quả · VinPay Earn · Nạp tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:226005"
+          }
+        ]
+      },
+      {
+        "id": "F20-S15",
+        "label": "Kết quả · VinPay Earn · Nạp tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:226543"
+          }
+        ]
+      },
+      {
+        "id": "F20-S16",
+        "label": "Kết quả · VinPay Earn · Rút tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:223524"
+          }
+        ]
+      },
+      {
+        "id": "F20-S17",
+        "label": "Kết quả · VinPay Earn · Rút tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:227620"
+          }
+        ]
+      },
+      {
+        "id": "F20-S18",
+        "label": "Kết quả · VinPay Earn · Rút tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:227873"
+          }
+        ]
+      },
+      {
+        "id": "F20-S19",
+        "label": "Kết quả · Cashloan · Thanh toán dư nợ · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:79328"
+          }
+        ]
+      },
+      {
+        "id": "F20-S20",
+        "label": "Kết quả · Cashloan · Thanh toán dư nợ · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:108414"
+          }
+        ]
+      },
+      {
+        "id": "F20-S21",
+        "label": "Kết quả · Cashloan · Thanh toán dư nợ · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:109320"
+          }
+        ]
+      },
+      {
+        "id": "F20-S22",
+        "label": "Kết quả · Paylater · Thanh toán dư nợ · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117929"
+          }
+        ]
+      },
+      {
+        "id": "F20-S23",
+        "label": "Kết quả · Paylater · Thanh toán dư nợ · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117930"
+          }
+        ]
+      },
+      {
+        "id": "F20-S24",
+        "label": "Kết quả · Paylater · Thanh toán dư nợ · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117931"
+          }
+        ]
+      },
+      {
+        "id": "F20-S25",
+        "label": "Kết quả · Quét QR · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028080:125877"
+          }
+        ]
+      },
+      {
+        "id": "F20-S26",
+        "label": "Kết quả · Quét QR · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028080:127474"
+          }
+        ]
+      },
+      {
+        "id": "F20-S27",
+        "label": "Kết quả · Quét QR · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:76041"
+          }
+        ]
+      },
+      {
+        "id": "F20-S28",
+        "label": "Kết quả · QR VNPAY · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028094:166776"
+          }
+        ]
+      },
+      {
+        "id": "F20-S29",
+        "label": "Kết quả · QR VNPAY · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028094:167033"
+          }
+        ]
+      },
+      {
+        "id": "F20-S30",
+        "label": "Kết quả · QR VNPAY · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028094:167572"
+          }
+        ]
+      },
+      {
+        "id": "F20-S31",
+        "label": "Kết quả · VietQR global (quy đổi) · Thành công",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60578"
+          }
+        ]
+      },
+      {
+        "id": "F20-S32",
+        "label": "Kết quả · VietQR global (quy đổi) · Đang xử lý",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60592"
+          }
+        ]
+      },
+      {
+        "id": "F20-S33",
+        "label": "Kết quả · VietQR global (quy đổi) · Thất bại",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60606"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F21",
+    "title": "Xem chi tiết giao dịch",
+    "source": "nap-rut",
+    "steps": "Mở chi tiết từ giao dịch → xem trạng thái, bên gửi/nhận, mã, thời gian, số dư và breakdown → hành động theo dịch vụ.",
+    "states": [
+      {
+        "id": "F21-S01",
+        "label": "Chi tiết · Rút tiền · Thành công",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:401420"
+          }
+        ]
+      },
+      {
+        "id": "F21-S02",
+        "label": "Chi tiết · Rút tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:401429"
+          }
+        ]
+      },
+      {
+        "id": "F21-S03",
+        "label": "Chi tiết · Rút tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40028178:401438"
+          }
+        ]
+      },
+      {
+        "id": "F21-S04",
+        "label": "Không có ưu đãi/phí bổ sung",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "40018763:54458"
+          }
+        ]
+      },
+      {
+        "id": "F21-S05",
+        "label": "Có một ưu đãi và một phí",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "40018763:55336"
+          }
+        ]
+      },
+      {
+        "id": "F21-S06",
+        "label": "Nhiều ưu đãi/phí: thu gọn theo annotation",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "40018763:58269"
+          }
+        ]
+      },
+      {
+        "id": "F21-S07",
+        "label": "Nhiều ưu đãi/phí: mở rộng",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "40018763:55624"
+          },
+          {
+            "source": "handoff-history-flows",
+            "node": "40018763:58277"
+          }
+        ]
+      },
+      {
+        "id": "F21-S08",
+        "label": "Chi tiết · Nạp tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44521"
+          }
+        ]
+      },
+      {
+        "id": "F21-S09",
+        "label": "Chi tiết · Nạp tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44522"
+          }
+        ]
+      },
+      {
+        "id": "F21-S10",
+        "label": "Chi tiết · Nạp tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44523"
+          }
+        ]
+      },
+      {
+        "id": "F21-S11",
+        "label": "Chi tiết · Chuyển tiền P2P · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44545"
+          }
+        ]
+      },
+      {
+        "id": "F21-S12",
+        "label": "Chi tiết · Chuyển tiền P2P · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44546"
+          }
+        ]
+      },
+      {
+        "id": "F21-S13",
+        "label": "Chi tiết · Chuyển tiền P2P · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44547"
+          }
+        ]
+      },
+      {
+        "id": "F21-S14",
+        "label": "Chi tiết · Chuyển tiền ví & ngân hàng khác · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44553"
+          }
+        ]
+      },
+      {
+        "id": "F21-S15",
+        "label": "Chi tiết · Chuyển tiền ví & ngân hàng khác · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44554"
+          }
+        ]
+      },
+      {
+        "id": "F21-S16",
+        "label": "Chi tiết · Chuyển tiền ví & ngân hàng khác · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44555"
+          }
+        ]
+      },
+      {
+        "id": "F21-S17",
+        "label": "Chi tiết · Nhận tiền từ ví VinPay · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44582"
+          }
+        ]
+      },
+      {
+        "id": "F21-S18",
+        "label": "Chi tiết · Nhận tiền từ ví VinPay · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44583"
+          }
+        ]
+      },
+      {
+        "id": "F21-S19",
+        "label": "Chi tiết · Nhận tiền từ ví VinPay · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44584"
+          }
+        ]
+      },
+      {
+        "id": "F21-S20",
+        "label": "Chi tiết · Nhận tiền từ ví & ngân hàng khác · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44590"
+          }
+        ]
+      },
+      {
+        "id": "F21-S21",
+        "label": "Chi tiết · Nhận tiền từ ví & ngân hàng khác · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44591"
+          }
+        ]
+      },
+      {
+        "id": "F21-S22",
+        "label": "Chi tiết · Nhận tiền từ ví & ngân hàng khác · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44592"
+          }
+        ]
+      },
+      {
+        "id": "F21-S23",
+        "label": "Chi tiết · VinPay Earn · Nạp tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:106018"
+          }
+        ]
+      },
+      {
+        "id": "F21-S24",
+        "label": "Chi tiết · VinPay Earn · Nạp tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:226006"
+          }
+        ]
+      },
+      {
+        "id": "F21-S25",
+        "label": "Chi tiết · VinPay Earn · Nạp tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:226544"
+          }
+        ]
+      },
+      {
+        "id": "F21-S26",
+        "label": "Chi tiết · VinPay Earn · Rút tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:223525"
+          }
+        ]
+      },
+      {
+        "id": "F21-S27",
+        "label": "Chi tiết · VinPay Earn · Rút tiền · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:227101"
+          }
+        ]
+      },
+      {
+        "id": "F21-S28",
+        "label": "Chi tiết · VinPay Earn · Rút tiền · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:228494"
+          }
+        ]
+      },
+      {
+        "id": "F21-S29",
+        "label": "Chi tiết · VinPay Earn · Nhận lợi nhuận · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:225763"
+          }
+        ]
+      },
+      {
+        "id": "F21-S30",
+        "label": "Chi tiết · Thanh toán GSM · Xe máy · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:230256"
+          }
+        ]
+      },
+      {
+        "id": "F21-S31",
+        "label": "Chi tiết · Thanh toán GSM · Xe máy · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:230609"
+          }
+        ]
+      },
+      {
+        "id": "F21-S32",
+        "label": "Chi tiết · Thanh toán GSM · Xe máy · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:230880"
+          }
+        ]
+      },
+      {
+        "id": "F21-S33",
+        "label": "Chi tiết · Thanh toán GSM · Đồ ăn · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:231168"
+          }
+        ]
+      },
+      {
+        "id": "F21-S34",
+        "label": "Chi tiết · Thanh toán GSM · Đồ ăn · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:231169"
+          }
+        ]
+      },
+      {
+        "id": "F21-S35",
+        "label": "Chi tiết · Thanh toán GSM · Đồ ăn · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027987:231170"
+          }
+        ]
+      },
+      {
+        "id": "F21-S36",
+        "label": "Chi tiết · Thanh toán GSM · Giao hàng · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:23552"
+          }
+        ]
+      },
+      {
+        "id": "F21-S37",
+        "label": "Chi tiết · Thanh toán GSM · Giao hàng · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:23553"
+          }
+        ]
+      },
+      {
+        "id": "F21-S38",
+        "label": "Chi tiết · Thanh toán GSM · Giao hàng · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:23554"
+          }
+        ]
+      },
+      {
+        "id": "F21-S39",
+        "label": "Chi tiết · Cashloan · Giải ngân · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:80772"
+          }
+        ]
+      },
+      {
+        "id": "F21-S40",
+        "label": "Chi tiết · Cashloan · Giải ngân · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:80774"
+          }
+        ]
+      },
+      {
+        "id": "F21-S41",
+        "label": "Chi tiết · Cashloan · Thanh toán dư nợ · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:107487"
+          }
+        ]
+      },
+      {
+        "id": "F21-S42",
+        "label": "Chi tiết · Cashloan · Thanh toán dư nợ · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:108415"
+          }
+        ]
+      },
+      {
+        "id": "F21-S43",
+        "label": "Chi tiết · Cashloan · Thanh toán dư nợ · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:109321"
+          }
+        ]
+      },
+      {
+        "id": "F21-S44",
+        "label": "Chi tiết · Paylater · Thanh toán dịch vụ · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117148"
+          }
+        ]
+      },
+      {
+        "id": "F21-S45",
+        "label": "Chi tiết · Paylater · Thanh toán dịch vụ · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117149"
+          }
+        ]
+      },
+      {
+        "id": "F21-S46",
+        "label": "Chi tiết · Paylater · Thanh toán dịch vụ · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117150"
+          }
+        ]
+      },
+      {
+        "id": "F21-S47",
+        "label": "Chi tiết · Paylater · Thanh toán dư nợ · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117932"
+          }
+        ]
+      },
+      {
+        "id": "F21-S48",
+        "label": "Chi tiết · Paylater · Thanh toán dư nợ · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117933"
+          }
+        ]
+      },
+      {
+        "id": "F21-S49",
+        "label": "Chi tiết · Paylater · Thanh toán dư nợ · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028034:117934"
+          }
+        ]
+      },
+      {
+        "id": "F21-S50",
+        "label": "Chi tiết · Hoàn tiền · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:44587"
+          }
+        ]
+      },
+      {
+        "id": "F21-S51",
+        "label": "Chi tiết · Quét QR · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028080:125876"
+          }
+        ]
+      },
+      {
+        "id": "F21-S52",
+        "label": "Chi tiết · Quét QR · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028080:127473"
+          }
+        ]
+      },
+      {
+        "id": "F21-S53",
+        "label": "Chi tiết · Quét QR · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027454:76044"
+          }
+        ]
+      },
+      {
+        "id": "F21-S54",
+        "label": "Chi tiết · QR VNPAY · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028052:121641"
+          }
+        ]
+      },
+      {
+        "id": "F21-S55",
+        "label": "Chi tiết · QR VNPAY · Đang xử lý",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028094:167032"
+          }
+        ]
+      },
+      {
+        "id": "F21-S56",
+        "label": "Chi tiết · QR VNPAY · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40028094:167571"
+          }
+        ]
+      },
+      {
+        "id": "F21-S57",
+        "label": "Chi tiết · VietQR global (quy đổi) · Thành công",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60615"
+          }
+        ]
+      },
+      {
+        "id": "F21-S58",
+        "label": "Chi tiết · VietQR global (quy đổi) · Đang xử lý",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60624"
+          }
+        ]
+      },
+      {
+        "id": "F21-S59",
+        "label": "Chi tiết · VietQR global (quy đổi) · Thất bại",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025674:60633"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F22",
+    "title": "Xem danh sách lịch sử giao dịch",
+    "source": "handoff-history-flows",
+    "steps": "Mở lịch sử → tải dữ liệu → hiển thị rỗng hoặc danh sách theo tháng, với tab loại giao dịch.",
+    "states": [
+      {
+        "id": "F22-S01",
+        "label": "Đang tải dữ liệu dạng skeleton",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62070"
+          }
+        ]
+      },
+      {
+        "id": "F22-S02",
+        "label": "Chưa có giao dịch",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62071"
+          }
+        ]
+      },
+      {
+        "id": "F22-S03",
+        "label": "Có giao dịch, nhóm theo tháng và trạng thái",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62072"
+          }
+        ]
+      },
+      {
+        "id": "F22-S04",
+        "label": "Bảng mẫu dòng giao dịch theo loại (icon 3D)",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40027905:289127"
+          }
+        ]
+      },
+      {
+        "id": "F22-S05",
+        "label": "Danh sách lịch sử ở chế độ tối",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "40045006:692766"
+          }
+        ]
+      },
+      {
+        "id": "F22-S06",
+        "label": "Chi tiết Nạp VPoint · Thành công",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "yn9dmCEvFll3VRFG9DdbKt:4:1215"
+          }
+        ]
+      },
+      {
+        "id": "F22-S07",
+        "label": "Chi tiết Chuyển VPoint · Thất bại",
+        "evidence": [
+          {
+            "source": "figma",
+            "node": "yn9dmCEvFll3VRFG9DdbKt:4:1206"
+          }
+        ]
+      },
+      {
+        "id": "F22-S08",
+        "label": "Chi tiết Nhận VPoint",
+        "evidence": []
+      },
+      {
+        "id": "F22-S09",
+        "label": "Chi tiết Tích VPoint",
+        "evidence": []
+      },
+      {
+        "id": "F22-S10",
+        "label": "Chi tiết Tiêu VPoint",
+        "evidence": []
+      },
+      {
+        "id": "F22-S11",
+        "label": "Chi tiết Hoàn VPoint",
+        "evidence": []
+      },
+      {
+        "id": "F22-S12",
+        "label": "Kết quả Nạp VPoint · Thành công",
+        "evidence": []
+      },
+      {
+        "id": "F22-S13",
+        "label": "Kết quả Nạp VPoint · Đang xử lý",
+        "evidence": []
+      },
+      {
+        "id": "F22-S14",
+        "label": "Kết quả Chuyển VPoint · Thành công",
+        "evidence": []
+      },
+      {
+        "id": "F22-S15",
+        "label": "Kết quả Chuyển VPoint · Thất bại",
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "F23",
+    "title": "Tìm kiếm lịch sử giao dịch",
+    "source": "handoff-history-flows",
+    "steps": "Mở tìm kiếm → nhập từ khóa → tải kết quả → có/không có kết quả → đóng tìm kiếm hoặc cuộn để ẩn bàn phím.",
+    "states": [
+      {
+        "id": "F23-S01",
+        "label": "Mở chế độ tìm kiếm",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62084"
+          }
+        ]
+      },
+      {
+        "id": "F23-S02",
+        "label": "Có kết quả cho từ khóa",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62094"
+          }
+        ]
+      },
+      {
+        "id": "F23-S03",
+        "label": "Đang tải kết quả tìm kiếm",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62104"
+          }
+        ]
+      },
+      {
+        "id": "F23-S04",
+        "label": "Không tìm thấy giao dịch",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62115"
+          }
+        ]
+      },
+      {
+        "id": "F23-S05",
+        "label": "Thoát tìm kiếm trở về danh sách",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62116"
+          }
+        ]
+      },
+      {
+        "id": "F23-S06",
+        "label": "Cuộn làm ẩn keyboard theo annotation",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62120"
+          }
+        ]
+      },
+      {
+        "id": "F23-S07",
+        "label": "Ẩn search icon trên header trong chế độ tìm kiếm",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62122"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F24",
+    "title": "Lọc và xóa bộ lọc lịch sử giao dịch",
+    "source": "handoff-history-flows",
+    "steps": "Mở bộ lọc → chọn thời gian, nguồn và trạng thái → xác nhận → xem kết quả; xóa để về mặc định.",
+    "states": [
+      {
+        "id": "F24-S01",
+        "label": "Mở bộ lọc mặc định",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62136"
+          }
+        ]
+      },
+      {
+        "id": "F24-S02",
+        "label": "Thay đổi lựa chọn bộ lọc",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62137"
+          }
+        ]
+      },
+      {
+        "id": "F24-S03",
+        "label": "Tháng không khả dụng mang variant Disabled trong fixture",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62136"
+          }
+        ]
+      },
+      {
+        "id": "F24-S04",
+        "label": "Đang tải sau thao tác lọc",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62135"
+          }
+        ]
+      },
+      {
+        "id": "F24-S05",
+        "label": "Lọc có kết quả",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62138"
+          }
+        ]
+      },
+      {
+        "id": "F24-S06",
+        "label": "Lọc không có kết quả",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62145"
+          }
+        ]
+      },
+      {
+        "id": "F24-S07",
+        "label": "Đang áp dụng bộ lọc, hiện indicator",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62142"
+          }
+        ]
+      },
+      {
+        "id": "F24-S08",
+        "label": "Xóa bộ lọc và reset lựa chọn mặc định",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62162"
+          },
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62161"
+          }
+        ]
+      },
+      {
+        "id": "F24-S09",
+        "label": "Xóa xong mất indicator",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62160"
+          }
+        ]
+      },
+      {
+        "id": "F24-S10",
+        "label": "Danh sách được khôi phục sau xóa",
+        "evidence": [
+          {
+            "source": "handoff-history-flows",
+            "node": "6229:62157"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F25",
+    "title": "Xác thực giao dịch dùng chung",
+    "source": "scan-qr",
+    "steps": "Theo điều kiện nhánh → biometric/PIN/Smart OTP hoặc Face Authentication → quay về xử lý thanh toán. Đây là phần xuất hiện trong các trang được cung cấp, không phải toàn bộ trang Smart OTP riêng.",
+    "states": [
+      {
+        "id": "F25-S01",
+        "label": "Ngưỡng <= 10 triệu: FIDO Face ID/Touch ID theo annotation",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219686"
+          }
+        ]
+      },
+      {
+        "id": "F25-S02",
+        "label": "Ngưỡng > 10 triệu: Face Authentication theo annotation",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219687"
+          }
+        ]
+      },
+      {
+        "id": "F25-S03",
+        "label": "Hướng dẫn đưa khuôn mặt vào khung",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219688"
+          }
+        ]
+      },
+      {
+        "id": "F25-S04",
+        "label": "Đang nhận diện khuôn mặt, giữ trong giây lát",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:219689"
+          }
+        ]
+      },
+      {
+        "id": "F25-S05",
+        "label": "Biometric thiết bị",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40026645:231206"
+          }
+        ]
+      },
+      {
+        "id": "F25-S06",
+        "label": "Smart OTP tự điền theo mô tả trên màn",
+        "evidence": [
+          {
+            "source": "scan-qr",
+            "node": "40033162:157611"
+          }
+        ]
+      },
+      {
+        "id": "F25-S07",
+        "label": "Biometric sai lần hai chuyển sang flow nhập PIN được tham chiếu",
+        "evidence": [
+          {
+            "source": "nap-rut",
+            "node": "40026645:184558"
+          },
+          {
+            "source": "nap-rut",
+            "node": "40026645:184559"
+          }
+        ]
+      },
+      {
+        "id": "F25-S08",
+        "label": "Smart OTP: đang lấy mã",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025614:32767"
+          }
+        ]
+      },
+      {
+        "id": "F25-S09",
+        "label": "Smart OTP: đang làm mới mã",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025614:32767"
+          }
+        ]
+      },
+      {
+        "id": "F25-S10",
+        "label": "Smart OTP: lỗi lấy mã, Thử lại",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025614:32767"
+          }
+        ]
+      },
+      {
+        "id": "F25-S11",
+        "label": "Smart OTP: mã hết hạn, Lấy mã mới",
+        "evidence": [
+          {
+            "source": "scan-qr-wip",
+            "node": "40025614:32767"
+          }
+        ]
+      }
+    ]
+  }
+]

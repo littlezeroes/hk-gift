@@ -1,0 +1,66 @@
+.vsp-receipt-header {
+  position: relative;
+  overflow: hidden;
+  height: var(--vp-size-product-receipt-header);
+  flex: none;
+  background: var(--vp-color-component-header-payment-background);
+  color: var(--vp-color-component-header-payment-foreground);
+}
+.vsp-receipt-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.vsp-receipt-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  color: var(--vp-color-component-header-payment-foil);
+  opacity: 0.14;
+  pointer-events: none;
+  mask-image: linear-gradient(black, transparent 95%);
+}
+.vsp-receipt-header > .vsp-header {
+  position: relative;
+  z-index: 1;
+}
+.vsp-receipt-header [data-status-bar] {
+  color: var(--vp-color-component-header-payment-foreground);
+}
+.vsp-receipt-logo {
+  position: absolute;
+  left: 50%;
+  top: var(--vp-space-product-account-identity-offset);
+  transform: translateX(-50%);
+  height: var(--vp-size-product-amount-size);
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-surface-block-inset);
+  z-index: 1;
+  color: var(--vp-color-component-header-payment-foreground);
+}
+.vsp-receipt-logo > img {
+  width: var(--vp-size-product-bank-logo);
+  height: var(--vp-size-product-mismatch-art-width);
+  object-fit: contain;
+}
+.vsp-receipt-wordmark {
+  display: block;
+  width: var(--vp-size-product-wordmark-width);
+  height: var(--vp-size-product-compact-caret);
+  background: currentColor;
+  mask: url("./assets/vinpay-wordmark.svg") center/contain no-repeat;
+}
+.vsp-receipt-mono-mark {
+  display: none;
+}
+html:is([data-theme="gsm"], [data-brand="gsm"]) .vsp-receipt-mono-mark {
+  display: block;
+}
+html:is([data-theme="gsm"], [data-brand="gsm"]) .vsp-receipt-glass-mark {
+  display: none;
+}

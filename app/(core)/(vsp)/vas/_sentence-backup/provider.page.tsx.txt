@@ -1,0 +1,27 @@
+"use client"
+import { useEffect, useState } from "react"
+import { ItemListItem } from "@core/components/ui/item-list"
+import { TextButton } from "@core/components/ui/text-button"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Search01Icon } from "@hugeicons/core-free-icons"
+import { FeedbackState } from "@core/components/ui/feedback-state"
+import { VasScreen } from "../../_components/vas-screen"
+import { SentenceField, ServiceTitle, VasKeyboard } from "../../_components/sentence-field"
+import { ServiceSwitchSheet } from "../../_components/service-switch-sheet"
+import { ProviderLogo } from "../../_components/provider-logo"
+import { searchProviders,serviceOfType } from "../../_lib/data"
+import { useVasParams,useVasRouter } from "../../_lib/nav"
+export default function ProviderPage(){
+ const p=useVasParams(),r=useVasRouter(),type=serviceOfType(p.get("type"))
+ const [q,setQ]=useState(p.state==="no-result"?"hihihaha":p.state==="has-result"?(type==="loan"?"fe":type==="internet"?"viet":"hồ"):"")
+ const list=searchProviders(type,q);const [keyboard,setKeyboard]=useState(true)
+ useEffect(()=>{if(type==="electric")r.replace("/vas/bill/input",{type})},[type,r])
+ const pick=(id:string)=>r.push("/vas/bill/input",{type,provider:id})
+ const groups=[...new Set(list.map(x=>x.region??""))]
+ return <VasScreen id="bill-provider" largeTitle={<ServiceTitle service={type} onClick={()=>r.set({state:"service-sheet"})}/>} trailing={<TextButton className="text-foreground-success" onClick={()=>r.push("/vas/saved")}>Hóa đơn đã lưu</TextButton>}
+ headerExtra={<div className="flex items-center gap-[6px] px-[22px]"><span className="typo-title-xl">Cho</span><SentenceField aria-label={type==="loan"?"Tìm tổ chức":"Tìm nhà cung cấp"} placeholder={type==="loan"?"tổ chức nào?":"nhà cung cấp nào?"} value={q} onChange={e=>setQ(e.target.value)} onFocus={()=>setKeyboard(true)}/></div>}
+ keyboard={keyboard?<VasKeyboard onKey={k=>setQ(v=>k==="delete"?v.slice(0,-1):v+k)} onSubmit={()=>setKeyboard(false)}/>:undefined}
+ overlay={p.state==="service-sheet"?<ServiceSwitchSheet current={type} onClose={()=>r.set({state:null})}/>:null}>
+ <div className="pt-[32px] pb-[16px]">{list.length?groups.map(group=><section key={group}>{group&&<h2 className="typo-title-s pt-[24px] pb-[12px]">{group}</h2>}{list.filter(x=>(x.region??"")===group).map(provider=><ItemListItem key={provider.id} label={provider.name} prefix={<ProviderLogo providerId={provider.id}/>} suffix={provider.maintenance?<span className="typo-body-xs rounded-8 bg-secondary px-[8px]">Bảo trì</span>:undefined} onPress={provider.maintenance?undefined:()=>pick(provider.id)}/>)}</section>):<FeedbackState icon={<HugeiconsIcon icon={Search01Icon} size={64} className="text-foreground-success"/>} title={type==="loan"?"Không tìm thấy tổ chức":"Không tìm thấy nhà cung cấp"} description="Có thể bạn vừa nhập từ khoá chưa chính xác. Thử tìm lại với từ khoá khác nhé!"/>}</div>
+ </VasScreen>
+}

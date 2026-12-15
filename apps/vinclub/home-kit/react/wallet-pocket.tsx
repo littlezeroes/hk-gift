@@ -1,0 +1,3 @@
+import type {Ref} from 'react';
+/** Original wallet silhouette. Numeric path coordinates are artwork geometry. */
+export function WalletPocket({width,viewWidth=width,stretched=false,rim,clipPath,pocketRef}:{width:number;viewWidth?:number;stretched?:boolean;rim:string;clipPath?:string;pocketRef?:Ref<HTMLDivElement>}){return <div className="vh-pocket-shadow"><div className="vh-pocket" ref={pocketRef} style={clipPath?{clipPath}:undefined}><svg viewBox={`0 0 ${viewWidth} 93`} preserveAspectRatio={stretched?'none':undefined} aria-hidden><path d={`M8 12V58C8 74 18 86 34 86H${width-34}C${width-18} 86 ${width-8} 74 ${width-8} 58V12`}/><path className="vh-rim" d={rim}/></svg></div></div>}

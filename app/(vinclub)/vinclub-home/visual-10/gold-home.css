@@ -1,0 +1,31 @@
+/* DLS source: styles/home/gold-home.css; sync with node scripts/dls/sync.mjs */
+@import "../../../../apps/vinclub/home-kit/react/styles/home/gold-home.css";
+
+/* Status bar template: the tab's bar waits until the embedded page has reserved its slot (set in the frame's onLoad), so it never sits on the page header while the frame is still loading. */
+.gold-stage .gold-tab-panel:not([data-status-ready]) .gold-tab-status{visibility:hidden}
+/* Tiện ích tab on the dark wallet option: light status bar ink. */
+.gold-stage.gold-stage .gold-tab-panel[aria-label="Tiện ích"] .gold-tab-status.gold-tab-status-light{color:var(--vsp-colors-foregroundWhite)!important;--tab-status-ink:var(--vsp-colors-foregroundWhite);--tab-status-dim:color-mix(in srgb,var(--vsp-colors-foregroundWhite) 55%,transparent)}
+
+/* Tiện ích frame loads after the tab is tapped: show the light wallet's grey page behind it, not the classic-balance black. */
+.gold-stage.gold-classic-balance .gold-tab-panel[aria-label="Tiện ích"]:not(:has(.gold-tab-status-light)),
+.gold-stage.gold-classic-balance .gold-tab-panel[aria-label="Tiện ích"]:not(:has(.gold-tab-status-light))>iframe{background:var(--vsp-colors-backgroundSurfaceTertiary)!important}
+
+/* Pre-warmed Tiện ích frame: laid out at full size but invisible and inert while another tab is showing, so the wallet
+   measures correctly and the tab opens instantly. */
+.gold-stage .gold-tab-panel:is([aria-label="Tiện ích"],[aria-label="Mua sắm"])[hidden]{display:block!important;visibility:hidden!important;pointer-events:none!important}
+/* App review: locked tab (Mua sắm, VinCare) = DLS EmptyState "Đang phát triển" on a plain page, bottom bar stays. */
+.gold-tab-locked{position:absolute;inset:0;display:grid;place-items:center;padding:0 22px 120px;color-scheme:light;background:var(--vsp-dls-color-background-surface-primary);--background:var(--vsp-dls-color-background-surface-primary);--foreground:var(--vsp-dls-color-foreground-primary);--foreground-secondary:var(--vsp-dls-color-foreground-secondary)}
+/* Pin trên trang khoá (VinCare) theo màu chữ thanh trạng thái, không trắng trên nền trắng. */
+.gold-stage .gold-tab-panel:has(.gold-tab-locked) .gold-tab-status{visibility:visible;color:var(--vsp-dls-color-foreground-primary);--foreground:var(--vsp-dls-color-foreground-primary);--foreground-secondary:var(--vsp-dls-color-foreground-secondary);--tab-status-ink:var(--vsp-dls-color-foreground-primary);--tab-status-dim:var(--vsp-dls-color-foreground-secondary)}
+/* The visual fade/padding must not consume taps or scrolls above the actual tab controls. */
+.home-bottom-bar{pointer-events:none}
+.home-bottom-bar [role=tablist],.home-bottom-bar [data-vsp-main-action]{pointer-events:auto}
+.gold-stage .gold-tab-panel[aria-label="Mua sắm"] .gold-shopping-status-light{color:var(--vsp-colors-foregroundWhite)!important;--tab-status-ink:var(--vsp-colors-foregroundWhite);--tab-status-dim:var(--vsp-colors-foregroundWhite)}
+.gold-stage .gold-tab-panel[aria-label="Mua sắm"] .gold-shopping-status-dark{color:var(--vsp-colors-foregroundPrimary)!important;--tab-status-ink:var(--vsp-colors-foregroundPrimary);--tab-status-dim:var(--vsp-colors-foregroundPrimary)}
+
+/* Hosted Shopping owns its scroll; the shared app shell owns the single tab bar. */
+.gold-stage .gold-tab-panel[aria-label="Mua sắm"]{bottom:0}
+.gold-stage .gold-tab-panel[aria-label="Mua sắm"]>.sm-phone{max-width:none}
+/* user 27/11: GreenSM tab Profile — Cài đặt phủ toàn màn dưới thanh island */
+.gold-gsm-profile{z-index:40}/* trên nội dung Home, dưới thanh island */
+.gold-gsm-profile>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

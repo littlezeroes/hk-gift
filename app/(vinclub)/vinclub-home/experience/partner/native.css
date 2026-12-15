@@ -1,0 +1,120 @@
+/* Phương án 2 · native + API (GĐ1). Chỉ màu token, radius token, prefix xn-. Dùng chung xt-* từ flow.css. */
+.xn-hero { padding: 0 22px; }
+.xn-hero > div, .xn-room > div:first-child { corner-shape: round; }
+.xn-hero-skel { width: 100%; aspect-ratio: 16 / 9; }
+.xn-lead { margin: 0; }
+.xn-center { text-align: center; }
+.xn-line { font-size: 13px; line-height: 18px; margin: 0 0 8px; }
+.xn-ok { color: var(--success); }
+.xn-warn { color: var(--warning); }
+.xt-option small.xn-ok { color: var(--success); }
+.xt-option small.xn-warn { color: var(--warning); }
+.xs-panel > p.xn-warn { color: var(--warning); font-size: 14px; line-height: 21px; padding: 4px 0; }
+.xn-success { color: var(--success); }
+.xn-alert { font-size: 13px; line-height: 18px; color: var(--danger); margin: 12px 0 0; }
+.xn-dim, .xn-dim small, .xn-dim strong, .xn-dim p { color: var(--disabled-fg); }
+.xn-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.xn-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 16px; }
+.xn-chips::-webkit-scrollbar { display: none; }
+.xn-chips > button:disabled { cursor: default; }
+.xn-sheet-title { font-size: 18px; line-height: 24px; font-weight: 650; margin: 8px 0 4px; }
+
+/* Khối lỗi tại chỗ */
+.xn-error h3 { font-size: 16px; line-height: 22px; font-weight: 650; margin: 0 0 4px; color: var(--foreground); }
+.xn-error p { font-size: 14px; line-height: 21px; margin: 0; color: var(--foreground-secondary); }
+.xs-screen .xn-error [role="alert"] { color: var(--foreground); }
+
+/* P1-01 ô công viên 2×2 */
+.xn-parks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.xn-park { display: block; width: 100%; padding: 0; overflow: hidden; white-space: normal; text-align: left; border-radius: var(--radius-14); corner-shape: round; }
+.xn-park > span[aria-hidden="true"] { border-radius: var(--radius-14); background: var(--secondary); }
+.xn-park > span:last-child { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+/* Ảnh thường thay ImageFrame: kit reset "loading" sau mount nên ảnh đã cache có thể kẹt skeleton. */
+.xn-park-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.xn-park-name { display: block; padding: 10px 12px 12px; font-size: 14px; line-height: 18px; font-weight: 600; }
+.xn-park[aria-pressed="true"] { outline: 1.5px solid var(--foreground); outline-offset: -1.5px; }
+
+/* Lịch tháng */
+.xn-cal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; }
+.xn-cal-head strong { font-size: 15px; font-weight: 650; }
+.xn-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.xn-cal-dow { font-size: 11px; line-height: 24px; text-align: center; color: var(--foreground-secondary); }
+.xn-day { width: 100%; min-width: 0; height: 40px; padding: 0; font-variant-numeric: tabular-nums; font-weight: 500; }
+.xn-day > span[aria-hidden="true"] { background: transparent; }
+.xn-day[aria-pressed="true"] { color: var(--background); font-weight: 700; }
+.xn-day[aria-pressed="true"] > span[aria-hidden="true"] { background: var(--foreground); }
+.xn-day[aria-disabled="true"] { color: var(--disabled-fg); cursor: default; }
+
+/* Giá: đã trừ hạng + giá niêm yết gạch */
+.xn-price { display: flex; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.xn-price s { font-size: 12px; color: var(--foreground-secondary); }
+.xt-option b.xn-price, .xn-price b { margin: 0; }
+.xt-option > span:last-child > span.xn-price-end { flex: none; align-items: flex-end; gap: 2px; text-align: right; }
+.xn-price-end b { font-size: 14px; font-weight: 700; }
+
+/* P1-02 vé hết (không bấm được nên không phải button) */
+.xn-ticket { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; min-height: 88px; border-radius: var(--radius-14); background: var(--secondary); corner-shape: round; }
+.xn-ticket > span { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.xn-ticket strong { font-size: 16px; }
+.xn-ticket small { font-size: 12px; }
+.xn-ticket b { font-size: 13px; font-weight: 700; }
+.xn-ticket > button { flex-shrink: 0; }
+
+/* P1-04 ngày nhận / trả */
+.xn-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.xn-date { display: block; width: 100%; padding: 12px; text-align: left; white-space: normal; border-radius: var(--radius-14); corner-shape: round; }
+.xn-date > span[aria-hidden="true"] { border-radius: var(--radius-14); background: var(--secondary); }
+.xn-date > span:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.xn-date small { font-size: 12px; font-weight: 400; color: var(--foreground-secondary); }
+.xn-date strong { font-size: 16px; }
+
+/* P1-05 phòng */
+.xn-room { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.xn-room-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.xn-room-head h3 { font-size: 18px; line-height: 24px; font-weight: 650; margin: 0; }
+.xn-room-head > span { white-space: normal; height: auto; min-height: 22px; }
+
+/* P1-06 tổng + phương thức */
+.xn-sum .xs-row { min-height: 48px; }
+.xn-total { border-top: 1px solid var(--disabled-bg); margin-top: 4px; }
+.xn-total p, .xn-total span { font-weight: 700; }
+.xn-rails { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.xn-rail { display: block; width: 100%; min-height: 64px; padding: 10px 12px; text-align: left; white-space: normal; border-radius: var(--radius-14); corner-shape: round; }
+.xn-rail > span[aria-hidden="true"] { border-radius: var(--radius-14); background: var(--secondary); }
+.xn-rail > span:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.xn-rail strong { font-size: 15px; }
+.xn-rail small { font-size: 12px; font-weight: 400; color: var(--foreground-secondary); }
+
+.xn-rail[aria-pressed="true"] { outline: 1.5px solid var(--foreground); outline-offset: -1.5px; }
+
+/* QR */
+.xn-qr-skel { margin: 0 auto 8px; }
+.xt-qr > button { align-self: center; }
+
+/* P1-09 thẻ đơn */
+.xn-order .xn-order-main { display: flex; align-items: center; gap: 12px; }
+.xn-order-main img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.xn-order-main > span { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.xn-order-main strong { font-size: 15px; line-height: 1.3; }
+.xn-order-main small { font-size: 12px; line-height: 16px; color: var(--foreground-secondary); }
+.xn-order-main > span:last-child { flex: none; }
+.xn-order .xn-actions > button > span[aria-hidden="true"] { background: var(--background); }
+.xn-dim .xn-order-main img { opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) { .xn-chips > button, .xn-day > span, .xn-rail > span, .xn-park > span { transition: none; } }
+
+/* ═══ Redesign 2026-11-12 · đồng bộ vỏ app với Hub (muasam-ui-rules) cho cả luồng native: một chỗ, mọi màn. ═══ */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xn-light),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xn-light) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xn-light) .vk-scroll { background: var(--background) !important; }
+/* Màn con ẩn tab bar → bỏ khoảng chừa 104px, CTA đáy dính sát mép dưới. */
+.vk-phone[data-tab=events]:has(.xn-light) .vk-scroll { padding-bottom: 0; }
+.xs-inline:has(~ .xn-light) > .xs-bottom { padding-bottom: 28px; }
+.xs-inline:has(~ .xn-light) > .xs-content { flex: 1 0 auto; }
+/* Tiêu đề lớn cùng hệ Hub: 24/32 w500 ls -0.6. */
+.xs-inline:has(~ .xn-light) > div:first-child p.text-xl { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.6px; }
+.xs-inline:has(~ .xn-light) .xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+/* Bo góc duy nhất: thẻ / ảnh đứng riêng 14 · round. */
+.xs-inline:has(~ .xn-light) :is(.xs-panel, .rounded-28, .xn-hero > div) { border-radius: 14px; corner-shape: round; }
+.xs-inline:has(~ .xn-light) .xn-hero + .xs-section { padding-top: 16px; }
+.xs-inline:has(~ .xn-light) :is(.xn-park, .xn-ticket, .xn-date, .xn-rail, .xn-room > div:first-child) { corner-shape: round; }

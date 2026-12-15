@@ -1,0 +1,439 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "inform-message",
+  "name": "InformMessage",
+  "tier": "composite",
+  "purpose": "Present contextual information and an optional inline action.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "icon-frame",
+      "required": false
+    },
+    {
+      "slot": "icon",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "body",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false,
+      "component": "text-button"
+    }
+  ],
+  "props": {
+    "presentation": {"type": "enum", "enum": ["control", "wallet", "club", "payment"], "default": "control", "description": "Selects the established contextual information surface and typography."},
+    "icon": {
+      "type": "object",
+      "description": "Optional replacement for the default Hugeicons InformationCircleIcon; null hides it."
+    },
+    "body": {
+      "type": "object",
+      "description": "Contextual information content."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Optional inline action label."
+    },
+    "onAction": {
+      "type": "object",
+      "description": "Called when the inline action is activated."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "hierarchy": {
+      "type": "enum",
+      "enum": [
+        "primary",
+        "secondary",
+        "warning",
+        "success",
+        "error",
+        "outline"
+      ],
+      "default": "secondary",
+      "description": "Contextual information hierarchy."
+    }
+  },
+  "states": [
+    "wallet",
+    "club",
+    "payment",
+    "club-dark",
+    "primary",
+    "secondary",
+    "icon",
+    "action",
+    "warning",
+    "success",
+    "error"
+  ],
+  "tokens": {
+    "root.fill@wallet": "color-background-surface-secondary",
+    "root.radius@club": "x-inform-message-club-radius",
+    "root.fill@club": "x-inform-message-club-info-fill",
+    "root.fill@club-dark": "x-inform-message-club-info-fill-dark",
+    "root.radius@payment": "radius-surface-inset",
+    "body.text@payment": "type-body-s",
+    "root.gap": "space-stack-md",
+    "root.radius": "radius-input",
+    "root.padding-inline": "space-surface-inline-inset",
+    "root.padding-block": "space-stack-md",
+    "icon-frame.size": "size-icon-md",
+    "icon-frame.padding-block": "space-inline-xs",
+    "icon.size": "x-inform-message-glyph-size",
+    "icon.icon-color": "color-foreground-primary",
+    "content.gap": "space-stack-sm",
+    "body.text": "type-body-xs",
+    "body.text-color": "color-foreground-primary",
+    "root.fill@secondary": "color-background-surface-secondary",
+    "root.fill@primary": "color-background-contextual-info-subtle",
+    "root.fill@warning": "color-background-contextual-warning-subtle",
+    "root.fill@success": "color-background-contextual-success-subtle",
+    "root.fill@error": "color-background-contextual-danger-subtle",
+    "root.fill@outline": "color-background-surface-primary",
+    "root.stroke@outline": "color-border-secondary",
+    "icon.icon-color@error": "color-foreground-danger",
+    "body.text-color@error": "color-foreground-danger",
+    "icon.size@club": "size-icon-lg",
+    "icon.padding-block@club": "space-stack-xs",
+    "root.gap@club": "space-inline-lg"
+  },
+  "spacing": [
+    {
+      "relation": "body ↔ action",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "icon ↔ text",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "frame block ↔ content",
+      "level": 3,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "frame inline ↔ content",
+      "level": 3,
+      "token": "space-surface-inline-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity",
+    "R-icon-set"
+  ],
+  "componentRules": [
+    {
+      "code": "inform-message.khi-dung-144b14",
+      "rule": "Thông tin phụ không chặn (hạn dùng, hướng dẫn, lưu ý an toàn) đặt trong nội dung; không nút đóng, không báo lỗi ô nhập.",
+      "type": "khi-dung",
+      "related": [
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 7/7 · F08,F10,F11,F13,F14,F16,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/accessibility"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.thay-bang-9a9502",
+      "rule": "Lỗi ô nhập hay số tiền báo ngay dưới ô đó, không dùng khối thông báo thay thế.",
+      "type": "thay-bang",
+      "related": [
+        "text-field",
+        "payment-amount"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.phan-biet-3dafdf",
+      "rule": "Khối thông báo nằm yên, không tự biến mất, không che nội dung; thông tin quan trọng không để trong toast.",
+      "type": "phan-biet",
+      "related": [
+        "toast-bar"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/3015"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/28806"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/129930"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/accessibility"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/toast.mdx"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.ghep-643551",
+      "rule": "Đặt sát thứ nó nói tới: của cả màn thì ngay dưới header, của một nhóm thì trong nhóm, dưới tiêu đề.",
+      "type": "ghep",
+      "related": [
+        "header",
+        "section"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.ghep-527fda",
+      "rule": "Khối thông báo có tối đa một thao tác, là một nút chữ.",
+      "type": "ghep",
+      "related": [
+        "text-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 (2 placements) · F06,F08"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.noi-dung-794ddc",
+      "rule": "Nội dung 1–2 câu ngắn, một ý; chỉ có tiêu đề khi cần, thân không lặp lại tiêu đề.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.noi-dung-36df13",
+      "rule": "Thông báo lỗi nói rõ lỗi từ đâu và cách đi tiếp, không đổ lỗi cho người dùng.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.ghep-6f022a",
+      "rule": "Khối thông báo có icon ở đầu.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/7 · F08,F10,F11,F13,F14,F16,F26"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.ghep-c09b3f",
+      "rule": "Mỗi màn chỉ một khối thông báo; nhiều thì gộp lại hoặc chỉ giữ cái quan trọng nhất.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        }
+      ]
+    },
+    {
+      "code": "inform-message.trang-thai-e113dc",
+      "rule": "Thông báo có nội dung quan trọng hoặc bước bắt buộc thì không cho đóng.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/banner.mdx"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype additionally accepts warning/success/error. Error keeps its existing danger text and icon override.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "body ↔ action",
+      "<=",
+      "icon ↔ text"
+    ],
+    [
+      "icon ↔ text",
+      "<=",
+      "frame block ↔ content"
+    ]
+  ]
+}

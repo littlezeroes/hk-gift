@@ -1,0 +1,494 @@
+{
+  "round": 3,
+  "candidate_version": "final9-case packet; Editorial 390 refreshed for status ink; profile/foil supplemental artifacts",
+  "verdict": "ready_with_limits",
+  "evidence_used": [
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-430.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-320.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-430.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-320.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-430.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/tier-open.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/search-answer.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/event-open.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/profile-tier.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/home-flow.webm",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-evidence.json",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-active.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-motion.webm",
+    "docs/design-reviews/home-rethink/brief.md: information manifest",
+    "scripts/vinclub-rethink/check.cjs",
+    "rethink/page.tsx",
+    "rethink/rethink.css",
+    "round-3-evidence/home-flow-contact.png",
+    "round-3-evidence/foil-contact.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-390.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-320.png",
+    "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/drive-booking.png"
+  ],
+  "structural_novelty": {
+    "grouping": {
+      "changed": true,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/atelier.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/daily.png"
+      ],
+      "effect": "Wallet, points and membership are recomposed as a bento or equal asset grid rather than one tiny header pill and dominant tier card."
+    },
+    "dominant_object": {
+      "changed": true,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/atelier.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/editorial.png"
+      ],
+      "effect": "Atelier foregrounds owned assets; Editorial foregrounds the experience image."
+    },
+    "reading_order": {
+      "changed": true,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/editorial.png"
+      ],
+      "effect": "Editorial begins with discovery and brings account/membership into a lower tray."
+    },
+    "content_format": {
+      "changed": true,
+      "evidence": [
+        "rethink/rethink.css:12,17",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/round-1/daily.png"
+      ],
+      "effect": "Vertical list / compact grid replaces the original horizontal large-poster rail."
+    }
+  },
+  "gates": {
+    "information": {
+      "status": "pass",
+      "scope": "Supplied Member persona and original existing five-experience model",
+      "evidence": [
+        "docs/design-reviews/home-rethink/brief.md: information manifest",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json: full holder/five event IDs/actual values/profile tier consistency",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/profile-tier.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/tier-open.png",
+        "ExperienceRail retains title/partner/date-place/price/action fields",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-320.png"
+      ],
+      "reason": "Required primary facts and original five-experience title/partner/date-place/price-action fields are represented and reachable. Full secondary rows are readable in the supplied Atelier 390/320 scroll captures. Current tier consistency is shown in profile and detail."
+    },
+    "flows": {
+      "status": "pass",
+      "scope": "Tested browser prototype entry/return paths, not real transactions",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:rank/searchAnswer/profile/points/event/walletHost/QR/navigation checks",
+        "scripts/vinclub-rethink/check.cjs",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/home-flow.webm",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/profile-tier.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/drive-booking.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:driveBookingOpenAndDismiss"
+      ],
+      "reason": "Supplied harness and targeted results exercise detail/back/focus/inert/privacy, navigation and drive-booking dismissal. QR truthfully reports source unavailability; wallet host existence and drive-sheet testing do not prove transaction or booking completion."
+    },
+    "visibility": {
+      "status": "pass",
+      "scope": "Nine supplied rest-state layouts, Atelier 390/320 secondary-scroll surfaces and tested primary overlays",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:9 cases no overflow/search overlap/value fit/broken images",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-secondary-320.png"
+      ],
+      "reason": "Demonstrated P1 collisions, clipping/type and status glyph failures are corrected. Secondary list fields are legible in supplied wide/narrow captures; arbitrary long data and every alternate scroll position remain outside this evidence."
+    },
+    "rethink": {
+      "status": "pass",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "reason": "Three actual compositions change grouping, dominance, reading order and content format; old tier-card/search/rail skeleton is no longer the constraint."
+    },
+    "motion": {
+      "status": "pass",
+      "scope": "Observed browser transitions and supplied numeric reduced-motion/foil evidence",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/home-flow.webm",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:920 ms tier flight and0 ms reduced durations",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-motion.webm",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-evidence.json",
+        "round-3-evidence/home-flow-contact.png",
+        "round-3-evidence/foil-contact.png"
+      ],
+      "reason": "The evidence covers expansion/return, search states, pointer response/release and reduced motion. No native-device/frame-rate performance claim is made."
+    }
+  },
+  "scores": {
+    "identity_wow": {
+      "rating": 3,
+      "weight": 25,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-active.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "reason": "Coherent warm paper, black metal, restrained etched VinClub mark and original imagery. It is a purposeful premium-leaning direction, but its finance/travel composition remains familiar; exceptional ownability or a stronger WOW claim is not established."
+    },
+    "craft": {
+      "rating": 4,
+      "weight": 25,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-430.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "reason": "Real overlap/type/status defects were corrected, spacing/material families are controlled, and required values remain readable across the sampled sizes. Caption sizing and broader scroll/crop coverage remain refinement/validation limits."
+    },
+    "hierarchy": {
+      "rating": 4,
+      "weight": 20,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "reason": "Atelier now foregrounds owned assets rather than an oversized identity card; Daily and Editorial express different coherent priorities. The account-first viewport deliberately postpones secondary experiences."
+    },
+    "motion": {
+      "rating": 4,
+      "weight": 15,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/home-flow.webm",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-motion.webm",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-evidence.json",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json"
+      ],
+      "reason": "Card and search transitions retain state continuity; pointer pose responds and settles, with reduced-motion evidence. Video/contact frames support the scoped browser judgment, not smoothness guarantees on physical hardware."
+    },
+    "usability": {
+      "rating": 3,
+      "weight": 15,
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json",
+        "scripts/vinclub-rethink/check.cjs",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/profile-tier.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/event-open.png"
+      ],
+      "reason": "Important entry/return/privacy/keyboard-Escape flows are exercised and truth boundaries remain explicit. Complete focus-trap/tab-order, contrast audit, arbitrary data, actual wallet transactions and human task understanding have not been established."
+    }
+  },
+  "total": 72.0,
+  "findings": [
+    {
+      "id": "HOME-001",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "observed",
+      "state": "atelier / 390x844 / rest",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:9 cases searchOverlap=false",
+        "rethink/page.tsx: explicit committed search slot"
+      ],
+      "observation": "Search field paints on top of the contextual action headline; the context title is partially hidden.",
+      "impact": "The next-action invitation is not fully readable and two interaction regions compete spatially.",
+      "change_request": "Give search a real, measured layout slot. Reflow context and section heading around that slot instead of coupling it to top:-148px.",
+      "preserve": "Search morph, contextual Member eligibility explanation and its action destination.",
+      "acceptance": "At 320/390/430px rest and after scrolling, search, context title/body and section heading have distinct nonintersecting painted regions.",
+      "status": "verified",
+      "verified_aspects": [
+        "Real search slot, full context title/body and separate section heading in final captures",
+        "Nine browser layout/width cases report no search/context overlap"
+      ]
+    },
+    {
+      "id": "HOME-002",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "observed",
+      "state": "atelier / 390x844 / rest",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-430.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/tier-open.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/home-flow.webm",
+        "TierCard optional compact label and decoration"
+      ],
+      "observation": "The tier breaks as Thành / viên; holder wraps into a short last line. The intended compact typography has not won against inherited CSS.",
+      "impact": "The identity surface looks cramped and accidental; its visual weight competes with the clearer asset cards.",
+      "change_request": "Resolve computed typography and content width for the portrait pass. Preserve full tier and holder; use an intentional compact hierarchy rather than relying on inherited large-card styles.",
+      "preserve": "Actual tier/holder information, emblem/chip and card-to-detail interaction.",
+      "acceptance": "Computed styles match the chosen compact treatment; at 320 and 390px tier and holder are fully legible with intentional line breaks, no clipping/overlap and stable card expansion geometry.",
+      "status": "verified",
+      "verified_aspects": [
+        "Hạng của bạn and Thành viên readable across 320/390/430",
+        "Full holder preserved; narrow wrap is deliberate rather than clipped",
+        "Tier expansion and return exercised with inert/focus evidence"
+      ]
+    },
+    {
+      "id": "HOME-003",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "observed",
+      "state": "all three layouts / 390x844 / rest",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:status54/visible/ink checks",
+        "rethink.css: descendant visibility and WebKit text fill overrides"
+      ],
+      "observation": "The54px region is reserved, but its time/icons are invisible in supplied round2 images. Source override has since been added and awaits new render.",
+      "impact": "The source mobile selectors have defeated the declared screen structure; adding it later without reflow will change the entire first viewport.",
+      "change_request": "Restore the intended status region and re-budget every layout, especially the absolute Editorial header/search positions.",
+      "preserve": "54px status + 56px navigation intent, safe regions and compact readable layout.",
+      "acceptance": "Status region is painted at its intended height, no duplicated status, and all affected hero/search/context positions remain correct after the 54px restoration.",
+      "status": "verified",
+      "verified_aspects": [
+        "Status time/icons visibly painted with 54px reserved region",
+        "Scoped WebKit fill correction addresses prior transparent glyph issue"
+      ]
+    },
+    {
+      "id": "HOME-004",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "observed",
+      "state": "daily / 390x844 / rest; exact computed bounds not yet validated",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-430.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:moneyFits=true in all 9 cases"
+      ],
+      "observation": "The wallet amount fills the narrow panel and its right-side action affordance is no longer visible in the supplied image.",
+      "impact": "The panel appears crowded and the action cue is lost; longer values or smaller viewports are at risk.",
+      "change_request": "Measure amount, currency and chevron as a composed row; allocate a real nonshrinking action gutter or use width-aware number typography.",
+      "preserve": "Full untruncated money value, baseline-aligned currency and full-card wallet entry.",
+      "acceptance": "At 320/390/430px, number+unit+chevron fit their parent without collision/clipping; the amount remains readable and action target remains usable.",
+      "status": "verified",
+      "verified_aspects": [
+        "Complete amount/unit fits at320/390/430",
+        "Daily 320 intentionally omits chevron while retaining full wallet entry; accepted nonblocking adaptation"
+      ]
+    },
+    {
+      "id": "HOME-005",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "tested",
+      "state": "wallet/points hidden=true",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:privacy=true",
+        "scripts/vinclub-rethink/check.cjs: hide waits for state-aware wallet/points names and absent value",
+        "rethink/page.tsx: hidden-state aria labels"
+      ],
+      "observation": "The hidden state masks visible text but accessible labels still include the exact balances.",
+      "impact": "Screen-reader users still receive the value after invoking hide; privacy state is inconsistent across modalities.",
+      "change_request": "Make the accessible names state-aware, retaining useful wallet/points actions without disclosing hidden values.",
+      "preserve": "Open-wallet/open-points destinations and labels that identify each asset.",
+      "acceptance": "Toggle hide; rendered text and accessible names both omit exact values. Toggle show; full values and their labels return.",
+      "status": "verified",
+      "verified_aspects": [
+        "Visual and accessible privacy state asserted after ready-state interactions",
+        "Shown state and subsequent asset entries exercised"
+      ]
+    },
+    {
+      "id": "HOME-006",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "tested",
+      "state": "composition switch Daily → Editorial, same mounted page",
+      "evidence": [
+        "Parent investigation: SiriSearch portal attached to old render-time anchor before commit",
+        "rethink/page.tsx: committed searchLayout gating",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json: all 9 same-page layout cases",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "observation": "The old anchor could detach during a composition switch, removing search. The final implementation defers mounting search until the new layout commits.",
+      "impact": "Global search disappeared in a real switching path despite isolated-layout snapshots looking correct.",
+      "change_request": "Mount the search portal only against the committed current layout anchor.",
+      "preserve": "Search idle/open/thinking/answer/return behavior and actual anchor geometry.",
+      "acceptance": "Switch among all three compositions on one page and find a visible working search in each, with no overlap or detached anchor.",
+      "status": "verified",
+      "verified_aspects": [
+        "Same-page9-case harness waits for visible search after each composition change",
+        "Editorial final capture and search→answer flow are present"
+      ]
+    },
+    {
+      "id": "HOME-P2-001",
+      "priority": "P2",
+      "blocking": false,
+      "claim_type": "observed",
+      "state": "Editorial status ink",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png: refreshed after scoped ink fix",
+        "rethink.css: Editorial outer status and descendants use light semantic ink"
+      ],
+      "observation": "Earlier Editorial captures had a black battery against the dark sky while other status icons were white. The refreshed390 capture has consistent light status ink.",
+      "impact": "Minor inconsistency/readability issue in the simulated status region.",
+      "change_request": "Use the same light semantic ink throughout the Editorial status subtree.",
+      "preserve": "Readable status and image-led composition.",
+      "acceptance": "Battery/time/signal/wifi are visibly consistent on the dark hero.",
+      "status": "verified",
+      "verified_aspects": [
+        "Latest Editorial 390 image inspected; battery is now white"
+      ]
+    },
+    {
+      "id": "HOME-007",
+      "priority": "P1",
+      "blocking": true,
+      "claim_type": "tested",
+      "state": "VinFast drive booking open → Escape; background interaction",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/drive-booking.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/report.json:flows.driveBookingOpenAndDismiss=true",
+        "events.tsx: booking-scoped Escape effect",
+        "rethink/page.tsx: vr-experience-overlay included in background inert detection"
+      ],
+      "observation": "The drive booking inherited a dismissal gap: Escape did not close its sheet. A scoped handler and overlay inert handling have been added.",
+      "impact": "A keyboard user can lose a predictable dismissal path and background interaction can remain available while booking is open.",
+      "change_request": "Handle Escape while the booking is open and make background inert until dismissal; restore the context without submitting a booking.",
+      "preserve": "Existing slot-selection intent and truthful request-not-confirmation boundary.",
+      "acceptance": "Open drive booking, verify background inert, press Escape, verify dialog gone and context usable; no booking/lead submission.",
+      "status": "verified",
+      "verified_aspects": [
+        "Booking opened and dismissed by Escape in targeted result",
+        "Background inert handling added for booking overlay",
+        "No booking/lead submission performed or claimed"
+      ]
+    }
+  ],
+  "verified_findings": [
+    {
+      "id": "HOME-001",
+      "scope": [
+        "Real search slot, full context title/body and separate section heading in final captures",
+        "Nine browser layout/width cases report no search/context overlap"
+      ]
+    },
+    {
+      "id": "HOME-002",
+      "scope": [
+        "Hạng của bạn and Thành viên readable across 320/390/430",
+        "Full holder preserved; narrow wrap is deliberate rather than clipped",
+        "Tier expansion and return exercised with inert/focus evidence"
+      ]
+    },
+    {
+      "id": "HOME-003",
+      "scope": [
+        "Status time/icons visibly painted with 54px reserved region",
+        "Scoped WebKit fill correction addresses prior transparent glyph issue"
+      ]
+    },
+    {
+      "id": "HOME-004",
+      "scope": [
+        "Complete amount/unit fits at320/390/430",
+        "Daily 320 intentionally omits chevron while retaining full wallet entry; accepted nonblocking adaptation"
+      ]
+    },
+    {
+      "id": "HOME-005",
+      "scope": [
+        "Visual and accessible privacy state asserted after ready-state interactions",
+        "Shown state and subsequent asset entries exercised"
+      ]
+    },
+    {
+      "id": "HOME-006",
+      "scope": [
+        "Same-page9-case harness waits for visible search after each composition change",
+        "Editorial final capture and search→answer flow are present"
+      ]
+    },
+    {
+      "id": "HOME-P2-001",
+      "scope": [
+        "Latest Editorial 390 image inspected; battery is now white"
+      ]
+    },
+    {
+      "id": "HOME-007",
+      "scope": [
+        "Booking opened and dismissed by Escape in targeted result",
+        "Background inert handling added for booking overlay",
+        "No booking/lead submission performed or claimed"
+      ]
+    }
+  ],
+  "nonblocking_tradeoffs": [
+    {
+      "id": "HOME-T01",
+      "claim_type": "observed",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-390.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-390.png"
+      ],
+      "tradeoff": "Owned assets/action occupy the first viewport; fewer secondary events are visible before scrolling. This is deliberate and should be judged against user task priority."
+    },
+    {
+      "id": "HOME-T02",
+      "claim_type": "observed",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/editorial-390.png"
+      ],
+      "tradeoff": "Editorial gives the emotional invitation priority and moves balances lower; it is an alternative intent, not universally better."
+    },
+    {
+      "id": "HOME-T03",
+      "claim_type": "observed",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/atelier-320.png",
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/daily-320.png"
+      ],
+      "tradeoff": "Some secondary metadata and narrow labels remain small. Further type changes should be tested rather than shrinking primary values or inflating every caption."
+    },
+    {
+      "id": "HOME-T04",
+      "claim_type": "observed",
+      "evidence": [
+        "/Users/huykieu/Documents/vsp-ui/output/vinclub-rethink/final/foil-active.png"
+      ],
+      "tradeoff": "Etched brand detail and physical material are restrained. This preserves readability but is not evidence of an exceptional WOW response."
+    }
+  ],
+  "missing_evidence": [
+    "No human usability/comprehension study or preference result",
+    "No physical-device gesture/haptics/GPU/FPS validation",
+    "No complete contrast/focus-trap/tab-order accessibility audit",
+    "No complete financial or booking transaction completion evidence; wallet host is scoped"
+  ],
+  "next_changes": [],
+  "limits": [
+    "Ready_with_limits accepts the scoped prototype for the next design decision, not a world-class/premium final approval.",
+    "72/100 is a provisional independent expert rating supported by the supplied artifacts, not user research or an automatic pass/fail threshold.",
+    "No evidenced unresolved P0/P1 in the scoped supplied packet; preserved source stubs and validation gaps remain explicit.",
+    "Editorial320/430 screenshots precede the nonblocking light-battery ink fix; latest390 and width-independent source scope verify that correction, not new pixels at every width.",
+    "Motion review used extracted video contact frames plus runtime timing/pose evidence; physical-device smoothness is untested.",
+    "The workflow now bounds 3-round review batches rather than allowing the parent to stop fixable work at a cap; further batches proceed autonomously when concrete unresolved work exists."
+  ],
+  "scope": "Member-persona Home prototype and supplied browser evidence. Layout/flow correctness is accepted within this scope; this is not final premium/WOW approval, native-device sign-off, live financial integration or user-research validation.",
+  "review_batch_complete": true,
+  "must_fix_remaining": [],
+  "build_context": {
+    "isolated_production_build": "parent reports completed successfully",
+    "whole_repo_tsc": "existing repo errors remain; parent changed-path grep clean after ReactNode import fix",
+    "interpretation": "separate technical validation; not visual or UX proof"
+  }
+}

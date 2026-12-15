@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-brand-themes-css-2",
+ "title": "DLS final: app/(core)/brand-themes.css part 2",
+ "prompt": "DLS packet final-app-core-brand-themes-css-2. In `app/(core)/brand-themes.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 198 [color]: `--brand-secondary: var(--brand);`\n- 199 [color]: `--primary: var(--brand);`\n- 200 [color]: `--primary-foreground: var(--brand-foreground);`\n- 201 [color]: `--foreground-brand: var(--brand);`\n- 202 [color]: `--foreground-brand-secondary: var(--brand-pressed);`\n- 255 [color]: `--brand-foreground: var(--foreground-white);`\n- 256 [color]: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 257 [color]: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 266 [color]: `--wallet-header-color: var(--brand);`\n- 269 [color]: `--wallet-selection: var(--brand);`\n- 273 [color]: `/* VinClub: official Wine Red (Hướng dẫn nhận diện VinClub 18/07/2024; app guide public/brand + Downloads PDF 17/11/2026). Was #762338 from vinclub.vn. */`\n- 286 [color]: `--wallet-header-color: var(--brand);`\n- 289 [color]: `--wallet-selection: var(--brand);`\n- 294 [color]: `--wallet-header-color: var(--brand);`\n- 297 [color]: `--wallet-selection: var(--foreground-brand-secondary);`\n- 305 [color]: `--wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), var(--background));`\n- 319 [color]: `--foreground-tertiary: var(--color-grey-400);`\n- 320 [color]: `--border: var(--color-grey-800);`\n- 321 [color]: `--border-bold: var(--color-grey-700);`\n- 323 [color]: `--input: var(--secondary);`\n- 324 [color]: `--disabled-bg: var(--color-grey-600);`\n- 325 [color]: `--disabled-fg: var(--color-grey-400);`\n- 327 [color]: `--background-muted: var(--background);`\n- 328 [color]: `--inverse: var(--color-grey-00);`\n- 329 [color]: `--inverse-foreground: var(--color-grey-1000);`\n- 330 [color]: `--foreground-brand-secondary: var(--brand);`\n- 331 [color]: `--overlay-evaluated: color-mix(in srgb, var(--secondary) 72%, transparent);`\n- 332 [color]: `--btn-secondary-bg: color-mix(in srgb, var(--foreground) 10%, transparent);`\n- 334 [color]: `--brand-foreground: var(--color-grey-1000);`\n- 335 [color]: `--primary-foreground: var(--brand-foreground);`\n- 339 [color]: `--foreground-brand: color-mix(in srgb, var(--brand) 60%, var(--foreground));`\n- 340 [color]: `--wallet-selection: var(--foreground-brand);`\n- 345 [color]: `--btn-primary-bg: var(--foreground-black);`\n- 346 [color]: `--btn-primary-fg: var(--foreground-white);`\n- 351 [color]: `--wallet-accent-foreground: var(--brand-foreground);`\n- 354 [color]: `--wallet-accent-foreground: var(--foreground-black);`\n- 358 [color]: `--wallet-background-accent: var(--brand-secondary);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-brand-themes-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/brand-themes.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(core)/brand-themes.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/brand-themes.css"
+ ]
+}

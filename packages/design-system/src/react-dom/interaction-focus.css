@@ -1,0 +1,8 @@
+/* Remove only incidental focus decoration for pointer/automatic focus.
+   Keyboard focus, component borders, and authored SVG strokes stay intact. */
+html[data-ui-focus="pointer"] :is(button,a,[tabindex]):is(:focus,:focus-visible),
+html[data-ui-focus="pointer"] :is(button,a,[tabindex]):is(:focus,:focus-visible) svg {
+ outline:none !important;
+ --tw-ring-shadow:0 0 transparent;
+ --tw-ring-offset-shadow:0 0 transparent;
+}

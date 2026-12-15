@@ -1,0 +1,16 @@
+/* Slider tiền có sẵn — track dày, phần đã kéo tô brand (màu đi qua --pct). */
+.range { appearance: none; width: 100%; height: 8px; border-radius: var(--vp-radius-indicator-round); outline: none; cursor: pointer;
+  --fill: calc(14px + (100% - 28px) * var(--pct, 0));
+  background: linear-gradient(to right, var(--brand) var(--fill), var(--secondary) var(--fill)); }
+.range::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border-radius: var(--vp-radius-indicator-round); background: var(--background);
+  border: 3px solid var(--brand); box-shadow: 0 2px 8px color-mix(in srgb, var(--foreground) 18%, transparent); }
+.range::-moz-range-thumb { width: 22px; height: 22px; border-radius: var(--vp-radius-indicator-round); background: var(--background);
+  border: 3px solid var(--brand); box-shadow: 0 2px 8px color-mix(in srgb, var(--foreground) 18%, transparent); }
+.range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ring); outline-offset: 2px; }
+.bar { transition: flex-grow .25s ease; }
+/* Thẻ kỳ hạn — theo pattern "Kế hoạch trả hàng tháng" của Vay nhanh (loan.module.css .term). */
+.terms { display: flex; gap: var(--vp-space-item-gap-compact); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--vp-space-item-gap)); padding: var(--vp-space-detail-gap) var(--vp-space-card-padding); }
+.term { position: relative; flex-shrink: 0; min-width: 116px; padding: var(--vp-space-card-padding-compact); scroll-snap-align: start; text-align: center; background: var(--secondary);
+  border-radius: var(--radius-14); border: 1px solid var(--border-secondary); }
+.term[aria-pressed=true] { border-color: var(--brand); background: var(--background); box-shadow: 0 1px 3px color-mix(in srgb, var(--brand) 15%, transparent); }
+.termCheck { position: absolute; right: 0; top: 0; background: var(--brand); color: var(--brand-foreground); border-radius: 0 var(--radius-14) 0 var(--vp-radius-checkbox); }

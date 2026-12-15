@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "template-form",
+  "name": "FormScreen",
+  "tier": "composite",
+  "purpose": "Compose the existing form Screen, Header, content and bottom actions.",
+  "anatomy": [
+    {
+      "slot": "div",
+      "required": false
+    },
+    {
+      "slot": "div-2",
+      "required": false
+    }
+  ],
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "onSubmit": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "onSecondary": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "header": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    }
+  },
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md"
+  },
+  "spacing": [
+    {
+      "relation": ".vp-product-inline-template-form-1: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".vp-product-inline-template-form-1: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".vp-product-inline-template-form-2: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".vp-product-inline-template-form-2: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": ".vp-product-inline-template-form-2: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Screen owns the existing root data-slot=screen. Header, actions and feedback retain their existing slots; this component annotates only its owned DOM without an added wrapper."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "final-gn-system-src-react-dom-styles-utilities-vinclub-home-ui-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/vinclub-home-ui.css part 1",
+ "prompt": "DLS packet final-gn-system-src-react-dom-styles-utilities-vinclub-home-ui-css-1. In `packages/design-system/src/react-dom/styles/utilities/vinclub-home-ui.css` replace EVERY literal on these lines (7 uses) with DLS tokens:\n- 61 [color]: `color: var(--ink);`\n- 83 [color]: `background: linear-gradient(var(--vsp-v15-angle-118deg), var(--color-grey-800), var(--color-grey-1000) 68%) !important;`\n- 97 [color]: `.vh-service-glyph[data-treatment=\"duotone\"] { color:var(--vp-color-foreground-primary); border-radius:var(--vp-radius-list-group); background:color-mix(in srgb,`\n- 110 [color]: `.vh-page[data-home-ui=\"v15\"] .vh-phone .vh-wallet-choose button { display:flex;align-items:center;justify-content:center;gap:var(--vp-space-inline-md);min-heigh`\n- 154 [color]: `& .vh-phone .vh-pocket svg .vh-rim { stroke:color-mix(in srgb,var(--color-grey-00) 22%,transparent)!important; }`\n- 174 [color]: `background:color-mix(in srgb,var(--vinclub-primary-gold) 16%,var(--color-grey-00));`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-gn-system-src-react-dom-styles-utilities-vinclub-home-ui-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vinclub-home-ui.css"
+ ],
+ "uses": 7,
+ "minDrop": 6,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/vinclub-home-ui.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vinclub-home-ui.css"
+ ]
+}

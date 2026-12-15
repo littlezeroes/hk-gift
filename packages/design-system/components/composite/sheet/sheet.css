@@ -1,0 +1,145 @@
+/* Sheet paint and edge-state contract: spec.json. Radix owns focus and dismissal. */
+@layer utilities {
+  [data-slot="sheet"], [data-slot="sheet-overlay"] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: var(--vp-color-background-contextual-overlay);
+  }
+  [data-slot="sheet-content"] {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vp-space-stack-lg);
+    background-color: var(--vp-color-background-surface-primary);
+    box-shadow: var(--vp-elevation-dialog);
+    border-color: var(--vp-color-border-primary);
+    transition-property: all;
+    transition-timing-function: var(--vp-motion-control-easing);
+  }
+  [data-slot="sheet-close-button"] {
+    position: absolute;
+    top: var(--vp-space-stack-lg);
+    right: var(--vp-space-stack-lg);
+    border-radius: var(--vp-radius-input-corner-small);
+    opacity: var(--vp-x-sheet-close-opacity);
+    transition-property: opacity;
+    transition-duration: var(--vp-motion-control-duration);
+    transition-timing-function: var(--vp-motion-control-easing);
+  }
+  [data-slot="sheet-close-icon"] {
+    width: var(--vp-x-sheet-close-icon);
+    height: var(--vp-x-sheet-close-icon);
+  }
+  [data-slot="sheet-close-label"] {
+    position: absolute;
+    width: var(--vp-x-sheet-hidden-label);
+    height: var(--vp-x-sheet-hidden-label);
+    padding: 0;
+    margin: calc(-1 * var(--vp-x-sheet-hidden-label));
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  [data-slot="sheet-footer"] {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vp-space-stack-sm);
+    padding: var(--vp-space-stack-lg);
+  }
+  [data-slot="sheet-title"] {
+    font-weight: var(--vp-type-sheet-title-weight);
+    color: var(--vp-color-foreground-primary);
+  }
+  [data-slot="sheet-description"] {
+    font-size: var(--vp-type-input-text-size);
+    line-height: var(--vp-type-input-text-line-height);
+    color: var(--vp-color-component-surface-muted);
+  }
+  [data-slot="sheet-content"][data-side] {
+    box-shadow: var(--vp-elevation-edge-sheet);
+    border-style: solid;
+  }
+  [data-slot="sheet-content"][data-side="right"] {
+    inset-block: 0;
+    right: 0;
+    height: 100%;
+    width: calc(var(--vp-x-sheet-edge-width) * 100%);
+    border-left-width: var(--vp-x-sheet-stroke);
+  }
+  [data-slot="sheet-content"][data-side="left"] {
+    inset-block: 0;
+    left: 0;
+    height: 100%;
+    width: calc(var(--vp-x-sheet-edge-width) * 100%);
+    border-right-width: var(--vp-x-sheet-stroke);
+  }
+  [data-slot="sheet-content"][data-side="top"] {
+    inset-inline: 0;
+    top: 0;
+    height: auto;
+    border-bottom-width: var(--vp-x-sheet-stroke);
+  }
+  [data-slot="sheet-content"][data-side="bottom"] {
+    inset-inline: 0;
+    bottom: 0;
+    height: auto;
+    border-top-width: var(--vp-x-sheet-stroke);
+  }
+  [data-slot="sheet-close-button"][data-state="open"] {
+    background-color: var(--vp-color-background-surface-secondary);
+  }
+  [data-slot="sheet-close-button"]:focus {
+    box-shadow: 0 0 0 var(--vp-size-focus-ring) var(--vp-color-background-surface-primary),
+      0 0 0 calc(2 * var(--vp-size-focus-ring)) var(--vp-color-component-surface-ring);
+    outline-style: none;
+  }
+  [data-slot="sheet-close-button"]:disabled { pointer-events: none; }
+  @media (hover: hover) {
+    [data-slot="sheet-close-button"]:hover { opacity: var(--vp-x-sheet-close-hover-opacity); }
+  }
+  [data-slot="sheet"].vp-sheet-overlay[data-state="open"],
+  [data-slot="sheet-overlay"].vp-sheet-overlay[data-state="open"] {
+    animation: vp-sheet-fade-in var(--vp-x-sheet-fade-duration) var(--vp-x-sheet-animation-easing);
+  }
+  [data-slot="sheet"].vp-sheet-overlay[data-state="closed"],
+  [data-slot="sheet-overlay"].vp-sheet-overlay[data-state="closed"] {
+    animation: vp-sheet-fade-out var(--vp-x-sheet-fade-duration) var(--vp-x-sheet-animation-easing);
+  }
+  [data-slot="sheet-content"][data-side][data-state="open"] {
+    animation-duration: var(--vp-x-sheet-enter-duration);
+    animation-timing-function: var(--vp-motion-control-easing);
+    transition-duration: var(--vp-x-sheet-enter-duration);
+  }
+  [data-slot="sheet-content"][data-side][data-state="closed"] {
+    animation-duration: var(--vp-x-sheet-exit-duration);
+    animation-timing-function: var(--vp-motion-control-easing);
+    transition-duration: var(--vp-x-sheet-exit-duration);
+  }
+  [data-slot="sheet-content"][data-side="right"][data-state="open"] { animation-name: vp-sheet-right; }
+  [data-slot="sheet-content"][data-side="left"][data-state="open"] { animation-name: vp-sheet-left; }
+  [data-slot="sheet-content"][data-side="top"][data-state="open"] { animation-name: vp-sheet-top; }
+  [data-slot="sheet-content"][data-side="bottom"][data-state="open"] { animation-name: vp-sheet-bottom; }
+  [data-slot="sheet-content"][data-side="right"][data-state="closed"] { animation-name: vp-sheet-right-out; }
+  [data-slot="sheet-content"][data-side="left"][data-state="closed"] { animation-name: vp-sheet-left-out; }
+  [data-slot="sheet-content"][data-side="top"][data-state="closed"] { animation-name: vp-sheet-top-out; }
+  [data-slot="sheet-content"][data-side="bottom"][data-state="closed"] { animation-name: vp-sheet-bottom-out; }
+  @media (width >= 40rem) {
+    [data-slot="sheet-content"]:is([data-side="right"], [data-side="left"]) {
+      max-width: var(--vp-x-sheet-maximum-width);
+    }
+  }
+}
+@keyframes vp-sheet-fade-in { from { opacity: var(--vp-x-sheet-hidden-opacity); } }
+@keyframes vp-sheet-fade-out { to { opacity: var(--vp-x-sheet-hidden-opacity); } }
+@keyframes vp-sheet-right { from { transform: translateX(100%); } }
+@keyframes vp-sheet-left { from { transform: translateX(-100%); } }
+@keyframes vp-sheet-top { from { transform: translateY(-100%); } }
+@keyframes vp-sheet-bottom { from { transform: translateY(100%); } }
+@keyframes vp-sheet-right-out { to { transform: translateX(100%); } }
+@keyframes vp-sheet-left-out { to { transform: translateX(-100%); } }
+@keyframes vp-sheet-top-out { to { transform: translateY(-100%); } }
+@keyframes vp-sheet-bottom-out { to { transform: translateY(100%); } }

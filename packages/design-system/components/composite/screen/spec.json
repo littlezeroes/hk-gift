@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "screen",
+  "name": "Screen",
+  "tier": "composite",
+  "purpose": "Arrange the screen header, scrollable content, footer and navigation clearance.",
+  "anatomy": [
+    {
+      "slot": "home",
+      "required": false
+    },
+    {
+      "slot": "home-bar",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "safe-top",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "tab-bar",
+      "required": false
+    },
+    {
+      "slot": "system-home-bar",
+      "required": false
+    },
+    {
+      "slot": "preview-bezel",
+      "required": false
+    },
+    {
+      "slot": "preview-display",
+      "required": false
+    },
+    {
+      "slot": "preview-island",
+      "required": false
+    },
+    {
+      "slot": "device-frame",
+      "required": false
+    },
+    {
+      "slot": "battery",
+      "required": false
+    },
+    {
+      "slot": "battery-level",
+      "required": false
+    },
+    {
+      "slot": "battery-terminal",
+      "required": false
+    },
+    {
+      "slot": "status-battery",
+      "required": false
+    },
+    {
+      "slot": "face-alignment",
+      "required": false
+    },
+    {
+      "slot": "biometric-hud",
+      "required": false
+    },
+    {
+      "slot": "biometric-prompt",
+      "required": false
+    },
+    {
+      "slot": "native-sheet",
+      "required": false
+    }
+  ],
+  "props": {
+    "header": {
+      "type": "object",
+      "description": "Existing signature: ReactNode."
+    },
+    "footer": {
+      "type": "object",
+      "description": "Existing signature: ReactNode."
+    },
+    "tabBar": {
+      "type": "object",
+      "description": "Existing signature: ReactNode."
+    },
+    "tabBarHomeIndicator": {
+      "type": "boolean",
+      "default": true
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing signature: ReactNode."
+    },
+    "scroll": {
+      "type": "boolean",
+      "default": true
+    },
+    "background": {
+      "type": "object",
+      "description": "Existing signature: Extract<ColorToken,'backgroundSurfacePrimary'|'backgroundSurfaceSubPrimary'|'backgroundSurfaceSecondary'>.",
+      "default": "backgroundSurfacePrimary"
+    },
+    "safeTop": {
+      "type": "boolean",
+      "default": true
+    },
+    "className": {
+      "type": "string"
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing signature: CSSProperties."
+    },
+    "profile": {
+      "type": "enum",
+      "enum": [
+        "compact-frame",
+        "showcase-frame",
+        "wallet-display",
+        "comparison",
+        "scanner-display",
+        "payment-display",
+        "festival-bezel",
+        "festival-display",
+        "driver-bezel",
+        "driver-display",
+        "loan-bezel",
+        "loan-display",
+        "mini-wallet"
+      ],
+      "description": "Physical preview bezel or display treatment."
+    },
+    "from": {
+      "type": "enum",
+      "enum": [
+        "compact",
+        "tablet"
+      ],
+      "description": "Viewport at which loan preview chrome is visible."
+    },
+    "body": {
+      "type": "enum",
+      "enum": [
+        "standard",
+        "soft"
+      ],
+      "description": "Native IA battery body contour."
+    },
+    "cap": {
+      "type": "boolean",
+      "description": "Show the terminal on the compact charge gauge."
+    },
+    "roundedTop": {
+      "type": "boolean",
+      "description": "Draw the curved top edge of the native sheet artwork."
+    }
+  },
+  "states": [
+    "safe-top",
+    "header",
+    "footer",
+    "tab-bar",
+    "scroll",
+    "static",
+    "secondary",
+    "sub-primary",
+    "inverse",
+    "white"
+  ],
+  "tokens": {
+    "root.fill": "color-background-surface-primary",
+    "root.fill@secondary": "color-background-surface-secondary",
+    "root.fill@sub-primary": "color-background-surface-sub-primary",
+    "content.padding-block": "space-stack-lg",
+    "content.height@tab-bar": "layout-tab-bar",
+    "content.gap@tab-bar": "space-section-gap",
+    "home.height": "size-surface-home-area",
+    "home.padding-block": "space-stack-sm",
+    "home-bar.fill": "color-foreground-primary",
+    "home-bar.radius": "radius-indicator-round",
+    "home-bar.width": "size-surface-home-width",
+    "home-bar.height": "size-home-indicator-height",
+    "system-home-bar.width": "size-home-indicator-width",
+    "system-home-bar.height": "size-home-indicator-height",
+    "system-home-bar.radius": "radius-indicator-round",
+    "system-home-bar.fill": "color-foreground-primary",
+    "system-home-bar.fill@inverse": "color-foreground-inverse",
+    "system-home-bar.fill@white": "color-foreground-white",
+    "preview-bezel.width": "layout-screen-width",
+    "preview-bezel.height": "layout-phone-preview-height",
+    "preview-bezel.padding-inline": "space-card-padding-compact",
+    "preview-bezel.radius": "x-screen-scanner-bezel-radius",
+    "preview-bezel.fill": "color-component-qr-preview-phone-inset",
+    "preview-bezel.shadow": "elevation-preview-device",
+    "preview-bezel.stroke-width@inner": "size-button-stroke",
+    "preview-bezel.stroke@inner": "color-component-qr-preview-phone-inner-edge",
+    "preview-bezel.stroke-width@outer": "size-surface-stroke",
+    "preview-bezel.stroke@outer": "color-component-qr-preview-phone-rim",
+    "preview-display.radius": "x-screen-scanner-display-radius",
+    "preview-display.fill": "color-background-absolute-black",
+    "preview-island.width": "x-screen-device-island-width",
+    "preview-island.height": "x-screen-device-island-height",
+    "preview-island.radius": "radius-card-medium",
+    "preview-island.gap": "space-section-gap",
+    "device-frame.radius@compact-frame": "x-screen-compact-device-frame-radius",
+    "device-frame.radius@showcase-frame": "x-screen-showcase-device-frame-radius",
+    "device-frame.radius@wallet-display": "x-screen-wallet-phone-display-radius",
+    "device-frame.radius@comparison": "x-screen-comparison-preview-radius",
+    "device-frame.radius@scanner-display": "x-screen-scanner-display-radius",
+    "device-frame.radius@payment-display": "x-screen-payment-phone-display-radius",
+    "device-frame.radius@festival-bezel": "x-screen-festival-bezel-radius",
+    "device-frame.radius@festival-display": "x-screen-festival-display-radius",
+    "device-frame.radius@driver-bezel": "x-screen-driver-home-bezel-radius",
+    "device-frame.radius@driver-display": "x-screen-driver-home-display-radius",
+    "device-frame.radius@loan-bezel": "x-screen-loan-phone-bezel-radius",
+    "device-frame.radius@loan-display": "x-screen-loan-phone-display-radius",
+    "battery.radius@soft": "x-screen-battery-body-radius",
+    "battery-level.radius": "x-screen-battery-seam-radius",
+    "status-battery.radius@flow-preview": "x-screen-battery-rounded-body-radius",
+    "status-battery.radius@terminal": "x-screen-battery-cap-radius",
+    "battery.width": "size-status-battery-width",
+    "battery.height": "size-status-battery-height",
+    "battery-terminal.height": "size-status-battery-cap-height",
+    "native-sheet.radius": "x-screen-native-sheet-screen-radius",
+    "face-alignment.radius": "x-screen-face-alignment-mask-radius",
+    "biometric-hud.radius": "x-screen-biometric-hud-radius",
+    "biometric-prompt.radius": "x-screen-biometric-preview-radius",
+    "device-frame.radius@mini-wallet": "x-screen-mini-wallet-preview-radius"
+  },
+  "spacing": [
+    {
+      "relation": "section gap within screen",
+      "level": 1,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "stack lg within screen",
+      "level": 1,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "stack sm within screen",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep existing tab-bar clearance arithmetic, safe-area behavior and conditional home indicator. Custom backgrounds remain the original three semantic enum names.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

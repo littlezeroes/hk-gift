@@ -1,0 +1,11 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';
+const require=createRequire('/Users/huykieu/Documents/vsp-ui/prototype/package.json');
+const {chromium}=require('playwright');
+const bundle=JSON.parse(fs.readFileSync('/Users/huykieu/Documents/vsp-ui/vcl-design/public/catalog/bundle.json','utf8'));
+const map=new Map(bundle.engine.caseGroups.flatMap(g=>g.cases).map(c=>[c.id,c.setup.catalog]));
+const ids=process.argv.slice(3),out=process.argv[2];
+const b=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await b.newContext({viewport:{width:393,height:852},deviceScaleFactor:1});
+await ctx.addInitScript(()=>{const m=()=>{if(!document.documentElement)return false;document.documentElement.dataset.framed='1';return true};if(!m())new MutationObserver((_,o)=>{if(m())o.disconnect()}).observe(document,{childList:true});});
+await Promise.all(ids.map(async id=>{const p=await ctx.newPage();try{await p.goto('http://localhost:3366'+map.get(id)+(map.get(id).includes('?')?'&':'?')+'preview=frozen',{waitUntil:'load',timeout:60000});await p.waitForTimeout(6000);await p.screenshot({path:`${out}/${id}.png`});}catch(e){console.log(id,e.message.slice(0,80))}await p.close();}));
+await b.close();console.log('done');

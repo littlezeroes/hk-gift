@@ -1,0 +1,22 @@
+{
+ "id": "tokens-extra-2",
+ "title": "tokens: color.extra part 2 (app/(vinpay)/globals.css)",
+ "prompt": "Token packet tokens-extra-2 (part 2/13 of the color.extra work). Read docs/dls/ARCHITECTURE.md §3.2–3.3 and the layer \"Extra (colour)\" (user 25/11/2026).\nIn `app/(vinpay)/globals.css` replace EVERY one of these 22 colour uses (line: code — role/value):\n- 1051: `--border: var(--vp-palette-ui-foundation-border-2);` — border var(--vp-palette-ui-foundation-border-2)\n- 1052: `--border-border: var(--vp-palette-ui-foundation-border-2);` — border var(--vp-palette-ui-foundation-border-2)\n- 1104: `--brand-foreground: var(--vp-palette-ui-foundation-brand-foreground-2);` — foreground var(--vp-palette-ui-foundation-brand-foreground-2)\n- 1105: `--foreground: var(--vp-palette-ui-foundation-brand-foreground-2);` — foreground var(--vp-palette-ui-foundation-brand-foreground-2)\n- 1140: `--brand-foreground: var(--vp-palette-ui-foundation-brand-foreground-4);` — foreground var(--vp-palette-ui-foundation-brand-foreground-4)\n- 1141: `--foreground: var(--vp-palette-ui-foundation-brand-foreground-4);` — foreground var(--vp-palette-ui-foundation-brand-foreground-4)\n- 1202: `--foreground: var(--vp-palette-ui-foundation-foreground-5);` — foreground var(--vp-palette-ui-foundation-foreground-5)\n- 1207: `--brand-foreground: var(--vp-palette-ui-foundation-foreground-5);` — foreground var(--vp-palette-ui-foundation-foreground-5)\n- 1258: `--background-muted: var(--vp-palette-ui-foundation-background-muted-3);` — background var(--vp-palette-ui-foundation-background-muted-3)\n- 1266: `--btn-secondary-bg: var(--vp-palette-ui-foundation-background-muted-3);` — background var(--vp-palette-ui-foundation-background-muted-3)\n- 989: `--background: var(--vp-palette-ui-foundation-background);` — background var(--vp-palette-ui-foundation-background)\n- 990: `--background-muted: var(--vp-palette-ui-foundation-background-muted);` — background var(--vp-palette-ui-foundation-background-muted)\n- 992: `--foreground: var(--vp-palette-ui-foundation-foreground);` — foreground var(--vp-palette-ui-foundation-foreground)\n- 993: `--foreground-secondary: var(--vp-palette-ui-foundation-foreground-secondary);` — foreground var(--vp-palette-ui-foundation-foreground-secondary)\n- 994: `--foreground-tertiary: var(--vp-palette-ui-foundation-foreground-tertiary);` — foreground var(--vp-palette-ui-foundation-foreground-tertiary)\n- 996: `--foreground-brand: var(--vp-palette-ui-foundation-foreground-brand);` — foreground var(--vp-palette-ui-foundation-foreground-brand)\n- 997: `--brand-foreground: var(--vp-palette-ui-foundation-brand-foreground);` — foreground var(--vp-palette-ui-foundation-brand-foreground)\n- 998: `--btn-secondary-bg: var(--vp-palette-ui-foundation-secondary);` — background var(--vp-palette-ui-foundation-secondary)\n- 1002: `--ring: var(--vp-palette-ui-foundation-foreground-brand);` — border var(--vp-palette-ui-foundation-foreground-brand)\n- 1003: `--disabled-bg: var(--vp-palette-ui-foundation-disabled-bg);` — background var(--vp-palette-ui-foundation-disabled-bg)\n- 1004: `--disabled-fg: var(--vp-palette-ui-foundation-disabled-fg);` — foreground var(--vp-palette-ui-foundation-disabled-fg)\n- 1006: `--foreground-success: var(--vp-palette-ui-foundation-foreground-success);` — foreground var(--vp-palette-ui-foundation-foreground-success)\nFor each: if a token in color.extra already exists with the same purpose AND value, reuse it; otherwise add one to packages/tokens/source/color.tokens.json group color.extra.{role}.{purpose} (published --vp-color-extra-{role}-{purpose}). Name by PURPOSE from the variable/selector name, never by value or hue. $value references a palette primitive in every mode (light, dark, gsm) like the neighbouring Semantic tokens; $description = what it is for + where used. Missing exact value in the palette → add the primitive on the standard grid step (§3.2 rule 8), never a near colour. Do not change values; do not touch Figma-aligned Semantic groups.\nYou must finish ALL 22 uses in this run (the gate requires at least 18 replaced). Then run npm run tokens:publish && npm run ds:ontology && npm run ds:check and fix what this broke.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/globals.css"
+ ],
+ "uses": 22,
+ "minDrop": 18,
+ "allowedPaths": [
+  "app/(vinpay)/globals.css",
+  "packages/tokens/",
+  "docs/ui/",
+  "packages/design-system/generated/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/globals.css"
+ ]
+}

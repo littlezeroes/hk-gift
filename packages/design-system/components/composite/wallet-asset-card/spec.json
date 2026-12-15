@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "wallet-asset-card",
+  "name": "WalletAssetCard",
+  "tier": "composite",
+  "purpose": "Render the existing host-styled polymorphic wallet asset container.",
+  "anatomy": [
+    {
+      "slot": "span",
+      "required": false
+    },
+    {
+      "slot": "small",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "artwork",
+      "required": false
+    }
+  ],
+  "props": {
+    "as": {
+      "type": "enum",
+      "enum": [
+        "div",
+        "button"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "value": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "note": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "adornment": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Existing TypeScript signature: (event: MouseEvent<HTMLElement>) => void."
+    },
+    "kind": {
+      "type": "enum",
+      "enum": [
+        "bill-wallet",
+        "bill-pocket",
+        "rewards-pouch",
+        "unpack-tray",
+        "unpack-note",
+        "metal-card",
+        "unpack-card",
+        "unpack-pocket",
+        "membership-tier",
+        "leather-card",
+        "leather-back"
+      ],
+      "description": "Native artwork silhouette, including the component-owned contour on child artwork and pseudo-elements."
+    }
+  },
+  "states": [
+    "div",
+    "button",
+    "children",
+    "default-content"
+  ],
+  "tokens": {
+    "artwork.radius@leather-card": "x-wallet-asset-card-leather-card-radius",
+    "artwork.radius@unpack-card": "x-wallet-asset-card-unpack-card-radius",
+    "artwork.radius@unpack-card-unpack-card-mark": "x-wallet-asset-card-unpack-card-mark-radius",
+    "artwork.radius@unpack-pocket": "x-wallet-asset-card-unpack-pocket-radius",
+    "artwork.radius@unpack-tray": "x-wallet-asset-card-unpack-tray-radius",
+    "artwork.radius@unpack-note": "x-wallet-asset-card-unpack-note-radius",
+    "artwork.radius@metal-card": "x-wallet-asset-card-metal-chip-radius",
+    "artwork.radius@leather-back": "x-wallet-asset-card-leather-pocket-radius",
+    "artwork.radius@bill-wallet": "x-wallet-asset-card-leather-pocket-radius",
+    "artwork.radius@bill-pocket": "x-wallet-asset-card-leather-pocket-radius",
+    "artwork.radius@rewards-pouch": "x-wallet-asset-card-pouch-tab-radius",
+    "artwork.radius@membership-tier": "x-wallet-asset-card-metal-chip-radius"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

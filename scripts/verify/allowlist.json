@@ -1,0 +1,78 @@
+{
+ "skip": {},
+ "screens": {
+  "TI-vpoint": {
+   "masks": [
+    {
+     "x": 0,
+     "y": 165,
+     "w": 16,
+     "h": 90
+    }
+   ],
+   "reason": "13px sliver of the neighbouring wallet card peeking at the left edge of the VPoint card deck (Home > Tiện ích iframe) differs run to run. Mask = that sliver only."
+  },
+  "TI-vpoint-empty": {
+   "masks": [
+    {
+     "x": 0,
+     "y": 165,
+     "w": 16,
+     "h": 90
+    }
+   ],
+   "reason": "Same peeking-card sliver as TI-vpoint."
+  },
+  "TI-vpoint-terms-hidden": {
+   "masks": [
+    {
+     "x": 0,
+     "y": 165,
+     "w": 16,
+     "h": 90
+    }
+   ],
+   "reason": "Same peeking-card sliver as TI-vpoint (same card deck)."
+  },
+  "ND-deposit-level-1": {
+   "variants": true,
+   "reason": "Two discrete renders of the KYC dialog (horizontal 'Để sau | Xác thực ngay' with legacy sizes, or vertical with DLS default sizes): the legacy dialog <style precedence> sometimes lands after paint. Both renders recorded as accepted variants; any third render fails."
+  },
+  "ND-withdraw-level-1": {
+   "variants": true,
+   "reason": "Two discrete renders of the KYC dialog (horizontal 'Để sau | Xác thực ngay' with legacy sizes, or vertical with DLS default sizes): the legacy dialog <style precedence> sometimes lands after paint. Both renders recorded as accepted variants; any third render fails."
+  },
+  "VS-topup-phone-complete": {
+   "variants": true,
+   "reason": "Amount chips: border tone differs in ~1 of 18 loads (discrete, two renders). Both recorded as accepted variants."
+  },
+  "VS-data-phone-complete": {
+   "variants": true,
+   "reason": "Same amount-chip border variant as VS-topup-phone-complete."
+  },
+  "VS-saved-bill-tab-unchecked": {
+   "variants": true,
+   "reason": "One 44px provider logo decodes to a slightly different raster in ~2 of 18 loads. Both renders recorded as accepted variants."
+  },
+  "VS-internet-input-empty": {
+   "variants": true,
+   "reason": "Provider logo (23x24 px) raster differs in ~2 of 18 loads. Both renders recorded as accepted variants."
+  },
+  "VS-internet-input-filled": {
+   "variants": true,
+   "reason": "Same provider-logo raster variant as VS-internet-input-empty."
+  },
+  "VS-water-provider-focus-list": {
+   "variants": true,
+   "reason": "The 'Cấp nước Đồng Nai' provider logo (44px, 22,494) is drawn at two resampling qualities (sharper/softer) from load to load. Both renders recorded as accepted variants."
+  },
+  "VS-provider-focus-list": {
+   "variants": true,
+   "reason": "The 'Cấp nước Đồng Nai' provider logo (44px, 22,494) is drawn at two resampling qualities (sharper/softer) from load to load. Both renders recorded as accepted variants."
+  },
+  "VS-home-step-water": {
+   "variants": true,
+   "reason": "The 'Cấp nước Đồng Nai' provider logo (44px, 22,494) is drawn at two resampling qualities (sharper/softer) from load to load. Both renders recorded as accepted variants."
+  }
+ }
+}

@@ -1,0 +1,1790 @@
+{
+  "flow": "deposit",
+  "title": "Nạp / Rút tiền",
+  "owner": "payment-owner:deposit",
+  "inputs": {
+    "prd": [
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_PRD_Na_p_Ru_t_tie_n.txt",
+        "sections": [
+          "UC_1.1.5.1 Nạp TCB",
+          "UC_1.1.5.2 Rút TCB",
+          "UC_1.1.5.3 Nạp Napas",
+          "Bảng hạn mức",
+          "Popup xác thực TCB",
+          "Popup thoát form Napas"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_PRD__To_ng_quan_ti_nh_na_ng_Lie_n_ke_t_Na_p_Ru_t_Hu_y_lie_n_ke_t_vi_ca_nha_n.txt",
+        "sections": [
+          "3.2 Hành trình B Nạp",
+          "3.2 Hành trình C Rút",
+          "Điểm nổi bật (bảo trì, Soft OTP, masking)"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_4_MOM_Review_PRD_Lie_n_ke_t_nga_n_ha_ng_Na_p_ru_t_tie_n.txt",
+        "sections": [
+          "3.2 Nạp, rút tiền (gộp màn nhập số tiền + xác nhận)"
+        ]
+      }
+    ],
+    "figma": [
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "9:25601",
+        "name": "Rút tiền"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40018629:29087",
+        "name": "Rút tiền · Edge case"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:194575",
+        "name": "Input + chọn nguồn tiền"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:181177",
+        "name": "Nạp · Edge case"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:181154",
+        "name": "Xác thực OTP"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:181305",
+        "name": "qua app bank"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:181324",
+        "name": "xác thực từ bank"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020881:181287",
+        "name": "Auto topup"
+      },
+      {
+        "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+        "node": "40020884:194995",
+        "name": "chi tiết giao dịch"
+      }
+    ]
+  },
+  "decisions_applied": [
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "D005",
+    "D007",
+    "D009",
+    "D011",
+    "D012",
+    "D013",
+    "D014",
+    "D015",
+    "D020",
+    "D021",
+    "D028",
+    "D045",
+    "D046",
+    "D047",
+    "D048"
+  ],
+  "notes": [
+    "Nhãn số tiền: \"Số tiền nạp\" / \"Số tiền rút\" (D002). Dòng tổng: \"Tổng nạp\" / \"Tổng trừ từ ví\" như code hiện tại.",
+    "Phí luôn \"Miễn phí\" theo PRD nhưng vẫn đi nhịp không realtime 0,9s + skeleton 0,6s (D005).",
+    "Hạn mức theo PRD_10: min 10.000đ, max 100.000.000đ/giao dịch cho cả Nạp và Rút; Nạp 100.000.000đ/ngày. Lỗi số tiền theo D009 (dòng đỏ dưới số, không dialog).",
+    "Phụ thuộc Liên kết: chưa có nguồn → luồng Liên kết (trang Liên kết tài khoản/thẻ); nút Thêm ngân hàng trong SourcePicker / sheet Rút tiền về cũng đi luồng đó. Không lập case Liên kết ở phiếu này.",
+    "Chart hiện có (r19-deposit / r19-withdraw) trỏ Figma k8O71GbRiiWsL0xG0f1qSh; catalog draft-deposit đã ghi DaYK 40020881:181153 làm nguồn đối chiếu xác thực.",
+    "Edge case Figma (trái→phải, trên→dưới): Nạp 181178/Rút 29088 = vượt tối đa giao dịch · 181179/29089 = dưới tối thiểu · 181180/29090 = vượt hạn mức ngày · 181181/29091 = vượt hạn mức tháng.",
+    "Lỗi số tiền trong Figma: số đen, dòng lỗi đỏ căn giữa. D009 thắng: dòng lỗi đỏ căn phải ngay dưới số.",
+    "Figma có hàng gợi ý số tiền trên bàn phím: 200.000 / 2.000.000 / 20.000.000 ở lỗi giao dịch; 100.000 / 200.000 / 500.000 ở lỗi ngày/tháng.",
+    "2026-11-19 owner: D031 Nạp/Rút đi Face ID → Smart OTP dùng chung → bước ngân hàng. Thời gian xử lý dự kiến của Rút ghi “Tối đa 10 phút” (suy từ PRD_10 callback/enquiry 10 phút) — chờ PO chốt câu chữ.",
+    "2026-11-20: D045, D046, D047 — tạm ẩn bill/tổng, input 32px, phí giữ nguyên; sheet Sinh lời theo ảnh tham chiếu; bỏ dòng Rút tối đa. Lợi ích/ngày là ước tính theo EARN_RATE hiện có và 365 ngày, không dùng biểu phí/lãi suất ZaloPay."
+  ],
+  "cases": [
+    {
+      "id": "deposit-amount-empty",
+      "group": "happy",
+      "title": "Nạp · chưa nhập tiền",
+      "source": "PRD+Figma",
+      "prd_quote": "Nhập số tiền → xác thực → hiển thị trạng thái giao dịch",
+      "figma_node": "40020881:181156",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "empty"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "empty",
+        "state": "F01-S01",
+        "chart_case": "ND-deposit-empty"
+      },
+      "chart_label": "Nạp · chưa nhập · nút Nạp tiền khoá · hoá đơn ẩn giữ chỗ",
+      "status": "built"
+    },
+    {
+      "id": "deposit-amount-ready",
+      "group": "happy",
+      "title": "Nạp · đã nhập, miễn phí",
+      "source": "PRD+Figma",
+      "prd_quote": "các giao dịch với TCB hiện tại không có Fee/ Tax/ Discount",
+      "figma_node": "40020881:181160",
+      "pattern": "MoneyScreen + PayBill",
+      "props": {
+        "purpose": "topup",
+        "variant": "ready"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "ready",
+        "state": "F01-S02",
+        "chart_case": "ND-deposit-ready"
+      },
+      "chart_label": "Ngừng gõ 0,9s · skeleton 0,6s · Phí Miễn phí · Tổng nạp",
+      "status": "built"
+    },
+    {
+      "id": "deposit-quick-amount",
+      "group": "happy",
+      "title": "Nạp · gợi ý số tiền nhanh",
+      "source": "PRD+Figma",
+      "prd_quote": "Quick Amount: 100k 200k 500k 1M",
+      "figma_node": "40020881:181178, 40020881:181180",
+      "pattern": "MoneyScreen + AmountSuggestions (mới)",
+      "props": {
+        "purpose": "topup",
+        "variant": "quick-amount"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "quick-amount",
+        "state": "F01-S26",
+        "chart_case": "ND-deposit-quick-amount"
+      },
+      "chart_label": "Chạm 100k / 200k / 500k / 1M → điền số · chip khớp tô đen",
+      "status": "dropped",
+      "note": "D038: bỏ, chủ dự án không yêu cầu"
+    },
+    {
+      "id": "deposit-source-picker",
+      "group": "source",
+      "title": "Nạp · chọn nguồn (nhiều ngân hàng/thẻ)",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị: Tên ngân hàng · Số tài khoản rút gọn",
+      "figma_node": "40020881:194575",
+      "pattern": "SourceCards + SourcePicker",
+      "props": {
+        "purpose": "topup",
+        "overlay": "source"
+      },
+      "catalog": {
+        "flow": "F19",
+        "view": "sources",
+        "variant": "default",
+        "state": "F19-S01",
+        "chart_case": "DC-amount-source-sheet"
+      },
+      "chart_label": "Xem tất cả · sheet nguồn · thẻ chọn viền đen + tick",
+      "status": "built"
+    },
+    {
+      "id": "deposit-no-linked",
+      "group": "source",
+      "title": "Nạp · chưa liên kết ngân hàng",
+      "source": "PRD",
+      "prd_quote": "Hoặc màn hình Nạp tiền khi chưa có ngân hàng liên kết",
+      "figma_node": "—",
+      "pattern": "MoneyScreen + Notice",
+      "props": {
+        "purpose": "topup",
+        "variant": "no-linked"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "no-linked",
+        "state": "F01-S24",
+        "chart_case": "ND-deposit-level-2"
+      },
+      "chart_label": "Chưa có nguồn · Thêm ngân hàng → luồng Liên kết · Để sau đóng",
+      "status": "built"
+    },
+    {
+      "id": "deposit-source-maintenance",
+      "group": "source",
+      "title": "Nạp · ngân hàng nguồn bảo trì / gián đoạn",
+      "source": "PRD",
+      "prd_quote": "Hiển thị cảnh báo bảo trì/quá tải của ngân hàng liên kết",
+      "figma_node": "—",
+      "pattern": "MoneyScreen + SourceCards(invalid)",
+      "props": {
+        "purpose": "topup",
+        "variant": "source-error"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "source-error",
+        "state": "F01-S17",
+        "chart_case": "ND-deposit-source-error"
+      },
+      "chart_label": "Nguồn bảo trì · thẻ báo lỗi · chọn ngân hàng khác",
+      "status": "built"
+    },
+    {
+      "id": "deposit-no-kyc",
+      "group": "permission",
+      "title": "Nạp · chưa eKYC",
+      "source": "PRD",
+      "prd_quote": "Customer Registered and finish KYC",
+      "figma_node": "—",
+      "pattern": "MoneyScreen + Notice",
+      "props": {
+        "purpose": "topup",
+        "customerLevel": 1
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "ready",
+        "state": "F01-S02",
+        "chart_case": "ND-deposit-level-1"
+      },
+      "chart_label": "Chưa eKYC · dialog · Xác thực ngay → luồng eKYC",
+      "status": "built"
+    },
+    {
+      "id": "deposit-sotp-inactive",
+      "group": "permission",
+      "title": "Nạp · chưa kích hoạt Smart OTP",
+      "source": "PRD",
+      "prd_quote": "Áp dụng cơ chế xác thực Soft OTP , Sinh trắc học đối với giao dịch hạn mức cao",
+      "figma_node": "40020881:181330",
+      "pattern": "Kích hoạt Smart OTP (_auth-screens)",
+      "props": {
+        "purpose": "topup",
+        "view": "activation"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "activation",
+        "variant": "default",
+        "state": "F01-S06",
+        "chart_case": "ND-deposit-sotp-inactive"
+      },
+      "chart_label": "Chưa có Smart OTP · Kích hoạt ngay → quay lại màn Nạp",
+      "status": "built"
+    },
+    {
+      "id": "deposit-min",
+      "group": "limit",
+      "title": "Nạp · dưới tối thiểu",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối thiểu cho một giao dịch là 10.000đ",
+      "figma_node": "40020881:181179",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "min"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "min",
+        "state": "F01-S13",
+        "chart_case": "ND-deposit-min"
+      },
+      "chart_label": "Dưới 10.000đ · gợi ý xám khi gõ · ngừng 2s → đỏ · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "built"
+    },
+    {
+      "id": "deposit-max-txn",
+      "group": "limit",
+      "title": "Nạp · vượt tối đa mỗi giao dịch",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối đa cho một giao dịch là XX.000.000đ",
+      "figma_node": "40020881:181178",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "max"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "max",
+        "state": "F01-S14",
+        "chart_case": "ND-deposit-max-txn"
+      },
+      "chart_label": "Trên 100.000.000đ · dòng đỏ ngay · nút khoá · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "built"
+    },
+    {
+      "id": "deposit-max-daily",
+      "group": "limit",
+      "title": "Nạp · vượt hạn mức ngày",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối đa cho một ngày là XXX.000.000đ",
+      "figma_node": "40020881:181180",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "daily"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "daily",
+        "state": "F01-S15",
+        "chart_case": "ND-deposit-max-daily"
+      },
+      "chart_label": "Vượt 100tr/ngày · đỏ ngay · kèm hạn mức còn lại · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "built"
+    },
+    {
+      "id": "deposit-max-monthly",
+      "group": "limit",
+      "title": "Nạp · vượt hạn mức tháng",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối đa cho một tháng là XXX.000.000đ",
+      "figma_node": "40020881:181181",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "monthly"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "monthly",
+        "state": "F01-S16",
+        "chart_case": "ND-deposit-max-monthly"
+      },
+      "chart_label": "Vượt hạn mức tháng · đỏ ngay · kèm hạn mức còn lại · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "deposit-wallet-capacity",
+      "group": "limit",
+      "title": "Nạp · số dư ví vượt sức chứa",
+      "source": "PRD",
+      "prd_quote": "Giao dịch không thể thực hiện do số dư ví đã vượt quá hạn mức cho phép",
+      "figma_node": "—",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "topup",
+        "variant": "wallet-capacity"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "amount",
+        "variant": "wallet-capacity",
+        "state": "F01-S27",
+        "chart_case": "ND-deposit-wallet-capacity"
+      },
+      "chart_label": "Số dư ví sẽ vượt hạn mức · dòng đỏ ngay · nút khoá",
+      "status": "built"
+    },
+    {
+      "id": "deposit-fido",
+      "group": "auth",
+      "title": "Nạp · Face ID trên màn số tiền",
+      "source": "PRD+Figma",
+      "prd_quote": "User xác thực giao dịch bằng PIN/FaceID/Biometrics tùy cài đặt",
+      "figma_node": "40020884:194919",
+      "pattern": "MoneyScreen + Face ID overlay",
+      "props": {
+        "purpose": "topup",
+        "fido": "scan"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "biometric",
+        "variant": "waiting",
+        "state": "F01-S03",
+        "chart_case": "ND-deposit-fido"
+      },
+      "chart_label": "Bấm Nạp tiền · Face ID nổi trên màn",
+      "status": "built"
+    },
+    {
+      "id": "deposit-fido-fail",
+      "group": "auth",
+      "title": "Nạp · Face ID sai → thử lại → PIN",
+      "source": "PRD+Figma",
+      "prd_quote": "Nếu trường hợp user nhập sai PIN hoặc fail ở bước authen nhiều thì bị lock theo Rule chung",
+      "figma_node": "40020884:194780",
+      "pattern": "Xác thực dùng chung (_auth-screens)",
+      "props": {
+        "purpose": "topup",
+        "fido": "retry|failed"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "biometric",
+        "variant": "retry|failed",
+        "state": "F01-S04|F01-S05",
+        "chart_case": "DC-biometric-retry"
+      },
+      "chart_label": "Sai lần 1 thử lại · sai lần 2 → mã PIN",
+      "status": "built"
+    },
+    {
+      "id": "deposit-smart-otp",
+      "group": "auth",
+      "title": "Nạp · mã Smart OTP",
+      "source": "PRD+Figma",
+      "prd_quote": "Áp dụng cơ chế xác thực Soft OTP",
+      "figma_node": "40020881:181330",
+      "pattern": "SmartPinSheet + PinInput asterisk",
+      "props": {
+        "view": "otp",
+        "variant": "smart"
+      },
+      "catalog": {
+        "flow": "F25",
+        "view": "otp",
+        "variant": "smart",
+        "state": "F25-S06",
+        "chart_case": "DC-smart-otp"
+      },
+      "chart_label": "Sau Face ID · Smart OTP · bấm Xác thực → ngân hàng",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-otp-empty",
+      "group": "auth",
+      "title": "OTP ngân hàng · chưa nhập",
+      "source": "PRD+Figma",
+      "prd_quote": "User confirm OTP mà Napas gửi cho user rồi xác nhận",
+      "figma_node": "40020881:181214",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "empty"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "empty",
+        "state": "F01-S07",
+        "chart_case": "ND-otp-empty"
+      },
+      "chart_label": "Nhập OTP [ngân hàng] gửi về SĐT · đủ số tự gửi",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-partial",
+      "group": "auth",
+      "title": "OTP ngân hàng · nhập dở",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181246",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "partial"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "partial",
+        "state": "F01-S08",
+        "chart_case": "ND-otp-empty"
+      },
+      "chart_label": "Đang nhập · ô hiện tại viền xanh",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-8",
+      "group": "auth",
+      "title": "OTP ngân hàng · 8 số",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181186",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "eight"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "eight",
+        "state": "F01-S18",
+        "chart_case": "ND-otp-empty"
+      },
+      "chart_label": "Ngân hàng dùng OTP 8 số · cùng màn",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-error",
+      "group": "error",
+      "title": "OTP ngân hàng · sai mã",
+      "source": "PRD+Figma",
+      "prd_quote": "Lỗi OTP: làm giảm tỉ lệ nạp thành công",
+      "figma_node": "40020884:195132",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "error-filled|error"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "error-filled|error",
+        "state": "F01-S09|F01-S10",
+        "chart_case": "ND-otp-error-cleared"
+      },
+      "chart_label": "Sai OTP · báo số lần còn lại · tự xoá ô · nhập lại",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-8-error",
+      "group": "error",
+      "title": "OTP 8 số · sai mã",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020884:195606",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "eight-error"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "eight-error",
+        "state": "F01-S19",
+        "chart_case": "ND-otp-error-cleared"
+      },
+      "chart_label": "Sai OTP 8 số · báo số lần còn lại",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-lock",
+      "group": "error",
+      "title": "OTP ngân hàng · sai quá số lần",
+      "source": "PRD",
+      "prd_quote": "Sai Pin nhiều lần — Lock theo Rule chung",
+      "figma_node": "40020881:181174",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-failed",
+        "state": "F20-S06",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "Sai quá số lần · → Kết quả Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-otp-expired",
+      "group": "error",
+      "title": "OTP ngân hàng · hết hiệu lực",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "k8O71GbRiiWsL0xG0f1qSh:40026645:184588",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "expired"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "expired",
+        "state": "F01-S11",
+        "chart_case": "ND-otp-expired"
+      },
+      "chart_label": "OTP hết hạn · màn mờ · Gửi lại mã",
+      "status": "replaced",
+      "note": "Theo PRD: OTP Napas nhập trong hosted form (ND-napas-form, F01-S28); màn OTP trong app gỡ khỏi chart, giữ trong catalog"
+    },
+    {
+      "id": "deposit-bank-otp-exit",
+      "group": "error",
+      "title": "OTP ngân hàng · bấm Back",
+      "source": "PRD+Figma",
+      "prd_quote": "Khi ấn vào nút quay lại … hiển thị popup xác nhận · Nội dung: “Bạn có muốn thoát?”",
+      "figma_node": "40020881:181184",
+      "pattern": "Notice",
+      "props": {
+        "view": "otp",
+        "variant": "exit"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "exit",
+        "state": "F01-S20",
+        "chart_case": "ND-otp-exit-dialog"
+      },
+      "chart_label": "Back · dialog Thoát / Tiếp tục · Thoát về màn trước",
+      "status": "replaced",
+      "note": "Theo PRD: Napas hosted form + popup “Bạn có muốn thoát?” (ND-napas-exit, F01-S29)"
+    },
+    {
+      "id": "deposit-bank-app-countdown",
+      "group": "auth",
+      "title": "Chờ xác thực trên app ngân hàng",
+      "source": "PRD+Figma",
+      "prd_quote": "Vui lòng mở app Techcombank Mobile và thực hiện xác thực giao dịch",
+      "figma_node": "40020881:181313",
+      "pattern": "MoneyScreen bankApproval (popup Sheet trên màn số tiền)",
+      "props": {
+        "view": "bank-handoff",
+        "variant": "countdown"
+      },
+      "catalog": {
+        "flow": "F02",
+        "view": "bank-handoff",
+        "variant": "countdown",
+        "state": "F02-S04",
+        "chart_case": "ND-handoff-countdown"
+      },
+      "chart_label": "Popup trên màn Nạp · đếm 03:00 · Mở Techcombank để xác thực",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-app-timeout",
+      "group": "result",
+      "title": "App ngân hàng · hết 03:00",
+      "source": "PRD",
+      "prd_quote": "Khi về 00:00 … Đưa người dùng về màn hình Nạp tiền thất bại",
+      "figma_node": "40020889:196798",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "failed"
+      },
+      "catalog": {
+        "flow": "F02",
+        "view": "result",
+        "variant": "failed",
+        "state": "F02-S07",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "Hết 03:00 chưa xác nhận · → Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-app-late",
+      "group": "result",
+      "title": "App ngân hàng · xác nhận sát giờ",
+      "source": "PRD+Figma",
+      "prd_quote": "Nếu người dùng xác nhận sát thời điểm 2:59 → TCB vẫn ghi nhận (Thời gian trả kết quả tối đa … 10 phút)",
+      "figma_node": "40020889:196371",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "pending"
+      },
+      "catalog": {
+        "flow": "F02",
+        "view": "result",
+        "variant": "pending",
+        "state": "F02-S06",
+        "chart_case": "DC-result-nap-tien-pending"
+      },
+      "chart_label": "Quay về chưa có kết quả · Đang xử lý · tự cập nhật ≤10 phút",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-app-success",
+      "group": "result",
+      "title": "App ngân hàng · thành công khi quay về",
+      "source": "PRD+Figma",
+      "prd_quote": "Sau khi xác thực, TCB gửi kết quả (Success/Fail) về cho Vpay Server.",
+      "figma_node": "40020889:196370",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "success"
+      },
+      "catalog": {
+        "flow": "F02",
+        "view": "result",
+        "variant": "success",
+        "state": "F02-S05",
+        "chart_case": "DC-result-nap-tien-success"
+      },
+      "chart_label": "Quay về từ app NH · Thành công",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-sheet",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · sheet chuyển app",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181334",
+      "pattern": "Sheet",
+      "props": {
+        "view": "bank-handoff",
+        "variant": "sheet"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "bank-handoff",
+        "variant": "sheet",
+        "state": "F03-S04",
+        "chart_case": "ND-code-countdown-sheet"
+      },
+      "chart_label": "Sheet 3s · tự mở app NH để lấy mã",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-guide",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · hướng dẫn 2 bước",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181342",
+      "pattern": "Màn nhập mã (bank-handoff code)",
+      "props": {
+        "view": "bank-handoff",
+        "variant": "code"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "bank-handoff",
+        "variant": "code",
+        "state": "F03-S03",
+        "chart_case": "ND-code-countdown-sheet"
+      },
+      "chart_label": "Bước 1 mở app NH · bước 2 nhập mã 8 số",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-autofill",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · tự điền",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181326",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "filled"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "otp",
+        "variant": "filled",
+        "state": "F03-S05",
+        "chart_case": "ND-code-autofill"
+      },
+      "chart_label": "Deeplink về VinPay · mã tự điền · bấm Tiếp tục",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-manual",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · nhập tay",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181338",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "partial"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "otp",
+        "variant": "partial",
+        "state": "F03-S06",
+        "chart_case": "ND-code-manual-partial"
+      },
+      "chart_label": "Nhập tay 8 số · đủ số mới bật Tiếp tục",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-paste",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · nút Dán",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "k8O71GbRiiWsL0xG0f1qSh:40039592:125846",
+      "pattern": "Màn OTP dùng chung + PasteAction",
+      "props": {
+        "view": "otp",
+        "variant": "paste"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "otp",
+        "variant": "paste",
+        "state": "F03-S08",
+        "chart_case": "ND-code-manual-partial"
+      },
+      "chart_label": "Icon Dán · hiện/ẩn theo ngân hàng",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-error",
+      "group": "error",
+      "title": "Mã từ ngân hàng · sai mã",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181379",
+      "pattern": "Màn OTP dùng chung (PinInput)",
+      "props": {
+        "view": "otp",
+        "variant": "error|error-filled"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "otp",
+        "variant": "error|error-filled",
+        "state": "F03-S09|F03-S10",
+        "chart_case": "ND-code-autofill"
+      },
+      "chart_label": "Sai mã · báo lỗi · tự xoá ô",
+      "status": "built"
+    },
+    {
+      "id": "deposit-bank-code-webview",
+      "group": "auth",
+      "title": "Mã từ ngân hàng · xem hướng dẫn",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181342",
+      "pattern": "Hướng dẫn webview (help:bank)",
+      "props": {
+        "view": "help",
+        "variant": "bank"
+      },
+      "catalog": {
+        "flow": "F03",
+        "view": "help",
+        "variant": "bank",
+        "state": "F03-S12",
+        "chart_case": "ND-code-guide-webview"
+      },
+      "chart_label": "Xem hướng dẫn · webview · đóng quay lại nhập mã",
+      "status": "built"
+    },
+    {
+      "id": "deposit-auto-topup",
+      "group": "auth",
+      "title": "Auto topup · không cần OTP ngân hàng",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020884:195928",
+      "pattern": "MoneyScreen + Face ID overlay",
+      "props": {
+        "purpose": "topup",
+        "variant": "check"
+      },
+      "catalog": {
+        "flow": "F04",
+        "view": "amount",
+        "variant": "check",
+        "state": "F04-S03",
+        "chart_case": null
+      },
+      "chart_label": "Face ID · Smart OTP · kiểm tra tiền NH · → Kết quả",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "deposit-auto-topup-insufficient",
+      "group": "result",
+      "title": "Auto topup · ngân hàng không đủ tiền",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181299",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-failed",
+        "state": "F20-S06",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "NH không đủ tiền · → Thất bại",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "deposit-result-success",
+      "group": "result",
+      "title": "Nạp · thành công",
+      "source": "PRD+Figma",
+      "prd_quote": "Nạp tiền thành công. Bạn đã nạp thành công số tiền [số tiền]đ vào ví từ tài khoản/thẻ [tên ngân hàng].",
+      "figma_node": "40020881:181170",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-success"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-success",
+        "state": "F20-S04",
+        "chart_case": "DC-result-nap-tien-success"
+      },
+      "chart_label": "Thành công · số dư cộng ngay · Đóng / Nạp thêm",
+      "status": "built"
+    },
+    {
+      "id": "deposit-result-pending",
+      "group": "result",
+      "title": "Nạp · đang xử lý",
+      "source": "PRD+Figma",
+      "prd_quote": "PENDING: điều hướng người dùng đến màn hình Giao dịch đang được xử lý",
+      "figma_node": "40020881:181172",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-pending"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-pending",
+        "state": "F20-S05",
+        "chart_case": "DC-result-nap-tien-pending"
+      },
+      "chart_label": "Đang xử lý · chưa cộng tiền · tự cập nhật khi có kết quả",
+      "status": "built"
+    },
+    {
+      "id": "deposit-result-failed",
+      "group": "result",
+      "title": "Nạp · thất bại",
+      "source": "PRD+Figma",
+      "prd_quote": "FAILED (FAILURE, UNKNOWN, ERROR): điều hướng người dùng đến màn hình Nạp tiền thất bại",
+      "figma_node": "40020881:181174",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-failed",
+        "state": "F20-S06",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "Thất bại · không cộng tiền · Đóng / Nạp lại",
+      "status": "built"
+    },
+    {
+      "id": "deposit-failed-locked",
+      "group": "error",
+      "title": "Nạp · tài khoản bị khoá",
+      "source": "PRD",
+      "prd_quote": "Tài khoản đang bị khóa — Điều hướng người dùng về màn hình Nạp tiền thất bại!",
+      "figma_node": "40020881:181174",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-failed",
+        "state": "F20-S06",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "Ví bị khoá · → Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "deposit-failed-mismatch",
+      "group": "error",
+      "title": "Nạp · ngân hàng trả sai số tiền",
+      "source": "PRD",
+      "prd_quote": "Ngân hàng xử lý số tiền không khớp với yêu cầu",
+      "figma_node": "40020881:181174",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "topup-failed",
+        "state": "F20-S06",
+        "chart_case": "DC-result-nap-tien-failed"
+      },
+      "chart_label": "Số tiền NH ≠ yêu cầu · → Thất bại · hoàn qua đối soát",
+      "status": "built"
+    },
+    {
+      "id": "deposit-detail-success",
+      "group": "result",
+      "title": "Chi tiết nạp · thành công",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị thông tin giao dịch.",
+      "figma_node": "40020881:181171",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "topup-success"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "topup-success",
+        "state": "F21-S08",
+        "chart_case": "DC-detail-nap-tien-success"
+      },
+      "chart_label": "Chạm mã giao dịch · chi tiết Thành công",
+      "status": "built"
+    },
+    {
+      "id": "deposit-detail-pending",
+      "group": "result",
+      "title": "Chi tiết nạp · đang xử lý",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "40020881:181173",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "topup-pending"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "topup-pending",
+        "state": "F21-S09",
+        "chart_case": "DC-detail-nap-tien-pending"
+      },
+      "chart_label": "Chi tiết Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "deposit-detail-failed",
+      "group": "result",
+      "title": "Chi tiết nạp · thất bại",
+      "source": "PRD+Figma",
+      "prd_quote": "Lưu và hiển thị giao dịch thất bại trong “Giao dịch” trên ứng dụng của người dùng.",
+      "figma_node": "40020881:181175",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "topup-failed"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "topup-failed",
+        "state": "F21-S10",
+        "chart_case": "DC-detail-nap-tien-failed"
+      },
+      "chart_label": "Chi tiết Thất bại · vẫn lưu trong Giao dịch",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-amount-empty",
+      "group": "happy",
+      "title": "Rút · chưa nhập tiền",
+      "source": "PRD+Figma",
+      "prd_quote": "User nhập số tiền muốn rút, chọn tài khoản nhận và xác nhận yêu cầu.",
+      "figma_node": "9:25607",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "empty"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "empty",
+        "state": "F05-S01",
+        "chart_case": "ND-withdraw-empty"
+      },
+      "chart_label": "Rút · chưa nhập · nút khoá · hoá đơn ẩn giữ chỗ",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-amount-ready",
+      "group": "happy",
+      "title": "Rút · đã nhập, miễn phí",
+      "source": "PRD+Figma",
+      "prd_quote": "Phí cố định — Miễn phí",
+      "figma_node": "9:25608",
+      "pattern": "MoneyScreen + PayBill",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "ready"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "ready",
+        "state": "F05-S02",
+        "chart_case": "ND-withdraw-ready"
+      },
+      "chart_label": "Ngừng gõ 0,9s · skeleton · Miễn phí · Thời gian xử lý dự kiến · Tổng trừ từ ví · nút Rút tiền",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-quick-amount",
+      "group": "happy",
+      "title": "Rút · gợi ý số tiền nhanh",
+      "source": "PRD+Figma",
+      "prd_quote": "Gợi ý số tiền thường dùng",
+      "figma_node": "40018629:29088, 40018629:29090",
+      "pattern": "MoneyScreen + AmountSuggestions (mới)",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "quick-amount"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "quick-amount",
+        "state": "F05-S17",
+        "chart_case": "ND-withdraw-quick-amount"
+      },
+      "chart_label": "Chạm 100k / 200k / 500k / 1M → điền số · chip khớp tô đen",
+      "status": "dropped",
+      "note": "D038: bỏ, chủ dự án không yêu cầu"
+    },
+    {
+      "id": "withdraw-limit-info",
+      "group": "limit",
+      "title": "Rút · hiện hạn mức / số tối đa rút được",
+      "source": "PRD",
+      "prd_quote": "Hiển thị: Hạn mức giao dịch · Phí rút (nếu có) · Số tiền tối đa có thể rút",
+      "figma_node": "—",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "limit-left"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "empty|ready",
+        "state": "F05-S01|F05-S02",
+        "chart_case": "ND-withdraw-empty"
+      },
+      "chart_label": "Rút luôn có dòng “Rút tối đa …đ” dưới số tiền + “Thời gian xử lý dự kiến” trong tờ hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-account-list",
+      "group": "source",
+      "title": "Rút · chọn tài khoản nhận",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị: Logo ngân hàng · Số tài khoản rút gọn · Ngân hàng mặc định",
+      "figma_node": "9:25608",
+      "pattern": "SourceCards + SourcePicker",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "account-list"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "account-list",
+        "state": "F05-S04",
+        "chart_case": "ND-withdraw-account-list"
+      },
+      "chart_label": "Xem tất cả · sheet Rút tiền về · Thêm ngân hàng liên kết",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-no-linked",
+      "group": "source",
+      "title": "Rút · chưa liên kết ngân hàng",
+      "source": "PRD",
+      "prd_quote": "Tài khoản đã liên kết tài khoản TCB với trạng thái linked",
+      "figma_node": "—",
+      "pattern": "MoneyScreen + Notice",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "no-linked"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "no-linked",
+        "state": "F05-S13",
+        "chart_case": "ND-withdraw-level-2"
+      },
+      "chart_label": "Chưa có tài khoản nhận · Thêm ngân hàng → luồng Liên kết",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-no-kyc",
+      "group": "permission",
+      "title": "Rút · chưa eKYC",
+      "source": "PRD",
+      "prd_quote": "Customer Registered and finish KYC",
+      "figma_node": "—",
+      "pattern": "MoneyScreen + Notice",
+      "props": {
+        "purpose": "withdraw",
+        "customerLevel": 1
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "ready",
+        "state": "F05-S02",
+        "chart_case": "ND-withdraw-level-1"
+      },
+      "chart_label": "Chưa eKYC · dialog · → luồng eKYC",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-sotp-inactive",
+      "group": "permission",
+      "title": "Rút · chưa kích hoạt Smart OTP",
+      "source": "PRD",
+      "prd_quote": "Áp dụng cơ chế xác thực Soft OTP",
+      "figma_node": "—",
+      "pattern": "Kích hoạt Smart OTP (_auth-screens)",
+      "props": {
+        "purpose": "withdraw",
+        "view": "activation"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "ready",
+        "state": "F05-S02",
+        "chart_case": "ND-withdraw-sotp-inactive"
+      },
+      "chart_label": "Chặn ở điểm vào · Kích hoạt ngay → quay lại Rút",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-min",
+      "group": "limit",
+      "title": "Rút · dưới tối thiểu",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối thiểu cho một giao dịch là 10.000đ",
+      "figma_node": "40018629:29089",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "min"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "min",
+        "state": "F05-S08",
+        "chart_case": "ND-withdraw-min"
+      },
+      "chart_label": "Dưới 10.000đ · gợi ý xám khi gõ · ngừng 2s → đỏ · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-max-txn",
+      "group": "limit",
+      "title": "Rút · vượt tối đa mỗi giao dịch",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tối đa cho một giao dịch là XX.000.000đ",
+      "figma_node": "40018629:29088",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "max"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "max",
+        "state": "F05-S09",
+        "chart_case": "ND-withdraw-max-txn"
+      },
+      "chart_label": "Trên 100.000.000đ · đỏ ngay · nút khoá · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-max-daily",
+      "group": "limit",
+      "title": "Rút · vượt hạn mức ngày",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tổng giao dịch trên ngày — Không giới hạn và chỉ phụ thuộc vào số dư ví khả dụng",
+      "figma_node": "40018629:29090",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "daily"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "daily",
+        "state": "F05-S10",
+        "chart_case": null
+      },
+      "chart_label": "Vượt hạn mức ngày · đỏ ngay (chờ chốt có giữ không) · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "withdraw-max-monthly",
+      "group": "limit",
+      "title": "Rút · vượt hạn mức tháng",
+      "source": "PRD+Figma",
+      "prd_quote": "Hạn mức tổng giao dịch trên tháng — Không giới hạn",
+      "figma_node": "40018629:29091",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "monthly"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "monthly",
+        "state": "F05-S11",
+        "chart_case": null
+      },
+      "chart_label": "Vượt hạn mức tháng · đỏ ngay (chờ chốt có giữ không) · số đen, dòng lỗi đỏ căn phải (D009)",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "withdraw-insufficient",
+      "group": "limit",
+      "title": "Rút · không đủ số dư ví",
+      "source": "PRD",
+      "prd_quote": "Vpay Server kiểm tra số dư, trạng thái ví và hạn mức giao dịch.",
+      "figma_node": "—",
+      "pattern": "MoneyScreen",
+      "props": {
+        "purpose": "withdraw",
+        "variant": "insufficient-inline"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "amount",
+        "variant": "insufficient-inline",
+        "state": "F05-S12",
+        "chart_case": "ND-withdraw-insufficient"
+      },
+      "chart_label": "Lớn hơn số dư · Số dư ví không đủ để rút · đỏ ngay",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-confirm",
+      "group": "happy",
+      "title": "Rút · xác nhận giao dịch",
+      "source": "PRD+Figma",
+      "prd_quote": "Hiển thị đầy đủ thông tin trước khi xác nhận: Ngân hàng nhận · Số tiền rút · Thời gian xử lý dự kiến",
+      "figma_node": "9:25609",
+      "pattern": "MoneyScreen (withdrawalConfirmation sheet)",
+      "props": {
+        "purpose": "withdraw",
+        "view": "confirm"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "confirm",
+        "variant": "withdraw",
+        "state": "F05-S05",
+        "chart_case": "ND-withdraw-confirm-default"
+      },
+      "chart_label": "Sheet xác nhận · ngân hàng nhận · số tiền · thời gian dự kiến",
+      "status": "removed-from-chart"
+    },
+    {
+      "id": "withdraw-fido",
+      "group": "auth",
+      "title": "Rút · Face ID",
+      "source": "PRD+Figma",
+      "prd_quote": "User xác thực giao dịch bằng PIN/FaceID/Biometrics tùy cài đặt",
+      "figma_node": "40019680:23015",
+      "pattern": "MoneyScreen + Face ID overlay",
+      "props": {
+        "purpose": "withdraw",
+        "fido": "scan|retry|failed"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "confirm",
+        "variant": "fido-scan|fido-retry|fido-failed",
+        "state": "F05-S14|F05-S15|F05-S16",
+        "chart_case": "ND-withdraw-fido"
+      },
+      "chart_label": "Face ID trên sheet · sai 1 thử lại · sai 2 → PIN",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-smart-otp",
+      "group": "auth",
+      "title": "Rút · Smart OTP",
+      "source": "PRD",
+      "prd_quote": "Áp dụng cơ chế xác thực Soft OTP",
+      "figma_node": "—",
+      "pattern": "SmartPinSheet + PinInput asterisk",
+      "props": {
+        "view": "otp",
+        "variant": "smart"
+      },
+      "catalog": {
+        "flow": "F05",
+        "view": "confirm",
+        "variant": "withdraw",
+        "state": "F05-S07",
+        "chart_case": "DC-smart-otp"
+      },
+      "chart_label": "Smart OTP · bấm Xác thực · ví trừ tạm",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-result-success",
+      "group": "result",
+      "title": "Rút · thành công",
+      "source": "PRD+Figma",
+      "prd_quote": "Gửi thông báo “Rút tiền thành công” đến Vpay App.",
+      "figma_node": "9:25646",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "withdraw-success"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "withdraw-success",
+        "state": "F20-S01",
+        "chart_case": "DC-withdraw-success"
+      },
+      "chart_label": "Thành công · tiền về ngân hàng · Đóng",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-result-pending",
+      "group": "result",
+      "title": "Rút · đang xử lý",
+      "source": "PRD+Figma",
+      "prd_quote": "Tạo transaction với trạng thái \"Processing\".",
+      "figma_node": "9:25659",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "withdraw-pending"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "withdraw-pending",
+        "state": "F20-S02",
+        "chart_case": "DC-withdraw-pending"
+      },
+      "chart_label": "Đang xử lý · ví đã trừ tạm · tự cập nhật",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-result-failed",
+      "group": "result",
+      "title": "Rút · thất bại, đã hoàn tiền",
+      "source": "PRD+Figma",
+      "prd_quote": "Gửi thông báo “Giao dịch thất bại, tiền đã hoàn” đến App.",
+      "figma_node": "9:25624",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "withdraw-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "withdraw-failed",
+        "state": "F20-S03",
+        "chart_case": "DC-withdraw-failed"
+      },
+      "chart_label": "Thất bại · hoàn tiền về ví · Đóng",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-failed-mismatch",
+      "group": "error",
+      "title": "Rút · ngân hàng trả sai số tiền",
+      "source": "PRD",
+      "prd_quote": "Ngân hàng xử lý số tiền không khớp với yêu cầu",
+      "figma_node": "9:25624",
+      "pattern": "Kết quả dùng chung (history/screens)",
+      "props": {
+        "view": "result",
+        "variant": "withdraw-failed"
+      },
+      "catalog": {
+        "flow": "F20",
+        "view": "result",
+        "variant": "withdraw-failed",
+        "state": "F20-S03",
+        "chart_case": "DC-withdraw-failed"
+      },
+      "chart_label": "Số tiền NH ≠ yêu cầu · → Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-detail-success",
+      "group": "result",
+      "title": "Chi tiết rút · thành công",
+      "source": "PRD+Figma",
+      "prd_quote": "Cho phép xem chi tiết giao dịch ngay lập tức.",
+      "figma_node": "9:25668",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "withdraw-success"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "withdraw-success",
+        "state": "F21-S01",
+        "chart_case": "DC-withdraw-detail-success"
+      },
+      "chart_label": "Chạm mã giao dịch · chi tiết Thành công",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-detail-pending",
+      "group": "result",
+      "title": "Chi tiết rút · đang xử lý",
+      "source": "Figma",
+      "prd_quote": "—",
+      "figma_node": "9:25677",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "withdraw-pending"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "withdraw-pending",
+        "state": "F21-S02",
+        "chart_case": "DC-withdraw-detail-pending"
+      },
+      "chart_label": "Chi tiết Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "withdraw-detail-failed",
+      "group": "result",
+      "title": "Chi tiết rút · thất bại",
+      "source": "PRD+Figma",
+      "prd_quote": "Lưu và hiển thị giao dịch thất bại trong “Giao dịch”",
+      "figma_node": "9:25633",
+      "pattern": "Chi tiết dùng chung (history/screens)",
+      "props": {
+        "view": "detail",
+        "variant": "withdraw-failed"
+      },
+      "catalog": {
+        "flow": "F21",
+        "view": "detail",
+        "variant": "withdraw-failed",
+        "state": "F21-S03",
+        "chart_case": "DC-withdraw-detail-failed"
+      },
+      "chart_label": "Chi tiết Thất bại · tiền đã hoàn",
+      "status": "built"
+    },
+    {
+      "id": "deposit-napas-form",
+      "group": "auth",
+      "title": "Nạp thẻ Napas · hosted form (webview)",
+      "source": "PRD",
+      "prd_quote": "Vpay gọi Request sang Napas để hiển thị hosted form trên mobile app",
+      "figma_node": "—",
+      "pattern": "Phone + CodeField (NapasFormScreen, _auth-screens)",
+      "props": {
+        "view": "otp",
+        "variant": "napas"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "napas",
+        "state": "F01-S28",
+        "chart_case": "ND-napas-form"
+      },
+      "chart_label": "Form Napas (webview) · nhập OTP Napas gửi · đủ 6 số bật Xác nhận",
+      "status": "built"
+    },
+    {
+      "id": "deposit-napas-exit",
+      "group": "auth",
+      "title": "Nạp thẻ Napas · popup thoát form",
+      "source": "PRD",
+      "prd_quote": "Nội dung: “Bạn có muốn thoát?” · Nút Thoát: đóng hosted form, điều hướng người dùng đến màn hình trước đó",
+      "figma_node": "—",
+      "pattern": "Notice",
+      "props": {
+        "view": "otp",
+        "variant": "napas-exit"
+      },
+      "catalog": {
+        "flow": "F01",
+        "view": "otp",
+        "variant": "napas-exit",
+        "state": "F01-S29",
+        "chart_case": "ND-napas-exit"
+      },
+      "chart_label": "Popup “Bạn có muốn thoát?” · Thoát về màn trước · Ở lại",
+      "status": "built"
+    }
+  ],
+  "new_patterns": [],
+  "open_questions": [
+    {
+      "q": "Gộp màn: MOM review yêu cầu gộp nhập số tiền + xác nhận thành 1 màn; Figma Nạp và Rút đều có màn Confirm payment riêng (40020881:181157, 9:25609); prototype Nạp đã gộp (Face ID ngay trên màn số tiền) còn Rút vẫn nút \"Tiếp tục\" → sheet xác nhận.",
+      "options": [
+        "Gộp cả hai: Rút cũng xác thực thẳng, nút \"Rút tiền\" (D013), bỏ sheet xác nhận",
+        "Giữ như prototype: Nạp gộp, Rút nút \"Tiếp tục\" → sheet xác nhận (ngân hàng nhận, số tiền, thời gian dự kiến)"
+      ],
+      "answer": "Gộp cả hai: Rút cũng xác thực thẳng, nút \"Rút tiền\" (D013), bỏ sheet xác nhận",
+      "by": "D029"
+    },
+    {
+      "q": "Hạn mức Rút theo ngày/tháng: PRD ghi \"Không giới hạn và chỉ phụ thuộc vào số dư ví khả dụng\", nhưng Figma (40018629:29090, 29091) và prototype (F05-S10/S11) có case vượt hạn mức ngày/tháng.",
+      "options": [
+        "Bỏ 2 state đó khỏi chart Rút, chỉ giữ min/max giao dịch + thiếu số dư",
+        "Giữ làm case dự phòng (ngân hàng/Hệ thống có thể chặn), ghi rõ là ngoài PRD"
+      ],
+      "answer": "Bỏ 2 state đó khỏi chart Rút, chỉ giữ min/max giao dịch + thiếu số dư",
+      "by": "D029"
+    },
+    {
+      "q": "4 frame Edge case Rút (40018629:29088–29091) đều đang chọn tab \"Nạp tiền\" (copy từ Nạp).",
+      "options": [
+        "Coi là lỗi Figma: dựng với tab Rút + câu chữ Rút",
+        "Hỏi designer trước khi dựng"
+      ],
+      "answer": "Coi là lỗi Figma: dựng với tab Rút + câu chữ Rút",
+      "by": "D029"
+    },
+    {
+      "q": "Hạn mức Nạp theo tháng: PRD ghi \"Không giới hạn với điều kiện đảm bảo sức chứa ví\" nhưng phần Error lại có \"Hạn mức tối đa cho một tháng là XXX.000.000đ\"; prototype F01-S16 có case tháng.",
+      "options": [
+        "Thay case tháng bằng case sức chứa ví (\"số dư ví đã vượt quá hạn mức cho phép\")",
+        "Giữ cả hai: tháng + sức chứa ví"
+      ],
+      "answer": "Thay case tháng bằng case sức chứa ví (\"số dư ví đã vượt quá hạn mức cho phép\")",
+      "by": "D029"
+    },
+    {
+      "q": "Napas: PRD nói Vpay mở hosted form của Napas (webview, popup \"Bạn có muốn thoát?\"); Figma vẽ màn OTP trong app VinPay (\"Nhập mã xác thực OTP · Vui lòng nhập mã OTP [ngân hàng] gửi đến…\") và dialog 40020881:181184; prototype ghi \"Chưa hoàn tất nạp tiền · Thoát / Tiếp tục\".",
+      "options": [
+        "Theo Figma: OTP trong app + dialog \"Chưa hoàn tất nạp tiền\"",
+        "Theo PRD: webview hosted form Napas + popup \"Bạn có muốn thoát?\" (Thoát / Ở lại)"
+      ],
+      "answer": "Theo PRD: webview hosted form Napas + popup \"Bạn có muốn thoát?\" (Thoát / Ở lại)",
+      "by": "D029"
+    },
+    {
+      "q": "Auto topup (Figma 40020881:181287, không cần OTP ngân hàng) trái PRD: TCB \"Tất cả các giao dịch đều cần xác thực từ TCB\" và Out of Scope \"Tính năng thanh toán tự động qua thẻ\".",
+      "options": [
+        "Giữ nhánh Auto topup trên chart (ngân hàng khác không đòi xác thực thêm)",
+        "Bỏ nhánh Auto topup khỏi flow Nạp đợt này"
+      ],
+      "answer": "Bỏ nhánh Auto topup khỏi flow Nạp đợt này",
+      "by": "D029"
+    },
+    {
+      "q": "Gợi ý số tiền nhanh: Figma đặt hàng gợi ý trên bàn phím và đổi theo ngữ cảnh (lỗi giao dịch 200.000 / 2.000.000 / 20.000.000; lỗi ngày/tháng 100.000 / 200.000 / 500.000); PRD_8 ghi bộ cố định 100k / 200k / 500k / 1M (PRD_10 xếp Post-MVP).",
+      "options": [
+        "Theo Figma: gợi ý đổi theo ngữ cảnh",
+        "Một bộ cố định (100k / 200k / 500k / 1M)"
+      ],
+      "answer": "Một bộ cố định (100k / 200k / 500k / 1M)",
+      "by": "D029"
+    },
+    {
+      "q": "Popup TCB: PRD tiêu đề \"Vui lòng mở app Techcombank Mobile và thực hiện xác thực giao dịch\" + countdown 03:00 dạng popup; Figma vẽ màn Deeplink riêng (40020881:181313), prototype F02-S04 là màn chờ có countdown.",
+      "options": [
+        "Giữ màn chờ toàn màn (Figma/prototype), dùng đúng câu chữ PRD",
+        "Đổi thành popup/sheet trên màn số tiền đúng như PRD"
+      ],
+      "answer": "Đổi thành popup/sheet trên màn số tiền đúng như PRD",
+      "by": "D029"
+    },
+    {
+      "q": "Thông tin trước khi Rút: PRD_8 cần \"Thời gian xử lý dự kiến\" và \"Số tiền tối đa có thể rút\"; Figma không có chỗ hiện.",
+      "options": [
+        "Thêm dòng phụ dưới số tiền (Rút tối đa …đ) + dòng thời gian dự kiến trong tờ hoá đơn",
+        "Không hiện, chỉ báo lỗi khi vượt"
+      ],
+      "answer": "Thêm dòng phụ dưới số tiền (Rút tối đa …đ) + dòng thời gian dự kiến trong tờ hoá đơn",
+      "by": "D029"
+    },
+    {
+      "q": "Câu chữ PRD sai ngữ cảnh: thông báo Rút ghi \"Bạn đã rút thành công số tiền [số tiền]đ vào ví từ tài khoản/thẻ…\" và lỗi khoá tài khoản ở Rút ghi \"màn hình Nạp tiền thất bại\".",
+      "options": [
+        "Sửa theo ngữ cảnh Rút: \"…đã rút … về tài khoản [ngân hàng]\" / màn Rút tiền thất bại",
+        "Giữ nguyên câu PRD, chờ PO sửa"
+      ],
+      "answer": "Sửa theo ngữ cảnh Rút: \"…đã rút … về tài khoản [ngân hàng]\" / màn Rút tiền thất bại",
+      "by": "D029",
+      "note": "PRD gõ nhầm ngữ cảnh; giữ ý PRD, sửa chữ cho đúng Rút"
+    },
+    {
+      "q": "Ghi chú/Nội dung: D010 nói NoteButton có ở mọi màn, nhưng Nạp/Rút hiện ẩn NoteButton và PRD/Figma không có ô nội dung.",
+      "options": [
+        "Nạp/Rút không có NoteButton (ngoại lệ D010)",
+        "Thêm NoteButton với nội dung mặc định cho Nạp/Rút"
+      ],
+      "answer": "Nạp/Rút không có NoteButton (ngoại lệ D010)",
+      "by": "D029",
+      "note": "PRD không có ô nội dung"
+    },
+    {
+      "q": "Frame 40020900:212627 \"[Screen] Nạp tiền\" (tab Nạp/Rút + khối Transfer Card + bàn phím) và 40020900:211874 nằm ngoài mọi section, PRD không nhắc.",
+      "options": [
+        "Bỏ qua, coi là bản nháp",
+        "Xem ảnh rồi thêm case (có thể là nạp bằng chuyển khoản)"
+      ],
+      "answer": "Bỏ qua, coi là bản nháp",
+      "by": "D029",
+      "note": "PRD không nhắc"
+    },
+    {
+      "q": "Push thông báo kết quả (PRD_8: Push ở mọi trạng thái Thành công/Thất bại; PRD_10 có câu chữ thông báo) chưa có trên chart.",
+      "options": [
+        "Thêm banner push vào nhãn màn Kết quả trên chart",
+        "Để flow Thông báo riêng lo, không vẽ ở đây"
+      ],
+      "answer": "Thêm banner push vào nhãn màn Kết quả trên chart",
+      "by": "D029",
+      "note": "PRD_8 yêu cầu push mọi trạng thái"
+    }
+  ],
+  "status": "approved-by-rule D029 (bám PRD) 2026-11-19"
+}

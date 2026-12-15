@@ -1,0 +1,96 @@
+/* Màn Ưu đãi — redesign 2026-11-12 theo docs/dls/muasam-ui-rules.md, cùng hệ Hub sáng. Token-only; prefix xv-.
+   Luật: trang sáng · lề nội dung 22 · thẻ --secondary bo 14 inset 12 không bóng · ảnh trong thẻ bo 8 · corner-shape round. */
+
+/* Trang sáng như Hub: nền --background thay Key Black ép từ Home (status bar Home đọc được). */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xv),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xv) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xv) .vk-scroll { background: var(--background) !important; }
+.xv { position: relative; padding: 4px 0 24px; }
+/* Màn con: thanh tab Home ẩn → bỏ đệm đáy dành cho thanh tab (vk-scroll 104 + xs-content 120). */
+.vk-page .vk-phone[data-tab=events]:has(.xv) .vk-scroll { padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* Màn con: thanh tab Home ẩn → bỏ đệm 120 dành cho thanh tab; 56 dưới chú thích chừa chỗ cho "Lên đầu". */
+.xs-inline > .xs-content:has(> .xv) { padding-bottom: 24px; }
+
+/* DLS Button = [lớp nền aria-hidden] + [span nội dung co theo chữ]. Thẻ dạng Button: tự đặt bo, span nội dung giãn hết ngang, chữ xuống dòng. */
+.xv :is(.xv-wallet-row, .xv-brand, .xv-owned, .xv-card) > span[aria-hidden="true"] { display: none; }
+.xv :is(.xv-wallet-row, .xv-brand, .xv-owned, .xv-card) { height: auto; white-space: normal; text-align: left; color: var(--foreground); }
+.xv :is(.xv-wallet-row, .xv-brand, .xv-owned, .xv-card) * { white-space: normal; }
+
+/* Eyebrow chung: 10 caps ls 1.2 secondary (như .xh-card-copy small). */
+.xv-eyebrow { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 10px; line-height: 15px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xv-eyebrow img { flex: none; width: 16px; height: 16px; object-fit: contain; }
+
+/* ── Phần đầu (vòng 3): 1 bề mặt --secondary bo 14, 2 dòng 52 nhãn trái · số phải · chevron, divider mảnh — như ví ở Tiện ích ── */
+.xv-wallet { display: flex; flex-direction: column; margin: 0 22px; padding: 0 16px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xv .xv-wallet-row { width: 100%; min-height: 52px; padding: 0; border-radius: 0; background: transparent; }
+.xv .xv-wallet-row + .xv-wallet-row { border-top: 0.5px solid var(--border); }
+.xv .xv-wallet-row > span:last-child { display: flex; width: 100%; align-items: center; gap: 8px; }
+.xv .xv-wallet-row svg { flex: none; margin-right: -4px; color: var(--foreground-secondary); }
+.xv-wallet-label { flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--foreground); }
+.xv-wallet-value { display: flex; align-items: baseline; gap: 4px; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; color: var(--foreground); }
+.xv-wallet-value em { font-style: normal; font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--foreground-secondary); }
+
+/* ── Rail thương hiệu: logo tròn + tên, chọn = vòng 2px foreground ── */
+.xv-brands { display: flex; gap: 4px; overflow-x: auto; margin: 0 -22px; padding: 2px 22px 4px; scroll-padding-inline: 22px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.xv-brands::-webkit-scrollbar { display: none; }
+.xv-brands .xv-brand { flex: 0 0 76px; width: 76px; min-height: 0; padding: 0; border-radius: 14px; corner-shape: round; background: transparent; scroll-snap-align: start; }
+.xv-brands .xv-brand > span:last-child { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 76px; }
+.xv-brand-mark { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 8px; border-radius: 9999px; background: var(--secondary); }
+.xv-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+.xv-brand-name { display: block; width: 100%; font-size: 13px; line-height: 18px; font-weight: 400; text-align: center; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; }
+.xv .xv-brand-name { white-space: nowrap; }
+.xv-brands .xv-brand[aria-pressed="true"] .xv-brand-mark { box-shadow: 0 0 0 2px var(--background), 0 0 0 3.5px var(--foreground); }
+.xv-brands .xv-brand[aria-pressed="true"] .xv-brand-name { font-weight: 600; }
+.xv-brands { padding-top: 4px; }
+
+/* ── Sắp hết hạn: rail thẻ --secondary 280 ── */
+.xv-rail { display: flex; gap: 12px; overflow-x: auto; margin: 0 -22px; padding: 0 22px 4px; scroll-padding-inline: 22px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.xv-rail::-webkit-scrollbar { display: none; }
+.xv-owned-cell { flex: 0 0 280px; scroll-snap-align: start; }
+.xv .xv-owned { width: 100%; min-height: 0; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xv .xv-owned > span:last-child { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+.xv-owned-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.xv .xv-owned-art { flex: none; width: 48px; height: 48px; border-radius: 8px; corner-shape: round; background: var(--background); }
+.xv .xv-owned-art img { object-fit: contain; padding: 4px; }
+.xv-owned-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.xv-owned-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xv-owned-detail { display: block; font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); overflow: hidden; text-overflow: ellipsis; }
+.xv .xv-owned-detail { white-space: nowrap; }
+.xv-owned-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.xv-owned-foot [data-slot="badge"], .xv-owned-foot > :first-child { background: var(--background); }
+.xv-owned-use { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 9999px; background: var(--foreground); color: var(--background); font-size: 13px; line-height: 18px; font-weight: 600; }
+
+/* ── Chip loại: dính đầu vùng cuộn khi lướt lưới ── */
+.xv-chips { position: sticky; top: 0; z-index: 4; display: flex; gap: 8px; overflow-x: auto; margin: 0 -22px; padding: 8px 22px; scroll-padding-inline: 22px; scrollbar-width: none; background: var(--background); }
+.xv-chips::-webkit-scrollbar { display: none; }
+.xv-results { padding-top: 8px; }
+
+/* ── Ưu đãi (vòng 3): "Tất cả" = rail theo nhóm loại; lọc 1 loại = danh sách dọc. Thẻ ngang: ảnh 72 bo 8 trái · eyebrow + tiêu đề ≤2 dòng + giá ── */
+.xv-group + .xv-group { margin-top: 20px; }
+.xv-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 18px; margin-bottom: 8px; }
+.xv-group-head h3 { margin: 0; font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xv-offer-rail { display: flex; gap: 12px; overflow-x: auto; margin: 0 -22px; padding: 0 22px 2px; scroll-padding-inline: 22px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.xv-offer-rail::-webkit-scrollbar { display: none; }
+.xv-offer-rail > .xv-cell { flex: 0 0 300px; scroll-snap-align: start; }
+.xv-offer-rail > .xv-cell:only-child { flex-basis: 100%; }
+.xv-list { display: flex; flex-direction: column; gap: 12px; }
+.xv-cell { display: flex; min-width: 0; }
+.xv .xv-card { width: 100%; min-height: 0; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xv .xv-card > span:last-child { display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%; height: 100%; }
+.xv .xv-card-art { flex: none; width: 72px; height: 72px; border-radius: 8px; corner-shape: round; background: var(--background); }
+.xv .xv-card-art img { object-fit: contain; padding: 6px; }
+.xv-card-copy { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
+.xv-card-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xv-card-copy em { font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); font-variant-numeric: tabular-nums; }
+.xv-card-copy em b { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--foreground); }
+
+/* ── Trạng thái rỗng + chú thích ── */
+.xv .xv-empty { padding: 32px 0 8px; }
+.xv-empty img { width: 64px; height: 64px; object-fit: contain; }
+.xv-caption { margin: 0; padding-top: 16px; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+
+/* ── "Lên đầu": dính đáy (thanh tab Home ẩn ở màn con), chỉ hiện sau khi cuộn; tôn trọng reduced-motion ── */
+.xv-top { position: sticky; bottom: 24px; z-index: 5; display: flex; justify-content: flex-end; padding: 0 22px; margin-top: 16px; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 160ms ease-out, transform 200ms ease-out; }
+.xv-top[data-visible] { opacity: 1; transform: none; pointer-events: auto; }
+.xv-top button { gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .xv-top { transition: none; transform: none; } }

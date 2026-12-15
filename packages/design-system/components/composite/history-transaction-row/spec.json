@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "history-transaction-row",
+  "name": "HistoryTransactionRow",
+  "tier": "composite",
+  "purpose": "Render the existing wallet transaction row with status badge, amount and supplied artwork.",
+  "anatomy": [
+    {
+      "slot": "service-icon",
+      "required": false
+    },
+    {
+      "slot": "ride-art",
+      "required": false
+    },
+    {
+      "slot": "status-badge",
+      "required": false
+    }
+  ],
+  "props": {
+    "t": {
+      "type": "object",
+      "description": "Existing TypeScript signature: HistoryRowData."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "assetBase": {
+      "type": "string",
+      "default": "/core-wallet/history/"
+    },
+    "glyph": {
+      "type": "object",
+      "description": "Existing TypeScript signature: React.ReactNode."
+    }
+  },
+  "states": [
+    "success",
+    "pending",
+    "failed",
+    "incoming",
+    "v2-art",
+    "ride-art",
+    "custom-glyph"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-foreground-danger": "color-foreground-danger",
+    "color-foreground-info": "color-foreground-info",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "color-foreground-success": "color-foreground-success",
+    "color-foreground-white": "color-foreground-white",
+    "size-product-amount-size": "size-product-amount-size",
+    "size-product-badge-icon": "size-product-badge-icon",
+    "size-product-bank-tile": "size-product-bank-tile",
+    "size-product-focus-stroke": "size-product-focus-stroke",
+    "size-product-history-art": "size-product-history-art",
+    "size-product-history-metadata": "size-product-history-metadata",
+    "size-product-history-row": "size-product-history-row",
+    "size-product-status-badge": "size-product-status-badge",
+    "space-inline-xs": "space-inline-xs",
+    "space-stack-md": "space-stack-md",
+    "space-surface-amount-inset": "space-surface-amount-inset",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "type-body-s": "type-body-s",
+    "type-body-xs": "type-body-xs",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": ".row[class]: padding-block frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".row[class]: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".row > div:nth-child(3): padding-bottom frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-amount-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "ItemListItem owns the existing root data-slot=item-list-item; this component annotates its owned artwork/status subtree. It does not add a wrapper or change ItemListItem props."
+  },
+  "componentRules": [
+    {
+      "code": "history-transaction-row.noi-dung-45dac7",
+      "rule": "Mỗi nhóm giao dịch một transaction icon (Nạp, Rút, Chuyển, Nhận, QR, Thanh toán, Sinh lời, Hoàn tiền); riêng VAS mỗi dịch vụ một icon (điện, nước, internet, khoản vay, trả sau, điện thoại, data, mã thẻ). Cùng icon ở dòng lịch sử, đầu màn Chi tiết và biên lai; ảnh 3D là icon dịch vụ, không dùng ở đây.",
+      "type": "noi-dung",
+      "related": [
+        "receipt-header"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "Transaction icon: mỗi nhóm giao dịch một icon, dùng chung ở dòng lịch sử, đầu màn Chi tiết và biên lai"
+      }
+    },
+    {
+      "code": "history-transaction-row.ghep-140e05",
+      "rule": "Transaction icon căn tâm trong đĩa xám (48 ở dòng, 56 ở đầu màn); badge trạng thái 16, viền trắng 2, ở góc phải dưới đĩa: Đang xử lý xanh dương, Thất bại đỏ. Dấu + / − của Sinh lời đặt góc dưới trái như icon Nạp.",
+      "type": "ghep",
+      "related": [
+        "receipt-header"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "Transaction icon nằm giữa đĩa xám, căn tâm; badge trạng thái 16px viền trắng ở góc phải dưới"
+      }
+    },
+    {
+      "code": "history-transaction-row.noi-dung-c7ef54",
+      "rule": "Transaction icon một màu theo màu chữ; chỉ Nạp (nét nhấn xanh Success) và Rút (nét nhấn đỏ Danger) có màu, kể cả Nạp / Rút Sinh lời (+ xanh / − đỏ).",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "chỉ Nạp và Rút có nét nhấn màu (Nạp xanh, Rút đỏ, kể cả Nạp / Rút Sinh lời có dấu + / −), các icon khác một màu theo màu chữ"
+      }
+    }
+  ]
+}

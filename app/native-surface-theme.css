@@ -1,0 +1,108 @@
+/* Native hosts can override their palette inside a campaign or embedded template.
+   Bind those local values at the DLS surface so sibling components keep their own theme. */
+[data-status-surface], [data-header-surface], [data-search-surface] {
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+  --vp-color-border-primary: var(--border);
+}
+[data-search-surface="club"] { --vp-color-background-surface-secondary: var(--search); }
+[data-search-surface="payment"] { --vp-color-background-surface-secondary: var(--secondary); }
+
+[data-native-surface] {
+  --vp-color-background-surface-primary: var(--background);
+  --vp-color-border-primary: var(--border);
+}
+
+[data-button-surface="club"] { --vp-color-foreground-danger: var(--danger); }
+[data-button-surface="payment"] {
+  --vp-size-button-border-primary: var(--btn-border-width);
+  --vp-color-button-primary-border-color: var(--btn-border-color);
+}
+/* The embedded skin has already composed the drop and inset into --btn-shadow. */
+[data-button-surface="payment"] .vp-surface-button-payment-edge {
+  --vp-elevation-button-drop: var(--btn-shadow);
+  --vp-elevation-button-inner: 0 0 transparent;
+}
+[data-slot="icon-button"][data-surface-shape] {
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-background-surface-secondary: var(--secondary);
+}
+[data-slot="tab-navigation"] {
+  --vp-color-background-surface-primary: var(--background);
+  --vp-color-border-primary: var(--border);
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+}
+[data-slot="item-list-recipient"] {
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+  --vp-color-background-surface-secondary: var(--secondary);
+}
+[data-slot="text-button"][data-inline-size] {
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+  --vp-color-foreground-success: var(--success);
+}
+[data-slot="service-grid-action"] { --vp-color-background-surface-secondary: var(--secondary); }
+[data-slot="card-wallet-action"] {
+  --vp-color-background-surface-primary: var(--background);
+  --vp-color-background-surface-secondary: var(--secondary);
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+}
+[data-pin-surface], [data-pin-message-surface] {
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-danger: var(--foreground-danger);
+  --vp-color-background-contextual-danger: var(--danger);
+  --vp-color-disabled-border: var(--disabled-border);
+  --vp-color-disabled-foreground: var(--disabled-fg);
+  --vp-color-border-primary: var(--border);
+  --vp-color-border-bold-primary: var(--border-bold);
+  --vp-color-border-secondary: var(--border-secondary);
+  --vp-color-background-surface-primary: var(--background);
+  --vp-color-background-surface-secondary: var(--secondary);
+}
+.vp-badge-club, .vp-badge-payment {
+  --vp-color-background-surface-secondary: var(--secondary);
+  --vp-color-component-control-foreground: var(--foreground);
+}
+.vp-badge-payment {
+  --vp-color-component-control-foreground-danger: var(--foreground-danger);
+  --vp-color-foreground-inverse: var(--inverse-foreground);
+  --vp-color-border-on-surface: var(--on-surface);
+}
+.vp-text-action-payment {
+  --vp-color-foreground-brand-secondary: var(--foreground-brand);
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-disabled-foreground: var(--disabled-fg);
+  --vp-color-border-focus-ring: var(--ring);
+  --vp-type-title-s-family: var(--font-title-family);
+  --vp-type-title-xs-family: var(--font-title-family);
+}
+
+/* Both the native host and the wallet bridge can supply this keyboard palette. */
+[data-slot="keyboard"][data-variant="text-search"] {
+  --vp-color-background-surface-primary: var(--background);
+  --vp-color-background-surface-tertiary: var(--tertiary);
+  --vp-color-foreground-primary: var(--foreground);
+}
+[data-section-surface="club"], [data-section-surface="payment"] {
+  --vp-color-background-surface-secondary: var(--secondary);
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+  --vp-type-caption-m-caps-family: var(--font-caption-family);
+  --vp-type-title-s-family: var(--font-title-family);
+}
+[data-glass-surface="payment"] {
+  --vp-color-background-contextual-overlay-evaluated: var(--overlay-evaluated);
+  --vp-elevation-sheet: var(--shadow-sheet);
+  --vp-color-foreground-primary: var(--foreground);
+  --vp-color-foreground-secondary: var(--foreground-secondary);
+  --vp-color-component-surface-on-action: var(--brand-foreground);
+  --vp-color-component-surface-action-pressed: var(--brand-pressed);
+  --vp-color-background-inverse-strong: var(--brand);
+  --vp-color-component-surface-ring: var(--ring);
+  --vp-type-caption-s-family: var(--font-caption-family);
+}
+[data-glass-bar-fade] { --vp-color-background-surface-primary: var(--wallet-home-content-surface, var(--vsp-colors-backgroundSurfacePrimary)); }
+.vp-native-skeleton { --vp-color-background-surface-secondary: var(--secondary); }

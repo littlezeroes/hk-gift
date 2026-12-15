@@ -1,0 +1,22 @@
+{
+ "id": "tokens-extra-7",
+ "title": "tokens: color.extra part 7 (app/(core)/globals.css)",
+ "prompt": "Token packet tokens-extra-7 (part 7/13 of the color.extra work). Read docs/dls/ARCHITECTURE.md §3.2–3.3 and the layer \"Extra (colour)\" (user 25/11/2026).\nIn `app/(core)/globals.css` replace EVERY one of these 22 colour uses (line: code — role/value):\n- 587: `--sidebar-accent-foreground: var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 726: `--primary-foreground: var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 747: `--success-foreground: var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 750: `--warning-foreground: var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 784: `--sidebar-primary-foreground: var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 799: `--brand-foreground:    var(--vp-palette-grey-1000);` — foreground var(--vp-palette-grey-1000)\n- 643: `--surface-white: var(--vp-palette-grey-0);` — background var(--vp-palette-grey-0)\n- 822: `--surface-white: var(--vp-palette-grey-0);` — background var(--vp-palette-grey-0)\n- 980: `--surface-white: var(--vp-palette-grey-0);` — background var(--vp-palette-grey-0)\n- 890: `--accent-foreground: var(--vp-palette-gsm-grey-100);` — foreground var(--vp-palette-gsm-grey-100)\n- 898: `--warning-foreground: var(--vp-palette-gsm-grey-100);` — foreground var(--vp-palette-gsm-grey-100)\n- 914: `--card-accent-foreground: var(--vp-palette-gsm-grey-100);` — foreground var(--vp-palette-gsm-grey-100)\n- 923: `--sidebar-foreground: var(--vp-palette-gsm-grey-100);` — foreground var(--vp-palette-gsm-grey-100)\n- 927: `--sidebar-accent-foreground: var(--vp-palette-gsm-grey-100);` — foreground var(--vp-palette-gsm-grey-100)\n- 579: `--btn-secondary-bg: var(--vp-palette-ui-foundation-btn-secondary-bg); /* Component.Background.Secondary-btn */` — background var(--vp-palette-ui-foundation-btn-secondary-bg)\n- 645: `--overlay-btn: var(--vp-palette-ui-foundation-btn-secondary-bg);` — background var(--vp-palette-ui-foundation-btn-secondary-bg)\n- 920: `--btn-secondary-bg: var(--vp-palette-ui-foundation-btn-secondary-bg);` — background var(--vp-palette-ui-foundation-btn-secondary-bg)\n- 982: `--overlay-btn: var(--vp-palette-ui-foundation-btn-secondary-bg);` — background var(--vp-palette-ui-foundation-btn-secondary-bg)\n- 644: `--surface-black: var(--vp-palette-grey-1000);` — background var(--vp-palette-grey-1000)\n- 823: `--surface-black: var(--vp-palette-grey-1000);` — background var(--vp-palette-grey-1000)\n- 981: `--surface-black: var(--vp-palette-grey-1000);` — background var(--vp-palette-grey-1000)\n- 680: `--border-glass: var(--vp-palette-ui-foundation-border-glass);` — border var(--vp-palette-ui-foundation-border-glass)\nFor each: if a token in color.extra already exists with the same purpose AND value, reuse it; otherwise add one to packages/tokens/source/color.tokens.json group color.extra.{role}.{purpose} (published --vp-color-extra-{role}-{purpose}). Name by PURPOSE from the variable/selector name, never by value or hue. $value references a palette primitive in every mode (light, dark, gsm) like the neighbouring Semantic tokens; $description = what it is for + where used. Missing exact value in the palette → add the primitive on the standard grid step (§3.2 rule 8), never a near colour. Do not change values; do not touch Figma-aligned Semantic groups.\nYou must finish ALL 22 uses in this run (the gate requires at least 18 replaced). Then run npm run tokens:publish && npm run ds:ontology && npm run ds:check and fix what this broke.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 22,
+ "minDrop": 18,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "docs/ui/",
+  "packages/design-system/generated/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

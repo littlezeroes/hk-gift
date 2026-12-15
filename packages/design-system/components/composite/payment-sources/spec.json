@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "payment-sources",
+  "name": "MethodCards",
+  "tier": "composite",
+  "purpose": "Display selectable funding sources, an optional full-list action and an add-link action.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "header",
+      "required": true
+    },
+    {
+      "slot": "title",
+      "required": true
+    },
+    {
+      "slot": "track",
+      "required": true
+    },
+    {
+      "slot": "card",
+      "required": false
+    },
+    {
+      "slot": "add",
+      "required": false
+    },
+    {
+      "slot": "outline",
+      "required": false
+    },
+    {
+      "slot": "corner",
+      "required": false
+    },
+    {
+      "slot": "logo",
+      "required": false
+    },
+    {
+      "slot": "copy",
+      "required": false
+    },
+    {
+      "slot": "name",
+      "required": false
+    },
+    {
+      "slot": "detail",
+      "required": false
+    },
+    {
+      "slot": "alert",
+      "required": false
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Nguồn thanh toán"
+    },
+    "options": {
+      "type": "array",
+      "description": "Existing TypeScript signature: SourceOption[]."
+    },
+    "selectedId": {
+      "type": "string"
+    },
+    "onSelect": {
+      "type": "object",
+      "description": "Existing TypeScript signature: (id: string) => void."
+    },
+    "onSeeAll": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "onAddLink": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "mode": {
+      "type": "enum",
+      "enum": [
+        "all",
+        "single"
+      ],
+      "default": "all"
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": [
+    "all",
+    "single",
+    "selected",
+    "disabled",
+    "invalid",
+    "pressed",
+    "bank"
+  ],
+  "tokens": {
+    "root.gap": "space-stack-sm",
+    "header.padding-inline": "space-screen-inset",
+    "title.text": "type-title-xs",
+    "title.text-color": "color-foreground-secondary",
+    "title.opacity": "x-payment-sources-title-opacity",
+    "track.gap": "space-stack-sm",
+    "track.padding-inline": "space-screen-inset",
+    "card.height": "size-product-source-card",
+    "card.radius": "radius-input-option",
+    "card.padding-block": "space-stack-sm",
+    "card.gap": "space-inline-sm",
+    "card.opacity@pressed": "x-payment-sources-pressed-opacity",
+    "card.fill": "color-background-surface-secondary",
+    "card.padding-inline": "space-stack-md",
+    "card.min-width@bank": "size-product-source-minimum",
+    "card.min-width@selected": "size-product-selected-source",
+    "card.padding-inline@selected": "space-input-option-indent",
+    "card.fill@selected": "color-background-surface-primary",
+    "card.padding-inline@invalid": "space-stack-sm",
+    "add.size": "size-product-source-card",
+    "add.radius": "radius-list-group",
+    "add.icon-color": "color-foreground-secondary",
+    "outline.stroke": "color-background-contextual-inverse",
+    "outline.stroke-width": "size-icon-stroke-base",
+    "outline.stroke@invalid": "color-border-danger",
+    "corner.width": "size-product-bank-icon",
+    "corner.height": "size-product-status-badge",
+    "corner.radius": "radius-surface-key",
+    "corner.fill": "color-background-contextual-inverse",
+    "corner.icon-color": "color-foreground-inverse",
+    "corner.padding-block": "space-inline-xs",
+    "corner.padding-inline": "space-inline-sm",
+    "logo.size": "size-product-source-logo",
+    "logo.radius": "radius-media-round",
+    "logo.fill": "color-background-surface-secondary",
+    "name.text": "type-body-xs",
+    "name.text-color": "color-foreground-secondary",
+    "detail.text": "type-title-xs",
+    "detail.text-color": "color-foreground-primary",
+    "alert.icon-color": "color-foreground-danger"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge to rail content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "adjacent cards",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "source logo to source name",
+      "level": 0,
+      "token": "space-inline-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Buttons expose selected, disabled and invalid presentation. Sources hidden by fit are removed from focus and accessibility. Add-link has a full accessible name."
+  },
+  "componentRules": [
+    {
+      "code": "payment-sources.trang-thai-fade",
+      "rule": "Hàng nguồn cuộn ngang mờ dần ở mép phải (đặc → trong suốt, rộng bằng lề màn) để báo còn thẻ phía sau.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "cái này thêm white 100-0%"
+      }
+    }
+  ]
+}

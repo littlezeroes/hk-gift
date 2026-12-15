@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "toggle",
+  "name": "Toggle",
+  "tier": "base",
+  "purpose": "Switch one setting on or off.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "active-track",
+      "required": false
+    },
+    {
+      "slot": "thumb",
+      "required": false
+    }
+  ],
+  "props": {
+    "checked": {
+      "type": "boolean",
+      "description": "Controlled selected state; otherwise internal state is used."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sets the initial uncontrolled selection."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables setting changes."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Selection change callback."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility only; new callers use the semantic contract."
+    },
+    "id": {
+      "type": "string",
+      "description": "DOM control identity."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible control name."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "recipient",
+        "payment",
+        "club"
+      ],
+      "default": "default",
+      "description": "Selects the gallery, recipient, VinPay settings, or large VinClub settings presentation."
+    }
+  },
+  "states": [
+    "off",
+    "on",
+    "disabled-off",
+    "disabled-on",
+    "focus-visible"
+  ],
+  "tokens": {
+    "root.width": "size-toggle-track",
+    "root.height": "size-selection",
+    "root.min-width": "size-touch-target",
+    "root.radius": "radius-indicator-round",
+    "root.fill": "color-background-surface-tertiary",
+    "root.fill@disabled-off": "color-disabled-background",
+    "root.stroke@focus-visible": "color-foreground-primary",
+    "root.stroke-width@focus-visible": "size-focus-ring",
+    "root.gap@focus-visible": "size-focus-offset",
+    "active-track.radius": "radius-indicator-round",
+    "active-track.fill": "color-background-inverse-strong",
+    "active-track.stroke": "color-border-inverse-strong",
+    "active-track.stroke-width": "size-selection-stroke",
+    "active-track.motion": "motion-toggle-duration",
+    "active-track.motion@on": "motion-toggle-easing",
+    "active-track.opacity": "x-toggle-hidden",
+    "active-track.opacity@on": "x-toggle-visible",
+    "thumb.radius": "radius-indicator-round",
+    "thumb.size": "size-toggle-thumb",
+    "thumb.gap": "space-toggle-inset",
+    "thumb.fill": "color-background-contextual-white",
+    "thumb.fill@on": "color-foreground-inverse",
+    "thumb.opacity": "x-toggle-visible",
+    "thumb.opacity@disabled-off": "x-toggle-disabled-off",
+    "thumb.opacity@disabled-on": "x-toggle-disabled-on",
+    "thumb.motion": "motion-toggle-duration",
+    "thumb.motion@on": "motion-toggle-easing",
+    "root.width@recipient": "x-toggle-recipient-width",
+    "root.height@recipient": "x-toggle-recipient-height",
+    "root.fill@recipient-off": "x-toggle-recipient-off",
+    "active-track.fill@recipient-on": "color-foreground-success-on-inverse",
+    "thumb.size@recipient": "x-toggle-recipient-thumb",
+    "thumb.fill@recipient": "color-background-surface-primary",
+    "thumb.shadow@recipient": "elevation-small",
+    "root.width@club": "x-toggle-club-width",
+    "root.height@club": "x-toggle-club-height",
+    "root.fill@club": "color-border-primary",
+    "root.fill@club-on": "color-foreground-primary",
+    "root.opacity@club-disabled": "x-toggle-club-disabled",
+    "thumb.size@club": "x-toggle-club-thumb",
+    "thumb.shadow@club": "x-toggle-club-shadow",
+    "root.fill@payment-on": "color-background-contextual-inverse",
+    "thumb.fill@payment": "color-background-surface-primary"
+  },
+  "spacing": [
+    {
+      "relation": "toggle inset ↔ control",
+      "level": 0,
+      "token": "space-toggle-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "toggle.khi-dung-1463c9",
+      "rule": "Dùng toggle cho cài đặt bật/tắt có hiệu lực ngay, không cần bấm xác nhận.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 · F01,F07"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/setting-toggle.mdx"
+        }
+      ]
+    },
+    {
+      "code": "toggle.noi-dung-c4f1d4",
+      "rule": "Toggle luôn có nhãn nói rõ nó điều khiển gì, đặt bên ngoài; cần thì thêm dòng mô tả khi bật sẽ ra sao.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/setting-toggle.mdx"
+        }
+      ]
+    },
+    {
+      "code": "toggle.thay-bang-0bce76",
+      "rule": "Chọn nhiều mục liên quan, cài đặt phải lưu hoặc phụ thuộc cài đặt khác thì dùng checkbox hoặc radio.",
+      "type": "thay-bang",
+      "related": [
+        "checkbox",
+        "radio"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/checkbox/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/setting-toggle.mdx"
+        }
+      ]
+    },
+    {
+      "code": "toggle.phan-biet-0406a6",
+      "rule": "Bật/tắt một thứ thì dùng toggle; chọn giữa hai phương án khác nhau hay hơn hai lựa chọn thì dùng segment-tab.",
+      "type": "phan-biet",
+      "related": [
+        "segment-tab"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/content-switcher/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "toggle.thay-bang-e8edb4",
+      "rule": "Toggle không thay nút hành động; việc cần xác nhận như xoá thì không dùng toggle.",
+      "type": "thay-bang",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/toggle/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Preserve the existing thumb opacity and transform transition in disabled/selected states.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing intrinsic compact sizes are retained. Caller must provide an adequate touch area where the control has no expanded target."
+  }
+}

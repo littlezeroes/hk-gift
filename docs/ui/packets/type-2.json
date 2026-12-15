@@ -1,0 +1,24 @@
+{
+ "id": "type-2",
+ "title": "typography 100%: app/(core)/(vsp)/core-wallet/_parts.tsx, app/(vinpay)/globals.css",
+ "prompt": "Typography packet type-2. Replace EVERY typography literal (45) in:\n- app/(core)/(vsp)/core-wallet/_parts.tsx\n- app/(vinpay)/globals.css\nTypography rules (user 26/11/2026): typography must be 100% DLS text styles. Text styles live in packages/tokens/source/typography.tokens.json and are published as --vp-type-<style>-{font-size|line-height|font-weight|letter-spacing|font-family} (see packages/tokens/generated/ and ARCHITECTURE.md §3).\n- For every text: pick the DLS text style for its ROLE (title / body / caption / label, size L/M/S) and use ALL its properties (size, line-height, weight, letter-spacing) via var(--vp-type-…) or the DLS text class/component.\n- If the current value is not exactly a DLS style, SNAP to the closest style for that role (e.g. 15px → body-m 14 or 16 whichever is the matching role; 13px caption → caption-m). A small visual shift is accepted; layout must not break (no overflow, no truncation of important text).\n- Tailwind text-[Npx], leading-[..], tracking-[..], text-sm/text-xs/…, legacy typo-* classes → DLS text style.\n- Theme/global files: legacy typography variables become aliases of the DLS --vp-type-* tokens (keep names still used, delete unused ones after grep).\n- Never add a new text style. If a text truly matches none (display numbers, art), use the closest style and add a line to docs/ui/token-questions/<packet id>.md.\nRun npx tsc --noEmit -p . && npm run ds:check at the end.\nThe gate requires every one of them gone (at least 41 replaced).",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/core-wallet/_parts.tsx",
+  "app/(vinpay)/globals.css"
+ ],
+ "uses": 45,
+ "minDrop": 41,
+ "allowedPaths": [
+  "app/(core)/(vsp)/core-wallet/_parts.tsx",
+  "app/(vinpay)/globals.css",
+  "docs/ui/",
+  "packages/design-system/generated/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/core-wallet/_parts.tsx",
+  "app/(vinpay)/globals.css"
+ ]
+}

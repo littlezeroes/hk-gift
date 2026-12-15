@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VinClub Home — Block × User × Nội dung</title>
+<style>
+:root{--ink:#1a1714;--sub:#6b655e;--line:#ebe7e2;--bg:#f6f4f1;--card:#fff;--on:#1a1714;--off:#efece8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 64px}
+nav{display:flex;gap:8px;margin-bottom:24px}
+nav a{padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+nav a[aria-current]{background:var(--ink);color:#fff}
+h1{font-size:28px;line-height:34px;letter-spacing:-.4px;margin:0}
+.lead{margin:6px 0 20px;color:var(--sub)}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;margin-bottom:24px;border-radius:14px;background:#fbf3e3;color:#5a3d12;font-size:13px}
+.rule b{white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--off);color:#a39b92;white-space:nowrap}
+.seg.on{background:var(--on);color:#fff}
+.seg.cond{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.head,.row{display:grid;grid-template-columns:280px 300px 1fr;gap:16px;align-items:start}
+.head{padding:0 16px 8px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--sub)}
+.group{margin:20px 0 8px;padding-left:16px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#911c2a}
+.row{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.blk{display:flex;gap:10px;align-items:flex-start}
+.blk i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg);font-style:normal;font-size:12px;font-weight:700}
+.blk b{display:block;font-size:15px;line-height:20px}
+.blk small{color:var(--sub);font-size:12px}
+.who{display:flex;flex-wrap:wrap;gap:4px}
+.what{font-size:13px;line-height:19px}
+.what p{margin:0}
+.what p+p{margin-top:4px}
+.what em{font-style:normal;color:var(--sub)}
+.k{display:inline-block;min-width:92px;font-weight:600}
+.daily{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:6px;border-radius:999px;background:#e9f3ff;color:#0d3f9c;font-size:11px;font-weight:700;vertical-align:1px}
+@media (max-width:900px){.head{display:none}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<nav><a href="home-user-needs.html" aria-current>Block × User × Nội dung</a><a href="visual-inventory.html">Visual theo vai trò</a><a href="user-needs.html">Là một user, tôi cần gì</a><a href="block-options.html">11 block × 10 option</a></nav>
+
+<h1>Home có 11 block. Mỗi user thấy block nào, với nội dung gì</h1>
+<p class="lead">Thứ tự từ trên xuống: việc phải làm → lý do mở mỗi ngày → khám phá. <span class="daily">mỗi ngày</span> là block kéo user quay lại hằng ngày.</p>
+
+<div class="rule"><b>Luật VPoint</b><span>Chỉ từ hạng <b>Vàng</b> trở lên mới tích VPoint khi chi tiêu tại P&L. Thành viên/Bạc chỉ nhận VPoint qua chuyển tặng, và phải eKYC. Chưa đăng ký thì luôn là Thành viên, ví chưa kích hoạt.</span></div>
+
+<div class="legend"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span><span class="seg cond">viền = khi bật công tắc</span><span class="seg">xám = không thấy</span></div>
+
+<div class="head"><span>Block UI ở Home</span><span>User nào thấy</span><span>Nội dung</span></div>
+
+<div class="group">Khung · luôn có</div>
+<div class="row"><div class="blk"><i>1</i><span><b>Header</b><small>Lời chào, số dư/VPoint, chuông</small></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p><span class="k">Chưa ĐK</span>"Chào Minh, đây là VinClub". Chưa có số dư, chưa có VPoint</p><p><span class="k">Đã ĐK</span>Số dư ví + VPoint. Nền và icon theo màu thẻ hạng</p></div></div>
+
+<div class="row"><div class="blk"><i>2</i><span><b>Thẻ hạng</b><small>Hero</small></span></div>
+<div class="who"><span class="seg">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p>Mặt thẻ đúng hạng, tên chủ thẻ, tiến độ lên hạng tiếp theo</p><p><em>TV/Bạc: tiến độ lên Vàng, vì đó là mốc bắt đầu tích VPoint</em></p></div></div>
+
+<div class="group">Việc phải làm</div>
+<div class="row"><div class="blk"><i>3</i><span><b>Đăng ký VinClub</b><small>Nút chính của màn</small></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg">TV · Bạc</span><span class="seg">Vàng</span><span class="seg">BK · KC</span><span class="seg">Nhân viên</span></div>
+<div class="what"><p>3 bước: Số điện thoại · CCCD · Khuôn mặt, khoảng 2 phút</p><p>eKYC một lần dùng cho cả VinClub và ví. Được: nhận VPoint chuyển tặng + ưu đãi hội viên</p></div></div>
+
+<div class="row"><div class="blk"><i>4</i><span><b>Ví chưa xong eKYC</b><small>Công tắc</small></span></div>
+<div class="who"><span class="seg">Chưa ĐK</span><span class="seg cond">TV · Bạc</span><span class="seg cond">Vàng</span><span class="seg cond">BK · KC</span><span class="seg cond">Nhân viên</span></div>
+<div class="what"><p>Bước 2/3: Thông tin ✓ · CCCD đang dở · Khuôn mặt</p><p>Mở khóa: nhận VPoint chuyển tặng, nạp tiền, trả Xanh SM. Nút "Tiếp tục xác thực"</p></div></div>
+
+<div class="row"><div class="blk"><i>5</i><span><b>Hóa đơn đến hạn</b><small>Công tắc</small></span></div>
+<div class="who"><span class="seg">Chưa ĐK</span><span class="seg cond">TV · Bạc</span><span class="seg cond">Vàng</span><span class="seg cond">BK · KC</span><span class="seg cond">Nhân viên</span></div>
+<div class="what"><p><span class="k">Thường</span>Tiền điện, Internet. Hiện số tiền, "Còn 3 ngày" màu đỏ, nút Trả</p><p><span class="k">BK · KC</span>Phí quản lý Vinhomes, sạc VinFast</p><p><span class="k">Vàng+</span>Thêm dòng "Trả bằng VinPay, tích thêm VPoint"</p></div></div>
+
+<div class="group">Lý do mở mỗi ngày</div>
+<div class="row"><div class="blk"><i>6</i><span><b>Game hằng ngày</b><span class="daily">mỗi ngày</span><br><small>Công tắc: Điểm danh / Cào thẻ</small></span></div>
+<div class="who"><span class="seg cond">Chưa ĐK</span><span class="seg cond">TV · Bạc</span><span class="seg cond">Vàng</span><span class="seg cond">BK · KC</span><span class="seg cond">Nhân viên</span></div>
+<div class="what"><p><span class="k">Điểm danh</span>Chuỗi 7 ngày: voucher 10K → 30K, lượt cào, ngày 7 là quà lớn</p><p><span class="k">Cào thẻ</span>1 lượt/ngày, ví dụ −20% WinMart, lưu vào ví voucher</p><p><span class="k">Chưa ĐK</span>Dạng mời: "Đăng ký để bắt đầu chuỗi". <em>TV/Bạc: quà không phải VPoint</em></p></div></div>
+
+<div class="row"><div class="blk"><i>7</i><span><b>VPoint là gì?</b><small>Giải thích</small></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg">Vàng</span><span class="seg">BK · KC</span><span class="seg">Nhân viên</span></div>
+<div class="what"><p>Nhận khi được tặng (cần eKYC) · Đổi voucher Xanh SM, WinMart… · Lên Vàng để tích khi chi tiêu</p><p><em>Ẩn khi đang hiện block 4, để không có 2 card giải thích cùng lúc</em></p></div></div>
+
+<div class="row"><div class="blk"><i>8</i><span><b>Ưu đãi dành cho bạn</b><span class="daily">mỗi ngày</span></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p><span class="k">Chưa ĐK</span>Gợi ý từ lịch sử dùng Xanh SM, WinMart</p><p><span class="k">TV → Vàng</span>Theo thói quen: Xanh SM −30%, Vinpearl −25%, WinMart 100K…</p><p><span class="k">BK · KC</span>Nhà và xe: sạc VinFast 6 tháng, bảo dưỡng −30%, phí gửi xe Vinhomes −50%</p><p><span class="k">Nhân viên</span>Quyền lợi cán bộ: Vinmec, Vinschool</p></div></div>
+
+<div class="group">Khám phá</div>
+<div class="row"><div class="blk"><i>9</i><span><b>Sự kiện dành cho bạn</b></span></div>
+<div class="who"><span class="seg">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p>Poster sự kiện: Đêm nhạc giữa đảo ngọc, nghỉ dưỡng, lái thử VinFast. Giá "Từ 300.000 ₫"</p></div></div>
+
+<div class="row"><div class="blk"><i>10</i><span><b>Vingroup hôm nay</b><span class="daily">mỗi ngày</span></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p>Tin VinFast, Vinhomes, Vinpearl…, mỗi ngày một tin mới. <em>Nhân viên: ưu tiên tin nội bộ</em></p></div></div>
+
+<div class="group">Khung · luôn có</div>
+<div class="row"><div class="blk"><i>11</i><span><b>Thanh điều hướng + QR</b><small>Kèm nút nổi game theo dịp</small></span></div>
+<div class="who"><span class="seg on">Chưa ĐK</span><span class="seg on">TV · Bạc</span><span class="seg on">Vàng</span><span class="seg on">BK · KC</span><span class="seg on">Nhân viên</span></div>
+<div class="what"><p>Trang chủ · Tiện ích · Trải nghiệm · VinCare · QR. <em>Chưa ĐK: chạm vào tab nào cũng dẫn về đăng ký</em></p></div></div>
+
+<p class="lead" style="margin-top:24px">Câu hỏi còn mở: Nhân viên có tích VPoint khi chi tiêu không? · Quà game cho TV/Bạc có được là VPoint không? · Lịch sử của khách chưa đăng ký lấy từ đâu?</p>
+</div></body></html>

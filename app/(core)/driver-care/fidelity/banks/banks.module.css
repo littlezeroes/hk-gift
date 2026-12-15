@@ -1,0 +1,14 @@
+@reference "../../../globals.css";
+.screen { width: 390px; max-width: 100%; min-height: 100dvh; margin: auto; background: var(--background); color: var(--foreground); }
+.header > div:last-child { padding-inline: calc(var(--spacing) * 4); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--spacing) * 3); }
+.tile { height: 100px; padding: calc(var(--spacing) * 3); background: var(--sub-primary); border-radius: var(--radius-28); }
+.tile > span:first-child { display: none; }
+.tileContent { display: flex; flex-direction: column; gap: calc(var(--spacing) * 3); align-items: center; }
+.logo { width: 44px; height: 44px; background: var(--secondary); border-radius: var(--radius-28); display: flex; justify-content: center; align-items: center; }
+.logo img { width: 26px; height: 26px; object-fit: contain; }
+.napas { padding-inline: 0; }
+.napas p { font-family: var(--font-body-family); }
+.error > div:first-child > div:first-child { width: 56px; height: 56px; }
+.footer { max-width: 390px; margin: auto; padding: 0; }
+.footer > div:last-child { margin-top: 0; }

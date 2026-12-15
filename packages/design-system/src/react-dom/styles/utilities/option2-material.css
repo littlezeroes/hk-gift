@@ -1,0 +1,231 @@
+/* VinClub V15 utility material and geometry. Named DLS radii: 14 / 28.
+   Rendered PNG alpha defines the two glass faces; no secondary SVG silhouette. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ --utilities-champagne-glass:color-mix(in srgb,var(--vinclub-primary-gold) 26%,var(--color-grey-00));
+ --vsp-wallet-backdrop:none;
+ --utility-wallet-face-height:calc(var(--vsp-v15-dimension-249px) + var(--vsp-v15-dimension-28px) + var(--vsp-v15-dimension-1px));
+ --utility-main-offset:var(--vsp-v15-dimension-28px);
+ --utility-wallet-height:calc(var(--utility-wallet-face-height) + var(--utility-main-offset) - var(--vsp-v15-dimension-12px));
+ & .vh-phone,
+ & .vh-home-backdrop { background:var(--vinclub-primary-gold) url('/vinclub-materials/option2/champagne-background-v3.webp') center top/100% auto no-repeat!important; }
+ & .vh-home-backdrop { height:100%;min-height:100dvh; }
+ & .vh-home-backdrop .gold-home-contour { display:none; }
+ & .vh-scroll { overscroll-behavior-y:none; }
+ & .vh-phone :is(.vh-status,.vh-host-tab-title,.vh-host-tab-history) { color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-header-actions { display:flex;align-items:center;gap:var(--vsp-v15-space-8px);margin-left:auto; }
+ & .vh-phone .vh-header-actions .vh-host-tab-history { display:flex;align-items:center;justify-content:center;margin:0!important;width:auto!important;min-width:var(--vsp-v15-dimension-44px)!important;height:var(--vsp-v15-dimension-44px)!important;padding:0 var(--vsp-v15-space-14px)!important;border:0;border-radius:var(--radius-28)!important;corner-shape:round;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);background:linear-gradient(var(--vsp-v15-angle-145deg),color-mix(in srgb,var(--utilities-champagne-glass) 56%,transparent),color-mix(in srgb,var(--utilities-champagne-glass) 34%,transparent))!important;backdrop-filter:blur(var(--vsp-v15-dimension-8px));-webkit-backdrop-filter:blur(var(--vsp-v15-dimension-8px));box-shadow:0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-8px) color-mix(in srgb,var(--color-grey-950) 6%,transparent)!important; }
+ & .vh-phone .vh-host-tab-history>span:first-child { background:transparent!important; }
+ & .vh-phone .vh-host-tab-history>span:last-child { display:flex;align-items:center;justify-content:center;gap:var(--vsp-v15-space-6px); }
+ & .vh-phone .vh-header-actions .vh-host-tab-settings { width:var(--vsp-v15-dimension-44px)!important;max-width:var(--vsp-v15-dimension-44px)!important;padding:0!important;font-size:0!important; }
+ & .vh-phone .vh-header-actions .vh-host-tab-settings>span:last-child { font-size:0!important;gap:0!important; }
+ & .vh-phone .vh-wallet { width:calc(100% - var(--vsp-v15-dimension-44px));max-width:var(--vsp-v15-dimension-420px);height:var(--utility-wallet-height);margin:var(--vsp-v15-space-16px) auto 0;isolation:isolate;background:transparent; }
+ & .vh-phone .vh-wallet-back { --wallet-glass-image:url('/vinclub-materials/option2/glass-v4/back.webp');top:0;height:var(--utility-wallet-face-height);border-radius:var(--radius-28);overflow:hidden;z-index:0; }
+ & .vh-phone .vh-cards { top:var(--vsp-v15-dimension-12px);height:calc(var(--utility-wallet-face-height) - var(--vsp-v15-dimension-24px));clip-path:inset(0 round var(--radius-14));animation:none!important;transform:none!important;z-index:1;cursor:pointer;background:transparent; }
+ & .vh-phone .vh-cards .vh-card { height:auto!important;aspect-ratio:var(--vsp-v15-wallet-card-aspect)!important;bottom:auto!important;animation:none!important;transform:none!important;border:0!important;border-radius:var(--radius-14)!important;corner-shape:superellipse(1.6);box-shadow:none!important;overflow:hidden!important; }
+ & .vh-phone .vh-cards .vh-card-vpoint { top:0!important;inset-inline:var(--vsp-v15-dimension-14px)!important;background:transparent!important; }
+ & .vh-phone .vh-cards .vh-card-earn { top:var(--vsp-v15-dimension-44px)!important;inset-inline:var(--vsp-v15-dimension-10px)!important;padding:var(--vsp-v15-space-12px)!important;background:color-mix(in srgb,var(--color-grey-00) 100%,transparent)!important;color:var(--color-grey-950)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important; }
+ & .vh-phone .vh-cards .vh-card-balance { top:calc(2 * var(--vsp-v15-dimension-44px))!important;inset-inline:var(--vsp-v15-dimension-6px)!important;padding:var(--vsp-v15-space-12px)!important;flex-direction:column;background:var(--color-grey-1000) url('/vinclub-materials/option2/black-pearl.webp') center/cover no-repeat!important;color:var(--color-grey-00)!important; }
+ & .vh-phone .vh-cards .vh-card-earn :is(span,strong) { color:var(--color-grey-950)!important;font-size:var(--vsp-v15-type-size-14px)!important;line-height:var(--vsp-v15-type-leading-20px)!important; }
+ & .vh-phone .vh-card-balance :is(span,strong,small,button,svg) { color:var(--color-grey-00)!important; }
+ & .vh-phone .vh-cards .vh-card-balance>span { font-size:var(--vsp-v15-type-size-16px)!important;line-height:var(--vsp-v15-type-leading-22px)!important; }
+ & .vh-phone .vh-cards .vh-card-balance>strong { font-size:var(--vsp-v15-type-size-24px)!important;line-height:var(--vsp-v15-type-leading-32px)!important;padding-top:var(--vsp-v15-space-4px); }
+ & .vh-phone .vh-card-balance>button { width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);top:var(--vsp-v15-dimension-4px);right:var(--vsp-v15-dimension-4px);border-radius:var(--radius-28);background:color-mix(in srgb,var(--color-grey-00) 10%,transparent)!important; }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-vpoint { top:calc(2 * var(--vsp-v15-dimension-44px))!important;inset-inline:var(--vsp-v15-dimension-6px)!important; }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-balance { top:0!important;inset-inline:var(--vsp-v15-dimension-14px)!important;flex-direction:row;align-items:flex-start;justify-content:space-between; }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-balance :is(span,strong) { font-size:var(--vsp-v15-type-size-14px)!important;line-height:var(--vsp-v15-type-leading-20px)!important;padding:0; }
+ & .vh-phone .vp-home-card .gold-member-face { background:transparent!important;box-shadow:none!important; }
+ & .vh-phone .vp-home-card .gold-machined-material { width:108%;height:108%;max-width:none;left:-4%;top:-4%; }
+ & .vh-phone .vh-cards .vp-card-summary { inset:var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-12px) auto;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px); }
+ & .vh-phone .vh-pocket-shadow { z-index:2;filter:none!important;pointer-events:none;background:transparent!important; }
+ & .vh-phone .vh-pocket { --wallet-glass-image:url('/vinclub-materials/option2/glass-v4/front.webp');top:var(--vsp-v15-dimension-180px);height:calc(var(--utility-wallet-face-height) - var(--vsp-v15-dimension-180px));clip-path:none!important;border-radius:var(--radius-14)!important;overflow:hidden!important; }
+ & .vh-phone :is(.vh-wallet-back,.vh-pocket) { border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important; }
+ & .vh-phone :is(.vh-wallet,.vh-cards,.vh-pocket-shadow,.vh-card)::before,
+ & .vh-phone :is(.vh-wallet,.vh-cards,.vh-pocket-shadow,.vh-card)::after,
+ & .vh-phone :is(.vh-wallet-back,.vh-pocket)::before { content:none!important;display:none!important; }
+ & .vh-phone :is(.vh-wallet-back,.vh-pocket)::after { content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--wallet-glass-image) center/100% 100% no-repeat!important;opacity:var(--vsp-v15-opacity-1)!important; }
+ & .vh-phone .vh-pocket>svg { display:none!important; }
+ & .vh-phone .vh-actions[data-count] { --vsp-wallet-backdrop:none;--icon-accent:var(--color-grey-950);top:calc(var(--utility-wallet-face-height) - var(--vsp-v15-dimension-12px) - var(--vsp-v15-dimension-64px) + var(--utility-main-offset));left:var(--vsp-v15-dimension-12px);right:var(--vsp-v15-dimension-12px);width:auto;height:var(--vsp-v15-dimension-64px);z-index:3;border:0!important;border-radius:var(--radius-28)!important;corner-shape:superellipse(1.6);color:var(--color-grey-950)!important;background:linear-gradient(var(--vsp-v15-angle-145deg),color-mix(in srgb,var(--utilities-champagne-glass) 72%,transparent),color-mix(in srgb,var(--utilities-champagne-glass) 48%,transparent))!important;box-shadow:0 var(--vsp-v15-dimension-3px) var(--vsp-v15-dimension-8px) color-mix(in srgb,var(--color-grey-950) 8%,transparent)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important; }
+ & .vh-phone .vh-actions[data-count]::before,
+ & .vh-phone .vh-actions[data-count]::after { content:none!important;display:none!important; }
+ & .vh-phone .vh-actions[data-count] button { display:flex;flex:1;min-width:var(--vsp-v15-dimension-44px);min-height:var(--vsp-v15-dimension-44px);height:100%;align-items:center;justify-content:center;flex-direction:column;gap:var(--vsp-v15-space-6px);padding:0;color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-actions[data-count] strong { font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-500);white-space:nowrap; }
+ & .vh-phone .vh-actions button+button::before { background:color-mix(in srgb,var(--color-grey-950) 10%,transparent)!important; }
+ & .vh-phone .vh-wallet-sheet .vh-sheet-card { border-radius:var(--radius-14)!important;border:0!important;box-shadow:none!important; }
+ & .vh-phone .vh-wallet-sheet .vh-card-balance { background:var(--color-grey-1000) url('/vinclub-materials/option2/black-pearl.webp') center/cover no-repeat!important; }
+ & .vh-phone .vh-wallet-sheet .vh-card-earn { background:var(--color-grey-00)!important;color:var(--color-grey-950)!important; }
+}
+html:has(.vh-page[data-home-ui="v15"]),
+body:has(.vh-page[data-home-ui="v15"]) { background:var(--vinclub-primary-gold);overscroll-behavior-y:none; }
+
+/* Three-slice edges at 3x resolution retain DLS corner radii at every width. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-wallet-back { --glass-edge:var(--radius-28);--glass-slice:84; }
+ & .vh-phone .vh-pocket { --glass-edge:var(--radius-14);--glass-slice:42;border-radius:var(--radius-14)!important; }
+ & .vh-phone :is(.vh-wallet-back,.vh-pocket)::after {
+  box-sizing:border-box;background:none!important;border:var(--glass-edge) solid transparent;border-image-source:var(--wallet-glass-image);border-image-slice:var(--glass-slice) fill;border-image-width:var(--glass-edge);border-image-repeat:stretch;
+ }
+ & .vh-phone .vh-actions[data-count] { isolation:isolate;overflow:hidden;background:transparent!important;--icon-accent:var(--color-grey-950)!important; }
+ & .vh-phone .vh-actions[data-count]::before { content:""!important;display:block!important;position:absolute;inset:0;box-sizing:border-box;pointer-events:none;border:var(--radius-28) solid transparent;border-image-source:url('/vinclub-materials/option2/glass-v4/actions.webp');border-image-slice:84 fill;border-image-width:var(--radius-28);border-image-repeat:stretch;z-index:0; }
+ & .vh-phone .vh-actions[data-count] button { position:relative;z-index:1; }
+ & .vh-phone .vh-actions[data-count] svg { color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-card-logo { object-fit:contain;pointer-events:none;flex:none; }
+ & .vh-phone .vh-header { max-width:var(--vsp-v15-dimension-464px,var(--vsp-v15-dimension-464px));width:100%;margin-inline:auto; }
+ & .vh-phone .vu-widgets { max-width:var(--vsp-v15-dimension-420px);margin-inline:auto; }
+}
+
+/* Card faces follow the membership source: 1.586 ratio, machined field + bezel,
+   centered emblem at 50% / 46%, and a bottom-left information block on full cards. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:transparent url('/vinclub-design/cards/machined/diamond-field.webp') center/100% 100% no-repeat!important;border:0!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn { background:transparent url('/vinclub-design/cards/machined/platinum-field.webp') center/100% 100% no-repeat!important;border:0!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-logo { position:absolute!important;left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;height:34%!important;width:36%!important;max-width:36%;transform:translate(-50%,-50%);object-fit:contain;z-index:1;pointer-events:none; }
+ & .vh-phone .vh-cards :is(.vh-card-balance,.vh-card-earn)>:is(span,strong,button) { position:relative;z-index:2; }
+ & .vh-phone .vh-cards .vh-card-balance>button { position:absolute; }
+ & .vh-phone .vh-wallet-sheet :is(.vh-card-balance,.vh-card-earn) { aspect-ratio:var(--vsp-v15-wallet-card-aspect)!important;height:auto!important;container-type:size; }
+ & .vh-phone .vh-wallet-sheet :is(.vh-card-balance,.vh-card-earn)>span { position:absolute;left:6.59%;bottom:25%;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);z-index:2; }
+ & .vh-phone .vh-wallet-sheet :is(.vh-card-balance,.vh-card-earn)>strong { position:absolute;left:6.59%;bottom:10.48%;font-size:var(--vsp-v15-type-size-28px);line-height:var(--vsp-v15-type-leading-32px);z-index:2; }
+ & .vh-phone .vh-wallet-sheet :is(.vh-card-balance,.vh-card-earn)>small { position:absolute;right:6.59%;top:10.48%;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);z-index:2; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+ .vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet { margin-top:var(--vsp-v15-space-16px); }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-sheet .vh-card-earn :is(span,strong,small) { color:var(--color-grey-950)!important; }
+
+/* Foil artwork uses the original logo mask; no extruded 3D edge. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-card-logo { --card-emblem:url('/brand/vinpay-2026/mark-black.svg'); }
+ & .vh-phone .vh-card-logo[data-symbol="vinclub"] { --card-emblem:url('/vinclub-design/cards/machined/diamond-emblem-glass.webp'); }
+ & .vh-phone .vh-card-logo-foil { display:block;width:100%;height:100%;mask:var(--card-emblem) center/contain no-repeat;-webkit-mask:var(--card-emblem) center/contain no-repeat;filter:none;background:var(--color-grey-950); }
+ & .vh-phone .vh-card-logo[data-kind="earn"] .vh-card-logo-foil { background:var(--vsp-v15-material-b4d96b); }
+}
+
+/* Latest palette: earnings dark, primary account platinum. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn { background:transparent url('/vinclub-design/cards/machined/diamond-field.webp') center/100% 100% no-repeat!important;color:var(--color-grey-00)!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:transparent url('/vinclub-design/cards/machined/platinum-field.webp') center/100% 100% no-repeat!important;color:var(--color-grey-950)!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn :is(span,strong,small,button,svg) { color:var(--color-grey-00)!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance :is(span,strong,small,button,svg) { color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-card-balance>button { background:color-mix(in srgb,var(--color-grey-950) 6%,transparent)!important; }
+ & .vh-phone .vh-sheet { margin-top:var(--vsp-v15-space-22px)!important;padding-top:var(--vsp-v15-space-16px)!important; }
+ & .vh-phone .vu-widgets { gap:var(--vsp-v15-space-20px); }
+}
+
+/* White primary card; lightly engraved silver emblem rather than coloured foil. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:linear-gradient(color-mix(in srgb,var(--color-grey-00) 72%,transparent),color-mix(in srgb,var(--color-grey-00) 72%,transparent)),url('/vinclub-design/cards/machined/platinum-field.webp') center/100% 100% no-repeat!important; }
+ & .vh-phone .vh-card-logo[data-kind="balance"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-135deg),color-mix(in srgb,var(--color-grey-00) 38%,transparent),color-mix(in srgb,var(--color-grey-400) 28%,transparent)),url('/vinclub-design/cards/machined/platinum-field.webp') center/cover no-repeat;filter:grayscale(1) contrast(.85) drop-shadow(0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--color-grey-950) 22%,transparent)); }
+}
+
+/* Final account direction: dark card with restrained silver emblem. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:transparent url('/vinclub-design/cards/machined/diamond-field.webp') center/100% 100% no-repeat!important;color:var(--color-grey-00)!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance :is(span,strong,small,button,svg) { color:var(--color-grey-00)!important; }
+ & .vh-phone .vh-card-balance>button { background:color-mix(in srgb,var(--color-grey-00) 8%,transparent)!important; }
+}
+
+/* Black pearl is a quiet light response, without the tier card's engraving. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:var(--color-grey-1000) url('/vinclub-materials/option2/black-pearl.webp') center/cover no-repeat!important;border:var(--vsp-v15-dimension-point-5px) solid color-mix(in srgb,var(--color-grey-300) 28%,transparent)!important; }
+ & .vh-phone .vh-card-logo[data-kind="balance"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-120deg),var(--vsp-v15-material-080808),var(--vsp-v15-material-20201e) 25%,var(--vsp-v15-material-4c4b47) 42%,var(--vsp-v15-material-d2cec0) 49%,var(--vsp-v15-material-55534d) 52%,var(--vsp-v15-material-181818) 64%,var(--vsp-v15-material-080808));filter:drop-shadow(0 calc(-1 * var(--vsp-v15-dimension-point-5px)) 0 color-mix(in srgb,var(--color-grey-00) 22%,transparent)) drop-shadow(0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--color-grey-1000) 70%,transparent)); }
+}
+
+/* Earnings has a restrained blue-metal light response above the quieter black account. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn {
+  background:linear-gradient(var(--vsp-v15-angle-135deg),color-mix(in srgb,var(--color-blue-200) 10%,transparent),transparent 42%),linear-gradient(var(--vsp-v15-angle-160deg),color-mix(in srgb,var(--color-blue-900) 38%,var(--color-grey-950)),var(--color-grey-1000))!important;
+  border:var(--vsp-v15-dimension-point-5px) solid color-mix(in srgb,var(--color-blue-200) 28%,transparent)!important;
+  box-shadow:inset 0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--color-blue-100) 28%,transparent)!important;
+ }
+ & .vh-phone .vh-card-logo[data-kind="earn"] .vh-card-logo-foil { background:var(--vsp-v15-material-b4d18b); }
+}
+
+/* A single card grammar for points, account and earnings. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-vpoint { background:transparent url('/vinclub-design/cards/machined/gold-field.webp') center/100% 100% no-repeat!important; }
+ & .vh-phone .vh-cards .vh-card-vpoint { display:flex;justify-content:space-between;align-items:flex-start;padding:var(--vsp-v15-space-12px)!important; }
+ & .vh-phone .vh-cards .vh-card-vpoint>:is(span,strong) { position:relative;z-index:2;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);color:var(--color-grey-950)!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-vpoint>.vh-card-logo { position:absolute!important;left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;height:34%!important;width:36%!important;max-width:36%;transform:translate(-50%,-50%);z-index:1; }
+ & .vh-phone .vh-card-logo[data-kind="vpoint"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-140deg),var(--vsp-v15-material-eee0a9),var(--vsp-v15-material-b49c5c) 48%,var(--vsp-v15-material-f0e2af)); }
+ & .vh-phone .vh-wallet-sheet .vh-card-vpoint>:is(span,strong,small) { color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-wallet-sheet .vh-card-vpoint>span { position:absolute;left:6.59%;bottom:25%;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);z-index:2; }
+ & .vh-phone .vh-wallet-sheet .vh-card-vpoint>strong { position:absolute;left:6.59%;bottom:10.48%;font-size:var(--vsp-v15-type-size-28px);line-height:var(--vsp-v15-type-leading-32px);z-index:2; }
+ & .vh-phone .vh-wallet-sheet .vh-card-vpoint>small { position:absolute;right:6.59%;top:10.48%;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);z-index:2; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn {
+  background:linear-gradient(var(--vsp-v15-angle-125deg),color-mix(in srgb,var(--vinclub-primary-gold) 10%,transparent),transparent 38%),radial-gradient(ellipse at 80% 8%,color-mix(in srgb,var(--color-green-300) 7%,transparent),transparent 65%),linear-gradient(var(--vsp-v15-angle-150deg),color-mix(in srgb,var(--color-green-900) 44%,var(--color-grey-950)),var(--color-grey-1000))!important;
+  border-color:color-mix(in srgb,var(--vinclub-primary-gold) 32%,transparent)!important;box-shadow:inset 0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--vinclub-primary-gold) 24%,transparent)!important;
+ }
+ & .vh-phone .vh-card-logo[data-kind="earn"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-135deg),var(--vsp-v15-material-d4c79c),var(--vsp-v15-material-a79a75) 48%,var(--vsp-v15-material-e2d6ae)); }
+ & .vh-home-backdrop { display:none!important; }
+ & .vh-phone .vh-scroll { background:var(--vinclub-primary-gold,var(--vsp-v15-material-d9b06f)) url('/vinclub-materials/option2/champagne-background-v3.webp') center top/100% auto no-repeat!important;overscroll-behavior:none; }
+}
+html:has(.vh-page[data-home-ui="v15"]),body:has(.vh-page[data-home-ui="v15"]) { background:var(--vinclub-primary-gold,var(--vsp-v15-material-d9b06f))!important;overscroll-behavior:none;color-scheme:light; }
+
+/* One small logo, one top-aligned information grid, no logo tile on VPoint. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ --utility-card-logo-size:clamp(var(--vsp-v15-dimension-64px),calc((min(100vw,var(--vsp-v15-dimension-464px,var(--vsp-v15-dimension-480px))) - var(--vsp-v15-dimension-44px)) * .24),var(--vsp-v15-dimension-96px));
+ & .vh-phone .vh-card-logo { --card-emblem:url('/brand-splash/vinclub-symbol.svg')!important; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card>.vh-card-logo { position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:var(--utility-card-logo-size)!important;height:var(--utility-card-logo-size)!important;max-width:none!important;transform:translate(-50%,-50%)!important;z-index:1; }
+ & .vh-phone .vh-wallet-sheet .vh-card>span:not(.vh-card-logo) { top:var(--vsp-v15-dimension-12px);bottom:auto;left:var(--vsp-v15-dimension-12px);font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px); }
+ & .vh-phone .vh-wallet-sheet .vh-card>strong { top:var(--vsp-v15-dimension-30px);bottom:auto;left:var(--vsp-v15-dimension-12px);font-size:var(--vsp-v15-type-size-24px);line-height:var(--vsp-v15-type-leading-28px); }
+ & .vh-phone .vh-wallet-sheet .vh-card>small { top:var(--vsp-v15-dimension-12px);right:var(--vsp-v15-dimension-12px);bottom:auto; }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn {
+  background:linear-gradient(var(--vsp-v15-angle-130deg),color-mix(in srgb,var(--vinclub-primary-gold) 32%,var(--color-grey-00)),color-mix(in srgb,var(--vinclub-primary-gold) 60%,var(--color-grey-100)) 36%,color-mix(in srgb,var(--vinclub-primary-gold) 18%,var(--color-grey-00)) 52%,color-mix(in srgb,var(--vinclub-primary-gold) 55%,var(--color-grey-00)) 80%,color-mix(in srgb,var(--vinclub-primary-gold) 26%,var(--color-grey-00)))!important;
+  border-color:color-mix(in srgb,var(--vinclub-primary-gold) 62%,var(--color-grey-00))!important;box-shadow:inset 0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--color-grey-00) 62%,transparent)!important;
+ }
+ & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn :is(span,strong,small,button,svg) { color:var(--color-grey-950)!important; }
+ & .vh-phone .vh-card-logo[data-kind="earn"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-120deg),var(--vsp-v15-material-171513),var(--vsp-v15-material-5b5142) 42%,var(--vsp-v15-material-c1b59d) 49%,var(--vsp-v15-material-3a332a) 58%,var(--vsp-v15-material-11100f)); }
+ & .vh-phone .vh-all-cards { position:absolute;left:50%;top:calc(var(--vsp-v15-dimension-180px) - var(--vsp-v15-dimension-20px));transform:translateX(-50%);z-index:4;width:var(--vsp-v15-dimension-112px);height:var(--vsp-v15-dimension-44px);min-height:var(--vsp-v15-dimension-44px);padding:0!important;border-radius:var(--radius-14);color:var(--color-grey-950);background:transparent;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px); }
+ & .vh-phone .vh-all-cards>span:first-child { inset:var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-10px)!important;border-radius:var(--radius-14);background:color-mix(in srgb,var(--color-grey-00) 72%,var(--vinclub-primary-gold))!important;box-shadow:0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-4px) color-mix(in srgb,var(--color-grey-950) 8%,transparent); }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-card-logo[data-symbol="vsmart"] { --card-emblem:url('/vinclub-materials/option2/glass-v4/vsmart-symbol.svg')!important; }
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-card-logo[data-symbol="vinclub"] .vh-card-logo-foil { transform:scale(.9);transform-origin:center; }
+
+/* Each physical card owns its emblem layer, so rear logos cannot paint over front cards. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-cards .vh-card { isolation:isolate; }
+ & .vh-phone .vh-cards .vh-card-vpoint { z-index:1; }
+ & .vh-phone .vh-cards .vh-card-earn { z-index:2; }
+ & .vh-phone .vh-cards .vh-card-balance { z-index:3; }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-vpoint { z-index:3;flex-direction:column;justify-content:flex-start;gap:var(--vsp-v15-space-4px); }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-vpoint>strong { font-size:var(--vsp-v15-type-size-24px);line-height:var(--vsp-v15-type-leading-32px); }
+ & .vh-phone .vh-cards[data-front="vpoint"] .vh-card-balance { z-index:1; }
+}
+@media (max-width:360px) {
+ .vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-actions[data-count] strong { font-size:calc(var(--vsp-v15-type-size-12px) - var(--vsp-v15-dimension-1px)); }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-sheet :is(.vh-sheet-card,.vh-wallet-sheet-head,.vh-wallet-sheet-scrim) { animation:none!important;transition:none!important; }
+
+/* Recessed glass pocket with square upper corners and rounded lower corners. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-pocket { clip-path:var(--utility-pocket-cutout)!important;border-radius:0 0 var(--radius-14) var(--radius-14)!important;background:color-mix(in srgb,var(--utilities-champagne-glass) 24%,transparent)!important;backdrop-filter:blur(var(--vsp-v15-dimension-8px))!important;-webkit-backdrop-filter:blur(var(--vsp-v15-dimension-8px))!important; }
+ & .vh-phone .vh-pocket::after { border:var(--glass-edge) solid transparent;border-image-source:var(--wallet-glass-image);border-image-slice:var(--glass-slice) fill;border-image-width:var(--glass-edge);border-image-repeat:stretch;border-radius:inherit!important;background:none!important;box-shadow:none; }
+ & .vh-phone .vh-all-cards { top:calc(var(--vsp-v15-dimension-180px) - var(--vsp-v15-dimension-2px)); }
+ & .vh-phone .vh-all-cards>span:first-child { inset:var(--vsp-v15-dimension-8px) 0!important;transition:transform var(--vsp-v15-motion-time-150ms) ease!important; }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-card-logo[data-kind="vpoint"] .vh-card-logo-foil { background:linear-gradient(var(--vsp-v15-angle-120deg),var(--vsp-v15-material-77613a),var(--vsp-v15-material-b69c60) 40%,var(--vsp-v15-material-f0dda6) 49%,var(--vsp-v15-material-8c7346) 57%,var(--vsp-v15-material-9b8456));filter:drop-shadow(0 var(--vsp-v15-dimension-point-5px) 0 color-mix(in srgb,var(--color-grey-950) 28%,transparent)); }
+
+/* Keep the opening clean: emblems are shown on the full faces in the picker. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-cards .vh-card-logo { visibility:hidden!important; }
+ & .vh-phone .vh-all-cards { color:var(--color-grey-950)!important;font-weight:var(--vsp-v15-font-weight-500); }
+ & .vh-phone .vh-all-cards>span:first-child { background:color-mix(in srgb,var(--color-grey-00) 76%,var(--vinclub-primary-gold))!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-950) 12%,transparent); }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-sheet-head button { width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);border-radius:var(--radius-28); }
+
+
+
+/* Keep the pressed outline centered and inset consistently on both sides. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-all-cards:active>span:first-child { transform:scale(.96); }
+
+/* A true capsule centered within the opening, matching the champagne reference. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-all-cards { left:50%;right:auto;transform:translateX(-50%);width:var(--vsp-v15-dimension-112px);border-radius:var(--radius-28);corner-shape:round;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-500); }
+ & .vh-phone .vh-all-cards>span:first-child { border-radius:var(--radius-28)!important;corner-shape:round;background:color-mix(in srgb,var(--vinclub-primary-gold) 18%,var(--color-grey-200))!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-00) 65%,transparent); }
+ & .vh-phone .vh-all-cards>span:last-child { justify-content:center;gap:var(--vsp-v15-space-4px); }
+}

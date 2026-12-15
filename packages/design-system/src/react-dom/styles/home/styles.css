@@ -1,0 +1,156 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.v10-gallery {
+  min-height: 100vh;
+  background: var(--color-grey-50);
+  color: var(--foreground);
+  padding: var(--vsp-v15-space-48px) var(--vsp-v15-space-40px);
+  font-family: var(--vsp-v15-font-family-Arial-sans-serif);
+}
+.v10-gallery>header {
+  max-width: var(--vsp-v15-dimension-1500px);
+  margin: auto auto var(--vsp-v15-space-40px);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vsp-v15-space-24px);
+  align-items: end;
+}
+.v10-gallery header span,.v10-caption>span {
+  font-size: var(--vsp-v15-type-size-11px);
+  letter-spacing: var(--vsp-v15-dimension-point-1em);
+  font-weight: var(--vsp-v15-font-weight-700);
+}
+.v10-gallery h1 {
+  font-size: var(--vsp-v15-type-size-36px);
+  letter-spacing: var(--vsp-v15-dimension-negative-1point-2px);
+  line-height: 1.12;
+  margin: var(--vsp-v15-space-12px) 0;
+}
+.v10-gallery p {
+  color: var(--foreground-secondary);
+  font-size: var(--vsp-v15-type-size-14px);
+  line-height: 1.5;
+}
+.v10-toggle {
+  display: flex;
+  gap: var(--vsp-v15-space-8px);
+  flex-shrink: 0;
+}
+.v10-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: var(--vsp-v15-space-32px) var(--vsp-v15-space-20px);
+  max-width: var(--vsp-v15-dimension-1500px);
+  margin: auto;
+}
+.v10-grid article {
+  min-width: 0;
+}
+.v10-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: var(--color-grey-00);
+  overflow: hidden;
+  border-radius: var(--radius-28);
+  cursor: pointer;
+  box-shadow: 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-30px) var(--foreground);
+  @supports (color: color-mix(in lab, red, red)) {
+    box-shadow: 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-30px) color-mix(in srgb,var(--foreground) 6%,transparent);
+  }
+}
+.v10-preview img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 390/844;
+  object-fit: cover;
+}
+.v10-caption {
+  padding: var(--vsp-v15-space-18px) var(--vsp-v15-space-2px);
+}
+.v10-caption h2 {
+  font-size: var(--vsp-v15-type-size-19px);
+  margin: var(--vsp-v15-space-8px) 0;
+  letter-spacing: var(--vsp-v15-dimension-negative-point-5px);
+}
+.v10-caption p {
+  min-height: var(--vsp-v15-dimension-63px);
+  font-size: var(--vsp-v15-type-size-13px);
+}
+.v10-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-grey-100);
+  overflow: auto;
+  padding: var(--vsp-v15-space-24px);
+}
+.v10-modal-head {
+  max-width: var(--vsp-v15-dimension-1000px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto auto var(--vsp-v15-space-20px);
+}
+.v10-modal-head h2 {
+  font-size: var(--vsp-v15-type-size-24px);
+}
+.v10-pair {
+  display: flex;
+  gap: var(--vsp-v15-space-36px);
+  justify-content: center;
+}
+.v10-pair p {
+  font-weight: var(--vsp-v15-font-weight-600);
+}
+.v10-pair iframe {
+  width: var(--vsp-v15-dimension-390px);
+  height: var(--vsp-v15-dimension-844px);
+  border: 0;
+  border-radius: var(--radius-28);
+  background: var(--color-grey-00);
+}
+.v10-single {
+  width: var(--vsp-v15-dimension-390px);
+  height: var(--vsp-v15-dimension-844px);
+  overflow: hidden;
+}
+.v10-single iframe {
+  width: var(--vsp-v15-dimension-390px);
+  height: var(--vsp-v15-dimension-844px);
+  border: 0;
+  display: block;
+}
+@media (max-width:1100px) {
+  .v10-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .v10-gallery>header {
+    display: block;
+  }
+  .v10-toggle {
+    margin-top: var(--vsp-v15-space-24px);
+  }
+}
+@media (max-width:700px) {
+  .v10-gallery {
+    padding: var(--vsp-v15-space-28px) var(--vsp-v15-space-22px);
+  }
+  .v10-gallery h1 {
+    font-size: var(--vsp-v15-type-size-28px);
+  }
+  .v10-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--vsp-v15-space-20px) var(--vsp-v15-space-12px);
+  }
+  .v10-pair {
+    flex-wrap: wrap;
+  }
+  .v10-caption p {
+    min-height: var(--vsp-v15-dimension-90px);
+  }
+}
+.v10-route-loading {
+  position: fixed;
+  inset: 0;
+  background: var(--color-grey-1000);
+}

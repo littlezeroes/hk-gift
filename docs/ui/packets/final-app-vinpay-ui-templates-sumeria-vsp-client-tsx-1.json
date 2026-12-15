@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-ui-templates-sumeria-vsp-client-tsx-1",
+ "title": "DLS final: app/(vinpay)/ui-templates/sumeria/vsp/client.tsx part 1",
+ "prompt": "DLS packet final-app-vinpay-ui-templates-sumeria-vsp-client-tsx-1. In `app/(vinpay)/ui-templates/sumeria/vsp/client.tsx` replace EVERY literal on these lines (22 uses) with DLS tokens:\n- 249 [color]: `const LIGHT_BG: Record<string, string> = { ivory: \"var(--vp-palette-vinclub-layout-preview-sidebar)\", pearl: \"linear-gradient(180deg,var(--vp-palette-wallet-pea`\n- 398 [color]: `/* ?tint=blue (VinClub Tiện ích): icon dịch vụ navy VinClub #111d35 */ /* dls-allow: hex-color — artwork: comment naming the VinClub navy art colour */`\n- 740 [color]: `/* ?tint=blue: VinClub Tiện ích dùng navy VinClub (#111d35) cho nền và icon, giữ nguyên ví */ /* dls-allow: hex-color — artwork: comment naming the VinClub navy`\n- 744 [color]: `const shader = (frozen: boolean) => background ? <ShaderBackdrop green={query.get(\"tint\") === \"green\"} vpoint={!frozen && walletCard === \"vpoint\"} navy={blueTin`\n- 1155 [color]: `useEffect(() => { const lightBg = walletDesign === \"pearl\" ? LIGHT_BG[query.get(\"lb\") ?? \"mist\"] : undefined; const bg = earnDefault ? \"radial-gradient(120% 50%`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-ui-templates-sumeria-vsp-client-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/client.tsx"
+ ],
+ "uses": 22,
+ "minDrop": 18,
+ "allowedPaths": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/client.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/client.tsx"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Home V15",
+  "profile": "web-v15-22",
+  "source": "Measured running Home at /vinclub-home/v15, 393 × 852; source and rendered baseline preserved before migration.",
+  "components": {
+    "HomeHeader": {"anatomy": ["HomeStatusBar", "profile action", "greeting or wallet summary", "notification action"], "states": ["classicBalance", "walletActive"], "consumerOwns": ["greeting", "account state", "icons", "action callbacks"]},
+    "HomeSearchFrame": {"anatomy": ["search region", "SiriSearch", "optional ComposerLoader rim"]},
+    "SiriSearch": {"states": ["idle", "open", "thinking", "answer"], "consumerOwns": ["items", "suggested item IDs", "prompts", "lexicon", "answer resolver", "onOpen callback"], "behavior": ["Escape returns to query or closes", "input query survives answer back", "Reduce Motion remains supported", "physical and simulated keyboards preserve focus"]},
+    "DiscoveryRail": {"anatomy": ["horizontal banner list"], "consumerOwns": ["banner data", "content artwork", "navigation"]},
+    "HomeBottomBar": {"anatomy": ["DLS GlassBar", "main QR action"], "states": ["labels", "icons"], "behavior": "Only label visibility changes; materials and geometry stay identical."},
+    "HomeQrMark": {"anatomy": ["scan icon", "scan beam", "alternating brand labels"], "consumerOwns": ["brand label strings"]},
+    "FluidSurface": {"behavior": ["visibility-aware shader animation", "Reduce Motion", "document visibility pause"], "tokens": "runtime.fluidSurface"}
+  },
+  "tokens": {"authority": "tokens/react-dom-v15.json", "static": "tokens + roles + portableDefaults", "interactionAndGeometry": "runtime", "contextOverrides": "optionalVariables", "measurementsAndSlots": "runtimeVariables"},
+  "artwork": "asset-manifest.json stores the original membership image URLs and SHA-256; procedural SVG/shader geometry is artwork, not a palette/spacing literal.",
+  "cssRuntime": "Tailwind CSS 4 source scanning for utility-based atoms; semantic utility values have portable defaults.",
+  "verification": {"stateCases": "3 wallet states × 4 tiers × 2 label modes", "viewport": [393, 852], "preservation": "Resolved CSS declaration equivalence, computed geometry/style comparison, unchanged source asset hashes, and recorded raster differences.", "excludes": ["native platforms", "other viewport sizes", "complete destination flows", "onboarding"]}
+}

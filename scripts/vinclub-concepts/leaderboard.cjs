@@ -1,0 +1,22 @@
+/* Merge auto scores with vision scores (vision.json: { "012": { wow, premium, brand, read, note } }) → leaderboard.html + top10.png
+   Usage: node scripts/vinclub-concepts/leaderboard.cjs [--out output/vinclub-concepts] */
+const fs = require("node:fs"), path = require("node:path"); const { PNG } = require("pngjs");
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
+const OUT = path.resolve(arg("--out", "output/vinclub-concepts"));
+const data = JSON.parse(fs.readFileSync(path.join(OUT, "scores.json"), "utf8"));
+const vision = fs.existsSync(path.join(OUT, "vision.json")) ? JSON.parse(fs.readFileSync(path.join(OUT, "vision.json"), "utf8")) : {};
+const BASE = process.env.VINCLUB_BASE_URL || "http://localhost:3300";
+const rows = data.results.map(r => { const v = vision[String(r.id).padStart(3, "0")] || null; const visionTotal = v ? Math.round((v.wow * .4 + v.premium * .25 + v.brand * .2 + v.read * .15) * 10) : null; const total = v ? Math.round(visionTotal * .6 + r.auto * .4) : r.auto; return { ...r, vision: v, visionTotal, total }; }).sort((a, b) => b.total - a.total);
+const url = r => `${BASE}/vinclub-home/v2?${data.state}&concept=${r.code}`;
+const html = `<!doctype html><html lang="vi"><meta charset="utf-8"><title>VinClub Home · 100 concept</title>
+<style>body{margin:0;padding:24px;font:14px/1.45 -apple-system,system-ui;background:#f3f1ee;color:#111}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}.card img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover}.meta{padding:10px 12px}.rank{display:flex;justify-content:space-between;font-weight:700}.code{font:11px ui-monospace,monospace;color:#888}.axes{font-size:12px;color:#444;margin:4px 0}.s{display:flex;gap:8px;font-size:12px;color:#666}.s b{color:#111}a{color:#9e0025;text-decoration:none;font-size:12px}.note{font-size:12px;color:#444;margin-top:4px}</style>
+<h1>VinClub Home · ${rows.length} concept</h1><p>Điểm = 60 % chấm mắt (wow 40 · premium 25 · brand 20 · đọc 15) + 40 % đo tự động (contrast, target, cắt card, màu, độ tĩnh). Bấm "Mở" để xem bản sống.</p>
+<div class="grid">${rows.map((r, i) => `<div class="card"><img src="${r.file}" loading="lazy"><div class="meta"><div class="rank"><span>#${i + 1} · ${r.total}</span><span class="code">${String(r.id).padStart(3, "0")}</span></div><div class="code">${r.code}</div><div class="axes">${Object.values(r.labels).join(" · ")}</div><div class="s"><span>auto <b>${r.auto}</b></span>${r.vision ? `<span>wow <b>${r.vision.wow}</b></span><span>premium <b>${r.vision.premium}</b></span><span>brand <b>${r.vision.brand}</b></span><span>đọc <b>${r.vision.read}</b></span>` : "<span>chưa chấm mắt</span>"}</div>${r.vision?.note ? `<div class="note">${r.vision.note}</div>` : ""}<a href="${url(r)}" target="_blank">Mở bản sống ↗</a></div></div>`).join("")}</div></html>`;
+fs.writeFileSync(path.join(OUT, "leaderboard.html"), html);
+fs.writeFileSync(path.join(OUT, "ranking.json"), JSON.stringify(rows.map(r => ({ rank: rows.indexOf(r) + 1, id: r.id, code: r.code, total: r.total, auto: r.auto, vision: r.vision, labels: r.labels, url: url(r) })), null, 1));
+/* top 10 strip at half scale */
+const top = rows.slice(0, 10); const F = 2, cw = 390, ch = 844, pad = 16; const strip = new PNG({ width: 5 * (cw + pad) + pad, height: 2 * (ch + pad) + pad }); strip.data.fill(240);
+top.forEach((r, i) => { const src = PNG.sync.read(fs.readFileSync(path.join(OUT, r.file))); const w = src.width / F, h = src.height / F; const x0 = pad + (i % 5) * (cw + pad), y0 = pad + Math.floor(i / 5) * (ch + pad); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const si = ((y * F) * src.width + x * F) * 4, di = ((y0 + y) * strip.width + x0 + x) * 4; strip.data[di] = src.data[si]; strip.data[di + 1] = src.data[si + 1]; strip.data[di + 2] = src.data[si + 2]; strip.data[di + 3] = 255; } });
+fs.writeFileSync(path.join(OUT, "top10.png"), PNG.sync.write(strip));
+console.log(rows.slice(0, 15).map((r, i) => `#${i + 1} ${String(r.id).padStart(3, "0")} ${r.code} total=${r.total} auto=${r.auto}${r.vision ? ` wow=${r.vision.wow}` : ""} · ${Object.values(r.labels).join(" · ")}`).join("\n"));
+console.log(`\n→ ${path.join(OUT, "leaderboard.html")}`);

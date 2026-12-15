@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "popover",
+  "name": "Popover",
+  "tier": "composite",
+  "purpose": "Show contextual content anchored to a trigger.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "anchor",
+      "required": false
+    },
+    {
+      "slot": "header",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "align": {
+      "type": "enum",
+      "enum": ["start", "center", "end"],
+      "default": "center"
+    },
+    "sideOffset": {
+      "type": "number",
+      "default": 4,
+      "description": "Existing Radix placement offset; default references space-inline-xs."
+    },
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "states": ["closed", "open", "top", "right", "bottom", "left"],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-component-surface-muted": "color-component-surface-muted",
+    "color-foreground-primary": "color-foreground-primary",
+    "motion-surface-animation-easing": "motion-surface-animation-easing",
+    "motion-surface-control-duration": "motion-surface-control-duration",
+    "radius-surface-corner": "radius-surface-corner",
+    "size-surface-connector-offset": "size-surface-connector-offset",
+    "size-surface-focus-stroke": "size-surface-focus-stroke",
+    "size-surface-grabber-height": "size-surface-grabber-height",
+    "size-surface-popover": "size-surface-popover",
+    "size-surface-stroke": "size-surface-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "type-control-label-weight": "type-control-label-weight",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within popover",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within popover",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stack lg within popover",
+      "level": 1,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "stack md within popover",
+      "level": 1,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "inline xs within popover",
+      "level": 1,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "componentRules": [
+    {
+      "code": "popover.khi-dung-25974c",
+      "rule": "Khung nổi gắn vào một phần tử, chứa ít thông tin phụ hoặc vài thao tác liên quan đến phần tử đó.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/popover/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/popover.mdx"
+        }
+      ]
+    },
+    {
+      "code": "popover.trang-thai-6848b8",
+      "rule": "Mỗi lúc chỉ một khung nổi, không lồng khung nổi; chỉ dialog được hiện đè lên.",
+      "type": "trang-thai",
+      "related": ["dialog"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/popover/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "popover.ghep-3bc885",
+      "rule": "Khung nổi nằm sát phần tử mở ra nó và không che phần tử đó.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/overlays/popover.mdx"
+        }
+      ]
+    }
+  ],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Radix owns placement, focus and dismissal. The existing numeric sideOffset override remains accepted; the default comes from space-inline-xs.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement.",
+    "focus": "Preserve modal/trigger focus and close callbacks, including existing read-only preview exceptions."
+  }
+}

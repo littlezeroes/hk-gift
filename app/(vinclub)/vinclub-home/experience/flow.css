@@ -1,0 +1,96 @@
+/* web-v15-22: screen frames at 22px; card copy at a 12px inner inset. */
+.xs-screen { display: flex; flex-direction: column; width: 100%; height: 100%; position: relative; background: var(--background); color: var(--foreground); }
+.xs-screen > div:first-child { flex-shrink: 0; }
+.xs-screen button[aria-label="Quay lại"] { min-width: 44px; min-height: 44px; }
+.xs-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 20px; }
+.xs-content::-webkit-scrollbar { display: none; }
+.xs-bottom { flex-shrink: 0; padding-top: 12px; background: var(--background); }
+.xs-bottom > button { width: 100%; }
+.xs-bottom > button + button { margin-top: 8px; }
+.xs-indicator { flex-shrink: 0; height: 28px; display: flex; align-items: center; justify-content: center; }
+.xs-indicator i { display: block; }
+.xs-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+.xs-panel { background: var(--secondary); color: var(--foreground); corner-shape: round; }
+.xs-panel > p { font-size: 14px; line-height: 21px; color: var(--foreground-secondary); }
+.xs-row { min-height: 68px; color: var(--foreground); }
+.xs-row > div { min-width: 0; }
+.xs-link { padding: 0; height: 32px; font-size: 12px; background: none; }
+.xs-link > span[aria-hidden="true"] { display: none; }
+.xs-screen input { max-width: 100%; }
+.xs-screen h1, .xs-screen h2, .xs-screen h3 { text-wrap: pretty; }
+.xs-screen [role="status"] { font-size: 14px; line-height: 21px; }
+.xs-screen [role="alert"] { color: var(--danger); }
+
+/* Kit Button content wrappers are flattened only for edge-to-edge posters. */
+.xs-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; text-align: left; white-space: normal; isolation: isolate; corner-shape: round; color: var(--foreground); }
+.xs-poster > span[aria-hidden="true"] { display: none; }
+.xs-poster > span:last-child { display: contents; }
+.xs-poster .xs-poster-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xs-poster-copy { position: absolute; top: 16px; left: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--foreground); }
+.xs-poster-copy small { font-size: 11px; line-height: 16px; font-weight: 650; text-transform: uppercase; letter-spacing: 1px; }
+.xs-poster-copy strong { font-size: 22px; line-height: 26px; font-weight: 650; letter-spacing: -.4px; }
+.xs-poster-copy > span { font-size: 12px; line-height: 16px; font-weight: 500; }
+.xs-poster-badge { position: absolute; top: 12px; right: 12px; }
+/* V15 poster footer: glass layer over the art, inset 12px; radius = outer 28 − inset 12. Logo sits on a small surface tile (rounded-8). */
+.xs-poster-footer { position: absolute; bottom: 12px; left: 12px; right: 12px; min-height: 56px; padding: 8px 12px 8px 8px; display: flex; align-items: center; gap: 8px; border-radius: calc(var(--radius-28) - 12px); corner-shape: round; background: color-mix(in srgb, var(--background) 68%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); color: var(--foreground); }
+.xs-poster-footer img { width: 32px; height: 32px; padding: 4px; object-fit: contain; flex-shrink: 0; border-radius: var(--radius-8); background: var(--background); }
+/* web-v15-22 typeface for every Mua sắm surface (Home V15 parity). */
+/* Font = font hệ thống như trang Tiện ích (redesign 2026-11-12; đo: khớp style 42→89%). */
+.xh, .xs-screen { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+/* Mobile (≤500px) collapses the fake 54px status strip; keep Mua sắm's NavBar at y=54 like Home so the bell never sits under the notch. */
+@media (max-width: 500px) { .vk-page .vk-phone[data-tab=events]:has(.vk-scroll .xh-hero) .vk-scroll > .vk-status { height: max(54px, env(safe-area-inset-top)) !important; } }
+.xs-tile { flex: 0 0 25%; width: 25%; min-width: 0; padding: 0; white-space: normal; font-size: 12px; line-height: 16px; font-weight: 500; text-align: center; }
+.xs-tile > span[aria-hidden="true"] { display: none; }
+/* globals.css masks every .rounded-full (smooth corners); the kit Button carries it, which would clip the "Sắp có" sticker above the tile. The tile has no background and its press layer is hidden, so nothing needs that mask. */
+button.xs-tile { -webkit-mask-image: none; mask-image: none; }
+.xs-tile > span:last-child { width: 100%; flex-direction: column; gap: 8px; }
+.xs-tile img { width: 44px; height: 44px; object-fit: contain; }
+
+/* Icon box 44x44 is always present so muted and normal tiles share the same label baseline. */
+.xs-tile .xs-tile-icon { position: relative; display: block; flex: none; width: 44px; height: 44px; }
+.xs-tile-muted .xs-tile-icon img { opacity: .45; }
+.xs-tile-muted .xs-tile-label { color: var(--foreground-secondary); }
+/* "Sắp có" sticker: kit Badge scaled down, straddling the icon's top-right corner; absolute so it never moves the icon or label.
+   right:-16px keeps it inside a 25% tile down to 360px wide (tile 79px, icon box right edge at 61.5px + 16px). */
+.xs-tile .xs-tile-sticker { position: absolute; top: -6px; right: -16px; height: auto; padding: 1px 5px; font-size: 10px; line-height: 12px; font-weight: 650; letter-spacing: 0; box-shadow: 0 0 0 1.5px var(--background); pointer-events: none; -webkit-mask-image: none; mask-image: none; }
+
+
+/* Inline screens live inside the tab scroll: no inner scroll, sticky footer, no duplicate home indicator. */
+.xs-screen.xs-inline { height: auto; min-height: 100%; }
+.xs-inline > .xs-content { flex: none; overflow: visible; padding-bottom: 120px; }
+.xs-inline > .xs-bottom { position: sticky; bottom: 0; z-index: 3; padding-bottom: 16px; }
+.xs-inline .xh-sheet { padding-bottom: 0; min-height: 0; }
+
+.xs-bottom > button > span:last-child { gap: 8px; }
+
+
+/* CTA primary chữ trắng trên nền đen như mọi draft (rà chéo 2026-11-12 §8): Home tô CTA theo hạng (--vinclub-cta-*, chữ cam nhạt);
+   trong phạm vi Mua sắm trả về màu Button primary của DLS. Không sửa component kit. */
+.vk-page :is(.xs-screen, .xt-flow, .xh, .xw-shell) { --vinclub-cta-bg: var(--foreground); --vinclub-cta-fg: var(--background); }
+
+/* Toast nổi (kit ToastBar) ở đáy màn, trên thanh tab Home; lề 16 như toast Core Wallet. */
+.vk-phone > .xs-toast-float { position: absolute; left: 16px; right: 16px; bottom: 112px; z-index: 60; animation: xs-toast-in 200ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes xs-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .vk-phone > .xs-toast-float { animation: none; } }
+
+/* ── Vòng 3 · lỗi hệ thống (round3-critique.md §1–3), áp cho mọi màn con của tab ── */
+/* §1 Khung: dải status của màn overlay = hình học .vk-status của Home. Khung giả lập: 54px + "9:41"; mobile/nhúng (≤500, hostFrame=gold): co về safe-area, không vẽ giờ (host vẽ). */
+.xs-status { flex-shrink: 0; height: 54px; padding: 18px 22px 0; font-size: 16px; line-height: 20px; font-weight: 600; color: var(--foreground); background: var(--background); }
+@media (max-width: 500px) { .xs-status { height: max(10px, env(safe-area-inset-top)); padding: 0; overflow: hidden; color: transparent; -webkit-text-fill-color: transparent; } }
+/* §2 Thang chữ: large title màn con 28/34 w700 (DLS) — thắng các override cục bộ 24/500 cũ; tiêu đề section 18/24 w600. */
+.vk-page .xs-screen p.text-xl.font-bold, .xs-screen .xs-head p.text-xl { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px; }
+.vk-page .xs-section .xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+/* §2–3 InfoRows: biên lai Core Wallet — 1 bề mặt --secondary bo 14, padding 12/16, nhãn trái xám 14, giá trị phải đen 15 w500, divider mảnh; không viền, không lồng. */
+.xs-info { display: flex; flex-direction: column; padding: 0 16px; border-radius: 14px; corner-shape: round; background: var(--secondary); color: var(--foreground); }
+.xs-info-head { padding: 12px 0; }
+.xs-info-head + .xs-info-list { border-top: 0.5px solid var(--border); }
+.xs-info-list { margin: 0; display: flex; flex-direction: column; }
+.xs-info-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 44px; padding: 12px 0; }
+.xs-info-row + .xs-info-row { border-top: 0.5px solid var(--border); }
+.xs-info-row dt { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--foreground-secondary); }
+.xs-info-row dd { flex: 0 0 auto; max-width: 62%; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.xs-info-row dd > span { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--foreground); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.xs-info-row dd > small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); overflow-wrap: anywhere; }
+.xs-info-row.is-strong dt { font-size: 15px; font-weight: 600; color: var(--foreground); }
+.xs-info-row.is-strong dd > span { font-size: 18px; line-height: 24px; font-weight: 600; }

@@ -1,0 +1,50 @@
+/* Skeleton styles; contract: ./spec.json, ARCHITECTURE §4. */
+.vsp-skeleton {
+  background: var(--vp-color-background-surface-secondary);
+  animation: vsp-pulse var(--vp-motion-skeleton-duration) infinite var(--vp-motion-skeleton-easing);
+}
+.vsp-skeleton { overflow: hidden; }
+/* Low specificity preserves existing caller shape classes without inline radii. */
+:where(.vsp-skeleton[data-variant='text']) {
+  border-radius: var(--vp-radius-skeleton-text);
+}
+:where(.vsp-skeleton[data-variant='rect']) {
+  border-radius: var(--vp-radius-skeleton-rect);
+}
+:where(.vsp-skeleton[data-variant='circle']) {
+  border-radius: var(--vp-radius-indicator-round);
+}
+:where(.vsp-skeleton[data-variant='card']) {
+  border-radius: var(--vp-radius-skeleton-card);
+}
+.vsp-skeleton[data-variant='text']:not([data-custom-height]) {
+  height: var(--vp-size-skeleton-text);
+}
+.vsp-skeleton[data-variant='circle'] { aspect-ratio: 1; }
+:is(.vsp-skeleton, .vp-native-skeleton)[data-still] { animation-name: none; }
+@keyframes vsp-pulse {
+  0%,
+  100% {
+    opacity: var(--vp-x-skeleton-visible);
+  }
+  50% {
+    opacity: var(--vp-x-skeleton-pulse-dim);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsp-skeleton {
+    animation: none;
+  }
+}
+
+@layer components {
+  .vp-native-skeleton {
+    background: var(--vp-color-background-surface-secondary);
+    animation: vsp-pulse var(--vp-motion-skeleton-duration) infinite var(--vp-motion-skeleton-easing);
+  }
+  .vp-native-skeleton-shape { height: var(--vp-size-skeleton-text); border-radius: var(--vp-radius-skeleton-text); }
+  .vp-native-skeleton-text { height: var(--vp-size-icon-sm); border-radius: var(--vp-radius-surface-compact); }
+  .vp-native-skeleton-circle { border-radius: var(--vp-radius-indicator-round); }
+  .vp-native-skeleton-rect { border-radius: var(--vp-radius-list-group); }
+  .vp-native-skeleton-card { border-radius: var(--vp-radius-card); }
+}

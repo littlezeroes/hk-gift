@@ -1,0 +1,498 @@
+/* Mini app Ô tô VinFast (user 02/12) — studio sáng: nền xám nhạt, xe tách nền + bóng đổ, tên mẫu chữ mờ sau xe. Chỉ token DLS. */
+.vf{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--vp-color-background-surface-secondary);color:var(--vp-color-foreground-primary)}
+.vf *{box-sizing:border-box}
+.vf h1,.vf h2,.vf p{margin:0}
+.vf-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:var(--vp-space-section-gap)}
+.vf-scroll::-webkit-scrollbar{display:none}
+.vf-scroll[data-bar]{padding-bottom:calc(var(--vp-space-48) * 2 + var(--vp-space-section-gap))}
+.vf-status{height:calc(var(--app-safe-top, 0px) + var(--vp-space-48));flex:none}
+.vf-topbar{padding-right:calc(var(--vp-size-100) + var(--vp-space-stack-sm))}
+/* Cùng cách đặt thanh VinClub trong khung (refinement.css .sm-shared-glassbar): không tràn ngang */
+/* user 02/12: nền dưới thanh trải hết bề ngang, mờ dần theo màu nền trang (không còn khối trắng hẹp) */
+.vf-bar.home-bottom-bar{position:absolute;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;z-index:10;background:linear-gradient(to top,var(--vp-color-background-surface-secondary) 35%,rgb(from var(--vp-color-background-surface-secondary) r g b / 0))}
+.vf-bar.home-bottom-bar>*{background:transparent}
+.vf-foot{flex:none;padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) var(--vp-space-section-gap);background:var(--vp-color-background-surface-primary);border-top:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+.vf-foot-slot{flex:none}
+.vf-foot-slot:empty{display:none}
+.vf-foot>button,.vf-foot-col>button{width:100%}
+.vf-foot-col{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm)}
+.vf-foot-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-stack-sm)}
+.vf-foot-row>button{width:100%}
+.vf-toast{position:fixed;z-index:60;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:var(--vp-space-stack-sm);padding:var(--vp-space-stack-md) var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-contextual-black);color:var(--vp-color-foreground-white);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+button.vf-card:focus-visible,.vf-action:focus-visible,.vf-kind:focus-visible,.vf-pick:focus-visible,.vf-day:focus-visible,.vf-slot:focus-visible,.vf-swatch:focus-visible,.vf-booking:focus-visible,.vf-dealer-main:focus-visible,.vf-pin:focus-visible{outline:var(--vp-size-focus-ring) solid var(--vp-color-border-focus-ring);outline-offset:var(--vp-size-focus-offset)}
+
+/* Bố cục chung */
+.vf-tabs{padding-inline:var(--vp-space-screen-inset)}
+.vf-chips{display:flex;gap:var(--vp-space-stack-sm);overflow-x:auto;scrollbar-width:none;padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) 0}
+.vf-chips::-webkit-scrollbar{display:none}
+.vf-chips>*{flex:none}
+.vf-chips-flat{padding:0}
+.vf-list{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) 0}
+.vf-list-tight{padding:var(--vp-space-stack-md) 0 0}
+.vf-sections{display:flex;flex-direction:column;gap:var(--vp-space-section-gap);padding-top:var(--vp-space-card-padding)}
+.vf-sections>:not([data-slot="section"]){margin-inline:var(--vp-space-screen-inset)}
+.vf-top{padding-top:var(--vp-space-stack-md)}
+.vf-stack{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm)}
+.vf-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-stack-sm)}
+.vf-note{text-align:center}
+.vf-panel{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary)}
+.vf-list-panel{padding-block:0;gap:0}
+.vf-meta{display:inline-flex;align-items:center;gap:var(--vp-space-inline-sm);color:var(--vp-color-foreground-secondary)}
+.vf-tags{display:flex;flex-wrap:wrap;gap:var(--vp-space-inline-sm)}
+
+/* Thẻ xe (danh sách): sân khấu studio + tên mẫu chữ mờ */
+.vf-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);overflow:hidden;cursor:pointer}
+.vf-card-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 100%,var(--vp-color-background-surface-secondary),var(--vp-color-background-surface-primary) 70%);overflow:hidden}
+.vf-card-stage img{position:relative;max-width:82%;max-height:78%;width:auto;height:auto;object-fit:contain;margin-top:var(--vp-space-stack-lg);filter:drop-shadow(0 var(--vp-space-12) var(--vp-space-12) rgb(from var(--vp-color-background-contextual-black) r g b / .22))}
+.vf-ghost,.vf-studio-ghost{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-family:var(--vp-type-heading-l-family);font-weight:700;font-style:italic;letter-spacing:-.02em;color:var(--vp-color-foreground-primary);opacity:.06;pointer-events:none;user-select:none}
+.vf-ghost{top:6%;font-size:calc(var(--vp-space-48) * 1.5);line-height:1;opacity:.05}
+.vf-card-body{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap);padding:var(--vp-space-stack-md) var(--vp-space-card-padding) var(--vp-space-card-padding)}
+.vf-card-title{display:flex;align-items:center;justify-content:space-between}
+.vf-card-title>svg{color:var(--vp-color-foreground-secondary)}
+.vf-facts{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--vp-space-stack-sm);padding-top:var(--vp-space-stack-md);border-top:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+.vf-fact{display:flex;flex-direction:column;gap:var(--vp-space-4);min-width:0}
+.vf-fact-value{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:var(--vp-space-2)}
+.vf-fact+.vf-fact{padding-left:var(--vp-space-stack-md);border-left:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+
+/* Chi tiết xe */
+@keyframes vf-in{from{opacity:0;translate:var(--vp-space-12) 0}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.vf-studio img{animation:none}}
+.vf-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--vp-space-stack-sm)}
+.vf-action{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--vp-space-stack-sm);min-height:var(--vp-size-80);padding:var(--vp-space-stack-md) var(--vp-space-4);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);cursor:pointer;text-align:center}
+.vf-price{flex-direction:row;align-items:center;justify-content:space-between}
+.vf-price>span{display:flex;flex-direction:column;min-width:0}
+.vf-price>button{flex:none}
+.vf-offer{gap:0;padding-block:0}
+.vf-offer>.vf-price{display:flex;gap:var(--vp-space-stack-md);padding-block:var(--vp-space-card-padding)}
+.vf-perk{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:var(--vp-space-stack-md);align-items:center;padding-block:var(--vp-space-card-padding);border-top:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+.vf-perk>span:last-child{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.vf-perk-icon{flex:none;width:var(--vp-space-24);height:var(--vp-space-24);object-fit:contain}
+
+/* Đại lý: bản đồ minh họa */
+.vf-dealer{display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-stack-md);padding:var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary)}
+.vf-dealer-main{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);cursor:pointer}
+.vf-dealer-top{display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-stack-sm);width:100%}
+
+/* Đặt lịch */
+.vf-kinds{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm)}
+.vf-kind,.vf-pick{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--vp-space-stack-md);width:100%;padding:var(--vp-space-stack-md);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);cursor:pointer}
+.vf-kind[data-on],.vf-pick[data-on]{box-shadow:inset 0 0 0 var(--vp-size-button-stroke) var(--vp-color-foreground-primary)}
+.vf-kind-copy,.vf-pick>span:not(.vf-kind-icon){flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.vf-kind>svg,.vf-pick>svg{flex:none;color:var(--vp-color-foreground-secondary)}
+.vf-kind-icon{flex:none;display:grid;place-items:center;width:var(--vp-space-48);height:var(--vp-space-48);border-radius:var(--vp-radius-card-thumbnail);background:var(--vp-color-background-surface-secondary)}
+.vf-pick>img{flex:none;width:calc(var(--vp-space-48) * 1.75);height:auto}
+.vf-days{display:flex;gap:var(--vp-space-stack-sm);overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--vp-space-screen-inset));padding-inline:var(--vp-space-screen-inset)}
+.vf-days::-webkit-scrollbar{display:none}
+.vf-day{all:unset;box-sizing:border-box;flex:none;width:var(--vp-size-64);display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-detail-gap);padding:var(--vp-space-stack-sm) 0;border-radius:var(--vp-radius-card-thumbnail);background:var(--vp-color-background-surface-primary);cursor:pointer}
+.vf-day[data-on],.vf-slot[data-on]{box-shadow:inset 0 0 0 var(--vp-size-button-stroke) var(--vp-color-foreground-primary)}
+.vf-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--vp-space-stack-sm);margin-top:var(--vp-space-stack-md)}
+.vf-slot{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--vp-space-48);border-radius:var(--vp-radius-card-thumbnail);background:var(--vp-color-background-surface-primary);cursor:pointer}
+.vf-slot:disabled{cursor:not-allowed;opacity:.45;text-decoration:line-through}
+.vf-booking{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--vp-space-stack-md);width:100%;padding:var(--vp-space-stack-md);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);cursor:pointer}
+.vf-booking>img{flex:none;width:calc(var(--vp-space-48) * 1.75);height:auto}
+.vf-booking-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.vf-sheet-list{display:flex;flex-direction:column;gap:var(--vp-space-section-gap);padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) var(--vp-space-section-gap);max-height:70dvh;overflow-y:auto}
+.vf-sheet-list .vf-pick{background:var(--vp-color-background-surface-secondary)}
+.vf-confirm{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-card-padding)}
+.vf-success{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);text-align:center;padding-top:var(--vp-space-stack-lg)}
+.vf-success-icon{color:var(--vp-color-foreground-success)}
+.vf-ticket>img{align-self:center;width:70%;height:auto}
+/* Trang chủ: logo VinFast giữa thanh tiêu đề, cùng hàng với cụm [··· | ✕] */
+.vf-brandbar{height:var(--vp-layout-nav-bar);display:grid;place-items:center}
+.vf-brandbar img{height:var(--vp-space-24);width:auto}
+.vf-homehead{position:sticky;top:0;z-index:6;background:var(--vp-color-background-surface-secondary);transition:box-shadow .2s ease-out}
+.vf-scroll[data-scrolled] .vf-homehead{box-shadow:0 var(--vp-space-2) var(--vp-space-12) rgb(from var(--vp-color-background-contextual-black) r g b / .08)}
+.vf-homehead+.vf-tabs{padding-top:var(--vp-space-stack-sm)}
+/* user 02/12 "không nên làm full screen": cụm tab ôm theo 3 mục, mỗi mục rộng như mục trên thanh VinClub, căn giữa */
+.vf-bar.home-bottom-bar [role=tablist]{flex:0 0 auto;width:auto;margin-inline:auto}
+.vf-bar.home-bottom-bar [role=tab]{flex:0 0 calc(var(--vp-space-64) + var(--vp-space-8))}
+.vf-brandbar{position:relative}
+/* Cùng vị trí nút back của Header DLS (hàng nav-bar, lề header-back-inset) → thẳng hàng với trang chi tiết */
+.vf-brandbar-back{position:absolute;left:var(--vp-space-header-back-inset);top:50%;transform:translateY(-50%)}
+/* Hiệu ứng vào lần đầu (sau màn loading): thẻ trồi lên lần lượt 70ms, xe trong thẻ chạy vào từ phải + dừng êm */
+@keyframes vf-card-in{from{opacity:0;transform:translateY(var(--vp-space-24))}to{opacity:1;transform:none}}
+@keyframes vf-car-in{from{opacity:0;transform:translateX(-30%)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes vf-ghost-in{from{opacity:0;transform:translateX(12%)}to{transform:none}}
+.vf-list[data-intro="wait"] .vf-card{opacity:0}
+.vf-list[data-intro="run"] .vf-card{animation:vf-card-in .3s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 40ms) both}
+.vf-list[data-intro="run"] .vf-card-stage img{animation:vf-car-in .42s cubic-bezier(.16,.84,.3,1) calc(var(--i) * 40ms + 60ms) both}
+.vf-list[data-intro="run"] .vf-ghost{animation:vf-ghost-in .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 40ms + 40ms) both}
+@media (prefers-reduced-motion:reduce){.vf-list[data-intro] :is(.vf-card,.vf-card-stage img,.vf-ghost){animation:none;opacity:1}}
+/* Thông số sản phẩm: tiêu đề nhóm → tab nhóm → danh sách nhãn trên / giá trị dưới */
+.vf-specs{display:flex;flex-direction:column;gap:var(--vp-space-stack-md)}
+.vf-spec-list{margin:0;gap:0;padding-block:var(--vp-space-stack-sm)}
+.vf-spec-item{display:flex;flex-direction:column;gap:var(--vp-space-4);padding-block:var(--vp-space-stack-md)}
+/* user 04/12: không kẻ vạch chia giữa các dòng thông số */
+.vf-spec-item{padding-block:var(--vp-space-12)}
+.vf-spec-item dd{margin:0}
+/* Gallery (user 02/12): lưới 2 cột, ảnh đầu chiếm cả hàng */
+.vf-gallery{display:flex;flex-direction:column;gap:var(--vp-space-stack-md)}
+.vf-gallery-chips{display:flex;gap:var(--vp-space-stack-sm);flex-wrap:wrap}
+.vf-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-stack-sm)}
+.vf-gallery-item{all:unset;box-sizing:border-box;aspect-ratio:4/3;border-radius:var(--vp-radius-card-compact);overflow:hidden;background:var(--vp-color-background-surface-primary);cursor:pointer}
+.vf-gallery-item:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.vf-gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.vf-gallery-item:focus-visible{outline:var(--vp-size-focus-ring) solid var(--vp-color-component-surface-ring)}
+/* Xem ảnh toàn màn: nền đen, vuốt ngang từng ảnh */
+.vf-overlay-slot{position:absolute;inset:0;z-index:40;pointer-events:none}
+.vf-overlay-slot:empty{display:none}
+.vf-viewer{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--vp-color-background-contextual-black);color:var(--vp-color-foreground-white);pointer-events:auto;animation:vf-viewer-in .22s ease-out}
+@keyframes vf-viewer-in{from{opacity:0}to{opacity:1}}
+.vf-viewer-top{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--app-safe-top, 0px) + var(--vp-space-48)) var(--vp-space-header-back-inset) 0;height:var(--vp-layout-nav-bar);box-sizing:content-box}
+.vf-viewer-count{color:inherit}
+.vf-viewer-spacer{width:calc(var(--vp-space-40) + var(--vp-space-4))}
+.vf-viewer-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vf-viewer-track::-webkit-scrollbar{display:none}
+.vf-viewer-slide{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center}
+.vf-viewer-slide img{max-width:100%;max-height:100%;object-fit:contain}
+.vf-viewer-cap{text-align:center;padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) var(--vp-space-stack-sm);color:inherit;opacity:.8}
+.vf-viewer-stage{position:relative;flex:1;display:flex;min-height:0}
+.vf-viewer-nav{all:unset;position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:var(--vp-space-40);height:var(--vp-space-40);border-radius:var(--vp-radius-indicator-round);background:rgb(from var(--vp-color-background-contextual-black) r g b / .45);color:var(--vp-color-foreground-white);cursor:pointer}
+.vf-viewer-nav[data-dir="prev"]{left:var(--vp-space-stack-sm)}
+.vf-viewer-nav[data-dir="next"]{right:var(--vp-space-stack-sm)}
+.vf-viewer-nav:focus-visible,.vf-viewer-thumb:focus-visible{outline:var(--vp-size-focus-ring) solid var(--vp-color-foreground-white)}
+.vf-viewer-thumbs{display:flex;gap:var(--vp-space-stack-sm);overflow-x:auto;scrollbar-width:none;padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) calc(var(--vp-space-32) + env(safe-area-inset-bottom, 0px))}
+.vf-viewer-thumbs::-webkit-scrollbar{display:none}
+.vf-viewer-thumb{all:unset;flex:none;width:var(--vp-space-64);aspect-ratio:4/3;border-radius:var(--vp-space-8);overflow:hidden;opacity:.45;cursor:pointer;transition:opacity .2s;box-sizing:border-box}
+.vf-viewer-thumb[aria-selected="true"]{opacity:1;box-shadow:inset 0 0 0 var(--vp-space-2) var(--vp-color-foreground-white)}
+.vf-viewer-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+/* Trang chi tiết — hero (user 03/12): nền trắng tràn viền, bo góc dưới; tên căn giữa */
+.vf[data-screen="car"] .vf-topbar{position:relative;z-index:2}
+.vf-hero{background:var(--vp-color-background-surface-primary);border-radius:0 0 var(--vp-radius-card) var(--vp-radius-card);padding-bottom:var(--vp-space-section-gap)}
+.vf-detail-head{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-detail-gap);padding:0 var(--vp-space-screen-inset);text-align:center}
+/* Studio: xe cỡ vừa (~72% bề ngang), tên mẫu mờ lớn phía sau, sàn xoay hình elip + bóng đổ mềm */
+.vf-studio{position:relative;display:flex;align-items:flex-end;justify-content:center;height:calc(var(--vp-space-48) * 5);padding-bottom:calc(var(--vp-space-48) + var(--vp-space-12));box-sizing:border-box;overflow:hidden}
+/* Tên mẫu chìm (user 03/12): đẩy cao hơn, màu trung tính */
+.vf-studio-ghost{top:-2%;font-size:calc(var(--vp-space-48) * 2.2);line-height:1.1;opacity:.05}
+.vf-studio-shadow{position:absolute;left:18%;right:18%;bottom:calc(var(--vp-space-48) + var(--vp-space-4));height:var(--vp-space-24);border-radius:50%;background:radial-gradient(closest-side,rgb(from var(--vp-color-background-contextual-black) r g b / .16),rgb(from var(--vp-color-background-contextual-black) r g b / 0))}
+.vf-studio-arc{position:absolute;left:6%;right:6%;bottom:var(--vp-space-12);width:88%;height:var(--vp-space-40);color:var(--vp-color-foreground-tertiary);opacity:.45}
+.vf-studio-360{position:absolute;left:50%;bottom:var(--vp-space-12);transform:translateX(-50%);padding:0 var(--vp-space-8);background:var(--vp-color-background-surface-primary);font-family:var(--vp-type-inputnative-heading-xl-family);font-size:var(--vp-space-20);font-weight:400;line-height:1;color:var(--vp-color-foreground-tertiary)}
+.vf-car-stack{position:relative;z-index:1;display:grid;width:72%;height:70%}
+.vf-car-stack img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain;object-position:bottom;filter:drop-shadow(0 var(--vp-space-12) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .22))}
+.vf-car-first{animation:vf-in .35s ease-out}
+/* Chọn màu kiểu configurator: khay mềm, màu đang chọn to hơn + vòng, tên màu bên dưới */
+.vf-swatches{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm)}
+.vf-swatch-row{display:flex;align-items:center;gap:var(--vp-space-20)}
+.vf-swatch{all:unset;box-sizing:border-box;width:var(--vp-space-32);height:var(--vp-space-32);border-radius:var(--vp-radius-indicator-round);background:var(--swatch);box-shadow:inset 0 0 0 var(--vp-size-divider-stroke) rgb(from var(--vp-color-background-contextual-black) r g b / .15);cursor:pointer;transition:width .2s,height .2s}
+.vf-swatch[aria-checked="true"]{width:var(--vp-space-40);height:var(--vp-space-40);outline:var(--vp-size-button-stroke) solid var(--vp-color-foreground-primary);outline-offset:var(--vp-space-2)}
+/* Thông số nổi bật (ref Porsche): số rất lớn nét mảnh, đơn vị nhỏ, nhãn xám; xếp dọc */
+/* số dùng cỡ heading-xl nhưng nét thường (ref Porsche) — Text đặt weight inline nên dùng span riêng */
+.vf-hl-num{font-family:var(--vp-type-inputnative-heading-xl-family);font-size:var(--vp-type-inputnative-heading-xl-size);font-weight:400;letter-spacing:-.02em;line-height:1;color:var(--vp-color-foreground-primary)}
+/* Tiêu đề header căn giữa (quy ước GSM cho mọi brand) — header trong mini app không tự căn, nên chia 3 cột: tên đặt tuyệt đối giữa hàng, chừa chỗ nút back hai bên */
+.vf-topbar [data-slot="header-row"]{position:relative}
+.sm-mini .vf .vf-topbar [data-slot="header-row"] [data-slot="header-title-text"]{position:absolute;left:var(--vp-space-48);right:var(--vp-space-48);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Mini app Ô tô đã bỏ cụm ··· / ✕ → header không cần chừa chỗ bên phải (shell mặc định chừa cho cụm đó) */
+.sm-mini .vf .vf-topbar{padding-right:0}
+/* Chọn màu (user 03/12): bỏ nền khay, ô 32px giãn 20px cho dễ bấm; vùng chạm mở rộng tới 44px */
+.vf-swatch{position:relative}
+.vf-swatch::after{content:"";position:absolute;inset:calc(-1 * var(--vp-space-6, var(--vp-space-4)))}
+/* Bản đồ đại lý (user 03/12, ref vinfastauto.com) */
+.vf-map{position:relative;height:calc(var(--vp-space-48) * 4);margin:var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0;border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-secondary);box-shadow:inset 0 0 0 var(--vp-size-divider-stroke) var(--vp-color-border-primary);overflow:hidden}
+.vf-map[data-size="l"]{height:calc(var(--vp-space-48) * 9);margin:0;border-radius:0}
+.vf-map svg{position:absolute;inset:0;width:100%;height:100%}
+.vf-map-river{fill:none;stroke:rgb(from var(--vp-color-foreground-secondary) r g b / .18);stroke-width:var(--vp-space-12);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.vf-map-road{fill:none;stroke:var(--vp-color-background-surface-primary);stroke-width:var(--vp-space-2);vector-effect:non-scaling-stroke}
+.vf-map-road-major{stroke-width:var(--vp-space-6, var(--vp-space-4))}
+.vf-map-area{position:absolute;translate:-50% -50%;font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--vp-color-foreground-secondary);opacity:.55;pointer-events:none}
+.vf-map-me{position:absolute;z-index:1;width:var(--vp-space-16);height:var(--vp-space-16);translate:-50% -50%;border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-contextual-info);border:var(--vp-space-2) solid var(--vp-color-background-surface-primary);box-shadow:0 0 0 var(--vp-space-8) rgb(from var(--vp-color-background-contextual-info) r g b / .18)}
+.vf-pin{all:unset;box-sizing:border-box;position:absolute;z-index:2;display:grid;place-items:center;width:var(--vp-space-40);height:var(--vp-space-40);translate:-50% -50%;border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-contextual-info);border:var(--vp-space-2) solid var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-white);box-shadow:0 var(--vp-space-2) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .2);cursor:pointer;transition:scale .15s}
+.vf-pin:active{scale:.92}
+.vf-pin[data-on]{scale:1.2;z-index:3}
+.vf-list-head{padding:var(--vp-space-section-gap) var(--vp-space-screen-inset) 0}
+/* Thông số chính (user 03/12, ref Porsche 911): nền trắng, căn giữa, xe bên dưới; hiện dần khi cuộn tới */
+.vf-highlights{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-32);padding:var(--vp-space-48) var(--vp-space-screen-inset) var(--vp-space-section-gap);border-radius:var(--vp-radius-card);background:var(--vp-color-background-surface-primary);text-align:center;overflow:hidden}
+.vf-hl{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-8)}
+.vf-hl-value{display:flex;align-items:baseline;justify-content:center;gap:var(--vp-space-4)}
+.vf-hl-sep{margin-inline:var(--vp-space-8);font-size:var(--vp-type-body-s-size);color:var(--vp-color-foreground-primary)}
+.vf-hl-num{font-variant-numeric:tabular-nums}
+.vf-hl-car{width:86%;height:auto;margin-top:var(--vp-space-8);filter:drop-shadow(0 var(--vp-space-12) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .22))}
+.vf-hl-more{align-self:stretch}
+.vf-highlights .vf-hl,.vf-highlights .vf-hl-car{opacity:0;translate:0 var(--vp-space-24);transition:opacity .6s ease-out,translate .6s cubic-bezier(.2,.8,.2,1)}
+.vf-highlights .vf-hl-car{translate:var(--vp-space-40) 0;transition-duration:.8s}
+.vf-highlights :is(.vf-hl,.vf-hl-car)[data-shown]{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.vf-highlights :is(.vf-hl,.vf-hl-car){opacity:1;translate:none;transition:none}}
+.vf-perk>[data-slot="text"]{flex:1;min-width:0}
+.vf-perk>svg{flex:none;color:var(--vp-color-foreground-secondary)}
+.vf-perk:focus-visible{outline:var(--vp-size-focus-ring) solid var(--vp-color-border-focus-ring);outline-offset:var(--vp-size-focus-offset)}
+/* Hero ↔ phần dưới (user 03/12): bo góc ngược — hero vuông đáy, phần xám bên dưới bo góc trên chồng lên nền trắng */
+.vf-hero{border-radius:0;padding-bottom:calc(var(--vp-space-section-gap) + var(--vp-radius-card))}
+.vf-hero+.vf-sections{position:relative;margin-top:calc(-1 * var(--vp-radius-card));padding-top:calc(var(--vp-radius-card) + var(--vp-space-stack-sm));border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;background:var(--vp-color-background-surface-secondary)}
+.vf-price>span{gap:var(--vp-space-8)}
+.vf-price-value{justify-content:flex-start}
+/* Ô màu kiểu vinfastauto.com (user 03/12): tối ở mép trên (bóng đổ vào trong), sáng dần xuống đáy, viền xám nhạt — mềm, ra chất sơn, không phẳng */
+.vf-swatch{background:linear-gradient(180deg,rgb(from var(--vp-color-background-contextual-black) r g b / .22),transparent 45%,rgb(from var(--vp-color-foreground-white) r g b / .12)),var(--swatch);
+  box-shadow:inset 0 var(--vp-space-4) var(--vp-space-6, var(--vp-space-4)) rgb(from var(--vp-color-background-contextual-black) r g b / .28),inset 0 0 0 var(--vp-size-divider-stroke) rgb(from var(--vp-color-foreground-primary) r g b / .18)}
+.vf-inset{margin:0}
+/* ── Chuyển cảnh danh sách ↔ chi tiết (user 03/12, ref vinfast-flow-review-v2) ── */
+/* out: header, tab, nền thẻ, thẻ khác, thanh dưới mờ dần — chỉ còn xe (lớp bay) đứng tại chỗ */
+.vf[data-xfer="out"] :is(.vf-scroll,.vf-bar){opacity:0;transition:opacity .3s ease}
+/* fly: trang chi tiết đã dựng nhưng ẩn hết, chỉ có xe đang bay */
+.vf[data-xfer="fly"] :is(.vf-head,.vf-stage>:not(.vf-car-stack),.vf-flow,.vf-foot),
+.vf[data-xfer="hide"] :is(.vf-head,.vf-stage>:not(.vf-car-stack),.vf-flow,.vf-foot){opacity:0}
+.vf[data-xfer="fly"] .vf-car-stack{opacity:0}
+.vf[data-xfer="hide"] :is(.vf-head,.vf-stage>:not(.vf-car-stack),.vf-flow,.vf-foot){transition:opacity .25s ease}
+.vf[data-xfer="hide"] .vf-car-stack{opacity:0}
+/* reveal: tên mẫu mờ trồi từ dưới lên sau xe → tên xe → màu sơn → CTA */
+.vf[data-xfer="reveal"] .vf-mark .vf-studio-ghost{animation:vf-xf-rise .8s cubic-bezier(.2,.8,.2,1) both}
+.vf[data-xfer="reveal"] .vf-head{animation:vf-xf-up .5s cubic-bezier(.2,.8,.2,1) .3s both}
+.vf[data-xfer="reveal"] .vf-flow{animation:vf-xf-up .5s cubic-bezier(.2,.8,.2,1) .45s both}
+.vf[data-xfer="reveal"] .vf-foot{animation:vf-xf-up .5s cubic-bezier(.2,.8,.2,1) .6s both}
+.vf[data-xfer="reveal"] .vf-car-first{animation:none}
+@keyframes vf-xf-rise{from{translate:0 110%}} /* không đặt opacity để giữ độ mờ vốn có của tên mẫu */
+@keyframes vf-xf-up{from{opacity:0;translate:0 var(--vp-space-16)}}
+/* back → in: danh sách ẩn trong lúc xe hạ về thẻ, rồi hiện lại */
+.vf[data-xfer="back"] :is(.vf-scroll,.vf-bar){opacity:0}
+.vf[data-xfer="in"] :is(.vf-scroll,.vf-bar){transition:opacity .35s ease}
+.vf[data-xfer="back"] .vf-list,.vf[data-xfer="in"] .vf-list{animation:none}
+/* ── Trang chi tiết kiểu showroom cuộn (user 03/12, ref vinfast-flow-review-v2) ──
+   Sân khấu dính trên cùng (sticky, cao bằng khung cuộn, margin âm để nội dung cuộn chạy bên dưới) */
+.vf[data-screen="car"] .vf-scroll{padding-bottom:0}
+.vf-stage{--p1:0;--pc:0;--off:0%;--fade:1;--mk:0;position:sticky;top:0;z-index:1;height:var(--vh,100%);margin-bottom:calc(-1 * var(--vh,100%));pointer-events:none;overflow:hidden}
+.vf-stage>.vf-topbar{position:relative;z-index:3;pointer-events:auto}
+/* tên mẫu mờ: trôi lên biến mất trong 110px đầu */
+.vf-mark{position:absolute;left:0;right:0;top:calc(var(--vp-space-48) * 2.6);height:calc(var(--vp-space-48) * 2.6);overflow:hidden}
+.vf-mark .vf-studio-ghost{top:0;translate:0 calc(var(--mk) * -118%)}
+/* xe: cỡ vừa giữa khung; cuộn → lùi xuống, nhỏ lại, dịch phải nhường chỗ trụ sạc; rồi chạy ra khỏi khung */
+.vf-car-stack{position:absolute;z-index:1;left:11%;width:78%;top:calc(var(--vp-space-48) * 3.4);height:calc(var(--vp-space-48) * 4);display:grid;
+  translate:calc(var(--p1) * 8% + var(--off)) calc(var(--p1) * var(--vp-space-48) * 4.6);scale:calc(1 - var(--p1) * .14);opacity:var(--fade);transform-origin:50% 100%}
+.vf-car-stack img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain;object-position:bottom;filter:drop-shadow(0 var(--vp-space-12) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .22))}
+/* trụ sạc minh họa */
+/* khối quãng đường mỗi lần sạc */
+.vf-range{position:absolute;left:var(--vp-space-screen-inset);right:var(--vp-space-screen-inset);top:calc(var(--vp-space-48) * 2.5);pointer-events:none}
+.vf-range>*{opacity:0;translate:0 var(--vp-space-12);transition:opacity .5s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.vf-range[data-on]>*{opacity:1;translate:0 0}
+.vf-range[data-on]>:nth-child(2){transition-delay:.08s}
+.vf-range-label{letter-spacing:.18em}
+.vf-range-value{display:flex;align-items:flex-end;gap:var(--vp-space-12);margin-top:var(--vp-space-4)}
+.vf-range-num{font-family:var(--vp-type-inputnative-heading-xl-family);font-size:calc(var(--vp-space-48) * 1.75);font-weight:300;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;color:var(--vp-color-foreground-primary)}
+.vf-range-unit{display:flex;flex-direction:column;padding-bottom:var(--vp-space-6,var(--vp-space-4))}
+.vf-range-unit>:last-child{letter-spacing:.08em}
+.vf-range-line{position:relative;height:var(--vp-size-divider-stroke);margin-top:var(--vp-space-20);background:var(--vp-color-border-primary)}
+/* user 04/12: thanh quãng đường màu xanh VinFast (màu nhận diện hãng, DLS chưa có token) */
+.vf{--vf-brand-blue:#1464f4}
+.vf-range-line span{position:absolute;left:0;top:0;height:100%;width:0;background:var(--vf-brand-blue);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .15s}
+.vf-range-line i{position:absolute;top:calc(-1 * var(--vp-space-4) + var(--vp-size-divider-stroke) / 2);right:calc(-1 * var(--vp-space-4));width:var(--vp-space-8);height:var(--vp-space-8);border-radius:var(--vp-radius-indicator-round);background:var(--vf-brand-blue);opacity:0;transition:opacity .2s .15s} /* user 04/12: chấm gắn ở đầu thanh, chạy theo tiến trình */
+.vf-range[data-on] .vf-range-line span{width:100%}
+.vf-range[data-on] .vf-range-line i{opacity:1}
+.vf-charge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--vp-space-24)}
+.vf-range .vf-charge{opacity:1;translate:none}
+.vf-charge-cell{display:flex;flex-direction:column;gap:var(--vp-space-2);opacity:0;translate:0 var(--vp-space-8);transition:opacity .45s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+.vf-charge-cell+.vf-charge-cell{border-left:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);padding-left:var(--vp-space-12)}
+.vf-range[data-on] .vf-charge-cell{opacity:1;translate:0 0}
+.vf-range[data-on] .vf-charge-cell:nth-child(1){transition-delay:.45s}.vf-range[data-on] .vf-charge-cell:nth-child(2){transition-delay:.8s}.vf-range[data-on] .vf-charge-cell:nth-child(3){transition-delay:1.15s}
+.vf-charge-ic svg{width:var(--vp-space-20);height:var(--vp-space-20);fill:none;stroke:var(--vp-color-foreground-secondary);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vf-charge-v{margin-top:var(--vp-space-4);font-family:var(--vp-type-inputnative-heading-xl-family);font-size:var(--vp-type-title-m-size,18px);font-weight:500;white-space:nowrap;color:var(--vp-color-foreground-primary)}
+.vf-charge-v small{margin-left:var(--vp-space-2);font-size:var(--vp-type-body-xs-size);font-weight:400}
+.vf-charge-v[data-na]{color:var(--vp-color-foreground-tertiary)}
+/* nội dung cuộn */
+.vf-flow{position:relative;z-index:3;pointer-events:none}
+.vf-flow-gap{height:calc(var(--vp-space-48) * 8.9)}
+.vf-flow-gap-2{height:calc(var(--vp-space-48) * 27.46) /* user 04/12: thêm cảnh kích thước + sức mạnh trước thẻ giá */}
+.vf-colors{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);min-height:calc(var(--vp-space-48) * 6.2);padding-top:var(--vp-space-8)}
+.vf-scroll-hint{display:flex;align-items:center;gap:var(--vp-space-4);margin-top:var(--vp-space-12)}
+/* thẻ thông tin: xe lăn vào đậu trên mép thẻ, nội dung hiện lần lượt */
+.vf-pcard-wrap{padding:calc(var(--vp-space-48) * 1.5) var(--vp-space-screen-inset) var(--vp-space-section-gap)}
+.vf-pcard{position:relative;display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:calc(var(--vp-space-48) * 1.6) var(--vp-space-card-padding) var(--vp-space-card-padding);border-radius:calc(var(--vp-radius-card) * 1.4);background:var(--vp-color-background-surface-primary)}
+.vf-pcard-car{position:absolute;left:14%;top:calc(var(--vp-space-48) * -1.1);width:72%;height:calc(var(--vp-space-48) * 2.4);object-fit:contain;object-position:bottom;translate:-160% 0;filter:drop-shadow(0 var(--vp-space-8) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .2))}
+.vf-pcard-wrap[data-on] .vf-pcard-car{translate:0 0;transition:translate 1.2s cubic-bezier(.16,.8,.24,1) .1s}
+.vf-pcard-wrap:not([data-on]) .vf-pcard-car{transition:translate .75s cubic-bezier(.45,0,.8,.3)}
+.vf-t2{opacity:0;translate:0 var(--vp-space-16);transition:opacity .5s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.vf-pcard-wrap[data-on] .vf-t2{opacity:1;translate:0 0}
+.vf-pcard-wrap[data-on] .vf-t2:nth-of-type(2){transition-delay:.07s}.vf-pcard-wrap[data-on] .vf-t2:nth-of-type(3){transition-delay:.14s}.vf-pcard-wrap[data-on] .vf-t2:nth-of-type(4){transition-delay:.21s}
+.vf-pcard .vf-perk{padding-block:var(--vp-space-12);border-top:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);border-bottom:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+.vf-pcard .vf-specs .vf-spec-list{background:transparent;padding-inline:0}
+@media (prefers-reduced-motion:reduce){.vf-range>*,.vf-charge-cell,.vf-t2,.vf-pcard-car{transition:none!important}}
+/* khi đã tới thẻ thông tin: header có nền để nội dung cuộn không lẫn với tên xe */
+.vf-head .vf-topbar{transition:background-color .3s ease}
+.vf-head[data-sec="5"] .vf-topbar{background:var(--vp-color-background-surface-secondary)}
+/* Ảnh xe nghiêng (user 04/12): mọi xe quay đầu sang phải — lật ngang ảnh gốc của VinFast (đầu xe bên trái).
+   Dùng thuộc tính scale riêng nên không đụng các hiệu ứng transform/translate đang có */
+.vf-card-stage img[src*="/menu.webp"],.vf-pcard-car[src*="/menu.webp"],.vf-pick img[src*="/menu.webp"]{scale:-1 1}
+/* ── Xe 3D vẽ bằng code (user 04/12, demo chờ duyệt — thay bằng file 3D thật sau) ──
+   Một canvas WebGL dùng chung: nổi trên lớp phủ khi bay giữa thẻ ↔ chi tiết, gắn vào sân khấu khi ở chi tiết */
+.vf-gl-layer{position:absolute;inset:0;z-index:20;pointer-events:none}
+.vf-gl{position:absolute;display:block;transform-origin:50% 0;pointer-events:none}
+/* ảnh xe trên thẻ = ảnh chụp từ chính cảnh 3D (khung 390:300, xe giữa khung) → cắt bớt khoảng trống trên dưới */
+.vf-card-stage img{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:390/300;max-width:none;max-height:none;margin:0;translate:0 -50%;filter:none}
+.vf-card-stage img[src*="/menu.webp"]{left:9%;width:82%;aspect-ratio:auto}
+/* sân khấu chi tiết: hộp 390:300 như ref; cuộn thì canvas tự dời/thu nhỏ/mờ (engine điều khiển) */
+.vf-car-stack{left:0;width:100%;top:calc(var(--vp-space-48) * 3.1);height:auto;aspect-ratio:390/300;translate:none;scale:none;opacity:1}
+.vf-drag{position:absolute;z-index:2;left:0;right:0;top:calc(var(--vp-space-48) * 3.1);height:calc(var(--vp-space-48) * 4.6);pointer-events:none;touch-action:pan-y;cursor:grab}
+.vf-stage[data-sec="0"] .vf-drag{pointer-events:auto}
+.vf-drag:active{cursor:grabbing}
+.vf-rotate-hint{margin-bottom:var(--vp-space-4)}
+/* xe trên mép thẻ thông tin: cùng ảnh chụp 3D, mặt đất của xe chạm mép thẻ */
+.vf-pcard-wrap{padding-top:calc(var(--vp-space-48) * 2.3)}
+.vf-pcard{padding-top:calc(var(--vp-space-48) * .9)}
+.vf-pcard-car{left:0;top:0;width:100%;height:auto;aspect-ratio:390/300;object-fit:fill;filter:none;translate:-160% -66%}
+.vf-pcard-wrap[data-on] .vf-pcard-car{translate:0 -66%}
+/* user 04/12: header tách khỏi sân khấu, luôn trên cùng (khối cao 0, header tràn xuống) */
+.vf-head{position:sticky;top:0;z-index:4;height:0;overflow:visible}
+.vf-head .vf-topbar{position:relative}
+/* nội dung cuộn nằm trên trụ sạc + xe đang chạy; chỉ phần tử tương tác nhận chạm, còn lại xuyên xuống sân khấu (kéo xoay) */
+.vf-flow :is(.vf-colors,.vf-pcard-wrap){pointer-events:auto}
+/* cụm chọn màu: thoáng hơn, mờ dần khi bắt đầu cuộn */
+.vf-colors{opacity:var(--colors,1);gap:var(--vp-space-stack-md);padding:calc(var(--vp-space-24) + var(--vp-space-40)) var(--vp-space-screen-inset) var(--vp-space-section-gap)}
+.vf-colors .vf-swatch-row{gap:var(--vp-space-24);padding-block:var(--vp-space-8)}
+.vf-rotate-hint{margin-bottom:0}
+/* vòng cung + 360° dưới xe 3D, mờ đi khi cuộn */
+.vf-car-stack .vf-studio-arc{left:6%;right:auto;top:80%;bottom:auto;width:88%;height:var(--vp-space-40);opacity:calc(.45 * (1 - var(--mk)))}
+.vf-car-stack .vf-studio-360{top:calc(80% + var(--vp-space-20));bottom:auto;background:var(--vp-color-background-surface-secondary);opacity:calc(1 - var(--mk))}
+.vf[data-xfer="reveal"] .vf-car-stack :is(.vf-studio-arc,.vf-studio-360){animation:vf-xf-fade .6s ease .4s both}
+@keyframes vf-xf-fade{from{opacity:0}}
+/* nút xem trang dòng xe trên vinfastauto.com */
+a.vf-web{text-decoration:none;color:inherit}
+.vf-web-icon{flex:none;display:grid;place-items:center;width:var(--vp-space-40);height:var(--vp-space-40);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-surface-secondary);color:var(--vp-color-foreground-primary)}
+.vf-web .vf-web-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-2)}
+/* xe trên thẻ: in = lăn vào từ trái · exit = chạy tiếp ra bên phải · off = chờ sẵn bên trái (không hiệu ứng) */
+.vf-pcard-wrap[data-car] .vf-pcard-car{translate:-160% -66%;transition:none}
+.vf-pcard-wrap[data-car="in"] .vf-pcard-car{translate:0 -66%;transition:translate 1.2s cubic-bezier(.16,.8,.24,1) .1s}
+.vf-pcard-wrap[data-car="exit"] .vf-pcard-car{translate:170% -66%;transition:translate .75s cubic-bezier(.45,0,.8,.3)}
+/* user 04/12: tên mẫu chìm to, nằm mấp mé sau nóc xe (xe che phần chân chữ) */
+.vf-mark{top:calc(var(--vp-space-48) * 2.2);height:calc(var(--vp-space-48) * 3.6)}
+.vf-mark .vf-studio-ghost{font-size:calc(var(--vp-space-48) * 3.1);line-height:1;letter-spacing:-.05em;font-weight:800;opacity:.08;top:auto;bottom:0}
+/* user 04/12: xe trên thẻ giá nhỏ lại 10%, giữ chân bánh đứng trên mép thẻ */
+.vf-pcard-wrap .vf-pcard-car:not([src*="/menu.webp"]){scale:.9;transform-origin:50% 100%}
+/* user 04/12: nền giống bản html ref (xám lạnh #EEEFF2, DLS chưa có token này) — áp cho cả mini app Ô tô, thanh nút dưới cùng cũng cùng nền */
+.vf{--vf-bg:#EEEFF2;--vp-color-background-surface-secondary:var(--vf-bg);background:var(--vf-bg)}
+.vf-foot{background:var(--vf-bg)}
+/* thẻ thông tin xe theo mẫu (user 04/12) */
+.vf-pcard-price{display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-4)}
+.vf-price-line{font-family:var(--vp-type-inputnative-heading-l-family);font-size:var(--vp-type-inputnative-heading-l-size);line-height:var(--vp-type-inputnative-heading-l-line-height);font-weight:400;letter-spacing:-.01em;color:var(--vp-color-foreground-primary)}
+.vf-pcard .vf-spec-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--vp-space-stack-md);padding-block:var(--vp-space-4)}
+.vf-pcard .vf-spec-grid .vf-spec-item{padding-block:var(--vp-space-12)}
+.vf-pcard-note{text-align:start;margin-top:var(--vp-space-stack-md)}
+.vf-web-link{display:inline-flex;align-items:center;gap:var(--vp-space-4);align-self:flex-start;color:var(--vp-color-foreground-primary);text-decoration:underline;text-underline-offset:var(--vp-space-4);text-decoration-thickness:var(--vp-size-divider-stroke)}
+.vf-web-link span{text-decoration:inherit}
+.vf-pcard .vf-spec-grid .vf-spec-item[data-wide]{grid-column:1/-1}
+/* thẻ thông tin: khoảng cách thoáng, đều nhịp 8/16/24/32 (user 04/12) */
+.vf-pcard{gap:var(--vp-space-32);padding-bottom:var(--vp-space-32)}
+.vf-pcard-price{gap:var(--vp-space-8)}
+.vf-pcard .vf-specs{gap:var(--vp-space-8)}
+.vf-pcard .vf-spec-grid{row-gap:0;padding-block:0}
+.vf-pcard .vf-spec-grid .vf-spec-item{gap:var(--vp-space-4);padding-block:var(--vp-space-12)}
+.vf-pcard-note{margin-top:0;padding-top:var(--vp-space-24);border-top:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);line-height:1.6}
+.vf-web-link{margin-top:calc(var(--vp-space-16) - var(--vp-space-32))}
+/* user 04/12: giá và tab gần nhau hơn (16 thay vì 32) */
+.vf-pcard-price+.vf-t2{margin-top:calc(var(--vp-space-16) - var(--vp-space-32))}
+/* xe trên thẻ chạy tới theo quãng cuộn lên (user 04/12) */
+.vf-pcard-wrap[data-car="in"][data-drive] .vf-pcard-car{translate:var(--pdrive,0%) -66%;transition:translate .35s cubic-bezier(.2,.7,.3,1)}
+/* xe trên thẻ tách lớp: bánh lăn đúng quãng xe chạy (góc = quãng đường / bán kính; quãng đo theo bề rộng xe) — user 04/12 */
+.vf-pcard-rig{position:absolute}
+.vf-pcard-rig>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vf-pcard-rig>.vf-pcard-wheel{inset:auto;height:auto;aspect-ratio:1;rotate:calc(var(--dist,0) / var(--r) * 1rad);transition:none}
+.vf-pcard-wrap[data-car] .vf-pcard-rig{scale:.9;transform-origin:50% 100%}
+.vf-pcard-wrap[data-car="in"] .vf-pcard-wheel{--dist:1.6;transition:rotate 1.2s cubic-bezier(.16,.8,.24,1) .1s}
+.vf-pcard-wrap[data-car="in"][data-drive] .vf-pcard-wheel{--dist:calc(1.6 + var(--pd,0));transition:rotate .35s cubic-bezier(.2,.7,.3,1)}
+.vf-pcard-wrap[data-car="exit"] .vf-pcard-wheel{--dist:3.3;transition:rotate .75s cubic-bezier(.45,0,.8,.3)}
+/* form đăng ký tư vấn (user 04/12) */
+.vf-consult .vf-stack{gap:var(--vp-space-stack-md);padding-bottom:var(--vp-space-stack-md)}
+.vf-consent{display:flex;align-items:flex-start;gap:var(--vp-space-12);cursor:pointer}
+.vf-consent>:first-child{flex:none;margin-top:var(--vp-space-2)}
+.vf-consent a{color:var(--vp-color-foreground-primary);font-weight:600;text-decoration:underline}
+/* hàng chọn màu khuất dưới gầm xe khi cuộn (user 04/12, như ref) */
+.vf-colors{--cut:-40px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent var(--cut),#000 calc(var(--cut) + var(--vp-space-24)));mask-image:linear-gradient(to bottom,transparent 0,transparent var(--cut),#000 calc(var(--cut) + var(--vp-space-24)))}
+/* user 04/12: tên mẫu chìm đậm hơn nữa */
+.vf .vf-ghost,.vf .vf-mark .vf-studio-ghost{font-weight:900;-webkit-text-stroke:.035em currentColor}
+/* 4 cảnh thông số (user 04/12) — mỗi cảnh một kiểu hiện số */
+.vf-scene{position:absolute;left:var(--vp-space-screen-inset);right:var(--vp-space-screen-inset);top:calc(var(--vp-space-48) * 2.5);pointer-events:none}
+.vf-scene-big{display:flex;align-items:flex-end;gap:var(--vp-space-12);margin-top:var(--vp-space-4)}
+.vf-scene-row{display:flex;gap:var(--vp-space-24);margin-top:var(--vp-space-24)}
+.vf-scene-row>div{display:flex;flex-direction:column;gap:var(--vp-space-2)}
+.vf-scene-row>div+div{padding-left:var(--vp-space-24);border-left:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+.vf-scene>*{opacity:0;transition:opacity .45s ease,translate .7s cubic-bezier(.2,.8,.2,1),clip-path .8s cubic-bezier(.2,.8,.2,1),filter .7s ease,scale .7s cubic-bezier(.2,.8,.2,1)}
+.vf-scene[data-on]>*{opacity:1}
+/* cảnh 2: trượt vào từ trái, lần lượt */
+.vf-scene-top>*{translate:calc(-1 * var(--vp-space-40)) 0}
+.vf-scene-top[data-on]>*{translate:0 0}
+.vf-scene-top[data-on]>:nth-child(2){transition-delay:.1s}.vf-scene-top[data-on]>:nth-child(3){transition-delay:.3s}.vf-scene-top[data-on]>:nth-child(4){transition-delay:.5s}.vf-scene-top[data-on]>:nth-child(5){transition-delay:.62s}
+/* cảnh 3: lộ dần từ dưới lên như màn kéo */
+.vf-scene-front>*{clip-path:inset(100% 0 0 0);translate:0 var(--vp-space-16)}
+.vf-scene-front[data-on]>*{clip-path:inset(-10% 0 -10% 0);translate:0 0}
+.vf-scene-front[data-on]>:nth-child(2){transition-delay:.12s}.vf-scene-front[data-on]>:nth-child(3){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.vf-scene>*{transition:opacity .2s ease!important;translate:none!important;clip-path:none!important;filter:none!important;scale:none!important}}
+/* cảnh sức mạnh: nhóm "Công nghệ trang bị" (user 04/12) */
+.vf .vf-scene .vf-scene-sub{margin-top:var(--vp-space-32)}
+.vf .vf-scene .vf-scene-sub+.vf-scene-row{margin-top:var(--vp-space-12)}
+/* user 04/12: 3 ô một hàng, nhãn không xuống dòng; cảnh kích thước gọn hơn để không đè lên xe */
+.vf .vf-scene-row{gap:var(--vp-space-16)}.vf .vf-scene-row>div+div{padding-left:var(--vp-space-16)}.vf .vf-scene-row>div>span:last-child{white-space:nowrap}
+.vf .vf-scene-top .vf-scene-row{margin-top:var(--vp-space-16)}.vf .vf-scene-top .vf-scene-sub{margin-top:var(--vp-space-20)}
+.vf .vf-charge-cell>span:last-child{white-space:nowrap}
+.vf-scene-front[data-on]>:nth-child(4){transition-delay:.6s}.vf-scene-front[data-on]>:nth-child(5){transition-delay:.72s}
+/* chữ cảnh thông số luôn nằm trên lớp vẽ 3D (khối nhà phía sau không đè chữ) */
+.vf .vf-scene{z-index:3}
+
+
+
+/* user 04/12: đổi màu — logo chìm nhuộm màu mới, chảy từ trên xuống. Clean: cùng nét chữ với logo gốc (màu + viền chữ = currentColor),
+   lộ ra bằng mask dịch dọc (mép mềm), không quầng sáng, không lọt ra ngoài chữ; giữ một nhịp rồi nhạt về logo chìm */
+.vf .vf-mark .vf-ghost-tint{opacity:0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 44%,transparent 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 44%,transparent 56%,transparent 100%);
+  -webkit-mask-size:100% 200%;mask-size:100% 200%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  animation:vf-tint-flow .5s cubic-bezier(.45,0,.25,1) both,vf-tint-fade 1.5s linear both}
+@keyframes vf-tint-flow{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes vf-tint-fade{0%{opacity:.4}45%{opacity:.4}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.vf .vf-mark .vf-ghost-tint{display:none}}
+
+/* user 04/12 (ref ô chọn màu): ô = giếng lõm cùng màu nền trang (bóng trong: tối mép trên, sáng mép dưới, viền rất mảnh);
+   chấm màu đổ gradient (sáng góc trên trái → đậm dưới) + bóng nhỏ, như viên sơn đặt trong giếng; ô đang chọn: chấm lớn lấp gần kín + ✓. Không có màu nội thất */
+.vf .vf-colors .vf-swatch-row{gap:var(--vp-space-12)}
+.vf .vf-colors .vf-swatch,.vf .vf-colors .vf-swatch[aria-checked="true"]{position:relative;width:calc(var(--vp-space-40) + var(--vp-space-4));height:calc(var(--vp-space-40) + var(--vp-space-4));outline:none;border-radius:50%;
+  background:var(--vf-bg);
+  box-shadow:inset 0 var(--vp-space-2) var(--vp-space-6,var(--vp-space-4)) rgb(from var(--vp-color-background-contextual-black) r g b / .16),
+    inset 0 calc(-1 * var(--vp-space-2)) var(--vp-space-4) rgb(from var(--vp-color-foreground-white) r g b / .9),
+    inset 0 0 0 var(--vp-size-divider-stroke) rgb(from var(--vp-color-background-contextual-black) r g b / .05),
+    0 var(--vp-size-divider-stroke) 0 rgb(from var(--vp-color-foreground-white) r g b / .8);
+  transition:scale .2s ease}
+.vf .vf-colors .vf-swatch::before,.vf .vf-colors .vf-swatch[aria-checked="true"]::before{content:"";position:absolute;inset:0;margin:auto;width:58%;height:58%;border-radius:50%;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--swatch) 86%,#fff) 0,var(--swatch) 45%,color-mix(in srgb,var(--swatch) 84%,#000) 100%);
+  box-shadow:0 var(--vp-size-divider-stroke) var(--vp-size-divider-stroke) rgb(from var(--vp-color-background-contextual-black) r g b / .18),inset 0 0 0 var(--vp-size-divider-stroke) rgb(from var(--vp-color-background-contextual-black) r g b / .08);
+  -webkit-mask:none;mask:none;animation:none;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1)}
+.vf .vf-colors .vf-swatch[aria-checked="true"]::before{width:80%;height:80%}
+.vf .vf-colors .vf-swatch::after{content:none}
+.vf .vf-colors .vf-swatch[aria-checked="true"]::after{content:"";position:absolute;inset:0;margin:auto;width:var(--vp-space-20);height:var(--vp-space-20);background:var(--vp-color-foreground-white);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;animation:vf-check-in .3s cubic-bezier(.2,.8,.2,1) .05s both}
+.vf .vf-colors .vf-swatch[aria-checked="true"][data-light]::after{background:var(--vp-color-foreground-primary)}
+.vf .vf-colors .vf-swatch:active{scale:.94}
+@keyframes vf-check-in{from{scale:.4;opacity:0}to{scale:1;opacity:1}}
+/* user 04/12 (chuyển cảnh mượt): chữ cảnh cũ tắt nhanh, chữ cảnh mới hiện sau một nhịp — không chồng hai lớp số lên nhau */
+.vf .vf-range:not([data-on])>*,.vf .vf-scene:not([data-on])>*,.vf .vf-range:not([data-on]) .vf-charge-cell{transition-duration:.18s;transition-delay:0s}
+.vf .vf-range[data-on]>*,.vf .vf-scene[data-on]>:first-child{transition-delay:.18s}
+/* user 04/12 (logo lệch): chữ nghiêng + giãn chữ âm làm khối mực lệch phải ~.16em dù hộp căn giữa → bù bằng đệm phải */
+.vf .vf-mark .vf-studio-ghost,.vf .vf-ghost{padding-right:.32em}
+/* user 04/12 (giật khi cuộn lên từ thẻ giá): xe trên thẻ mờ nhanh thay vì lùi chậm sang trái — không chạy ngược chiều xe 3D đang chạy vào */
+.vf .vf-pcard-wrap:not([data-on]) .vf-pcard-car{opacity:0;transition:opacity .25s ease-out,translate 0s linear .25s}
+.vf .vf-pcard-wrap[data-on] .vf-pcard-car{opacity:1;transition:translate 1.2s cubic-bezier(.16,.8,.24,1) .1s,opacity 0s}
+.vf-cu{display:inline-grid;justify-items:end;font-variant-numeric:tabular-nums}
+.vf-cu>*{grid-area:1/1}
+.vf-cu-ghost{visibility:hidden}
+.vf-airbag{display:block;margin-bottom:var(--vp-space-4);color:var(--vp-color-foreground-primary)}
+.vf-scene-row .vf-charge-ic{display:block;margin-bottom:var(--vp-space-2)}
+/* user 04/12: mọi hàng thông số của các cảnh chia cột như hàng Pin & Sạc (3 cột bằng nhau, cách vạch 12px) → hai hàng cảnh Vận hành/Kích thước thẳng cột */
+.vf .vf-scene-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.vf .vf-scene-row>div+div{padding-left:var(--vp-space-12)}
+.vf .vf-scene-row>div>span:last-child{white-space:normal}
+/* giá trị dạng chữ (hệ dẫn động) nhỏ hơn số một bậc để vừa cột */
+.vf .vf-scene-row>[data-text] .vf-charge-v{font-size:var(--vp-type-title-s-size)}
+/* user 04/12: dừng ở thẻ giá thì thẻ nằm cao hơn (mép thẻ ~230px thay vì ~390px) — kéo cả khối thẻ lên, giữ nguyên mốc cuộn */
+.vf .vf-pcard-wrap{margin-top:calc(var(--vp-space-48) * -3.4)}
+/* Huy 07/12 (O2O): đặt cọc, xe của tôi, giao xe */
+.vf-order-head{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-detail-gap);text-align:center}
+.vf-order-chips{display:flex;flex-wrap:wrap;gap:var(--vp-space-inline-sm)}
+.vf-order-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-stack-md)}
+.vf-order-total{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+/* Huy 07/12 "không có header xám, bên xe đồng bộ với nhà": các màn mua (chat, đặt cọc, phương án, thanh toán, xe của tôi, giao xe) nền trắng như màn mua nhà */
+.vf:is([data-screen="chat"],[data-screen="deposit"],[data-screen="plan"],[data-screen="pay"],[data-screen="order"],[data-screen="deliver"],[data-screen="custom"],[data-screen="test"]){background:var(--vp-color-background-surface-primary)}
+.vf[data-screen="try"] .vf-foot{background:transparent}
+.vf-home-sec{margin:var(--vp-space-stack-md) 0 calc(-1 * var(--vp-space-stack-sm))}
+/* Giao xe tận nhà: ảnh xe tới cửa + lời rõ ràng */
+.vf-ship{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding:0 var(--vp-space-screen-inset)}
+.vf-ship img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--vp-radius-12);corner-shape:superellipse(1.6)}
+.vf-ship-t{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.vf-ship-opt{padding:0 var(--vp-space-screen-inset)}
+.vf-ship + *{margin-top:var(--vp-space-stack-sm)}
+/* Huy 07/12: tuỳ chọn xe dưới hàng màu */
+.vf-opts{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);width:100%;padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) 0;text-align:left}
+.vf-opt{display:flex;flex-direction:column;gap:var(--vp-space-stack-xs)}
+.vf-opt-chips{display:flex;flex-wrap:wrap;gap:var(--vp-space-inline-sm)}
+.vf-home-ind{display:flex;justify-content:center;flex:none;padding:0 0 var(--vp-space-stack-sm);background:var(--vp-color-background-surface-primary)}

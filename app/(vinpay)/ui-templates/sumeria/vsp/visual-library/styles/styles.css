@@ -1,0 +1,21 @@
+.sp-back { display:flex; align-items:center; gap:var(--vp-space-inline-xs); font-size:11px; color:var(--foreground-secondary); margin-bottom:var(--vp-space-stack-md); }
+.sp-intro { max-width:840px; font-size:14px; line-height:1.6; }
+.sp-note { color:var(--foreground-secondary); margin-top:var(--vp-space-stack-sm); font-size:12px; }
+.sp-styles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--vp-space-stack-xl); margin-top:var(--vp-space-stack-md); }
+.sp-column { min-width:0; }
+.sp-title h2 { font-size:18px; font-weight:600; }
+.sp-title p { font-size:12px; color:var(--foreground-secondary); margin-top:var(--vp-space-stack-sm); line-height:1.5; min-height:36px; }
+.sp-samples { display:grid; gap:var(--vp-space-inline-lg); }
+.sp-sample { --btn-shadow:none; --btn-border-width:0px; width:100%; height:auto!important; padding:var(--vp-space-card-padding)!important; }
+.sp-sample > span:first-child { border-radius:var(--vp-radius-card); }
+.sp-sample > span:last-child { display:flex; flex-direction:column; align-items:stretch; width:100%; gap:var(--vp-space-stack-md); }
+.sp-art { height:230px; display:grid; place-items:center; }
+.sp-art img { width:100%; height:100%; max-height:230px; object-fit:contain; }
+.sp-art > span { font-size:12px; }
+.sp-label { font-size:12px; text-align:left; font-weight:500; }
+.sp-pick { margin-top:var(--vp-space-stack-lg); width:100%; }
+.sp-pick[aria-pressed="true"] { outline:2px solid var(--foreground); outline-offset:2px; }
+.sp-footer { display:flex; gap:var(--vp-space-item-gap); justify-content:space-between; align-items:center; padding-block:var(--vp-space-section-group-gap); font-size:12px; }
+.sp-home { margin:0 auto var(--vp-space-stack-md); }
+@media(max-width:760px) { .sp-styles { gap:var(--vp-space-inline-md); } .sp-title h2 { font-size:13px; } .sp-title p { font-size:10px; min-height:60px; } .sp-art { height:130px; } .sp-art img { max-height:130px; } .sp-sample { padding:var(--vp-space-inline-md)!important; } .sp-label { font-size:10px; } .sp-pick { font-size:11px; padding-inline:var(--vp-space-inline-sm); } .sp-footer { align-items:flex-start; } }
+@media(max-width:440px) { .sp-art { height:95px; } .sp-art img { max-height:95px; } .sp-title h2 { font-size:12px; } }

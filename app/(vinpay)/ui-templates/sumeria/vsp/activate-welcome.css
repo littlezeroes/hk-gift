@@ -1,0 +1,132 @@
+/* Clone 1:1 màn chào Cash App (REC-20261204122907). Vị trí / tỉ lệ / nhoè do timeline JS ghi vào style; ở đây chỉ hình dạng.
+   Kích thước gốc đo ở màn 390 rộng: ô $ 86, vật thể góc phải 70, thẻ nhỏ 110, khoá 36, thẻ số dư 130 (phóng ×1,8–2,05),
+   điện thoại 148×338, thẻ lớn 195 (×1,1). Màu Cash App chỉ có ở bản clone này. */
+.cw{--cw-ink:var(--vp-palette-overlay-black);--cw-green:color-mix(in srgb,var(--vp-palette-reference-cashapp-success-glow) 85%,var(--vp-palette-overlay-black));--cw-green-deep:color-mix(in srgb,var(--vp-palette-reference-cashapp-success-glow) 68%,var(--vp-palette-overlay-black));position:relative;min-height:100dvh;overflow:hidden;background:var(--vp-palette-overlay-black);color:var(--vp-color-foreground-white)}
+/* Khung 390×844 của bản gốc; trong Home (hostTab) chừa thanh tab dưới. */
+.cw-frame{position:absolute;left:0;right:0;top:0;bottom:0}
+.cw[data-host] .cw-frame{top:calc(-1 * var(--vp-size-40));bottom:calc(var(--vp-size-180) + var(--vp-size-10))}
+.cw[data-host]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--vp-size-280) + var(--vp-size-20));pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--vp-color-component-glass-surface) 0.0%,transparent) 0.0%,color-mix(in srgb,var(--vp-color-component-glass-surface) 0.2%,transparent) 6.2%,color-mix(in srgb,var(--vp-color-component-glass-surface) 1.6%,transparent) 12.5%,color-mix(in srgb,var(--vp-color-component-glass-surface) 4.9%,transparent) 18.8%,color-mix(in srgb,var(--vp-color-component-glass-surface) 10.4%,transparent) 25.0%,color-mix(in srgb,var(--vp-color-component-glass-surface) 18.0%,transparent) 31.2%,color-mix(in srgb,var(--vp-color-component-glass-surface) 27.5%,transparent) 37.5%,color-mix(in srgb,var(--vp-color-component-glass-surface) 38.4%,transparent) 43.8%,color-mix(in srgb,var(--vp-color-component-glass-surface) 50.0%,transparent) 50.0%,color-mix(in srgb,var(--vp-color-component-glass-surface) 61.6%,transparent) 56.2%,color-mix(in srgb,var(--vp-color-component-glass-surface) 72.5%,transparent) 62.5%,color-mix(in srgb,var(--vp-color-component-glass-surface) 82.0%,transparent) 68.8%,color-mix(in srgb,var(--vp-color-component-glass-surface) 89.6%,transparent) 75.0%,color-mix(in srgb,var(--vp-color-component-glass-surface) 95.1%,transparent) 81.2%,color-mix(in srgb,var(--vp-color-component-glass-surface) 98.4%,transparent) 87.5%,color-mix(in srgb,var(--vp-color-component-glass-surface) 99.8%,transparent) 93.8%,color-mix(in srgb,var(--vp-color-component-glass-surface) 100.0%,transparent) 100.0%)}
+.cw-stage{position:absolute;inset:0;pointer-events:none}
+.cw::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--vp-size-120);background:linear-gradient(color-mix(in srgb,var(--vp-palette-grey-0) 4%,transparent),transparent);pointer-events:none}
+.cw-t{position:absolute;left:0;top:0;opacity:0;will-change:transform;transform-origin:50% 50%}
+.cw-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+
+.cw-note-tx,.cw[data-typed] .cw-note-ph{display:none}.cw[data-typed] .cw-note-tx{display:inline}.cw-note-ph{color:var(--vp-color-foreground-tertiary)}
+.cw[data-typed] .cw-continue{background:var(--vp-palette-grey-1000);color:var(--vp-color-foreground-white)}
+
+/* tấm xanh lấp ló mép phải = màn app Cash */
+.cw-edge{width:calc(var(--vp-size-80) + var(--vp-size-2));aspect-ratio:.462;border-radius:var(--vp-radius-10);overflow:hidden;background:var(--vp-palette-grey-900)}
+
+/* thẻ số dư: nhỏ xám trong suốt ở trên cùng → phóng thành thẻ trắng */
+.cw-spark{position:absolute;right:calc(-1 * var(--vp-size-4));top:28%;width:32%;height:auto;fill:none;stroke:var(--cw-green);stroke-width:2.2;stroke-linejoin:round}
+.cw-ring{position:absolute;right:0;top:22%;width:var(--vp-size-42);height:var(--vp-size-42);border-radius:50%;border:var(--vp-size-3) solid var(--cw-green);border-top-color:color-mix(in srgb,var(--cw-green) 25%,transparent)}
+.cw-spark{position:absolute;right:0;top:30%;width:34%;height:auto;fill:none;stroke:var(--vp-color-foreground-success);stroke-width:2}
+.cw-ring{position:absolute;right:var(--vp-size-6);top:35%;width:var(--vp-size-28);height:var(--vp-size-28);border-radius:50%;border:var(--vp-size-3) solid var(--vp-color-foreground-success);border-left-color:transparent}
+
+/* thẻ Visa: 5 mặt */
+.cw-big{width:min(calc(100% - var(--vp-size-32)),var(--vp-size-384)); /* user 04/12 "thẻ nhỏ quá": gần full bề ngang, chừa lề 16 */aspect-ratio:1.586;perspective:var(--vp-size-800)}
+.cw-flip{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.cw-visa{position:relative;display:block;width:100%;aspect-ratio:1.586;border-radius:calc(var(--vp-radius-16) * .7);object-fit:cover;box-shadow:0 var(--vp-size-8) var(--vp-size-24) color-mix(in srgb,var(--vp-palette-overlay-black) 50%,transparent)}
+.cw-t img.cw-visa{position:relative;inset:auto;height:auto;opacity:1}.cw-big img.cw-visa{position:absolute;inset:0;height:100%;backface-visibility:hidden;will-change:transform}.cw-big img.cw-visa:not([data-face]){opacity:1}
+
+/* điện thoại: màn app xanh → sheet Pay → bàn phím */
+.cw-phone{width:calc(var(--vp-size-160) + var(--vp-size-10));aspect-ratio:.462;overflow:visible}
+.cw-device{position:absolute;inset:0;display:block;-webkit-mask-image:linear-gradient(to bottom,var(--vp-palette-overlay-black) 42%,transparent 66%);mask-image:linear-gradient(to bottom,var(--vp-palette-overlay-black) 42%,transparent 66%);border-radius:var(--vp-radius-16);overflow:hidden;background:var(--vp-palette-grey-900);box-shadow:0 0 0 var(--vp-size-1) color-mix(in srgb,var(--vp-palette-grey-0) 12%,transparent)}
+.cw-scr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cw-t .cw-scr{opacity:1}
+.cw-sheet{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;isolation:isolate} /* isolate: z-index của màn đang hiện chỉ có nghĩa trong sheet, không đè dải thẻ .cw-deck phía trên */
+.cw:is([data-phone=open],[data-phone=sheet]) .cw-sheet{opacity:1}
+/* Đổi màn trong điện thoại: màn mới hiện đè lên màn cũ, màn cũ chỉ tắt sau khi màn mới đã hiện hẳn — không có khung hai màn cùng mờ để lộ màn Tiện ích phía dưới. */
+.cw .cw-sheet .cw-scr{opacity:0;z-index:0;transition:opacity 0s .32s}.cw[data-deck="0"] .cw-sheet [data-deck="0"],.cw[data-deck="1"] .cw-sheet [data-deck="1"],.cw[data-deck="2"] .cw-sheet [data-deck="2"]{opacity:1;z-index:1;transition:opacity .3s ease}
+/* dải thẻ ví vuốt ngang (đúng vị trí thẻ trong Ví của tôi) */
+.cw-deck{position:absolute;left:6.2%;width:87.7%;top:14%;height:25.5%;overflow:visible;opacity:0;transition:opacity .3s ease}
+.cw:is([data-phone=open],[data-phone=sheet]) .cw-deck{opacity:1} /* Huy 10/12 "vẫn có cái thẻ rớt xuống ở màn ví của tôi": bỏ thẻ bay/rơi từ chồng thẻ — dải thẻ của Ví của tôi hiện cùng màn */
+.cw-deck-track{display:flex;gap:3%;height:100%;transition:transform .38s cubic-bezier(.3,.7,.2,1)}
+.cw-t .cw-deck-track img{position:static;flex:0 0 100%;height:100%;opacity:1;object-fit:cover;border-radius:var(--vp-radius-6)}
+.cw[data-deck="1"] .cw-deck-track{transform:translateX(-103%)}.cw[data-deck="2"] .cw-deck-track{transform:translateX(-206%)}
+/* chấm chạm vào "Xem ví" trên thẻ Tài khoản chính */
+.cw-tap{position:absolute;left:82%;top:28.6%;width:var(--vp-size-18);height:var(--vp-size-18);margin:calc(-1 * var(--vp-size-18) / 2) 0 0 calc(-1 * var(--vp-size-18) / 2);border-radius:50%;background:color-mix(in srgb,var(--vp-palette-grey-0) 55%,transparent);box-shadow:0 0 0 var(--vp-size-4) color-mix(in srgb,var(--vp-palette-grey-0) 20%,transparent);opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s}
+.cw[data-tap] .cw-tap{opacity:1;transform:scale(1)}
+
+/* khối đứng yên */
+.cw-foot{position:absolute;left:0;right:0;bottom:var(--vp-size-52);z-index:1;display:flex;flex-direction:column;gap:var(--vp-size-28);padding:0 var(--vp-size-16)}
+.cw-title{margin:0;font-size:calc(var(--vp-font-size-40) * 1.05);line-height:1.06;font-weight:var(--vp-font-weight-regular);letter-spacing:-.035em}
+.cw-cta{width:100%}
+/* user 04/12 "nút kích hoạt thêm animation", "xoay quanh giống bên trong": tia sáng laser vàng chạy vòng quanh viền nút (cùng kiểu vệt sáng ở cạnh thẻ), quầng sáng nhẹ theo sau. Lớp sáng nằm ngoài nút, không ghi đè style Button. */
+@property --cw-cta-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.cw-cta-wrap{position:relative;display:block;border-radius:var(--vp-radius-full);isolation:isolate}
+.cw-cta-wrap::before,.cw-cta-wrap::after{content:"";position:absolute;inset:calc(-1 * var(--vp-size-2));z-index:-1;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--cw-cta-a),transparent 0 62%,var(--vp-palette-gold-700) 72%,var(--vp-palette-gold-200) 84%,var(--vp-palette-grey-0) 88%,transparent 90% 100%);animation:cw-cta-orbit 3s linear infinite}
+.cw-cta-wrap::after{display:none} /* Huy 10/12 "giảm lag": bỏ quầng nhoè 8px vẽ lại mỗi khung quanh nút; giữ viền laser */
+/* chỉ giữ vành ngoài: nút secondary trong suốt nên tia sáng không được lọt vào lòng nút */
+.cw-cta-wrap::before,.cw-cta-wrap::after{padding:var(--vp-size-2);-webkit-mask:linear-gradient(var(--vp-palette-overlay-black) 0 0) content-box exclude,linear-gradient(var(--vp-palette-overlay-black) 0 0);mask:linear-gradient(var(--vp-palette-overlay-black) 0 0) content-box exclude,linear-gradient(var(--vp-palette-overlay-black) 0 0);-webkit-mask-composite:xor}
+@keyframes cw-cta-orbit{to{--cw-cta-a:360deg}}
+@media (prefers-reduced-motion:reduce){.cw-cta-wrap::before,.cw-cta-wrap::after,.cw-rim::after{animation:none}}
+
+
+/* Quầng hologram phía sau điện thoại: dải màu cầu vồng xoay chậm, nhoè rộng, lan ra ngoài thân máy. */
+@property --cw-holo-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.cw-holo{position:absolute;inset:-6% -18% 38% -18%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--cw-holo-a),var(--vp-palette-cyan-400),var(--vp-palette-purple-400),var(--vp-palette-red-300),var(--vp-palette-gold-300),var(--vp-palette-green-400),var(--vp-palette-blue-400),var(--vp-palette-cyan-400));
+  filter:blur(var(--vp-size-28));opacity:.6;-webkit-mask-image:radial-gradient(closest-side,var(--vp-palette-overlay-black) 45%,transparent);mask-image:radial-gradient(closest-side,var(--vp-palette-overlay-black) 45%,transparent);animation:cw-holo 9s linear infinite}
+@keyframes cw-holo{to{--cw-holo-a:360deg}}
+@media(prefers-reduced-motion:reduce){.cw-holo{animation:none}}
+
+/* Chồng thẻ màn Tiện ích (ảnh chụp 600×1298): VPoint 15,3% · Sinh lời 20,6% · Tài khoản chính 26% → dải hành động 36%. */
+.cw-ustack{position:absolute;left:6.3%;width:87.3%;top:15.3%;height:20.7%;display:block}
+.cw-t .cw-ustack img{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:1.586;opacity:1;object-fit:cover;border-radius:var(--vp-radius-6);box-shadow:0 calc(-1 * var(--vp-size-1)) 0 color-mix(in srgb,var(--vp-palette-grey-0) 12%,transparent)}
+.cw-ucard{position:absolute;left:0;width:100%;aspect-ratio:1.586;display:block;container-type:inline-size;overflow:hidden;border-radius:var(--vp-radius-6)}
+.cw-t .cw-ucard img{position:absolute;inset:0;width:100%;height:100%;opacity:1;object-fit:cover}
+/* Huy 11/12 "bỏ cái thẻ VPoint": Sinh lời lên chỗ VPoint, Tài khoản chính lên ngay sau và kéo dài tới dải hành động (phủ phần thẻ cũ trong ảnh nền). */
+.cw-ustack [data-u=earn]{top:0}.cw-ustack [data-u=main]{top:25.6%}
+.cw-urow{position:absolute;left:5.5cqw;right:5.5cqw;top:4.2cqw;display:flex;align-items:center;justify-content:space-between;font-size:4.6cqw;line-height:1.2;color:var(--vp-palette-grey-0)}
+.cw-urow b{font-weight:500}.cw-urow em{font-style:normal;font-weight:600;letter-spacing:.04em}
+/* user 06/12 "số tiền 1 align 1 bên": thẻ Tài khoản chính trong UI cũng để số dư cùng dòng tên, canh phải như VPoint / Sinh lời, chữ lớn hơn chút — khớp chồng thẻ thật. */
+.cw-urow em[data-main]{font-size:6.2cqw}
+.cw-ustack{overflow:hidden;border-radius:var(--vp-radius-6) var(--vp-radius-6) 0 0}
+
+/* Thẻ có độ dày như màn Thẻ hội viên (member-card-flip): mặt thẻ nổi lên nửa bề dày, cạnh trên/dưới là dải kim loại vàng gập 90°. Trục quay ngang nên chỉ cạnh trên/dưới lộ ra. */
+.cw-slab{--cw-thick:var(--vp-size-8);--rim-hi:var(--vp-palette-gold-200);--rim-lo:var(--vp-palette-gold-700);position:absolute;inset:0;display:block;transform-style:preserve-3d;will-change:transform}
+.cw-big .cw-slab img.cw-visa{transform:translateZ(calc(var(--cw-thick) / 2));will-change:auto}
+.cw-rim{position:absolute;display:block;pointer-events:none;overflow:hidden;left:var(--vp-size-10);right:var(--vp-size-10);height:var(--cw-thick);background:linear-gradient(color-mix(in srgb,var(--vp-palette-grey-0) 35%,transparent),transparent 40%,color-mix(in srgb,var(--vp-palette-overlay-black) 35%,transparent)),linear-gradient(90deg,var(--vp-palette-gold-800),var(--vp-palette-gold-300) 12%,var(--vp-palette-gold-600) 26%,var(--vp-palette-gold-100) 42%,var(--vp-palette-gold-500) 58%,var(--vp-palette-gold-200) 76%,var(--vp-palette-gold-700) 90%,var(--vp-palette-gold-400))}
+/* user 04/12 "độ dày thẻ … cần ánh sáng lezer", "viền kim loại chứ lúc 3D xoay": cạnh là kim loại vàng tiện (dải sáng tối xen kẽ), vệt phản chiếu hẹp chạy dọc cạnh, không phát sáng ra ngoài. */
+.cw-rim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 44%,color-mix(in srgb,var(--vp-palette-grey-0) 85%,transparent) 50%,transparent 56% 100%);background-size:250% 100%;animation:cw-laser 1.6s linear infinite}
+@keyframes cw-laser{from{background-position:150% 0}to{background-position:-50% 0}}
+.cw-rim[data-e=top]{top:0;transform-origin:top;transform:translateZ(calc(var(--cw-thick) / 2)) rotateX(-90deg)}
+.cw-rim[data-e=bottom]{bottom:0;transform-origin:bottom;transform:translateZ(calc(var(--cw-thick) / 2)) rotateX(90deg)}
+/* user 06/12 "tất cả bị to ko cân đối": thu cả sân khấu (thẻ, điện thoại, icon, ổ khóa) cùng một tỉ lệ để giữ bố cục, lề hai bên rộng hơn; tiêu đề về 32 cho cân với nút. */
+.cw-stage{scale:.82;transform-origin:50% 34%}
+.cw .cw-title{font-size:var(--vp-font-size-32);line-height:1.12}
+/* user 06/12 "chưa kể dc câu chuyện gì cả": tiêu đề + dòng phụ đổi theo chương, chồng trong một ô lưới nên chiều cao giữ nguyên. */
+.cw .cw-foot{gap:var(--vp-size-24)}
+.cw .cw-title,.cw .cw-sub{display:grid}
+.cw .cw-title>span,.cw .cw-sub>span{grid-area:1/1;align-self:end;opacity:0;translate:0 var(--vp-size-8);transition:opacity .45s ease,translate .45s ease}
+.cw[data-chapter="0"] [data-ch="0"],.cw[data-chapter="1"] [data-ch="1"],.cw[data-chapter="2"] [data-ch="2"]{opacity:1;translate:0 0}
+.cw .cw-sub{margin:calc(-1 * var(--vp-size-16)) 0 0;font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);color:color-mix(in srgb,var(--vp-palette-grey-0) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.cw .cw-title>span,.cw .cw-sub>span{transition:none}}
+
+/* Huy 10/12 "giảm lag, smooth hơn": lớp tối mặt thẻ khi xoay (opacity chạy trên GPU, thay filter brightness). */
+.cw-shade{position:absolute;inset:0;border-radius:calc(var(--vp-radius-16) * .7);background:var(--vp-palette-grey-1000);opacity:0;transform:translateZ(calc(var(--cw-thick) / 2 + .5px));pointer-events:none}
+/* Huy 10/12 "sinh lời thêm badge 5.7%": nhãn lãi suất trên mặt thẻ Sinh lời. */
+.cw-rate{position:absolute;left:var(--vp-size-16);top:var(--vp-size-16);padding:var(--vp-size-4) var(--vp-size-10);border-radius:var(--vp-radius-full,999px);background:var(--vp-palette-green-75);color:var(--vp-palette-grey-1000);font-weight:var(--vp-font-weight-semibold);font-size:var(--vp-font-size-13);line-height:var(--vp-font-line-height-18);transform:translateZ(calc(var(--cw-thick) / 2 + 1px));box-shadow:0 var(--vp-size-4) var(--vp-size-12) color-mix(in srgb,var(--vp-palette-grey-1000) 30%,transparent)}
+
+/* Huy 10/12 "chỗ video cần gold và luxury hơn": bỏ xanh Cash App / quầng cầu vồng → toàn vàng; nền đen có quầng vàng ấm; chữ giữ trắng (Huy 10/12 "text trắng clean"). */
+.cw{--cw-green:var(--vp-palette-gold-300);--cw-green-deep:var(--vp-palette-gold-600);background:radial-gradient(130% 55% at 50% 108%,color-mix(in srgb,var(--vp-palette-gold-800) 55%,transparent),transparent 70%),radial-gradient(90% 40% at 50% -8%,color-mix(in srgb,var(--vp-palette-gold-700) 28%,transparent),transparent 70%),var(--vp-palette-overlay-black)}
+.cw-holo{background:conic-gradient(from var(--cw-holo-a),var(--vp-palette-gold-200),var(--vp-palette-gold-600),var(--vp-palette-gold-900),var(--vp-palette-gold-400),var(--vp-palette-gold-100),var(--vp-palette-gold-700),var(--vp-palette-gold-200));opacity:.5}
+.cw-spark{stroke:var(--vp-palette-gold-300)}
+.cw-ring{border-color:var(--vp-palette-gold-300);border-left-color:transparent}
+.cw-close{position:absolute;z-index:3;top:calc(var(--vp-size-48) + var(--vp-space-stack-sm));left:var(--vp-space-screen-inset)}
+/* Trong Home không còn thanh tab: cảnh kéo lên (khung cao hơn đỉnh 40, đáy chừa khối chữ + nút) — Huy 10/12 "kéo cái animation lên", "thẻ bị rớt". */
+.cw[data-full] .cw-stage{top:calc(-1 * var(--vp-size-40));bottom:var(--vp-size-160)}
+
+/* Huy 10/12 "phải lấy 3D": cảnh mở đầu = logo V VinPay 3D thật (canvas three.js, nền trong suốt) lơ lửng trên quầng vàng của nền video. */
+.cw-logo{width:var(--vp-size-384);aspect-ratio:1}
+.cw-tspin{position:absolute;inset:0;display:block}
+.cw-logo3d{width:100%;height:100%;display:block;object-fit:cover;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,var(--vp-palette-overlay-black) 70%,transparent);mask:radial-gradient(closest-side,var(--vp-palette-overlay-black) 70%,transparent)} /* nền than của bản render hoà vào nền video (screen) + mép mờ */
+.cw[data-chapter="3"] [data-ch="3"]{opacity:1;translate:0 0}
+/* Huy 15/12 "sai logo" → "logo glass mà mày có file rồi": dấu V kính vàng 2026, nền than hoà vào nền đen (screen + mặt nạ tròn). */
+.cw-logo .cw-tspin{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.cw .cw-logo img.cw-logo3d{position:static;inset:auto;opacity:1;width:78%;height:78%;object-fit:contain}
+/* Huy 15/12 "cái thẻ ko ok ko đồng bộ": ảnh màn Tiện ích chụp lại từ UI hiện tại đã có sẵn chồng thẻ thật → bỏ lớp thẻ phủ cũ (VinPay Earn / VinPay) để không chồng chữ. */
+.cw .cw-ustack{visibility:hidden}
+/* Dải thẻ Ví của tôi khớp vị trí thẻ trong ảnh màn mới (thẻ 28–362 / 390, đỉnh 118, cao 209 trên khung 844). */
+.cw .cw-deck{left:7.2%;width:85.6%;top:14%;height:24.8%}

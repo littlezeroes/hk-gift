@@ -1,0 +1,472 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "feedback-state",
+  "name": "FeedbackState",
+  "tier": "composite",
+  "purpose": "Present block or screen feedback with artwork, copy and an optional action.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "visual",
+      "required": false
+    },
+    {
+      "slot": "illustration",
+      "required": false
+    },
+    {
+      "slot": "empty-visual",
+      "required": false
+    },
+    {
+      "slot": "text",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    },
+    {
+      "slot": "text-action",
+      "required": false
+    },
+    {
+      "slot": "action-label",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "wallet",
+      "required": false
+    },
+    {
+      "slot": "wallet-empty",
+      "required": false
+    },
+    {
+      "slot": "wallet-icon",
+      "required": false
+    }
+  ],
+  "props": {
+    "icon": {
+      "type": "object",
+      "description": "Optional icon content used when no illustration or semantic empty visual is selected."
+    },
+    "visual": {
+      "type": "object",
+      "description": "Optional custom visual content; nested semantic empty artwork is detected."
+    },
+    "illustration": {
+      "type": "object",
+      "description": "Approved task-specific illustration key."
+    },
+    "emptyKind": {
+      "type": "object",
+      "description": "Semantic empty artwork kind."
+    },
+    "visualSize": {
+      "type": "number",
+      "description": "Compatibility override for artwork dimensions."
+    },
+    "title": {
+      "type": "string",
+      "description": "Feedback heading."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional explanatory copy."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Label for the optional action."
+    },
+    "actionProps": {
+      "type": "object",
+      "description": "Additional attributes and handlers for the action component."
+    },
+    "onAction": {
+      "type": "object",
+      "description": "Called when the action is activated."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "block",
+        "screen"
+      ],
+      "default": "block",
+      "description": "Block or screen presentation."
+    },
+    "actionHierarchy": {
+      "type": "enum",
+      "enum": [
+        "primary",
+        "secondary"
+      ],
+      "default": "primary",
+      "description": "Button hierarchy for button actions."
+    },
+    "actionVariant": {
+      "type": "enum",
+      "enum": [
+        "button",
+        "text"
+      ],
+      "default": "button",
+      "description": "Renders a button or a text action."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "imageSrc": {
+      "type": "string",
+      "description": "Asset URL in the wallet feedback presentation."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "status"
+      ],
+      "default": "default",
+      "description": "Wallet feedback uses a contained icon by default, or the full-screen size for a status result."
+    }
+  },
+  "states": [
+    "block",
+    "screen",
+    "illustration",
+    "semantic-empty",
+    "text-action",
+    "button-action",
+    "no-action"
+  ],
+  "tokens": {
+    "root.gap": "space-section-gap",
+    "root.padding-block": "x-feedback-state-block-inset",
+    "root.padding-block@screen": "x-feedback-state-screen-inset",
+    "content.gap": "space-stack-lg",
+    "content.gap@screen": "x-feedback-state-screen-gap",
+    "content.padding-inline@screen": "x-feedback-state-screen-gap",
+    "visual.size": "size-surface-feedback-icon",
+    "visual.size@illustration": "size-surface-feedback-illustration",
+    "visual.size@semantic-empty": "size-surface-empty-visual",
+    "visual.stroke-width": "x-feedback-state-visual-stroke",
+    "text.gap": "space-inline-xs",
+    "text.padding-inline": "space-section-gap",
+    "text.gap@screen": "x-feedback-state-text-gap",
+    "text-action.padding-block": "space-stack-sm",
+    "wallet-icon.icon-color": "color-foreground-secondary",
+    "description.text-color": "color-foreground-secondary"
+  },
+  "spacing": [
+    {
+      "relation": "content ↔ button action",
+      "level": 4,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "block visual ↔ text",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "block title ↔ description",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "text ↔ text action",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "feedback-state.task-artwork",
+      "rule": "Use task-specific artwork from the approved Visual System.",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261120-07"
+      }
+    },
+    {
+      "code": "feedback-state.khi-dung-2dd1bc",
+      "rule": "Tìm không ra kết quả thì hiện khối trống với tiêu đề 'Không tìm thấy …' và một dòng gợi ý.",
+      "type": "khi-dung",
+      "related": [
+        "search-bar"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F06,F07,F08,F23,F24,F26"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.ghep-554e41",
+      "rule": "Tải lỗi thì khối báo lỗi có đúng một nút 'Thử lại'.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F08,F26"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.ghep-4182e9",
+      "rule": "Màn kết quả, giới thiệu hay lỗi toàn màn dùng khối trạng thái lớn; nút đặt ở đáy màn, không nằm trong khối.",
+      "type": "ghep",
+      "related": [
+        "fixed-bottom",
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F01,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.ghep-06564e",
+      "rule": "Khối trống có tối đa một nút, dành cho việc quan trọng nhất; không có việc gì thì ẩn nút.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "text-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/empty-state.mdx"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.noi-dung-a700dc",
+      "rule": "Khối trống chỉ cho người dùng bước tiếp theo, không để họ vào ngõ cụt.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F24"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/empty-state.mdx"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.noi-dung-f93b3f",
+      "rule": "Báo lỗi nói rõ chuyện gì xảy ra và cách xử lý; không mã lỗi, không tiêu đề chung chung kiểu 'Lỗi'.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.noi-dung-cd315e",
+      "rule": "Lời trong khối ngắn, dễ hiểu, lịch sự; không đổ lỗi, không đùa, không làm người dùng thấy mình sai.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/empty-state.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/patterns/page-not-found-pages/"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.ghep-1c0519",
+      "rule": "Danh sách trống mà người dùng không làm gì được ngay thì chỉ có tiêu đề và mô tả, không có nút.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F08,F22,F26"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.noi-dung-73d277",
+      "rule": "Khối trống giải thích vì sao chưa có nội dung và tính năng giúp được gì.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/empty-state.mdx"
+        }
+      ]
+    },
+    {
+      "code": "feedback-state.thay-bang-37fad1",
+      "rule": "Lỗi của một ô nhập báo ngay cạnh ô đó, không dùng khối trạng thái.",
+      "type": "thay-bang",
+      "related": [
+        "text-field"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep explicit semantic empty artwork, nested legacy artwork discovery, illustration sizing and text-versus-button actions. The prototype retains status/default and no-visual hiding behavior.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

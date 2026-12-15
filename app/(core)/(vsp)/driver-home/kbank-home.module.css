@@ -1,0 +1,70 @@
+/* Kbank layout. Only the black wallet face carries the animated engraving. */
+.screen[data-home-concept="kbank"] {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--surface-black);
+  color: var(--foreground);
+}
+.top { position: relative; --foreground: var(--foreground-white); color: var(--foreground); }
+.walletCard {
+  --foreground: var(--foreground-white);
+  --foreground-secondary: color-mix(in srgb, var(--vp-color-background-contextual-white) 72%, transparent);
+  --wallet-guilloche-ink: color-mix(in srgb, var(--vp-color-background-contextual-white) 35%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 2;
+  min-height: 136px;
+  padding: var(--vp-space-card-padding);
+  border-radius: var(--app-radius-card);
+  color: var(--foreground);
+  background: var(--wallet-black-card-surface);
+}
+.walletCard > div { position: relative; z-index: 1; }
+.walletCard > p { position: relative; z-index: 1; margin-top: var(--vp-space-stack-xs); }
+.guilloche { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--wallet-guilloche-ink); pointer-events: none; mask-image: linear-gradient(to right, transparent 22%, var(--surface-black) 65%); }
+.rosette { transform-origin: 0 0; animation: wallet-rosette 90s linear infinite; }
+@keyframes wallet-rosette { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rosette { animation: none; } }
+.eye[data-slot="button"] { width: 32px; padding: var(--vp-space-inline-xs); color: var(--foreground); }
+.eye[data-slot="button"] > span:first-child { background: transparent; }
+.earningTab[data-slot="button"] { z-index: 1; width: 100%; height: 80px; margin-top: calc(-1 * var(--vp-space-section-gap)); align-items: flex-end; padding: var(--vp-space-section-group-gap) var(--vp-space-button-padding-md-inline) var(--vp-space-stack-lg); color: var(--foreground-black); border-radius: var(--app-radius-card); }
+.earningTab[data-slot="button"] > span:first-child { background: var(--decor-green); border-radius: inherit; }
+.earningTab[data-slot="button"] > span:last-child { width: 100%; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.screen .outsideActions { --foreground: var(--foreground-white); --foreground-secondary: var(--color-grey-300); --btn-secondary-bg: color-mix(in srgb, var(--vp-color-background-contextual-white) 18%, transparent); }
+.screen[data-home-concept="kbank"] .contentSheet[data-home-sheet] { position: relative; margin-top: var(--vp-space-stack-sm); background: var(--wallet-home-page-background, var(--background)); border-radius: var(--app-radius-card) var(--app-radius-card) 0 0; }
+
+.reminderRegion {
+  --foreground: var(--foreground-white);
+  --foreground-secondary: var(--color-grey-300);
+  --wallet-reminder-glass: linear-gradient(135deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-white) 6%, transparent));
+  color: var(--foreground);
+}
+
+.materialCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.materialCanvas[data-material-state="ready"] { opacity: 1; }
+.walletCard { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--vp-color-background-contextual-white) 3%, transparent); }
+
+.screen[data-sheet-palette="graphite"] { --sheet-base: var(--wallet-sheet-graphite); --sheet-card: var(--wallet-sheet-graphite-card); --sheet-ink: var(--foreground-white); --sheet-secondary: var(--color-grey-300); }
+.screen[data-sheet-palette="fog"] { --sheet-base: var(--wallet-sheet-fog); --sheet-card: var(--wallet-sheet-fog-card); --sheet-ink: var(--wallet-sheet-ink); --sheet-secondary: var(--wallet-sheet-secondary); }
+.screen[data-sheet-palette="ivory"] { --sheet-base: var(--wallet-sheet-ivory); --sheet-card: var(--wallet-sheet-ivory-card); --sheet-ink: var(--wallet-sheet-ink); --sheet-secondary: var(--wallet-sheet-secondary); }
+.screen[data-sheet-palette="sage"] { --sheet-base: var(--wallet-sheet-sage); --sheet-card: var(--wallet-sheet-sage-card); --sheet-ink: var(--wallet-sheet-ink); --sheet-secondary: var(--wallet-sheet-secondary); }
+.screen[data-sheet-palette="ice"] { --sheet-base: var(--wallet-sheet-ice); --sheet-card: var(--wallet-sheet-ice-card); --sheet-ink: var(--wallet-sheet-ink); --sheet-secondary: var(--wallet-sheet-secondary); }
+.screen[data-sheet-palette] { --wallet-home-content-surface: var(--sheet-base); }
+.screen[data-sheet-palette] .contentSheet[data-home-sheet] {
+  --foreground: var(--sheet-ink);
+  --foreground-secondary: var(--sheet-secondary);
+  --background: var(--sheet-card);
+  --card: var(--sheet-card);
+  --home-glass-background: var(--sheet-card);
+  --btn-primary-bg: var(--sheet-ink);
+  --btn-primary-fg: var(--sheet-base);
+  background: var(--sheet-base);
+  color: var(--foreground);
+}

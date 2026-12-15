@@ -1,0 +1,192 @@
+/* GENERATED — do not edit */
+{
+  "id": "payment-amount",
+  "name": "AmountHero",
+  "tier": "composite",
+  "purpose": "Render the shipped payment amount field with inline label, fitted digits, unit, caret and existing input behavior.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "payment-amount.khi-dung-abf2b9",
+        "rule": "Màn nhập số tiền dùng component nhập số tiền của DLS, không tự dựng ô và bàn phím riêng.",
+        "related": [
+          "special-text-field",
+          "keypad-ios"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "payment-amount.trang-thai-1fccf8",
+        "rule": "Lỗi số tiền (dưới tối thiểu, vượt tối đa, vượt hạn mức, không đủ để rút) báo đỏ ngay dưới số tiền, nút chính bị khoá.",
+        "related": [
+          "button",
+          "dialog"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "payment-amount.trang-thai-bae2ba",
+        "rule": "Chưa có số tiền hợp lệ thì chưa hiện phí và tổng, nhưng giữ chỗ (skeleton hoặc gạch ngang) để màn không nhảy.",
+        "related": [
+          "skeleton"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "payment-amount.noi-dung-a015e9",
+        "rule": "Số tiền viết dấu chấm ngăn hàng nghìn, liền chữ 'đ' (1.000.000đ); ngoại tệ thì cách một khoảng rồi ghi mã.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "payment-amount.noi-dung-2b8a65",
+        "rule": "Phí bằng 0 thì ghi 'Miễn phí', không ghi '0đ'.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "related-to",
+        "to": "button",
+        "rule": "payment-amount.trang-thai-1fccf8"
+      },
+      {
+        "relation": "related-to",
+        "to": "dialog",
+        "rule": "payment-amount.trang-thai-1fccf8"
+      },
+      {
+        "relation": "related-to",
+        "to": "keypad-ios",
+        "rule": "payment-amount.khi-dung-abf2b9"
+      },
+      {
+        "relation": "related-to",
+        "to": "skeleton",
+        "rule": "payment-amount.trang-thai-bae2ba"
+      },
+      {
+        "relation": "related-to",
+        "to": "special-text-field",
+        "rule": "payment-amount.khi-dung-abf2b9"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "button",
+        "rule": "button.noi-dung-964e89"
+      },
+      {
+        "relation": "related-to",
+        "from": "button",
+        "rule": "button.trang-thai-8b6de2"
+      },
+      {
+        "relation": "related-to",
+        "from": "chip",
+        "rule": "chip.noi-dung-7795be"
+      },
+      {
+        "relation": "composition",
+        "from": "fixed-bottom",
+        "rule": "fixed-bottom.ghep-df8f59"
+      },
+      {
+        "relation": "related-to",
+        "from": "header",
+        "rule": "header.khi-dung-68920b"
+      },
+      {
+        "relation": "use-instead",
+        "from": "inform-message",
+        "rule": "inform-message.thay-bang-9a9502"
+      },
+      {
+        "relation": "confused-with",
+        "from": "keypad-ios",
+        "rule": "keypad-ios.phan-biet-d86d77"
+      }
+    ]
+  },
+  "tokens": [
+    "color-disabled-foreground",
+    "color-foreground-caret",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-tertiary",
+    "motion-button-press-easing",
+    "motion-product-amount-error-duration",
+    "motion-product-amount-resize-duration",
+    "motion-product-digit-enter-duration",
+    "motion-product-digit-enter-easing",
+    "motion-product-resize-easing",
+    "radius-indicator-round",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-screen-inset",
+    "space-stack-md",
+    "type-body-m",
+    "type-heading-l",
+    "type-heading-m",
+    "type-title-l",
+    "type-title-m",
+    "type-title-xl",
+    "x-payment-amount-caret-height",
+    "x-payment-amount-caret-offset",
+    "x-payment-amount-caret-width",
+    "x-payment-amount-hero-height",
+    "x-payment-amount-inline-caret-height",
+    "x-payment-amount-inline-gap",
+    "x-payment-amount-min-font",
+    "x-payment-amount-motion-distance",
+    "x-payment-amount-sr-size",
+    "x-payment-amount-unit-offset",
+    "x-payment-amount-unit-width"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

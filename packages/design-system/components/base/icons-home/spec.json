@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "icons-home",
+  "name": "ProfileIcon",
+  "tier": "base",
+  "purpose": "Expose the existing home SVG glyph set.",
+  "props": {
+    "width": {
+      "type": "object",
+      "default": 24,
+      "description": "Existing SVG dimension prop accepts number or string; default comes from size-rest-home-icon. Caller SVGProps are spread after defaults."
+    },
+    "height": {
+      "type": "object",
+      "default": 24,
+      "description": "Existing SVG dimension prop accepts number or string; default comes from size-rest-home-icon. Caller SVGProps are spread after defaults."
+    }
+  },
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "size-rest-home-icon": "size-rest-home-icon"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "wallet-glyph",
+      "required": false
+    }
+  ]
+}

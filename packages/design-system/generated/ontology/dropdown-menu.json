@@ -1,0 +1,182 @@
+/* GENERATED — do not edit */
+{
+  "id": "dropdown-menu",
+  "name": "DropdownMenu",
+  "tier": "composite",
+  "purpose": "Compose the existing Radix action menu primitives.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "dropdown-menu.khi-dung-09e982",
+        "rule": "Menu chỉ chứa hành động phụ; hành động chính hay cần luôn thấy thì để ngoài, không giấu vào menu.",
+        "related": [
+          "button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "dropdown-menu.thay-bang-d7efa3",
+        "rule": "Menu có từ 3 đến 12 mục; chỉ một hai hành động thì để thành nút.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "dropdown-menu.ghep-3eddfb",
+        "rule": "Menu chỉ chứa các mục liên quan nhau; mục gần nhau xếp chung nhóm, ngăn bằng đường kẻ.",
+        "related": [
+          "divider"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dropdown-menu.ghep-b39410",
+        "rule": "Mục xoá đặt cuối menu, đánh dấu là nguy hiểm và hỏi lại trước khi làm.",
+        "related": [
+          "dialog"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "dropdown-menu.trang-thai-8b6fc4",
+        "rule": "Mục tạm không dùng được thì làm mờ, không giấu; chỉ giấu mục người dùng không bao giờ có quyền.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "dialog",
+        "rule": "dropdown-menu.ghep-b39410"
+      },
+      {
+        "relation": "composition",
+        "to": "divider",
+        "rule": "dropdown-menu.ghep-3eddfb"
+      },
+      {
+        "relation": "related-to",
+        "to": "button",
+        "rule": "dropdown-menu.khi-dung-09e982"
+      },
+      {
+        "relation": "use-instead",
+        "to": "button",
+        "rule": "dropdown-menu.thay-bang-d7efa3"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "bottom-sheet",
+        "rule": "bottom-sheet.khi-dung-2509ae"
+      },
+      {
+        "relation": "composition",
+        "from": "button-group",
+        "rule": "button-group.ghep-ea006f"
+      },
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-d49293"
+      },
+      {
+        "relation": "related-to",
+        "from": "divider",
+        "rule": "divider.khi-dung-606270"
+      },
+      {
+        "relation": "confused-with",
+        "from": "dropdown",
+        "rule": "dropdown.phan-biet-e7f61a"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-brand-subtle-alt",
+    "color-background-contextual-danger",
+    "color-background-surface-primary",
+    "color-border-primary",
+    "color-component-input-shadow-soft",
+    "color-foreground-primary",
+    "color-foreground-tertiary",
+    "motion-input-control-duration",
+    "motion-tooltip-easing",
+    "radius-input-corner",
+    "radius-input-corner-small",
+    "size-inputs-connector-offset",
+    "size-inputs-focus-halo",
+    "size-inputs-focus-stroke",
+    "size-inputs-icon",
+    "size-inputs-key-caption",
+    "size-inputs-key-gap",
+    "size-inputs-key-inset",
+    "size-inputs-menu-minimum",
+    "size-inputs-shadow-blur",
+    "size-inputs-small-icon",
+    "size-inputs-stroke",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-input-menu-indent",
+    "space-stack-sm",
+    "type-control-label-weight",
+    "type-input-caption-line-height",
+    "type-input-caption-size",
+    "type-input-text-line-height",
+    "type-input-text-size"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

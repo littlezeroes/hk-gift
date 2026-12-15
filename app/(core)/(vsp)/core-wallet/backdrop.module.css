@@ -1,0 +1,40 @@
+/*
+ * Core Wallet — nền premium ở đỉnh màn, dựng hoàn toàn bằng CSS.
+ *
+ * Thay cho mảng phẳng 254137 (xanh đậm) trong comp 40026531:7910. Không dùng ảnh:
+ * nhẹ, không lệ thuộc asset, đổi tông chỉ sửa một chỗ.
+ *
+ * Bốn lớp, từ dưới lên:
+ *   1. nền sâu đổ chéo, tối ở trái trên → sáng dần xuống phải dưới
+ *   2. quầng ngọc toả từ ngoài mép phải
+ *   3. vệt sáng ngọc gắt hơn ở sát góc phải trên
+ *   4. một dải kính nghiêng mảnh cắt ngang
+ * Lớp ::after phủ tối dần từ trái để chữ trắng của header luôn đọc được,
+ * phủ bằng chính tông xanh sâu chứ không dùng đen.
+ */
+
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 200px;
+  pointer-events: none;
+  background:
+    linear-gradient(107deg, transparent 38%, color-mix(in srgb, var(--foreground-white) 7%, transparent) 52%, transparent 66%),
+    radial-gradient(130% 100% at 92% -10%, color-mix(in srgb, var(--vp-color-decor-foreground-green) 50%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 75% at 62% -20%, color-mix(in srgb, var(--vp-color-background-contextual-brand-secondary) 40%, transparent) 0%, transparent 70%),
+  linear-gradient(160deg, var(--vp-color-component-wallet-hero-green-shade) 0%, var(--vp-color-component-wallet-hero-green-base) 56%, var(--vp-color-component-wallet-hero-green-highlight) 100%);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgb(from var(--vp-color-component-wallet-backdrop-surface-teal) r g b / 0.78) 0%, /* dls-allow: hex-color — artwork: hero backdrop deep-green legibility wash */
+    rgb(from var(--vp-color-component-wallet-backdrop-surface-teal) r g b / 0.34) 48%, /* dls-allow: hex-color — artwork: hero backdrop deep-green legibility wash */
+    transparent 78%
+  );
+}

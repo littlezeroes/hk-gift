@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-vinclub-theme-css-1",
+ "title": "DLS final: app/(vinpay)/vinclub/theme.css part 1",
+ "prompt": "DLS packet final-app-vinpay-vinclub-theme-css-1. In `app/(vinpay)/vinclub/theme.css` replace EVERY literal on these lines (13 uses) with DLS tokens:\n- 11 [color]: `--brand: var(--vp-palette-vinclub-layout-preview-selected-surface);`\n- 14 [color]: `--brand-secondary: var(--vp-palette-vinclub-theme-brand-secondary);`\n- 41 [color]: `--vc-dark: var(--vp-palette-vinclub-layout-preview-ink);`\n- 42 [color]: `--vc-dark-raised: var(--vp-palette-vinclub-modes-border-bold-2);`\n- 43 [color]: `--vc-on-dark: var(--vp-palette-vinclub-layout-preview-sidebar);`\n- 44 [color]: `--vc-on-dark-secondary: var(--vp-palette-vinclub-theme-on-dark-secondary);`\n- 45 [color]: `--vc-gold: var(--vp-palette-vinclub-theme-gold);`\n- 46 [color]: `--vc-gold-light: var(--vp-palette-vinclub-theme-gold-light);`\n- 47 [color]: `--vc-grid: var(--vp-palette-vinclub-theme-grid);`\n- 48 [color]: `--vc-stone: var(--vp-palette-vinclub-theme-stone);`\n- 49 [color]: `--vc-teal: var(--vp-palette-vinclub-theme-teal);`\n- 59 [color]: `--brand: var(--vp-palette-vinclub-theme-brand);`\n- 76 [color]: `--vc-grid: var(--vp-palette-vinclub-theme-tertiary-2);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-vinclub-theme-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/vinclub/theme.css"
+ ],
+ "uses": 13,
+ "minDrop": 11,
+ "allowedPaths": [
+  "app/(vinpay)/vinclub/theme.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/vinclub/theme.css"
+ ]
+}

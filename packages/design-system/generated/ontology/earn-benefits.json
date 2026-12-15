@@ -1,0 +1,81 @@
+/* GENERATED — do not edit */
+{
+  "id": "earn-benefits",
+  "name": "EarnRankIcon",
+  "tier": "composite",
+  "purpose": "Render the existing rank artwork, benefit summary and controlled benefit sheet.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-border-focus-ring",
+    "color-border-primary",
+    "color-button-primary-background",
+    "color-foreground-info",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-success",
+    "radius-field",
+    "radius-tooltip-arrow-base",
+    "size-button-stroke",
+    "size-focus-offset",
+    "size-inputs-pin-dot",
+    "size-rest-benefit-glyph-action",
+    "size-rest-benefit-glyph-condition",
+    "size-rest-benefit-glyph-note",
+    "size-rest-benefits-sheet-maximum",
+    "size-rest-rank-current",
+    "size-rest-rank-icon",
+    "size-rest-rank-list",
+    "size-rest-rank-summary",
+    "size-status-battery-cap-height",
+    "size-status-battery-cap-width",
+    "size-surface-glass-maximum",
+    "size-touch-target",
+    "space-card-padding",
+    "space-inline-sm",
+    "space-input-amount-inset",
+    "space-screen-inset",
+    "space-screen-top",
+    "space-section-gap",
+    "space-section-title",
+    "space-stack-xs",
+    "type-body-s",
+    "type-body-xs",
+    "type-caption-2xs",
+    "type-caption-s",
+    "type-control-label",
+    "type-rest-earn-heading",
+    "type-rest-earn-note",
+    "type-rest-earn-summary",
+    "type-title-l",
+    "type-title-m",
+    "type-title-m-subtle",
+    "type-title-s",
+    "type-title-xl",
+    "type-title-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

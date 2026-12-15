@@ -1,0 +1,15 @@
+import { Header } from "@core/components/ui/header"
+import { Skeleton } from "@core/components/ui/skeleton"
+
+/** Route feedback while the next prototype screen is being compiled or fetched. */
+export default function VasLoading() {
+  return <div role="status" aria-label="Đang tải màn hình" className="mx-auto flex h-dvh w-full max-w-[430px] flex-col bg-background text-foreground">
+    <Header title="Thanh toán" />
+    <div className="flex flex-col gap-[12px] px-[22px] pt-[24px]">
+      <Skeleton variant="rect" height={40} />
+      <Skeleton variant="rect" height={80} />
+      <Skeleton variant="rect" height={80} />
+    </div>
+    <span className="sr-only">Đang tải màn hình</span>
+  </div>
+}

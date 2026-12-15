@@ -1,0 +1,24 @@
+/* Preserve the original game artwork and components. Only host navigation
+   and the requested vertical utility placement are changed here. */
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ct-home-nav{gap:var(--vp-space-inline-sm)}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ct-vinclub-back{width:32px;height:40px;min-width:32px;padding:0;flex:none;color:var(--foreground)}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ct-vinclub-back>span:first-child{background:transparent;box-shadow:none}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ty-season{margin-right:auto;font-size:12px;padding-inline:var(--vp-space-inline-md);gap:var(--vp-space-inline-xs)}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ty-game-tools{display:flex;flex-direction:column!important;right:16px;top:350px;gap:var(--vp-space-item-gap-compact);z-index:8}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ty-game-tool{width:64px;height:76px!important}
+@media(max-height:720px){.ct-app[data-appearance="vinclub"][data-fixed-frame] .ty-game-tools{top:310px;gap:var(--vp-space-inline-xs)}}
+
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ct-vinclub-back{width:40px;height:40px;min-width:40px;padding:0}
+.ct-app[data-appearance="vinclub"][data-fixed-frame] .ct-vinclub-back img{width:40px;height:40px;object-fit:contain}
+
+/* Fill the existing title slot; the new artwork has transparent outer margins. */
+.ct-app[data-fixed-frame]:not([data-game-style="wireframe"]) .ct-home-title-art{width:100%;max-width:none;height:76px;object-fit:cover;object-position:center}
+
+.ct-app .ct-audio-toggle{width:34px;height:34px;min-width:34px;padding:0;color:var(--color-yellow-950);border-radius:50%;background:radial-gradient(circle at 35% 25%,var(--color-yellow-50),var(--color-yellow-300) 65%,var(--color-yellow-600));box-shadow:inset 0 0 0 2px var(--color-yellow-100),0 2px 0 var(--color-yellow-700)}
+.ct-app .ct-audio-toggle>span:first-child{background:transparent;box-shadow:none}
+
+.ct-app[data-fixed-frame]:not([data-game-style="wireframe"]) .ty-door-mini,.ct-app[data-fixed-frame]:not([data-game-style="wireframe"]) .ty-door-mini .ct-door-art{height:32px;width:46px}
+
+.ct-app .ct-audio-toggle{position:relative;width:40px;height:40px;min-width:40px;background:transparent;box-shadow:none}
+.ct-app .ct-audio-toggle img{width:40px;height:40px;object-fit:contain}
+.ct-audio-muted{position:absolute;font-size:30px;font-weight:800;color:var(--color-yellow-950);pointer-events:none}

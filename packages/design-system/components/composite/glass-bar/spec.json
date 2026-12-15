@@ -1,0 +1,358 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "glass-bar",
+  "name": "GlassBar",
+  "tier": "composite",
+  "purpose": "Navigate between tabs using the existing glass navigation material.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "lens",
+      "required": false
+    },
+    {
+      "slot": "menu",
+      "required": true
+    },
+    {
+      "slot": "tabs",
+      "required": true
+    },
+    {
+      "slot": "item",
+      "required": true
+    },
+    {
+      "slot": "icon",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": true
+    },
+    {
+      "slot": "action-slot",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "action-background",
+      "required": false
+    },
+    {
+      "slot": "action-icon",
+      "required": false
+    },
+    {
+      "slot": "home",
+      "required": false
+    },
+    {
+      "slot": "home-bar",
+      "required": false
+    },
+    {
+      "slot": "floating",
+      "required": false
+    },
+    {
+      "slot": "floating-item",
+      "required": false
+    },
+    {
+      "slot": "floating-icon",
+      "required": false
+    },
+    {
+      "slot": "floating-caption",
+      "required": false
+    },
+    {
+      "slot": "floating-label",
+      "required": false
+    },
+    {
+      "slot": "floating-position",
+      "required": false
+    },
+    {
+      "slot": "floating-action",
+      "required": false
+    },
+    {
+      "slot": "floating-action-icon",
+      "required": false
+    },
+    {
+      "slot": "floating-fade",
+      "required": false
+    },
+    {
+      "slot": "thumb",
+      "required": false
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "array",
+      "description": "Existing icon/activeIcon/label/value/href item records."
+    },
+    "activeItem": {
+      "type": "string"
+    },
+    "onItemChange": {
+      "type": "object",
+      "description": "Existing signature: (value:string)=>void."
+    },
+    "mainItem": {
+      "type": "object",
+      "description": "Existing Home main action: icon, accessibilityLabel, onPress, background and style."
+    },
+    "homeIndicator": {
+      "type": "enum",
+      "enum": [
+        true,
+        false,
+        "auto"
+      ],
+      "default": true
+    },
+    "floating": {
+      "type": "boolean",
+      "default": false
+    },
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "fill",
+        "hug"
+      ],
+      "default": "hug",
+      "description": "Fill shares available width; Hug keeps each position at its measured width."
+    },
+    "value": {
+      "type": "string",
+      "description": "HomeGlassBar selected value compatibility."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "HomeGlassBar selection callback compatibility."
+    },
+    "reserveActionSpace": {
+      "type": "boolean",
+      "description": "Reserve the centered main-action position when its content is absent."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "wallet",
+        "payment"
+      ],
+      "description": "Named native floating presets preserve compact navigation without a safe-area footer. Bar items expose aria-current."
+    },
+    "bottomFade": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the wallet content gradient behind the floating menu."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "standard",
+        "vinclub"
+      ],
+      "default": "standard",
+      "description": "VinClub presentation places the main action beside the tabs and shows a moving selection thumb; source: apps/vinclub/home-kit/react/glass-bar.tsx."
+    }
+  },
+  "states": [
+    "selected",
+    "unselected",
+    "main-action",
+    "reserve-action-space",
+    "floating",
+    "safe-area",
+    "preview-home",
+    "focus-visible",
+    "fill",
+    "hug",
+    "native-wallet",
+    "native-payment",
+    "native-current",
+    "native-inactive",
+    "bottom-fade",
+    "vinclub"
+  ],
+  "tokens": {
+    "root.width": "layout-screen-width",
+    "menu.padding-inline": "space-card-padding",
+    "menu.padding-block": "space-card-padding",
+    "tabs.radius": "x-glass-bar-pill-radius",
+    "tabs.height": "layout-glass-bar",
+    "tabs.padding-inline": "space-stack-sm",
+    "tabs.padding-block": "x-glass-bar-bar-block-inset",
+    "tabs.fill": "color-background-contextual-overlay-evaluated",
+    "tabs.shadow": "elevation-glass",
+    "item.width": "x-glass-bar-position-width",
+    "item.height": "x-glass-bar-item-height",
+    "item.gap": "space-inline-xs",
+    "item.icon-color@selected": "color-foreground-primary",
+    "item.icon-color@unselected": "color-foreground-secondary",
+    "icon.size": "size-icon-lg",
+    "label.text": "type-caption-s",
+    "label.text-color@selected": "color-foreground-primary",
+    "label.text-color@unselected": "color-foreground-secondary",
+    "action-slot.width": "x-glass-bar-position-width",
+    "action-slot.height": "x-glass-bar-item-height",
+    "action.size": "x-glass-bar-item-height",
+    "action.radius": "radius-input",
+    "action.fill": "color-background-inverse-strong",
+    "action.icon-color": "color-foreground-inverse",
+    "action-icon.size": "x-glass-bar-main-icon",
+    "item.stroke-width@focus-visible": "size-focus-ring",
+    "item.stroke@focus-visible": "color-border-focus-ring",
+    "home.height": "layout-home-indicator",
+    "home-bar.width": "x-glass-bar-home-width",
+    "home-bar.height": "x-glass-bar-home-height",
+    "home-bar.radius": "radius-indicator-round",
+    "home-bar.fill": "color-foreground-primary",
+    "floating.min-width": "size-surface-glass-minimum",
+    "floating.padding-inline": "space-inline-md",
+    "floating.padding-block": "x-glass-bar-bar-block-inset",
+    "floating.radius": "radius-control-round",
+    "floating.fill": "color-background-contextual-overlay-evaluated",
+    "floating.shadow": "elevation-sheet",
+    "floating.size@blur": "size-surface-scrollbar",
+    "floating.gap@bottom": "space-section-gap",
+    "floating-item.width": "x-glass-bar-position-width",
+    "floating-item.height": "x-glass-bar-item-height",
+    "floating-item.gap": "space-stack-xs",
+    "floating-item.opacity@inactive": "x-glass-bar-inactive-opacity",
+    "floating-item.text-color@inactive": "color-foreground-secondary",
+    "floating-item.text-color@current": "color-foreground-primary",
+    "floating-item.motion": "motion-input-control-duration",
+    "floating-item.motion@easing": "motion-control-easing",
+    "floating-label.text": "type-caption-s",
+    "floating-icon.size": "size-icon-lg",
+    "floating-action.fill": "color-background-inverse-strong",
+    "floating-action.icon-color": "color-component-surface-on-action",
+    "floating-action.fill@pressed": "color-component-surface-action-pressed",
+    "floating-action.radius": "radius-surface-inset",
+    "floating-action.stroke@focus": "color-component-surface-ring",
+    "floating-fade.height": "size-surface-bottom-fade",
+    "floating-fade.fill": "color-background-surface-primary",
+    "root.width@vinclub": "size-surface-glass-maximum",
+    "root.fill@vinclub": "color-background-surface-primary",
+    "menu.gap@vinclub": "space-inline-lg",
+    "menu.padding-inline@vinclub": "space-screen-inset",
+    "menu.padding-block@vinclub": "space-section-gap",
+    "tabs.padding-block@vinclub": "space-detail-stack",
+    "tabs.radius@vinclub": "radius-card",
+    "thumb.height": "size-surface-glass-thumb",
+    "thumb.radius": "radius-surface-glass-thumb",
+    "thumb.fill": "color-background-contextual-overlay-btn",
+    "thumb.motion": "motion-surface-glass-thumb-duration",
+    "thumb.motion@easing": "motion-surface-glass-thumb-easing",
+    "action.size@vinclub": "layout-glass-bar",
+    "action.radius@vinclub": "radius-control-round",
+    "home.height@vinclub": "size-home-indicator-frame",
+    "menu.gap@bottom": "space-stack-lg"
+  },
+  "spacing": [
+    {
+      "relation": "wrapper edge ↔ bar",
+      "level": "frame",
+      "token": "space-card-padding"
+    },
+    {
+      "relation": "bar edge ↔ positions (inline)",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "bar edge ↔ positions (block)",
+      "level": 1,
+      "token": "x-glass-bar-bar-block-inset"
+    },
+    {
+      "relation": "icon ↔ label",
+      "level": 0,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-icon-set",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "glass-bar.noi-dung-320951",
+      "rule": "Mục nào cũng có nhãn một đến hai chữ, không bị cắt, thu nhỏ hay ẩn.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/navigation-bar/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "glass-bar.trang-thai-6b7308",
+      "rule": "Thanh luôn hiện khi đi trong các khu vực, chỉ bị che bởi màn mở dạng modal; toast không đè lên thanh.",
+      "type": "trang-thai",
+      "related": [
+        "toast-bar"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/navigation-bar/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/guidelines"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "HomeGlassBar and GlassBar exports share the same bar, centered main action, keyboard tab navigation and optional home indicator.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "figma": {
+    "file": "KzwbNKTQUkX6xnRSJhx411",
+    "node": "6070:1961"
+  }
+}

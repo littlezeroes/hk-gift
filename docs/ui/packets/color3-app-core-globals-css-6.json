@@ -1,0 +1,22 @@
+{
+ "id": "color3-app-core-globals-css-6",
+ "title": "colour: app/(core)/globals.css part 6",
+ "prompt": "Colour packet color3-app-core-globals-css-6. In `app/(core)/globals.css` handle EVERY one of these lines (40 colour uses):\n- 255: `--color-xsm-red-70: var(--vp-palette-gsm-red-500);`\n- 256: `--color-xsm-red-80: var(--vp-palette-gsm-red-650);`\n- 257: `--color-xsm-red-90: var(--vp-palette-gsm-red-850);`\n- 259: `--color-xsm-orange-10: var(--vp-palette-gsm-orange-25);`\n- 260: `--color-xsm-orange-20: var(--vp-palette-gsm-orange-100);`\n- 261: `--color-xsm-orange-30: var(--vp-palette-gsm-orange-200);`\n- 262: `--color-xsm-orange-40: var(--vp-palette-gsm-orange-250);`\n- 263: `--color-xsm-orange-50: var(--vp-palette-gsm-orange-50);`\n- 264: `--color-xsm-orange-60: var(--vp-palette-gsm-orange-400);`\n- 265: `--color-xsm-orange-70: var(--vp-palette-gsm-orange-500);`\n- 266: `--color-xsm-orange-80: var(--vp-palette-gsm-orange-650);`\n- 267: `--color-xsm-orange-90: var(--vp-palette-gsm-orange-850);`\n- 270: `--shadow-subtle: 0 1px 4px 0 var(--vp-palette-shadow-input-soft);  /* Elevation/Subtle */`\n- 271: `--shadow-card:   0 2px 10px 0 var(--vp-palette-shadow-card); /* Elevation/Card */`\n- 272: `--shadow-tooltip: 0 2px 5px 0 var(--vp-palette-shadow-card); /* [VSP] Tooltips, 5678:469 */`\n- 273: `--shadow-sheet:  0 0 40px 0 var(--vp-palette-core-shadow-sheet-layer-1);   /* Elevation/Sheet, VSP glass */`\n- 274: `--shadow-hairline: 0 1px 0 0 var(--vp-palette-core-shadow-hairline-layer-1);  /* Elevation/Border */`\n- 275: `--shadow-soft: 0 1px 2px 0 var(--vp-palette-core-shadow-soft-layer-1), 0 4px 12px -2px var(--vp-palette-ui-foundation-outline-base), 0 12px `\n- 276: `--shadow-float: 0 1px 3px 0 var(--vp-palette-ui-foundation-outline-base), 0 8px 20px -4px var(--vp-palette-ui-foundation-outline-strong), 0 `\n- 325: `--color-background:          var(--background);`\n- 326: `--color-foreground:          var(--foreground);`\n- 327: `--color-card:                var(--card);`\n- 328: `--color-card-foreground:     var(--card-foreground);`\n- 329: `--color-popover:             var(--popover);`\n- 330: `--color-popover-foreground:  var(--popover-foreground);`\n- 331: `--color-primary:             var(--primary);`\n- 332: `--color-primary-foreground:  var(--primary-foreground);`\n- 333: `--color-secondary:           var(--secondary);`\n- 334: `--color-secondary-foreground: var(--secondary-foreground);`\n- 335: `--color-muted:               var(--muted);`\n- 336: `--color-muted-foreground:    var(--muted-foreground);`\n- 337: `--color-accent:              var(--accent);`\n- 338: `--color-accent-foreground:   var(--accent-foreground);`\n- 339: `--color-destructive:         var(--destructive);`\n- 340: `--color-border:              var(--border);`\n- 341: `--color-border-bold:         var(--border-bold);`\nFor each colour value: (a) if the variable it defines is unused anywhere (grep app/ apps/ registry/ packages/ incl. this file) delete the declaration; (b) else replace the value with the DLS colour token of the same MEANING and same value: a Semantic --vp-color-* token, or a color.extra token (packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose}, named by purpose, palette primitive per mode vp-light/vp-dark/gsm, $description; reuse an existing one). Legacy names like --background/--foreground/--primary point at the same token as app/dls-bridge.css does. Gradient/shadow stops: give each stop a token if its role is clear, else leave and note in docs/ui/token-questions/color3-app-core-globals-css-6.md. Never change a rendered value. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 24,
+ "allowedPaths": [
+  "app/(core)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(core)/globals.css"
+ ]
+}

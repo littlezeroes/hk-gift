@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "authority": "VSP source defaults; authored presets pending reference and usability review",
+  "definitions": {
+    "rhythm": "Repeated spacing within related content, between groups, and between sections. Does not scale typography or hit targets.",
+    "density": "Internal padding and minimum component height. Does not change section separation."
+  },
+  "defaults": {
+    "screenInset": 22,
+    "relatedGap": 8,
+    "groupGap": 16,
+    "sectionGap": 48,
+    "sectionTitleGap": 12,
+    "cardInset": 12,
+    "cardInsetLarge": 16,
+    "rowPaddingY": 12,
+    "rowGap": 12,
+    "rowTextGap": 4,
+    "fieldMinHeight": 58,
+    "fieldPaddingY": 10,
+    "fieldGap": 16
+  },
+  "rhythmPresets": {
+    "compact": { "relatedGap": 8, "groupGap": 12, "sectionGap": 32, "sectionTitleGap": 8 },
+    "standard": { "relatedGap": 8, "groupGap": 16, "sectionGap": 48, "sectionTitleGap": 12 },
+    "relaxed": { "relatedGap": 8, "groupGap": 24, "sectionGap": 64, "sectionTitleGap": 16 }
+  },
+  "densityPresets": {
+    "compact": { "cardInset": 12, "cardInsetLarge": 12, "rowPaddingY": 8, "fieldMinHeight": 58, "fieldPaddingY": 10 },
+    "standard": { "cardInset": 12, "cardInsetLarge": 16, "rowPaddingY": 12, "fieldMinHeight": 58, "fieldPaddingY": 10 },
+    "comfortable": { "cardInset": 16, "cardInsetLarge": 20, "rowPaddingY": 16, "fieldMinHeight": 64, "fieldPaddingY": 12 }
+  },
+  "mapping": {
+    "screenInset": ["Header.large", "TopNavBar.header", "Section.title/slot", "FixedBottom.CTA"],
+    "relatedGap": ["Header.title-description", "Card.header"],
+    "groupGap": ["BankLink.fields", "ReferenceAccount.groups"],
+    "sectionGap": ["Section.top+bottom"],
+    "sectionTitleGap": ["Section.title-content"],
+    "cardInset": ["Card.padding=md"],
+    "cardInsetLarge": ["Card.padding=lg"],
+    "rowPaddingY": ["ItemListItem.row"],
+    "rowGap": ["ItemListItem.slots"],
+    "rowTextGap": ["ItemListItem.label-data"],
+    "fieldMinHeight": ["FieldShell.single-line"],
+    "fieldPaddingY": ["FieldShell.single-line"],
+    "fieldGap": ["FieldShell.slots"]
+  }
+}

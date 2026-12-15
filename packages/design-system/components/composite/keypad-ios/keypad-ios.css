@@ -1,0 +1,48 @@
+/* iOS keypad slots and key feedback; contract: ./spec.json (ARCHITECTURE §4). */
+@import '../../../../tokens/generated/number.css';
+@layer utilities {
+.vp-keypad-ios {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vp-space-inline-sm);
+  background: var(--vp-color-background-surface-secondary); padding-top: var(--vp-space-stack-md); padding-bottom: var(--vp-space-stack-sm);
+}
+.vp-keypad-ios-key {
+  display: flex; height: var(--vp-x-keypad-ios-key-height); align-items: center; justify-content: center;
+  border-radius: var(--vp-radius-otp-cell); border: 0; padding: 0; font-weight: var(--vp-type-input-text-weight);
+  color: var(--vp-color-foreground-primary); background: var(--vp-color-background-surface-primary);
+  box-shadow: 0 var(--vp-x-keypad-ios-stroke) var(--vp-x-keypad-ios-shadow-blur) 0 var(--vp-color-component-input-shadow-soft),
+    0 var(--vp-x-keypad-ios-stroke) var(--vp-x-keypad-ios-shadow-small-blur) calc(-1 * var(--vp-x-keypad-ios-stroke)) var(--vp-color-component-input-shadow-soft);
+}
+[data-slot="keypad-ios-delete-glyph"] { width: var(--vp-size-icon-lg); height: var(--vp-size-icon-lg); }
+.vp-keypad-ios-key-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vp-keypad-ios-digit {
+  font-size: var(--vp-type-input-key-digit-size); line-height: var(--vp-type-input-key-digit-line-height); font-weight: var(--vp-type-input-key-digit-weight);
+}
+.vp-keypad-ios-letters {
+  height: var(--vp-x-keypad-ios-letter-height); font-size: var(--vp-type-input-key-letter-size);
+  line-height: var(--vp-type-input-key-letter-line-height); letter-spacing: var(--vp-type-input-key-letter-letter-spacing); color: var(--vp-color-foreground-secondary);
+}
+.vp-keypad-ios-key[data-delete] { background: transparent; box-shadow: none; }
+.vp-keypad-ios-key:active { opacity: var(--vp-x-keypad-ios-pressed-opacity); }
+}
+
+[data-slot="keypad-ios-form"] { position: relative; }
+[data-slot="keypad-ios-toolbar"] {
+  display: flex; height: var(--vp-size-control-md); align-items: center; justify-content: flex-end;
+  padding-inline: var(--vp-space-card-padding); background: var(--vp-color-background-surface-primary);
+}
+.vp-keypad-ios[data-form] {
+  background: var(--vp-color-background-surface-tertiary);
+  border-radius: var(--vp-radius-input) var(--vp-radius-input) 0 0;
+  padding: var(--vp-space-section-gap) var(--vp-space-inline-md) var(--vp-layout-clearance-form-keypad-home);
+}
+.vp-keypad-ios[data-form] .vp-keypad-ios-key {
+  height: var(--vp-x-keypad-ios-form-key-height); border-radius: var(--vp-radius-surface-key); box-shadow: none;
+}
+.vp-keypad-ios[data-form] .vp-keypad-ios-digit {
+  font-size: var(--vp-type-input-form-digit-size); line-height: var(--vp-type-input-form-digit-line-height);
+  font-weight: var(--vp-type-input-form-digit-weight);
+}
+[data-slot="keypad-ios-home"] {
+  position: absolute; inset: auto 0 0; display: flex; justify-content: center; align-items: center;
+  height: var(--vp-size-surface-home-area); pointer-events: none;
+}

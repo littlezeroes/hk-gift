@@ -1,0 +1,93 @@
+/* GENERATED — do not edit */
+{
+  "id": "bank-logo",
+  "name": "BankLogo",
+  "tier": "composite",
+  "purpose": "Render the existing issuer SVG or bank glyph with the original VietinBank rotation.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "bank-logo.khi-dung-704948",
+        "rule": "Bên nhận là merchant dùng icon dịch vụ cửa hàng, không dùng logo thương hiệu; ngân hàng, nhà cung cấp, nhà mạng dùng logo; ví, Sinh lời, Bảo hiểm dùng icon dịch vụ.",
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Ảnh bên gửi / bên nhận (ngân hàng, ví, nhà cung cấp, nhà mạng, icon dịch vụ) nằm trong ô tròn nền trắng viền Border, mọi ô cùng cỡ và cùng trục"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "bank-logo.ghep-440b5a",
+        "rule": "Ảnh bên gửi / bên nhận nằm trong ô tròn nền trắng viền Border; mọi ô trong khối A → B cùng cỡ và cùng trục dọc. Logo trần căn giữa khoảng 62% ô; logo đã có ô hoặc phủ kín ô thì không thêm viền thứ hai.",
+        "related": [
+          "avatar"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Ảnh bên gửi / bên nhận (ngân hàng, ví, nhà cung cấp, nhà mạng, icon dịch vụ) nằm trong ô tròn nền trắng viền Border, mọi ô cùng cỡ và cùng trục"
+        }
+      },
+      {
+        "code": "bank-logo.ghep-b807ad",
+        "rule": "Mũi tên A → B không có nền, căn giữa theo trục ô ảnh.",
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "Ảnh bên gửi / bên nhận (ngân hàng, ví, nhà cung cấp, nhà mạng, icon dịch vụ) nằm trong ô tròn nền trắng viền Border, mọi ô cùng cỡ và cùng trục"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "bank-logo.recipient",
+        "rule": "Trong hàng người nhận, VinPay dùng biểu tượng ngân hàng chung; logo ngân hàng giữ tỷ lệ gốc và biểu tượng dự phòng dùng màu chữ bậc ba.",
+        "source": {
+          "type": "screen",
+          "ref": "app/(core)/(vsp)/core-wallet/flows/_link-screens.tsx"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "avatar",
+        "rule": "bank-logo.ghep-440b5a"
+      }
+    ],
+    "in": []
+  },
+  "tokens": [
+    "color-foreground-tertiary",
+    "size-product-bank-icon"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

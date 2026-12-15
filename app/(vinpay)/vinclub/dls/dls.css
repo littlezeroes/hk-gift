@@ -1,0 +1,12 @@
+/* Keep DLS typography while giving inline actions a reliable touch target. */
+.vinclub-dls button.text-foreground-success,
+.vinclub-dls button.rounded-full {
+  min-height: 44px;
+}
+.vinclub-dls summary {
+  min-height: 44px;
+  padding-block: var(--vp-space-surface-block-inset);
+}
+.vinclub-dls section > div:first-child:has(> button.text-foreground-success) {
+  align-items: center;
+}

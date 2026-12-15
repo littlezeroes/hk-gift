@@ -1,0 +1,79 @@
+/* Screen-owned layout only. DLS anatomy is styled by its own component.
+ * Mapping and verification: docs/ui/SCREEN-ARCHITECTURE.md, pilot Nạp tiền.
+ */
+.content { min-height: 100%; display: flex; flex-direction: column; }
+.amountSection {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: flex-start; padding-bottom: var(--vp-space-stack-lg);
+}
+.balanceSheet { position: relative; z-index: 0; flex: none; display: flex; align-items: flex-start; min-height: calc(var(--vp-size-60) + var(--vp-space-stack-xl) + var(--vp-space-stack-xs)); justify-content: flex-start; overflow: hidden; margin: var(--vp-space-stack-sm) calc(var(--vp-space-screen-inset) - var(--vp-space-stack-md)) calc(-1 * var(--vp-space-stack-xl)); padding: var(--vp-space-stack-md) var(--vp-space-stack-md) calc(var(--vp-space-stack-md) + var(--vp-space-stack-lg)); border-radius: var(--vp-radius-surface-inset); background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-component-reference-sumeria-wallet-card-surface-gold-noir) r g b / .1) 46%, transparent 60%), url("/vinclub-design/cards/machined/onyx-field.webp") center / cover; box-shadow: var(--vp-shadow-card); animation: funding-card-enter 480ms cubic-bezier(.2, .7, .2, 1) both; }
+.balanceSheet[data-enabled] { background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--vp-color-background-contextual-white) 12%, transparent) 46%, transparent 60%), url("/vinclub-design/cards/machined/emerald-field.webp") center / cover; }
+/* Nền thẻ và heo cùng hạng đã xác nhận của Sinh lời, giống Ví của tôi. */
+.balanceSheet[data-enabled][data-earn-rank="companion"] { background: url("/ui-templates/sumeria/vsp/earn/card-companion.webp?v=h22") center / cover; }
+.balanceSheet[data-enabled][data-earn-rank="priority"] { background: url("/ui-templates/sumeria/vsp/earn/card-priority.webp?v=h22") center / cover; }
+.balanceSheet[data-enabled][data-earn-rank="privilege"] { background: url("/ui-templates/sumeria/vsp/earn/card-privilege.webp?v=h22") center / cover; }
+/* review SL-deposit-empty bf4dec2d (PO 02/12 "chỗ này giống cái nút"): số dư là thông tin, không bấm được → dòng chữ, không nền, không viền (bỏ pill + viền xanh). */
+.headerBalance { align-self: center; display: flex; align-items: baseline; gap: var(--vp-space-inline-sm); margin-block: var(--vp-space-stack-sm) var(--vp-space-stack-lg); color: var(--vp-color-foreground-secondary); font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); }
+.headerBalance strong { color: var(--vp-color-foreground-primary); font: var(--vp-type-title-s-weight) var(--vp-type-title-s-size) / var(--vp-type-title-s-line-height) var(--vp-type-title-s-family); }
+.amountError {
+  position: relative; z-index: 1; width: 100%; padding-inline: var(--vp-space-screen-inset);
+  padding-top: var(--vp-space-stack-xs); display: flex; flex-wrap: wrap;
+  justify-content: flex-end; align-items: baseline; column-gap: var(--vp-space-stack-sm);
+}
+.errorOverlay {
+  height: var(--vp-type-body-m-line-height);
+  margin-bottom: calc(-1 * var(--vp-type-body-m-line-height));
+}
+.errorText, .balance, .feeNote, .limitNote {
+  font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size);
+  line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight);
+  letter-spacing: var(--vp-type-body-s-letter-spacing);
+}
+.errorText { min-width: 0; flex: 1; text-align: right; color: var(--vp-color-foreground-danger); }
+.limitNote, .fundingFees, .balanceNote {
+  width: 100%; padding-inline: var(--vp-space-screen-inset); padding-top: var(--vp-space-stack-xs);
+}
+.limitNote { text-align: right; color: var(--vp-color-foreground-secondary); }
+.fundingFees[data-hidden] { visibility: hidden; }
+.feeRow { display: flex; justify-content: flex-end; }
+.feeNote { color: var(--vp-color-foreground-success); }
+.summaryRegion { width: 100%; padding-inline: calc(var(--vp-space-screen-inset) - var(--vp-space-stack-md)); padding-top: var(--vp-space-stack-lg); }
+.balance {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-stack-sm);
+  color: var(--vp-color-foreground-secondary);
+}
+.balanceValue { font-weight: var(--vp-type-title-xs-weight); color: var(--vp-color-foreground-primary); }
+.balanceValue[data-earn] { color: var(--vp-color-foreground-success); }
+.sourceError {
+  padding-inline: var(--vp-space-screen-inset); padding-bottom: var(--vp-space-stack-sm);
+  font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight);
+  letter-spacing: var(--vp-type-body-xs-letter-spacing); color: var(--vp-color-foreground-danger);
+}
+
+.sourceSection { width: 100%; flex-shrink: 0; padding-bottom: var(--vp-space-stack-md); }
+
+.keypadRegion { padding-top: var(--vp-space-stack-md); }
+
+.sheetContent { display: flex; flex-direction: column; gap: var(--vp-space-stack-xl); padding-block: var(--vp-space-stack-lg) var(--vp-space-stack-sm); }
+.sheetContent:has([data-history-keyboard]) { padding-bottom: 0; }
+
+/* user 03/12 "giảm spacing của thẻ": thẻ chỉ cao vừa một dòng + phần sheet đè. */
+.balanceSheet[data-funding-balance] { align-items: flex-start; justify-content: space-between; gap: var(--vp-space-inline-lg); min-height: 0; padding: var(--vp-space-stack-md) var(--vp-space-card-padding) calc(var(--vp-space-stack-md) + var(--vp-space-stack-xl)); color: var(--vp-color-foreground-white); }
+.balanceCardLabel { font: var(--vp-type-title-xs-subtle-weight) var(--vp-type-title-xs-subtle-size) / var(--vp-type-title-xs-subtle-line-height) var(--vp-type-title-xs-subtle-family); letter-spacing: var(--vp-type-title-xs-subtle-letter-spacing); }
+.balanceCardValue { font: var(--vp-type-title-xs-weight) var(--vp-type-title-xs-size) / var(--vp-type-title-xs-line-height) var(--vp-type-title-xs-family); letter-spacing: var(--vp-type-title-xs-letter-spacing); }
+.balanceArt { position: absolute; right: var(--vp-space-stack-md); top: var(--vp-space-stack-xs); width: var(--vp-size-60); height: var(--vp-size-60); pointer-events: none; }
+.balanceArtImage { display: block; width: 100%; height: 100%; object-fit: contain; }
+.balanceCoin { position: absolute; left: calc(36% + (var(--coin-index) - 1) * 7%); top: 0; width: 24%; opacity: 0; animation: balance-coins 4.2s linear calc(.8s + var(--coin-index) * .38s) infinite; }
+@keyframes balance-coins { 0% { opacity: 0; transform: translate(-6px, -4px) rotate(-30deg); } 6% { opacity: 1; transform: translate(-3px, 0px) rotate(-14deg); } 19% { opacity: 1; transform: translate(0, 16px) scaleX(.3); } 23%, 100% { opacity: 0; transform: translate(0, 20px) scaleX(.2); } }
+@media (prefers-reduced-motion: reduce) { .balanceCoin { display: none; } }
+
+/* Vào Nạp/Rút từ ví Tiện ích: card hiện ra, bay lên và hết blur. */
+@keyframes funding-card-enter { from { opacity: 0; transform: translateY(var(--vp-space-stack-xl)); filter: blur(var(--vp-space-stack-sm)); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .balanceSheet { animation: none; } }
+
+/* Card Tài khoản chính GSM dùng cùng chất liệu và logo 3D như Ví của tôi. */
+.balanceArtImage[data-wallet-mark="gsm"] { display: none; }
+:global([data-brand="gsm"]) .balanceArtImage[data-wallet-mark="vsp"] { display: none; }
+:global([data-brand="gsm"]) .balanceArtImage[data-wallet-mark="gsm"] { display: block; }
+:global([data-brand="gsm"]) .balanceSheet:not([data-enabled]) { background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-background-contextual-white) r g b / .12) 46%, transparent 60%), linear-gradient(var(--vp-color-component-vinclub-partner-accent-greensm), var(--vp-color-component-vinclub-partner-accent-greensm)), url("/vinclub-design/cards/machined/emerald-field.webp") center / cover; background-blend-mode: normal, color, normal; }

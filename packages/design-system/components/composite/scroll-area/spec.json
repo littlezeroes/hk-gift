@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "scroll-area",
+  "name": "ScrollArea",
+  "tier": "composite",
+  "purpose": "Provide the existing Radix scroll viewport and scrollbar.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "viewport",
+      "required": false
+    },
+    {
+      "slot": "scroll-area-2",
+      "required": false
+    },
+    {
+      "slot": "scrollbar",
+      "required": false
+    },
+    {
+      "slot": "thumb",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "orientation": {
+      "type": "enum",
+      "enum": ["vertical", "horizontal"],
+      "default": "vertical",
+      "description": "ScrollBar only; existing Radix props remain accepted."
+    }
+  },
+  "states": ["vertical", "horizontal", "scrolling", "focus-visible"],
+  "tokens": {
+    "color-border-primary": "color-border-primary",
+    "color-component-surface-ring": "color-component-surface-ring",
+    "motion-control-duration": "motion-control-duration",
+    "motion-control-easing": "motion-control-easing",
+    "radius-chip": "radius-chip",
+    "size-surface-focus-halo": "size-surface-focus-halo",
+    "size-surface-scrollbar": "size-surface-scrollbar",
+    "size-surface-stroke": "size-surface-stroke",
+    "space-inline-xs": "space-inline-xs"
+  },
+  "spacing": [
+    {
+      "relation": "inline xs within scroll-area",
+      "level": 1,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Radix owns scrolling semantics. Keep viewport focus treatment and both scrollbar orientations.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

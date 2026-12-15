@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "card",
+  "name": "Card",
+  "tier": "composite",
+  "purpose": "Group related content and optional media, heading and actions on a surface.",
+  "anatomy": [
+    {"slot":"wallet-action","required":false},
+    {"slot":"wallet-leading","required":false},
+    {"slot":"wallet-copy","required":false},
+    {"slot":"wallet-title","required":false},
+    {"slot":"wallet-description","required":false},
+
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "media",
+      "required": false
+    },
+    {
+      "slot": "header",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    }
+  ],
+  "props": {
+    "title": {
+      "type": "string",
+      "description": "Optional card heading."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional supporting copy."
+    },
+    "action": {
+      "type": "object",
+      "description": "Optional heading action content."
+    },
+    "media": {
+      "type": "object",
+      "description": "Optional full-bleed media content."
+    },
+    "footer": {
+      "type": "object",
+      "description": "Optional footer content."
+    },
+    "tone": {
+      "type": "enum",
+      "enum": [
+        "primary",
+        "secondary"
+      ],
+      "default": "primary",
+      "description": "Primary or secondary semantic surface."
+    },
+    "padding": {
+      "type": "enum",
+      "enum": [
+        "md",
+        "lg",
+        "none"
+      ],
+      "default": "md",
+      "description": "Compact, regular or no content inset."
+    },
+    "bordered": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the semantic card border."
+    },
+    "onPress": {
+      "type": "object",
+      "description": "Enables click, Enter and Space activation."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "funding",
+        "notice",
+        "featured",
+        "compact",
+        "summary",
+        "carousel"
+      ],
+      "default": "default",
+      "description": "Selects the default/funding Card layout or a notice, featured, compact, summary or carousel WalletActionCard."
+    },
+    "gap": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "none"
+      ],
+      "default": "default",
+      "description": "Join adjacent media and content without a gap."
+    },
+    "leading": {
+      "type": "object",
+      "description": "WalletActionCard leading icon."
+    }
+  },
+  "states": [
+    "default",
+    "primary",
+    "secondary",
+    "bordered",
+    "interactive",
+    "media",
+    "footer",
+    "padding-md",
+    "padding-lg",
+    "padding-none",
+    "funding",
+    "funding-revolut",
+    "sectioned"
+  ],
+  "tokens": {
+    "wallet-action.radius": "radius-card-medium",
+    "wallet-action.radius@compact": "radius-list-group",
+    "wallet-action.padding-inline": "space-surface-inline-inset",
+    "wallet-action.padding-block@compact": "space-surface-block-inset",
+    "wallet-action.gap": "space-inline-lg",
+    "wallet-action.gap@compact": "space-inline-md",
+    "wallet-action.gap@featured": "space-stack-sm",
+    "wallet-action.width@carousel": "x-card-carousel-width",
+    "wallet-leading.fill": "color-foreground-primary",
+    "wallet-leading.size": "size-control-md",
+    "wallet-leading.radius": "radius-control-round",
+    "wallet-leading.icon-size": "size-icon-md",
+    "wallet-leading.size@compact": "x-card-compact-leading",
+    "wallet-leading.radius@compact": "radius-control-option",
+    "wallet-leading.icon-size@compact": "x-card-compact-glyph",
+    "wallet-title.text@compact": "x-card-compact-title",
+    "wallet-title.text@line": "x-card-compact-leading-factor",
+    "wallet-title.text@featured": "type-product-bold",
+    "wallet-description.text": "type-body-xs",
+    "wallet-description.text@compact": "type-caption-s",
+    "wallet-description.text-color": "color-foreground-secondary",
+
+    "root.gap": "space-stack-md",
+    "root.fill": "color-background-surface-primary",
+    "root.text-color": "color-foreground-primary",
+    "root.padding-inline": "space-stack-md",
+    "root.padding-block": "space-stack-md",
+    "root.radius": "radius-card",
+    "media.gap": "space-stack-md",
+    "media.radius": "radius-card",
+    "header.gap": "space-inline-xs",
+    "root.fill@secondary": "color-background-surface-secondary",
+    "root.padding-inline@padding-lg": "space-stack-lg",
+    "root.padding-block@padding-lg": "space-stack-lg",
+    "media.gap@padding-lg": "space-stack-lg",
+    "root.stroke-width@bordered": "size-surface-stroke",
+    "root.stroke@bordered": "color-border-primary",
+    "root.gap@funding": "space-stack-sm",
+    "root.radius@funding": "radius-list-group",
+    "root.radius@funding-revolut": "radius-field",
+    "root.gap@sectioned": "space-section-gap",
+    "root.radius@sectioned": "radius-surface-inset",
+    "root.shadow@sectioned": "elevation-small",
+    "header.gap@sectioned": "space-inline-md",
+    "description.text-color@sectioned": "color-foreground-tertiary",
+    "content.padding-inline@sectioned": "space-section-gap",
+    "title.text@sectioned": "type-title-s",
+    "description.text@sectioned": "type-body-s"
+  },
+  "spacing": [
+    {
+      "relation": "heading title ↔ description",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "content ↔ content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "compact frame ↔ content",
+      "level": 3,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "regular frame ↔ content",
+      "level": 3,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "card.semantic-surface",
+      "rule": "Use existing semantic surface and card spacing/radius contract; no generic shadcn shadow/border.",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261120-08"
+      }
+    },
+    {
+      "code": "card.khi-dung-dd6311",
+      "rule": "Mỗi thẻ chỉ nói về một chủ đề hoặc một luồng, gom các thông tin liên quan.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/cards/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tile/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/card.mdx"
+        }
+      ]
+    },
+    {
+      "code": "card.thay-bang-b1d7f8",
+      "rule": "Không ép nội dung vào thẻ khi khoảng trống, tiêu đề hay đường kẻ đã đủ rõ.",
+      "type": "thay-bang",
+      "related": [
+        "section",
+        "divider"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/cards/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/summary-list/"
+        }
+      ]
+    },
+    {
+      "code": "card.ghep-b0da8f",
+      "rule": "Thẻ bấm được cả khối thì bên trong không có nút hay link khác.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "text-button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/cards/accessibility"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tile/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "card.ghep-ad62aa",
+      "rule": "Mỗi thẻ chỉ một nút chính, không quá nhiều nút hay link.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/card.mdx"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/patterns/common-actions/variants/best-practices.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/summary-list/"
+        }
+      ]
+    },
+    {
+      "code": "card.noi-dung-a43026",
+      "rule": "Tiêu đề thẻ nói rõ thẻ để làm gì và không trùng với thẻ khác.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/layout-and-structure/card.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/summary-list/"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Padding md uses the existing compact card inset; lg uses the existing regular inset. Media bleeds by the selected padding. Keep click/Enter/Space activation unchanged.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "heading title ↔ description",
+      "<=",
+      "content ↔ content"
+    ],
+    [
+      "content ↔ content",
+      "<=",
+      "compact frame ↔ content"
+    ]
+  ]
+}

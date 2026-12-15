@@ -1,0 +1,403 @@
+/* Home theo kịch bản. Một bề mặt duy nhất = card "VPoint là gì?" (card-modes.css), bo 28 superellipse.
+   Nội dung Button DS nằm trong span.z-10 nên layout đặt trên span đó; nền đặt trên span[aria-hidden]. */
+.ph-sections{display:flex;flex-direction:column}
+.ph-block:empty{display:none}
+.vk-phone{--ph-surface:linear-gradient(145deg,var(--color-grey-00) 0%,var(--color-blue-50) 55%,var(--color-yellow-50) 100%);--ph-ink:var(--color-grey-1000);--ph-sub:var(--color-grey-800)}
+.vk-page.dark .vk-phone .ph-sections{--ph-surface:linear-gradient(145deg,var(--m-200) 0%,var(--m-100) 55%,var(--m-00) 100%);--ph-ink:var(--foreground);--ph-sub:color-mix(in srgb,var(--foreground) 64%,transparent)}
+
+.vk-phone .ph-card{position:relative;display:flex;width:100%;height:auto;min-height:0;padding:0;overflow:hidden;white-space:normal;text-align:left;corner-shape:superellipse(1.6);color:var(--ph-ink)}
+.vk-phone .ph-card>span[aria-hidden],.vk-phone div.ph-card{background:var(--ph-surface)!important;border-radius:var(--radius-28)}
+.vk-phone .ph-card .z-10{width:100%;min-width:0}
+.ph-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ph-copy small{font-size:10px;line-height:16px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--ph-sub)}
+.ph-copy strong{padding-top:4px;font-size:16px;line-height:24px;font-weight:600;color:var(--ph-ink)}
+.ph-copy em{padding-top:4px;font-style:normal;font-size:12px;line-height:16px;font-weight:500;color:var(--ph-sub)}
+.ph-cta{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;background:var(--ph-ink);color:var(--background)}
+
+/* Việc chính */
+.vk-phone .ph-focus .z-10{display:flex;align-items:stretch;min-height:160px;padding:16px 12px;gap:8px}
+.ph-focus .ph-copy{flex:1;padding-right:0;text-align:left}
+.ph-focus .ph-copy strong{font-size:18px;line-height:24px}
+.ph-focus .ph-cta{margin-top:12px}
+.vk-phone .ph-focus .z-10>img{flex:none;align-self:flex-end;width:112px;height:112px;object-fit:contain;max-width:none}
+
+/* Nhắc việc có hạn */
+.vk-phone .ph-alert .z-10{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px}
+.vk-phone .ph-alert .z-10>img{flex:none;width:44px;height:44px;object-fit:contain;max-width:none}
+.ph-alert .ph-copy{flex:1}
+.ph-alert .ph-copy strong{padding-top:0;font-size:14px;line-height:20px}
+
+/* VinPay là gì */
+.vk-phone .ph-explain .z-10{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:16px 12px}
+.ph-why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph-why>span{display:grid;grid-template-rows:44px auto;align-content:start;justify-items:start;min-width:0;gap:8px;text-align:left}
+.ph-why img{width:44px;height:44px;object-fit:contain;max-width:none}
+.ph-why b{font-size:13px;line-height:18px;font-weight:600;color:var(--ph-ink)}
+
+/* Voucher Xanh SM: card Flash sale, chỉ cần khoảng cách rail */
+.ph-voucher-rail{padding-top:0}
+
+/* Tài sản: xe, nhà */
+.vk-phone .ph-asset .z-10{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.ph-asset-media{position:relative;display:block;height:136px;overflow:hidden}
+.vk-phone .ph-asset-media img{width:100%;height:100%;object-fit:cover;max-width:none}
+.ph-asset-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--color-grey-1000) 64%,transparent))}
+.vk-page.dark .ph-asset-media::after{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.64))}
+.ph-asset-media>span{position:absolute;left:16px;bottom:12px;z-index:1;display:flex;flex-direction:column}
+.ph-asset-media small{font-size:12px;line-height:16px;font-weight:500;color:color-mix(in srgb,var(--color-grey-00) 72%,transparent)}
+.ph-asset-media strong{font-size:18px;line-height:24px;font-weight:600;color:var(--color-grey-00)}
+.vk-page.dark .ph-asset-media small{color:rgba(255,255,255,.72)}.vk-page.dark .ph-asset-media strong{color:#fff}
+.ph-asset-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 16px}
+.ph-stats{display:flex;gap:20px;min-width:0}
+.ph-stats>span{display:flex;flex-direction:column}
+.ph-stats small{font-size:12px;line-height:16px;font-weight:500;color:var(--ph-sub)}
+.ph-stats b{font-size:15px;line-height:20px;font-weight:600;color:var(--ph-ink);white-space:nowrap}
+
+/* Danh sách trong một card */
+.ph-list{display:flex;flex-direction:column;gap:4px;padding:8px}
+.vk-phone .ph-row{display:flex;width:100%;height:auto;padding:8px;white-space:normal;text-align:left;color:var(--ph-ink);background:transparent}
+.vk-phone .ph-row>span[aria-hidden]{background:transparent!important}
+.vk-phone .ph-row .z-10{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.vk-phone .ph-row .z-10>img{flex:none;width:44px;height:44px;border-radius:var(--radius-14);corner-shape:superellipse(1.6);object-fit:cover;max-width:none}
+.ph-row .ph-copy{flex:1}
+.ph-row .ph-copy strong{padding-top:0;font-size:14px;line-height:20px}
+.ph-row .ph-copy em{padding-top:2px}
+.ph-row svg{flex:none;color:var(--ph-sub)}
+
+/* Luxe: viền vàng mảnh như card Flash sale */
+.vk-page[data-palette=luxe] .vk-phone .ph-card{box-shadow:inset 0 0 0 1px rgba(217,191,140,.1)}
+
+/* Dock chọn kịch bản (bên phải màn hình, cùng kiểu theme dock) */
+.vk-persona-dock{position:fixed;right:24px;top:24px;z-index:80;display:flex;flex-direction:column;gap:6px;width:272px;max-height:calc(100vh - 48px);overflow:auto;padding:8px;border-radius:20px;background:#fff;color:#1a1714;box-shadow:0 8px 24px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);font:500 13px/18px var(--font-sans,system-ui)}
+.vk-persona-dock>p{padding:4px 10px 0;font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;opacity:.5}
+.vk-persona-config{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:12px;border-radius:14px;background:#f5f3f0}
+.vk-persona-config dl{display:flex;gap:16px;margin:0}
+.vk-persona-config dt{font-size:11px;opacity:.55}
+.vk-persona-config dd{margin:0;font-weight:600}
+.vk-persona-config ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.vk-persona-why{font-size:12px;line-height:17px;font-weight:400;opacity:.75}
+@media (max-width:900px){.vk-persona-dock{display:none}}
+.vk-persona-list{display:flex;flex-direction:column;gap:4px}
+.vk-persona-list button{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;text-align:left;background:transparent;cursor:pointer}
+.vk-persona-list button:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.vk-persona-list button[aria-pressed=true]{background:#1a1714;color:#fff}
+.vk-persona-list b{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;font-size:12px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.vk-persona-list span{display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:18px;font-weight:600}
+.vk-persona-list small{font-size:11px;line-height:15px;font-weight:400;opacity:.65}
+
+/* Button DS bọc nội dung trong span.z-10: span đó là khung layout của dòng/voucher */
+.ph-row,.ph-voucher{white-space:normal}
+.ph-row .z-10{flex:1;width:100%;display:flex;align-items:center;gap:12px;min-width:0}
+.ph-voucher .z-10{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.ph-row .z-10>img{max-width:none}
+
+/* Button DS mặc định rounded-full → card thành hình blob. Ép bo 28 cho card và lớp nền. */
+.vk-phone .ph-sections .ph-card,.vk-phone .ph-sections .ph-card>span[aria-hidden]{border-radius:var(--radius-28)!important;corner-shape:superellipse(1.6)}
+.vk-phone .ph-sections .ph-row,.vk-phone .ph-sections .ph-row>span[aria-hidden]{border-radius:var(--radius-14)!important}
+
+/* Dock: 2 nhóm chọn (Người dùng, Hạng) */
+.vk-seg{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px}
+.vk-seg button{height:32px;padding:0 12px;border-radius:10px;background:#f3f1ee;color:#1a1714;cursor:pointer}
+.vk-seg button[aria-pressed=true]{background:#1a1714;color:#fff}
+.vk-persona-config strong{display:flex;flex-direction:column;font-size:14px;line-height:20px;font-weight:600}
+.vk-persona-config strong small{font-size:11px;font-weight:400;opacity:.6}
+.vk-persona-dock>.vk-persona-why{padding:4px 10px}
+
+/* ── Ưu đãi dành cho bạn: pastel phẳng từ màu Vin + 3D, tinh thần Monzo/Wise ── */
+.ph-offer-rail{padding-bottom:4px}
+.ph-offer{--vin:#111d35;--paper:color-mix(in oklab,var(--vin) 12%,var(--color-grey-00));--ink:var(--vin);--chip:var(--vin);--chip-ink:var(--color-grey-00);
+  position:relative;flex:0 0 304px;height:224px;overflow:hidden;scroll-snap-align:start;corner-shape:superellipse(1.6);background:var(--paper);color:var(--ink);isolation:isolate}
+/* Màu theo P&L: vin = màu brand, paper = pastel của brand, ink = brand đậm cho chữ */
+.ph-offer[data-tone=xanhsm]{--vin:#2dccd3;--paper:color-mix(in oklab,var(--vin) 18%,var(--color-grey-00));--ink:#0b5f64;--chip:var(--ink)}
+.ph-offer[data-tone=vinpearl]{--vin:#a66c24;--paper:color-mix(in oklab,var(--vin) 16%,var(--color-grey-00));--ink:#6b4310;--chip:var(--ink)}
+.ph-offer[data-tone=winmart]{--vin:#c82032;--paper:color-mix(in oklab,var(--vin) 11%,var(--color-grey-00));--ink:#8c1421;--chip:var(--ink)}
+.ph-offer[data-tone=vinwonders]{--vin:#763ba0;--paper:color-mix(in oklab,var(--vin) 12%,var(--color-grey-00));--ink:#4c2269;--chip:var(--ink)}
+.ph-offer[data-tone=vinmec]{--vin:#0079a8;--paper:color-mix(in oklab,var(--vin) 13%,var(--color-grey-00));--ink:#00557a;--chip:var(--ink)}
+/* Vật thể 3D: lớn, tràn mép phải-dưới, nghiêng nhẹ cho có nhịp */
+.vk-phone .ph-offer .ph-offer-art{position:absolute;right:-10px;bottom:-6px;z-index:-1;width:168px;height:168px;max-width:none;object-fit:contain;pointer-events:none}
+/* Monogram brand + tên */
+.ph-offer-brand{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:600}
+.ph-offer-brand b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;line-height:1;font-weight:800;letter-spacing:-.2px}
+/* Số ưu đãi: rất lớn, khít */
+.ph-offer-value{position:absolute;left:16px;top:56px;font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1.6px;white-space:nowrap}
+.ph-offer-title{position:absolute;left:16px;top:104px;width:140px;font-size:13px;line-height:18px;font-weight:600}
+/* Chip hạn dùng nổi trên vật thể, như chip "Savings locked" của Monzo */
+.ph-offer-chip{position:absolute;right:14px;top:16px;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border-radius:var(--radius-28);background:var(--chip);color:var(--chip-ink);font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.ph-offer-chip i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.vk-phone .ph-offer .ph-offer-cta{position:absolute;left:16px;bottom:16px;height:36px;min-height:36px;padding:0 16px;border-radius:var(--radius-28);background:var(--color-grey-00)!important;color:var(--ink)!important;font-size:13px;font-weight:700}
+.vk-phone .ph-offer .ph-offer-cta>span[aria-hidden]{background:var(--color-grey-00)!important;border-radius:var(--radius-28)!important}
+/* Premium: cùng bố cục, nền trầm cùng họ màu Vin trên --card, chữ sáng, chip champagne */
+.vk-page.dark .ph-offer{--paper:color-mix(in oklab,var(--vin) 34%,var(--card));--ink:var(--foreground);--chip:#caa973;--chip-ink:#0b0b0b}
+.vk-page.dark .ph-offer[data-tone=vinmec]{--paper:color-mix(in oklab,#3d5fa8 30%,var(--card))}
+.vk-page.dark .ph-offer[data-tone=vinpearl]{--paper:color-mix(in oklab,#b0682e 40%,var(--card))}
+.vk-page.dark .ph-offer[data-tone=vinwonders]{--paper:color-mix(in oklab,var(--foreground) 8%,var(--card))}
+.vk-page.dark .ph-offer-brand b{background:var(--foreground);color:var(--card)}
+.vk-page.dark .vk-phone .ph-offer .ph-offer-cta{background:color-mix(in srgb,var(--foreground) 14%,transparent)!important;color:var(--foreground)!important}
+.vk-page.dark .vk-phone .ph-offer .ph-offer-cta>span[aria-hidden]{background:transparent!important}
+
+/* ── Tiếp tục việc đang dở (chưa xong đăng ký VinClub / chưa xong eKYC ví) ── */
+.vk-phone div.ph-resume{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px}
+.ph-resume-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph-resume-head small{font-size:10px;line-height:16px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--ph-sub)}
+.ph-resume-head b{height:24px;padding:0 10px;display:inline-flex;align-items:center;border-radius:var(--radius-28);background:var(--ph-ink);color:var(--background);font-size:11px;line-height:16px;font-weight:700}
+.ph-resume>strong{padding-top:8px;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.3px;color:var(--ph-ink)}
+.ph-resume>em{padding-top:4px;font-style:normal;font-size:13px;line-height:18px;font-weight:500;color:var(--ph-sub)}
+/* Bước: đã xong (dấu tích), đang làm (vòng đậm), còn lại (vòng mờ); thanh nối bằng màu nền */
+.ph-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ph-steps li{display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:600;color:var(--ph-ink)}
+.ph-steps li i{position:relative;height:4px;border-radius:var(--radius-28);background:color-mix(in srgb,var(--ph-ink) 14%,transparent)}
+.ph-steps li[data-state=done] i{background:var(--ph-ink)}
+.ph-steps li[data-state=now] i{background:linear-gradient(90deg,var(--ph-ink) 40%,color-mix(in srgb,var(--ph-ink) 14%,transparent) 40%)}
+.ph-steps li[data-state=done]::before{content:"✓ Xong";order:2;font-size:11px;line-height:14px;font-weight:500;color:var(--ph-sub)}
+.ph-steps li[data-state=now]::before{content:"Đang dở";order:2;font-size:11px;line-height:14px;font-weight:600;color:var(--ph-ink)}
+.ph-steps li[data-state=todo]{color:var(--ph-sub)}
+.ph-steps li[data-state=todo]::before{content:"Còn lại";order:2;font-size:11px;line-height:14px;font-weight:500;color:var(--ph-sub)}
+.ph-resume-unlock{margin:16px 0 0;padding:10px 12px;border-radius:var(--radius-14);background:color-mix(in srgb,var(--ph-ink) 6%,transparent);font-size:13px;line-height:18px;font-weight:500;color:var(--ph-ink)}
+.vk-phone .ph-resume .ph-resume-cta{margin-top:12px;width:100%;height:48px;min-height:48px;border-radius:var(--radius-28);font-size:15px;font-weight:600}
+/* Home khách (chưa là hội viên): card nằm đầu sheet */
+.vr-sheet>.px-\[22px\]:has(.ph-resume){padding-bottom:0}
+.vk-phone .ph-resume .ph-resume-cta .z-10{width:100%;display:flex;justify-content:center}
+/* Chưa xong đăng ký: card Tiếp tục là hành động chính duy nhất, ẩn nút Kích hoạt ở hero */
+.vr-stack:has(.ph-resume[data-kind=club]) .vc-join-cta{display:none}
+/* Resume card, ít chữ: tiêu đề → "Bước x/y · thời gian" → thanh tiến độ → nút. Không nhãn/trạng thái từng bước. */
+.ph-steps li::before{content:none!important}
+.ph-steps{margin-top:16px}
+.vk-phone .ph-resume .ph-resume-cta{margin-top:20px}
+
+/* Card ưu đãi dùng làm việc chính (slot 1): full chiều ngang */
+.ph-offer[data-wide]{display:block;width:100%;flex:none}
+
+/* ===== Offer tile 1:1 — Codex rethink 2026-11-04 (ghi đè các rule .ph-offer cũ ở trên) ===== */
+/* Compact offer tiles — append after all existing rules. */
+.vk-phone .vl-group-rail.ph-offer-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 22px 4px;
+  scroll-padding-inline: 22px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.vk-phone .vl-group-rail.ph-offer-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.vk-phone .ph-offer {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  flex: 0 0 180px;
+  width: 180px;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+
+  border: 0;
+  border-radius: var(--radius-28);
+  corner-shape: superellipse(1.6);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+
+  font-family: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Button's built-in background layer: the tile supplies its surface. */
+.vk-phone .ph-offer > span[aria-hidden="true"] {
+  display: none;
+}
+
+/* Reset Button's internal flex content wrapper. */
+.vk-phone .ph-offer > span:not([aria-hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  gap: 0;
+}
+
+.vk-phone .ph-offer .ph-offer-content {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  pointer-events: none;
+}
+
+.vk-phone .ph-offer .ph-offer-brand {
+  position: absolute;
+  inset: 14px 14px auto;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vk-phone .ph-offer .ph-offer-value {
+  position: absolute;
+  inset: 39px 14px auto;
+  display: block;
+  color: inherit;
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.vk-phone .ph-offer .ph-offer-title {
+  position: absolute;
+  inset: 77px 14px auto;
+  display: block;
+  width: auto;
+  color: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.vk-phone .ph-offer .ph-offer-art {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  z-index: 0;
+  display: block;
+  width: 88px;
+  height: 88px;
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Defensive cleanup for any older markup still mounted. */
+.vk-phone .ph-offer .ph-offer-chip,
+.vk-phone .ph-offer .ph-offer-cta {
+  display: none;
+}
+
+.vk-phone .ph-offer:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.vk-phone .ph-offer:active .ph-offer-content {
+  opacity: 0.8;
+}
+
+/* Focus-slot offer: full-width 2:1 card. */
+.vk-phone .ph-offer[data-wide] {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
+
+.vk-phone .ph-offer[data-wide] .ph-offer-brand {
+  inset: 16px 148px auto 16px;
+}
+
+.vk-phone .ph-offer[data-wide] .ph-offer-value {
+  inset: 43px 148px auto 16px;
+}
+
+.vk-phone .ph-offer[data-wide] .ph-offer-title {
+  inset: 81px 148px auto 16px;
+  width: auto;
+}
+
+.vk-phone .ph-offer[data-wide] .ph-offer-art {
+  inset: auto 12px 12px auto;
+  width: 120px;
+  height: 120px;
+}
+
+/* Explicitly retain the same surface contract in dark mode.
+   Existing dark --paper / --ink declarations remain authoritative. */
+.vk-page.dark .vk-phone .ph-offer {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ── Kịch bản theo nhu cầu: khối mới (VPoint, Hóa đơn, Game) ── */
+.ph-sub{margin:2px 0 0;font-size:13px;line-height:18px;font-weight:500;color:var(--ph-sub)}
+/* VPoint là gì: 3 dòng, icon 3D vàng, không viền chia */
+.vk-phone div.ph-vpoint{display:flex;flex-direction:column;gap:16px;padding:16px}
+.ph-vpoint-rows{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.ph-vpoint-rows li{display:flex;align-items:center;gap:12px}
+.vk-phone .ph-vpoint-rows img{flex:none;width:40px;height:40px;object-fit:contain;max-width:none}
+.ph-vpoint-rows span{display:flex;flex-direction:column;min-width:0}
+.ph-vpoint-rows b{font-size:14px;line-height:20px;font-weight:600;color:var(--ph-ink)}
+.ph-vpoint-rows small{font-size:12px;line-height:16px;color:var(--ph-sub)}
+/* Hóa đơn đến hạn */
+.vk-phone div.ph-bill{display:flex;flex-direction:column;gap:16px;padding:16px 12px}
+.ph-bill-row{display:flex;align-items:center;gap:12px}
+.vk-phone .ph-bill-row img{flex:none;width:40px;height:40px;object-fit:contain;max-width:none}
+.ph-bill-copy{flex:1;min-width:0;display:flex;flex-direction:column}
+.ph-bill-copy b{font-size:14px;line-height:20px;font-weight:600;color:var(--ph-ink)}
+.ph-bill-copy small{font-size:12px;line-height:16px;color:var(--ph-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-bill-amt{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.ph-bill-amt b{font-size:14px;line-height:20px;font-weight:700;color:var(--ph-ink);font-variant-numeric:tabular-nums}
+.ph-bill-amt small{font-size:12px;line-height:16px;color:var(--ph-sub)}
+.ph-bill-amt small[data-soon]{color:var(--color-red-600);font-weight:600}
+.vk-phone .ph-bill .ph-bill-pay{flex:none;height:32px;min-height:32px;padding:0 14px;border-radius:var(--radius-28);font-weight:600}
+.ph-bill-note{margin:0;padding:8px 12px;border-radius:var(--radius-14);background:color-mix(in srgb,var(--ph-ink) 6%,transparent);font-size:12px;line-height:16px;font-weight:500;color:var(--ph-ink)}
+/* Điểm danh 7 ngày */
+.vk-phone div.ph-checkin{display:flex;flex-direction:column;gap:16px;padding:16px 12px}
+.ph-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0;list-style:none}
+.ph-days li{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:72px;padding:8px 2px;border-radius:var(--radius-14);background:color-mix(in srgb,var(--ph-ink) 5%,transparent);text-align:center}
+.ph-days small{font-size:10px;line-height:12px;font-weight:500;color:var(--ph-sub)}
+.ph-days b{font-size:11px;line-height:14px;font-weight:700;color:var(--ph-ink)}
+.ph-days li[data-state=done]{background:color-mix(in srgb,var(--ph-ink) 10%,transparent)}
+.ph-days li[data-state=done] b{font-size:16px}
+.ph-days li[data-state=today]{background:var(--ph-ink)}
+.ph-days li[data-state=today] :is(small,b){color:var(--background)}
+.ph-days li[data-big]{background:linear-gradient(160deg,#f3dc95,#caa973)}
+.ph-days li[data-big] :is(small,b){color:#3b2a0c}
+.vk-phone .ph-game-cta{width:100%;height:44px;min-height:44px;border-radius:var(--radius-28);font-weight:600}
+.vk-phone .ph-game-cta .z-10,.vk-phone .ph-foil .z-10{width:100%;display:flex;justify-content:center}
+/* Cào thẻ: lớp bạc xước, bấm để lộ quà */
+.vk-phone div.ph-scratch{padding:12px}
+.vk-phone .ph-foil{width:100%;height:120px;min-height:120px;border-radius:var(--radius-14)!important;white-space:normal}
+.vk-phone .ph-foil>span[aria-hidden]{border-radius:var(--radius-14)!important;background:repeating-linear-gradient(115deg,#d9dde2 0 6px,#c4c9cf 6px 9px),linear-gradient(135deg,#eef0f2,#b9bec5)!important;background-blend-mode:overlay!important}
+.vk-phone .ph-foil[data-revealed]>span[aria-hidden]{background:linear-gradient(135deg,#fff6e0,#f3dc95)!important}
+.ph-foil-copy,.ph-prize{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ph-foil-copy b{font-size:16px;line-height:22px;font-weight:700;color:#2a2d31}
+.ph-foil-copy small{font-size:12px;line-height:16px;color:#4a4f56}
+.ph-prize small{font-size:12px;line-height:16px;color:#6b4f1f}
+.ph-prize b{font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.5px;color:#3b2a0c}
+.ph-prize em{font-style:normal;font-size:12px;line-height:16px;color:#6b4f1f}
+/* Ưu đãi nhà/xe (Bạch Kim+) */
+.ph-offer[data-tone=vinfast]{--vin:#1464f4;--paper:color-mix(in oklab,var(--vin) 12%,var(--color-grey-00));--ink:#0d3f9c;--chip:var(--ink)}
+.ph-offer[data-tone=vinhomes]{--vin:#111d35;--paper:color-mix(in oklab,var(--vin) 11%,var(--color-grey-00));--ink:#111d35;--chip:var(--ink)}
+.vk-page.dark .ph-offer[data-tone=vinfast]{--paper:color-mix(in oklab,#1464f4 30%,var(--card))}
+.vk-page.dark .ph-offer[data-tone=vinhomes]{--paper:color-mix(in oklab,#caa973 22%,var(--card))}
+/* Tile 1:1 — chỉnh sau review: vật thể lên góc trên-phải, giá trị + mô tả neo đáy → không chồng chữ. */
+.vk-phone .ph-offer:not([data-wide]) .ph-offer-brand{inset:16px 92px auto 16px}
+.vk-phone .ph-offer:not([data-wide]) .ph-offer-art{inset:8px 8px auto auto;width:80px;height:80px}
+.vk-phone .ph-offer:not([data-wide]) .ph-offer-value{inset:auto 16px 54px 16px}
+.vk-phone .ph-offer:not([data-wide]) .ph-offer-title{inset:auto 16px 16px 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

@@ -1,0 +1,145 @@
+/* Native membership action geometry. VinClub projects its selected palette onto the theme roles. */
+.vx-pay {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: var(--vp-space-detail-gap);
+  flex: none;
+  padding: var(--vp-space-detail-stack) var(--vp-space-inline-md) var(--vp-space-detail-stack) var(--vp-space-inline-lg);
+  border-radius: var(--vp-radius-card-compact);
+  background: var(--vp-color-background-surface-primary);
+  box-shadow: 0 var(--vp-x-wallet-actions-shadow-offset) var(--vp-x-wallet-actions-shadow-blur) rgb(from var(--vp-color-component-vinclub-home-shadow) r g b / 0.06);
+}
+.vx-pay small {
+  grid-column: 1;
+  color: var(--vp-color-foreground-tertiary);
+  font-size: var(--vp-type-home-wallet-label-size);
+  line-height: var(--vp-type-home-wallet-label-line-height);
+}
+.vx-pay b {
+  grid-column: 1;
+  font-size: var(--vp-type-home-wallet-balance-size);
+  line-height: var(--vp-type-home-wallet-balance-line-height);
+  font-weight: var(--vp-type-home-wallet-balance-weight);
+}
+.vx-pay svg {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: var(--vp-color-foreground-tertiary);
+}
+[data-slot="wallet-actions-membership-action"][data-appearance="primary"],
+.vk-phone .vx-primary {
+  display: block;
+  width: 100%;
+  height: var(--vp-size-control-lg);
+  border-radius: var(--vp-radius-action-feature);
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+  font-size: var(--vp-type-home-membership-action-size);
+  font-weight: var(--vp-type-home-membership-action-weight);
+  text-align: center;
+}
+.vx-primary:disabled {
+  opacity: .55;
+}
+.vk-phone .vx-poster .vx-primary {
+  background: var(--vp-color-background-contextual-white);
+  color: var(--vp-color-component-vinclub-home-ink);
+}
+.vk-phone .vz-up .vx-card>.vx-primary {
+  display: block;
+  padding: 0;
+  text-align: center;
+}
+
+[data-slot="wallet-actions-membership-action"][data-appearance="claim"],
+.vk-phone .vh-cta {
+  width: 100%;
+  height: var(--vp-size-control-lg);
+  margin-top: var(--vp-space-item-content-gap);
+  border-radius: var(--vp-radius-action-feature);
+  font-size: var(--vp-type-home-membership-action-size);
+  font-weight: var(--vp-type-home-membership-action-weight);
+  text-align: center;
+}
+.vh-cta:disabled {
+  opacity: .6;
+}
+.vk-phone [data-layout="1"] .vh-cta {
+  background: var(--vp-color-component-vinclub-membership-gold-accent);
+  color: var(--vp-color-component-vinclub-home-ink);
+}
+.vk-phone [data-layout="2"] .vh-cta {
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+}
+.vk-phone [data-layout="3"] .vh-cta {
+  background: var(--vp-color-component-vinclub-home-ink-surface);
+  color: var(--vp-color-component-vinclub-membership-gold-accent);
+}
+.vk-phone [data-layout="4"] .vh-cta {
+  background: var(--vp-color-component-vinclub-membership-gold-accent);
+  color: var(--vp-color-component-vinclub-home-ink);
+}
+.vk-phone .vh-v-save .vh-cta {
+  margin: 0;
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+}
+[data-slot="wallet-actions-membership-action"][data-appearance="reward"],
+.vk-phone .vs-cta {
+  width: 100%;
+  height: var(--vp-size-touch-target);
+  margin-top: var(--vp-space-stack-md);
+  border-radius: var(--vp-radius-action-panel);
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+  font-size: var(--vp-type-home-reward-action-size);
+  font-weight: var(--vp-type-home-membership-action-weight);
+  text-align: center;
+}
+.vs-cta:disabled {
+  opacity: .55;
+}
+.vr-special .vs-cta {
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+}
+[data-slot="wallet-actions-membership-action"][data-appearance="inline"],
+.vk-phone .vs-pill {
+  flex: none;
+  height: var(--vp-size-chip-md);
+  padding: 0 var(--vp-space-card-padding);
+  border-radius: var(--vp-radius-action-tile);
+  background: var(--vp-color-background-contextual-black);
+  color: var(--vp-color-foreground-white);
+  font-size: var(--vp-type-home-inline-action-size);
+  font-weight: var(--vp-type-home-membership-action-weight);
+  text-align: center;
+}
+.vs-pill:disabled {
+  opacity: .5;
+}
+
+/* WalletRoundAction glass: GlassBar liquid-glass material (glass-bar.module.css .tabs + useLiquidGlass), lighter tint for dark wallet cards,
+   soft edge. user 04/12 "button glass ok nhưng phải mờ border hơn". */
+[data-slot="wallet-actions-pocket-button"]>span[data-glass][data-glass]{
+  --glass-surface: var(--vp-color-component-glass-surface);
+  background: color-mix(in srgb, var(--glass-surface) 18%, transparent);
+  -webkit-backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+  backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+  box-shadow: inset 0 0 0 calc(var(--vp-size-surface-glass-edge) / 2) color-mix(in srgb, var(--glass-surface) 10%, transparent),
+    0 var(--vp-size-surface-key-gap) var(--vp-size-surface-pin-dot) calc(-1 * var(--vp-size-surface-key-inset)) color-mix(in srgb, var(--vp-color-component-glass-ink) 18%, transparent);
+}
+[data-slot="wallet-actions-pocket-button"]>span[data-glass="refraction"][data-glass="refraction"]{
+  background: color-mix(in srgb, var(--glass-surface) 12%, transparent);
+  backdrop-filter: var(--glass-lens);
+}
+@media (prefers-reduced-transparency: reduce){
+  [data-slot="wallet-actions-pocket-button"]>span[data-glass="refraction"][data-glass="refraction"]{
+    background: color-mix(in srgb, var(--glass-surface) 18%, transparent);
+    backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+  }
+}
+/* user 14/12 "chuyển tiền rớt dòng": nhãn nút hành động ví luôn một dòng (Chuyển tiền, Nạp / Rút…), không ngắt chữ. */
+[data-slot="wallet-actions-pocket-button"] > :is(small,strong){white-space:nowrap}

@@ -1,0 +1,64 @@
+/* GENERATED — do not edit */
+{
+  "id": "linked-bank-picker",
+  "name": "LinkedBankPicker",
+  "tier": "composite",
+  "purpose": "Render the existing search, popular bank grid, other-bank rows and feedback.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-contextual-overlay",
+    "color-background-surface-secondary",
+    "color-background-surface-sub-primary",
+    "color-border-focus-ring",
+    "color-disabled-foreground",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "radius-field",
+    "radius-label",
+    "size-product-amount-size",
+    "size-product-bank-icon",
+    "size-product-bank-logo",
+    "size-product-bank-tile",
+    "size-product-focus-stroke",
+    "size-product-mismatch-art-height",
+    "size-product-popular-bank-tile",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "space-surface-inline-inset",
+    "type-control-label",
+    "type-inputnative-caption-m",
+    "type-inputnative-title-s",
+    "type-inputnative-title-xs",
+    "type-title-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

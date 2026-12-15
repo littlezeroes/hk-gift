@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "keyboard",
+  "name": "Keyboard",
+  "tier": "composite",
+  "purpose": "Enter digits on the payment keypad or use the system text keyboard for search and payment notes.",
+  "props": {
+    "onPress": {
+      "type": "object",
+      "description": "Existing onPress API: (digit: string) => void."
+    },
+    "onDel": {
+      "type": "object",
+      "description": "Existing onDel API: () => void."
+    },
+    "deleteIcon": {
+      "type": "object",
+      "description": "Existing deleteIcon API: ReactNode."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "ios",
+        "payment",
+        "transfer-amount",
+        "transfer-pin",
+        "text-search"
+      ],
+      "default": "ios"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prevents activation of all keys."
+    },
+    "onKey": {
+      "type": "object",
+      "description": "TextKeyboard reports a letter, a space, a symbol or delete."
+    },
+    "onSubmit": {
+      "type": "object",
+      "description": "TextKeyboard requests completion of the current search or note."
+    },
+    "onAccessory": {
+      "type": "object",
+      "description": "TextKeyboard forwards the emoji or voice control."
+    }
+  },
+  "states": [
+    "default",
+    "pressed",
+    "delete",
+    "blank",
+    "bottom",
+    "shadow",
+    "payment",
+    "payment-pressed",
+    "one",
+    "two-five",
+    "seven",
+    "triple-zero",
+    "transfer-amount",
+    "transfer-pin",
+    "transfer-disabled"
+  ],
+  "tokens": {
+    "root.gap": "space-inline-sm",
+    "root.fill": "color-background-surface-secondary",
+    "root.padding-block": "space-stack-md",
+    "root.padding-block@bottom": "space-stack-sm",
+    "key.height": "size-inputs-key",
+    "key.radius": "radius-input-key",
+    "key.text-color": "color-foreground-primary",
+    "key.fill": "color-background-surface-primary",
+    "key.text": "type-input-key-digit",
+    "key.opacity@pressed": "x-keyboard-pressed-opacity",
+    "key.shadow": "color-component-input-shadow-soft",
+    "key.stroke-width@shadow": "size-inputs-stroke",
+    "key.radius@shadow": "size-inputs-focus-halo",
+    "key.height@shadow": "size-inputs-focus-stroke",
+    "delete-icon.size": "size-icon-lg",
+    "digit.text": "type-input-key-digit",
+    "letters.height": "size-inputs-key-caption",
+    "letters.text": "type-input-key-letter",
+    "letters.text-color": "color-foreground-secondary",
+    "root.padding-block@payment": "space-stack-lg",
+    "key.height@payment": "x-keyboard-payment-key-height",
+    "key.padding-block@payment": "space-stack-xs",
+    "key.opacity@payment-pressed": "x-keyboard-payment-pressed-opacity",
+    "key.motion@payment": "motion-control-duration",
+    "key.motion@payment-pressed": "motion-control-easing",
+    "digit.text@payment": "type-title-xl",
+    "digit.width@payment": "x-keyboard-digit-width",
+    "digit.width@one": "x-keyboard-digit-one-width",
+    "digit.width@two-five": "x-keyboard-digit-two-five-width",
+    "digit.width@seven": "x-keyboard-digit-seven-width",
+    "digit.width@triple-zero": "x-keyboard-triple-zero-width",
+    "delete-icon.size@payment": "x-keyboard-payment-delete-size",
+    "key.height@transfer-amount": "x-keyboard-transfer-amount-height",
+    "key.height@transfer-pin": "x-keyboard-transfer-pin-height",
+    "key.text@transfer-line-height": "x-keyboard-transfer-line-height",
+    "key.text@transfer-pin": "type-title-l",
+    "key.text@transfer-weight": "type-button-s",
+    "key.radius@transfer-amount": "radius-surface-compact",
+    "key.opacity@transfer-disabled": "x-keyboard-transfer-disabled-opacity",
+    "key.motion@transfer-amount": "motion-button-press-duration",
+    "root.height@text": "layout-text-keyboard",
+    "root.padding-block@text": "space-section-gap",
+    "root.fill@text": "color-background-surface-tertiary",
+    "root.radius@text": "radius-card",
+    "key-rows.gap": "space-item-gap-compact",
+    "key-rows.padding-inline": "space-inline-md",
+    "key-row.gap": "space-inline-sm",
+    "key-row.padding-inline@middle": "space-card-padding-spacious",
+    "key-row.gap@third": "space-item-content-gap",
+    "text-key.height": "x-keyboard-text-key-height",
+    "text-key.radius": "radius-surface-key",
+    "text-key.text": "type-input-key-digit",
+    "text-key.text-color": "color-foreground-primary",
+    "text-key.fill": "color-background-surface-primary",
+    "text-key.fill@pressed": "color-background-surface-tertiary",
+    "text-key.stroke-width@shadow": "size-surface-stroke",
+    "text-key.width@submit": "x-keyboard-return-width",
+    "key-mask.fill": "color-foreground-primary",
+    "accessories.height": "x-keyboard-accessories-height",
+    "accessories.padding-block": "space-stack-xl",
+    "accessories.padding-inline": "space-section-gap",
+    "accessory.size": "size-touch-target",
+    "accessory.padding-block": "space-surface-block-inset",
+    "text-home.width": "x-keyboard-indicator-width",
+    "text-home.height": "size-home-indicator-height",
+    "text-home.radius": "radius-indicator-round",
+    "text-home.fill": "color-foreground-primary",
+    "text-home.gap": "space-stack-sm",
+    "text-key.text@mode": "type-body-m"
+  },
+  "spacing": [
+    {
+      "relation": "key ↔ key",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "keyboard top ↔ keys",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "keys ↔ keyboard bottom",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Each digit is named by its digit; delete is named Xóa số. Mouse down prevents focus theft. Custom deleteIcon remains supported.",
+    "compatibility": "onPress, onDel and deleteIcon behavior is retained. The named KeypadIOS export still forwards the canonical KeypadIOS component; Keyboard now owns its standard implementation."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "key",
+      "required": true
+    },
+    {
+      "slot": "delete-icon",
+      "required": false,
+      "component": "icon"
+    },
+    {
+      "slot": "key-content",
+      "required": true
+    },
+    {
+      "slot": "digit",
+      "required": true
+    },
+    {
+      "slot": "letters",
+      "required": true
+    },
+    {
+      "slot": "blank",
+      "required": false
+    },
+    {
+      "slot": "text-key",
+      "required": false
+    },
+    {
+      "slot": "key-glyph",
+      "required": false
+    },
+    {
+      "slot": "key-mask",
+      "required": false
+    },
+    {
+      "slot": "key-rows",
+      "required": false
+    },
+    {
+      "slot": "key-row",
+      "required": false
+    },
+    {
+      "slot": "accessories",
+      "required": false
+    },
+    {
+      "slot": "accessory",
+      "required": false
+    },
+    {
+      "slot": "text-home",
+      "required": false
+    }
+  ]
+}

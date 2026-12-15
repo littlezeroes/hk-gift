@@ -1,0 +1,158 @@
+/* Bottom navigation slots and states; contract: spec.json (ARCHITECTURE §4). */
+.vp-glass-bar { box-sizing: border-box; width: var(--vp-layout-screen-width); max-width: 100%; isolation: isolate; }
+.vp-glass-bar[hidden] { display: none; }
+.vp-glass-bar[data-floating] { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 8; }
+.vp-glass-bar-lens { position: absolute; pointer-events: none; }
+.vp-glass-bar-menu { display: flex; justify-content: center; padding: var(--vp-space-card-padding); }
+.vp-glass-bar-tabs {
+  position: relative; display: flex; align-items: center; box-sizing: border-box;
+  height: var(--vp-layout-glass-bar); max-width: 100%;
+  padding-block: var(--vp-x-glass-bar-bar-block-inset); padding-inline: var(--vp-space-stack-sm);
+  border-radius: var(--vp-x-glass-bar-pill-radius); background: var(--vp-color-background-contextual-overlay-evaluated);
+  /* Glass material is outside tokens (DS-20261125-03); rem blur matches the measured effect. */
+  backdrop-filter: var(--glass-lens) blur(0.625rem);
+  -webkit-backdrop-filter: blur(0.625rem); box-shadow: var(--vp-elevation-glass);
+}
+.vp-glass-bar[data-layout="fill"] .vp-glass-bar-tabs { width: calc(5 * var(--vp-x-glass-bar-position-width) + 2 * var(--vp-space-stack-sm)); }
+.vp-glass-bar-item, .vp-glass-bar-action {
+  appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.vp-glass-bar-item {
+  display: flex; flex: 0 0 var(--vp-x-glass-bar-position-width); min-width: 0;
+  height: var(--vp-x-glass-bar-item-height); flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--vp-space-inline-xs); background: transparent; color: var(--vp-color-foreground-secondary);
+}
+.vp-glass-bar-item[aria-selected="true"] { color: var(--vp-color-foreground-primary); }
+.vp-glass-bar-icon, .vp-glass-bar-action-icon { display: flex; align-items: center; justify-content: center; }
+.vp-glass-bar-icon, .vp-glass-bar-icon svg { width: var(--vp-size-icon-lg); height: var(--vp-size-icon-lg); }
+.vp-glass-bar-label {
+  font-family: var(--vp-type-caption-s-family); font-size: var(--vp-type-caption-s-size);
+  line-height: var(--vp-type-caption-s-line-height); font-weight: var(--vp-type-caption-s-weight);
+  letter-spacing: var(--vp-type-caption-s-letter-spacing); white-space: nowrap;
+}
+.vp-glass-bar-action-slot {
+  flex: 0 0 var(--vp-x-glass-bar-position-width); height: var(--vp-x-glass-bar-item-height);
+  display: flex; align-items: center; justify-content: center;
+}
+.vp-glass-bar[data-layout="fill"] :is(.vp-glass-bar-item, .vp-glass-bar-action-slot) { flex: 1 1 0; }
+.vp-glass-bar-action {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  width: var(--vp-x-glass-bar-item-height); height: var(--vp-x-glass-bar-item-height);
+  border-radius: var(--vp-radius-input); background: var(--vp-color-background-inverse-strong); color: var(--vp-color-foreground-inverse);
+}
+.vp-glass-bar-action-background { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
+.vp-glass-bar-action-icon { position: relative; z-index: 1; pointer-events: none; }
+.vp-glass-bar-action-icon, .vp-glass-bar-action-icon svg { width: var(--vp-x-glass-bar-main-icon); height: var(--vp-x-glass-bar-main-icon); }
+.vp-glass-bar-item:focus-visible, .vp-glass-bar-action:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-border-focus-ring); outline-offset: var(--vp-size-focus-ring);
+}
+.vp-glass-bar-home { height: var(--vp-layout-home-indicator); display: flex; align-items: center; justify-content: center; }
+[data-slot="glass-bar-home-bar"] {
+  width: var(--vp-x-glass-bar-home-width); height: var(--vp-x-glass-bar-home-height);
+  border-radius: var(--vp-radius-indicator-round); background: var(--vp-color-foreground-primary);
+}
+.vp-glass-bar-home[data-indicator="false"] { height: env(safe-area-inset-bottom, 0); }
+.vp-glass-bar-home[data-indicator="false"] > span { display: none; }
+@media (pointer: coarse) {
+  html:not([data-framed]) .vp-glass-bar-home[data-indicator="auto"] { height: env(safe-area-inset-bottom, 0); }
+  html:not([data-framed]) .vp-glass-bar-home[data-indicator="auto"] > span { display: none; }
+}
+
+@layer components {
+  .vp-glass-floating-material {
+    background-color: var(--vp-color-background-contextual-overlay-evaluated);
+    backdrop-filter: blur(var(--vp-size-surface-scrollbar));
+  }
+  [data-slot="glass-bar-floating"] {
+    position: fixed; left: 50%; bottom: var(--vp-space-section-gap); translate: -50% 0; z-index: 50;
+    min-width: var(--vp-size-surface-glass-minimum); padding: var(--vp-x-glass-bar-bar-block-inset) var(--vp-space-inline-md);
+    border-radius: var(--vp-radius-control-round); display: flex; align-items: center; justify-content: center;
+  }
+  [data-slot="glass-bar-floating-item"], [data-slot="glass-bar-floating-action"], [data-slot="glass-bar-floating-icon"],
+  [data-slot="glass-bar-floating-position"], [data-slot="glass-bar-floating-action-icon"], [data-slot="glass-bar-floating-caption"] {
+    display: flex; align-items: center; justify-content: center;
+  }
+  [data-slot="glass-bar-floating-item"], [data-slot="glass-bar-floating-action"] {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--vp-motion-input-control-duration); transition-timing-function: var(--vp-motion-control-easing);
+  }
+  [data-slot="glass-bar-floating-item"] {
+    flex-direction: column; flex-shrink: 0; width: var(--vp-x-glass-bar-position-width); height: var(--vp-x-glass-bar-item-height);
+    gap: var(--vp-space-stack-xs); border-radius: var(--vp-radius-control-round);
+    color: var(--vp-color-foreground-secondary); opacity: var(--vp-x-glass-bar-inactive-opacity);
+  }
+  [data-slot="glass-bar-floating-item"][aria-current="page"] { color: var(--vp-color-foreground-primary); opacity: 1; }
+  [data-slot="glass-bar-floating-icon"] { width: var(--vp-size-icon-lg); height: var(--vp-size-icon-lg); }
+  [data-slot="glass-bar-floating-caption"] { width: 100%; }
+  [data-slot="glass-bar-floating-label"] {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: var(--vp-type-caption-s-family); font-size: var(--vp-type-caption-s-size);
+    line-height: var(--vp-type-caption-s-line-height); font-weight: var(--vp-type-caption-s-weight);
+  }
+  [data-slot="glass-bar-floating-position"] { width: var(--vp-x-glass-bar-position-width); flex-shrink: 0; align-self: stretch; }
+  [data-slot="glass-bar-floating-action"] {
+    width: var(--vp-x-glass-bar-item-height); height: var(--vp-x-glass-bar-item-height);
+    border-radius: var(--vp-radius-surface-inset); background-color: var(--vp-color-background-inverse-strong); color: var(--vp-color-component-surface-on-action);
+  }
+  [data-slot="glass-bar-floating-action"]:active { background-color: var(--vp-color-component-surface-action-pressed); }
+  [data-slot="glass-bar-floating-action-icon"] { width: var(--vp-x-glass-bar-main-icon); height: var(--vp-x-glass-bar-main-icon); }
+  [data-slot="glass-bar-floating"] button:focus-visible { outline: none; box-shadow: 0 0 0 var(--vp-size-focus-ring) var(--vp-color-component-surface-ring); }
+  [data-slot="glass-bar-floating-fade"] {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: var(--vp-layout-screen-width);
+    height: var(--vp-size-surface-bottom-fade); z-index: 40; pointer-events: none;
+    background: linear-gradient(to top, var(--vp-color-background-surface-primary) 0%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .vp-glass-floating-material { box-shadow: var(--vp-elevation-sheet); }
+}
+
+/* VinClub home navigation: separate action and animated selection. */
+.vp-glass-bar[data-presentation="vinclub"] {
+  width: var(--vp-size-surface-glass-maximum); color: var(--vp-color-foreground-primary);
+  background: linear-gradient(to top, var(--vp-color-background-surface-primary), transparent);
+}
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-menu {
+  box-sizing: border-box; align-items: center; gap: var(--vp-space-inline-lg);
+  padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) var(--vp-space-stack-lg);
+}
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-tabs {
+  flex: 1; min-width: 0; padding: var(--vp-space-detail-stack); border-radius: var(--vp-radius-card);
+}
+[data-slot="glass-bar-thumb"] {
+  position: absolute; left: var(--vp-space-detail-stack); top: var(--vp-space-detail-stack);
+  height: var(--vp-size-surface-glass-thumb); width: calc((100% - 2 * var(--vp-space-detail-stack)) / var(--glass-count));
+  border-radius: var(--vp-radius-surface-glass-thumb); background: var(--vp-color-background-contextual-overlay-btn);
+  transform: translateX(calc(var(--glass-index) * 100%)); pointer-events: none;
+  transition: transform var(--vp-motion-surface-glass-thumb-duration) var(--vp-motion-surface-glass-thumb-easing);
+}
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-item {
+  position: relative; flex: 1; height: var(--vp-size-surface-glass-thumb); color: inherit;
+}
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-action-slot,
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-action {
+  width: var(--vp-layout-glass-bar); height: var(--vp-layout-glass-bar); flex: 0 0 var(--vp-layout-glass-bar);
+}
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-action { border-radius: var(--vp-radius-control-round); }
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-home { height: var(--vp-size-home-indicator-frame); }
+.vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-home[data-indicator="false"] { height: env(safe-area-inset-bottom, 0); }
+@media (max-width: 31.25rem) {
+  html:not([data-framed]) .vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-home[data-indicator="auto"] { height: env(safe-area-inset-bottom, 0); }
+  html:not([data-framed]) .vp-glass-bar[data-presentation="vinclub"] .vp-glass-bar-home[data-indicator="auto"] > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { [data-slot="glass-bar-thumb"] { transition: none; } }
+
+/* Liquid glass (src/react-dom/liquid-glass.tsx): Chromium dùng filter SVG khúc xạ mép + viền sáng, nền mỏng để thấy khúc xạ.
+   Nơi khác / prefers-reduced-transparency / trước khi map sinh xong: giữ kính mờ ở trên. */
+.vp-glass-bar-tabs[data-liquid-glass="refraction"] {
+  background: color-mix(in srgb, var(--vp-color-background-surface-primary) 30%, transparent);
+  backdrop-filter: var(--glass-lens);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vp-glass-bar-tabs[data-liquid-glass="refraction"] {
+    background: var(--vp-color-background-contextual-overlay-evaluated);
+    backdrop-filter: blur(0.625rem);
+  }
+}

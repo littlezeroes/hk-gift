@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-styles-utilities-vsp-css-1",
+ "title": "DLS final: apps/vinclub/home-kit/react/styles/utilities/vsp.css part 1",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-styles-utilities-vsp-css-1. In `apps/vinclub/home-kit/react/styles/utilities/vsp.css` replace EVERY literal on these lines (13 uses) with DLS tokens:\n- 2 [color]: `display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--vp-space-section-group-gap); min-height: 100dvh; padding: var(--vp-`\n- 25 [color]: `/* Leather sampled from the material reference: #433836 body, #3d2f2c low, lit top lip, tone-on-tone stitching. */`\n- 85 [color]: `.vh-page .vh-bar button[aria-current=\"page\"] { color: var(--ink); opacity: var(--vsp-v15-opacity-1); }`\n- 89 [color]: `.vh-indicator { z-index: 5; position: absolute; inset: auto 0 var(--vsp-v15-dimension-11px); width: var(--vsp-v15-dimension-139px); height: var(--vsp-v15-dimens`\n- 96 [color]: `.vh-page .vh-control button[aria-pressed=\"true\"] { background: var(--ink); color: var(--vp-color-foreground-white); }`\n- 179 [color]: `/* ?tint=blue → navy VinClub (#111d35): chữ header trắng trên nền navy */`\n- 181 [color]: `.vh-page[data-tint=\"blue\"] .vh-phone .vh-host-tab-history{color:var(--vp-color-foreground-white);background:color-mix(in srgb,var(--color-grey-00) 14%,transpare`\n- 189 [color]: `.vh-page.vh-page[data-tint=\"blue\"][data-tier-tone=\"light\"] .vh-phone .vh-host-tab-history{color:var(--vp-color-foreground-black);background:color-mix(in srgb,va`\n- 191 [color]: `.vh-page.vh-page[data-tint=\"blue\"][data-tier-tone=\"dark\"] .vh-phone .vh-host-tab-history{color:var(--vp-color-foreground-white);background:color-mix(in srgb,var`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-styles-utilities-vsp-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/styles/utilities/vsp.css"
+ ],
+ "uses": 13,
+ "minDrop": 11,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/styles/utilities/vsp.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/styles/utilities/vsp.css"
+ ]
+}

@@ -1,0 +1,549 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "dialog",
+  "name": "Dialog",
+  "tier": "composite",
+  "purpose": "Present a modal decision with optional icon or image and an action group.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "overlay",
+      "required": false
+    },
+    {
+      "slot": "image",
+      "required": false
+    },
+    {
+      "slot": "body",
+      "required": false
+    },
+    {
+      "slot": "icon",
+      "required": false,
+      "component": "slot-popup"
+    },
+    {
+      "slot": "text",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    },
+    {
+      "slot": "actions",
+      "required": false
+    },
+    {
+      "slot": "wallet-image",
+      "required": false
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Shows the modal while true."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Runs when the modal requests dismissal."
+    },
+    "type": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "icon",
+        "image"
+      ],
+      "default": "default",
+      "description": "Chooses the default, icon or image composition."
+    },
+    "image": {
+      "type": "object",
+      "description": "Supplies the image frame content."
+    },
+    "icon": {
+      "type": "object",
+      "description": "Supplies the optional leading illustration."
+    },
+    "title": {
+      "type": "string",
+      "description": "Sets the modal heading."
+    },
+    "description": {
+      "type": "string",
+      "description": "Sets the supporting message."
+    },
+    "primaryLabel": {
+      "type": "string",
+      "default": "Confirm",
+      "description": "Labels the primary action."
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "default": "Cancel",
+      "description": "Labels the secondary action."
+    },
+    "footerProps": {
+      "type": "object",
+      "description": "Configures the composed action group."
+    },
+    "className": {
+      "type": "string",
+      "description": "Preserves inherited class hooks."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "wallet"
+      ],
+      "description": "WalletDialog groups native wallet actions and applies its image tile."
+    },
+    "iconType": {
+      "type": "enum",
+      "enum": [
+        "warning",
+        "error",
+        "info",
+        "verify"
+      ],
+      "description": "Selects the shared SlotPopup artwork when a custom icon is absent."
+    },
+    "intent": {
+      "type": "enum",
+      "enum": [
+        "action",
+        "choice"
+      ],
+      "description": "Action intent stacks the payment dialog actions vertically."
+    },
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "horizontal",
+        "vertical"
+      ],
+      "description": "Explicit action group layout takes precedence over intent."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "read-only-preview",
+    "default",
+    "icon",
+    "image"
+  ],
+  "tokens": {
+    "root.width": "space-dialog-margin",
+    "root.min-width": "layout-screen-width",
+    "root.fill": "color-background-surface-primary",
+    "root.radius": "radius-card",
+    "root.shadow": "elevation-dialog",
+    "overlay.fill": "color-background-contextual-overlay",
+    "overlay.size": "x-dialog-overlay-blur",
+    "image.height": "x-dialog-image-height",
+    "body.gap": "space-stack-lg",
+    "body.padding-inline": "space-section-gap",
+    "body.padding-block": "x-dialog-block-inset",
+    "body.padding-block@open": "space-stack-sm",
+    "icon.size": "x-dialog-icon-size",
+    "text.gap": "space-stack-sm",
+    "title.text": "type-dialog-title",
+    "title.text-color": "color-foreground-primary",
+    "description.text": "type-input-text",
+    "description.text-color": "color-foreground-primary",
+    "footer.padding-inline": "space-screen-inset",
+    "footer.padding-block": "space-stack-lg",
+    "footer.padding-block@image": "x-dialog-block-inset",
+    "root.width@wallet": "size-surface-compact-control",
+    "wallet-image.size": "size-surface-dialog-image",
+    "wallet-image.padding-block@top": "space-surface-amount-inset",
+    "wallet-image.fill": "color-background-surface-tertiary",
+    "icon.icon-color@wallet-warning": "color-component-surface-warning"
+  },
+  "spacing": [
+    {
+      "relation": "title \u2194 description",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "icon \u2194 text",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "body sides \u2194 content",
+      "level": 4,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "body top \u2194 content",
+      "level": 3,
+      "token": "x-dialog-block-inset"
+    },
+    {
+      "relation": "body bottom \u2194 content",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "footer sides \u2194 actions",
+      "level": 3,
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "default footer top \u2194 actions",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "footer bottom / image footer top \u2194 actions",
+      "level": 3,
+      "token": "x-dialog-block-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "dialog.ghep-0f2969",
+      "rule": "Dialog c\u00f3 m\u1ed9t ho\u1eb7c hai n\u00fat, kh\u00f4ng bao gi\u1edd ba; \u0111\u00fang m\u1ed9t n\u00fat ch\u00ednh.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "button-group"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 27/27 \u00b7 F01,F03,F05,F06,F08,F10,F13,F14,F17,F25,F26"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/modal.mdx"
+        }
+      ]
+    },
+    {
+      "code": "dialog.noi-dung-bcc871",
+      "rule": "Dialog y\u00eau c\u1ea7u l\u00e0m tr\u01b0\u1edbc (x\u00e1c th\u1ef1c, li\u00ean k\u1ebft ng\u00e2n h\u00e0ng): n\u00fat ch\u00ednh 'l\u00e0m ngay', n\u00fat ph\u1ee5 '\u0110\u1ec3 sau'.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 \u00b7 F01,F05,F14"
+        }
+      ]
+    },
+    {
+      "code": "dialog.ghep-b2917e",
+      "rule": "N\u00fat c\u1ee7a dialog d\u00f9ng c\u1ee5m n\u00fat chu\u1ea9n: hu\u1ef7 b\u00ean tr\u00e1i, n\u00fat ch\u00ednh b\u00ean ph\u1ea3i; x\u1ebfp d\u1ecdc th\u00ec n\u00fat ch\u00ednh tr\u00ean.",
+      "type": "ghep",
+      "related": [
+        "button-group"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/dialogs"
+        }
+      ]
+    },
+    {
+      "code": "dialog.noi-dung-614bff",
+      "rule": "Ti\u00eau \u0111\u1ec1 v\u00e0 n\u00fat n\u00f3i r\u00f5 vi\u1ec7c s\u1ebd x\u1ea3y ra; tr\u00e1nh 'L\u1ed7i', 'OK', 'B\u1ea1n c\u00f3 ch\u1eafc kh\u00f4ng?'.",
+      "type": "noi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/dialogs"
+        }
+      ]
+    },
+    {
+      "code": "dialog.thay-bang-940d19",
+      "rule": "Ch\u1ec9 d\u00f9ng dialog cho vi\u1ec7c quan tr\u1ecdng c\u1ea7n ng\u01b0\u1eddi d\u00f9ng quy\u1ebft; th\u00f4ng tin th\u01b0\u1eddng hi\u1ec7n ngay trong m\u00e0n ho\u1eb7c toast.",
+      "type": "thay-bang",
+      "related": [
+        "toast-bar",
+        "inform-message"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/76292"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/53848"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/accessibility"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/modal.mdx"
+        }
+      ]
+    },
+    {
+      "code": "dialog.thay-bang-67676d",
+      "rule": "Kh\u00f4ng d\u00f9ng dialog cho form ph\u1ee9c t\u1ea1p hay n\u1ed9i dung d\u00e0i; danh s\u00e1ch ch\u1ecdn d\u00e0i d\u00f9ng bottom sheet.",
+      "type": "thay-bang",
+      "related": [
+        "bottom-sheet"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/dialogs"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/file-uploader/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/modal.mdx"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/bottom-sheets/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dialog.trang-thai-75c79a",
+      "rule": "Dialog lu\u00f4n c\u00f3 c\u00e1ch \u0111\u00f3ng r\u00f5 r\u00e0ng (n\u00fat hu\u1ef7, ch\u1ea1m ra ngo\u00e0i); n\u00fat hu\u1ef7 kh\u00f4ng bao gi\u1edd b\u1ecb t\u1eaft.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/modality"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/modal.mdx"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dialog.noi-dung-114d89",
+      "rule": "Dialog m\u1ed9t n\u00fat th\u00ec \u0111\u00f3 l\u00e0 n\u00fat x\u00e1c nh\u1eadn \u0111\u00e3 \u0111\u1ecdc, ghi '\u0110\u00e3 hi\u1ec3u'.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 15/25 \u00b7 F01,F06,F10,F12,F14,F17,F26"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dialog.ghep-480615",
+      "rule": "Dialog hai n\u00fat x\u1ebfp ngang.",
+      "type": "ghep",
+      "related": [
+        "button-group"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 12/15 fixed two-action dialogs \u00b7 F01,F05,F08,F14,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "dialog.ghep-dec27f",
+      "rule": "Icon c\u1ee7a dialog ch\u1ec9 l\u00e0 kh\u00f4ng c\u00f3 ho\u1eb7c icon tr\u1ea1ng th\u00e1i chu\u1ea9n (c\u1ea3nh b\u00e1o, l\u1ed7i, th\u00f4ng tin); kh\u00f4ng t\u1ef1 v\u1ebd.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 25/27 \u00b7 F01,F08,F10,F14,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "dialog.trang-thai-ae2662",
+      "rule": "Nh\u1eadp sai trong dialog th\u00ec dialog v\u1eabn m\u1edf, b\u00e1o l\u1ed7i ngay d\u01b0\u1edbi \u00f4 nh\u1eadp.",
+      "type": "trang-thai",
+      "related": [
+        "text-field"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "dialog.trang-thai-fb6c1c",
+      "rule": "Sinh tr\u1eafc h\u1ecdc sai l\u1ea7n \u0111\u1ea7u: 'Th\u1eed l\u1ea1i' v\u00e0 'H\u1ee7y'; sai l\u1ea7n hai: ch\u1ec9 c\u00f2n 'Nh\u1eadp m\u00e3 PIN' k\u00e8m icon l\u1ed7i.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 \u00b7 F01,F02,F04,F05,F12,F15,F16,F17,F25"
+        }
+      ]
+    },
+    {
+      "code": "dialog.noi-dung-6da269",
+      "rule": "Dialog 'tho\u00e1t b\u01b0\u1edbc n\u00e0y?': n\u00fat ch\u00ednh gi\u1eef ng\u01b0\u1eddi d\u00f9ng \u1edf l\u1ea1i, n\u00fat ph\u1ee5 \u0111\u1ec3 tho\u00e1t.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/3 \u00b7 F01,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06",
+    "DS-20261124-dialog-standard"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype retains iconType, intent/layout, showSecondary and its image frame/inset mapping. Preserve panel-first autofocus and focus restoration.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement.",
+    "focus": "Preserve modal/trigger focus and close callbacks, including existing read-only preview exceptions."
+  }
+}

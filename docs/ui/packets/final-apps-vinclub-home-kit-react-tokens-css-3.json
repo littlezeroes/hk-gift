@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-tokens-css-3",
+ "title": "DLS final: apps/vinclub/home-kit/react/tokens.css part 3",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-tokens-css-3. In `apps/vinclub/home-kit/react/tokens.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 226 [color]: `--vsp-v15-material-a8d2ff: #a8d2ff;`\n- 227 [color]: `--vsp-v15-material-d9b4ff: #d9b4ff;`\n- 526 [color]: `--vsp-v15-material-ffb3c6: #ffb3c6;`\n- 527 [color]: `--vsp-v15-material-ffe39a: #ffe39a;`\n- 528 [color]: `--vsp-v15-material-b9ffb0: #b9ffb0;`\n- 529 [color]: `--vsp-v15-material-9ad9ff: #9ad9ff;`\n- 530 [color]: `--vsp-v15-material-d2b3ff: #d2b3ff;`\n- 531 [color]: `--vsp-v15-material-fff1c2: #fff1c2;`\n- 532 [color]: `--vsp-v15-material-9af5ff: #9af5ff;`\n- 740 [color]: `--vsp-v15-material-de3d1909: rgba(255, 255, 255, .34);`\n- 741 [color]: `--vsp-v15-material-rgba-0-0-0-point-44: rgba(0, 0, 0, .44);`\n- 745 [color]: `--vsp-v15-material-rgba-0-0-0-point-55: rgba(0, 0, 0, .55);`\n- 764 [color]: `--vsp-v15-material-rgba-0-0-0-point-26: rgba(0, 0, 0, .26);`\n- 775 [color]: `--vsp-v15-material-cb22b0b0: rgba(255, 255, 255, .75);`\n- 776 [color]: `--vsp-v15-material-rgba-0-0-0-point-25: rgba(0, 0, 0, .25);`\n- 779 [color]: `--vsp-v15-material-rgba-0-0-0-point-6: rgba(0, 0, 0, .6);`\n- 782 [color]: `--vsp-v15-material-2a950541: rgba(255, 255, 255, .05);`\n- 783 [color]: `--vsp-v15-material-rgba-0-0-0-point-5: rgba(0, 0, 0, .5);`\n- 784 [color]: `--vsp-v15-material-rgba-31-26-24-point-1: rgba(31, 26, 24, .1);`\n- 785 [color]: `--vsp-v15-material-rgba-31-26-24-point-14: rgba(31, 26, 24, .14);`\n- 786 [color]: `--vsp-v15-material-rgba-0-0-0-point-14: rgba(0, 0, 0, .14);`\n- 792 [color]: `--vsp-v15-material-rgba-31-26-24-point-06: rgba(31, 26, 24, .06);`\n- 793 [color]: `--vsp-v15-material-rgba-31-26-24-point-07: rgba(31, 26, 24, .07);`\n- 794 [color]: `--vsp-v15-material-rgba-31-26-24-point-08: rgba(31, 26, 24, .08);`\n- 795 [color]: `--vsp-v15-material-rgba-31-26-24-point-05: rgba(31, 26, 24, .05);`\n- 796 [color]: `--vsp-v15-material-ee922eda: rgba(255, 255, 255, .03);`\n- 797 [color]: `--vsp-v15-material-rgba-31-26-24-point-16: rgba(31, 26, 24, .16);`\n- 798 [color]: `--vsp-v15-material-030303: #030303;`\n- 799 [color]: `--vsp-v15-material-d0dd5c4a: rgba(255, 255, 255, .07);`\n- 801 [color]: `--vsp-v15-material-7a6bd6d6: rgba(255, 255, 255, .62);`\n- 802 [color]: `--vsp-v15-material-17181a: #17181a;`\n- 803 [color]: `--vsp-v15-material-rgba-0-0-0-point-22: rgba(0, 0, 0, .22);`\n- 804 [color]: `--vsp-v15-material-2b2d30: #2b2d30;`\n- 805 [color]: `--vsp-v15-material-0c0c0d: #0c0c0d;`\n- 806 [color]: `--vsp-v15-material-5c5e62: #5c5e62;`\n- 807 [color]: `--vsp-v15-material-rgba-0-0-0-point-34: rgba(0, 0, 0, .34);`\n- 808 [color]: `--vsp-v15-material-131416: #131416;`\n- 809 [color]: `--vsp-v15-material-9da0a5: #9da0a5;`\n- 810 [color]: `--vsp-v15-material-101113: #101113;`\n- 811 [color]: `--vsp-v15-material-8a8d91: #8a8d91;`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-tokens-css-3.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/tokens.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ]
+}

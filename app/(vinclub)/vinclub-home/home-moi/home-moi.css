@@ -1,0 +1,73 @@
+/* Home mới — bố cục riêng của màn; mọi màu, khoảng cách, bo góc lấy token DLS. Không ghi đè component DS. */
+.hm-screen {
+  min-height: 100dvh;
+  background: var(--vp-color-background-surface-primary);
+  /* chừa chỗ cho thanh tab kính nổi */
+  padding-bottom: calc(var(--vp-layout-glass-bar) + var(--vp-space-section-break-spacious));
+}
+
+/* Header: avatar + lời chào ở slot leading của Header DS */
+/* hàng header chừa lề back (header-back-inset); avatar không phải nút back nên dời về lề màn */
+.hm-greet { display: flex; align-items: center; gap: var(--vp-space-inline-md); margin-left: calc(var(--vp-space-screen-inset) - var(--vp-space-header-back-inset)); }
+.hm-greet-text { display: flex; flex-direction: column; }
+.hm-bell { position: relative; display: inline-flex; }
+.hm-bell-dot { position: absolute; z-index: 1; top: var(--vp-space-stack-sm); right: var(--vp-space-stack-sm); pointer-events: none; }
+
+/* Dải tin (Hạng Platinum…) = large title của Header */
+.hm-brief-row { display: inline-flex; align-items: center; gap: var(--vp-space-inline-md); animation: hm-in var(--vp-duration-320) var(--vp-easing-ease-out) both; }
+@keyframes hm-in { from { opacity: 0; transform: translateY(var(--vp-space-stack-sm)); } }
+.hm-deck { position: relative; display: inline-block; width: var(--vp-size-28); height: var(--vp-size-44); margin-inline: var(--vp-space-inline-md); flex-shrink: 0; }
+.hm-deck-card {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  border-radius: var(--vp-radius-4); box-shadow: var(--vp-elevation-subtle);
+  transform: rotate(calc((var(--hm-i) - 2) * 8deg)) translateX(calc((var(--hm-i) - 2) * var(--vp-size-3)));
+  transform-origin: 50% 100%;
+}
+
+/* Thân màn */
+.hm-body { display: flex; flex-direction: column; }
+.hm-head { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); margin-bottom: var(--vp-space-stack-sm); }
+.hm-head-row { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.hm-stack { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); }
+
+/* Thẻ ảnh lớn (Vinhomes, VinFast) */
+.hm-hero {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; width: 100%;
+  border-radius: var(--vp-radius-card-hero); box-shadow: var(--vp-elevation-card);
+  background: var(--vp-color-background-surface-secondary);
+}
+.hm-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hm-wild { opacity: 0; transition: opacity var(--vp-duration-1100) var(--vp-easing-ease-in-out); }
+.hm-wild[data-on] { opacity: 1; }
+.hm-hero-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--vp-color-background-contextual-overlay-strong) 0%, transparent 55%);
+}
+.hm-hero-logo { position: absolute; top: var(--vp-space-section-gap); left: var(--vp-space-section-gap); width: var(--vp-size-60); height: auto; }
+.hm-hero-copy {
+  position: absolute; left: var(--vp-space-section-gap); right: calc(var(--vp-space-section-gap) + var(--vp-size-56) + var(--vp-space-stack-md));
+  bottom: var(--vp-space-section-gap); display: flex; flex-direction: column; gap: var(--vp-space-stack-xs);
+}
+.hm-line { display: block; }
+.hm-hero-go {
+  position: absolute; right: var(--vp-space-section-gap); bottom: var(--vp-space-section-gap);
+  width: var(--vp-size-56); height: var(--vp-size-56); border-radius: var(--vp-radius-full);
+  display: flex; align-items: center; justify-content: center; color: var(--vp-color-foreground-white);
+}
+
+/* Khám phá: lưới 2 cột */
+.hm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vp-space-stack-md); }
+.hm-tile { position: relative; min-height: var(--vp-size-160); justify-content: flex-end; }
+.hm-tile-text { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); }
+.hm-tile-art { width: var(--vp-size-80); height: var(--vp-size-80); object-fit: contain; align-self: flex-end; }
+
+/* Trợ lý AI = nút chính của thanh tab Home; lời chào neo vào nút đó */
+.hm-ai-glyph { display: flex; color: var(--vp-color-foreground-white); }
+.hm-ai-anchor {
+  position: fixed; z-index: 9; pointer-events: none;
+  right: calc(50% - var(--vp-size-surface-glass-maximum) / 2 + var(--vp-space-screen-inset) + var(--vp-layout-glass-bar) / 2);
+  bottom: calc(var(--vp-layout-glass-bar) + var(--vp-space-card-padding));
+  width: var(--vp-size-1); height: var(--vp-size-1);
+}
+
+@media (prefers-reduced-motion: reduce) { .hm-brief-row { animation: none; } .hm-wild { transition: none; } }

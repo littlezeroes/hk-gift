@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "keypad-ios",
+  "name": "KeypadIOS",
+  "tier": "composite",
+  "purpose": "Enter numeric digits through the shared iOS keypad.",
+  "props": {
+    "onPress": {
+      "type": "object",
+      "description": "Receives the digit selected on the keypad."
+    },
+    "onDel": {
+      "type": "object",
+      "description": "Deletes the preceding digit."
+    },
+    "deleteIcon": {
+      "type": "object",
+      "description": "Optional replacement for the delete glyph."
+    },
+    "doneLabel": {
+      "type": "string",
+      "description": "Accessible Done toolbar label for FormNumberPad."
+    },
+    "onDone": {
+      "type": "object",
+      "description": "Closes the form keypad when the toolbar action is pressed."
+    }
+  },
+  "states": [
+    "default",
+    "pressed",
+    "delete",
+    "blank",
+    "top",
+    "offset",
+    "blur",
+    "small-blur",
+    "form",
+    "form-top",
+    "form-bottom"
+  ],
+  "tokens": {
+    "root.gap": "space-inline-sm",
+    "root.fill": "color-background-surface-secondary",
+    "root.padding-block": "space-stack-sm",
+    "root.padding-block@top": "space-stack-md",
+    "key.height": "x-keypad-ios-key-height",
+    "key.radius": "radius-otp-cell",
+    "key.text": "type-input-text",
+    "key.text-color": "color-foreground-primary",
+    "key.fill": "color-background-surface-primary",
+    "key.shadow": "color-component-input-shadow-soft",
+    "key.shadow@offset": "x-keypad-ios-stroke",
+    "key.shadow@blur": "x-keypad-ios-shadow-blur",
+    "key.shadow@small-blur": "x-keypad-ios-shadow-small-blur",
+    "key.opacity@pressed": "x-keypad-ios-pressed-opacity",
+    "delete-glyph.icon-size": "size-icon-lg",
+    "digit.text": "type-input-key-digit",
+    "letters.height": "x-keypad-ios-letter-height",
+    "letters.text": "type-input-key-letter",
+    "letters.text-color": "color-foreground-secondary",
+    "toolbar.height": "size-control-md",
+    "toolbar.padding-inline": "space-card-padding",
+    "root.fill@form": "color-background-surface-tertiary",
+    "root.radius@form": "radius-input",
+    "root.padding-block@form-top": "space-section-gap",
+    "root.padding-block@form-bottom": "layout-clearance-form-keypad-home",
+    "root.padding-inline@form": "space-inline-md",
+    "key.height@form": "x-keypad-ios-form-key-height",
+    "key.radius@form": "radius-surface-key",
+    "digit.text@form": "type-input-form-digit",
+    "home.height": "size-surface-home-area"
+  },
+  "spacing": [
+    {
+      "relation": "key ↔ key",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "keyboard top ↔ keys",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "keys ↔ keyboard bottom",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "keypad-ios.phan-biet-d86d77",
+      "rule": "Dùng cho OTP, PIN, số tài khoản và luôn gắn ở đáy màn hoặc sheet; nhập số tiền dùng bàn phím riêng có phím '000'.",
+      "type": "phan-biet",
+      "related": [
+        "payment-amount",
+        "pin-input"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 9/9 · F01,F03,F07,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "keypad-ios.ghep-bc7b27",
+      "rule": "Khi bàn phím số hiện, dải dưới cùng màn hình cùng màu nền với bàn phím, không để dải trắng.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 wrapper (9 usages) · F01,F03,F07,F25,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "key",
+      "required": true
+    },
+    {
+      "slot": "delete-glyph",
+      "required": false
+    },
+    {
+      "slot": "key-content",
+      "required": false
+    },
+    {
+      "slot": "digit",
+      "required": false
+    },
+    {
+      "slot": "letters",
+      "required": false
+    },
+    {
+      "slot": "spacer",
+      "required": false
+    },
+    {
+      "slot": "form",
+      "required": false
+    },
+    {
+      "slot": "toolbar",
+      "required": false
+    },
+    {
+      "slot": "home",
+      "required": false
+    }
+  ]
+}

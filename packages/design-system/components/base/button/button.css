@@ -1,0 +1,271 @@
+@import '../../../../tokens/generated/number.css';
+
+/* Reads semantic tokens; styles ../base/button/button.tsx per its spec.json (ARCHITECTURE §4). */
+.vsp-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  border-radius: var(--vp-radius-button-primary);
+  padding: var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-lg-inline);
+  gap: var(--vp-space-inline-sm);
+  max-width: 100%;
+  color: var(--vp-color-button-primary-foreground);
+  font-family: var(--vp-type-button-s-family);
+  font-size: var(--vp-type-button-s-size);
+  font-weight: var(--vp-type-button-s-weight);
+  line-height: var(--vp-type-button-s-line-height);
+  letter-spacing: var(--vp-type-button-s-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vsp-button-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vp-color-button-primary-background);
+  fill: var(--vp-color-button-primary-background);
+  border: var(--vp-size-button-border-primary) solid var(--vp-color-button-primary-border-color);
+  stroke: var(--vp-color-button-primary-border-color);
+  stroke-width: var(--vp-size-button-border-primary);
+  transition: inset var(--vp-motion-button-press-duration) var(--vp-motion-button-press-easing);
+  pointer-events: none;
+}
+
+.vsp-spinner {
+  position: relative;
+  width: var(--vp-size-icon-lg);
+  height: var(--vp-size-icon-lg);
+  animation: vp-spin var(--vp-motion-button-spin-duration) var(--vp-motion-button-spin-easing) infinite;
+}
+
+.vsp-button-icon,
+.vsp-button-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vsp-button-label {
+  min-width: 0;
+  gap: var(--vp-space-inline-xs);
+}
+
+.vsp-button-icon {
+  width: var(--vp-size-button-icon-lg);
+  height: var(--vp-size-button-icon-lg);
+}
+
+.vsp-button-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vsp-button[data-size='40'] {
+  padding: var(--vp-space-button-padding-md-block) var(--vp-space-button-padding-md-inline);
+}
+
+.vsp-button[data-size='32'] {
+  padding: var(--vp-space-button-padding-sm-block) var(--vp-space-button-padding-sm-inline);
+  gap: var(--vp-space-inline-xs);
+  font-family: var(--vp-type-button-xs-family);
+  font-size: var(--vp-type-button-xs-size);
+  font-weight: var(--vp-type-button-xs-weight);
+  line-height: var(--vp-type-button-xs-line-height);
+  letter-spacing: var(--vp-type-button-xs-letter-spacing);
+}
+
+.vsp-button[data-primary='false'] {
+  border-radius: var(--vp-radius-button-secondary);
+  color: var(--vp-color-button-secondary-foreground);
+}
+
+.vsp-button[data-intent='danger'] {
+  color: var(--vp-color-foreground-white);
+}
+
+.vsp-button[data-intent='danger'][data-primary='false'] {
+  color: var(--vp-color-foreground-danger);
+}
+
+.vsp-button:disabled {
+  color: var(--vp-color-disabled-foreground);
+  cursor: default;
+}
+
+.vsp-button[data-primary='true'] .vsp-button-bg {
+  box-shadow: var(--vp-elevation-button-drop), inset var(--vp-elevation-button-inner);
+  backdrop-filter: blur(var(--vp-size-button-backdrop-blur));
+}
+
+.vsp-button:not(:disabled):active .vsp-button-bg,
+.vsp-button[data-pressed='true'] .vsp-button-bg {
+  inset: var(--vp-space-button-press-block) var(--vp-space-button-press-inline);
+}
+
+.vsp-button[data-size='40'] .vsp-button-icon {
+  width: var(--vp-size-icon-md);
+  height: var(--vp-size-icon-md);
+}
+
+.vsp-button[data-size='32'] .vsp-button-icon {
+  width: var(--vp-size-icon-sm);
+  height: var(--vp-size-icon-sm);
+}
+
+.vsp-button:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-foreground-primary);
+  outline-offset: var(--vp-size-focus-offset);
+}
+
+.vsp-button[data-size='32'] .vsp-spinner {
+  width: var(--vp-size-icon-md);
+  height: var(--vp-size-icon-md);
+}
+
+@keyframes vp-spin {
+  to {
+    transform: rotate(calc(var(--vp-x-button-spin-turn) * 1deg));
+  }
+}
+
+.vsp-button[data-surface='light'] {
+  color: var(--vp-color-foreground-primary);
+}
+
+.vsp-button[data-clear-fill] > span:first-child > svg { display: none; }
+
+.vsp-button[data-primary='false'] .vsp-button-bg {
+  background: var(--vp-color-button-secondary-background);
+  fill: var(--vp-color-button-secondary-background);
+  border-color: var(--vp-color-button-secondary-outline);
+  stroke: var(--vp-color-button-secondary-outline);
+  stroke-width: var(--vp-size-button-border-secondary);
+  border-width: var(--vp-size-button-border-secondary);
+}
+
+.vsp-button[data-intent='danger'] .vsp-button-bg {
+  background: var(--vp-color-background-contextual-danger);
+  fill: var(--vp-color-background-contextual-danger);
+}
+
+.vsp-button[data-intent='danger'][data-primary='false'] .vsp-button-bg {
+  background: var(--vp-color-background-contextual-danger-subtle);
+  fill: var(--vp-color-background-contextual-danger-subtle);
+}
+
+.vsp-button:disabled .vsp-button-bg {
+  background: var(--vp-color-disabled-background);
+  fill: var(--vp-color-disabled-background);
+}
+
+.vsp-button:disabled[data-intent='outlined'] .vsp-button-bg {
+  background: var(--vp-color-button-outlined-disabled-background);
+  fill: var(--vp-color-button-outlined-disabled-background);
+}
+
+.vsp-button[data-surface='light'] .vsp-button-bg {
+  background: var(--vp-color-background-contextual-white);
+  fill: var(--vp-color-background-contextual-white);
+}
+
+.vsp-button[data-clear-fill] .vsp-button-bg { background: transparent; fill: transparent; }
+
+.vsp-button .vsp-button-bg[data-smooth][data-smooth] { background: transparent; border-width: 0; }
+
+.vp-button-smooth-fill { fill: inherit; stroke: none; }
+
+.vp-button-smooth-stroke { fill: none; stroke: inherit; }
+
+.vsp-button[data-size='32']:not(:disabled):active .vsp-button-bg,
+.vsp-button[data-size='32'][data-pressed='true'] .vsp-button-bg {
+  inset: var(--vp-space-button-press-block) var(--vp-space-button-press-sm-inline);
+}
+
+.vp-button-spinner-track { fill: none; stroke: var(--vp-color-background-surface-primary); stroke-width: var(--vp-size-button-stroke); }
+
+.vp-button-spinner-arc { fill: none; stroke: var(--vp-color-foreground-primary); stroke-width: var(--vp-size-button-stroke); }
+
+/* Wallet-only motion adapted from the 60fps coachmark references. */
+
+
+[data-wallet-ui] .vp-button-motion:is([data-motion="glow"], [data-motion="pulse"], [data-motion="auto"][data-variant="primary"]):not(:disabled):not([data-intent="danger"]) {
+  isolation: isolate;
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+[data-wallet-ui] .vp-button-motion:is([data-motion="glow"], [data-motion="pulse"], [data-motion="auto"][data-variant="primary"]):not(:disabled):not([data-intent="danger"])::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--vp-x-button-glow-inset));
+  border-radius: inherit;
+  padding: calc(1.5 * var(--vp-x-button-glow-inset));
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 34%, var(--vp-color-foreground-brand-secondary) 45%, color-mix(in srgb, var(--vp-color-foreground-brand-secondary) 35%, var(--vp-color-background-contextual-white)) 50%, var(--vp-color-foreground-brand-secondary) 55%, transparent 66%);
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  mask: linear-gradient(var(--vp-color-background-contextual-white) 0 0) content-box, linear-gradient(var(--vp-color-background-contextual-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: vp-button-perimeter-glow var(--vp-x-button-glow-duration) var(--vp-x-button-motion-easing) infinite;
+  filter: drop-shadow(0 0 var(--vp-x-button-glow-blur) color-mix(in srgb, var(--vp-color-foreground-brand-secondary) 65%, transparent));
+}
+
+/* "auto" glow is for the screen's main CTA only. Inside a dialog / sheet / card the glow reads as an extra border
+   around the button (recurring-errors: primary glow in overlays) — explicit motion="glow" | "pulse" still opts in. */
+[data-wallet-ui] :is([role="dialog"], [data-no-cta-glow]) .vp-button-motion[data-motion="auto"][data-variant="primary"]:not(:disabled):not([data-intent="danger"])::after {
+  content: none;
+}
+
+[data-wallet-ui] .vp-button-motion[data-motion="pulse"]:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--vp-x-button-pulse-inset));
+  border-radius: inherit;
+  border: var(--vp-x-button-glow-inset) solid var(--vp-color-foreground-brand-secondary);
+  pointer-events: none;
+  animation: vp-button-border-pulse var(--vp-x-button-pulse-duration) var(--vp-x-button-motion-easing) infinite alternate;
+}
+
+[data-wallet-ui] .vp-button-motion:active::after,
+[data-wallet-ui] .vp-button-motion:active::before {
+  animation-play-state: paused;
+}
+
+@keyframes vp-button-perimeter-glow {
+  0%, 12% { background-position: 100% 0; opacity: var(--vp-x-button-opacity-hidden); }
+  18% { opacity: var(--vp-x-button-opacity-visible); }
+  46% { background-position: 0% 0; opacity: var(--vp-x-button-opacity-visible); }
+  58%, 100% { background-position: 0% 0; opacity: var(--vp-x-button-opacity-hidden); }
+}
+
+@keyframes vp-button-border-pulse {
+  from { transform: scale(var(--vp-x-button-pulse-scale-start)); opacity: var(--vp-x-button-pulse-opacity-start); filter: blur(0); }
+  to { transform: scale(var(--vp-x-button-pulse-scale-end)); opacity: var(--vp-x-button-pulse-opacity-end); filter: blur(var(--vp-x-button-glow-inset)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wallet-ui] .vp-button-motion::after {
+    animation: none !important;
+    background-position: 50% 0;
+    opacity: var(--vp-x-button-reduced-glow-opacity);
+    filter: none;
+  }
+  [data-wallet-ui] .vp-button-motion::before {
+    animation: none !important;
+    opacity: var(--vp-x-button-reduced-pulse-opacity);
+    transform: none;
+  }
+}
+
+/* White action for dark surfaces; disabled buttons keep the shared disabled treatment. */
+.vsp-button[data-tone='white']:not(:disabled) { color: var(--vp-color-foreground-black); }
+.vsp-button[data-tone='white']:not(:disabled) .vsp-button-bg { background: var(--vp-color-background-contextual-white); fill: var(--vp-color-background-contextual-white); border-color: transparent; stroke: transparent; box-shadow: none; }

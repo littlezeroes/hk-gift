@@ -1,0 +1,113 @@
+/* Native-reference branch. Light/dark retain the shared VSP adaptation.
+   Values here are screenshot observations, not claims of recovered source tokens. */
+.ph-receive-native-icon { display:none; }
+:root [data-ui-mode="native"] .ph-screen {
+  --ph-bg:var(--vp-palette-overlay-black);--ph-surface:var(--vp-color-component-reference-phantom-address-surface);--ph-raised:var(--vp-color-component-reference-phantom-secondary-highlight);
+  --ph-fg:var(--vp-palette-reference-phantom-fg);--ph-muted:var(--vp-palette-reference-phantom-native-muted);--ph-positive:var(--vp-palette-reference-phantom-positive);--ph-negative:var(--vp-palette-reference-phantom-negative);
+  --ph-accent:var(--vp-palette-reference-phantom-accent);--ph-on-accent:var(--vp-color-component-reference-phantom-welcome-secondary);
+  --ph-receive-logo-bg:var(--vp-color-background-contextual-white);--ph-receive-logo-ink:var(--vp-palette-reference-phantom-receive-logo-ink);
+}
+:root [data-ui-mode="native"] .ph-screen .ph-action {
+  height:48px;min-height:48px;border-radius:var(--vp-radius-action-pill);
+  font-size:16px;font-weight:600;line-height:20px;color:var(--ph-on-accent)!important;
+  --btn-shadow:none;--btn-border-width:0px;
+}
+:root [data-ui-mode="native"] .ph-screen .ph-action>span:first-child {
+  background:linear-gradient(var(--vp-color-component-reference-phantom-action-highlight),var(--vp-color-component-reference-phantom-action-shade))!important;border:0!important;border-radius:var(--vp-radius-action-feature)!important;
+}
+:root [data-ui-mode="native"] .ph-screen .ph-action-secondary { color:var(--ph-fg)!important; }
+:root [data-ui-mode="native"] .ph-screen .ph-action-secondary>span:first-child {background:linear-gradient(var(--vp-color-component-reference-phantom-secondary-highlight),var(--vp-color-component-reference-phantom-secondary-shade))!important;}
+/* Receive uses the source monochrome network badges, not colored asset coins. */
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses .ph-nav {margin-bottom:var(--vp-space-detail-gap);}
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses .ph-address {height:68px;min-height:68px;padding:var(--vp-space-stack-md) var(--vp-space-card-padding-spacious);gap:var(--vp-space-inline-lg);border-radius:var(--vp-radius-card-panel);margin-bottom:var(--vp-space-stack-sm);background:var(--vp-color-component-reference-phantom-address-surface);}
+:root [data-ui-mode="native"] .ph-address>.ph-coin {display:none;}
+:root [data-ui-mode="native"] .ph-address>.ph-receive-native-icon {display:block;width:40px;height:40px;flex-shrink:0;}
+:root [data-ui-mode="native"] .ph-address>div {min-width:0;gap:var(--vp-space-detail-gap);}
+:root [data-ui-mode="native"] .ph-address b {display:flex;align-items:center;gap:var(--vp-space-inline-xs);white-space:nowrap;font-size:16px;font-weight:500;line-height:19px;}
+:root [data-ui-mode="native"] .ph-address-name {min-width:0;overflow:hidden;text-overflow:ellipsis;}
+:root [data-ui-mode="native"] .ph-address small {font-size:14px;line-height:18px;}
+:root [data-ui-mode="native"] .ph-address .ph-address-badge {flex-shrink:0;padding:0 var(--vp-space-inline-xs);font-size:12px;line-height:17px;border-radius:var(--vp-radius-badge-compact);background:var(--vp-color-component-reference-phantom-network-badge);}
+:root [data-ui-mode="native"] .ph-address .ph-address-qr,
+:root [data-ui-mode="native"] .ph-address>.ph-circle {width:40px;height:40px;border-radius:var(--vp-radius-list-group);background:var(--vp-color-component-reference-phantom-secondary-highlight)!important;flex-shrink:0;}
+:root [data-ui-mode="native"] .ph-address .ph-address-qr svg,
+:root [data-ui-mode="native"] .ph-address>.ph-circle svg {width:23px;height:23px;stroke-width:1.7;}
+/* Welcome observed footer anchors: terms600, Apple654, Google712, import784. */
+:root [data-ui-mode="native"] .ph-screen-welcome {--ph-bg:var(--vp-color-component-reference-phantom-welcome-canvas);background:linear-gradient(var(--vp-color-background-contextual-black) 0 100px,var(--vp-color-component-reference-phantom-welcome-canvas) 128px);}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-logo {display:grid;grid-template-columns:1fr 40px;gap:0;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-logo>svg {justify-self:center;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-art {overflow:visible;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-art>svg {width:350px;height:335px;display:block;margin:auto;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-trust {font-size:16px;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-hero-title {font-size:32px;font-weight:600;line-height:36px;letter-spacing:-.8px;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-fixed {top:600px;bottom:0;padding:0 var(--vp-space-card-padding-spacious);background:none;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-actions {height:252px;display:block;position:relative;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-terms {position:absolute;top:0;left:0;right:0;height:36px;font-size:14px;line-height:18px;padding:0 var(--vp-space-card-padding-spacious);margin:0!important;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-actions>.ph-action {position:absolute;top:calc(var(--vp-space-section-break-spacious) + var(--vp-space-detail-stack));left:0;right:0;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-actions>.ph-action-secondary {top:calc(var(--vp-space-section-display-gap) + var(--vp-space-section-break-spacious));color:var(--vp-color-component-reference-phantom-welcome-secondary)!important;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-action>span:first-child {background:linear-gradient(var(--vp-color-component-reference-phantom-welcome-action-highlight),var(--vp-color-component-reference-phantom-welcome-action-shade))!important;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-text-button {position:absolute;top:184px;left:0;right:0;width:100%;height:24px;padding:0;margin:0;font-size:16px!important;line-height:24px;font-weight:500;}
+/* Perps artwork retains editable vector geometry; palette and placement observed. */
+:root [data-ui-mode="native"] .ph-screen-perpsintro {--ph-art-orange:var(--vp-palette-reference-phantom-art-orange-2);--ph-art-perps-green:var(--vp-palette-reference-phantom-art-perps-green-2);--ph-art-purple:var(--vp-palette-reference-phantom-art-purple-2);--ph-art-yellow:var(--vp-palette-reference-phantom-art-yellow-2);}
+:root [data-ui-mode="native"] .ph-screen-perpsintro .ph-perps-art>svg {transform:translateY(16px) scale(1.06);}
+:root [data-ui-mode="native"] .ph-screen-perpsintro .ph-hero-title {font-size:34px;line-height:40px;letter-spacing:-.8px;font-weight:600;}
+:root [data-ui-mode="native"] .ph-screen-perpsintro p.ph-sub {font-size:16px;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-perpsintro .ph-feature {margin-top:var(--vp-space-stack-xl);}
+:root [data-ui-mode="native"] .ph-screen-perpsintro .ph-feature p {font-size:16px;line-height:20px;}
+/* Explore source shortcuts have colored icon tiles, regular-weight news copy. */
+:root [data-ui-mode="native"] .ph-explore-shortcuts>button {font-size:16px;font-weight:600;gap:var(--vp-space-inline-lg);}
+:root [data-ui-mode="native"] .ph-explore-shortcuts>button>span {width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:var(--vp-radius-control-option);color:var(--vp-color-component-reference-phantom-shortcut-ink);background:var(--vp-color-component-reference-phantom-shortcut-green);}
+:root [data-ui-mode="native"] .ph-explore-shortcuts>button:nth-child(2)>span {background:var(--vp-color-component-reference-phantom-shortcut-pink);}
+:root [data-ui-mode="native"] .ph-explore-shortcuts>button:nth-child(3)>span {background:var(--vp-color-component-reference-phantom-shortcut-yellow);}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-explore-shortcuts+.ph-heading {padding-top:var(--vp-space-surface-inline-inset);}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-trending-card+.ph-heading {padding-top:var(--vp-space-section-heading-inset);}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-trending-card {background:var(--vp-color-component-reference-phantom-address-surface);border-radius:var(--vp-radius-card-panel);}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-news h3 {font-size:16px;font-weight:400;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-news small {font-size:14px;font-weight:500;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-explore .ph-news>b {font-size:15px;font-weight:600;line-height:20px;}
+/* Candidate families compared against unscaled source pixels. Visual fits only;
+   original app font assets have not been recovered. */
+:root [data-ui-mode="native"] .ph-screen-welcome {font-family:"Helvetica Neue",Arial,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses {font-family:Arial,Helvetica,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-perpsintro {font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-action,
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses .ph-action,
+:root [data-ui-mode="native"] .ph-screen-perpsintro .ph-action {font-family:inherit!important;}
+/* Keep the illustration inside the observed y127–421 envelope, avoiding trust-copy overlap. */
+:root [data-ui-mode="native"] .ph-screen-welcome .ph-welcome-art>svg {transform:scaleY(.9402985075);transform-origin:top center;}
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses .ph-address b {font-size:18px;}
+:root [data-ui-mode="native"] .ph-screen-receiveaddresses .ph-nav>b {font-size:20px;line-height:24px;}
+/* Original compact activity rows and active chip, independent of VSP adaptation. */
+:root [data-ui-mode="native"] .ph-screen-history {font-family:Arial,Helvetica,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-title {font-size:32px;line-height:38px;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-history-filters {margin-bottom:0;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-history-filters>button {font-size:16px!important;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-history-filters>button[aria-pressed="true"] {background:var(--ph-accent)!important;color:var(--ph-on-accent)!important;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-row {height:66px;min-height:66px;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-row-copy {gap:0;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-row-copy>b {font-size:17px;line-height:22px;font-weight:500;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-row-copy>small {font-size:16px;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-history .ph-row-value {font-size:17px;line-height:22px;}
+/* Restore the source keyboard's six-pixel horizontal rhythm: ten keys fit393px. */
+:root [data-ui-mode="native"] .ph-screen-searchscreen {font-family:Arial,Helvetica,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-heading {padding-top:var(--vp-space-section-break-spacious);padding-bottom:var(--vp-space-detail-stack);font-weight:500;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-row {min-height:64px;height:64px;padding-block:var(--vp-space-surface-block-inset)!important;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-row-copy>b {font-size:17px;line-height:20px;font-weight:400;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-row-copy>small {font-size:14px;line-height:18px;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-row-value {font-size:16px;line-height:20px;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-row-value>small {font-size:16px;line-height:18px;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-keyboard {gap:var(--vp-space-item-gap-compact);padding:var(--vp-space-surface-block-inset) var(--vp-space-inline-xs) var(--vp-space-card-padding-spacious);}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-keyboard>div {gap:var(--vp-space-inline-sm);}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-keyboard button {font-family:Arial,Helvetica,sans-serif;}
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-keyboard .ph-key-modifier,
+:root [data-ui-mode="native"] .ph-screen-searchscreen .ph-keyboard .ph-key-digits {background:var(--vp-color-component-reference-phantom-keyboard-modifier);}
+/* Low-luminance source canvas observations include a rounded sheet header fade.
+   The editable background layer preserves opaque source corner pixels. */
+:root [data-ui-mode="native"] .ph-screen {--ph-native-fade:linear-gradient(var(--vp-palette-reference-phantom-receive-logo-ink) 0 100px,var(--vp-palette-overlay-black) 140px);background:var(--ph-bg);}
+:root [data-ui-mode="native"] .ph-screen:not(.ph-screen-perpsintro):not(.ph-screen-leveragesheet):not(.ph-screen-ordertypesheet)::before {background:var(--ph-native-fade);}
+:root [data-ui-mode="native"] .ph-screen-history {--ph-native-fade:linear-gradient(var(--vp-palette-reference-phantom-receive-logo-ink) 0 140px,var(--vp-palette-overlay-black) 180px);}
+:root [data-ui-mode="native"] .ph-screen-portfolio {--ph-bg:var(--vp-color-component-reference-phantom-welcome-canvas);--ph-native-fade:linear-gradient(var(--vp-palette-reference-phantom-native-fade-stop-1) 0 90px,var(--vp-color-component-reference-phantom-welcome-canvas) 120px);}
+:root [data-ui-mode="native"] .ph-screen-searchscreen {--ph-bg:var(--vp-palette-reference-phantom-bg);--ph-native-fade:linear-gradient(var(--vp-palette-reference-phantom-native-fade-stop-1) 0 60px,var(--vp-palette-reference-phantom-bg) 90px);}
+:root [data-ui-mode="native"] .ph-screen-welcome {--ph-native-fade:linear-gradient(var(--vp-palette-grey-1000) 0 100px,var(--vp-color-component-reference-phantom-welcome-canvas) 128px);}
+:root [data-ui-mode="native"] .ph-screen:not(.ph-screen-perpsintro):not(.ph-screen-leveragesheet):not(.ph-screen-ordertypesheet)::before {background:var(--ph-native-fade);}
+/* Keep the adapted mode keyboard's min-content sizing inside its own viewport. */
+:root .ph-screen-searchscreen .ph-keyboard>div {min-width:0;}

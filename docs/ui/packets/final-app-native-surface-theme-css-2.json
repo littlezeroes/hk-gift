@@ -1,0 +1,23 @@
+{
+ "id": "final-app-native-surface-theme-css-2",
+ "title": "DLS final: app/native-surface-theme.css part 2",
+ "prompt": "DLS packet final-app-native-surface-theme-css-2. In `app/native-surface-theme.css` replace EVERY literal on these lines (7 uses) with DLS tokens:\n- 99 [color]: `--vp-color-foreground-primary: var(--foreground);`\n- 100 [color]: `--vp-color-foreground-secondary: var(--foreground-secondary);`\n- 101 [color]: `--vp-color-component-surface-on-action: var(--brand-foreground);`\n- 102 [color]: `--vp-color-component-surface-action-pressed: var(--brand-pressed);`\n- 103 [color]: `--vp-color-background-inverse-strong: var(--brand);`\n- 104 [color]: `--vp-color-component-surface-ring: var(--ring);`\n- 108 [color]: `.vp-native-skeleton { --vp-color-background-surface-secondary: var(--secondary); }`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-native-surface-theme-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/native-surface-theme.css"
+ ],
+ "uses": 7,
+ "minDrop": 6,
+ "allowedPaths": [
+  "app/native-surface-theme.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/native-surface-theme.css"
+ ]
+}

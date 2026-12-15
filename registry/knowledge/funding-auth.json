@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "funding-auth",
+  "title": "Nạp/Rút và Xác thực",
+  "mode": "read-only",
+  "brands": [
+    "vsp",
+    "gsm"
+  ],
+  "flows": [
+    {
+      "id": "draft-deposit-deposit-otp",
+      "role": "funding"
+    },
+    {
+      "id": "draft-deposit-withdraw",
+      "role": "funding"
+    },
+    {
+      "id": "draft-scanqr-xac-thuc",
+      "role": "shared-auth"
+    }
+  ],
+  "moduleUses": [
+    {
+      "flow": "draft-deposit-deposit-otp",
+      "module": "draft-scanqr-xac-thuc"
+    },
+    {
+      "flow": "draft-deposit-withdraw",
+      "module": "draft-scanqr-xac-thuc"
+    }
+  ],
+  "runtime": {
+    "catalog": "app/(core)/(vsp)/core-wallet/flows/_catalog.ts",
+    "dispatcher": "app/(core)/(vsp)/core-wallet/flows/_app.tsx",
+    "dispatcherSymbol": "Screen"
+  },
+  "briefs": [
+    "docs/payment/flows/deposit/brief.json"
+  ],
+  "patterns": {
+    "MoneyScreen": "money-screen"
+  },
+  "behaviorSymbols": [
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_auth-screens.tsx",
+      "symbol": "afterSmartOtp"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_auth-screens.tsx",
+      "symbol": "afterAuthentication"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_model.ts",
+      "symbol": "fundingAuthentication"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_money-screens.tsx",
+      "symbol": "continuePayment"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_money-screens.tsx",
+      "symbol": "scanFaceId"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_money-screens.tsx",
+      "symbol": "afterDeviceAuthentication"
+    },
+    {
+      "file": "app/(core)/(vsp)/core-wallet/flows/_money-screens.tsx",
+      "symbol": "toSmartOtp"
+    }
+  ],
+  "ruleBindings": [
+    {
+      "id": "shared-amount-screen",
+      "title": "Dùng chung MoneyScreen",
+      "decision": "D001",
+      "pattern": "money-screen",
+      "property": "composition",
+      "decisionHash": "2f6215d3d9df0a00d4139fb8176c304b0b194996dfaad0154900b00f1a301012"
+    },
+    {
+      "id": "funding-authentication",
+      "title": "Nạp/Rút dùng Smart OTP trước bước ngân hàng",
+      "decision": "D031",
+      "flows": [
+        "draft-deposit-deposit-otp",
+        "draft-deposit-withdraw"
+      ],
+      "property": "authentication.order",
+      "decisionHash": "592d2feffbb81b11b6786dad91bcc154faf90cd5fc1dc5b3b1d2df1f368532ab"
+    },
+    {
+      "id": "funding-free-fee",
+      "title": "Phí giao dịch Nạp/Rút miễn phí",
+      "decision": "D042",
+      "flows": [
+        "draft-deposit-deposit-otp",
+        "draft-deposit-withdraw"
+      ],
+      "property": "fee",
+      "decisionHash": "7b64b5c60f70f6f17eb8c74fe99a6a051a3f95a5e1a582939afa8d1c2938dc1f"
+    },
+    {
+      "id": "earn-card-light-gray",
+      "title": "Card số dư và Sinh lời quay về xám nhạt",
+      "decision": "D057",
+      "pattern": "money-screen",
+      "flows": [
+        "draft-deposit-deposit-otp"
+      ],
+      "property": "balance-card.background",
+      "decisionHash": "bd60f01a5968084f9b456af20d25947b5ad280751622045b3a4df2b1ef812e8b"
+    }
+  ],
+  "decisionRelations": [
+    {
+      "from": "D057",
+      "to": "D056",
+      "relation": "supersedes",
+      "scope": {
+        "flows": [
+          "draft-deposit-deposit-otp"
+        ],
+        "property": "balance-card.background"
+      },
+      "basis": "Explicit reversal in the owner quote recorded by D057; only the balance card background, not the dark green details sheet.",
+      "fromHash": "bd60f01a5968084f9b456af20d25947b5ad280751622045b3a4df2b1ef812e8b",
+      "toHash": "f0372f4a83bf5e63c651cdfcfbd24601c9e1cb6bdc3838adc65a131f9e21f372"
+    }
+  ],
+  "gates": [
+    {
+      "id": "registry-references",
+      "title": "Registry schema và tham chiếu",
+      "command": "node scripts/registry/check.mjs",
+      "root": "prototype",
+      "coverage": [
+        "state",
+        "fixture",
+        "flow"
+      ],
+      "evidence": "Structure and references only; does not prove business behavior."
+    },
+    {
+      "id": "dls-static",
+      "title": "DLS source lint",
+      "command": "node scripts/dls-lint.mjs <files>",
+      "root": "prototype",
+      "coverage": [
+        "component",
+        "token"
+      ],
+      "evidence": "Source lint; does not prove every runtime state renders."
+    },
+    {
+      "id": "payment-runtime",
+      "title": "Hydration và brand trên màn chạy thật",
+      "command": "node scripts/payment-gate.mjs --feature deposit,shared --brand vsp|gsm --rules runtime,brand",
+      "root": "engine",
+      "coverage": [
+        "state",
+        "component"
+      ],
+      "evidence": "Runtime check when explicitly executed; not run or passed merely because declared here."
+    },
+    {
+      "id": "knowledge-contract",
+      "title": "Kiểm mô hình tri thức và giữ nguyên chart",
+      "command": "npm run test:knowledge",
+      "root": "engine",
+      "coverage": [
+        "flow",
+        "state",
+        "rule",
+        "decision"
+      ],
+      "evidence": "Graph contracts, malformed-reference tests and the unchanged chart contract."
+    }
+  ]
+}

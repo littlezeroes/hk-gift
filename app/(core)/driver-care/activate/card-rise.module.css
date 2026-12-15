@@ -1,0 +1,21 @@
+/* Ví Tiện ích (OnboardingWallet) thu .6; 3 thẻ bay lên khỏi túi. Túi (lw-pocket) nằm trên thẻ nên thẻ chui ra từ túi. */
+.hero{position:relative;width:240px;height:214px;margin:0 auto} /* khung ôm đúng ví (37 chừa thẻ nảy + 177 ví); khoảng cách tới chữ do StatusLayout (32 = screenContainerGap) */
+.wallet{position:absolute;left:50%;top:-6px;width:349px;translate:-50% 0;pointer-events:none}
+.wallet>*{transform:scale(.6);transform-origin:50% 0;padding:0!important;min-height:0!important} /* chart: CSS Tiện ích đệm vh-page 22px → ví tụt, chữ sát ví */
+.wallet :global(.lw-cards){perspective:700px}
+.wallet :global(.lw-card){animation:none!important}
+/* Ví trên nền trắng: lưng + túi tô đen, bo góc (không clip cả khối để thẻ ở trên ví vẫn thấy khi rơi vào) */
+.wallet :global(.lw-back){background-color:var(--vsp-colors-backgroundContextualBlack)!important}
+.wallet :global(.lw-pocket-wrap){border-radius:0 0 var(--lw-r,var(--vp-radius-22-5)) var(--lw-r,var(--vp-radius-22-5));overflow:hidden}
+.wallet :global(.lw-pocket){background-color:var(--vsp-colors-backgroundContextualBlack)!important}
+/* user 2026-11-25 "bị mất radius ví": cắt bo từng lớp (lưng 4 góc, túi 2 góc dưới); không cắt cả khối để thẻ nảy lên vẫn thấy */
+.wallet :global(.lw-back){clip-path:inset(0 round var(--lw-r,var(--vp-radius-22-5)))!important;border-radius:var(--lw-r,var(--vp-radius-22-5))!important}
+.wallet :global(.lw-pocket-wrap){clip-path:inset(0 round 0 0 var(--lw-r,var(--vp-radius-22-5)) var(--lw-r,var(--vp-radius-22-5)))}
+
+/* user 2026-11-26 "bug méo": chart Design Engine (.flow-body) có thể dừng rAF giữa lúc thẻ ngả 3D → thẻ lệch. Trong chart: thẻ đứng yên đúng chỗ. */
+:global(.flow-body) .wallet:not([data-tour]) :global(.lw-card.lw-card.lw-card){translate:none!important;rotate:none!important;scale:none!important;opacity:1!important}
+/* user 04/12 "mỗi thẻ chứa bubble đúng benefit của nó": bubble gắn mép trên thẻ (portal vào .lw-card), bù scale ví (.6 × 1.3) để chữ đúng cỡ; màu pastel theo thẻ */
+.bubble{position:absolute;right:var(--vp-space-stack-lg);top:0;translate:0 -60%;transform-origin:100% 100%;z-index:2;padding:var(--vp-space-stack-sm) var(--vp-space-stack-lg);border-radius:var(--vp-radius-indicator-round);color:var(--vp-color-foreground-primary);white-space:nowrap;pointer-events:none;zoom:1.28}
+.bubble[data-kind=vpoint]{background:var(--vp-palette-gold-75)}
+.bubble[data-kind=earn]{background:var(--vp-palette-green-75)}
+.wallet :global(.lw-card[data-kind=vpoint]),.wallet :global(.lw-card[data-kind=earn]){overflow:visible!important}

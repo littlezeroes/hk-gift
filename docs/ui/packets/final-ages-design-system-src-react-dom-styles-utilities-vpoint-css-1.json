@@ -1,0 +1,23 @@
+{
+ "id": "final-ages-design-system-src-react-dom-styles-utilities-vpoint-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/vpoint.css part 1",
+ "prompt": "DLS packet final-ages-design-system-src-react-dom-styles-utilities-vpoint-css-1. In `packages/design-system/src/react-dom/styles/utilities/vpoint.css` replace EVERY literal on these lines (17 uses) with DLS tokens:\n- 1 [color]: `/* Tiện ích · VPoint in front. Reuses the wallet's own tokens (--ink, --sub, card #fff / #1b1b1b, promo shadow);`\n- 53 [color]: `.vh-page.vh-page .vh-wallet-sheet button.vh-sheet-card:focus-visible { outline: var(--vsp-v15-dimension-3px) solid var(--ink); outline-offset: var(--vsp-v15-dim`\n- 57 [color]: `.vh-vp-section h2 { margin: 0; font-family:var(--vp-type-title-m-family);font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);fo`\n- 60 [color]: `.vh-page .vh-phone .vh-vp-policy { display: flex; align-items: center; gap: var(--vp-space-inline-lg); width: 100%; min-height: var(--vsp-v15-dimension-56px); p`\n- 80 [color]: `/* \"Lịch sử\" follows the hero: amber ink on yellow instead of the blue (#0d3f9c) it has on the blue hero. */`\n- 83 [color]: `color: var(--color-yellow-900, var(--vsp-v15-material-713f12)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb, var(--color-yellow-900, `\n- 91 [color]: `background: var(--bg); color: var(--ink); animation: vh-history-in var(--vsp-v15-motion-time-420ms) var(--vp-ease) both; }`\n- 98 [color]: `.vh-page .vh-phone .vh-history-back { --vp-color-foreground-primary: var(--ink); }`\n- 100 [color]: `.vh-history-tabs { flex: none; display: flex; gap: var(--vp-space-section-gap); padding: var(--vp-space-stack-xs) var(--vp-space-screen-inset) 0; border-bottom:`\n- 102 [color]: `.vh-page .vh-phone .vh-history-tabs button[aria-selected=\"true\"] { color: var(--ink); }`\n- 103 [color]: `.vh-page .vh-phone .vh-history-tabs button[aria-selected=\"true\"]::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: var(--vsp-v15-dimension-ne`\n- 110 [color]: `.vh-history-group li + li { border-top: var(--vsp-v15-dimension-1px) solid color-mix(in srgb, var(--ink) 8%, transparent); }`\n- 111 [color]: `.vh-history-icon { flex: none; display: grid; place-items: center; width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); border-radius: v`\n- 112 [color]: `.vh-history-icon[data-kind=\"vpoint\"] { background: color-mix(in srgb, var(--color-yellow-400, var(--vsp-v15-material-facc15)) 22%, transparent); }`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-ages-design-system-src-react-dom-styles-utilities-vpoint-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint.css"
+ ],
+ "uses": 17,
+ "minDrop": 14,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/vpoint.css"
+ ]
+}

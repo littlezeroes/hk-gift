@@ -1,0 +1,133 @@
+/* Màn số tiền v2 — theo sát Phantom Send (Huy 07/12/2026). Chỉ token DLS. */
+.screen { min-height: 100%; display: flex; flex-direction: column; padding-block: var(--vp-space-stack-sm) 0; }
+.headerCenter { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.headerName { font: var(--vp-type-header-title-m-weight) var(--vp-type-header-title-m-size) / var(--vp-type-header-title-m-line-height) var(--vp-type-header-title-m-family); color: var(--vp-color-foreground-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.headerDetail { font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); color: var(--vp-color-foreground-secondary); white-space: nowrap; }
+/* Logo ví ngay trước "Ví VinPay" ở dòng phụ header (Huy 10/12). */
+.detailRow { display: inline-flex; align-items: center; gap: var(--vp-space-inline-xs); max-width: 100%; vertical-align: top; }
+.detailRow > :first-child { flex-shrink: 0; }
+.detailBadge { display: inline-flex; align-items: center; justify-content: center; width: var(--vp-size-18); height: var(--vp-size-18); border-radius: var(--vp-radius-media-round); background: var(--vp-color-background-surface-secondary); }
+.detailText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Số tiền to căn trái (Phantom $1), nằm phần trên; khoảng trống bên dưới đẩy các dòng xuống sát nút. */
+.amount { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-xs); padding-block: calc(var(--vp-space-stack-xl) * 2) var(--vp-space-stack-lg); margin-bottom: auto; }
+.amount[data-editable] { cursor: pointer; }
+.subline, .error { text-align: center; padding-inline: var(--vp-space-screen-inset); font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-secondary); }
+/* Huy 09/12 "lỗi help text có vẻ to quá … 12 phải không": chữ lỗi dưới số tiền = help text 12px (body-xs). */
+.error { color: var(--vp-color-foreground-danger); font: var(--vp-type-body-xs-weight) var(--vp-type-body-xs-size) / var(--vp-type-body-xs-line-height) var(--vp-type-body-xs-family); }
+/* Lỗi + "Nạp thêm" cùng dòng, căn giữa dưới số tiền. */
+.errorRow { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--vp-space-inline-sm); padding-inline: var(--vp-space-screen-inset); }
+.errorRow > .error { padding-inline: 0; }
+
+/* Bước nhập: một dòng nguồn tiền ngay trên nút (Phantom "Cash · $9.64 ⌄"). */
+.sourceRow { padding-inline: var(--vp-space-screen-inset); }
+.sourceRow :global([data-slot="item-list-label"]) { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-secondary); }
+
+/* Bước chọn: dòng "nhãn nhỏ / giá trị" (Phantom Recipient / Payment / They Get), dồn đáy, hiện dần khi bàn phím đóng. */
+.review { display: flex; flex-direction: column; padding-inline: var(--vp-space-screen-inset); }
+.review > * { animation: v2-row-in var(--vp-duration-320) var(--vp-easing-product-resize) both; }
+.review > *:nth-child(2) { animation-delay: calc(var(--vp-duration-320) / 8); }
+.review > *:nth-child(3) { animation-delay: calc(var(--vp-duration-320) / 4); }
+.review > *:nth-child(4) { animation-delay: calc(var(--vp-duration-320) * 3 / 8); }
+.review > *:nth-child(n+5) { animation-delay: calc(var(--vp-duration-320) / 2); }
+.review { gap: 0; }
+.row { padding-block: var(--vp-space-stack-sm); gap: var(--vp-space-inline-md); }
+.row :global([data-slot="item-list-label"]) { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-secondary); }
+.row :global([data-slot="item-list-metadata-group"]) { flex-shrink: 1; min-width: 0; max-width: 60%; }
+.row :global([data-slot="item-list-metadata"]) { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-primary); font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link :global([data-slot="item-list-label"]) { color: var(--vp-color-foreground-primary); text-decoration: underline; text-underline-offset: var(--vp-space-inline-xs); text-decoration-color: var(--vp-color-border-primary); }
+.totalRow { margin-top: var(--vp-space-stack-xs); padding-top: var(--vp-space-stack-md); border-top: var(--vp-size-surface-stroke) solid var(--vp-color-border-primary); }
+.totalRow :global([data-slot="item-list-label"]) { font: var(--vp-type-title-s-weight) var(--vp-type-title-s-size) / var(--vp-type-title-s-line-height) var(--vp-type-title-s-family); color: var(--vp-color-foreground-primary); }
+.totalRow :global([data-slot="item-list-metadata"]) { font: var(--vp-type-title-xl-weight) var(--vp-type-title-xl-size) / var(--vp-type-title-xl-line-height) var(--vp-type-title-xl-family); }
+@keyframes v2-row-in { from { opacity: 0; transform: translateY(var(--vp-space-stack-md)); } to { opacity: 1; transform: none; } }
+
+/* Bàn phím trượt xuống đóng khi bấm nút (giữ trong DOM để có chuyển động). */
+.footer { flex: none; display: flex; flex-direction: column; }
+.keypad { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--vp-duration-320) var(--vp-easing-product-resize); }
+.keypad[data-open] { grid-template-rows: 1fr; }
+.keypadInner { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .review > *, .keypad { animation: none; transition: none; } }
+
+/* Phương án B: Từ A → Đến B (như Chi tiết giao dịch), A có nút Thay đổi. */
+.ab { margin: var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0; }
+.partyLogo { width: var(--vp-size-44); height: var(--vp-size-44); flex-shrink: 0; }
+.partyLogo > :global([data-slot="avatar"]) { width: 100%; height: 100%; }
+.partyMerchant { display: flex; align-items: center; justify-content: center; border-radius: var(--vp-radius-round); background: var(--vp-color-background-surface-primary); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+.merchantArt { width: var(--vp-size-32); height: var(--vp-size-32); }
+.screen[data-layout="ab"] .amount { padding-block: var(--vp-space-stack-xl) var(--vp-space-stack-lg); }
+.amount :global([data-slot="payment-amount-hero"]) { justify-content: center; }
+/* Số tiền căn giữa thật: ô đơn vị của DS rộng cố định (cho bố cục căn trái) làm cụm số lệch trái → ô "đ" ôm theo chữ. */
+.amount :global([data-slot="payment-amount-unit"]) { width: auto; }
+/* Ưu đãi / VPoint: ItemListItem DLS mặc định, chỉ bỏ lề ngang vì bảng đã có lề màn. */
+.offerRow { padding-inline: 0; }
+/* Khung dòng nội dung kiểu cũ (PaymentNoteAction) — còn dùng ở VPoint Chuyển/Nạp (registry/features/utilities/vpoint/_amount-v2.tsx). */
+.note { align-self: stretch; margin-top: var(--vp-space-stack-md); }
+.note[data-note-default] { --vp-color-foreground-primary: var(--vp-color-foreground-tertiary); }
+/* Huy 10/12 "bỏ box border, chỉ có icon nội dung và nút edit": dòng phẳng — icon chat · chữ · nút bút (NoteRow). Câu điền sẵn chữ nhạt (Huy 09/12). */
+.noteRow { align-self: stretch; display: flex; align-items: center; gap: var(--vp-space-inline-sm); margin-top: var(--vp-space-stack-md); padding-left: var(--vp-space-screen-inset); padding-right: calc(var(--vp-space-screen-inset) - var(--vp-space-inline-sm)); }
+.noteIcon { flex-shrink: 0; color: var(--vp-color-foreground-secondary); }
+.noteEdit { flex-shrink: 0; display: inline-flex; color: var(--vp-color-foreground-secondary); } /* nút bút tone inherit: cùng màu icon chat */
+.noteText { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--vp-type-title-xs-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); color: var(--vp-color-foreground-primary); }
+.noteRow[data-note-default] .noteText { color: var(--vp-color-foreground-tertiary); }
+
+/* Phương án B (Huy 07/12): nhãn trái · số phải một cột (cùng mép phải với số tiền to). */
+.line { display: flex; align-items: center; gap: var(--vp-space-inline-sm); min-height: var(--vp-size-44); }
+.lineLabel { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-secondary); }
+.totalLine { margin-top: var(--vp-space-stack-xs); padding-top: var(--vp-space-stack-md); border-top: var(--vp-size-surface-stroke) solid var(--vp-color-border-primary); align-items: baseline; }
+.totalLabel { font: var(--vp-type-title-s-weight) var(--vp-type-title-s-size) / var(--vp-type-title-s-line-height) var(--vp-type-title-s-family); color: var(--vp-color-foreground-primary); }
+.totalValue { margin-left: auto; font: var(--vp-font-weight-extrabold) var(--vp-type-title-xl-size) / var(--vp-type-title-xl-line-height) var(--vp-type-title-xl-family); color: var(--vp-color-foreground-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Huy 07/12 "số tiền input phải nằm center và có cursor": con trỏ nhấp nháy khi đang nhập (bàn phím mở). */
+/* Huy 07/12 "cursor phải nổi hơn để user biết là có thể click vào edit": con trỏ dày 3px, cao gần bằng dòng số, nhấp nháy. */
+.amount :global([data-slot="payment-amount-caret"]) { width: var(--vp-size-3); height: var(--vp-size-44); margin-top: 0; align-self: center; animation: v2-caret-blink var(--vp-duration-1000) steps(1, end) infinite; }
+@keyframes v2-caret-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .amount :global([data-slot="payment-amount-caret"]) { animation: none; } }
+/* Phương án C: header = icon + tên + mô tả bên nhận, căn giữa cụm. */
+.recipientHeader { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; text-align: center; }
+.recipientHeader > span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Huy 09/12 "chưa giảm spacing nói 3 lần rồi": đáy hàng nguồn tiền → đỉnh nút trước đây 32px = lề dưới khối nguồn tiền 12 (sourceSection)
+   + margin .methods 8 + lề trên FixedBottom 12. Giờ chỉ còn lề trên FixedBottom = stack-md (12px): bỏ margin khung và lề dưới khối
+   nguồn tiền (khung của màn, không phải component DS; bóng thẻ nằm trong hàng cuộn nên không bị cắt). */
+/* Huy 10/12: 20px → 16px. Đáy hàng thẻ nguồn tiền → đỉnh nút = stack-lg (16): margin khung = stack-lg − lề trên FixedBottom (stack-md). */
+.methods { margin-bottom: calc(var(--vp-space-stack-lg) - var(--vp-space-stack-md)); }
+.methods > * { padding-bottom: 0; }
+/* Bước xem lại: vạch Tổng số tiền cách đáy hàng nguồn tiền đúng stack-md (stack-sm ở đây + margin-top stack-xs của .totalLine). */
+.methods + .review { margin-top: var(--vp-space-stack-sm); }
+.lineTap { width: 100%; text-align: left; }
+.lineMinus { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-success); font-variant-numeric: tabular-nums; }
+.lineEnd { margin-left: auto; display: flex; align-items: center; gap: var(--vp-space-inline-sm); color: var(--vp-color-foreground-secondary); }
+.offerLine { padding-inline: 0; min-height: var(--vp-size-44); }
+.offerLine :global([data-slot="item-list-label"]) { font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); color: var(--vp-color-foreground-secondary); }
+.ab .dir { width: var(--vp-size-44); left: 0; }
+/* Huy 07/12 (chọn "Cả ← cùng một trục"): bỏ khung thẻ A → B và khung ô nội dung — logo, mũi tên ↓, icon chat đứng cùng cột 44px ở lề màn, thẳng mép với nút ←. */
+.ab.ab { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding-inline: 0; }
+.ab.ab > div { padding-inline: 0; }
+.free { color: var(--vp-color-foreground-success); }
+/* Huy 08/12 "tên ví nằm center phía trên header, logo nằm bên phải": tên + dòng phụ ở giữa hàng header (vị trí title), giới hạn bề ngang để không chạm nút back và logo. */
+.recipientHeader[data-recipient-title] { max-width: calc(100vw - 4 * var(--vp-size-touch-target)); }
+/* Người nhận là ví: không còn logo góc phải → dòng phụ (logo + Ví VinPay · số) được rộng tới sát nút back hai bên, không cắt số. */
+.recipientHeader[data-recipient-title][data-wallet] { max-width: calc(100vw - 2 * (var(--vp-size-touch-target) + var(--vp-space-card-padding))); }
+/* Huy 08/12 "nguồn tiền nên nằm sát button Xác nhận giao dịch": .amount giữ margin-bottom:auto → hàng nguồn tiền dồn đáy, ngay trên nút; khoảng trống nằm giữa nội dung và nguồn tiền. */
+/* Huy 08/12 "spacing bên trong thẻ Nhận thêm chưa ổn": thẻ Sinh lời thẳng mép màn như hàng nguồn tiền và nút (lề screen-inset), cách số tiền một nhịp stack-md. */
+.amount > :global(div):has(> [data-funding-summary]) { align-self: stretch; padding-inline: var(--vp-space-screen-inset); padding-top: var(--vp-space-stack-md); }
+/* Huy 09/12 "bật xong thì cái card phải xanh": thẻ Sinh lời đã Bật (nút đổi thành Tắt) nền xanh Sinh lời theo brand
+   (--vp-color-background-contextual-success-subtle: VinClub green-25, GSM gsm-green-25); chưa bật giữ nền xám. FundingSummary DS
+   chưa có tone cho trạng thái này → khung bọc của màn (data-earn-on) gán lại token nền ngữ cảnh, không ghi đè component, không sửa file gốc. */
+.screen [data-earn-on] { --vp-color-background-surface-secondary: var(--vp-color-background-contextual-success-subtle); }
+/* Tab Nạp | Rút (DLS Tab funding) trên header trắng: Tab đọc màu chữ header thanh toán (trắng, cho header đen của màn cũ) → khung bọc của màn gán lại token
+   về màu chữ chính để rãnh xám nhạt + chữ "Rút tiền" đọc được; không ghi đè component. */
+.fundingTab { display: flex; justify-content: center; --vp-color-component-header-payment-foreground: var(--vp-color-foreground-primary); }
+/* Huy 10/12: dòng số dư một dòng chữ căn giữa ngay trên số tiền (thay khối số dư nền xám): body-s màu phụ, số dư title-xs-weight màu chính.
+   Bật / Tắt Sinh lời → dòng Tài khoản chính trượt lên, dòng Sinh lời thế chỗ (và ngược lại); giảm chuyển động: đổi ngay. */
+.balanceLine { --balance-row: var(--vp-type-body-m-line-height); height: var(--balance-row); overflow: hidden; align-self: stretch; }
+.balanceLine[data-single]:not([data-earn-open]) { display: none; }
+.balanceTrack { display: flex; flex-direction: column; transition: transform var(--vp-duration-260) var(--vp-easing-ease-out); }
+.balanceLine[data-earn-open]:not([data-single]) .balanceTrack { transform: translateY(calc(var(--balance-row) * -1)); }
+.balanceText { margin: 0; height: var(--balance-row); flex-shrink: 0; text-align: center; white-space: nowrap; font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family); letter-spacing: var(--vp-type-body-m-letter-spacing); /* Huy 15/12 "to lên 1 chút": 14 → 16 */ color: var(--vp-color-foreground-secondary); }
+.balanceText strong { font-weight: var(--vp-type-title-xs-weight); color: var(--vp-color-foreground-primary); font-variant-numeric: tabular-nums; }
+/* Huy 15/12 "Sinh lời: 2.137.500đ màu GSM nhé": GSM — số dư Sinh lời màu teal GSM (đậm để đọc trên nền trắng) */
+:global(html[data-brand="gsm"]) .balanceText[data-earn] strong { color: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 70%, var(--vp-color-background-contextual-black)); }
+/* Huy 15/12 "nút rút sinh lời button theo màu sinh lời": GSM — nút chính của màn Nạp / Rút Sinh lời nền teal Sinh lời, chữ trắng */
+:global(html[data-brand="gsm"]) .footer[data-earn] :global([data-slot="button"][data-variant="primary"][aria-disabled="false"]) { background: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 70%, var(--vp-color-background-contextual-black)); color: var(--vp-color-background-contextual-white); }
+@media (prefers-reduced-motion: reduce) { .balanceTrack { transition: none; } }
+/* Huy 10/12 "thẻ vẫn xanh khi đã bật": thẻ Nạp vào Sinh lời (Card DS tone primary) đã bật → khung bọc của màn gán lại nền bề mặt về xanh Sinh lời theo brand. */
+.amount [data-earn-on] { --vp-color-background-surface-primary: var(--vp-color-background-contextual-success-subtle); }

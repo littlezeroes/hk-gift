@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "icon-button",
+  "name": "IconButton",
+  "tier": "base",
+  "purpose": "Trigger an action represented by one icon.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "glyph",
+      "required": false
+    },
+    {
+      "slot": "circle",
+      "required": false
+    },
+    {
+      "slot": "brand-glyph",
+      "required": false
+    }
+  ],
+  "props": {
+    "appearance": {
+      "type": "enum",
+      "enum": [
+        "plain",
+        "round",
+        "surface",
+        "history-back"
+      ],
+      "default": "plain",
+      "description": "SurfaceIconButton treatment for an existing host glyph."
+    },
+    "glyphSize": {
+      "type": "enum",
+      "enum": [
+        "small",
+        "compact",
+        "medium",
+        "regular",
+        "large"
+      ],
+      "description": "Rendered size of a surface button SVG, independent of the touch target."
+    },
+    "icon": {
+      "type": "object",
+      "description": "back, close, or an existing Hugeicons glyph."
+    },
+    "label": {
+      "type": "string",
+      "description": "Required accessible name."
+    },
+    "shape": {
+      "type": "enum",
+      "enum": [
+        "plain",
+        "circle"
+      ],
+      "default": "plain",
+      "description": "Selects the plain or circular surface."
+    },
+    "tone": {
+      "type": "enum",
+      "enum": [
+        "inherit",
+        "default",
+        "white",
+        "inverse"
+      ],
+      "default": "inherit",
+      "description": "Selects the inherited, default, white or inverse (filled dark circle) icon treatment."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "44",
+        "24"
+      ],
+      "default": "44",
+      "description": "Selects the regular or compact target."
+    },
+    "iconSize": {
+      "type": "number",
+      "description": "Legacy glyph dimension override; retain for compatibility, new callers use the default."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing artwork supplied to SurfaceIconButton."
+    }
+  },
+  "states": [
+    "default",
+    "plain",
+    "circle",
+    "white",
+    "disabled",
+    "focus-visible",
+    "compact",
+    "trailing",
+    "wallet-navigation",
+    "history-back",
+    "inverse"
+  ],
+  "tokens": {
+    "root.size@surface": "size-control-md",
+    "root.fill@surface": "color-background-surface-secondary",
+    "glyph.size@small": "size-icon-sm",
+    "glyph.size@compact-artwork": "x-icon-button-compact-artwork",
+    "glyph.size@medium": "size-icon-md",
+    "glyph.size@regular": "x-icon-button-regular-artwork",
+    "root.size": "size-touch-target",
+    "root.padding-block": "space-icon-button-block",
+    "root.padding-inline": "space-icon-button-leading",
+    "root.padding-inline@trailing": "space-icon-button-trailing",
+    "root.icon-color@default": "color-foreground-primary",
+    "root.icon-color@white": "color-foreground-white",
+    "root.padding-inline@circle": "space-icon-button-circle",
+    "root.radius@circle": "radius-control-round",
+    "root.fill@circle": "color-background-surface-primary",
+    "root.size@compact": "size-icon-lg",
+    "root.icon-color@disabled": "color-disabled-foreground",
+    "root.stroke-width@focus-visible": "size-focus-ring",
+    "root.stroke@focus-visible": "color-foreground-info",
+    "root.gap@focus-visible": "size-icon-button-focus-offset",
+    "glyph.size": "size-icon-lg",
+    "glyph.size@history-back": "x-icon-button-wallet-history-glyph",
+    "root.radius@history-back": "radius-action-panel",
+    "circle.fill@inverse": "color-background-contextual-inverse",
+    "circle.stroke@inverse": "color-background-contextual-inverse",
+    "root.icon-color@inverse": "color-foreground-white",
+    "circle.fill@inverse-disabled": "color-disabled-background",
+    "circle.stroke@inverse-disabled": "color-disabled-border"
+  },
+  "spacing": [
+    {
+      "relation": "icon button block ↔ control",
+      "level": 0,
+      "token": "space-icon-button-block"
+    },
+    {
+      "relation": "icon button circle ↔ control",
+      "level": 0,
+      "token": "space-icon-button-circle"
+    },
+    {
+      "relation": "icon button leading ↔ control",
+      "level": 0,
+      "token": "space-icon-button-leading"
+    },
+    {
+      "relation": "icon button trailing ↔ control",
+      "level": 0,
+      "token": "space-icon-button-trailing"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "icon-button.khi-dung-a7bdc7",
+      "rule": "Nút icon dùng icon quen thuộc, nghĩa rõ, nhìn là hiểu không cần chữ.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/icon-buttons/overview"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "icon-button.truy-cap-50b3ed",
+      "rule": "Nút icon có vùng chạm tối thiểu 44×44, kể cả khi nằm trong component khác.",
+      "type": "truy-cap",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/icon-buttons/accessibility"
+        }
+      ]
+    },
+    {
+      "code": "icon-button.noi-dung-59d6e8",
+      "rule": "Nút quay lại trên header dùng icon mũi tên quay lại, tên đọc là 'Quay lại'.",
+      "type": "noi-dung",
+      "related": [
+        "header"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 8/10"
+        }
+      ]
+    },
+    {
+      "code": "icon-button.ghep-43eb09",
+      "rule": "Icon thao tác trong một dòng (sao chép, ẩn/hiện, mở rộng, sửa) dùng nút icon cỡ 24.",
+      "type": "ghep",
+      "related": [
+        "item-list"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 8/9 · F13,F20,F21,F07"
+        }
+      ]
+    },
+    {
+      "code": "icon-button.khi-dung-745ac8",
+      "rule": "Dùng ít nút icon, chỉ cho việc phổ biến, dễ hiểu; không lạm dụng kiểu có nền.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/icon-buttons/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "icon-button.khi-dung-inverse",
+      "rule": "Cặp nút tăng/giảm (vd. Số lượng): nút + là hành động chính, dùng nút tròn nền đen (tone inverse); nút − giữ nút tròn viền.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "phải CTA cái + nút đen"
+      }
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Always supply label. Existing prototype strokeWidth/children/Button HTML props remain supported. Prototype circle artwork differs from the standalone DLS control and is preserved.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing intrinsic compact sizes are retained. Caller must provide an adequate touch area where the control has no expanded target."
+  }
+}

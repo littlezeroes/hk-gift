@@ -1,0 +1,23 @@
+{
+ "id": "final-packages-design-system-components-ui-rest-classes-ts-1",
+ "title": "DLS final: packages/design-system/components/ui/rest-classes.ts part 1",
+ "prompt": "DLS packet final-packages-design-system-components-ui-rest-classes-ts-1. In `packages/design-system/components/ui/rest-classes.ts` replace EVERY literal on these lines (19 uses) with DLS tokens:\n- 7 [spacing]: `\"vp-rest-inset-0\": \"inset-0\",`\n- 8 [spacing]: `\"vp-rest-inset-y-0\": \"inset-y-0\",`\n- 57 [spacing]: `\"vp-rest-scroll-py-1\": \"scroll-py-1\",`\n- 62 [radius]: `\"vp-rest-rounded-14\": \"rounded-14\",`\n- 64 [radius]: `\"vp-rest-rounded-lg\": \"rounded-lg\",`\n- 65 [radius]: `\"vp-rest-rounded-md\": \"rounded-md\",`\n- 66 [radius]: `\"vp-rest-rounded-sm\": \"rounded-sm\",`\n- 83 [spacing]: `\"vp-rest-p-0\": \"p-0\",`\n- 133 [spacing]: `\"vp-rest-important-group-data-collapsible-icon-p-0\": \"group-data-[collapsible=icon]:p-0!\",`\n- 148 [radius]: `\"vp-rest-group-data-variant-floating-rounded-lg\": \"group-data-[variant=floating]:rounded-lg\",`\n- 161 [spacing]: `\"vp-rest-after-inset-2\": \"after:-inset-2\",`\n- 162 [spacing]: `\"vp-rest-after-inset-y-0\": \"after:inset-y-0\",`\n- 193 [spacing]: `\"vp-rest-md-peer-data-variant-inset-ml-0\": \"md:peer-data-[variant=inset]:ml-0\",`\n- 194 [radius]: `\"vp-rest-md-peer-data-variant-inset-rounded-xl\": \"md:peer-data-[variant=inset]:rounded-xl\",`\n- 201 [color]: `\"[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50\",`\n- 205 [color]: `\"[&_.recharts-dot[stroke='#fff']]:stroke-transparent\",`\n- 208 [color]: `\"[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border\",`\n- 214 [color]: `\"[&_.recharts-reference-line_[stroke='#ccc']]:stroke-border\",`\n- 217 [color]: `\"[&_.recharts-sector[stroke='#fff']]:stroke-transparent\",`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-packages-design-system-components-ui-rest-classes-ts-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/components/ui/rest-classes.ts"
+ ],
+ "uses": 19,
+ "minDrop": 16,
+ "allowedPaths": [
+  "packages/design-system/components/ui/rest-classes.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/components/ui/rest-classes.ts"
+ ]
+}

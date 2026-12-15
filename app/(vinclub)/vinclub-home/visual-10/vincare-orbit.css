@@ -1,0 +1,12 @@
+.v15ob-orbit-stage{position:absolute;left:50%;top:57%;translate:-50% -50%;width:320px;height:240px;max-width:100%;z-index:4;animation:signup-copy-in 480ms ease-out both}
+@media(max-height:740px){.v15ob-orbit-stage{width:250px;height:200px}}
+@media(prefers-reduced-motion:reduce){.v15ob-orbit-stage{animation:none}}
+.vincare-orbit{position:relative;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.vincare-orbit:active{cursor:grabbing}
+.vincare-orbit:focus-visible{outline:2px solid var(--dls-borderFocusRing);outline-offset:8px;border-radius:16px}
+.vincare-orbit .vincare-orbit-card{position:absolute;left:50%;top:50%;width:72%;height:auto;aspect-ratio:1.586;max-width:240px;border-radius:12px;will-change:transform;box-shadow:0 16px 28px -12px color-mix(in srgb,var(--vsp-colors-backgroundContextualBlack) 60%,transparent);pointer-events:none;overflow:hidden}
+.vincare-orbit-card>.gold-member-face{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border-radius:inherit;corner-shape:inherit}
+.vincare-orbit-card :is(.gold-machined-emblem>i::before,.gold-machined-emblem>i::after,.gold-machined-light::before){animation:none!important}
+.vincare-orbit-shine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 15%,color-mix(in srgb,var(--vsp-colors-foregroundWhite) 7%,transparent) 46%,transparent 70%)}
+.vincare-orbit-shadow{position:absolute;left:8%;right:8%;top:84%;height:12px;pointer-events:none;background:radial-gradient(ellipse,color-mix(in srgb,var(--vsp-colors-backgroundContextualBlack) 33%,transparent),transparent 70%);filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.vincare-orbit{cursor:default}.vincare-orbit .vincare-orbit-card{will-change:auto}}

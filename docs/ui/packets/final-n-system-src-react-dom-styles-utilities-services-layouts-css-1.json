@@ -1,0 +1,23 @@
+{
+ "id": "final-n-system-src-react-dom-styles-utilities-services-layouts-css-1",
+ "title": "DLS final: packages/design-system/src/react-dom/styles/utilities/services-layouts.css part 1",
+ "prompt": "DLS packet final-n-system-src-react-dom-styles-utilities-services-layouts-css-1. In `packages/design-system/src/react-dom/styles/utilities/services-layouts.css` replace EVERY literal on these lines (12 uses) with DLS tokens:\n- 4 [color]: `.vh-svc h3{margin:0 0 var(--vp-space-stack-md);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s`\n- 8 [color]: `.vh-page .vh-svc-tile-grid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--vp-space-stack-sm);min-height:var(-`\n- 27 [color]: `.vh-svc-rail-all>span{display:grid;place-items:center;width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);border-radius:var(--vp-radius-lis`\n- 30 [color]: `.vh-page .vh-svc-card-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-stack-md);padding:var(--vp-space-surface-inline-i`\n- 45 [color]: `.vh-bento-tile{position:relative;display:block;width:100%;border-radius:var(--vp-radius-card-tile);corner-shape:superellipse(1.6);background:color-mix(in srgb,v`\n- 46 [color]: `.vh-bento-cell small{display:flex;align-items:flex-start;justify-content:center;min-height:var(--vsp-v15-dimension-36px);margin-top:var(--vp-space-item-gap-comp`\n- 51 [color]: `.vh-bento-tile .vh-3d{position:absolute;object-fit:contain;filter:drop-shadow(0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-8px) color-mix(in srgb,var(`\n- 55 [color]: `.vh-bento-tile b{position:absolute;left:50%;top:var(--vsp-v15-dimension-negative-9px);transform:translateX(-50%);padding:var(--vp-space-detail-gap) var(--vp-spa`\n- 56 [color]: `.vh-bento-more{position:absolute;left:50%;top:50%;width:var(--vsp-v15-dimension-30px);height:var(--vsp-v15-dimension-30px);transform:translate(-50%,-50%);fill:v`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-n-system-src-react-dom-styles-utilities-services-layouts-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/services-layouts.css"
+ ],
+ "uses": 12,
+ "minDrop": 10,
+ "allowedPaths": [
+  "packages/design-system/src/react-dom/styles/utilities/services-layouts.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/src/react-dom/styles/utilities/services-layouts.css"
+ ]
+}

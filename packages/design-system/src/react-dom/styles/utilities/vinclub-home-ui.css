@@ -1,0 +1,187 @@
+/* V15 Home material, scoped to the embedded utilities screen.
+   Match the legacy wallet material selector's specificity without changing other previews. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+  --home-canvas: var(--vsp-v15-material-000000);
+  --home-glass: linear-gradient(var(--vsp-v15-angle-135deg), var(--vsp-v15-material-rgb-53-51-48-78), var(--vsp-v15-material-rgb-17-18-18-88));
+  --home-glass-edge: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-rgb-255-255-255-24), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgb-255-255-255-12), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgb-0-0-0-24);
+  background: var(--home-canvas) !important;
+
+  & .vh-phone, & .vh-scroll {
+    background: var(--home-canvas) !important;
+  }
+  & .vh-scroll { isolation: isolate; }
+  & .vh-home-backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--vsp-v15-dimension-600px);
+    z-index: -1;
+    pointer-events: none;
+  }
+  & .vh-home-backdrop .gold-home-contour {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    color: var(--vinclub-primary-gold);
+    opacity: var(--vsp-v15-opacity-point-42);
+    mask-image: linear-gradient(var(--vsp-v15-material-000) 65%, transparent);
+    pointer-events: none;
+  }
+  & .vh-home-backdrop path { stroke-width: .65; opacity: var(--vsp-v15-opacity-point-42); }
+  & .vh-phone :is(.vh-status, .vh-host-tab-title, .vh-host-tab-history) {
+    color: var(--color-grey-00) !important;
+  }
+  & .vh-host-tab-title { font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-32px); font-weight: var(--vsp-v15-font-weight-500); }
+  & .vh-phone :is(.vh-wallet-back, .vh-pocket, .vh-actions[data-count], .vh-host-tab-history) {
+    background: var(--home-glass) !important;
+    backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-24px)) saturate(1.15)) !important;
+    -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-24px)) saturate(1.15)) !important;
+    box-shadow: var(--home-glass-edge) !important;
+    color: var(--color-grey-00) !important;
+  }
+  & .vh-phone .vh-pocket svg .vh-rim { stroke: var(--vsp-v15-material-rgb-255-255-255-28) !important; }
+  & .vh-phone :is(.vh-cards, .vh-wallet-sheet) .vh-card-balance {
+    background: var(--home-glass) !important;
+    color: var(--color-grey-00) !important;
+    backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(1.15) !important;
+    -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(1.15) !important;
+    box-shadow: var(--home-glass-edge) !important;
+  }
+  & .vh-phone .vh-card-balance :is(span, strong, small, button, svg),
+  & .vh-phone .vh-actions[data-count] button {
+    color: var(--color-grey-00) !important;
+  }
+  & .vh-phone .vh-card-balance > button { background: var(--vsp-v15-material-rgb-255-255-255-10) !important; }
+  & .vh-phone .vh-actions button + button::before { background: var(--vsp-v15-material-rgb-255-255-255-16) !important; }
+  & .vh-phone .vh-sheet {
+    --ink: var(--color-grey-950);
+    --sub: var(--color-grey-600);
+    display: block !important;
+    background: var(--color-grey-00) !important;
+    color: var(--ink);
+    border-radius: var(--vsp-v15-radius-32px) var(--vsp-v15-radius-32px) 0 0;
+    corner-shape: superellipse(1.6);
+    box-shadow: 0 var(--vsp-v15-dimension-negative-8px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgb-0-0-0-8);
+    margin-top: var(--vsp-v15-space-24px);
+    padding: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) var(--vsp-v15-space-120px);
+  }
+  & .vh-sheet :is(.vh-services, .vh-offers) { padding-inline: 0 !important; }
+  & .vh-wallet-sheet-scrim {
+    background: var(--vsp-v15-material-rgb-0-0-0-66);
+    backdrop-filter: blur(var(--vsp-v15-dimension-24px));
+    -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-24px));
+  }
+  & .vh-wallet-sheet-head, & .vh-wallet-sheet-head button { color: var(--color-grey-00) !important; }
+  & .vh-wallet-sheet-head b { font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-32px); font-weight: var(--vsp-v15-font-weight-500); }
+  & .vh-wallet-sheet-head button { width: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-44px); background: var(--vsp-v15-material-rgb-255-255-255-10) !important; }
+  & .vh-wallet-sheet .vh-sheet-card { border-radius: var(--radius-14); corner-shape: superellipse(1.6); }
+}
+
+/* Money assets are opaque satin black; membership artwork must never bleed through. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+  & .vh-phone :is(.vh-cards, .vh-wallet-sheet) :is(.vh-card-balance, .vh-card-earn) {
+    background: linear-gradient(var(--vsp-v15-angle-118deg), var(--color-grey-800), var(--color-grey-1000) 68%) !important;
+    color: var(--color-grey-00) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-rgb-255-255-255-16), inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgb-255-255-255-10) !important;
+  }
+  & .vh-phone :is(.vh-card-balance, .vh-card-earn) :is(span, strong, small, button, svg) { color: var(--color-grey-00) !important; }
+}
+
+/* Discover payment before selecting the VPoint card. */
+.vh-page[data-home-ui="v15"] .vh-sheet .vp-payment-hint { margin: 0 0 var(--vsp-v15-space-24px); padding: var(--vsp-v15-space-12px); background: var(--color-grey-100); color: var(--color-grey-950); }
+.vh-page[data-home-ui="v15"] .vh-sheet .vp-payment-hint small { color: var(--color-grey-600); }
+.vh-page[data-home-ui="v15"] .vh-sheet .vp-payment-hint > button { color: var(--color-grey-950); }
+.vh-service-glyph { display:flex; flex:none; align-items:center; justify-content:center; width:var(--vsp-v15-dimension-44px); height:var(--vsp-v15-dimension-44px); color:var(--color-grey-950); }
+.vh-service-glyph[data-treatment="duotone"] { color:var(--color-grey-950); border-radius:var(--vsp-v15-radius-14px); background:color-mix(in srgb,var(--vinclub-primary-gold) 16%,var(--color-grey-00)); box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--vinclub-primary-gold) 18%,transparent); }
+/* Alternative: three compact cards leave every balance and destination visible together. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"][data-wallet-picker="compact"] {
+  & .vh-wallet-sheet:not(.vh-wallet-flight) { position:fixed; overflow-y:auto; }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-sheet-card { top:calc(var(--vsp-v15-dimension-118px,var(--vsp-v15-dimension-118px)) + var(--i) * var(--vsp-v15-dimension-124px)) !important; height:var(--vsp-v15-dimension-112px); padding:var(--vsp-v15-space-16px) var(--vsp-v15-space-20px); border-radius:var(--radius-14); }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-sheet-card strong { font-size:var(--vsp-v15-type-size-26px); line-height:var(--vsp-v15-type-leading-32px); padding-top:var(--vsp-v15-space-2px); }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-sheet-card small { font-size:var(--vsp-v15-type-size-12px); line-height:var(--vsp-v15-type-leading-16px); margin-top:auto; }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-wallet-sheet-head { top:var(--vsp-v15-dimension-58px,var(--vsp-v15-dimension-58px)) !important; }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-card-vpoint .gold-machined-wordmark { display:none; }
+}
+
+/* Keep the physical wallet; an explicit 44px control opens its cards. */
+.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-choose { display:flex;justify-content:center;padding:var(--vsp-v15-space-12px) var(--vsp-v15-space-22px) 0; }
+.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-choose button { display:flex;align-items:center;justify-content:center;gap:var(--vsp-v15-space-8px);min-height:var(--vsp-v15-dimension-44px);min-width:var(--vsp-v15-dimension-132px);padding:0 var(--vsp-v15-space-16px);background:color-mix(in srgb,var(--color-grey-00) 10%,transparent);color:var(--color-grey-00);border-radius:var(--radius-14);font-size:var(--vsp-v15-type-size-14px); }
+.vh-page[data-home-ui="v15"] .vh-phone .vh-wallet-choose button>span:last-child { display:flex;align-items:center;gap:var(--vsp-v15-space-8px); }
+.vh-page[data-home-ui="v15"] .vh-phone .vh-service-glyph { width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);display:grid;place-items:center;color:var(--color-grey-950);background:transparent;box-shadow:none; }
+
+/* Opaque money cards; membership retains its gold material. Glass carries no
+   bright outline: depth comes from the surface and one soft shadow. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+  & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-balance { background:var(--vsp-v15-wallet-primary-surface)!important; }
+  & .vh-phone :is(.vh-cards,.vh-wallet-sheet) .vh-card-earn { background:var(--vsp-v15-wallet-yield-surface)!important; }
+  & .vh-phone :is(.vh-cards,.vh-wallet-sheet) :is(.vh-card-balance,.vh-card-earn) {
+    border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  & .vh-phone .vh-wallet-sheet .vh-card-earn small { color:var(--vsp-v15-wallet-yield-accent)!important; }
+  & .vh-phone :is(.vh-wallet-back,.vh-pocket,.vh-actions[data-count]) {
+    border:0!important;background:var(--vsp-v15-wallet-pocket-surface)!important;
+    box-shadow:var(--vsp-v15-glass-shadow-soft)!important;backdrop-filter:var(--vsp-wallet-backdrop, none)!important;-webkit-backdrop-filter:var(--vsp-wallet-backdrop, none)!important;
+  }
+  & .vh-phone .vh-pocket .vh-rim { stroke:transparent!important; }
+  & .vh-phone .vh-pocket::after { opacity:var(--vsp-v15-opacity-0)!important; }
+  & .vh-phone .vh-cards .vh-card { height:auto!important;bottom:auto!important;aspect-ratio:var(--vsp-v15-wallet-card-aspect); }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) { position:fixed;overflow-y:auto; }
+  & .vh-wallet-sheet:not(.vh-wallet-flight) .vh-sheet-card {
+    --wallet-full-card-height:calc((min(100vw,var(--vsp-v15-dimension-480px)) - var(--vsp-v15-dimension-44px)) / var(--vsp-v15-wallet-card-aspect));
+    top:calc(var(--vsp-v15-dimension-118px) + var(--i) * (var(--wallet-full-card-height) + var(--vsp-v15-wallet-picker-gap)))!important;
+    height:auto!important;bottom:auto!important;aspect-ratio:var(--vsp-v15-wallet-card-aspect);border:0!important;box-shadow:none!important;
+  }
+  & .vh-wallet-sheet-scrim { backdrop-filter:blur(var(--vsp-v15-dimension-8px));-webkit-backdrop-filter:blur(var(--vsp-v15-dimension-8px)); }
+}
+/* Full-size cards supersede the old compact row spacing. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"][data-wallet-picker] .vh-wallet-sheet:not(.vh-wallet-flight) .vh-sheet-card {
+  --wallet-full-card-height:calc((min(100vw,var(--vsp-v15-dimension-480px)) - var(--vsp-v15-dimension-44px)) / var(--vsp-v15-wallet-card-aspect));
+  top:calc(var(--vsp-v15-dimension-118px) + var(--i) * (var(--wallet-full-card-height) + var(--vsp-v15-wallet-picker-gap)))!important;
+  height:auto!important;bottom:auto!important;aspect-ratio:var(--vsp-v15-wallet-card-aspect);
+}
+
+/* With one service, the content sheet still reaches the floating navigation. */
+.vh-page[data-home-ui="v15"] .vh-phone .vh-sheet { min-height:calc(100dvh - var(--vsp-v15-dimension-416px,var(--vsp-v15-dimension-416px))); }
+
+/* Rounded glass enclosure for the wallet actions. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-actions[data-count] { left:var(--vsp-v15-dimension-12px);right:var(--vsp-v15-dimension-12px);width:auto;height:var(--vsp-v15-dimension-64px);border-radius:var(--radius-28);background:var(--vsp-v15-wallet-primary-surface)!important;box-shadow:var(--vsp-v15-glass-shadow-soft)!important;backdrop-filter:var(--vsp-wallet-backdrop, none)!important;-webkit-backdrop-filter:var(--vsp-wallet-backdrop, none)!important; }
+ & .vh-phone .vh-actions[data-count] button { min-height:var(--vsp-v15-dimension-44px);gap:var(--vsp-v15-space-6px); }
+ & .vh-phone .vh-actions[data-count] strong { font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-500);white-space:nowrap; }
+ & .vh-phone .vh-actions[data-count] button+button::before { opacity:var(--vsp-v15-opacity-point-35); }
+ & .vh-phone .vh-pocket svg .vh-rim { stroke:color-mix(in srgb,var(--color-grey-00) 22%,transparent)!important; }
+ & .vh-phone .vh-cards { cursor:pointer; }
+ & .vh-phone .vh-cards:focus-visible { outline:var(--vsp-v15-dimension-2px) solid var(--vinclub-primary-gold);outline-offset:var(--vsp-v15-dimension-4px);border-radius:var(--radius-14); }
+}
+
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] {
+ & .vh-phone .vh-actions[data-count] button { flex-direction:column;align-items:center;justify-content:center;padding:0; }
+ & .vh-phone .vh-actions::after { display:none!important;animation:none!important; }
+}
+
+/* Card artwork must stop above the pocket's rounded bottom corners. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-cards {
+ clip-path:inset(calc(-1 * var(--vsp-v15-dimension-130px,var(--vsp-v15-dimension-130px))) 0 var(--vsp-v15-dimension-12px));
+}
+/* Remove the legacy painted chrome rim and glint, not just the box border. */
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone :is(.vh-card-balance,.vh-card-earn)::before,
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone :is(.vh-card-balance,.vh-card-earn)::after { content:none!important;display:none!important; }
+.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-home-ui="v15"] .vh-phone .vh-pocket svg path { stroke:transparent!important; }
+/* Explicit icon alternatives remain available in the review source. */
+.vh-page[data-home-ui="v15"] .vh-phone .vh-service-glyph[data-treatment="duotone"] {
+  background:color-mix(in srgb,var(--vinclub-primary-gold) 16%,var(--color-grey-00));
+  border-radius:var(--radius-14);box-shadow:none;
+}
+/* Important declarations in this named layer override legacy unlayered glass
+   presets without adding another chain of high-specificity selectors. */
+@layer vsp-v15-effects {
+  .vh-page[data-home-ui="v15"] .vh-phone :is(.vh-wallet-back,.vh-pocket,.vh-actions[data-count]) {
+    backdrop-filter:var(--vsp-wallet-backdrop, none)!important;
+    -webkit-backdrop-filter:var(--vsp-wallet-backdrop, none)!important;
+  }
+}
+/* The material chooses the effect once; every legacy preset now reads this
+   semantic hook and keeps its original effect as the non-V15 fallback. */
+.vh-page[data-home-ui="v15"] { --vsp-wallet-backdrop:none; }

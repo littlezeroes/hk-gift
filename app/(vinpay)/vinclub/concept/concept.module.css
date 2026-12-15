@@ -1,0 +1,32 @@
+.frame{font-family:var(--font-body-family);isolation:isolate}
+.display{font-family:var(--font-heading-family);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.label{font-family:var(--font-caption-family);letter-spacing:.14em;text-transform:uppercase}
+.membership{background:linear-gradient(135deg,var(--vc-dark),var(--vc-dark-raised));color:var(--vc-on-dark)}
+.lightOnDark{color:var(--vc-on-dark-secondary)}
+.gold{color:var(--vc-gold)}
+.foil{background:linear-gradient(120deg,var(--vc-gold),var(--vc-gold-light),var(--vc-gold));color:var(--vc-dark)}
+.art{background:var(--secondary);position:relative;overflow:hidden}
+.heroImage{width:100%;height:100%;object-fit:cover}
+.cardFloating{transform:rotate(-7deg);transform-origin:center;transition:transform .4s ease}
+.cardFloating:hover{transform:rotate(-3deg)}
+.navItem[aria-current=page]{background:var(--secondary);color:var(--foreground)}
+.orbit{animation:appear .55s ease-out both}
+.receipt{background:var(--secondary);position:relative}
+.scene{touch-action:pan-y}
+.miniMap{background:var(--secondary);background-image:linear-gradient(var(--vc-grid) 1px,transparent 1px),linear-gradient(90deg,var(--vc-grid) 1px,transparent 1px);background-size:32px 32px}
+.line{height:1px;background:var(--vc-grid)}
+.viewer{width:100%;height:100%;display:block;outline:none}
+.screenScroll{scrollbar-width:none;overscroll-behavior:contain}
+.screenScroll::-webkit-scrollbar{display:none}
+.screenScroll input,.screenScroll textarea{scroll-margin-bottom:calc(var(--vp-layout-clearance-glass-navigation) + var(--vp-space-section-heading-inset))}
+.screenScroll button,.screenScroll a{touch-action:manipulation}
+.timelineItem{position:relative;padding-left:var(--vp-space-section-gap)}
+.timelineItem:before{content:"";position:absolute;left:5px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.timelineItem:not(:last-child):after{content:"";position:absolute;left:8px;top:22px;bottom:-10px;width:1px;background:var(--vc-grid)}
+.speech{background:var(--secondary);border-radius:var(--vp-radius-list-group);padding:var(--vp-space-stack-md) var(--vp-space-surface-inline-inset);max-width:88%}
+.speechMine{background:var(--vc-dark);color:var(--vc-on-dark);margin-left:auto}
+.sceneFallback{background:var(--secondary);border-radius:var(--vp-radius-card);display:flex;align-items:center;justify-content:center}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none}.cardFloating{transform:none;transition:none}.cardFloating:hover{transform:none}}
+/* Keep the library's resting textarea inside its field; w-full otherwise wins over sr-only. */
+.screenScroll textarea:global(.sr-only){width:1px;height:1px}

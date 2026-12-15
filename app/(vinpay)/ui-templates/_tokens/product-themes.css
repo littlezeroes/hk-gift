@@ -1,0 +1,10 @@
+/* Browser chrome only. Product colors are scoped to each product's semantic tokens. */
+.uit-token-scope { display: contents; }
+[data-ui-mode="light"] :is(.tb-library,.tb-dialog,.tb-only) {
+  --tb-bg: var(--vp-palette-grey-0); --tb-panel: var(--vp-palette-promo-reference-wallet-foil-glint); --tb-fg: var(--vp-palette-grey-1000); --tb-muted: var(--vp-palette-grey-500); --tb-line: var(--vp-palette-grey-200); --tb-accent: var(--vp-palette-grey-1000);
+  color-scheme: light;
+}
+[data-ui-mode="dark"] :is(.tb-library,.tb-dialog,.tb-only) {
+  --tb-bg: var(--vp-palette-grey-1000); --tb-panel: var(--vp-palette-grey-800); --tb-fg: var(--vp-palette-grey-50); --tb-muted: var(--vp-palette-grey-400); --tb-line: var(--vp-palette-grey-750); --tb-accent: var(--vp-palette-grey-50);
+  color-scheme: dark;
+}

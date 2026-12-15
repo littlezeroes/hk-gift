@@ -1,0 +1,308 @@
+/* GENERATED — do not edit */
+{
+  "id": "dialog",
+  "name": "Dialog",
+  "tier": "composite",
+  "purpose": "Present a modal decision with optional icon or image and an action group.",
+  "componentRules": {
+    "thay-bang": [
+      {
+        "code": "dialog.thay-bang-940d19",
+        "rule": "Chỉ dùng dialog cho việc quan trọng cần người dùng quyết; thông tin thường hiện ngay trong màn hoặc toast.",
+        "related": [
+          "toast-bar",
+          "inform-message"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.thay-bang-67676d",
+        "rule": "Không dùng dialog cho form phức tạp hay nội dung dài; danh sách chọn dài dùng bottom sheet.",
+        "related": [
+          "bottom-sheet"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "dialog.ghep-0f2969",
+        "rule": "Dialog có một hoặc hai nút, không bao giờ ba; đúng một nút chính.",
+        "related": [
+          "button",
+          "button-group"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.ghep-b2917e",
+        "rule": "Nút của dialog dùng cụm nút chuẩn: huỷ bên trái, nút chính bên phải; xếp dọc thì nút chính trên.",
+        "related": [
+          "button-group"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.ghep-480615",
+        "rule": "Dialog hai nút xếp ngang.",
+        "related": [
+          "button-group"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.ghep-dec27f",
+        "rule": "Icon của dialog chỉ là không có hoặc icon trạng thái chuẩn (cảnh báo, lỗi, thông tin); không tự vẽ.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "dialog.trang-thai-75c79a",
+        "rule": "Dialog luôn có cách đóng rõ ràng (nút huỷ, chạm ra ngoài); nút huỷ không bao giờ bị tắt.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.trang-thai-ae2662",
+        "rule": "Nhập sai trong dialog thì dialog vẫn mở, báo lỗi ngay dưới ô nhập.",
+        "related": [
+          "text-field"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.trang-thai-fb6c1c",
+        "rule": "Sinh trắc học sai lần đầu: 'Thử lại' và 'Hủy'; sai lần hai: chỉ còn 'Nhập mã PIN' kèm icon lỗi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "dialog.noi-dung-bcc871",
+        "rule": "Dialog yêu cầu làm trước (xác thực, liên kết ngân hàng): nút chính 'làm ngay', nút phụ 'Để sau'.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.noi-dung-614bff",
+        "rule": "Tiêu đề và nút nói rõ việc sẽ xảy ra; tránh 'Lỗi', 'OK', 'Bạn có chắc không?'.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.noi-dung-114d89",
+        "rule": "Dialog một nút thì đó là nút xác nhận đã đọc, ghi 'Đã hiểu'.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "dialog.noi-dung-6da269",
+        "rule": "Dialog 'thoát bước này?': nút chính giữ người dùng ở lại, nút phụ để thoát.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "dialog.ghep-0f2969"
+      },
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "dialog.ghep-480615"
+      },
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "dialog.ghep-b2917e"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "dialog.ghep-0f2969"
+      },
+      {
+        "relation": "related-to",
+        "to": "text-field",
+        "rule": "dialog.trang-thai-ae2662"
+      },
+      {
+        "relation": "use-instead",
+        "to": "bottom-sheet",
+        "rule": "dialog.thay-bang-67676d"
+      },
+      {
+        "relation": "use-instead",
+        "to": "inform-message",
+        "rule": "dialog.thay-bang-940d19"
+      },
+      {
+        "relation": "use-instead",
+        "to": "toast-bar",
+        "rule": "dialog.thay-bang-940d19"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "button-group",
+        "rule": "button-group.ghep-b89fcb"
+      },
+      {
+        "relation": "related-to",
+        "from": "button",
+        "rule": "button.khi-dung-d12e2c"
+      },
+      {
+        "relation": "composition",
+        "from": "dropdown-menu",
+        "rule": "dropdown-menu.ghep-b39410"
+      },
+      {
+        "relation": "related-to",
+        "from": "inform-message",
+        "rule": "inform-message.khi-dung-144b14"
+      },
+      {
+        "relation": "related-to",
+        "from": "payment-amount",
+        "rule": "payment-amount.trang-thai-1fccf8"
+      },
+      {
+        "relation": "related-to",
+        "from": "pin-input",
+        "rule": "pin-input.trang-thai-de1d2d"
+      },
+      {
+        "relation": "related-to",
+        "from": "popover",
+        "rule": "popover.trang-thai-6848b8"
+      },
+      {
+        "relation": "related-to",
+        "from": "text-field",
+        "rule": "text-field.trang-thai-efc9ce"
+      },
+      {
+        "relation": "use-instead",
+        "from": "tip",
+        "rule": "tip.thay-bang-6b6fb8"
+      },
+      {
+        "relation": "related-to",
+        "from": "toast-bar",
+        "rule": "toast-bar.khi-dung-6cc46d"
+      },
+      {
+        "relation": "use-instead",
+        "from": "toast-bar",
+        "rule": "toast-bar.thay-bang-0a7efc"
+      },
+      {
+        "relation": "use-instead",
+        "from": "tooltip",
+        "rule": "tooltip.thay-bang-6d5ae5"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-overlay",
+    "color-background-surface-primary",
+    "color-background-surface-tertiary",
+    "color-component-surface-warning",
+    "color-foreground-primary",
+    "elevation-dialog",
+    "layout-screen-width",
+    "radius-card",
+    "size-surface-compact-control",
+    "size-surface-dialog-image",
+    "space-dialog-margin",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-sm",
+    "space-surface-amount-inset",
+    "type-dialog-title",
+    "type-input-text",
+    "x-dialog-block-inset",
+    "x-dialog-icon-size",
+    "x-dialog-image-height",
+    "x-dialog-overlay-blur"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    },
+    {
+      "id": "DS-20261124-dialog-standard",
+      "decision": "Publish W3C shadow layer arrays and name the existing dialog elevation and complete dialog heading typography."
+    }
+  ]
+}

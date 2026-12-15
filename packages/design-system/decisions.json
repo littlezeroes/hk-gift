@@ -1,0 +1,265 @@
+[
+  {
+    "id": "DS-20261123-01",
+    "date": "2026-11-23",
+    "scope": "token:spacing",
+    "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px",
+    "reason": "96.7% of spacing measured on 117 Utilities screens already fits the scale",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-02",
+    "date": "2026-11-23",
+    "scope": "token:typography",
+    "decision": "Typography follows Figma. Only the web (JS) set is kept as the standard; the native set (23 styles) is dropped.",
+    "reason": "Web and native sets differ (e.g. Title/M letter spacing -0.1 vs -0.018); the web set is the one rendered and reviewed",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-03",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Keep near-identical greys separate (no merge).",
+    "reason": "Design call",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-04",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Dark mode backgrounds use grey (DLS bridge), not VSP navy.",
+    "reason": "Design call",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-05",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Semantic colour groups follow Figma: foreground, background, decor, disable.",
+    "reason": "Reduce 131 roles to the Figma variable structure",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-06",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later.",
+    "reason": "DLS was updated after Figma; keep shipped UI unchanged",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-07",
+    "date": "2026-11-23",
+    "scope": "token:publishing",
+    "decision": "Publish new CSS under --vp-. Keep all 221 Figma primitives, including same-value steps. Preserve existing green.800/red.800/blue.900 values; add shipped overrides at green.810/red.810/blue.910. Primary button semantics reference brand/on-brand under the specific architecture §3.2 rule 6. Native typography tuples survive only as migration aliases, not semantic styles.",
+    "reason": "Step 3c implementation follows ARCHITECTURE.md while preserving shipped values and documenting palette-step collisions and the general-reference-rule exception.",
+    "owner": "Engineering",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-07",
+    "date": "2026-11-23",
+    "scope": "ui:status-bar",
+    "decision": "Keep the status bar visible above the sheet overlay (A-consent, A-reconsent), as rendered after step 3c.",
+    "reason": "Design call",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-08",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Non-step primitives named by purpose: white-transparent, overlay-button-light, overlay-button-dark, overlay-grey-60 (were grey.0/2/1/801).",
+    "reason": "Fake steps read like normal greys",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-09",
+    "date": "2026-11-23",
+    "scope": "token:radius,size,shadow,layout",
+    "decision": "Radius scale = Figma (0,4,6,8,12,16,20,24,28,32,100,full) + 14 (used 350× in code). Roles: radius-card 28, radius-list-group 14, radius-button-primary full (VP)/12 (GSM), radius-button-secondary 100 (VP)/12 (GSM), radius-chip full, radius-sheet 24, radius-input 12. Shadow = Figma effect styles: elevation-border, -subtle, -card, -sheet, -glass. Size: touch-target 44, icon sm/md/lg 16/20/24, control sm/md/lg 32/40/48, avatar 44. Layout: screen-width 390, inset 22, status-bar 54, nav-bar 56, tab-bar 64, home-indicator 34, clearance-tabbar = tab-bar + home-indicator + space-24.",
+    "reason": "User: 'làm hết đi'; keep UI unchanged",
+    "owner": "Design (delegated)",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261123-10",
+    "date": "2026-11-23",
+    "scope": "token:color",
+    "decision": "Palette steps only on the standard grid (0,25,50,75,100…900 every 50,925,950,975,1000); new colours take the nearest free grid step by lightness in their family; bank/partner brand colours named by owner (palette-bank-*).",
+    "reason": "Step 3c invented off-grid steps (grey.231, blue.910, yellow.533…)",
+    "owner": "Design (delegated)",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-01",
+    "date": "2026-11-24",
+    "scope": "ontology",
+    "decision": "Add ontology layers 1–5 (intent, composition, screen pattern, token relations, content) after step 5; content follows VinPay Content Guidelines (money with đ attached, line breaks by meaning group)",
+    "reason": "AI must choose the right component, compose correctly and write correct copy, not only know token usage",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-02",
+    "date": "2026-11-24",
+    "scope": "architecture",
+    "decision": "Re-plan: tokens stay two tiers (Primitive, Semantic) plus one component-scoped Exception layer for values no shared role fits; each component owns its CSS in its folder; adapters removed (one implementation); scope = core payment components; look from core payment screens, token names from Figma Variables; per-component automated gates incl. two pixel gates",
+    "reason": "Tier 2 had been used to rename literals (570 tokens, 223 single-file, batch namespaces), styles lived in batch CSS shared by many components, and five parallel component sets existed",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-03",
+    "date": "2026-11-24",
+    "scope": "rules",
+    "decision": "Each component can carry its own rules in spec.json componentRules (code {component-id}.{slug}, rule, source); every component rule must name its source (owner statement, decision, Figma node, core payment screen or document) and the ontology publishes them as rule nodes linked to the component",
+    "reason": "The ontology only linked 10 shared rules, two of them to all 101 components, so it could not answer which rules belong to a given component; rules without a source are not accepted as facts",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-03",
+    "date": "2026-11-24",
+    "scope": "architecture",
+    "decision": "Scope of the refactor is the design system only (tokens + DLS components to the standard of ARCHITECTURE §4); app adapters and screens are a later phase and are neither edited nor pixel-gated now. Component gate = ds:check + architecture status + playbook pixels",
+    "reason": "Coupling adapter merging and a 120-screen pixel gate to every component made each take ~9 minutes and caused false reverts; the required output is a standard DS first",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-04",
+    "date": "2026-11-24",
+    "scope": "rules:component",
+    "decision": "Adopt 240 component rules (spec.json componentRules, written in Vietnamese) chosen from 502 merged candidates drawn from the approved core payment screens, Apple HIG, Material 3, Carbon, Polaris and GOV.UK. Selection: core payment wins over every other source; a rule that contradicts an owner decision is dropped; a rule that would need a UI change or a feature VSP lacks is deferred; a rule without core payment support needs at least two agreeing external sources. UU DS is not a source",
+    "reason": "Owner delegated the choice (\"tự chốt đi ko cần hỏi\") and excluded UU DS (\"UU lệch khá nhiều thôi ko cần care\"); the ontology needs per-component usage rules with traceable sources, and the UI does not change in this phase",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-05",
+    "date": "2026-11-24",
+    "scope": "rules:component",
+    "decision": "Open UX questions are settled by searching UX Stack Exchange (ux.stackexchange.com) and reading the highest-voted answers; the answers are cited as evidence (source \"UX Stack Exchange\"). Core payment still wins a conflict. Settled now: (1) the main button may be disabled on short screens (amount, OTP, password) when what is missing is visible; long forms keep it enabled and show errors at the field on press; (2) a radio group is preselected only when a safe default exists or there is one option; legal, personal or costly-if-wrong choices start empty. Toast / inline message / dialog rules confirmed with cited answers. Filtering a list with tabs (core payment) confirmed; date typing stays deferred (needs a UI change)",
+    "reason": "Owner: \"inform message & toast hay dialog search trên ux.stackexchange.com — bất kì cái nào thắc mắc thì search trên này\"",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-B01",
+    "date": "2026-11-24",
+    "scope": "token:typography",
+    "decision": "Name the complete shipped PIN digit style type-input-pin-cell: size 24, line height 40, semibold.",
+    "reason": "The existing control combines two typography tokens; a complete role preserves its pixels and gives other platforms a single text style.",
+    "owner": "Engineering",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-header-status-time",
+    "date": "2026-11-24",
+    "scope": "token:typography",
+    "decision": "Bundle the shipped Header system clock metrics as type-header-status-time.",
+    "reason": "The component contract requires one typography token per text slot; preserves the existing clock metrics.",
+    "owner": "Design system implementation",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-dialog-standard",
+    "date": "2026-11-24",
+    "scope": "token:shadow,typography",
+    "decision": "Publish W3C shadow layer arrays and name the existing dialog elevation and complete dialog heading typography.",
+    "reason": "One platform-independent token must preserve each shipped shadow and complete text style, reusing the existing primitives.",
+    "owner": "Engineering",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261124-sheet-standard",
+    "date": "2026-11-24",
+    "scope": "token:shadow",
+    "decision": "Use dialog elevation as the modal default, with the existing smaller edge-sheet elevation overriding it in each edge state. Name the default inherited sheet heading style type-sheet-title.",
+    "reason": "The shipped sheet uses 10/15/-3 and 4/6/-4 shadow layers, while dialog uses 20/25/-5 and 8/10/-6; applying the dialog shadow without an edge override would change UI. The new number.0-75 primitive preserves the existing three-quarter viewport width.",
+    "owner": "Engineering",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261125-01",
+    "date": "2026-11-25",
+    "scope": "rule:icons",
+    "decision": "Hugeicons is the only icon set of the DLS (as in the Figma DLS). Other icon libraries are not allowed in components, examples or the playbook (R-icon-set)",
+    "reason": "Owner: \"các icon ko dùng huge trong DLS figma vậy — note rõ rule này\"",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261125-02",
+    "date": "2026-11-25",
+    "scope": "content",
+    "decision": "Money is always written with the letter đ attached to the number (500.000đ); the currency sign ₫, a space before đ, and VND/VNĐ suffixes are not used anywhere, including component glyphs such as the SpecialTextField unit",
+    "reason": "Owner: \"dùng đ dính liền cho tất cả\"; \"còn nhiều đ gạch chân trong component\"",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261125-03",
+    "date": "2026-11-25",
+    "scope": "architecture",
+    "decision": "The glass material effect (lens, blur gradients) is outside the token standard: it is not required to be expressed as tokens. Everything else in a component must be tokens",
+    "reason": "Owner: \"bỏ qua hiệu ứng kính, còn lại phải viết bằng token\"",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261125-04",
+    "date": "2026-11-25",
+    "scope": "architecture",
+    "decision": "Screen migration preserves the shipped UI, including spacing. If screen UI differs from DLS, correct the DLS token/contract and canonical component first; then map the screen to the DLS API without descendant overrides. Existing product patterns may be standardized in DLS and documented in the playbook as part of this migration.",
+    "reason": "Owner: \"ko đổi UI nhé; nếu component ở UI khác DS thì quay về sửa token DS rồi map component theo kiến trúc dùng từ DS\". Pilot order: top-up, bank transfer, OTP.",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261125-05",
+    "date": "2026-11-25",
+    "scope": "token:radius",
+    "decision": "Preserve the shipped corner radius of repeated controls and surfaces across VinPay and GSM using semantic radius roles. Component exceptions additionally preserve the native geometry of named device frames and artwork pieces. Half-pixel radii belong to these private artwork contracts.",
+    "reason": "Owner instruction DS-20261125-04 and 25/11 source mapping. Independent examples include dashboard search/option controls (vinclub-dashboard/dashboard.css), the retail and wallet feature surfaces (vinclub-home/vinclub-home.css and ui-templates/phantom/fidelity.css), compact keyboards (ui-templates/revolut and cashapp-transfer), and the expanded billing sheet and cards (vinclub-dualsurface/dualsurface.css).",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261201-01",
+    "date": "2026-12-01",
+    "scope": "component:amount-option",
+    "decision": "Option grids of fixed denominations or packages (Nạp tiền điện thoại, Mua mã thẻ, Mua data) use the new composite AmountOption instead of SelectBox density=compact. Selected = filled Background/Selection-strong (new semantic: blue-925 in vp-light and gsm, blue-800 in vp-dark) with white text on every line and Elevation/Card shadow; no corner check, because the filled background already marks the choice and a check would repeat it. Resting and disabled keep the SelectBox look. SelectBox (and the Nguồn tiền cards) keep the black outline + corner check, so the amount choice reads as more primary than the source choice.",
+    "reason": "Owner Huy 2026-12-01 on the denomination grid (50.000đ selected = black outline + check): \"cái này nên define component khác — màu xanh dương đậm và có shadow để primary hơn cái nguồn tiền\". SelectBox is read-only (DS-LOCK), so a new component is composed from existing tokens.",
+    "owner": "Design",
+    "supersedes": []
+  },
+  {
+    "id": "DS-20261201-02",
+    "date": "2026-12-01",
+    "scope": "component:amount-option",
+    "decision": "AmountOption selected state is redone: no filled background and no white text. The selected cell keeps the SelectBox compact look (Background/Surface-primary fill, normal text colours) and only the outline (1.5x selection stroke) and the corner check tab change colour to Border/Selection-strong (blue-925 in vp-light and gsm, blue-800 in vp-dark; renamed from Background/Selection-strong because it now colours a stroke and a check, not a fill). A light Elevation/Subtle shadow stays from the earlier request (\"có shadow để primary hơn\"); it only lifts the cell and adds no colour. The black outline + check of SelectBox / Nguồn tiền cards is unchanged, so the two choices differ by colour only.",
+    "reason": "Owner Huy 2026-12-01 ~14:17 review of DS-20261201-01 (filled blue cell, white text): \"sai rồi ý tao là chỉ đổi màu cái border và check thôi\".",
+    "owner": "Design",
+    "supersedes": [
+      "DS-20261201-01"
+    ]
+  },
+  {
+    "id": "DS-20261215-01",
+    "date": "2026-12-15",
+    "scope": "component:liquid-glass-gl",
+    "decision": "New base component GlassLayer (liquid-glass-gl): liquid glass drawn in WebGL2, vendored verbatim from github.com/bilalgursen/liquid-glass (MIT). First use: the Tiện ích wallet pocket body is dark liquid glass (tint from --glass-tint = background-contextual-black, low refraction, no bottom reflection) instead of the leather/PNG glass. Without WebGL2 the host keeps its CSS look.",
+    "reason": "Owner Huy 2026-12-15: \"cái glass của ví ko ok, tao cần mày thay glass từ https://liquidglass.onemorethink.dev/docs\", \"glass thay cho cái ví ko phải button\", \"glass đen\", \"2 bên tự nhiên cong\".",
+    "owner": "Design",
+    "supersedes": []
+  }
+]

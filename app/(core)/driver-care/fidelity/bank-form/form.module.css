@@ -1,0 +1,38 @@
+@reference "../../../globals.css";
+.screen { position: relative; width: 390px; max-width: 100%; min-height: 100dvh; margin: auto; background: var(--background); color: var(--foreground); }
+.header { position: relative; }
+.body { padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 3); }
+.logos { height: 76px; display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 3); }
+.logos > span { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--secondary); border-radius: var(--radius-14); }
+.field { margin-top: calc(var(--spacing) * 3); }
+.notice { margin-top: calc(var(--spacing) * 3); }
+.details { margin-top: calc(var(--spacing) * 3); background: var(--sub-primary); border-radius: var(--radius-14); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+.screen[data-source-kind="consent"] .details { margin-top: calc(var(--spacing) * 5); }
+.infoRow { min-height: 48px; padding-block: calc(var(--spacing) * 3); }
+.footer { width: 390px; max-width: 100%; margin: auto; padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) 0; }
+.footer > button { margin-top: calc(var(--spacing) * 3); }
+.terms {
+ @apply typo-body-xs; }
+.privacy { min-height: 48px; padding-top: calc(var(--spacing) * 2); font-family: var(--font-body-family); }
+.linkedTerm { font-family: var(--font-body-family); font-weight: 600; color: var(--foreground-brand); }
+.consent { display: flex; align-items: center; gap: calc(var(--spacing) * 3); padding-block: calc(var(--spacing) * 2); }
+.consent > button { flex: none; }
+.consent > label { flex: 1; min-width: 0; cursor: pointer; }
+.keyboardDock { position: fixed; left: 0; right: 0; bottom: 0; max-width: 390px; margin: auto; }
+.keyboardAction { height: 40px; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 6); display: flex; justify-content: flex-end; background: var(--secondary); }
+.exitOnly { background: var(--foreground-secondary); height: 100dvh; }
+.mismatchSheet { max-width: 390px; }
+.mismatchSheet > div[data-sheet-scroll] { padding: 0; flex: none; overflow: visible; }
+.mismatchSheet > div:last-child { display: none; }
+.mismatchIntro { padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) calc(var(--spacing) * 3); }
+.mismatchIntro h1 {
+ @apply typo-title-m-subtle; }
+.mismatchIntro p { margin-top: calc(var(--spacing) * 2); @apply typo-body-s; }
+.options { display: flex; flex-direction: column; gap: calc(var(--spacing) * 3); padding-bottom: calc(var(--spacing) * 6); padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 6); }
+.option { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); background: var(--sub-primary); border-radius: var(--radius-14); }
+.option p:first-child {
+ @apply typo-body-m; }
+.option p:nth-child(2) { white-space: normal; @apply typo-body-s; }
+.secondOption { background: var(--sub-primary); border-radius: var(--radius-14); padding-bottom: calc(var(--spacing) * 3); }
+.secondOption > button { margin: calc(var(--spacing) * 1) calc(var(--spacing) * 4) 0; }
+.mismatchFooter { position: static; padding-inline: calc(var(--spacing) * 4); }

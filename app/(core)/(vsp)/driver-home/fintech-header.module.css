@@ -1,0 +1,101 @@
+.root { position: relative; isolation: isolate; color: var(--foreground); --btn-shadow: none; --btn-border-width: 0px; --btn-backdrop-blur: 0px; }
+.root button { box-shadow: none; }
+.status { height: 54px; padding-top: var(--vp-space-stack-xs); }
+.status > div { color: inherit; }
+.topbar { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); padding-inline: var(--vp-space-card-padding); }
+.iconButton[class] { flex-shrink: 0; width: 36px; height: 36px; padding: 0; color: inherit; }
+.iconButton[class] > span:first-child { background: transparent; }
+.avatar[class] > span:first-child { background: color-mix(in srgb, currentColor 9%, transparent); border-radius: var(--radius-btn); }
+.amount { font-family: var(--font-heading-family); font-size: clamp(32px, 10.8vw, 44px); line-height: 1.15; font-weight: 600; letter-spacing: -1.7px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cardTop { display: flex; justify-content: space-between; align-items: center; gap: var(--vp-space-inline-md); }
+.rowCopy { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: var(--vp-space-detail-gap); white-space: normal; text-align: left; }
+.quickActions { display: flex; justify-content: space-around; gap: var(--vp-space-inline-md); padding: var(--vp-space-section-gap) var(--vp-space-card-padding) 0; }
+.quickActions > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-sm); }
+.quickActions > div > span { white-space: nowrap; font-size: 11px; }
+.quickButton[class] { width: 48px; height: 48px; padding: 0; border-radius: var(--radius-btn); }
+.quickButton[class] > span:first-child { border-radius: inherit; }
+.quickButton[class][data-variant="secondary"] > span:first-child { background: var(--secondary); }
+.savingRow[class] { width: 100%; min-height: 76px; padding: var(--vp-space-stack-md) var(--vp-space-card-padding); border-radius: var(--vp-radius-card); }
+.savingRow[class] > span:first-child { background: var(--card); border-radius: inherit; }
+.savingRow[class] > span:last-child { display: flex; width: 100%; align-items: center; gap: var(--vp-space-item-gap-compact); }
+.savingIcon { display: flex; flex-shrink: 0; }
+.attachedSaving { padding: var(--vp-space-section-gap) var(--vp-space-card-padding) 0; }
+
+/* Revolut: full-bleed hero, search row, centered account, four circles. */
+.revolut { padding-bottom: var(--vp-space-stack-lg); background: linear-gradient(170deg, color-mix(in srgb, var(--wallet-background-accent) 50%, var(--surface-black)) 0%, var(--wallet-background-accent) 58%, color-mix(in srgb, var(--wallet-background-accent) 12%, var(--wallet-ugly-canvas)) 100%); color: var(--foreground-white); }
+.revolut .root { color: inherit; }
+.revolut .search[class] { flex: 1; min-width: 0; justify-content: flex-start; padding-inline: var(--vp-space-inline-lg); color: inherit; }
+.revolut .search[class] > span:first-child, .revolut .accountPill[class] > span:first-child { background: color-mix(in srgb, var(--vp-color-background-contextual-white) 20%, transparent); }
+.revolut .search[class] > span:last-child { display: flex; align-items: center; gap: var(--vp-space-inline-md); font-weight: 400; }
+.revolutBalance { display: flex; flex-direction: column; align-items: center; padding: var(--vp-space-section-display-gap) var(--vp-space-card-padding) var(--vp-space-section-break-spacious); }
+.accountLabel { display: flex; align-items: center; gap: var(--vp-space-inline-xs); }
+.revolut .amount { margin-top: 0; font-size: clamp(32px, 11vw, 44px); }
+.accountPill[class] { margin-top: var(--vp-space-stack-md); color: inherit; font-size: 12px; }
+.revolut .quickActions { padding-top: 0; }
+.revolut .quickButton[class] { color: var(--foreground-white); }
+.revolut .quickButton[class] > span:first-child { background: color-mix(in srgb, var(--vp-color-background-contextual-white) 24%, transparent); }
+.revolut .quickButton[class][data-variant="primary"] > span:first-child { background: var(--vp-color-background-contextual-white); }
+.revolut .quickButton[class][data-variant="primary"] { color: var(--wallet-background-accent); }
+.revolut .attachedSaving { color: var(--foreground); }
+
+/* Monzo: toolbar, notice, back account and foreground account. */
+.monzo { padding-bottom: var(--vp-space-stack-sm); background: radial-gradient(ellipse at 100% 16%, color-mix(in srgb, var(--brand-secondary) 64%, transparent), transparent 72%), linear-gradient(160deg, color-mix(in srgb, var(--wallet-background-accent) 65%, var(--background)), var(--wallet-ugly-canvas)); }
+.toolbar { display: flex; gap: 0; padding-inline: var(--vp-space-inline-xs); border-radius: var(--radius-btn); background: color-mix(in srgb, var(--card) 55%, transparent); }
+.monzoNotice { display: flex; align-items: center; gap: var(--vp-space-inline-lg); min-height: 64px; margin: var(--vp-space-section-gap) var(--vp-space-item-gap) 0; padding: var(--vp-space-card-padding-compact); background: var(--card); border-radius: var(--vp-radius-card); }
+.stack { margin: var(--vp-space-section-gap) var(--vp-space-item-gap) 0; padding-top: var(--vp-layout-status-bar); position: relative; }
+.backCard[class] { position: absolute; top: 0; inset-inline: 0; width: 100%; height: 100px; padding: var(--vp-space-card-padding); border-radius: var(--vp-radius-card); }
+.backCard[class] > span:first-child { background: var(--card); border-radius: inherit; }
+.backCard[class] > span:last-child { display: flex; width: 100%; justify-content: space-between; align-items: flex-start; height: 100%; }
+.frontCard { position: relative; min-height: 180px; padding: var(--vp-space-card-padding); color: var(--wallet-accent-foreground); background: var(--brand-secondary); border-radius: var(--vp-radius-card); box-shadow: var(--shadow-card); }
+.cardAmount { font-family: var(--font-heading-family); font-size: 28px; font-weight: 600; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.monzo .cardTop { flex-wrap: wrap; }
+.cardMeta { display: flex; gap: var(--vp-space-inline-md); margin-top: var(--vp-space-stack-lg); opacity: .8; }
+.cardFooter { display: flex; gap: var(--vp-space-inline-md); margin-top: var(--vp-space-section-heading-inset); }
+.cardFooter button[class] { color: inherit; }
+.cardFooter button[class] > span:first-child { background: color-mix(in srgb, var(--surface-black) 16%, transparent); }
+
+/* Cash App: account strip emerging behind the balance sheet. */
+.cashapp { background: linear-gradient(155deg, var(--surface-black), color-mix(in srgb, var(--surface-black) 80%, var(--wallet-background-accent)) 170px, var(--wallet-ugly-canvas) 300px); }
+.cashapp > .status, .cashapp > .topbar { color: var(--foreground-white); }
+.cashBack { display: flex; align-items: center; gap: var(--vp-space-inline-sm); height: 52px; margin: var(--vp-space-section-group-gap) var(--vp-space-item-gap) 0; padding: 0 var(--vp-space-card-padding) var(--vp-space-stack-lg); border-radius: var(--vp-radius-list-group); color: var(--foreground-white); background: color-mix(in srgb, var(--vp-color-background-contextual-white) 10%, var(--surface-black)); }
+.cashSheet { position: relative; margin-top: calc(-1 * var(--vp-space-stack-lg)); padding: var(--vp-space-card-padding) var(--vp-space-card-padding) 0; background: var(--wallet-ugly-canvas); border-radius: var(--vp-radius-card) var(--vp-radius-card) 0 0; }
+.cashSheet .amount { margin-top: var(--vp-space-stack-xs); }
+.cashFunding { display: flex; gap: var(--vp-space-inline-md); margin-top: var(--vp-space-section-display-gap); }
+.cashFunding button { flex: 1; min-width: 0; }
+.cashFunding button[data-variant="secondary"] > span:first-child { background: var(--card); }
+.cashSavings[class] { width: 100%; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); min-height: 124px; margin-top: var(--vp-space-stack-lg); border-radius: var(--vp-radius-card); }
+.cashSavings[class] > span:first-child { background: var(--card); border-radius: inherit; }
+.cashSavings[class] > span:last-child { display: flex; align-items: center; width: 100%; gap: var(--vp-space-inline-md); }
+
+/* N26: accounts on a rail, compact outlined summary and isolated circles. */
+.n26 { background: var(--background); padding-bottom: var(--vp-space-stack-lg); }
+.n26Accounts { padding: var(--vp-space-stack-lg) var(--vp-space-card-padding) 0; }
+.accountTabs { display: flex; align-items: center; gap: var(--vp-space-inline-lg); padding-inline: var(--vp-space-card-padding); position: relative; z-index: 1; }
+.accountTile[class] { width: 48px; height: 48px; padding: 0; border-radius: var(--vp-radius-surface-compact); }
+.accountTile[class] > span:first-child { background: var(--secondary); border-radius: inherit; }
+.accountTile[class][aria-pressed="true"] { color: var(--foreground-brand-secondary); }
+.accountTile[class][aria-pressed="true"] > span:first-child { background: color-mix(in srgb, var(--brand-secondary) 18%, var(--card)); }
+.n26Card[class] { width: 100%; margin-top: calc(-1 * var(--vp-space-stack-md)); padding: var(--vp-space-section-heading-inset) var(--vp-space-card-padding) var(--vp-space-card-padding); border-radius: var(--vp-radius-list-group); }
+.n26Card[class] > span:first-child { background: var(--background); border: 1px solid var(--border); border-radius: inherit; }
+.n26Card[class] > span:last-child { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: var(--vp-space-stack-xs); }
+.n26 .quickActions { padding-top: var(--vp-space-stack-xl); }
+.n26 .quickButton[class][data-variant="secondary"] > span:first-child { background: var(--background); border: 1px solid var(--border); }
+.n26 .attachedSaving { padding-top: var(--vp-space-section-gap); }
+.n26 .savingRow[class] > span:first-child { background: color-mix(in srgb, var(--brand-secondary) 12%, var(--background)); }
+
+/* Chime: available money high in a dark hero, Savings crosses the edge. */
+.chime { padding-bottom: var(--vp-space-stack-sm); background: var(--background); }
+.chimeHero { color: var(--foreground-white); background: color-mix(in srgb, var(--wallet-background-accent) 42%, var(--surface-black)); }
+.chime .topbar .accountPill[class] { margin-top: 0; }
+.chime .accountPill[class] > span:first-child { background: transparent; border: 1px solid color-mix(in srgb, var(--vp-color-background-contextual-white) 45%, transparent); }
+.chimeBalance { padding: var(--vp-space-section-gap) var(--vp-space-card-padding) calc(var(--vp-space-section-display-gap) + var(--vp-space-stack-md)); }
+.chime .amount { display: flex; align-items: center; gap: var(--vp-space-inline-sm); margin-top: var(--vp-space-stack-xs); font-size: 36px; font-weight: 500; }
+.chimeLink[class] { margin-top: var(--vp-space-stack-lg); padding-inline: 0; color: var(--brand-secondary); }
+.chimeLink[class] > span:first-child { background: transparent; }
+.chimeFloat { position: relative; padding-inline: var(--vp-space-card-padding); margin-top: calc(-1 * var(--vp-space-section-break-spacious)); }
+.chimeSavings[class] { width: 100%; min-height: 128px; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); border-radius: var(--vp-radius-list-group); box-shadow: var(--shadow-card); }
+.chimeSavings[class] > span:first-child { background: var(--card); border-radius: inherit; }
+.chimeSavings[class] > span:last-child { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: var(--vp-space-stack-xs); }
+.chimeSavingValue { font-size: 28px; line-height: 36px; margin-top: var(--vp-space-stack-md); font-family: var(--font-title-family); font-weight: 500; font-variant-numeric: tabular-nums; }
+.savingChevron { position: absolute; right: 0; top: 50%; }
+.chime .quickActions { padding-top: var(--vp-space-section-gap); }

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "earn-pig",
+  "name": "EarnPig",
+  "tier": "composite",
+  "purpose": "Render the shipped pig and three staggered falling coin images.",
+  "props": {
+    "size": {
+      "type": "number",
+      "default": 96,
+      "description": "Existing numeric size override retained; default comes from the generated semantic size token."
+    }
+  },
+  "states": [
+    "animated",
+    "reduced-motion"
+  ],
+  "tokens": {
+    "motion-rest-pig-drop-duration": "motion-rest-pig-drop-duration",
+    "motion-rest-pig-easing": "motion-rest-pig-easing",
+    "motion-rest-pig-second-stagger-duration": "motion-rest-pig-second-stagger-duration",
+    "motion-rest-pig-stagger-duration": "motion-rest-pig-stagger-duration",
+    "size-rest-pig": "size-rest-pig",
+    "size-rest-pig-coin": "size-rest-pig-coin"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "img-2",
+      "required": false
+    },
+    {
+      "slot": "img-3",
+      "required": false
+    }
+  ]
+}

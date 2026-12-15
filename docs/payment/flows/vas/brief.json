@@ -1,0 +1,5125 @@
+{
+  "flow": "vas",
+  "title": "VAS — Thanh toán hoá đơn / Nạp điện thoại / Data / Mua mã thẻ",
+  "owner": "payment-owner:vas",
+  "inputs": {
+    "prd": [
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_VSMARTPAY_PRD_VAS_UI_v2.txt",
+        "title": "VSMARTPAY - PRD VAS UI v2",
+        "version": "62",
+        "updated": "2026-06-19",
+        "sections": [
+          "US_VAS_01 phí",
+          "US_VAS_02 bảo trì",
+          "US_VAS_03 khoản vay",
+          "US_VAS_04 data",
+          "US_VAS_05–07 điện/nước/internet",
+          "US_VAS_08 nạp tiền + cải tiến 17/06",
+          "US_VAS_09 mã thẻ + cải tiến"
+        ],
+        "note": "metadata archived NOT USE nhưng là PRD UI duy nhất có nội dung"
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_VSMARTPAY_PRD_Lu_u_hoa_đo_n_va_lu_u_so_đie_n_thoa_i_tre_n_VAS_2_0.txt",
+        "title": "VSMARTPAY - PRD Lưu hoá đơn và lưu SĐT trên VAS 2.0",
+        "version": "61",
+        "updated": "2026-06-11",
+        "sections": [
+          "US_BILL_01-new..06-new",
+          "US_PHONE_02..05-new"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_VSMARTPAY_PRD_Ti_ch_ho_p_Viettel_Thu_ho_Đie_n_Nu_o_c_Ta_i_chi_nh_Na_p_tie_n_đth_Na_p_Data_Mua_ma_the_Internet_.txt",
+        "title": "VSMARTPAY - PRD Tích hợp Viettel",
+        "version": "84",
+        "updated": "2026-06-25",
+        "sections": [
+          "validation mã 3–50",
+          "timeout → PROCESSING",
+          "CCCD nhiều hợp đồng"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_VSMARTPAY_PRD_VAS_Gateway.txt",
+        "title": "VSMARTPAY - PRD VAS Gateway",
+        "version": "149",
+        "updated": "2026-06-19",
+        "sections": [
+          "Display plane: ẩn/hiện, tên NCC",
+          "list rỗng → empty state"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_PRD_VAS_Quy_hoa_ch_to_ng_the_sang_Thin_Core.txt",
+        "title": "PRD - VAS - Quy hoạch tổng thể sang Thin Core",
+        "version": "67",
+        "updated": "2026-11-07",
+        "sections": [
+          "SoftOTP",
+          "Source of Fund",
+          "LSGD hiện nguồn tiền",
+          "4.2 VinClub: chỉ có tiêu đề"
+        ]
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_2_PRD_VinClub_VAS_Trie_n_khai_ca_c_ti_nh_na_ng_thanh_toa_n_di_ch_vu_GTGT_tie_n_i_ch.txt",
+        "version": "3",
+        "updated": "2026-10-29",
+        "sections": [],
+        "note": "vẫn là template rỗng — không dùng"
+      },
+      {
+        "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_2_PRD_Standalone_App_VAS_Ca_i_tie_n_ti_nh_na_ng_tra_i_nghie_m.txt",
+        "version": "3",
+        "updated": "2026-10-29",
+        "sections": [],
+        "note": "vẫn là template rỗng — không dùng"
+      }
+    ],
+    "figma": [
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "1:3",
+        "name": "Flow (trang)"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:28002",
+        "name": "Kiểm tra HĐ đã lưu + thanh toán"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:28248",
+        "name": "SĐT đã lưu + thanh toán"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:28441",
+        "name": "Nạp tiền điện thoại"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:28762",
+        "name": "Mua data"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:29233",
+        "name": "Mua mã thẻ"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:29392",
+        "name": "Các loại phí"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:29614",
+        "name": "Thêm HĐ điện"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:29763",
+        "name": "Thêm HĐ nước"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:29936",
+        "name": "Thêm HĐ Internet"
+      },
+      {
+        "fileKey": "vgYqlku5tKjoq4y0e4aqWd",
+        "node": "40018622:30111",
+        "name": "Thêm HĐ khoản vay"
+      }
+    ],
+    "catalog": "/Users/huykieu/orca/workspaces/Design Engine/DS/public/catalog/draft-vas.json",
+    "chart": "/Users/huykieu/orca/workspaces/Design Engine/DS/public/r19-vas.js",
+    "code": "app/(core)/(vsp)/vas"
+  },
+  "decisions_applied": [
+    "D011",
+    "D013",
+    "D020",
+    "D028",
+    "D029",
+    "D031",
+    "D033",
+    "D036"
+  ],
+  "notes": [
+    "D036: giữ UI hiện tại (kiểu Chuyển tiền, tờ hoá đơn in ra). Mọi case todo = state/props trên màn VAS có sẵn; không có màn mới.",
+    "Figma section 4108:* là bản cũ (thay bởi 40018622:28002 / 28248). Kiểu câu văn/conversation đã bỏ, không đưa lại.",
+    "Trang hoá đơn là xác nhận inline: catalog confirm-*/confirm-v2* có sheet=pay nhưng usePayment(inline) bỏ qua sheet=pay; phí hiện trên tờ hoá đơn. Chart nên ghi 'Thanh toán → Face ID' thay vì sheet xác nhận.",
+    "Đối chiếu Figma 2026-11-19: 303 frame màn trong trang Flow, chỉ 15 frame chưa có trong catalog; trong đó chỉ 40018622:29390 (sheet xác nhận Mua mã thẻ) là state thiếu thật → card-confirm. 29531 = sheet nạp tiền không phí (đã có topup-confirm), còn lại là Home/mũi tên.",
+    "Nhãn phí PRD 'Phí dịch vụ V-Smart Pay' → 'Phí dịch vụ VinPay' (đổi tên thương hiệu).",
+    "Ẩn/hiện NCC, nhà mạng, mệnh giá do Gateway truyền (không truyền = ẩn): là dữ liệu, không lập case.",
+    "US_VAS_10 push notification: ngoài màn VAS, không lập case.",
+    "Hai PRD VSP_PRD_2 (29/10) kiểm lại: vẫn là template rỗng.",
+    "2026-11-19 owner vas: 48 case todo → built bằng state trên màn có sẵn (D036). Câu hỏi mở dùng mặc định ghi ở open_questions[].default, nhãn chart có '(mặc định, chờ PO)'."
+  ],
+  "cases": [
+    {
+      "id": "home-saved-due",
+      "group": "happy",
+      "service": "all",
+      "step": "home",
+      "title": "Home · Đã lưu có hoá đơn cần thanh toán",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị: label \"Cần thanh toán\" (màu cam), danh sách nợ từng tháng",
+      "figma_node": "40018622:28046",
+      "pattern": "Home (vas/home)",
+      "props": {},
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-saved"
+      },
+      "chart_label": "Tab Đã lưu · card nợ 1.250.000đ",
+      "status": "built"
+    },
+    {
+      "id": "home-saved-unchecked",
+      "group": "happy",
+      "service": "all",
+      "step": "home",
+      "title": "Home · hoá đơn đã lưu chưa kiểm tra",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "Mobile không tự tính toán state",
+      "figma_node": "40018622:28033",
+      "pattern": "Home",
+      "props": {
+        "state": "unchecked"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-saved-unchecked"
+      },
+      "chart_label": "Card State 1 · nút Kiểm tra",
+      "status": "built"
+    },
+    {
+      "id": "home-empty",
+      "group": "empty",
+      "service": "all",
+      "step": "home",
+      "title": "Home · chưa có hoá đơn đã lưu",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28010",
+      "pattern": "Home",
+      "props": {
+        "state": "empty-saved"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-no-saved"
+      },
+      "chart_label": "Chưa lưu hoá đơn · chọn dịch vụ ở trên",
+      "status": "built"
+    },
+    {
+      "id": "home-history",
+      "group": "happy",
+      "service": "all",
+      "step": "home",
+      "title": "Home · tab Lịch sử (sổ ví chung)",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Lịch Sử Giao Dịch - Hiển thị nguồn tiền thanh toán & tài khoản",
+      "figma_node": null,
+      "pattern": "Home",
+      "props": {
+        "tab": "history"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-history"
+      },
+      "chart_label": "Lịch sử = sổ giao dịch ví, chỉ VAS",
+      "status": "built"
+    },
+    {
+      "id": "home-step-electric",
+      "group": "happy",
+      "service": "electric",
+      "step": "home",
+      "title": "Home · bấm electric → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "electric"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-electric"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Điện · ô nhập mã mở ngay",
+      "status": "built"
+    },
+    {
+      "id": "home-step-water",
+      "group": "happy",
+      "service": "water",
+      "step": "home",
+      "title": "Home · bấm water → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "water"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-water"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Nước · danh sách NCC",
+      "status": "built"
+    },
+    {
+      "id": "home-step-internet",
+      "group": "happy",
+      "service": "internet",
+      "step": "home",
+      "title": "Home · bấm internet → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "internet"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-internet"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Internet · danh sách NCC",
+      "status": "built"
+    },
+    {
+      "id": "home-step-loan",
+      "group": "happy",
+      "service": "loan",
+      "step": "home",
+      "title": "Home · bấm loan → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "loan"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-loan"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Khoản vay · danh sách tổ chức",
+      "status": "built"
+    },
+    {
+      "id": "home-step-topup",
+      "group": "happy",
+      "service": "topup",
+      "step": "home",
+      "title": "Home · bấm topup → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "topup"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-topup"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Nạp tiền · SĐT tự điền",
+      "status": "built"
+    },
+    {
+      "id": "home-step-data",
+      "group": "happy",
+      "service": "data",
+      "step": "home",
+      "title": "Home · bấm data → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "data"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-data"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Mua data · SĐT tự điền",
+      "status": "built"
+    },
+    {
+      "id": "home-step-card",
+      "group": "happy",
+      "service": "card",
+      "step": "home",
+      "title": "Home · bấm card → bước đầu inline",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "Home ?step= (BillInputScreen/ProviderScreen/MobileService)",
+      "props": {
+        "step": "card"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-step-card"
+      },
+      "chart_label": "Icon bay vào tiêu đề · Mua mã thẻ · nhà mạng theo SĐT",
+      "status": "built"
+    },
+    {
+      "id": "home-load-error",
+      "group": "error",
+      "service": "all",
+      "step": "home",
+      "title": "Không tải được danh sách dịch vụ",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "\"Không tải được danh sách dịch vụ. Vui lòng thử lại.\" kèm nút Retry",
+      "figma_node": null,
+      "pattern": "Home + EmptyState (actionLabel Thử lại)",
+      "props": {
+        "state": "load-error"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-load-error"
+      },
+      "chart_label": "Lỗi tải dịch vụ · nút Thử lại",
+      "status": "built"
+    },
+    {
+      "id": "water-provider-list",
+      "group": "happy",
+      "service": "water",
+      "step": "provider",
+      "title": "Danh sách NCC + tìm kiếm",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị searchbar + danh sách đầy đủ các nhà cung cấp ACTIVE (logo + tên); search theo tên (debounce 300ms)",
+      "figma_node": "40018622:29771",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "water"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "water-provider-focus-list"
+      },
+      "chart_label": "Tìm NCC · lọc theo tên",
+      "status": "built"
+    },
+    {
+      "id": "water-provider-found",
+      "group": "happy",
+      "service": "water",
+      "step": "provider",
+      "title": "Tìm có kết quả",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29780",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "water",
+        "state": "has-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "water-provider-has-result"
+      },
+      "chart_label": "Gõ tên · còn 1 dòng",
+      "status": "built"
+    },
+    {
+      "id": "water-provider-empty",
+      "group": "empty",
+      "service": "water",
+      "step": "provider",
+      "title": "Tìm không có kết quả",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "không tìm thấy → empty state \"Không tìm thấy tổ chức\"",
+      "figma_node": "40018622:29785",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "water",
+        "state": "no-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "water-provider-no-result"
+      },
+      "chart_label": "Không tìm thấy NCC",
+      "status": "built"
+    },
+    {
+      "id": "internet-provider-list",
+      "group": "happy",
+      "service": "internet",
+      "step": "provider",
+      "title": "Danh sách NCC + tìm kiếm",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị searchbar + danh sách đầy đủ các nhà cung cấp ACTIVE (logo + tên); search theo tên (debounce 300ms)",
+      "figma_node": "40018622:29945",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "internet"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "internet-provider-focus-list"
+      },
+      "chart_label": "Tìm NCC · lọc theo tên",
+      "status": "built"
+    },
+    {
+      "id": "internet-provider-found",
+      "group": "happy",
+      "service": "internet",
+      "step": "provider",
+      "title": "Tìm có kết quả",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29960",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "internet",
+        "state": "has-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "internet-provider-has-result"
+      },
+      "chart_label": "Gõ tên · còn 1 dòng",
+      "status": "built"
+    },
+    {
+      "id": "internet-provider-empty",
+      "group": "empty",
+      "service": "internet",
+      "step": "provider",
+      "title": "Tìm không có kết quả",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "không tìm thấy → empty state \"Không tìm thấy tổ chức\"",
+      "figma_node": "40018622:29950",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "internet",
+        "state": "no-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "internet-provider-no-result"
+      },
+      "chart_label": "Không tìm thấy NCC",
+      "status": "built"
+    },
+    {
+      "id": "loan-provider-list",
+      "group": "happy",
+      "service": "loan",
+      "step": "provider",
+      "title": "Danh sách NCC + tìm kiếm",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị searchbar + danh sách đầy đủ các nhà cung cấp ACTIVE (logo + tên); search theo tên (debounce 300ms)",
+      "figma_node": "40018622:30153",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "loan"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "loan-search-focus"
+      },
+      "chart_label": "Tìm NCC · lọc theo tên",
+      "status": "built"
+    },
+    {
+      "id": "loan-provider-found",
+      "group": "happy",
+      "service": "loan",
+      "step": "provider",
+      "title": "Tìm có kết quả",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:30171",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "loan",
+        "state": "has-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "loan-provider-has-result"
+      },
+      "chart_label": "Gõ tên · còn 1 dòng",
+      "status": "built"
+    },
+    {
+      "id": "loan-provider-empty",
+      "group": "empty",
+      "service": "loan",
+      "step": "provider",
+      "title": "Tìm không có kết quả",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "không tìm thấy → empty state \"Không tìm thấy tổ chức\"",
+      "figma_node": "40018622:30159",
+      "pattern": "ProviderScreen",
+      "props": {
+        "type": "loan",
+        "state": "no-result"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "loan-provider-no-result"
+      },
+      "chart_label": "Không tìm thấy NCC",
+      "status": "built"
+    },
+    {
+      "id": "provider-maintenance",
+      "group": "limit",
+      "service": "bill",
+      "step": "provider",
+      "title": "NCC bảo trì trong danh sách",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "NCC đó hiển thị trong danh sách với badge \"Bảo trì\" màu xám; item ở trạng thái disabled, không thể tap",
+      "figma_node": "40018622:30153",
+      "pattern": "ProviderScreen (Provider.maintenance)",
+      "props": {
+        "type": "loan"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "loan-search-focus"
+      },
+      "chart_label": "Home Credit · badge Bảo trì · không bấm được",
+      "status": "built",
+      "note": "Chỉ có fixture bảo trì ở Khoản vay; Nước/Internet cần thêm 1 NCC bảo trì nếu muốn chụp riêng."
+    },
+    {
+      "id": "provider-load-error",
+      "group": "error",
+      "service": "bill",
+      "step": "provider",
+      "title": "Không tải được danh sách NCC",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "\"Không tải được danh sách dịch vụ. Vui lòng thử lại.\" kèm nút Retry",
+      "figma_node": null,
+      "pattern": "ProviderScreen + EmptyState (Thử lại)",
+      "props": {
+        "state": "load-error"
+      },
+      "catalog": {
+        "screen": "bill-provider",
+        "state": "provider-load-error"
+      },
+      "chart_label": "Lỗi tải NCC · Thử lại → tải lại",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-empty",
+      "group": "happy",
+      "service": "electric",
+      "step": "input",
+      "title": "Nhập mã · trống",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "nhà cung cấp \"Điện lực Việt Nam\" hiển thị cố định ... keyboard tự động xuất hiện",
+      "figma_node": "40018622:29638",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "electric"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-empty"
+      },
+      "chart_label": "Ô mã trống · bàn phím · Dán · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-filled",
+      "group": "happy",
+      "service": "electric",
+      "step": "input",
+      "title": "Nhập mã · đã nhập/dán",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29641",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "electric",
+        "state": "filled"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-filled"
+      },
+      "chart_label": "Đã nhập mã · Tiếp tục mở",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-not-found",
+      "group": "error",
+      "service": "electric",
+      "step": "lookup",
+      "title": "Tra cứu · không tìm thấy mã",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29753",
+      "pattern": "BillInputScreen + NotFoundDialog",
+      "props": {
+        "type": "electric",
+        "state": "not-found"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-not-found-dialog"
+      },
+      "chart_label": "Mã sai · dialog Thông báo",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-no-due",
+      "group": "empty",
+      "service": "electric",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, đã lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog hiển thị: \"Chưa có hóa đơn cần thanh toán. Vui lòng kiểm tra lại sau.\"",
+      "figma_node": "40018622:29683",
+      "pattern": "BillInputScreen + NoDueDialog(lookup)",
+      "props": {
+        "type": "electric",
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-no-due-dialog"
+      },
+      "chart_label": "Không nợ · Đã hiểu",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-no-due-save",
+      "group": "empty",
+      "service": "electric",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, chưa lưu → gợi ý lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "nút Không lưu và nút Lưu hoá đơn",
+      "figma_node": "40018622:29673",
+      "pattern": "BillInputScreen + NoDueSaveDialog",
+      "props": {
+        "type": "electric",
+        "state": "no-due-save"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-no-due-save-dialog"
+      },
+      "chart_label": "Không nợ · Lưu hoá đơn / Không lưu",
+      "status": "built"
+    },
+    {
+      "id": "electric-input-guide",
+      "group": "happy",
+      "service": "electric",
+      "step": "input",
+      "title": "Cách tra cứu mã · ảnh mẫu + phóng to",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "Photo Viewer mở full-screen với ảnh hóa đơn mẫu; caption hướng dẫn hiển thị; hỗ trợ pinch-to-zoom",
+      "figma_node": "40018622:29754",
+      "pattern": "BillInputScreen photoview",
+      "props": {
+        "type": "electric",
+        "state": "photoview"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-photoview"
+      },
+      "chart_label": "Ảnh hoá đơn mẫu · chạm để phóng to (photoview-zoom)",
+      "status": "built"
+    },
+    {
+      "id": "water-input-empty",
+      "group": "happy",
+      "service": "water",
+      "step": "input",
+      "title": "Nhập mã · trống",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "keyboard tự động focus vào ô nhập mã KH",
+      "figma_node": "40018622:29790",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "water"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-empty"
+      },
+      "chart_label": "Ô mã trống · bàn phím · Dán · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "water-input-filled",
+      "group": "happy",
+      "service": "water",
+      "step": "input",
+      "title": "Nhập mã · đã nhập/dán",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29793",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "water",
+        "state": "filled"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-filled"
+      },
+      "chart_label": "Đã nhập mã · Tiếp tục mở",
+      "status": "built"
+    },
+    {
+      "id": "water-input-not-found",
+      "group": "error",
+      "service": "water",
+      "step": "lookup",
+      "title": "Tra cứu · không tìm thấy mã",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29924",
+      "pattern": "BillInputScreen + NotFoundDialog",
+      "props": {
+        "type": "water",
+        "state": "not-found"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-not-found-dialog"
+      },
+      "chart_label": "Mã sai · dialog Thông báo",
+      "status": "built"
+    },
+    {
+      "id": "water-input-no-due",
+      "group": "empty",
+      "service": "water",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, đã lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog hiển thị: \"Chưa có hóa đơn cần thanh toán. Vui lòng kiểm tra lại sau.\"",
+      "figma_node": "40018622:29844",
+      "pattern": "BillInputScreen + NoDueDialog(lookup)",
+      "props": {
+        "type": "water",
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-no-due-dialog"
+      },
+      "chart_label": "Không nợ · Đã hiểu",
+      "status": "built"
+    },
+    {
+      "id": "water-input-no-due-save",
+      "group": "empty",
+      "service": "water",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, chưa lưu → gợi ý lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "nút Không lưu và nút Lưu hoá đơn",
+      "figma_node": "40018622:29834",
+      "pattern": "BillInputScreen + NoDueSaveDialog",
+      "props": {
+        "type": "water",
+        "state": "no-due-save"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-no-due-save-dialog"
+      },
+      "chart_label": "Không nợ · Lưu hoá đơn / Không lưu",
+      "status": "built"
+    },
+    {
+      "id": "water-input-guide",
+      "group": "happy",
+      "service": "water",
+      "step": "input",
+      "title": "Cách tra cứu mã · ảnh mẫu + phóng to",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "Photo Viewer mở full-screen với ảnh hóa đơn mẫu; caption hướng dẫn hiển thị; hỗ trợ pinch-to-zoom",
+      "figma_node": "40018622:29927",
+      "pattern": "BillInputScreen photoview",
+      "props": {
+        "type": "water",
+        "state": "photoview"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "water-input-photoview"
+      },
+      "chart_label": "Ảnh hoá đơn mẫu · chạm để phóng to (photoview-zoom)",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-empty",
+      "group": "happy",
+      "service": "internet",
+      "step": "input",
+      "title": "Nhập mã · trống",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "keyboard tự động focus vào ô nhập mã KH",
+      "figma_node": "40018622:29966",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "internet"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-empty"
+      },
+      "chart_label": "Ô mã trống · bàn phím · Dán · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-filled",
+      "group": "happy",
+      "service": "internet",
+      "step": "input",
+      "title": "Nhập mã · đã nhập/dán",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29969",
+      "pattern": "BillInputScreen",
+      "props": {
+        "type": "internet",
+        "state": "filled"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-filled"
+      },
+      "chart_label": "Đã nhập mã · Tiếp tục mở",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-not-found",
+      "group": "error",
+      "service": "internet",
+      "step": "lookup",
+      "title": "Tra cứu · không tìm thấy mã",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:30099",
+      "pattern": "BillInputScreen + NotFoundDialog",
+      "props": {
+        "type": "internet",
+        "state": "not-found"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-not-found-dialog"
+      },
+      "chart_label": "Mã sai · dialog Thông báo",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-no-due",
+      "group": "empty",
+      "service": "internet",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, đã lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog hiển thị: \"Chưa có hóa đơn cần thanh toán. Vui lòng kiểm tra lại sau.\"",
+      "figma_node": "40018622:30025",
+      "pattern": "BillInputScreen + NoDueDialog(lookup)",
+      "props": {
+        "type": "internet",
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-no-due-dialog"
+      },
+      "chart_label": "Không nợ · Đã hiểu",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-no-due-save",
+      "group": "empty",
+      "service": "internet",
+      "step": "lookup",
+      "title": "Tra cứu · không nợ, chưa lưu → gợi ý lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "nút Không lưu và nút Lưu hoá đơn",
+      "figma_node": "40018622:30015",
+      "pattern": "BillInputScreen + NoDueSaveDialog",
+      "props": {
+        "type": "internet",
+        "state": "no-due-save"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-no-due-save-dialog"
+      },
+      "chart_label": "Không nợ · Lưu hoá đơn / Không lưu",
+      "status": "built"
+    },
+    {
+      "id": "internet-input-guide",
+      "group": "happy",
+      "service": "internet",
+      "step": "input",
+      "title": "Cách tra cứu mã · ảnh mẫu + phóng to",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "Photo Viewer mở full-screen với ảnh hóa đơn mẫu; caption hướng dẫn hiển thị; hỗ trợ pinch-to-zoom",
+      "figma_node": "40018622:30102",
+      "pattern": "BillInputScreen photoview",
+      "props": {
+        "type": "internet",
+        "state": "photoview"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-photoview"
+      },
+      "chart_label": "Ảnh hoá đơn mẫu · chạm để phóng to (photoview-zoom)",
+      "status": "built"
+    },
+    {
+      "id": "bill-input-invalid",
+      "group": "error",
+      "service": "bill",
+      "step": "input",
+      "title": "Mã sai định dạng · lỗi dưới ô",
+      "source": "PRD",
+      "prd": "VT",
+      "prd_quote": "Min length: 3, Max length: 50, Ký tự cho phép: Chữ, Số và ký tự đặc biệt ‘_', '-’",
+      "figma_node": null,
+      "pattern": "BillInputScreen (error TextField)",
+      "props": {
+        "type": "electric",
+        "code": "a!"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-invalid"
+      },
+      "chart_label": "Mã <3 ký tự / ký tự lạ · lỗi đỏ · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "bill-input-loading",
+      "group": "happy",
+      "service": "bill",
+      "step": "lookup",
+      "title": "Đang tra cứu",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "nút \"Tra cứu\" và \"Thanh toán\" ở trạng thái disabled trong suốt quá trình loading",
+      "figma_node": null,
+      "pattern": "BillInputScreen (Tiếp tục isLoading)",
+      "props": {
+        "type": "electric",
+        "state": "loading"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-loading"
+      },
+      "chart_label": "Bấm Tiếp tục · nút quay · rồi in hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "bill-input-provider-error",
+      "group": "error",
+      "service": "bill",
+      "step": "lookup",
+      "title": "Tra cứu lỗi nhà cung cấp",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "\"Không thể kiểm tra thông tin hóa đơn. Vui lòng thử lại sau\"",
+      "figma_node": null,
+      "pattern": "BillInputScreen + VasToast(error)",
+      "props": {
+        "type": "electric",
+        "state": "provider-error"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-provider-error-toast"
+      },
+      "chart_label": "NCC lỗi/timeout · toast · ở lại màn nhập",
+      "status": "built"
+    },
+    {
+      "id": "bill-input-guide-failed",
+      "group": "error",
+      "service": "bill",
+      "step": "input",
+      "title": "Không tải được ảnh hướng dẫn",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "Photo Viewer không mở; hiển thị toast nhẹ \"Không tải được hướng dẫn. Vui lòng thử lại.\"",
+      "figma_node": null,
+      "pattern": "BillInputScreen + VasToast(error)",
+      "props": {
+        "type": "electric",
+        "state": "guide-failed"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "input-guide-failed-toast"
+      },
+      "chart_label": "Ảnh mẫu lỗi · toast · giữ màn nhập",
+      "status": "built"
+    },
+    {
+      "id": "internet-code-label",
+      "group": "happy",
+      "service": "internet",
+      "step": "input",
+      "title": "Nhãn ô mã theo NCC",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "placeholder/label field mã KH cập nhật theo NCC đó (vd: \"Mã hợp đồng\", \"Mã khách hàng\", \"Số thuê bao\")",
+      "figma_node": null,
+      "pattern": "BillInputScreen (codeLabel theo Provider)",
+      "props": {
+        "type": "internet",
+        "provider": "viettel-telecom"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "internet-input-code-label"
+      },
+      "chart_label": "Đổi NCC · nhãn ô mã đổi theo",
+      "status": "built"
+    },
+    {
+      "id": "loan-method-list",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "Tra cứu theo · nhiều hình thức",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "bottom sheet \"Theo hình thức nào?\" với 2 option",
+      "figma_node": "40018622:30178",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-method-list"
+      },
+      "chart_label": "Ô Tra cứu theo · Mã hợp đồng / CCCD",
+      "status": "built"
+    },
+    {
+      "id": "loan-contract-empty",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "Mã hợp đồng · trống",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "bottom sheet \"Theo hình thức nào?\" với 2 option",
+      "figma_node": "40018622:30116",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit",
+        "method": "contract"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-contract-empty"
+      },
+      "chart_label": "Mã HĐ trống · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "loan-contract-filled",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "Mã hợp đồng · đã nhập",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "bottom sheet \"Theo hình thức nào?\" với 2 option",
+      "figma_node": "40018622:30119",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit",
+        "method": "contract",
+        "state": "filled"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-contract-filled"
+      },
+      "chart_label": "Đã nhập mã HĐ · Tiếp tục mở",
+      "status": "built"
+    },
+    {
+      "id": "loan-single-method",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "Tổ chức chỉ 1 hình thức",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "nếu provider chỉ hỗ trợ 1 hình thức thì bỏ qua bước này",
+      "figma_node": "40018622:30125",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "ocb"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-contract-single-empty"
+      },
+      "chart_label": "1 hình thức · bỏ bước chọn",
+      "status": "built"
+    },
+    {
+      "id": "loan-cccd-empty",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "CCCD/CMND · trống",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "bottom sheet \"Theo hình thức nào?\" với 2 option",
+      "figma_node": "40018622:30196",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit",
+        "method": "cccd"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-cccd-empty"
+      },
+      "chart_label": "CCCD trống · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "loan-cccd-filled",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "CCCD/CMND · đã nhập",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "bottom sheet \"Theo hình thức nào?\" với 2 option",
+      "figma_node": "40018622:30193",
+      "pattern": "BillInputScreen (loan)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit",
+        "method": "cccd",
+        "state": "filled"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-cccd-filled"
+      },
+      "chart_label": "9 hoặc 12 số · Tiếp tục mở",
+      "status": "built"
+    },
+    {
+      "id": "loan-not-found-inline",
+      "group": "error",
+      "service": "loan",
+      "step": "lookup",
+      "title": "Không tìm thấy khoản nợ · lỗi inline",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hiển thị lỗi inline ngay bên dưới input: \"Không hợp lệ hoặc không tìm thấy khoản nợ\"; nút \"Tiếp tục\" disabled",
+      "figma_node": "40018622:30310",
+      "pattern": "BillInputScreen (invalid inline)",
+      "props": {
+        "type": "loan",
+        "provider": "fe-credit",
+        "state": "not-found"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-input-not-found-dialog"
+      },
+      "chart_label": "Sai mã · lỗi đỏ dưới ô · sửa mới mở Tiếp tục",
+      "status": "built",
+      "note": "Catalog loan-input-not-found-dialog (Figma dialog) bị PRD thay: URL state=not-found của loan phải hiện lỗi inline."
+    },
+    {
+      "id": "loan-no-due",
+      "group": "empty",
+      "service": "loan",
+      "step": "lookup",
+      "title": "Không có khoản vay cần thanh toán",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "\"Chưa có khoản vay cần thanh toán\" + nút \"Đã hiểu\" → đóng sheet, user ở lại màn nhập",
+      "figma_node": "40018622:30236",
+      "pattern": "BillInputScreen + NoDueDialog (copy khoản vay)",
+      "props": {
+        "type": "loan",
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-input-no-due-dialog"
+      },
+      "chart_label": "Không nợ · \"Chưa có khoản vay cần thanh toán\" · Đã hiểu",
+      "status": "built",
+      "note": "Có state, sai copy (đang \"hóa đơn\")."
+    },
+    {
+      "id": "loan-no-due-save",
+      "group": "empty",
+      "service": "loan",
+      "step": "lookup",
+      "title": "Không nợ, chưa lưu → gợi ý lưu",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:30226",
+      "pattern": "BillInputScreen + NoDueSaveDialog",
+      "props": {
+        "type": "loan",
+        "state": "no-due-save"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-input-no-due-save-dialog"
+      },
+      "chart_label": "Không nợ · Lưu / Không lưu",
+      "status": "built"
+    },
+    {
+      "id": "loan-guide",
+      "group": "happy",
+      "service": "loan",
+      "step": "input",
+      "title": "Cách tra cứu mã khoản vay",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:30313",
+      "pattern": "BillInputScreen photoview",
+      "props": {
+        "type": "loan",
+        "state": "photoview"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-input-photoview"
+      },
+      "chart_label": "Ảnh mẫu · phóng to",
+      "status": "built"
+    },
+    {
+      "id": "loan-cccd-multi-contract",
+      "group": "happy",
+      "service": "loan",
+      "step": "lookup",
+      "title": "CCCD ra nhiều hợp đồng · chọn 1",
+      "source": "PRD",
+      "prd": "VT",
+      "prd_quote": "trả về ListContractItem[] đầy đủ để VAS Gateway cho user chọn",
+      "figma_node": null,
+      "pattern": "BillInputScreen + VasSheet (ItemList hợp đồng, như sheet Tra cứu theo)",
+      "props": {
+        "type": "loan",
+        "method": "cccd",
+        "state": "contract-sheet"
+      },
+      "catalog": {
+        "screen": "bill-input",
+        "state": "loan-cccd-contract-sheet"
+      },
+      "chart_label": "CCCD có ≥2 HĐ · sheet chọn HĐ · in hoá đơn HĐ đó",
+      "status": "built"
+    },
+    {
+      "id": "electric-bill-due",
+      "group": "happy",
+      "service": "electric",
+      "step": "bill",
+      "title": "Hoá đơn in ra · có nợ, chưa lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "danh sách kỳ thanh toán (period + amount), tổng tiền, debitFee (nếu > 0), cusFee (nếu > 0)",
+      "figma_node": "40018622:28193",
+      "pattern": "BillDetail (tờ hoá đơn + PaymentExtras)",
+      "props": {
+        "type": "electric",
+        "state": "unsaved",
+        "print": 1
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-due"
+      },
+      "chart_label": "In hoá đơn · nhiều kỳ · Lưu ở góc",
+      "status": "built"
+    },
+    {
+      "id": "electric-bill-due-saved",
+      "group": "happy",
+      "service": "electric",
+      "step": "bill",
+      "title": "Hoá đơn có nợ · đã lưu từ trước",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "ẩn hoàn toàn strip lưu",
+      "figma_node": "40018622:29650",
+      "pattern": "BillDetail",
+      "props": {
+        "type": "electric",
+        "state": "due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-due-already-saved"
+      },
+      "chart_label": "Đã lưu · không hỏi lưu · icon xoá",
+      "status": "built"
+    },
+    {
+      "id": "electric-bill-just-saved",
+      "group": "happy",
+      "service": "electric",
+      "step": "bill",
+      "title": "Vừa lưu trên tờ hoá đơn",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang trạng thái ✅ \"Hoá đơn của bạn đã được lưu\"",
+      "figma_node": "40018622:29652",
+      "pattern": "BillDetail + toast",
+      "props": {
+        "type": "electric",
+        "state": "just-saved"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-due-just-saved"
+      },
+      "chart_label": "Bấm Lưu · toast Đã lưu hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "electric-bill-insufficient",
+      "group": "limit",
+      "service": "electric",
+      "step": "pay",
+      "title": "Số dư ví không đủ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog \"Số dư ví không đủ\" + nút \"Nạp thêm\" + nút \"Thoát\"",
+      "figma_node": "40018622:28188",
+      "pattern": "BillDetail + InsufficientDialog",
+      "props": {
+        "type": "electric",
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-insufficient-dialog"
+      },
+      "chart_label": "Thanh toán khi thiếu tiền · Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "water-bill-due",
+      "group": "happy",
+      "service": "water",
+      "step": "bill",
+      "title": "Hoá đơn in ra · có nợ, chưa lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "danh sách kỳ thanh toán (period + amount), tổng tiền, debitFee (nếu > 0), cusFee (nếu > 0)",
+      "figma_node": "40018622:29816",
+      "pattern": "BillDetail (tờ hoá đơn + PaymentExtras)",
+      "props": {
+        "type": "water",
+        "state": "unsaved",
+        "print": 1
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "water-detail-due"
+      },
+      "chart_label": "In hoá đơn · nhiều kỳ · Lưu ở góc",
+      "status": "built"
+    },
+    {
+      "id": "water-bill-due-saved",
+      "group": "happy",
+      "service": "water",
+      "step": "bill",
+      "title": "Hoá đơn có nợ · đã lưu từ trước",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "ẩn hoàn toàn strip lưu",
+      "figma_node": "40018622:29815",
+      "pattern": "BillDetail",
+      "props": {
+        "type": "water",
+        "state": "due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "water-detail-due-already-saved"
+      },
+      "chart_label": "Đã lưu · không hỏi lưu · icon xoá",
+      "status": "built"
+    },
+    {
+      "id": "water-bill-just-saved",
+      "group": "happy",
+      "service": "water",
+      "step": "bill",
+      "title": "Vừa lưu trên tờ hoá đơn",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang trạng thái ✅ \"Hoá đơn của bạn đã được lưu\"",
+      "figma_node": "40018622:29817",
+      "pattern": "BillDetail + toast",
+      "props": {
+        "type": "water",
+        "state": "just-saved"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "water-detail-due-just-saved"
+      },
+      "chart_label": "Bấm Lưu · toast Đã lưu hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "water-bill-insufficient",
+      "group": "limit",
+      "service": "water",
+      "step": "pay",
+      "title": "Số dư ví không đủ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog \"Số dư ví không đủ\" + nút \"Nạp thêm\" + nút \"Thoát\"",
+      "figma_node": "40018622:29850",
+      "pattern": "BillDetail + InsufficientDialog",
+      "props": {
+        "type": "water",
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "water-detail-insufficient-dialog"
+      },
+      "chart_label": "Thanh toán khi thiếu tiền · Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "internet-bill-due",
+      "group": "happy",
+      "service": "internet",
+      "step": "bill",
+      "title": "Hoá đơn in ra · có nợ, chưa lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "danh sách kỳ thanh toán (period + amount), tổng tiền, debitFee (nếu > 0), cusFee (nếu > 0)",
+      "figma_node": "40018622:29997",
+      "pattern": "BillDetail (tờ hoá đơn + PaymentExtras)",
+      "props": {
+        "type": "internet",
+        "state": "unsaved",
+        "print": 1
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "internet-detail-due"
+      },
+      "chart_label": "In hoá đơn · nhiều kỳ · Lưu ở góc",
+      "status": "built"
+    },
+    {
+      "id": "internet-bill-due-saved",
+      "group": "happy",
+      "service": "internet",
+      "step": "bill",
+      "title": "Hoá đơn có nợ · đã lưu từ trước",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "ẩn hoàn toàn strip lưu",
+      "figma_node": "40018622:29996",
+      "pattern": "BillDetail",
+      "props": {
+        "type": "internet",
+        "state": "due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "internet-detail-due-already-saved"
+      },
+      "chart_label": "Đã lưu · không hỏi lưu · icon xoá",
+      "status": "built"
+    },
+    {
+      "id": "internet-bill-just-saved",
+      "group": "happy",
+      "service": "internet",
+      "step": "bill",
+      "title": "Vừa lưu trên tờ hoá đơn",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang trạng thái ✅ \"Hoá đơn của bạn đã được lưu\"",
+      "figma_node": "40018622:29998",
+      "pattern": "BillDetail + toast",
+      "props": {
+        "type": "internet",
+        "state": "just-saved"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "internet-detail-due-just-saved"
+      },
+      "chart_label": "Bấm Lưu · toast Đã lưu hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "internet-bill-insufficient",
+      "group": "limit",
+      "service": "internet",
+      "step": "pay",
+      "title": "Số dư ví không đủ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog \"Số dư ví không đủ\" + nút \"Nạp thêm\" + nút \"Thoát\"",
+      "figma_node": "40018622:29993",
+      "pattern": "BillDetail + InsufficientDialog",
+      "props": {
+        "type": "internet",
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "internet-detail-insufficient-dialog"
+      },
+      "chart_label": "Thanh toán khi thiếu tiền · Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "loan-bill-due",
+      "group": "happy",
+      "service": "loan",
+      "step": "bill",
+      "title": "Hoá đơn in ra · có nợ, chưa lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "danh sách kỳ thanh toán (period + amount), tổng tiền, debitFee (nếu > 0), cusFee (nếu > 0)",
+      "figma_node": "40018622:30204",
+      "pattern": "BillDetail (tờ hoá đơn + PaymentExtras)",
+      "props": {
+        "type": "loan",
+        "state": "unsaved",
+        "print": 1
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "loan-detail-due"
+      },
+      "chart_label": "In hoá đơn · nhiều kỳ · Lưu ở góc",
+      "status": "built"
+    },
+    {
+      "id": "loan-bill-due-saved",
+      "group": "happy",
+      "service": "loan",
+      "step": "bill",
+      "title": "Hoá đơn có nợ · đã lưu từ trước",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "ẩn hoàn toàn strip lưu",
+      "figma_node": "40018622:30203",
+      "pattern": "BillDetail",
+      "props": {
+        "type": "loan",
+        "state": "due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "loan-detail-due-already-saved"
+      },
+      "chart_label": "Đã lưu · không hỏi lưu · icon xoá",
+      "status": "built"
+    },
+    {
+      "id": "loan-bill-just-saved",
+      "group": "happy",
+      "service": "loan",
+      "step": "bill",
+      "title": "Vừa lưu trên tờ hoá đơn",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang trạng thái ✅ \"Hoá đơn của bạn đã được lưu\"",
+      "figma_node": "40018622:30205",
+      "pattern": "BillDetail + toast",
+      "props": {
+        "type": "loan",
+        "state": "just-saved"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "loan-detail-due-just-saved"
+      },
+      "chart_label": "Bấm Lưu · toast Đã lưu hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "loan-bill-insufficient",
+      "group": "limit",
+      "service": "loan",
+      "step": "pay",
+      "title": "Số dư ví không đủ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog \"Số dư ví không đủ\" + nút \"Nạp thêm\" + nút \"Thoát\"",
+      "figma_node": "40018622:30144",
+      "pattern": "BillDetail + InsufficientDialog",
+      "props": {
+        "type": "loan",
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "loan-detail-insufficient-dialog"
+      },
+      "chart_label": "Thanh toán khi thiếu tiền · Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "bill-save-sheet",
+      "group": "happy",
+      "service": "bill",
+      "step": "bill",
+      "title": "Lưu hoá đơn · sheet tên gợi nhớ",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hệ thống gọi API lưu HĐ",
+      "figma_node": null,
+      "pattern": "BillDetail + NicknameSheet(allowEmpty)",
+      "props": {
+        "state": "nickname-empty"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-save"
+      },
+      "chart_label": "Bấm Lưu · nhập tên (tuỳ chọn) · Lưu",
+      "status": "built"
+    },
+    {
+      "id": "bill-pay-short-inline",
+      "group": "limit",
+      "service": "bill",
+      "step": "pay",
+      "title": "Thiếu số dư · báo dưới nguồn tiền",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "Disable nút xác nhận, hiển thị \"Số dư không đủ, cần nạp thêm [X]đ\"",
+      "figma_node": null,
+      "pattern": "BillDetail + PaymentExtras(short)",
+      "props": {
+        "id": "1",
+        "balance": "low"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-pay-short"
+      },
+      "chart_label": "Ví thiếu · dòng đỏ cần nạp thêm X · Thanh toán khoá · đổi nguồn mở lại",
+      "status": "built"
+    },
+    {
+      "id": "fee-none",
+      "group": "happy",
+      "service": "bill",
+      "step": "pay",
+      "title": "Phí · Không phí · chỉ số tiền",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "không hiển thị bất kỳ dòng phí nào",
+      "figma_node": "40018622:29422",
+      "pattern": "BillDetail (feeRows trên tờ hoá đơn)",
+      "props": {
+        "id": "1",
+        "fee": "none"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "confirm-no-fee"
+      },
+      "chart_label": "Không phí · chỉ số tiền",
+      "status": "built",
+      "note": "Bill page là xác nhận inline: sheet=pay bị bỏ qua, phí hiện trên tờ hoá đơn."
+    },
+    {
+      "id": "fee-provider",
+      "group": "happy",
+      "service": "bill",
+      "step": "pay",
+      "title": "Phí · 1 dòng Phí tiện ích từ NCC",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "1 dòng phí với label \"Phí tiện ích từ nhà cung cấp\"",
+      "figma_node": "40018622:29449",
+      "pattern": "BillDetail (feeRows trên tờ hoá đơn)",
+      "props": {
+        "id": "1",
+        "fee": "fixed"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "confirm-fee-provider"
+      },
+      "chart_label": "1 dòng Phí tiện ích từ NCC",
+      "status": "built",
+      "note": "Bill page là xác nhận inline: sheet=pay bị bỏ qua, phí hiện trên tờ hoá đơn."
+    },
+    {
+      "id": "fee-vinpay",
+      "group": "happy",
+      "service": "bill",
+      "step": "pay",
+      "title": "Phí · 1 dòng Phí dịch vụ VinPay",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "1 dòng phí với label \"Phí dịch vụ V-Smart Pay\"",
+      "figma_node": "40018622:29476",
+      "pattern": "BillDetail (feeRows trên tờ hoá đơn)",
+      "props": {
+        "id": "1",
+        "fee": "percent"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "confirm-fee-payment"
+      },
+      "chart_label": "1 dòng Phí dịch vụ VinPay",
+      "status": "built",
+      "note": "Bill page là xác nhận inline: sheet=pay bị bỏ qua, phí hiện trên tờ hoá đơn."
+    },
+    {
+      "id": "fee-both",
+      "group": "happy",
+      "service": "bill",
+      "step": "pay",
+      "title": "Phí · 2 dòng phí · tổng = tiền + 2 phí",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị 2 dòng phí riêng biệt",
+      "figma_node": "40018622:29504",
+      "pattern": "BillDetail (feeRows trên tờ hoá đơn)",
+      "props": {
+        "id": "1",
+        "fee": "both"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "confirm-two-fees"
+      },
+      "chart_label": "2 dòng phí · tổng = tiền + 2 phí",
+      "status": "built",
+      "note": "Bill page là xác nhận inline: sheet=pay bị bỏ qua, phí hiện trên tờ hoá đơn."
+    },
+    {
+      "id": "topup-fee-provider",
+      "group": "happy",
+      "service": "topup",
+      "step": "pay",
+      "title": "Nạp tiền · phí fixed",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "giá trị = số tiền hóa đơn/mệnh giá + cusFee + debitFee",
+      "figma_node": "40018622:29558",
+      "pattern": "MobileService + payment sheet",
+      "props": {
+        "state": "prefilled",
+        "sheet": "pay",
+        "fee": "fixed"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-confirm-fee-provider"
+      },
+      "chart_label": "Sheet xác nhận · dòng phí theo loại",
+      "status": "built"
+    },
+    {
+      "id": "topup-fee-vinpay",
+      "group": "happy",
+      "service": "topup",
+      "step": "pay",
+      "title": "Nạp tiền · phí percent",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "giá trị = số tiền hóa đơn/mệnh giá + cusFee + debitFee",
+      "figma_node": "40018622:29585",
+      "pattern": "MobileService + payment sheet",
+      "props": {
+        "state": "prefilled",
+        "sheet": "pay",
+        "fee": "percent"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-confirm-fee-vsp"
+      },
+      "chart_label": "Sheet xác nhận · dòng phí theo loại",
+      "status": "built"
+    },
+    {
+      "id": "topup-fee-both",
+      "group": "happy",
+      "service": "topup",
+      "step": "pay",
+      "title": "Nạp tiền · phí both",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "giá trị = số tiền hóa đơn/mệnh giá + cusFee + debitFee",
+      "figma_node": "40018622:29613",
+      "pattern": "MobileService + payment sheet",
+      "props": {
+        "state": "prefilled",
+        "sheet": "pay",
+        "fee": "both"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-confirm-two-fees"
+      },
+      "chart_label": "Sheet xác nhận · dòng phí theo loại",
+      "status": "built"
+    },
+    {
+      "id": "bill-pay-breakdown",
+      "group": "happy",
+      "service": "bill",
+      "step": "pay",
+      "title": "Chi tiết thanh toán",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "BillDetail + VasSheet",
+      "props": {
+        "id": "1",
+        "state": "breakdown"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-pay-breakdown"
+      },
+      "chart_label": "Bấm Số tiền · sheet từng kỳ + phí + tổng",
+      "status": "built"
+    },
+    {
+      "id": "bill-pay-voucher",
+      "group": "empty",
+      "service": "bill",
+      "step": "pay",
+      "title": "Thêm ưu đãi · chưa có",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29742",
+      "pattern": "BillDetail + VoucherSheet",
+      "props": {
+        "id": "1",
+        "state": "vouchers"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-pay-vouchers"
+      },
+      "chart_label": "Thêm ưu đãi · sheet trống",
+      "status": "built"
+    },
+    {
+      "id": "pay-source-linked",
+      "group": "source",
+      "service": "all",
+      "step": "pay",
+      "title": "Chọn nguồn liên kết (ngân hàng/Earn)",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Source Of Fund: thanh toán bằng các nguồn tiền khác nhau & triển xuyên suốt VinPay",
+      "figma_node": null,
+      "pattern": "PaymentExtras (MethodCards SOURCES)",
+      "props": {
+        "id": "1",
+        "source": "tcb"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-pay-source-bank"
+      },
+      "chart_label": "Chọn thẻ ngân hàng · nguồn đen + tick",
+      "status": "built"
+    },
+    {
+      "id": "auth-faceid",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Face ID quét",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "app yêu cầu xác thực: PIN hoặc biometric (Face ID / Fingerprint)",
+      "figma_node": "40018622:28181",
+      "pattern": "usePayment sheet=faceid",
+      "props": {
+        "id": "1",
+        "sheet": "faceid"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "confirm-faceid"
+      },
+      "chart_label": "Thanh toán · Face ID 1,4s → Smart OTP",
+      "status": "built",
+      "note": "D031: Face ID chỉ mở Smart OTP."
+    },
+    {
+      "id": "auth-faceid-retry",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Face ID sai lần 1",
+      "source": "PRD",
+      "prd": null,
+      "prd_quote": "D031: Face ID (sai 2 lần / chưa bật → PIN Smart OTP)",
+      "figma_node": null,
+      "pattern": "usePayment + FaceIdRetryDialog",
+      "props": {
+        "sheet": "faceid-retry"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-faceid-retry"
+      },
+      "chart_label": "Sai 1 lần · Thử lại Face ID / Huỷ",
+      "status": "built"
+    },
+    {
+      "id": "auth-faceid-failed",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Face ID sai 2 lần → PIN",
+      "source": "PRD",
+      "prd": null,
+      "prd_quote": "D031: sai 2 lần → PIN Smart OTP",
+      "figma_node": null,
+      "pattern": "usePayment + FaceIdFailedDialog",
+      "props": {
+        "sheet": "faceid-failed"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-faceid-failed"
+      },
+      "chart_label": "Sai 2 lần · Nhập mã PIN",
+      "status": "built"
+    },
+    {
+      "id": "auth-pin",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "PIN Smart OTP",
+      "source": "PRD",
+      "prd": null,
+      "prd_quote": "D031: PIN Smart OTP",
+      "figma_node": null,
+      "pattern": "usePayment PinStep",
+      "props": {
+        "sheet": "pin"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-pin"
+      },
+      "chart_label": "Nhập 6 số PIN · mở Smart OTP (sheet PIN của VAS)",
+      "status": "built"
+    },
+    {
+      "id": "auth-otp",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Mã Smart OTP 6 số + đếm ngược",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "yêu cầu xác thực bằng SoftOTP cho các giao dịch tài chính (thanh toán hóa đơn, nạp thẻ)",
+      "figma_node": null,
+      "pattern": "usePayment → PaymentAuthentication (core-wallet)",
+      "props": {
+        "sheet": "otp"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-otp"
+      },
+      "chart_label": "OTP 6 số · đếm ngược · Xác nhận → kết quả",
+      "status": "built"
+    },
+    {
+      "id": "auth-sotp-not-active",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Chưa kích hoạt Smart OTP",
+      "source": "PRD",
+      "prd": null,
+      "prd_quote": "D031: Chưa kích hoạt → luồng kích hoạt",
+      "figma_node": null,
+      "pattern": "Luồng kích hoạt Smart OTP của core-wallet (dùng chung)",
+      "props": {
+        "sotp": "inactive"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-sotp-activate"
+      },
+      "chart_label": "Chưa có Smart OTP · đi kích hoạt rồi quay lại",
+      "status": "built"
+    },
+    {
+      "id": "auth-bank-after-otp",
+      "group": "auth",
+      "service": "all",
+      "step": "auth",
+      "title": "Nguồn ngân hàng · xác thực bank sau Smart OTP",
+      "source": "PRD",
+      "prd": null,
+      "prd_quote": "D031: Bước xác thực của ngân hàng (TCB, Napas) đến SAU Smart OTP",
+      "figma_node": null,
+      "pattern": "PaymentAuthentication + bước bank của core-wallet",
+      "props": {
+        "source": "tcb"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-auth-bank-otp"
+      },
+      "chart_label": "Smart OTP xong · xác thực ngân hàng",
+      "status": "built"
+    },
+    {
+      "id": "pay-pending-block",
+      "group": "result",
+      "service": "bill",
+      "step": "pay",
+      "title": "Hoá đơn đang xử lý · không cho trả lại",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Card chuyển State 4 (nút disabled)",
+      "figma_node": null,
+      "pattern": "usePayment.start() → ReceiptScreen processing",
+      "props": {
+        "id": "1"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-pending"
+      },
+      "chart_label": "Còn GD đang xử lý · nút khoá 'Đang xử lý'; bấm Thanh toán lúc xử lý → mở lại kết quả Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "topup-autofill",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "SĐT của tôi · tự nhận nhà mạng · 50.000đ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hệ thống tự động autofill số điện thoại đăng ký VSP của KH và gọi API query nhà mạng",
+      "figma_node": "40018622:28449",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "autofill"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-autofill"
+      },
+      "chart_label": "SĐT của tôi · tự nhận nhà mạng · 50.000đ",
+      "status": "built"
+    },
+    {
+      "id": "topup-keyboard",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Chạm ô SĐT · bàn phím số",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "keyboard hiển thị",
+      "figma_node": "40018622:28455",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "keyboard"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-phone-focus-keyboard"
+      },
+      "chart_label": "Chạm ô SĐT · bàn phím số",
+      "status": "built"
+    },
+    {
+      "id": "topup-cleared",
+      "group": "error",
+      "service": "topup",
+      "step": "phone",
+      "title": "Xoá hết · placeholder",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "nếu user xóa hết → placeholder hiển thị",
+      "figma_node": "40018622:28460",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "cleared"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-phone-cleared"
+      },
+      "chart_label": "Xoá hết · placeholder",
+      "status": "built"
+    },
+    {
+      "id": "topup-typing",
+      "group": "error",
+      "service": "topup",
+      "step": "phone",
+      "title": "Chưa đủ 10 số · lỗi dưới ô · Nạp ngay khoá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "inline error: \"Số điện thoại phải có đúng 10 chữ số\"",
+      "figma_node": "40018622:28465",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "typing"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-phone-typing-invalid"
+      },
+      "chart_label": "Chưa đủ 10 số · lỗi dưới ô · Nạp ngay khoá",
+      "status": "built"
+    },
+    {
+      "id": "topup-complete",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Đủ 10 số · gọi nhận nhà mạng",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hệ thống gọi lại API query nhà mạng theo số điện thoại mới",
+      "figma_node": "40018622:28470",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "complete"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-phone-complete"
+      },
+      "chart_label": "Đủ 10 số · gọi nhận nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "topup-skeleton",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Đang nhận nhà mạng · skeleton mệnh giá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "skeleton hiển thị trên grid mệnh giá",
+      "figma_node": "40018622:28475",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "loading"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-skeleton"
+      },
+      "chart_label": "Đang nhận nhà mạng · skeleton mệnh giá",
+      "status": "built"
+    },
+    {
+      "id": "topup-updated",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Nhà mạng mới · mệnh giá mới",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "logo carrier + grid mệnh giá cập nhật",
+      "figma_node": "40018622:28480",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "updated"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-updated"
+      },
+      "chart_label": "Nhà mạng mới · mệnh giá mới",
+      "status": "built"
+    },
+    {
+      "id": "topup-chips",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Chip SĐT đã lưu theo lần dùng gần nhất",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "sorted by last_used_at DESC",
+      "figma_node": "40018622:28529",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "saved-chips"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-saved-chips"
+      },
+      "chart_label": "Chip SĐT đã lưu theo lần dùng gần nhất",
+      "status": "built"
+    },
+    {
+      "id": "topup-chip-selected",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Chọn chip · tự điền + nhận nhà mạng",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "ô nhập số điện thoại được autofill, nhà mạng tương ứng được chọn tự động",
+      "figma_node": "40018622:28539",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "chip-selected"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-saved-chip-selected"
+      },
+      "chart_label": "Chọn chip · tự điền + nhận nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "topup-chips-swiped",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Vuốt hàng chip",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28563",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "chips-swiped"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-saved-chips-swiped"
+      },
+      "chart_label": "Vuốt hàng chip",
+      "status": "built"
+    },
+    {
+      "id": "topup-maintenance-page",
+      "group": "limit",
+      "service": "topup",
+      "step": "phone",
+      "title": "Nhà mạng bảo trì · khu mệnh giá báo bảo trì",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "\"Nhà mạng {{provider}} đang bảo trì dịch vụ. Bạn hãy quay lại sau nhé!\"; nút \"Tiếp tục\" disabled",
+      "figma_node": "40018622:28508",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "maintenance"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-maintenance"
+      },
+      "chart_label": "Nhà mạng bảo trì · khu mệnh giá báo bảo trì",
+      "status": "built"
+    },
+    {
+      "id": "topup-carrier-unknown",
+      "group": "error",
+      "service": "topup",
+      "step": "phone",
+      "title": "Không nhận ra nhà mạng · Chọn nhà mạng",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "[Cần xác nhận UX/Tech] có cho phép KH chọn nhà mạng thủ công",
+      "figma_node": "40018622:28741",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "unknown"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-unknown"
+      },
+      "chart_label": "Không nhận ra nhà mạng · Chọn nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "topup-carrier-unsupported",
+      "group": "error",
+      "service": "topup",
+      "step": "phone",
+      "title": "Nhà mạng chưa hỗ trợ",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28746",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "unsupported"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-unsupported"
+      },
+      "chart_label": "Nhà mạng chưa hỗ trợ",
+      "status": "built"
+    },
+    {
+      "id": "topup-carrier-sheet",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Đổi nhà mạng · cảnh báo chuyển mạng giữ số · bảo trì khoá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "\"Vui lòng chỉ thay đổi nhà mạng khi bạn đã đăng ký chuyển mạng giữ số\"",
+      "figma_node": "40018622:28514",
+      "pattern": "MobileService + VasSheet",
+      "props": {
+        "sheet": "carrier"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-sheet"
+      },
+      "chart_label": "Đổi nhà mạng · cảnh báo chuyển mạng giữ số · bảo trì khoá",
+      "status": "built"
+    },
+    {
+      "id": "topup-carrier-pick",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Sau nhận diện lỗi · sheet Chọn nhà mạng",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28749",
+      "pattern": "MobileService + VasSheet",
+      "props": {
+        "sheet": "carrier-pick"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-carrier-pick-sheet"
+      },
+      "chart_label": "Sau nhận diện lỗi · sheet Chọn nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "topup-prefilled",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Từ Đã lưu bấm Nạp tiền",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "navigate sang Trang Nạp tiền điện thoại với số điện thoại và nhà mạng đã autofill",
+      "figma_node": "40018622:28329",
+      "pattern": "MobileService(topup)",
+      "props": {
+        "state": "prefilled"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-prefilled"
+      },
+      "chart_label": "SĐT đã lưu điền sẵn",
+      "status": "built"
+    },
+    {
+      "id": "topup-confirm",
+      "group": "happy",
+      "service": "topup",
+      "step": "pay",
+      "title": "Sheet xác nhận nạp tiền",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "tổng tiền (bold), SĐT, nhà cung cấp, mệnh giá, cusFee (nếu > 0), nguồn thanh toán; nút \"Xác thực giao dịch\"",
+      "figma_node": "40018622:28279",
+      "pattern": "usePayment sheet=pay",
+      "props": {
+        "state": "prefilled",
+        "sheet": "pay"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-confirm-sheet"
+      },
+      "chart_label": "Nạp ngay · sheet xác nhận · Xác thực giao dịch",
+      "status": "built"
+    },
+    {
+      "id": "topup-faceid",
+      "group": "auth",
+      "service": "topup",
+      "step": "auth",
+      "title": "Nạp tiền · Face ID",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28305",
+      "pattern": "usePayment sheet=faceid",
+      "props": {
+        "state": "prefilled",
+        "sheet": "faceid"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-confirm-faceid"
+      },
+      "chart_label": "Face ID → Smart OTP",
+      "status": "built"
+    },
+    {
+      "id": "topup-insufficient",
+      "group": "limit",
+      "service": "topup",
+      "step": "pay",
+      "title": "Nạp tiền · số dư không đủ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "dialog \"Số dư ví không đủ\" + nút \"Nạp thêm\" + nút \"Thoát\"",
+      "figma_node": "40018622:28308",
+      "pattern": "InsufficientDialog",
+      "props": {
+        "state": "prefilled",
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-insufficient-dialog"
+      },
+      "chart_label": "Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "topup-maintenance-dialog",
+      "group": "limit",
+      "service": "topup",
+      "step": "phone",
+      "title": "Nhà mạng bảo trì · mời mua mã thẻ ngay",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hiển thị ngay dialog thông báo \"Bạn có thể mua mã thẻ để tiếp tục dịch vụ\" kèm CTA \"Mua mã thẻ\", không cần chờ KH nhấn \"Nạp tiền\"",
+      "figma_node": null,
+      "pattern": "MobileService + MaintenanceDialog",
+      "props": {
+        "state": "maintenance",
+        "dialog": "maintenance"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-maintenance-dialog"
+      },
+      "chart_label": "Nhận ra nhà mạng bảo trì · dialog Mua mã thẻ / Đóng",
+      "status": "built"
+    },
+    {
+      "id": "topup-query-error",
+      "group": "error",
+      "service": "topup",
+      "step": "phone",
+      "title": "Gọi nhận nhà mạng lỗi chung",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hiển thị thông báo lỗi chung, cho phép KH thử lại, không hiển thị dialog bảo trì và không mặc định mệnh giá",
+      "figma_node": null,
+      "pattern": "MobileService + FeedbackState (Thử lại)",
+      "props": {
+        "state": "query-error"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-query-error"
+      },
+      "chart_label": "API lỗi · lỗi chung · Thử lại",
+      "status": "built"
+    },
+    {
+      "id": "topup-last-amount",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Mệnh giá theo lần nạp gần nhất",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hệ thống mặc định hiển thị mệnh giá của giao dịch gần nhất",
+      "figma_node": null,
+      "pattern": "MobileService (stored.tx.amount)",
+      "props": {
+        "state": "autofill",
+        "amount": "last"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-last-amount"
+      },
+      "chart_label": "Đã từng nạp số này · chọn sẵn mệnh giá lần trước, chưa có → 50.000đ (mặc định, chờ PO)",
+      "status": "built"
+    },
+    {
+      "id": "topup-contacts",
+      "group": "happy",
+      "service": "topup",
+      "step": "phone",
+      "title": "Mở danh bạ",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "chip đầu tiên là \"Mở danh bạ\"",
+      "figma_node": null,
+      "pattern": "MobileService + VasSheet contacts",
+      "props": {
+        "sheet": "contacts"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-contacts-sheet"
+      },
+      "chart_label": "Bấm Danh bạ · chọn số · tự điền",
+      "status": "built"
+    },
+    {
+      "id": "topup-no-saved-phone",
+      "group": "empty",
+      "service": "topup",
+      "step": "phone",
+      "title": "Chưa lưu số · ẩn hàng chip",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "chip section ẩn hoàn toàn, hiển thị màn hình nạp tiền thông thường",
+      "figma_node": null,
+      "pattern": "MobileService (phones rỗng)",
+      "props": {
+        "state": "autofill",
+        "phones": "empty"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-autofill"
+      },
+      "chart_label": "Không có SĐT lưu · không hiện chip",
+      "status": "built"
+    },
+    {
+      "id": "data-autofill",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "SĐT gần nhất · gói data theo nhà mạng",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "SĐT gần dùng nhất được autofill vào ô nhập; carrier tương ứng được detect",
+      "figma_node": "40018622:29042",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "autofill"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-autofill"
+      },
+      "chart_label": "SĐT gần nhất · gói data theo nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "data-keyboard",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Bàn phím số",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "keyboard hiển thị",
+      "figma_node": "40018622:28787",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "keyboard"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-phone-focus-keyboard"
+      },
+      "chart_label": "Bàn phím số",
+      "status": "built"
+    },
+    {
+      "id": "data-cleared",
+      "group": "error",
+      "service": "data",
+      "step": "phone",
+      "title": "Xoá hết · placeholder",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "nếu user xóa hết → placeholder hiển thị",
+      "figma_node": "40018622:28817",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "cleared"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-phone-cleared"
+      },
+      "chart_label": "Xoá hết · placeholder",
+      "status": "built"
+    },
+    {
+      "id": "data-typing",
+      "group": "error",
+      "service": "data",
+      "step": "phone",
+      "title": "Chưa đủ 10 số · Xong → lỗi",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "inline validation \"Số điện thoại chưa đủ 10 số\"",
+      "figma_node": "40018622:28832",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "typing"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-phone-typing-invalid"
+      },
+      "chart_label": "Chưa đủ 10 số · Xong → lỗi",
+      "status": "built"
+    },
+    {
+      "id": "data-complete",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Đủ 10 số",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28802",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "complete"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-phone-complete"
+      },
+      "chart_label": "Đủ 10 số",
+      "status": "built"
+    },
+    {
+      "id": "data-skeleton",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Skeleton gói data · Tiếp tục khoá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "khu vực gói data và carrier logo hiển thị skeleton; nút \"Tiếp tục\" disabled",
+      "figma_node": "40018622:28845",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "loading"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-skeleton"
+      },
+      "chart_label": "Skeleton gói data · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "data-updated",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Gói theo nhà mạng mới · nhóm theo số ngày",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "gói hiển thị theo section thời hạn: \"Gói 1 ngày\" , \"Gói 3 ngày\" , \"Gói 7 ngày\"",
+      "figma_node": "40018622:28860",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "updated"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-updated"
+      },
+      "chart_label": "Gói theo nhà mạng mới · nhóm theo số ngày",
+      "status": "built"
+    },
+    {
+      "id": "data-chips",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Chip SĐT đã lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "chip section hiển thị chip \"Mở danh bạ\" ở đầu",
+      "figma_node": "40018622:28972",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "saved-chips"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-saved-chips"
+      },
+      "chart_label": "Chip SĐT đã lưu",
+      "status": "built"
+    },
+    {
+      "id": "data-chip-selected",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Chọn chip · nhận nhà mạng · gói mới",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "ô nhập được autofill bằng SĐT đó; app detect carrier tương ứng → skeleton load",
+      "figma_node": "40018622:28951",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "chip-selected"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-saved-chip-selected"
+      },
+      "chart_label": "Chọn chip · nhận nhà mạng · gói mới",
+      "status": "built"
+    },
+    {
+      "id": "data-chips-swiped",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Vuốt hàng chip",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29023",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "chips-swiped"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-saved-chips-swiped"
+      },
+      "chart_label": "Vuốt hàng chip",
+      "status": "built"
+    },
+    {
+      "id": "data-maintenance",
+      "group": "limit",
+      "service": "data",
+      "step": "phone",
+      "title": "Nhà mạng bảo trì · khu gói báo bảo trì",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "khu vực gói data hiển thị maintenance state page",
+      "figma_node": "40018622:28908",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "maintenance"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-maintenance"
+      },
+      "chart_label": "Nhà mạng bảo trì · khu gói báo bảo trì",
+      "status": "built"
+    },
+    {
+      "id": "data-carrier-unknown",
+      "group": "error",
+      "service": "data",
+      "step": "phone",
+      "title": "Không nhận ra nhà mạng",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29219",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "unknown"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-unknown"
+      },
+      "chart_label": "Không nhận ra nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "data-carrier-unsupported",
+      "group": "error",
+      "service": "data",
+      "step": "phone",
+      "title": "Nhà mạng chưa hỗ trợ",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29228",
+      "pattern": "MobileService(data)",
+      "props": {
+        "state": "unsupported"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-unsupported"
+      },
+      "chart_label": "Nhà mạng chưa hỗ trợ",
+      "status": "built"
+    },
+    {
+      "id": "data-carrier-sheet",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Đổi nhà mạng · tự đóng · tải gói mới",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": null,
+      "figma_node": "40018622:28868",
+      "pattern": "MobileService(data) + VasSheet/usePayment",
+      "props": {
+        "sheet": "carrier"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-sheet"
+      },
+      "chart_label": "Đổi nhà mạng · tự đóng · tải gói mới",
+      "status": "built"
+    },
+    {
+      "id": "data-carrier-pick",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Chọn nhà mạng sau lỗi",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": null,
+      "figma_node": "40018622:29208",
+      "pattern": "MobileService(data) + VasSheet/usePayment",
+      "props": {
+        "sheet": "carrier-pick"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-carrier-pick-sheet"
+      },
+      "chart_label": "Chọn nhà mạng sau lỗi",
+      "status": "built"
+    },
+    {
+      "id": "data-confirm",
+      "group": "happy",
+      "service": "data",
+      "step": "pay",
+      "title": "Sheet xác nhận · SĐT, nhà mạng, gói, phí, tổng",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị đầy đủ: SĐT, nhà mạng, tên gói, dung lượng, thời hạn, giá gói, debitFee (nếu > 0), cusFee (nếu > 0), tổng tiền",
+      "figma_node": "40018622:29196",
+      "pattern": "MobileService(data) + VasSheet/usePayment",
+      "props": {
+        "sheet": "pay"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-confirm-sheet"
+      },
+      "chart_label": "Sheet xác nhận · SĐT, nhà mạng, gói, phí, tổng",
+      "status": "built"
+    },
+    {
+      "id": "data-faceid",
+      "group": "auth",
+      "service": "data",
+      "step": "pay",
+      "title": "Face ID → Smart OTP",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": null,
+      "figma_node": "40018622:29197",
+      "pattern": "MobileService(data) + VasSheet/usePayment",
+      "props": {
+        "sheet": "faceid"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-confirm-faceid"
+      },
+      "chart_label": "Face ID → Smart OTP",
+      "status": "built"
+    },
+    {
+      "id": "data-insufficient",
+      "group": "limit",
+      "service": "data",
+      "step": "pay",
+      "title": "Số dư không đủ · Nạp thêm / Thoát",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": null,
+      "figma_node": "40018622:29028",
+      "pattern": "MobileService(data) + VasSheet/usePayment",
+      "props": {
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-insufficient-dialog"
+      },
+      "chart_label": "Số dư không đủ · Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "data-no-pack",
+      "group": "happy",
+      "service": "data",
+      "step": "phone",
+      "title": "Chưa chọn gói · Tiếp tục khoá",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "nút \"Tiếp tục\" ở trạng thái disabled cho đến khi user chọn gói",
+      "figma_node": null,
+      "pattern": "MobileService(data) (packId=null)",
+      "props": {
+        "state": "autofill",
+        "pack": "none"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-autofill"
+      },
+      "chart_label": "Vào màn / đổi nhà mạng · chưa gói nào chọn · Tiếp tục khoá",
+      "status": "built",
+      "note": "Code đang chọn sẵn gói đầu."
+    },
+    {
+      "id": "data-empty-packages",
+      "group": "empty",
+      "service": "data",
+      "step": "phone",
+      "title": "Nhà mạng không có gói",
+      "source": "PRD",
+      "prd": "GW",
+      "prd_quote": "Response trả về nhà mạng với mệnh giás = []; App hiển thị empty state cho mệnh giá",
+      "figma_node": null,
+      "pattern": "MobileService(data) + FeedbackState",
+      "props": {
+        "state": "no-packages"
+      },
+      "catalog": {
+        "screen": "data",
+        "state": "data-no-packages"
+      },
+      "chart_label": "Không có gói · 'Không có mệnh giá khả dụng. Vui lòng thử lại.' · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "card-default",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Nhà mạng theo SĐT đăng ký · mệnh giá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "mặc định nhà mạng theo đầu số điện thoại đăng ký VSP của KH và mặc định mệnh giá 50.000đ",
+      "figma_node": "40018622:29241",
+      "pattern": "MobileService(card)",
+      "props": {
+        "state": "default"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-default"
+      },
+      "chart_label": "Nhà mạng theo SĐT đăng ký · mệnh giá",
+      "status": "built",
+      "note": "Code đang mặc định 100.000đ; PRD 50.000đ (xem card-default-50k)."
+    },
+    {
+      "id": "card-maintenance",
+      "group": "limit",
+      "service": "card",
+      "step": "card",
+      "title": "Nhà mạng bảo trì · Tiếp tục khoá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "grid mệnh giá ẩn; hiển thị: \"Nhà mạng {{provider}} đang bảo trì dịch vụ. Bạn hãy quay lại sau nhé!\"",
+      "figma_node": "40018622:29246",
+      "pattern": "MobileService(card)",
+      "props": {
+        "state": "maintenance"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-maintenance"
+      },
+      "chart_label": "Nhà mạng bảo trì · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "card-carrier-tap",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Đổi nhà mạng",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "carrier cũ bỏ chọn; nếu ACTIVE → skeleton → reload mệnh giá mới",
+      "figma_node": "40018622:29263",
+      "pattern": "MobileService(card)",
+      "props": {
+        "state": "tap"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-carrier-tap"
+      },
+      "chart_label": "Đổi nhà mạng",
+      "status": "built"
+    },
+    {
+      "id": "card-skeleton",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Skeleton mệnh giá",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "skeleton grid mệnh giá xuất hiện",
+      "figma_node": "40018622:29255",
+      "pattern": "MobileService(card)",
+      "props": {
+        "state": "loading"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-carrier-skeleton"
+      },
+      "chart_label": "Skeleton mệnh giá",
+      "status": "built"
+    },
+    {
+      "id": "card-updated",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Mệnh giá theo nhà mạng mới",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29260",
+      "pattern": "MobileService(card)",
+      "props": {
+        "state": "updated"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-carrier-updated"
+      },
+      "chart_label": "Mệnh giá theo nhà mạng mới",
+      "status": "built"
+    },
+    {
+      "id": "card-confirm",
+      "group": "happy",
+      "service": "card",
+      "step": "pay",
+      "title": "Sheet xác nhận mua mã thẻ",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "hiển thị: tổng tiền (bold), nhà cung cấp, số tiền mệnh giá, cusFee (chỉ khi > 0), nguồn thanh toán",
+      "figma_node": "40018622:29390",
+      "pattern": "usePayment sheet=pay",
+      "props": {
+        "sheet": "pay"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-confirm-sheet"
+      },
+      "chart_label": "Tiếp tục · sheet xác nhận · Xác thực giao dịch",
+      "status": "built",
+      "note": "Figma có frame, catalog chưa có state."
+    },
+    {
+      "id": "card-faceid",
+      "group": "auth",
+      "service": "card",
+      "step": "auth",
+      "title": "Mua mã thẻ · Face ID",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29391",
+      "pattern": "usePayment sheet=faceid",
+      "props": {
+        "sheet": "faceid"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-confirm-faceid"
+      },
+      "chart_label": "Face ID → Smart OTP",
+      "status": "built"
+    },
+    {
+      "id": "card-insufficient",
+      "group": "limit",
+      "service": "card",
+      "step": "pay",
+      "title": "Mua mã thẻ · số dư không đủ",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29313",
+      "pattern": "InsufficientDialog",
+      "props": {
+        "sheet": "insufficient"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-insufficient-dialog"
+      },
+      "chart_label": "Nạp thêm / Thoát",
+      "status": "built"
+    },
+    {
+      "id": "card-default-50k",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Lần đầu mua · mặc định 50.000đ",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "mặc định nhà mạng theo đầu số điện thoại đăng ký VSP của KH và mặc định mệnh giá 50.000đ",
+      "figma_node": "40018622:29241",
+      "pattern": "MobileService(card) (amount 50.000)",
+      "props": {
+        "state": "default"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-default"
+      },
+      "chart_label": "Chưa mua lần nào · chọn sẵn 50.000đ · số lượng 1 (mặc định, chờ PO)",
+      "status": "built"
+    },
+    {
+      "id": "card-last-purchase",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Theo lần mua gần nhất",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "mặc định nhà mạng và mệnh giá theo giao dịch mua mã thẻ gần nhất",
+      "figma_node": null,
+      "pattern": "MobileService(card) (stored.tx)",
+      "props": {
+        "state": "history"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-last-purchase"
+      },
+      "chart_label": "Đã mua · chọn sẵn nhà mạng + mệnh giá lần trước",
+      "status": "built"
+    },
+    {
+      "id": "card-from-topup-maintenance",
+      "group": "happy",
+      "service": "card",
+      "step": "card",
+      "title": "Từ Nạp tiền bảo trì sang · điền sẵn",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "chuyển KH sang màn Mua mã thẻ với nhà mạng (theo kết quả query) và mệnh giá đã xác định được prefill đúng",
+      "figma_node": null,
+      "pattern": "MobileService(card) ?carrier&amount",
+      "props": {
+        "carrier": "gmobile",
+        "amount": 50000
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-from-topup-maintenance"
+      },
+      "chart_label": "Từ dialog bảo trì · nhà mạng + mệnh giá điền sẵn",
+      "status": "built"
+    },
+    {
+      "id": "card-carrier-empty",
+      "group": "error",
+      "service": "card",
+      "step": "card",
+      "title": "Không xác định nhà mạng · để trống",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "để trống trường nhà mạng kèm placeholder hướng dẫn, không mặc định sai nhà mạng",
+      "figma_node": null,
+      "pattern": "MobileService(card) (SelectField 'Chọn nhà mạng')",
+      "props": {
+        "state": "no-carrier"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-no-carrier"
+      },
+      "chart_label": "Không rõ nhà mạng · ô Chọn nhà mạng trống · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "card-no-denomination",
+      "group": "empty",
+      "service": "card",
+      "step": "card",
+      "title": "Không có mệnh giá khả dụng",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "\"Không có mệnh giá khả dụng. Vui lòng thử lại.\" ; nút \"Tiếp tục\" disabled",
+      "figma_node": null,
+      "pattern": "MobileService(card) + FeedbackState",
+      "props": {
+        "state": "no-denomination"
+      },
+      "catalog": {
+        "screen": "card",
+        "state": "card-no-denomination"
+      },
+      "chart_label": "Hết mệnh giá · Tiếp tục khoá",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-success-save",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Thành công · gợi ý Lưu hoá đơn",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị strip lưu: icon + \"Lưu thông tin hoá đơn để thanh toán lần sau\" + nút Lưu",
+      "figma_node": "40018622:28076",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "bill",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-success"
+      },
+      "chart_label": "Thành công · gợi ý Lưu hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-processing",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Đang xử lý · timeout không tự thất bại",
+      "source": "PRD+Figma",
+      "prd": "VT",
+      "prd_quote": "cập nhật trạng thái GD = PROCESSING ... Không tự đánh FAILED",
+      "figma_node": "40018622:28090",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "bill",
+        "status": "processing"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-processing"
+      },
+      "chart_label": "Đang xử lý · timeout không tự thất bại",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-failed",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Thất bại · Thanh toán lại, nợ giữ nguyên",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị màn kết quả thất bại kèm lý do. Cache giữ nguyên.",
+      "figma_node": "40018622:28113",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "bill",
+        "status": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-failed"
+      },
+      "chart_label": "Thất bại · Thanh toán lại, nợ giữ nguyên",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-saved",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Bấm Lưu · Đã lưu + Xem hoá đơn đã lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang: ✅ ... + link \"Xem hoá đơn đã lưu\"",
+      "figma_node": "40018622:29729",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "bill",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-success-saved"
+      },
+      "chart_label": "Bấm Lưu · Đã lưu + Xem hoá đơn đã lưu",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-no-save",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Đã lưu từ trước · không hỏi lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị thẳng ✅ ... (không hiện strip lưu)",
+      "figma_node": "40018622:29715",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "bill",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-success-no-save-card"
+      },
+      "chart_label": "Đã lưu từ trước · không hỏi lưu",
+      "status": "built"
+    },
+    {
+      "id": "result-loan-success-save",
+      "group": "result",
+      "service": "loan",
+      "step": "result",
+      "title": "Thành công · gợi ý Lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị strip lưu: icon + \"Lưu thông tin hoá đơn để thanh toán lần sau\" + nút Lưu",
+      "figma_node": "40018622:30257",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "loan",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "loan-result-success-save-prompt"
+      },
+      "chart_label": "Thành công · gợi ý Lưu",
+      "status": "built"
+    },
+    {
+      "id": "result-loan-processing",
+      "group": "result",
+      "service": "loan",
+      "step": "result",
+      "title": "Đang xử lý",
+      "source": "PRD",
+      "prd": "VT",
+      "prd_quote": "cập nhật trạng thái GD = PROCESSING ... Không tự đánh FAILED",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "loan",
+        "status": "processing"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-loan-processing"
+      },
+      "chart_label": "Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "result-loan-failed",
+      "group": "result",
+      "service": "loan",
+      "step": "result",
+      "title": "Thất bại · Thanh toán lại",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị màn kết quả thất bại kèm lý do. Cache giữ nguyên.",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "loan",
+        "status": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-loan-failed"
+      },
+      "chart_label": "Thất bại · Thanh toán lại",
+      "status": "built"
+    },
+    {
+      "id": "result-loan-saved",
+      "group": "result",
+      "service": "loan",
+      "step": "result",
+      "title": "Đã lưu + link",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang: ✅ ... + link \"Xem hoá đơn đã lưu\"",
+      "figma_node": "40018622:30285",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "loan",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "loan-result-success-saved"
+      },
+      "chart_label": "Đã lưu + link",
+      "status": "built"
+    },
+    {
+      "id": "result-loan-no-save",
+      "group": "result",
+      "service": "loan",
+      "step": "result",
+      "title": "Đã lưu từ trước",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị thẳng ✅ ... (không hiện strip lưu)",
+      "figma_node": "40018622:30271",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "loan",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "loan-result-success"
+      },
+      "chart_label": "Đã lưu từ trước",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-success-save",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Thành công · gợi ý Lưu số",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị strip lưu: icon + \"Lưu thông tin hoá đơn để thanh toán lần sau\" + nút Lưu",
+      "figma_node": "40018622:28358",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-success"
+      },
+      "chart_label": "Thành công · gợi ý Lưu số",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-processing",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Đang xử lý",
+      "source": "PRD+Figma",
+      "prd": "VT",
+      "prd_quote": "cập nhật trạng thái GD = PROCESSING ... Không tự đánh FAILED",
+      "figma_node": "40018622:28372",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "processing"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-processing"
+      },
+      "chart_label": "Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-failed",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Thất bại · số không được lưu",
+      "source": "PRD+Figma",
+      "prd": "UI",
+      "prd_quote": "số KHÔNG được lưu vào Saved Phones",
+      "figma_node": "40018622:28387",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-failed"
+      },
+      "chart_label": "Thất bại · số không được lưu",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-saved",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Đã lưu + Xem số đã lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang: ✅ ... + link \"Xem hoá đơn đã lưu\"",
+      "figma_node": "40018622:28655",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-saved"
+      },
+      "chart_label": "Đã lưu + Xem số đã lưu",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-save-failed",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Lưu lỗi · toast",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28622",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-save-failed-toast"
+      },
+      "chart_label": "Lưu lỗi · toast",
+      "status": "built"
+    },
+    {
+      "id": "result-topup-no-save",
+      "group": "result",
+      "service": "topup",
+      "step": "result",
+      "title": "Số đã lưu · không hỏi",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị thẳng ✅ ... (không hiện strip lưu)",
+      "figma_node": "40018622:28636",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "topup",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-topup-success-no-save"
+      },
+      "chart_label": "Số đã lưu · không hỏi",
+      "status": "built"
+    },
+    {
+      "id": "result-data-success-save",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Thành công · gợi ý Lưu số",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị strip lưu: icon + \"Lưu thông tin hoá đơn để thanh toán lần sau\" + nút Lưu",
+      "figma_node": "40018622:29105",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-success-save-prompt"
+      },
+      "chart_label": "Thành công · gợi ý Lưu số",
+      "status": "built"
+    },
+    {
+      "id": "result-data-processing",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Đang xử lý",
+      "source": "PRD",
+      "prd": "VT",
+      "prd_quote": "cập nhật trạng thái GD = PROCESSING ... Không tự đánh FAILED",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "processing"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-processing"
+      },
+      "chart_label": "Đang xử lý",
+      "status": "built"
+    },
+    {
+      "id": "result-data-failed",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Thất bại",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "số KHÔNG được lưu vào Saved Phones",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-failed"
+      },
+      "chart_label": "Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "result-data-saved",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Đã lưu + link",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "strip chuyển sang: ✅ ... + link \"Xem hoá đơn đã lưu\"",
+      "figma_node": "40018622:29133",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-saved"
+      },
+      "chart_label": "Đã lưu + link",
+      "status": "built"
+    },
+    {
+      "id": "result-data-save-failed",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Lưu lỗi · toast",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:29230",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-save-failed-toast"
+      },
+      "chart_label": "Lưu lỗi · toast",
+      "status": "built"
+    },
+    {
+      "id": "result-data-no-save",
+      "group": "result",
+      "service": "data",
+      "step": "result",
+      "title": "Số đã lưu · không hỏi",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị thẳng ✅ ... (không hiện strip lưu)",
+      "figma_node": "40018622:29119",
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "data",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-data-success-no-save"
+      },
+      "chart_label": "Số đã lưu · không hỏi",
+      "status": "built"
+    },
+    {
+      "id": "result-card-success",
+      "group": "result",
+      "service": "card",
+      "step": "result",
+      "title": "Thành công · mã thẻ + sao chép + sê-ri",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hiển thị mã thẻ (card code) nổi bật với nút Copy ; số serial",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "card",
+        "status": "success"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-card-success"
+      },
+      "chart_label": "Thành công · mã thẻ + sao chép + sê-ri",
+      "status": "built"
+    },
+    {
+      "id": "result-card-processing",
+      "group": "result",
+      "service": "card",
+      "step": "result",
+      "title": "Đang xử lý · mã thẻ sẽ có trong lịch sử",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "\"Giao dịch đang xử lý. Mã thẻ sẽ xuất hiện trong lịch sử giao dịch khi hoàn tất.\"",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "card",
+        "status": "processing"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-card-processing"
+      },
+      "chart_label": "Đang xử lý · mã thẻ sẽ có trong lịch sử",
+      "status": "built"
+    },
+    {
+      "id": "result-card-failed",
+      "group": "result",
+      "service": "card",
+      "step": "result",
+      "title": "Thất bại",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị màn kết quả thất bại kèm lý do. Cache giữ nguyên.",
+      "figma_node": null,
+      "pattern": "ReceiptScreen (core receipt)",
+      "props": {
+        "kind": "card",
+        "status": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-card-failed"
+      },
+      "chart_label": "Thất bại",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-save-failed",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Lưu hoá đơn lỗi trên kết quả",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": null,
+      "pattern": "ReceiptScreen ?save=failed",
+      "props": {
+        "kind": "bill",
+        "status": "success",
+        "save": "failed"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-save-failed-toast"
+      },
+      "chart_label": "Lưu lỗi · toast · thử lại",
+      "status": "built"
+    },
+    {
+      "id": "result-card-copy",
+      "group": "result",
+      "service": "card",
+      "step": "result",
+      "title": "Sao chép mã thẻ",
+      "source": "PRD",
+      "prd": "UI",
+      "prd_quote": "hiển thị mã thẻ (card code) nổi bật với nút Copy",
+      "figma_node": null,
+      "pattern": "ReceiptScreen + VasToast",
+      "props": {
+        "kind": "card",
+        "status": "success",
+        "toast": "copied"
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-card-copied-toast"
+      },
+      "chart_label": "Bấm sao chép · toast Đã sao chép mã thẻ",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-after-pay",
+      "group": "result",
+      "service": "bill",
+      "step": "result",
+      "title": "Trả xong · card về chưa kiểm tra",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "BE xóa cache (user_id, saved_bill_id) . Khi KH back về danh sách, card hiển thị State 1.",
+      "figma_node": null,
+      "pattern": "Home (vasStore.clearBillDue)",
+      "props": {
+        "state": "unchecked"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-saved-paid"
+      },
+      "chart_label": "Về Home · card trở lại nút Kiểm tra",
+      "status": "built"
+    },
+    {
+      "id": "tx-detail-bill",
+      "group": "result",
+      "service": "bill",
+      "step": "tx-detail",
+      "title": "Chi tiết giao dịch bill · thành công/đang xử lý/thất bại",
+      "source": "PRD+Figma",
+      "prd": "TC",
+      "prd_quote": "Không tự động chuyển giao dịch PENDING sang FAILED",
+      "figma_node": "40018622:28062",
+      "pattern": "ReceiptScreen detail",
+      "props": {
+        "kind": "bill",
+        "status": "success|processing|failed"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-bill-success"
+      },
+      "chart_label": "3 trạng thái · làm lại",
+      "status": "built",
+      "note": "Catalog có đủ -success/-processing/-failed."
+    },
+    {
+      "id": "tx-detail-loan",
+      "group": "result",
+      "service": "loan",
+      "step": "tx-detail",
+      "title": "Chi tiết giao dịch loan · thành công/đang xử lý/thất bại",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Không tự động chuyển giao dịch PENDING sang FAILED",
+      "figma_node": null,
+      "pattern": "ReceiptScreen detail",
+      "props": {
+        "kind": "loan",
+        "status": "success|processing|failed"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-loan-success"
+      },
+      "chart_label": "3 trạng thái · làm lại",
+      "status": "built",
+      "note": "Catalog có đủ -success/-processing/-failed."
+    },
+    {
+      "id": "tx-detail-topup",
+      "group": "result",
+      "service": "topup",
+      "step": "tx-detail",
+      "title": "Chi tiết giao dịch topup · thành công/đang xử lý/thất bại",
+      "source": "PRD+Figma",
+      "prd": "TC",
+      "prd_quote": "Không tự động chuyển giao dịch PENDING sang FAILED",
+      "figma_node": "40018622:28342",
+      "pattern": "ReceiptScreen detail",
+      "props": {
+        "kind": "topup",
+        "status": "success|processing|failed"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-topup-success"
+      },
+      "chart_label": "3 trạng thái · Nạp thêm",
+      "status": "built",
+      "note": "Catalog có đủ -success/-processing/-failed."
+    },
+    {
+      "id": "tx-detail-data",
+      "group": "result",
+      "service": "data",
+      "step": "tx-detail",
+      "title": "Chi tiết giao dịch data · thành công/đang xử lý/thất bại",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Không tự động chuyển giao dịch PENDING sang FAILED",
+      "figma_node": null,
+      "pattern": "ReceiptScreen detail",
+      "props": {
+        "kind": "data",
+        "status": "success|processing|failed"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-data-success"
+      },
+      "chart_label": "3 trạng thái · Nạp thêm",
+      "status": "built",
+      "note": "Catalog có đủ -success/-processing/-failed."
+    },
+    {
+      "id": "tx-detail-card",
+      "group": "result",
+      "service": "card",
+      "step": "tx-detail",
+      "title": "Chi tiết giao dịch card · thành công/đang xử lý/thất bại",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Không tự động chuyển giao dịch PENDING sang FAILED",
+      "figma_node": null,
+      "pattern": "ReceiptScreen detail",
+      "props": {
+        "kind": "card",
+        "status": "success|processing|failed"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-card-success"
+      },
+      "chart_label": "3 trạng thái · mã thẻ + sê-ri",
+      "status": "built",
+      "note": "Catalog có đủ -success/-processing/-failed."
+    },
+    {
+      "id": "tx-detail-source",
+      "group": "result",
+      "service": "all",
+      "step": "tx-detail",
+      "title": "Chi tiết GD hiện nguồn tiền + tài khoản",
+      "source": "PRD",
+      "prd": "TC",
+      "prd_quote": "Lịch Sử Giao Dịch - Hiển thị nguồn tiền thanh toán & tài khoản",
+      "figma_node": null,
+      "pattern": "ReceiptScreen detail (parties nguồn = thẻ/ngân hàng)",
+      "props": {
+        "kind": "bill",
+        "status": "success",
+        "source": "tcb"
+      },
+      "catalog": {
+        "screen": "tx-detail",
+        "state": "tx-detail-bill-source-bank"
+      },
+      "chart_label": "Trả bằng ngân hàng · bên trả = ngân hàng + số cuối",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-tab",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Tab Hoá đơn · tên gợi nhớ thay dòng phụ",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "card hiển thị alias thay thế sub-label mặc định",
+      "figma_node": "4:24226",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "bill-tab"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-tab"
+      },
+      "chart_label": "Tab Hoá đơn · tên gợi nhớ thay dòng phụ",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-unchecked",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Tất cả nút Kiểm tra",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "button hiển thị loading spinner, hệ thống gọi getbill API",
+      "figma_node": "40018622:28019",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "unchecked"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-tab-unchecked"
+      },
+      "chart_label": "Tất cả nút Kiểm tra",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-due",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Sau kiểm tra · Cần thanh toán",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "card chuyển State 2 (hiện tổng tiền nợ + button \"Cần thanh toán\")",
+      "figma_node": "40018622:28039",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "due"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-tab-due"
+      },
+      "chart_label": "Sau kiểm tra · Cần thanh toán",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-renamed",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Tên gợi nhớ mới trên card",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "list card cập nhật real-time",
+      "figma_node": "40018622:28225",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "renamed"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-tab-renamed"
+      },
+      "chart_label": "Tên gợi nhớ mới trên card",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-deleted",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Xoá xong · về danh sách · toast",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "card tương ứng biến mất ngay lập tức (không reload), hiển thị toast \"Đã xóa hóa đơn\"",
+      "figma_node": "40018622:28205",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "deleted"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-deleted-toast"
+      },
+      "chart_label": "Xoá xong · về danh sách · toast",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-rate-limit",
+      "group": "limit",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra quá nhiều · dialog",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "\"Bạn đã kiểm tra quá nhiều lần. Vui lòng thử lại sau [z phút].\" với nút \"Đã hiểu\"",
+      "figma_node": "40018622:28189",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "rate-limit"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-rate-limit-dialog"
+      },
+      "chart_label": "Kiểm tra quá nhiều · dialog",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-empty",
+      "group": "empty",
+      "service": "bill",
+      "step": "saved",
+      "title": "Không có hoá đơn · Thêm hoá đơn mới",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "danh sách hiển thị empty state kèm CTA hướng dẫn thanh toán hóa đơn mới",
+      "figma_node": "40018622:28025",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "empty-bill"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-empty"
+      },
+      "chart_label": "Không có hoá đơn · Thêm hoá đơn mới",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-add-sheet",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Thêm hoá đơn · chọn Điện/Nước/Internet",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28239",
+      "pattern": "Saved (vas/saved) + BillCard",
+      "props": {
+        "state": "add-sheet"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-empty-add-sheet"
+      },
+      "chart_label": "Thêm hoá đơn · chọn Điện/Nước/Internet",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-no-due",
+      "group": "empty",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra · không nợ (copy có tên NCC)",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "\"Bạn chưa có hóa đơn cần thanh toán từ [Tên NCC]\" . Card giữ nguyên State 1.",
+      "figma_node": "40018622:28190",
+      "pattern": "Saved + NoDueDialog (description có tên NCC)",
+      "props": {
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-no-due-dialog"
+      },
+      "chart_label": "Không nợ · dialog nêu tên NCC · card giữ Kiểm tra",
+      "status": "built",
+      "note": "Có state, copy chưa theo PRD."
+    },
+    {
+      "id": "saved-bill-rate-locked",
+      "group": "limit",
+      "service": "bill",
+      "step": "saved",
+      "title": "Sau quá lượt · nút Kiểm tra khoá z phút",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Button \"Kiểm tra\" bị disabled trong z phút . Card giữ nguyên state. Sau z phút button tự re-enable.",
+      "figma_node": null,
+      "pattern": "BillCard (Kiểm tra disabled)",
+      "props": {
+        "state": "rate-locked"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-saved-rate-locked"
+      },
+      "chart_label": "Đóng dialog · nút Kiểm tra mờ 15 phút (mặc định, chờ PO)",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-check-error",
+      "group": "error",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra lỗi nhà cung cấp",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "hiển thị toast: \"Không thể kiểm tra thông tin hóa đơn. Vui lòng thử lại sau\" . Card giữ nguyên State 1.",
+      "figma_node": null,
+      "pattern": "Saved/Home + VasToast(error)",
+      "props": {
+        "state": "check-error"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-bill-check-error-toast"
+      },
+      "chart_label": "NCC lỗi · toast · card giữ Kiểm tra",
+      "status": "built"
+    },
+    {
+      "id": "saved-bill-pending",
+      "group": "result",
+      "service": "bill",
+      "step": "saved",
+      "title": "Hoá đơn đang xử lý · card khoá",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Card chuyển State 4 (nút disabled)",
+      "figma_node": null,
+      "pattern": "BillCard / Home card (trạng thái Đang xử lý)",
+      "props": {
+        "state": "pending"
+      },
+      "catalog": {
+        "screen": "vas-home",
+        "state": "home-saved-pending"
+      },
+      "chart_label": "GD chờ · card Đang xử lý · không bấm",
+      "status": "built"
+    },
+    {
+      "id": "bill-detail-no-due",
+      "group": "empty",
+      "service": "bill",
+      "step": "saved",
+      "title": "Không nợ · + Thêm tên · Kiểm tra lại",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "Chi tiết hóa đơn quay về hiển thị \"+ Thêm\"",
+      "figma_node": "40018622:28231",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "no-due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-no-due"
+      },
+      "chart_label": "Không nợ · + Thêm tên · Kiểm tra lại",
+      "status": "built"
+    },
+    {
+      "id": "bill-detail-no-due-nickname",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Không nợ · có tên gợi nhớ",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "Chi tiết hóa đơn cập nhật hiển thị alias mới kèm icon ✏️",
+      "figma_node": "40018622:28211",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "no-due-nickname"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-no-due-nickname"
+      },
+      "chart_label": "Không nợ · có tên gợi nhớ",
+      "status": "built"
+    },
+    {
+      "id": "bill-detail-due-nickname",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Có nợ · có tên gợi nhớ",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "1:36791",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "due-nickname"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-due-nickname"
+      },
+      "chart_label": "Có nợ · có tên gợi nhớ",
+      "status": "built"
+    },
+    {
+      "id": "bill-print-check",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra từ Home · in hoá đơn",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "button hiển thị loading spinner, hệ thống gọi getbill API",
+      "figma_node": null,
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "print-check"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-print-check"
+      },
+      "chart_label": "Kiểm tra từ Home · in hoá đơn",
+      "status": "built"
+    },
+    {
+      "id": "bill-print-no-due",
+      "group": "empty",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra · in Không nợ cước",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Card giữ nguyên State 1",
+      "figma_node": null,
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "print-no-due"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-print-no-due"
+      },
+      "chart_label": "Kiểm tra · in Không nợ cước",
+      "status": "built"
+    },
+    {
+      "id": "bill-print-rate-limit",
+      "group": "limit",
+      "service": "bill",
+      "step": "saved",
+      "title": "Kiểm tra · quá nhiều lần",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Hiển thị dialog: \"Bạn đã kiểm tra quá nhiều lần\"",
+      "figma_node": null,
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "print-rate-limit"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-print-rate-limit"
+      },
+      "chart_label": "Kiểm tra · quá nhiều lần",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-empty",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Sheet tên gợi nhớ trống",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "counter \"Tối đa 35 ký tự\", nút \"Lưu\"",
+      "figma_node": "40018622:28215",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "nickname-empty"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-sheet-empty"
+      },
+      "chart_label": "Sheet tên gợi nhớ trống",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-error",
+      "group": "error",
+      "service": "bill",
+      "step": "saved",
+      "title": "Quá 35 ký tự · viền đỏ · Lưu khoá",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "input hiển thị viền đỏ, counter chuyển sang trạng thái lỗi, nút \"Lưu\" bị disabled",
+      "figma_node": "40018622:28218",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "nickname-error"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-sheet-error"
+      },
+      "chart_label": "Quá 35 ký tự · viền đỏ · Lưu khoá",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-filled",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Đã nhập tên · Lưu mở",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28216",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "nickname-filled"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-sheet-filled"
+      },
+      "chart_label": "Đã nhập tên · Lưu mở",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-saved",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Lưu tên · toast",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "toast \"Đã cập nhật tên gợi nhớ\"",
+      "figma_node": "40018622:28217",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "nickname-saved"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-saved-toast"
+      },
+      "chart_label": "Lưu tên · toast",
+      "status": "built"
+    },
+    {
+      "id": "bill-delete-dialog",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Xoá hoá đơn? · Quay lại / Xoá",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "title \"Xóa hóa đơn?\", body \"Nếu xóa hóa đơn này, bạn sẽ cần nhập lại thông tin từ đầu.\"",
+      "figma_node": "40018622:28202",
+      "pattern": "BillDetail",
+      "props": {
+        "id": "1",
+        "state": "delete"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-delete-dialog"
+      },
+      "chart_label": "Xoá hoá đơn? · Quay lại / Xoá",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-35",
+      "group": "limit",
+      "service": "all",
+      "step": "saved",
+      "title": "Giới hạn tên gợi nhớ 35 ký tự",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Tối đa 35 ký tự",
+      "figma_node": null,
+      "pattern": "NicknameSheet (NICKNAME_MAX)",
+      "props": {
+        "max": 35
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-sheet-error"
+      },
+      "chart_label": "36 ký tự · đỏ; đúng 35 · được lưu",
+      "status": "built",
+      "note": "Code đang NICKNAME_MAX=100."
+    },
+    {
+      "id": "bill-nickname-clear",
+      "group": "happy",
+      "service": "bill",
+      "step": "saved",
+      "title": "Xoá trắng tên gợi nhớ",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "FE trim → coi là rỗng → gọi API xóa alias",
+      "figma_node": null,
+      "pattern": "NicknameSheet (lưu rỗng)",
+      "props": {
+        "id": "1",
+        "state": "nickname-clear"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-clear"
+      },
+      "chart_label": "Xoá hết · Lưu · về + Thêm",
+      "status": "built"
+    },
+    {
+      "id": "bill-nickname-fail",
+      "group": "error",
+      "service": "all",
+      "step": "saved",
+      "title": "Lưu tên gợi nhớ lỗi",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "Bottom Sheet không đóng, hiển thị thông báo lỗi inline, alias không thay đổi",
+      "figma_node": null,
+      "pattern": "NicknameSheet (error TextField)",
+      "props": {
+        "state": "nickname-fail"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-nickname-fail"
+      },
+      "chart_label": "API lỗi · sheet giữ · lỗi dưới ô",
+      "status": "built"
+    },
+    {
+      "id": "bill-delete-fail",
+      "group": "error",
+      "service": "bill",
+      "step": "saved",
+      "title": "Xoá hoá đơn lỗi",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "hóa đơn không bị xóa, hiển thị toast lỗi, KH có thể thử lại",
+      "figma_node": null,
+      "pattern": "BillDetail + VasToast(error)",
+      "props": {
+        "id": "1",
+        "state": "delete-fail"
+      },
+      "catalog": {
+        "screen": "bill-detail",
+        "state": "detail-delete-fail-toast"
+      },
+      "chart_label": "Xoá lỗi · toast · hoá đơn còn",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-tab",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Tab SĐT · Nạp tiền mỗi dòng",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "Mỗi item có button \"Nạp Tiền\" ở bên phải",
+      "figma_node": "40018622:28322",
+      "pattern": "Saved + PhoneCard/NicknameSheet(phone)",
+      "props": {
+        "state": "phone-tab"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-tab"
+      },
+      "chart_label": "Tab SĐT · Nạp tiền mỗi dòng",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-nickname-empty",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Sheet SĐT · tên trống",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "placeholder \"VD: Mẹ, Vợ, Số cá nhân\" . Counter \"Tối đa 35 ký tự\"",
+      "figma_node": "40018622:28408",
+      "pattern": "Saved + PhoneCard/NicknameSheet(phone)",
+      "props": {
+        "state": "phone-nickname-empty"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-nickname-sheet-empty"
+      },
+      "chart_label": "Sheet SĐT · tên trống",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-nickname-over",
+      "group": "error",
+      "service": "topup",
+      "step": "saved",
+      "title": "Quá 35 ký tự",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "viền đỏ, counter chuyển trạng thái lỗi, nút \"Lưu\" disabled",
+      "figma_node": "40018622:28412",
+      "pattern": "Saved + PhoneCard/NicknameSheet(phone)",
+      "props": {
+        "state": "phone-nickname-overlimit"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-nickname-sheet-overlimit"
+      },
+      "chart_label": "Quá 35 ký tự",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-nickname-filled",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Đã nhập tên",
+      "source": "Figma",
+      "prd": null,
+      "prd_quote": null,
+      "figma_node": "40018622:28416",
+      "pattern": "Saved + PhoneCard/NicknameSheet(phone)",
+      "props": {
+        "state": "phone-nickname-filled"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-nickname-sheet-filled"
+      },
+      "chart_label": "Đã nhập tên",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-renamed",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Tên mới + toast",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "toast \"Đã cập nhật tên gợi nhớ\"",
+      "figma_node": "40018622:28395",
+      "pattern": "Saved + PhoneCard/NicknameSheet(phone)",
+      "props": {
+        "state": "phone-renamed-toast"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-list-nickname-toast"
+      },
+      "chart_label": "Tên mới + toast",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-empty",
+      "group": "empty",
+      "service": "topup",
+      "step": "saved",
+      "title": "Không có SĐT · nút Thêm số điện thoại",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "empty state: \"Không có số điện thoại\" + button \"Thêm số điện thoại\"",
+      "figma_node": "40018622:28328",
+      "pattern": "Saved + FeedbackState(actionLabel)",
+      "props": {
+        "state": "empty-phone"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-empty"
+      },
+      "chart_label": "Rỗng · Thêm số điện thoại → Nạp tiền",
+      "status": "built",
+      "note": "Có state, thiếu nút."
+    },
+    {
+      "id": "saved-phone-delete",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Xoá số · dialog theo PRD",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "\"Xóa số [SĐT] khỏi danh sách đã lưu?\" với nút \"Hủy\" và \"Xóa\" (màu đỏ)",
+      "figma_node": "40018622:28425",
+      "pattern": "Saved + DeletePhoneDialog (copy PRD)",
+      "props": {
+        "state": "phone-delete"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-delete-dialog"
+      },
+      "chart_label": "Xoá số 09xx khỏi danh sách đã lưu? · Huỷ / Xoá",
+      "status": "built",
+      "note": "Có state, copy chưa theo PRD."
+    },
+    {
+      "id": "saved-phone-deleted",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Đã xoá số · toast có SĐT",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "toast \"Đã xóa số [SĐT]\" , chip section trên Nạp tiền không còn hiển thị số đó",
+      "figma_node": "40018622:28424",
+      "pattern": "Saved + toast",
+      "props": {
+        "state": "phone-deleted"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-deleted-toast"
+      },
+      "chart_label": "Toast Đã xoá số 09xx · chip mất",
+      "status": "built",
+      "note": "Có state, copy toast chưa có SĐT."
+    },
+    {
+      "id": "saved-phone-delete-fail",
+      "group": "error",
+      "service": "topup",
+      "step": "saved",
+      "title": "Xoá số lỗi",
+      "source": "PRD",
+      "prd": "SAVE",
+      "prd_quote": "số không bị xóa, toast lỗi, cho phép thử lại",
+      "figma_node": null,
+      "pattern": "Saved + VasToast(error)",
+      "props": {
+        "state": "phone-delete-fail"
+      },
+      "catalog": {
+        "screen": "saved",
+        "state": "saved-phone-delete-fail-toast"
+      },
+      "chart_label": "Xoá lỗi · toast",
+      "status": "built"
+    },
+    {
+      "id": "saved-phone-to-topup",
+      "group": "happy",
+      "service": "topup",
+      "step": "saved",
+      "title": "Bấm Nạp tiền ở số đã lưu",
+      "source": "PRD+Figma",
+      "prd": "SAVE",
+      "prd_quote": "navigate sang Trang Nạp tiền điện thoại với số điện thoại và nhà mạng đã autofill",
+      "figma_node": "40018622:28329",
+      "pattern": "PhoneCard → MobileService(topup)",
+      "props": {
+        "state": "prefilled"
+      },
+      "catalog": {
+        "screen": "topup",
+        "state": "topup-prefilled"
+      },
+      "chart_label": "Nạp tiền · số điền sẵn",
+      "status": "built"
+    },
+    {
+      "id": "result-bill-partial",
+      "group": "edge",
+      "service": "bill",
+      "step": "result",
+      "title": "Hoá đơn nhiều kỳ · NCC trả một phần (PARTIAL)",
+      "source": "PRD",
+      "prd": "Viettel",
+      "prd_quote": "PARTIAL (kỳ thành công, kỳ thất bại) — PRD chỉ nói BE",
+      "figma_node": null,
+      "pattern": "ReceiptScreen ?partial=1 (metadata rows)",
+      "props": {
+        "kind": "bill",
+        "status": "success",
+        "partial": 1
+      },
+      "catalog": {
+        "screen": "result",
+        "state": "result-bill-partial"
+      },
+      "chart_label": "NCC trả một phần · Thành công + Đã thanh toán / Còn lại (mặc định, chờ PO)",
+      "status": "built"
+    }
+  ],
+  "new_patterns": [],
+  "open_questions": [
+    {
+      "q": "Không nhận diện được nhà mạng (đầu số lạ): cho chọn tay hay chặn bắt sửa số?",
+      "options": [
+        "Cho chọn nhà mạng thủ công (hiện có)",
+        "Chặn, yêu cầu kiểm tra lại số"
+      ],
+      "answer": null,
+      "ref": "VAS UI v2 [Cần xác nhận UX/Tech]; vas-pd-01",
+      "default": "Mặc định, chờ PO: cho chọn tay nhà mạng (state unknown → sheet Chọn nhà mạng)."
+    },
+    {
+      "q": "Mệnh giá 'giao dịch gần nhất' của Nạp tiền tính theo số đang nạp hay toàn tài khoản?",
+      "options": [
+        "Theo số đang nạp (prototype)",
+        "Theo toàn tài khoản"
+      ],
+      "answer": null,
+      "ref": "VAS UI v2 [Cần xác nhận Tech]; vas-pd-02",
+      "default": "Mặc định, chờ PO: theo số đang nạp."
+    },
+    {
+      "q": "Giá trị x lần / y giây / khoá z phút và TTL cache nợ?",
+      "options": [],
+      "answer": null,
+      "ref": "PRD Lưu HĐ: config riêng, chưa có số; vas-pd-03 (prototype tạm 15 phút)",
+      "default": "Mặc định, chờ PO: z = 15 phút (RATE_LIMIT_WAIT); x/y và TTL cache nợ chưa có số trong code — prototype không đếm lượt, nút khoá hết phiên."
+    },
+    {
+      "q": "Lỗi SĐT chưa đủ số: 'Số điện thoại chưa đủ 10 số' (US_VAS_04 data) hay 'Số điện thoại phải có đúng 10 chữ số' (US_VAS_08 nạp tiền)? Cùng PRD, cùng ngày.",
+      "options": [
+        "Chưa đủ 10 số (code hiện tại, dùng chung)",
+        "Theo từng US"
+      ],
+      "answer": null,
+      "default": "Mặc định, chờ PO: 'Số điện thoại phải có đúng 10 chữ số' cho mọi ô SĐT."
+    },
+    {
+      "q": "Hoá đơn nhiều kỳ, NCC trả PARTIAL (kỳ thành công, kỳ thất bại): màn kết quả hiện gì? PRD Viettel chỉ nói BE.",
+      "options": [
+        "Thành công + liệt kê kỳ lỗi",
+        "Đang xử lý tới khi đối soát"
+      ],
+      "answer": null,
+      "default": "Mặc định, chờ PO: màn kết quả Thành công + dòng Đã thanh toán / Còn lại (state result-bill-partial)."
+    },
+    {
+      "q": "Mua mã thẻ: Viettel cho mua 1–9 thẻ/lần. UI có chọn số lượng không? PRD UI không nói.",
+      "options": [
+        "Chỉ 1 thẻ (hiện tại)",
+        "Thêm chọn số lượng"
+      ],
+      "answer": null,
+      "default": "Mặc định, chờ PO: số lượng cố định 1, không thêm UI chọn số lượng."
+    },
+    {
+      "q": "PRD Thin Core (07/11, mới nhất) có mục VinClub 'VAS Home – nhắc hoá đơn đến kỳ' và 'LSGD hiện nguồn tiền' nhưng chỉ có tiêu đề. Nội dung nhắc và dòng nguồn tiền hiển thị thế nào?",
+      "options": [
+        "Giữ card Cần thanh toán hiện có, chờ PRD",
+        "Theo Figma Transaction History handoff"
+      ],
+      "answer": null,
+      "default": "Bỏ qua đợt này (todo): nhắc hóa đơn trên Home chưa làm. Chi tiết GD hiện nguồn = ngân hàng ở dòng bên trả (tx-detail-bill-source-bank)."
+    },
+    {
+      "q": "Khoản vay không tìm thấy: Figma dialog 'Thông báo' vs PRD lỗi inline.",
+      "answer": "Lỗi inline dưới ô, Tiếp tục khoá (PRD)",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Khoản vay không nợ: copy Figma 'Chưa có hóa đơn cần thanh toán' vs PRD 'Chưa có khoản vay cần thanh toán'.",
+      "answer": "Dùng copy PRD trên dialog hiện có",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Kiểm tra HĐ đã lưu không nợ: Figma 'Vui lòng kiểm tra lại sau' vs PRD 'Bạn chưa có hóa đơn cần thanh toán từ [Tên NCC]'.",
+      "answer": "Copy PRD, có tên NCC",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Tên gợi nhớ: Figma/code 100 ký tự vs PRD 35.",
+      "answer": "35 ký tự, chữ Latin/số/khoảng trắng",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Xoá SĐT: Figma 'Xóa số điện thoại?' Quay lại/Xoá vs PRD 'Xóa số [SĐT] khỏi danh sách đã lưu?' Huỷ/Xoá + toast 'Đã xóa số [SĐT]'.",
+      "answer": "Copy PRD, giữ link Xoá số điện thoại trong sheet (UI hiện tại)",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Tab SĐT rỗng: Figma không nút vs PRD có 'Thêm số điện thoại'.",
+      "answer": "Thêm nút, mở Nạp tiền",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Mua mã thẻ lần đầu: Figma/code 100.000đ vs PRD 50.000đ.",
+      "answer": "50.000đ; redirect > lịch sử > mặc định",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Nhà mạng nạp tiền bảo trì: Figma trang bảo trì vs PRD cải tiến dialog 'Mua mã thẻ' ngay.",
+      "answer": "Dialog Mua mã thẻ ngay khi nhận diện; trang bảo trì giữ làm nền",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Mua data: Figma/code chọn sẵn gói đầu vs PRD Tiếp tục khoá tới khi chọn gói.",
+      "answer": "Không chọn sẵn, Tiếp tục khoá",
+      "by": "D029/D036"
+    },
+    {
+      "q": "Không đủ số dư: PRD Lưu HĐ (06-11) dialog 'Nạp thêm tiền' Nạp tiền/Đóng vs PRD VAS UI v2 (06-19) 'Số dư ví không đủ' Nạp thêm/Thoát.",
+      "answer": "Theo VAS UI v2 (mới hơn)",
+      "by": "D033"
+    },
+    {
+      "q": "Không nợ khi tra cứu: PRD Lưu HĐ (06-11) 'Hóa đơn chưa đến hạn' vs VAS UI v2 (06-19) 'Chưa có hóa đơn cần thanh toán'.",
+      "answer": "'Chưa có hóa đơn cần thanh toán' (mới hơn)",
+      "by": "D033"
+    }
+  ],
+  "reviewFeedback20261120": {
+    "scope": "Phản hồi ảnh 09:42 và comment VAS tại Design Engine localhost:3312",
+    "decisions": [
+      "Home đổi thành Thanh toán dịch vụ; đính chính 10:11: component Tab không có padding ngang, underline bằng chiều rộng chữ, gap 24px giữa các tab",
+      "Hóa đơn chưa lưu có Lưu hóa đơn và sheet tên gợi nhớ tùy chọn",
+      "Nạp tiền, data và mã thẻ dùng Phone, PayBill, SourceCards, SourcePicker, Footer của Core Payment",
+      "Promotion tính vào tổng xác thực, giao dịch, biên nhận và số dư; hỗ trợ áp dụng và bỏ áp dụng",
+      "Bỏ trang Đã lưu hóa đơn riêng: URL cũ chuyển về Home; luồng lưu/xóa trở về Home. Giữ quản lý số điện thoại.",
+      "Kết quả/chi tiết dùng wallet identity giống Core, ProviderLogo/CarrierLogo có Border/Secondary xám và TypeGlyph dùng chung."
+    ],
+    "promotionFixture": {
+      "code": "VASDEMO10K",
+      "discount": 10000,
+      "enabledOnlyBy": "promotion=available|applied",
+      "limitation": "Dữ liệu mẫu review; PRD chưa có chính sách hay API ưu đãi cụ thể."
+    },
+    "validation": "9 nhóm kiểm tra tương tác pass; không có lỗi runtime trong luồng. TypeScript toàn repo còn lỗi ngoài phạm vi. Visual gate còn cảnh báo spacing/typography trong Core/DLS và underlay inert; chưa đánh dấu pass toàn bộ.",
+    "screenshotGate": "npm run test:flow-shots -- --chart r19-vas-bill-check-saved-bill-pay --brand vsp,gsm --refresh"
+  }
+}

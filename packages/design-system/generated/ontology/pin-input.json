@@ -1,0 +1,174 @@
+/* GENERATED — do not edit */
+{
+  "id": "pin-input",
+  "name": "PinInput",
+  "tier": "composite",
+  "purpose": "Enter numeric PIN or OTP digits with the existing cell navigation.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "pin-input.khi-dung-ef31d7",
+        "rule": "OTP và mã ngân hàng dùng kiểu gạch chân 6 hoặc 8 ô; PIN dùng kiểu dấu sao 6 ô, che số.",
+        "related": [],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "pin-input.trang-thai-de1d2d",
+        "rule": "Sai OTP hay PIN thì báo ngay dưới các ô, không dùng toast hay dialog.",
+        "related": [
+          "toast-bar",
+          "dialog"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "pin-input.trang-thai-d3ae67",
+        "rule": "Đang kiểm mã thì khoá các ô.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "pin-input.trang-thai-2aaa56",
+        "rule": "OTP qua SMS tự gửi khi nhập đủ số cuối, màn không có nút chính.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "pin-input.noi-dung-e35e72",
+        "rule": "Báo sai PIN thì nói rõ còn mấy lần thử.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "related-to",
+        "to": "button",
+        "rule": "pin-input.trang-thai-2aaa56"
+      },
+      {
+        "relation": "related-to",
+        "to": "dialog",
+        "rule": "pin-input.trang-thai-de1d2d"
+      },
+      {
+        "relation": "related-to",
+        "to": "toast-bar",
+        "rule": "pin-input.trang-thai-de1d2d"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "header",
+        "rule": "header.khi-dung-0ae82e"
+      },
+      {
+        "relation": "confused-with",
+        "from": "keypad-ios",
+        "rule": "keypad-ios.phan-biet-d86d77"
+      },
+      {
+        "relation": "related-to",
+        "from": "text-button",
+        "rule": "text-button.trang-thai-9653e8"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-danger",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-bold-primary",
+    "color-border-focus-ring",
+    "color-border-inverse-strong",
+    "color-border-primary",
+    "color-border-secondary",
+    "color-decor-foreground-blue",
+    "color-disabled-border",
+    "color-disabled-foreground",
+    "color-foreground-caret",
+    "color-foreground-danger",
+    "color-foreground-primary",
+    "motion-control-easing",
+    "motion-input-control-duration",
+    "radius-field",
+    "radius-indicator-round",
+    "radius-list-group",
+    "radius-otp-cell",
+    "size-icon-lg",
+    "size-icon-md",
+    "space-card-padding",
+    "space-stack-md",
+    "space-stack-sm",
+    "type-body-xs",
+    "type-input-pin-cell",
+    "type-title-l",
+    "type-title-m-subtle",
+    "x-pin-input-active-shadow-blur",
+    "x-pin-input-active-stroke",
+    "x-pin-input-box-active-stroke",
+    "x-pin-input-caret-height",
+    "x-pin-input-caret-top",
+    "x-pin-input-dot-size",
+    "x-pin-input-height",
+    "x-pin-input-indicator-height",
+    "x-pin-input-stroke",
+    "x-pin-input-underline-height",
+    "x-pin-input-width"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    },
+    {
+      "id": "DS-20261124-B01",
+      "decision": "Name the complete shipped PIN digit style type-input-pin-cell: size 24, line height 40, semibold."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.backdrop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--dls-dialog-screen-padding-vertical) var(--dls-dialog-container-padding-horizontal); background: var(--dls-color-background-contextual-overlay); backdrop-filter: blur(var(--dls-overlay-overlay-blur)); }
+.card { width: 100%; max-width: var(--dls-dialog-maximum-width); background: var(--dls-color-background-surface-primary-muted); border-radius: var(--dls-dialog-radius); overflow: hidden; }
+.content { display: flex; flex-direction: column; align-items: center; gap: var(--dls-space-stack-lg); padding: var(--dls-dialog-content-padding-top) var(--dls-dialog-content-padding-horizontal) var(--dls-dialog-content-padding-bottom); }
+.icon { width: var(--dls-slot-popup-size); height: var(--dls-slot-popup-slot-error-height); overflow: hidden; color: var(--dls-color-foreground-danger); }
+.copy { display: flex; flex-direction: column; gap: var(--dls-space-stack-sm); text-align: center; width: 100%; }
+.copy h1 { margin: 0; color: var(--dls-color-foreground-primary); font: var(--dls-text-title-m-font-weight) var(--dls-text-title-m-font-size)/var(--dls-text-title-m-line-height) var(--font-inter),sans-serif; letter-spacing: var(--dls-text-title-m-letter-spacing); }
+.copy p { margin: 0; color: var(--dls-color-foreground-primary); font: var(--dls-text-body-s-font-weight) var(--dls-text-body-s-font-size)/var(--dls-text-body-s-line-height) var(--font-inter),sans-serif; letter-spacing: var(--dls-text-body-s-letter-spacing); }
+.actions { display: flex; flex-direction: column; gap: var(--dls-space-s12); padding: var(--dls-space-stack-lg) var(--dls-header-text-px) var(--dls-dialog-footer-padding-bottom); }

@@ -1,0 +1,114 @@
+/* Header option "Revolut": layout cloned from Revolut Home (Mobbin 48b789cf…, Stealuxe project 4ef23c7b5e0b4d87, 393pt @3x).
+   Geometry is measured from the source; colours stay the current Espresso look (glow backdrop, espresso wallet, gold accent). */
+.vh-rv { position: relative; padding-bottom: var(--vsp-v15-space-14px); color: var(--ink); }
+
+/* Top row, source y 58–94: avatar 36, search pill flex 36, two round buttons 36, gaps 6, side margins 16. */
+.vh-rv-top { display: flex; align-items: center; justify-content: space-between; gap: var(--vsp-v15-space-6px); height: var(--vsp-v15-dimension-36px); margin-top: var(--vsp-v15-space-4px); padding-inline: var(--vsp-v15-space-16px); }
+.vh-page .vh-rv-top > button { display: flex; flex: none; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-36px); border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.vh-page .vh-rv-top .vh-rv-last { margin-left: var(--vsp-v15-space-2px); }
+
+/* Balance block, source: label top 179 (16/20), amount line 199–255, pill 260–300 (17pt text, 40 tall). */
+.vh-rv-balance { display: flex; flex-direction: column; align-items: center; margin-top: var(--vsp-v15-space-85px); }
+.vh-rv-balance > span { display: flex; align-items: center; gap: var(--vsp-v15-space-6px); font-size: var(--vsp-v15-type-size-16px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-500); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); }
+.vh-rv-balance > strong { font-size: var(--vsp-v15-type-size-48px); line-height: var(--vsp-v15-type-leading-56px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-1point-4px); font-variant-numeric: tabular-nums; }
+.vh-page .vh-rv-pill { display: flex; align-items: center; gap: var(--vsp-v15-space-6px); height: var(--vsp-v15-dimension-40px); margin-top: var(--vsp-v15-space-5px); padding-inline: var(--vsp-v15-space-18px); border-radius: var(--vsp-v15-radius-20px); background: color-mix(in srgb, var(--ink) 9%, transparent); font-size: var(--vsp-v15-type-size-17px); line-height: var(--vsp-v15-type-leading-22px); font-weight: var(--vsp-v15-font-weight-500); letter-spacing: var(--vsp-v15-dimension-negative-point-3px); font-variant-numeric: tabular-nums; }
+
+/* Page dots, source centre y 370: 6pt dots, active one solid. */
+.vh-rv-dots { display: flex; justify-content: center; gap: var(--vsp-v15-space-6px); margin-top: var(--vsp-v15-space-67px); }
+.vh-rv-dots i { width: var(--vsp-v15-dimension-6px); height: var(--vsp-v15-dimension-6px); border-radius: 50%; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.vh-rv-dots i[aria-current] { background: var(--ink); }
+
+/* Actions, source: 48pt circles at top 406, label top 462, columns 91pt wide centred. Circles take the espresso wallet colour with the gold accent. */
+.vh-rv-actions { display: grid; grid-auto-flow: column; grid-auto-columns: var(--vsp-v15-dimension-91px); justify-content: center; margin-top: var(--vsp-v15-space-33px); }
+.vh-page .vh-rv-actions button { display: flex; flex-direction: column; align-items: center; gap: var(--vsp-v15-space-8px); min-width: 0; text-align: center; }
+.vh-rv-actions button > span { display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-48px); height: var(--vsp-v15-dimension-48px); border-radius: 50%; background: var(--wallet, var(--vsp-v15-material-3b2a22)); color: var(--icon-accent, var(--vsp-v15-material-f6d67e)); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-0a3558a5); }
+.vh-rv-actions strong { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-500); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); white-space: nowrap; }
+
+
+/* Action icons: solid ink discs with white glyphs, the same treatment as the QR button in the bar. Inverted in dark mode. */
+.vh-rv-actions button > span { background: var(--ink); color: var(--vsp-v15-material-fff); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-6c387e0f), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-12), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-10px) var(--vsp-v15-material-rgba-31-26-24-point-12); }
+.vh-page[data-mode="dark"] .vh-rv-actions button > span { color: var(--vsp-v15-material-141210); box-shadow: inset 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-rgba-0-0-0-point-12), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-0-0-0-point-3), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-10px) var(--vsp-v15-material-rgba-0-0-0-point-3); }
+.vh-page .vh-rv-top > button svg { color: var(--ink); }
+
+/* No search: avatar left, bell right. The eye sits with the balance it hides. */
+.vh-page .vh-rv-eye { display: flex; width: var(--vsp-v15-dimension-24px); height: var(--vsp-v15-dimension-24px); align-items: center; justify-content: center; margin-right: var(--vsp-v15-space-negative-30px); border-radius: 50%; color: var(--sub); }
+
+/* Backdrop: the same shader as every other header (current Espresso/champagne colours), no Revolut blue.
+   Controls follow Revolut's treatment, re-toned to that backdrop: light mode uses ink type on white glass, dark mode white type on white veils. */
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-status { color: var(--vsp-v15-material-fff); }
+.vh-page[data-mode="dark"] .vh-rv { --ink: var(--vsp-v15-material-fff); --sub: var(--vsp-v15-material-71f2dba5); color: var(--vsp-v15-material-fff); }
+.vh-page[data-mode="light"] .vh-rv { --ink: var(--vsp-v15-material-181c1f); --sub: var(--vsp-v15-material-rgba-24-28-31-point-6); color: var(--vsp-v15-material-181c1f); }
+.vh-page .vh-rv-top > button, .vh-page .vh-rv-pill { color: var(--ink); box-shadow: none; -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(160%); backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(160%); }
+.vh-page[data-mode="dark"] :is(.vh-rv-top > button, .vh-rv-pill) { background: var(--vsp-v15-material-bbc806fc); }
+.vh-page[data-mode="light"] :is(.vh-rv-top > button, .vh-rv-pill) { background: var(--vsp-v15-material-cc9ded16); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-689a5200); }
+.vh-rv-dots i { background: color-mix(in srgb, var(--ink) 28%, transparent); }
+.vh-rv-dots i[aria-current] { background: var(--ink); }
+.vh-page .vh-rv-eye { color: var(--sub); }
+.vh-page .vh-rv-actions button { color: var(--ink); }
+
+/* Action icons as real glass: frosted veil with blur, a lit hairline edge and one soft lift. Glyphs in the ink colour. */
+.vh-page .vh-rv-actions button > span { color: var(--ink); background: linear-gradient(var(--vsp-v15-angle-140deg), var(--vsp-v15-material-233cda85), var(--vsp-v15-material-77d20424)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(180%); backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(180%); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-ba015e77), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-c499e98d), inset 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgba-0-0-0-point-1), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-12px) var(--vsp-v15-material-rgba-0-0-0-point-24); }
+.vh-page[data-mode="light"] .vh-rv-actions button > span { background: linear-gradient(var(--vsp-v15-angle-140deg), var(--vsp-v15-material-7c1523a7), var(--vsp-v15-material-ce01494e)); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-fff), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-689a5200), inset 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgba-60-40-20-point-06), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-12px) var(--vsp-v15-material-rgba-60-40-20-point-12); }
+
+
+/* Main services: solid fill, volume from soft inner shadows only (no gradient, no drop shadow), 56pt discs.
+   Light mode: the wallet's brand colour taken near-black (--wallet). Dark mode, as Revolut: a white veil (~30%, #585871 over #010030 on the source). */
+.vh-page .vh-rv .vh-rv-actions button > span { width: var(--vsp-v15-dimension-56px); height: var(--vsp-v15-dimension-56px); color: var(--vsp-v15-material-fff); background: var(--wallet, var(--vsp-v15-material-2a1f1a)); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-bbc806fc), inset 0 var(--vsp-v15-dimension-negative-3px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-0-0-0-point-38); }
+.vh-page[data-mode="dark"] .vh-rv .vh-rv-actions button > span { background: var(--vsp-v15-material-233cda85); box-shadow: inset 0 var(--vsp-v15-dimension-1point-5px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-81efe20e), inset 0 var(--vsp-v15-dimension-negative-3px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-0-0-0-point-2); }
+
+
+/* Tighter rhythm: Revolut's gaps leave room for a chart and a transactions card this home does not have. */
+.vh-rv-balance { margin-top: var(--vsp-v15-space-48px); }
+.vh-rv-dots { margin-top: var(--vsp-v15-space-28px); }
+.vh-rv-actions { margin-top: var(--vsp-v15-space-24px); }
+
+/* Longer backdrop (+80pt) so the sheet's top edge always sits on the shader, then reminders, then one sheet holds services and offers. */
+.vh-page[data-visual="revolut"] .vh-phone .vh-shader { height: var(--vsp-v15-dimension-600px); -webkit-mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 78%, transparent); mask-image: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-000) 78%, transparent); }
+.vh-page[data-visual="revolut"] .vh-scroll { padding-bottom: 0; }
+.vh-page[data-visual="revolut"] .vh-sheet { display: flow-root; min-height: var(--vsp-v15-dimension-420px); margin-top: var(--vsp-v15-space-24px); padding-top: var(--vsp-v15-space-4px); padding-bottom: var(--vsp-v15-space-132px); border-radius: var(--vsp-v15-radius-32px) var(--vsp-v15-radius-32px) 0 0; background: var(--vsp-v15-material-fff); color: var(--ink); box-shadow: 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-51d52d73), 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-31-26-24-point-04), 0 var(--vsp-v15-dimension-negative-14px) var(--vsp-v15-dimension-34px) var(--vsp-v15-material-rgba-31-26-24-point-09); corner-shape: superellipse(1.6); }
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-sheet { background: var(--vsp-v15-material-151515); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-77d20424); }
+
+/* Reminder as glass over the shader: frosted veil, lit hairline, no drop shadow. The stacked edges behind it follow. */
+.vh-page[data-visual="revolut"] .vh-phone .vh-reminder { background: var(--vsp-v15-material-e3442195); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-20px)) saturate(170%); backdrop-filter: blur(var(--vsp-v15-dimension-20px)) saturate(170%); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-6b1eb4b0), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-ba015e77); }
+.vh-page[data-visual="revolut"] .vh-phone .vh-stack i { background: var(--vsp-v15-material-233cda85); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-16px)); backdrop-filter: blur(var(--vsp-v15-dimension-16px)); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-483adf70); }
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-phone .vh-reminder { background: var(--vsp-v15-material-f23509b8); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-0a3558a5), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-8153c5cd); }
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-phone .vh-stack i { background: var(--vsp-v15-material-020974ae); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-77d20424); }
+
+
+/* New wallet (not funded yet): two buttons replace the discs. "Nạp tiền" is the one black button with a light running round its border
+   (the QR button's spin), "Nhận tiền" is glass, since receiving needs no balance. */
+.vh-rv-start { display: flex; gap: var(--vsp-v15-space-12px); margin-top: var(--vsp-v15-space-24px); padding-inline: var(--vsp-v15-space-16px); }
+.vh-page .vh-rv-start button { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--vsp-v15-space-8px); height: var(--vsp-v15-dimension-52px); border-radius: var(--vsp-v15-radius-26px); font-size: var(--vsp-v15-type-size-16px); line-height: var(--vsp-v15-type-leading-22px); font-weight: var(--vsp-v15-font-weight-600); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); text-align: center; }
+.vh-page .vh-rv-start .vh-rv-cta { background: var(--vsp-v15-material-141210); color: var(--vsp-v15-material-fff); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-0a3558a5); }
+.vh-page .vh-rv-start .vh-rv-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--vsp-v15-space-1point-5px); background: conic-gradient(from var(--vh-spin), transparent 0 58%, var(--vsp-v15-material-a102f9c2) 70%, var(--vsp-v15-material-fff) 90%, var(--vsp-v15-material-a102f9c2) 97%, transparent 100%); -webkit-mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box, linear-gradient(var(--vsp-v15-material-000) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--vsp-v15-material-000) 0 0) content-box exclude, linear-gradient(var(--vsp-v15-material-000) 0 0); animation: vh-border-spin var(--vsp-v15-motion-time-3s) linear infinite; pointer-events: none; }
+.vh-page .vh-rv-start .vh-rv-cta2 { color: var(--ink); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(160%); backdrop-filter: blur(var(--vsp-v15-dimension-14px)) saturate(160%); }
+.vh-page[data-mode="light"] .vh-rv-start .vh-rv-cta2 { background: var(--vsp-v15-material-cc9ded16); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-689a5200); }
+.vh-page[data-mode="dark"] .vh-rv-start .vh-rv-cta2 { background: var(--vsp-v15-material-bbc806fc); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-0a3558a5); }
+@media (prefers-reduced-motion: reduce) { .vh-page .vh-rv-start .vh-rv-cta::after { animation: none; background: var(--vsp-v15-material-ce01494e); } }
+
+/* V-Smart Pay · VinClub (the default, no partner host) uses the VinClub style; partner apps keep their brand near-black discs.
+   Light mode, VinClub style for the primary buttons only (action discs, Nạp tiền); secondary buttons keep their glass: brown-black fill, VinClub gold lifted to #E8C88A (Brand Lab #D9B06F read too dark; 11:1 on the brown-black) type and glyphs,
+   soft inner volume. The running light on "Nạp tiền" turns gold. */
+.vh-page[data-visual="revolut"] { --vc-fill: var(--vsp-v15-material-1f1712); --vc-gold: var(--vsp-v15-material-e8c88a); }
+.vh-page[data-visual="revolut"]:not([data-host])[data-mode="light"] :is(.vh-rv .vh-rv-actions button > span, .vh-rv-start .vh-rv-cta) {
+  background: var(--vc-fill) !important; color: var(--vc-gold) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-21bcb34b), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-b0619dee), inset 0 var(--vsp-v15-dimension-negative-3px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-0-0-0-point-45) !important;
+}
+.vh-page[data-visual="revolut"]:not([data-host]) .vh-rv-start .vh-rv-cta::after { background: conic-gradient(from var(--vh-spin), transparent 0 58%, var(--vsp-v15-material-7e630a6d) 70%, var(--vsp-v15-material-f3d79f) 90%, var(--vsp-v15-material-7e630a6d) 97%, transparent 100%); }
+
+/* Dark mode, VinClub inverted: primary buttons (action discs, Nạp tiền) are gold with brown-black glyphs; secondary buttons keep their veil. */
+.vh-page[data-visual="revolut"]:not([data-host])[data-mode="dark"] :is(.vh-rv .vh-rv-actions button > span, .vh-rv-start .vh-rv-cta) {
+  background: var(--vc-gold) !important; color: var(--vc-fill) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-aaa58fd3), inset 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-120-85-30-point-18) !important;
+}
+.vh-page[data-visual="revolut"]:not([data-host])[data-mode="dark"] .vh-rv-start .vh-rv-cta::after { background: conic-gradient(from var(--vh-spin), transparent 0 58%, var(--vsp-v15-material-233cda85) 70%, var(--vsp-v15-material-fff) 90%, var(--vsp-v15-material-233cda85) 97%, transparent 100%); }
+
+/* Sinh lời under the balance is a plain subline (like Revolut's "Last 30 days"), not a button. */
+.vh-rv-sub { margin-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-16px); line-height: var(--vsp-v15-type-leading-22px); font-weight: var(--vsp-v15-font-weight-500); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); color: var(--sub); font-variant-numeric: tabular-nums; }
+
+
+/* Brand follows everywhere (VinClub keeps its own rules above, which are more specific):
+   dark-mode discs are a veil tinted with the brand lifted bright (--brand-bright, independent of the white-icon rule), and "Nạp tiền" takes the wallet colour instead of fixed black. */
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-rv .vh-rv-actions button > span { background: color-mix(in srgb, var(--brand-bright, var(--icon-accent, var(--vsp-v15-material-fff))) 32%, var(--vsp-v15-material-f23509b8)); }
+.vh-page[data-visual="revolut"] .vh-rv-start .vh-rv-cta { background: var(--wallet, var(--vsp-v15-material-141210)); }
+.vh-page[data-visual="revolut"][data-mode="dark"] .vh-rv-start .vh-rv-cta { background: color-mix(in srgb, var(--wallet, var(--vsp-v15-material-141210)) 80%, var(--vsp-v15-material-fff) 20%); }

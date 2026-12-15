@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-vas-components-mobile-service-tsx-1",
+ "title": "DLS final: app/(core)/(vsp)/vas/_components/mobile-service.tsx part 1",
+ "prompt": "DLS packet final-app-core-vsp-vas-components-mobile-service-tsx-1. In `app/(core)/(vsp)/vas/_components/mobile-service.tsx` replace EVERY literal on these lines (1 uses) with DLS tokens:\n- 109 [spacing]: `:service===\"data\"?<div className=\"flex flex-col gap-[var(--vp-space-section-gap)]\">{[...new Set(packages.map(x=>x.group))].map(group=><section key={group}><h2 c`\nRules:\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-vas-components-mobile-service-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/vas/_components/mobile-service.tsx"
+ ],
+ "uses": 1,
+ "minDrop": 1,
+ "allowedPaths": [
+  "app/(core)/(vsp)/vas/_components/mobile-service.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/vas/_components/mobile-service.tsx"
+ ]
+}

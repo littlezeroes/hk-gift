@@ -1,0 +1,77 @@
+/* GENERATED — do not edit */
+{
+  "id": "payment-sources",
+  "name": "MethodCards",
+  "tier": "composite",
+  "purpose": "Display selectable funding sources, an optional full-list action and an add-link action.",
+  "componentRules": {
+    "trang-thai": [
+      {
+        "code": "payment-sources.trang-thai-fade",
+        "rule": "Hàng nguồn cuộn ngang mờ dần ở mép phải (đặc → trong suốt, rộng bằng lề màn) để báo còn thẻ phía sau.",
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-11-26",
+          "quote": "cái này thêm white 100-0%"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-contextual-inverse",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-danger",
+    "color-foreground-danger",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "radius-input-option",
+    "radius-list-group",
+    "radius-media-round",
+    "radius-surface-key",
+    "size-icon-stroke-base",
+    "size-product-bank-icon",
+    "size-product-selected-source",
+    "size-product-source-card",
+    "size-product-source-logo",
+    "size-product-source-minimum",
+    "size-product-status-badge",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-input-option-indent",
+    "space-screen-inset",
+    "space-stack-md",
+    "space-stack-sm",
+    "type-body-xs",
+    "type-title-xs",
+    "x-payment-sources-pressed-opacity",
+    "x-payment-sources-title-opacity"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "checkbox",
+  "name": "Checkbox",
+  "tier": "base",
+  "purpose": "Select an independent option or a mixed group.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "box",
+      "required": false
+    },
+    {
+      "slot": "glyph",
+      "required": false
+    }
+  ],
+  "props": {
+    "checked": {
+      "type": "boolean",
+      "description": "Controlled selected state; otherwise internal state is used."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sets the initial uncontrolled selection."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables selection changes."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Selection change callback."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility only; new callers use the semantic contract."
+    },
+    "id": {
+      "type": "string",
+      "description": "DOM control identity."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible control name."
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the mixed selection mark."
+    },
+    "highContrast": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uses the stronger unchecked outline."
+    }
+  },
+  "states": [
+    "unchecked",
+    "checked",
+    "mixed",
+    "disabled",
+    "disabled-checked",
+    "disabled-mixed",
+    "high-contrast",
+    "focus-visible"
+  ],
+  "tokens": {
+    "root.size": "size-selection",
+    "root.min-width": "size-touch-target",
+    "root.radius": "radius-checkbox",
+    "root.stroke@focus-visible": "color-foreground-primary",
+    "root.stroke-width@focus-visible": "size-focus-ring",
+    "root.gap@focus-visible": "size-focus-offset",
+    "box.size": "size-selection",
+    "box.radius": "radius-checkbox",
+    "box.stroke-width": "size-selection-stroke",
+    "box.stroke": "color-foreground-tertiary",
+    "box.fill": "color-background-surface-primary",
+    "box.stroke@high-contrast": "color-foreground-primary",
+    "box.stroke@checked": "color-background-contextual-inverse",
+    "box.fill@checked": "color-background-contextual-inverse",
+    "box.stroke@disabled": "color-border-bold-primary",
+    "box.fill@disabled": "color-background-surface-tertiary",
+    "glyph.size": "size-selection-glyph",
+    "glyph.icon-color": "color-foreground-inverse",
+    "glyph.stroke-width": "size-icon-stroke-base",
+    "glyph.icon-color@disabled": "color-disabled-foreground"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "checkbox.khi-dung-4c1c03",
+      "rule": "Dùng checkbox khi người dùng được chọn nhiều lựa chọn, mỗi ô không ảnh hưởng ô khác.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/checkbox/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/checkbox.mdx"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.thay-bang-518cce",
+      "rule": "Chỉ được chọn một trong nhiều thì dùng radio; một ô bật/tắt đơn lẻ thì dùng checkbox.",
+      "type": "thay-bang",
+      "related": [
+        "radio"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/checkbox/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/checkbox.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/checkboxes/"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.phan-biet-f28631",
+      "rule": "Cài đặt phải lưu mới có hiệu lực, hoặc phụ thuộc cài đặt khác, thì dùng checkbox thay toggle.",
+      "type": "phan-biet",
+      "related": [
+        "toggle"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/setting-toggle.mdx"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.trang-thai-bdc94f",
+      "rule": "Ô 'chọn tất cả' hiện trạng thái chọn một phần khi danh sách mới tích một số mục.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/checkbox/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.truy-cap-18c782",
+      "rule": "Checkbox luôn có nhãn chữ, và tên đọc cho trình đọc màn hình trùng nhãn đó.",
+      "type": "truy-cap",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/checkbox/accessibility"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/checkbox.mdx"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.ghep-81baab",
+      "rule": "Ô tích đặt bên trái nhãn; nhóm checkbox có tiêu đề khi mối liên hệ giữa các ô không rõ.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/checkboxes/"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.noi-dung-b4b486",
+      "rule": "Nhãn ngắn, rõ, nói theo hướng tích cực, không bị cắt, xếp theo thứ tự dễ hiểu; không dựa vào tooltip để giải thích.",
+      "type": "noi-dung",
+      "related": [
+        "tooltip"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/checkbox/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/checkbox.mdx"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.truy-cap-2a7813",
+      "rule": "Không chỉ dựa vào màu hay hình dạng ô để báo trạng thái hoặc số lựa chọn được chọn.",
+      "type": "truy-cap",
+      "related": [
+        "radio"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/checkboxes/"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+        }
+      ]
+    },
+    {
+      "code": "checkbox.ghep-371f20",
+      "rule": "Trong luồng thanh toán, checkbox chỉ dùng để chọn nhiều, đặt ở cuối một dòng danh sách.",
+      "type": "ghep",
+      "related": [
+        "item-list"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 · F08"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Mixed state changes the mark and aria-checked without changing the existing click callback.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing intrinsic compact sizes are retained. Caller must provide an adequate touch area where the control has no expanded target."
+  }
+}

@@ -1,0 +1,115 @@
+/* GENERATED — do not edit */
+{
+  "id": "label",
+  "name": "Label",
+  "tier": "base",
+  "purpose": "Display a compact status with a smooth background.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "label.khi-dung-bc9075",
+        "rule": "Chỉ gắn nhãn khi trạng thái thật sự quan trọng; hạn chế nhãn cảnh báo và lỗi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "label.ghep-996eda",
+        "rule": "Đặt nhãn sát nội dung nó mô tả.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "label.trang-thai-d6209f",
+        "rule": "Nhãn chỉ để phân loại, báo trạng thái; không bấm được, không có trạng thái nhấn.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "label.truy-cap-695555",
+        "rule": "Không báo trạng thái chỉ bằng màu; chấm màu luôn đi kèm chữ.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "label.noi-dung-32e2c3",
+        "rule": "Chữ trên nhãn ngắn (vài từ), mô tả trạng thái đã có, không dùng động từ ra lệnh.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "label.noi-dung-f99525",
+        "rule": "Chỉ dùng các kiểu nhãn có sẵn; cùng trạng thái giữ cùng màu ở mọi nơi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-contextual-danger-subtle",
+    "color-background-contextual-info-subtle",
+    "color-background-contextual-success-subtle",
+    "color-background-contextual-warning-subtle",
+    "color-background-inverse-strong",
+    "color-background-surface-secondary",
+    "color-foreground-danger",
+    "color-foreground-info",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-success",
+    "color-foreground-warning",
+    "radius-label",
+    "space-inline-xs",
+    "space-stack-sm",
+    "type-button-xs"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

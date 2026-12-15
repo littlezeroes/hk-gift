@@ -1,0 +1,176 @@
+/* Targeted hierarchy and alignment refinements. Native screen composition stays in styles.css. */
+:root .ph-screen .ph-row-copy,
+:root .ph-screen .ph-row-value {
+  gap: var(--vp-space-inline-xs);
+}
+
+:root .ph-screen .ph-row-copy,
+:root .ph-screen .ph-order-option > div,
+:root .ph-screen .ph-address > div,
+:root .ph-screen .ph-list-item > span:nth-child(2) {
+  min-width: 0;
+}
+
+:root .ph-screen .ph-row-copy > b,
+:root .ph-screen .ph-row-value,
+:root .ph-screen .ph-address b,
+:root .ph-screen .ph-list-item > span:nth-child(2),
+:root .ph-screen .ph-setting,
+:root .ph-screen .ph-order-option b,
+:root .ph-screen .ph-price-list p {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+}
+
+:root .ph-screen .ph-row-copy > small,
+:root .ph-screen .ph-row-value > small,
+:root .ph-screen .ph-address small,
+:root .ph-screen .ph-list-item small,
+:root .ph-screen .ph-order-option small,
+:root .ph-screen .ph-heading > small {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+}
+
+:root .ph-screen .ph-row-copy > small,
+:root .ph-screen .ph-address small,
+:root .ph-screen .ph-list-item small,
+:root .ph-screen .ph-order-option small {
+  color: var(--ph-muted);
+}
+
+:root .ph-screen .ph-heading {
+  font-size: var(--uit-type-section-size);
+  line-height: var(--uit-type-section-leading);
+  font-weight: var(--uit-type-section-weight);
+  color: var(--ph-fg);
+}
+
+:root .ph-screen .ph-nav > b,
+:root .ph-screen .ph-sheet-nav > b {
+  font-size: var(--uit-type-nav-size);
+  line-height: var(--uit-type-nav-leading);
+  font-weight: var(--uit-type-nav-weight);
+  color: var(--ph-fg);
+}
+
+/* Both sides of a row share the same two baseline tracks. */
+:root .ph-screen .ph-row-copy,
+:root .ph-screen .ph-row-value {
+  align-self: center;
+}
+:root .ph-screen .ph-row-value {
+  flex-shrink: 0;
+}
+
+:root .ph-screen .ph-row > .ph-coin,
+:root .ph-screen .ph-nav > svg,
+:root .ph-screen .ph-setting > svg,
+:root .ph-screen .ph-cash > svg,
+:root .ph-screen .ph-address > svg,
+:root .ph-screen .ph-list-item > svg,
+:root .ph-screen .ph-search > svg,
+:root .ph-screen .ph-feature > svg {
+  flex-shrink: 0;
+}
+
+/* Numeric values retain the product's sizes, with stable digit columns. */
+:root .ph-screen .ph-balance,
+:root .ph-screen .ph-row-value,
+:root .ph-screen .ph-cash > span:last-child,
+:root .ph-screen .ph-swap-number,
+:root .ph-screen .ph-swap-card input,
+:root .ph-screen .ph-trade-amount,
+:root .ph-screen .ph-leverage-value,
+:root .ph-screen .ph-price-list p > span,
+:root .ph-screen .ph-list-item > small,
+:root .ph-screen .ph-market-grid .ph-positive {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light success labels need enough contrast on the raised card surface. */
+:root [data-ui-mode="light"] .ph-screen.ph-screen {
+  --uit-color-phantom-quality-light-positive: var(--vp-palette-reference-phantom-color-phantom-quality-light-positive);
+  --ph-positive: var(--uit-color-phantom-quality-light-positive);
+}
+
+/* Keep the native red hue readable for small warning copy on either dark surface. */
+:root [data-ui-mode="native"] .ph-screen.ph-screen,
+:root [data-ui-mode="dark"] .ph-screen.ph-screen {
+  --uit-color-phantom-quality-dark-negative: var(--vp-palette-reference-phantom-color-phantom-quality-dark-negative);
+  --ph-negative: var(--uit-color-phantom-quality-dark-negative);
+}
+
+/* A keyboard-accessible clear action with an invisible 24px hit area. */
+:root .ph-screen .ph-clear-search {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--uit-space-grid-0);
+  width: var(--uit-space-16);
+  height: var(--uit-space-16);
+}
+:root .ph-screen .ph-clear-search::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--uit-space-4) * -1);
+}
+
+/* The back glyph keeps its original box; the surrounding hit area is invisible. */
+:root .ph-screen .ph-back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--uit-space-grid-0);
+  width: calc(var(--uit-space-24) - var(--uit-space-1));
+  height: calc(var(--uit-space-24) - var(--uit-space-1));
+}
+:root .ph-screen .ph-back::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--uit-space-10) * -1);
+}
+
+/* Flat lists share the section spine; grouped card insets remain native. */
+:root .ph-screen .ph-main > .ph-row {
+  padding-inline: var(--uit-space-grid-0) !important;
+}
+:root .ph-screen div.ph-row,
+:root .ph-screen div.ph-setting,
+:root .ph-screen div.ph-list-item {
+  cursor: default;
+}
+:root .ph-screen .ph-setting > span:nth-child(2) {
+  min-width: 0;
+}
+:root .ph-screen .ph-row-value {
+  white-space: nowrap;
+}
+:root .ph-screen .ph-sr-only {
+  position: absolute;
+  width: var(--uit-space-1);
+  height: var(--uit-space-1);
+  padding: var(--uit-space-grid-0);
+  margin: calc(var(--uit-space-grid-4) * -1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Native keyboard scrolling for overflowing content without changing its box. */
+.ph-screen .ph-main:focus-visible {
+  outline: var(--uit-space-2) solid var(--ph-accent);
+  outline-offset: calc(var(--uit-space-2) * -1);
+}
+/* Common text roles use a four-pixel baseline, while illustration glyphs stay local. */
+:root .ph-screen { --ph-type-primary:var(--uit-type-list-primary-size);--ph-type-secondary:var(--uit-type-list-secondary-size);line-height:var(--uit-type-body-leading); }
+:root .ph-screen p.ph-sub {font-size:var(--uit-type-list-secondary-size);line-height:var(--uit-type-list-secondary-leading);}
+:root .ph-screen .ph-hero-title {line-height:var(--uit-type-leading-36);}
+:root .ph-screen .ph-row-copy>b,:root .ph-screen .ph-row-value {line-height:var(--uit-type-list-primary-leading);}
+:root .ph-screen .ph-row-copy>small,:root .ph-screen .ph-row-value>small {line-height:var(--uit-type-list-secondary-leading);}

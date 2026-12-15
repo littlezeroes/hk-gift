@@ -1,0 +1,45 @@
+"use client"
+import { useEffect,useRef,useState } from "react"
+import { Button } from "@core/components/ui/button"
+import { TextButton } from "@core/components/ui/text-button"
+import { ItemListItem } from "@core/components/ui/item-list"
+import { VasScreen } from "../../_components/vas-screen"
+import { SentenceField,ServiceTitle,VasKeyboard } from "../../_components/sentence-field"
+import { ProviderLogo } from "../../_components/provider-logo"
+import { ServiceSwitchSheet } from "../../_components/service-switch-sheet"
+import { NoDueDialog,NoDueSaveDialog,NotFoundDialog } from "../../_components/confirm-dialogs"
+import { useVasParams,useVasRouter } from "../../_lib/nav"
+import { useSavedBills,vasStore } from "../../_lib/store"
+import { defaultProvider,getProvider,isValidCustomerCode,lookupBill,SAMPLE_CCCD,serviceOfType,type LookupMethod } from "../../_lib/data"
+export default function BillInput(){
+ const p=useVasParams(),r=useVasRouter(),bills=useSavedBills(),type=serviceOfType(p.get("type"));const provider=getProvider(p.get("provider"))??defaultProvider(type)
+ const method=p.get("method") as LookupMethod|null;const choose=type==="loan"&&(provider.methods?.length??0)>1&&!method
+ const sample=method==="cccd"?SAMPLE_CCCD:provider.sampleCode
+ const [code,setCode]=useState(p.get("code")??(p.state==="no-due"?"PE09876543210":p.state==="no-due-save"?"PE00000123450":p.state==="not-found"?"999999":p.state==="filled"?sample:""))
+ const [busy,setBusy]=useState(false),[invalid,setInvalid]=useState(false),[keyboard,setKeyboard]=useState(true)
+ const timer=useRef<ReturnType<typeof setTimeout>|null>(null);useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[])
+ const valid=method==="cccd"?/^(\d{9}|\d{12})$/.test(code):isValidCustomerCode(code)
+ const close=()=>r.set({state:code?"filled":null})
+ const lookup=lookupBill(type,provider.id,code,bills)
+ const submit=()=>{if(!valid||busy||invalid)return;setBusy(true);timer.current=setTimeout(()=>{setBusy(false);setKeyboard(false)
+  if(lookup.status==="not-found"){if(type==="loan")setInvalid(true);else r.set({state:"not-found"});return}
+  if(lookup.status==="no-due"){r.set({state:lookup.saved?"no-due":"no-due-save"});return}
+  if(lookup.saved)vasStore.checkBill(lookup.bill.id)
+  r.push("/vas/bill-detail",{type,provider:provider.id,code,id:lookup.saved?lookup.bill.id:null,state:lookup.saved?"due":"unsaved"})
+ },500)}
+ const change=(v:string)=>{setCode(v);setInvalid(false)}
+ const photo=p.state?.startsWith("photoview")
+ if(photo)return <VasScreen id="bill-input" close onBack={close} inset={false} headerTone="white" className="vas-photo"><div className="flex flex-1 items-center overflow-auto"><Button variant="secondary" motion="none" aria-label={p.state==="photoview-zoom"?"Thu nhỏ ảnh":"Phóng to ảnh"} className="h-auto w-full shrink-0 rounded-none bg-transparent p-0" onClick={()=>r.set({state:p.state==="photoview-zoom"?"photoview":"photoview-zoom"})}><img src={`/vas/guides/${type}.png`} alt="Hướng dẫn vị trí mã khách hàng trên hóa đơn" className={p.state==="photoview-zoom"?"w-[280%] max-w-none":"w-full"}/></Button></div></VasScreen>
+ let overlay=p.state==="service-sheet"?<ServiceSwitchSheet current={type} onClose={close}/>:p.state==="not-found"?<NotFoundDialog onClose={close}/>:p.state==="no-due"?<NoDueDialog variant="lookup" onClose={close}/>:p.state==="no-due-save"?<NoDueSaveDialog onClose={close} onSave={()=>{if(lookup.status!=="not-found"){vasStore.saveBill(lookup.bill);r.push("/vas/saved")}}}/>:null
+ return <VasScreen id="bill-input" largeTitle={<ServiceTitle service={type} onClick={()=>r.set({state:"service-sheet"})}/>} trailing={<TextButton className="text-foreground-success" onClick={()=>r.push("/vas/saved")}>Hóa đơn đã lưu</TextButton>}
+ overlay={overlay} keyboard={!choose&&keyboard?<VasKeyboard onKey={k=>change(k==="delete"?code.slice(0,-1):code+k)} onSubmit={submit}/>:undefined}
+ footer={!choose?<Button variant="primary" className="w-full" disabled={!valid||invalid} isLoading={busy} onClick={submit}>Tiếp tục</Button>:undefined}>
+ <div className="vas-provider-row flex items-center gap-[6px] typo-title-xl"><span className="typo-title-xl">Cho</span><ProviderLogo providerId={provider.id} size={32}/><TextButton className="vas-service-link typo-title-xl" onClick={()=>r.back(`/vas/bill/provider?type=${type}`)}>{provider.name}</TextButton></div>
+ {type==="loan"&&<div className="typo-title-xl pb-[12px]">Tra cứu theo {method||!choose?<TextButton className="vas-service-link" disabled={(provider.methods?.length??0)<2} onClick={()=>r.set({method:null})}>{method==="cccd"?"CCCD/CMND":"mã hợp đồng"}</TextButton>:null}</div>}
+ {choose?<div className="pt-[24px]"><ItemListItem label="Mã hợp đồng" showChevron onPress={()=>r.set({method:"contract"})}/><ItemListItem label="CCCD/CMND" showChevron onPress={()=>r.set({method:"cccd"})}/></div>:<>
+ <div className="flex items-center gap-[6px]"><span className="typo-title-xl shrink-0">{method==="cccd"?"Số":"Mã"}</span><SentenceField aria-label={method==="cccd"?"Số CCCD/CMND":type==="loan"?"Mã hợp đồng":"Mã khách hàng"} placeholder={method==="cccd"?"CCCD/CMND":type==="loan"?"hợp đồng":"khách hàng"} value={code} onChange={e=>change(e.target.value)} maxLength={50} onFocus={()=>setKeyboard(true)} onKeyDown={e=>{if(e.key==="Enter")submit()}}/><Button variant="secondary" size="32" className="shrink-0" leftIcon={<img src="/vas/input/paste.svg" alt="" width={16} height={16}/>} onClick={()=>change(sample)}>Dán</Button></div>
+ {(invalid||code&&!valid)&&<p role="alert" className="typo-body-xs text-foreground-danger">{invalid?"Không hợp lệ hoặc không tìm thấy khoản nợ":method==="cccd"?"Nhập 9 số CMND hoặc 12 số CCCD":"Mã gồm 3–50 ký tự: chữ, số, _ hoặc -"}</p>}
+ <TextButton className="mt-[16px] h-[40px] self-start text-foreground-secondary" leftIcon={<img src="/vas/input/info.svg" alt="" width={20} height={20}/>} rightIcon={<img src="/vas/input/chevron-right.svg" alt="" width={20} height={20}/>} onClick={()=>r.set({state:"photoview"})}>Cách tra cứu mã</TextButton>
+ </>}
+ </VasScreen>
+}

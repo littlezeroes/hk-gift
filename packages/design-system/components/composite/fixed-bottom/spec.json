@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "fixed-bottom",
+  "name": "FixedBottom",
+  "tier": "composite",
+  "purpose": "Anchor caller-provided action content to the bottom of a screen.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "primary",
+      "required": false,
+      "component": "button",
+      "max": 1
+    },
+    {
+      "slot": "secondary",
+      "required": false,
+      "component": "text-button",
+      "max": 1
+    },
+    {
+      "slot": "home-indicator",
+      "required": false
+    },
+    {
+      "slot": "home-indicator-bar",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Compatibility class hook; new callers must not override component spacing or color."
+    },
+    "style": {
+      "type": "object",
+      "description": "Inherited DOM compatibility only; new callers use semantic contracts."
+    },
+    "children": {
+      "type": "object",
+      "description": "React content; strings and React nodes are accepted."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible name when visible text does not provide one."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "control",
+        "club",
+        "native-payment"
+      ],
+      "default": "control",
+      "description": "Selects the screen action surface, native host padding and membership divider."
+    },
+    "placement": {
+      "type": "enum",
+      "enum": [
+        "viewport",
+        "payment"
+      ],
+      "default": "viewport",
+      "description": "Payment actions stay in flow above the numeric keyboard."
+    },
+    "showHomeIndicator": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the device home indicator below the actions."
+    },
+    "primary": {
+      "type": "object",
+      "description": "Club vertical action group: props for the required primary button; selects an in-flow footer."
+    },
+    "secondary": {
+      "type": "object",
+      "description": "Optional secondary button props for the club vertical action group."
+    }
+  },
+  "states": [
+    "default",
+    "primary-disabled",
+    "primary-loading",
+    "safe-area",
+    "payment",
+    "club",
+    "native-payment",
+    "vertical-actions"
+  ],
+  "tokens": {
+    "root.fill": "color-background-surface-primary",
+    "root.padding-inline": "space-screen-inset",
+    "root.padding-block": "space-stack-md",
+    "root.padding-block@safe-area": "layout-home-indicator",
+    "root.padding-inline@native-payment": "space-card-padding",
+    "root.shadow@club": "x-fixed-bottom-club-shadow",
+    "root.stroke@club": "color-border-primary",
+    "root.stroke-width@club": "size-divider-stroke",
+    "root.gap@payment": "space-stack-sm",
+    "root.padding-block@payment": "space-stack-lg",
+    "home-indicator.height": "size-home-indicator-frame",
+    "home-indicator.gap": "space-stack-lg",
+    "home-indicator-bar.width": "size-home-indicator-width",
+    "home-indicator-bar.height": "size-home-indicator-height",
+    "home-indicator-bar.fill": "color-foreground-primary",
+    "home-indicator-bar.radius": "radius-indicator-round",
+    "root.fill@vertical-actions": "color-background-surface-primary",
+    "root.padding-inline@vertical-actions": "space-screen-inset",
+    "root.padding-block@vertical-actions": "space-stack-lg",
+    "root.gap@vertical-actions": "space-stack-md"
+  },
+  "spacing": [
+    {
+      "relation": "screen edge ↔ content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "area top ↔ content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "content ↔ viewport bottom clearance",
+      "level": "frame",
+      "token": "layout-home-indicator"
+    }
+  ],
+  "hierarchy": [
+    [
+      "area top ↔ content",
+      "<=",
+      "screen edge ↔ content"
+    ]
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-scale",
+    "R-spacing-proximity",
+    "R-touch-target",
+    "R-one-primary"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Caller supplies accessible names for icon-only actions.",
+    "contrast": "Semantic foreground/background pairs follow the active mode.",
+    "composition": "Content, action count, full-width primary and action gap are owned by the caller. This container does not add actions or wrappers.",
+    "prototypeAdapter": "The prototype additionally accepts showHomeIndicator:boolean, default false. It adds the home indicator and removes bottom clearance."
+  },
+  "componentRules": [
+    {
+      "code": "fixed-bottom.ghep-b1fe58",
+      "rule": "Màn không có việc để chốt vẫn giữ vùng đáy, chỉ có thanh home; không đặt nút giả hay nút tắt.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 · F06,F08,F26"
+        }
+      ]
+    },
+    {
+      "code": "fixed-bottom.ghep-bcb76c",
+      "rule": "Vùng đáy xếp từ trên xuống: ghi chú hoặc nút phụ, nút chính, bàn phím số nếu có, thanh home.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "keypad-ios"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 17/17 Footer usages · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "fixed-bottom.ghep-df8f59",
+      "rule": "Ở màn nhập số tiền, nguồn tiền nằm ngay trên nút chính trong vùng đáy để không bị cuộn mất.",
+      "type": "ghep",
+      "related": [
+        "payment-amount",
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 1/1 shared screen (14 flows) · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19"
+        }
+      ]
+    },
+    {
+      "code": "fixed-bottom.ghep-vertical-actions",
+      "rule": "Nhóm hành động dọc đặt nút chính trước nút phụ trong footer nằm trong luồng.",
+      "type": "ghep",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "screen",
+        "ref": "apps/vinclub/home-kit/react/notification-center.tsx"
+      }
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-02",
+    "DS-20261123-06",
+    "DS-20261123-09"
+  ]
+}

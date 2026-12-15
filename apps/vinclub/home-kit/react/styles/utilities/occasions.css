@@ -1,0 +1,52 @@
+/* Tết, regenerated from the approved Tết 2027 game art (Vinyl Festival skin):
+   the backdrop is the game's courtyard scenery (see OCCASIONS in client.tsx), and only the balance card changes.
+   That card stays premium metal, deep lacquer red with the shared brushed/grain/sheen recipe, with Dê Lộc rising out of the wallet pocket.
+   The Sinh lời card keeps its normal metal. */
+.vh-page[data-occasion="tet"] { --occasion-ink: var(--vsp-v15-material-f6dfae); --metal: var(--vsp-v15-material-6f1217); }
+.vh-page[data-occasion="tet"][data-card] .vh-phone .vh-card-balance {
+  background:
+    linear-gradient(var(--vsp-v15-angle-104deg), var(--vsp-v15-material-rgba-255-255-255-0) 16%, var(--vsp-v15-material-e35ac623) 43%, var(--vsp-v15-material-rgba-255-255-255-0) 60%, var(--vsp-v15-material-rgba-0-0-0-point-1) 86%),
+    url(/vinclub/tet-2027/styles/vinyl/character-v2.webp) right var(--vsp-v15-dimension-46px) top var(--vsp-v15-dimension-8px) / var(--vsp-v15-dimension-86px) auto no-repeat,
+    var(--brushed) 0 0 / var(--vsp-v15-dimension-360px) var(--vsp-v15-dimension-180px),
+    var(--grain) 0 0 / var(--vsp-v15-dimension-160px),
+    linear-gradient(var(--vsp-v15-angle-176deg), color-mix(in srgb, var(--metal) 86%, var(--vsp-v15-material-fff)) 0%, var(--metal) 38%, color-mix(in srgb, var(--metal) 62%, var(--vsp-v15-material-000)) 100%) !important;
+  background-blend-mode: normal, normal, overlay, overlay, normal !important;
+  color: var(--vsp-v15-material-fff4dc) !important;
+}
+.vh-page[data-occasion="tet"][data-card] .vh-phone .vh-card-earn {
+  background:
+    linear-gradient(var(--vsp-v15-angle-100deg), var(--vsp-v15-material-rgba-255-255-255-0) 20%, var(--vsp-v15-material-df274988) 46%, var(--vsp-v15-material-rgba-255-255-255-0) 64%),
+    var(--brushed) 0 0 / var(--vsp-v15-dimension-360px) var(--vsp-v15-dimension-180px),
+    var(--grain) 0 0 / var(--vsp-v15-dimension-160px),
+    linear-gradient(var(--vsp-v15-angle-178deg), color-mix(in srgb, var(--metal-back) 70%, var(--vsp-v15-material-fff)) 0%, var(--metal-back) 45%, color-mix(in srgb, var(--metal-back) 88%, var(--vsp-v15-material-000)) 100%) !important;
+  background-blend-mode: normal, overlay, overlay, normal !important;
+  color: var(--vsp-v15-material-1b1c1d) !important;
+}
+.vh-page[data-occasion="tet"][data-card] .vh-phone .vh-card-balance { box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-98b8377c), inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-a6b0259f), 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-20-8-4-point-16), 0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-20-8-4-point-2) !important; }
+/* Dê Lộc is the card's emblem here, so the engraved wordmark steps aside instead of crossing it. */
+.vh-page[data-occasion="tet"][data-card] .vh-phone .vh-card-balance .vh-engrave { display: none; }
+/* Show the game's sky and gate rather than the flower pots at the courtyard's edge. */
+.vh-page[data-occasion="tet"] .vh-phone .vh-occasion { background-position: 50% 40%; }
+
+.vh-page[data-occasion="tet"] .vh-phone .vh-occasion{height:var(--vsp-v15-dimension-420px);background-position:50% 0;-webkit-mask-image:linear-gradient(var(--vsp-v15-angle-180deg),var(--foreground) 65%,transparent);mask-image:linear-gradient(var(--vsp-v15-angle-180deg),var(--foreground) 65%,transparent)}
+
+/* The village scene sits between the membership card and wallet at y300–405. */
+.vh-page[data-occasion="tet-village"] .vh-phone .vh-occasion{height:var(--vsp-v15-dimension-500px);background-size:100% 100%;background-position:50% 0;filter:none;-webkit-mask-image:linear-gradient(var(--foreground) 82%,transparent);mask-image:linear-gradient(var(--foreground) 82%,transparent)}
+.vh-page[data-occasion="tet-village"][data-mode="dark"] .vh-phone .vh-occasion::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--background) 75%,transparent),color-mix(in srgb,var(--background) 40%,transparent) 22%,transparent 60%)}
+.vh-page[data-occasion="tet-village"] .vh-phone .vh-status{color:var(--color-grey-1000)}
+/* Tết village has no campaign card bitmap: give the money cards a defined metal. */
+.vh-page[data-occasion="tet-village"]{--occasion-ink:var(--color-grey-950);--occasion-back-ink:var(--color-grey-950)}
+.vh-page[data-occasion="tet-village"][data-card] .vh-phone .vh-card-balance,.vh-page[data-occasion="tet-village"][data-card] .vh-phone .vh-card-earn{background:linear-gradient(var(--vsp-v15-angle-115deg),var(--color-grey-200),var(--color-grey-00) 45%,var(--color-grey-100) 65%,var(--color-grey-300))!important;background-blend-mode:normal!important;color:var(--color-grey-950)!important}
+/* Red leather shell, retaining the selected grain and pocket geometry. */
+.vh-page:is([data-occasion="tet"],[data-occasion="tet-village"]) .vh-phone :is(.vh-wallet-back,.vh-pocket){background:linear-gradient(var(--vsp-v15-angle-120deg),color-mix(in srgb,var(--color-grey-00) 12%,transparent),transparent 45%),var(--tex,url(/ui-templates/sumeria/materials/togo.png)) 0 0/var(--vsp-v15-dimension-220px),linear-gradient(var(--vsp-v15-angle-165deg),var(--color-red-500),var(--color-red-700) 70%,color-mix(in srgb,var(--color-red-700) 80%,var(--color-grey-1000)));background-blend-mode:normal,soft-light,normal}
+/* Lift the village scene so its people and roofs sit above the wallet. */
+.vh-page[data-occasion="tet-village"] .vh-phone .vh-occasion{top:var(--vsp-v15-dimension-negative-110px);height:var(--vsp-v15-dimension-500px)}
+.vh-page[data-occasion="tet"] .vh-phone .vh-occasion{top:var(--vsp-v15-dimension-negative-80px);height:var(--vsp-v15-dimension-420px);background-position:50% 50%}
+/* Subtle Tết red over a near-black leather base, rather than a bright red shell. */
+.vh-page:is([data-occasion="tet"],[data-occasion="tet-village"]) .vh-phone :is(.vh-wallet-back,.vh-pocket){background:linear-gradient(var(--vsp-v15-angle-125deg),color-mix(in srgb,var(--color-red-500) 16%,transparent),transparent 70%),var(--tex,url(/ui-templates/sumeria/materials/togo.png)) 0 0/var(--vsp-v15-dimension-220px),linear-gradient(var(--vsp-v15-angle-165deg),color-mix(in srgb,var(--color-red-700) 32%,var(--color-grey-950)),color-mix(in srgb,var(--color-red-700) 14%,var(--color-grey-1000)));background-blend-mode:normal,soft-light,normal}
+/* Tết card treatment shared by the Tết village option. */
+.vh-page:is([data-occasion="tet"],[data-occasion="tet-village"])[data-card] .vh-phone .vh-card-balance{background:linear-gradient(var(--vsp-v15-angle-104deg),transparent 16%,color-mix(in srgb,var(--color-grey-00) 12%,transparent) 43%,transparent 60%,color-mix(in srgb,var(--color-grey-1000) 10%,transparent) 86%),url(/vinclub/tet-2027/styles/vinyl/character-v2.webp) right var(--vsp-v15-dimension-46px) top var(--vsp-v15-dimension-8px)/var(--vsp-v15-dimension-86px) auto no-repeat,var(--brushed) 0 0/var(--vsp-v15-dimension-360px) var(--vsp-v15-dimension-180px),var(--grain) 0 0/var(--vsp-v15-dimension-160px),linear-gradient(var(--vsp-v15-angle-176deg),color-mix(in srgb,var(--color-red-700) 78%,var(--color-grey-950)),color-mix(in srgb,var(--color-red-700) 58%,var(--color-grey-1000)))!important;background-blend-mode:normal,normal,overlay,overlay,normal!important;color:var(--color-orange-50)!important}
+.vh-page:is([data-occasion="tet"],[data-occasion="tet-village"])[data-card] .vh-phone .vh-card-balance button{color:var(--color-orange-50)!important;background:color-mix(in srgb,var(--color-grey-00) 16%,transparent)!important}
+.vh-page:is([data-occasion="tet"],[data-occasion="tet-village"])[data-card] .vh-phone .vh-card-balance .vh-engrave{display:none}
+.vh-page[data-occasion="tet-village"] .vh-phone .vh-occasion{top:var(--vsp-v15-dimension-negative-150px)}
+.vh-page[data-occasion="tet"] .vh-phone .vh-occasion{top:var(--vsp-v15-dimension-negative-120px)}

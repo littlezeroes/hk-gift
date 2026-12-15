@@ -1,0 +1,153 @@
+.row[class] {
+  height: var(--vp-size-product-history-row);
+  padding-block: var(--vp-space-surface-block-inset);
+  gap: var(--vp-space-stack-md);
+}
+.row > div:first-child {
+  width: var(--vp-size-product-history-art);
+  height: var(--vp-size-product-history-art);
+  overflow: visible;
+  background: transparent;
+}
+.row > div:nth-child(2) {
+  height: var(--vp-size-product-bank-tile);
+  gap: 0;
+  justify-content: flex-end;
+}
+.row > div:nth-child(2) > p {
+  line-height: var(--vp-type-title-xs-line-height);
+}
+.row > div:nth-child(2) > p:first-child {
+  font-size: var(--vp-type-body-xs-size);
+  font-weight: var(--vp-type-body-s-weight);
+}
+.row > div:nth-child(2) > p:nth-child(2) {
+  color: var(--vp-color-foreground-primary);
+}
+.row > div:nth-child(2) > p:nth-child(3) {
+  font-size: var(--vp-type-body-xs-size);
+}
+.row > div:nth-child(3) {
+  width: var(--vp-size-product-history-metadata);
+  height: var(--vp-size-product-bank-tile);
+  gap: 0;
+  justify-content: flex-end;
+  padding-bottom: var(--vp-space-surface-amount-inset);
+}
+.row > div:nth-child(3) > span:nth-child(2) {
+  font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+}
+.pending > div:nth-child(3),
+.failed > div:nth-child(3) {
+  padding-bottom: 0;
+}
+.incoming > div:nth-child(3) > span:first-child {
+  color: var(--vp-color-foreground-success);
+}
+.pending > div:nth-child(3) > span:nth-child(2) {
+  color: var(--vp-color-foreground-info);
+}
+/* Figma Transaction record › Amount "Thất bại" (6005:62235): only the amount greys out; the row stays full opacity (user 2026-11-26). */
+.failed > div:nth-child(3) > span:first-child {
+  color: var(--vp-color-disabled-foreground);
+}
+.failed > div:nth-child(3) > span:nth-child(2) {
+  color: var(--vp-color-foreground-danger);
+}
+.serviceIcon {
+  position: relative;
+  width: var(--vp-size-product-history-art);
+  height: var(--vp-size-product-history-art);
+  border-radius: 0;
+  background: transparent;
+} /* user 2026-11-17 "icon bỏ hết circle xám" */
+.serviceIcon > img {
+  position: absolute;
+  width: var(--vp-size-product-amount-size);
+  height: var(--vp-size-product-amount-size);
+  left: var(--vp-space-inline-xs);
+  top: var(--vp-space-inline-xs);
+}
+.serviceIcon > .rideArt {
+  width: var(--vp-size-product-history-art);
+  height: var(--vp-size-product-history-art);
+  left: 0;
+  top: 0;
+}
+.statusBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--vp-size-16); /* badge 16 + viền trắng 2 (user 2026-11-26) */
+  height: var(--vp-size-16);
+  border-radius: 50%;
+  border: var(--vp-size-product-focus-stroke) solid
+    var(--vp-color-background-surface-primary);
+  color: var(--vp-color-foreground-white);
+  /* review 30/11 LD-list-ready + VS-home-saved "Chưa đúng màu của DS?": badge Đang xử lý = xanh info DLS (foreground-info, blue-925 — chốt 30/11),
+     cùng màu chữ "Đang xử lý"; trước đây background-contextual-info (blue-500) lệch DS. Thất bại dùng foreground-danger (dưới). */
+  background: var(--vp-color-foreground-info);
+  display: grid;
+  place-items: center;
+  font-size: var(--vp-type-body-xs-size);
+}
+.failed .statusBadge {
+  background: var(--vp-color-foreground-danger);
+}
+.serviceIcon[data-v2] {
+  width: var(--vp-size-product-history-art);
+  height: var(--vp-size-product-history-art);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.serviceIcon[data-v2] img {
+  width: var(--vp-size-product-history-art);
+  height: var(--vp-size-product-history-art);
+  left: 0;
+  top: 0;
+}
+:global(.dark) .serviceIcon[data-v2] {
+  background: transparent;
+}
+/* user 2026-11-19 "font thời gian to quá · dòng giữa không alignment": ItemListItem giờ render dòng thời gian là span kiểu chữ body-s mt-1
+   (14px) nên luật p:nth-child(3) cũ không ăn. Thời gian 12/20, sát dòng tên; số tiền line-height 20 để cùng trục với dòng tên. */
+.row > div:nth-child(2) :global(.vp-product-typo-body-s) {
+  font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+  margin-top: 0;
+  color: var(--vp-color-foreground-secondary);
+}
+.row > div:nth-child(3) > span:first-child {
+  line-height: var(--vp-type-title-xs-line-height);
+}
+
+.serviceIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* user 2026-11-26 "ko alignment": the amount sits on the title line and the status on the time line (time has mt 4) — top-aligned column
+   offset by the subtitle line, not bottom-aligned. */
+.row > div:nth-child(3),
+.pending > div:nth-child(3),
+.failed > div:nth-child(3) {
+  justify-content: flex-start;
+  padding-top: var(--vp-type-title-xs-line-height);
+  padding-bottom: 0;
+}
+/* user 14/12 "ko alignment": dòng thời gian đã bỏ mt (margin-top 0 ở trên) nên trạng thái cũng bỏ stack-xs — Đang xử lý / Thất bại cùng dòng với giờ · ngày. */
+.row > div:nth-child(3) > span:nth-child(2) {
+  margin-top: 0;
+}
+/* user 30/11 comment LD-list-ready "Bằng text size thanh toán điện, color giống cái trên luôn": dòng ngày giờ = cùng cỡ chữ (body-xs)
+   và cùng màu với dòng loại giao dịch (item-list-label) phía trên. */
+.row [data-slot="item-list-subtitle"] {
+  font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-title-xs-line-height);
+  font-weight: var(--vp-type-body-s-weight);
+  color: var(--vp-color-foreground-primary);
+}

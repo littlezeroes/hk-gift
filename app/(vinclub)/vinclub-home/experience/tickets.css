@@ -1,0 +1,270 @@
+/* Luồng vé (tickets.tsx) · chuyển từ flow.css 2026-11-12. Token-only, prefix xt-.
+   Phần 1: rule dùng chung với partner/native.tsx (giữ nguyên). Phần 2: palette sơ đồ. Phần 3: redesign luồng vé, scope .xt-flow. */
+
+/* ── 1 · Dùng chung (partner/native.tsx đọc các class này) ── */
+.xt-caption { font-size: 12px; line-height: 16px; color: var(--foreground-secondary); margin: 12px 0 0; }
+.xt-price-footer { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.xt-price-footer > span { display: flex; flex-direction: column; gap: 2px; }
+.xt-price-footer small { font-size: 11px; color: var(--foreground-secondary); }
+.xt-price-footer strong { font-size: 18px; white-space: nowrap; }
+.xt-price-footer > button { flex-shrink: 0; }
+.xt-options, .xt-order-list { display: flex; flex-direction: column; gap: 12px; }
+.xt-option { padding: 12px; min-height: 88px; display: flex; justify-content: space-between; width: 100%; white-space: normal; text-align: left; border-radius: var(--radius-14); background: var(--secondary); corner-shape: round; }
+.xt-option > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.xt-option > span:last-child > span { display: flex; flex: 1; flex-direction: column; gap: 5px; align-items: flex-start; }
+.xt-option strong { font-size: 16px; }
+.xt-option small { font-size: 12px; font-weight: 400; color: var(--foreground-secondary); }
+.xt-option b { font-size: 14px; font-weight: 600; }
+.xt-option[aria-pressed="true"], .xt-points-on { outline: 1.5px solid var(--foreground); outline-offset: -1.5px; }
+.xt-option > span[aria-hidden="true"] { border-radius: var(--radius-14); background: var(--secondary); }
+.xt-result { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 24px 0; }
+.xt-result h2 { font-size: 27px; line-height: 1.15; letter-spacing: -.6px; margin: 0; }
+.xt-result p { font-size: 14px; color: var(--foreground-secondary); margin: 0; }
+.xt-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 44px 0; }
+.xt-empty h2 { font-size: 25px; margin: 0; }
+.xt-empty p { font-size: 14px; color: var(--foreground-secondary); margin: 0; }
+.xt-empty button { margin-top: 8px; }
+.xt-filter { display: flex; gap: 8px; margin-bottom: 18px; }
+.xt-filter button[aria-pressed="true"] { outline: 1px solid var(--foreground); outline-offset: -1px; }
+.xt-qty{display:inline-flex;align-items:center;gap:4px}.xt-qty b{min-width:18px;text-align:center;font-size:14px}
+.xt-hold{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:9999px;background:var(--foreground);color:var(--background);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.xt-hold-warn{background:var(--warning)}
+.xt-option b{display:block;margin-top:4px;font-size:13px;font-weight:700}
+.xt-qr{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 0 8px;gap:0}.xt-qr img{display:block;margin:0 auto 8px;border-radius:var(--radius-14);background:var(--background)}.xt-qr strong{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;font-size:15px}.xt-qr-skeleton{width:200px;height:200px;margin:0 auto 8px;border-radius:var(--radius-14);background:var(--secondary)}
+
+/* ── 2 · Palette hạng vé (SVG, venue.ts và detail.tsx .xd-zones đọc cùng biến) ── */
+/* Vòng 3 §5: bỏ cầu vồng (vàng/xanh lá/xanh dương). Một tông trung tính (mực --foreground pha nền) + 1 accent (= --foreground, khu/ghế đang chọn).
+   Trạng thái bằng độ đậm + nhãn trên sơ đồ: còn vé đậm · sắp hết nhạt + "SẮP HẾT" · hết vé mờ + "HẾT VÉ". Hạng vé đọc bằng tên khu, không bằng màu. */
+.xt-flow .xs-screen,.xt-map-wrap,.xt-seat-scroll,.xt-dot,.xt-legend,.xd-zones{--xt-ok:color-mix(in srgb,var(--foreground) 28%,var(--background));--xt-low-fill:color-mix(in srgb,var(--foreground) 12%,var(--background));--xt-seat:color-mix(in srgb,var(--foreground) 34%,var(--background));--xt-seat-taken:color-mix(in srgb,var(--foreground) 9%,var(--secondary));--xt-tier-vvip:var(--xt-ok);--xt-tier-vip:var(--xt-ok);--xt-tier-premium:var(--xt-ok);--xt-tier-ga:var(--xt-ok);--xt-tier-cat:var(--xt-ok);--xt-sold:var(--background);--xt-sold-ink:color-mix(in srgb,var(--foreground) 40%,var(--background));--xt-pick:var(--foreground);--xt-low:var(--foreground-secondary)}
+.xt-legend i.xt-lg-ok{background:var(--xt-ok)}.xt-legend i.xt-lg-low{background:var(--xt-low-fill)}.xt-legend i.xt-lg-sold{background:var(--xt-sold);border-color:var(--border)}.xt-legend i.xt-lg-pick{background:var(--xt-pick)}.xt-legend i.xt-lg-seat{background:var(--xt-seat)}.xt-legend i.xt-lg-taken{background:var(--xt-seat-taken)}
+
+/* ── 3 · Redesign 2026-11-12 · cùng hệ Hub (docs/dls/muasam-ui-rules.md) ──
+   Trang sáng · header DLS + BackButton · lề 22 · thẻ = --secondary bo 14 inset 12, ảnh trong thẻ bo 8 · thang chữ 24/18/16/13/10 · 1 CTA đáy, đồng hồ giữ chỗ ngay trên CTA. */
+.xt-flow { display: contents; }
+/* Tiêu đề lớn như Hub (.xh-title 24/32 w500 −0.6); mô tả = dòng meta 13. */
+.xt-flow .xs-screen > :first-child p.text-md { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-flow .xs-section-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+.xt-flow .xs-section-head { min-height: 60px; }
+.xt-flow .xs-content { padding-bottom: 24px; }
+.xt-flow .xs-content > .xs-section:first-child { padding-top: 8px; }
+
+/* Thẻ & dòng thông tin */
+.xt-card { display: flex; flex-direction: column; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); color: var(--foreground); }
+.xt-card.is-on { outline: 1.5px solid var(--foreground); outline-offset: -1.5px; }
+.xt-stack { display: flex; flex-direction: column; gap: 12px; }
+.xt-note { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-card-text { margin: 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-kv { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; line-height: 20px; }
+.xt-kv:first-child { padding-top: 0; }
+.xt-kv:last-child { padding-bottom: 0; }
+.xt-kv > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-kv small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); overflow-wrap: anywhere; }
+.xt-kv > b { flex: none; max-width: 60%; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.xt-kv-strong { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+.xt-kv-strong:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.xt-kv-strong > span > span, .xt-kv-strong > b { font-size: 17px; line-height: 22px; font-weight: 600; }
+.xt-iconrow { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.xt-iconrow > svg { flex: none; }
+.xt-iconrow > .xt-kv { flex: 1; padding: 0; }
+.xt-sub-kv { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; }
+
+/* Sự kiện trong thẻ: ảnh 64 bo 8 · eyebrow · tên 2 dòng · meta */
+.xt-event { display: flex; align-items: center; gap: 12px; }
+.xt-event .xt-event-art { flex: none; width: 64px; height: 64px; border-radius: 8px; corner-shape: round; }
+.xt-event > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-event small, .xt-ticket-copy small, .xt-pick-copy small, .xt-total-card small { font-size: 10px; line-height: 15px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--foreground-secondary); }
+.xt-event strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xt-event em { display: flex; align-items: flex-start; gap: 4px; font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-event em svg { flex: none; margin-top: 2px; }
+.xt-ticket .xt-event + .xt-kv { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Thẻ dạng DLS Button: tự đặt bo 14, nội dung giãn hết bề ngang, chữ xuống dòng (quy tắc Hub). */
+:is(.xt-row-card, .xt-pick-card, .xt-ticket-card) { width: 100%; height: auto; padding: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); color: var(--foreground); text-align: left; white-space: normal; }
+:is(.xt-row-card, .xt-pick-card, .xt-ticket-card) > span[aria-hidden="true"] { display: none; }
+:is(.xt-row-card, .xt-pick-card, .xt-ticket-card) > span:last-child { display: flex; width: 100%; align-items: center; justify-content: flex-start; gap: 12px; text-align: left; }
+:is(.xt-row-card, .xt-pick-card, .xt-ticket-card) * { white-space: normal; }
+.xt-row-card > span:last-child > span { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-row-card strong, .xt-pick-copy strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+.xt-row-card small, .xt-pick-copy em { font-style: normal; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--foreground-secondary); }
+.xt-chev { flex: none; margin-left: auto; color: var(--foreground-secondary); }
+.xt-pick-card > span:last-child { justify-content: space-between; align-items: center; }
+.xt-pick-card[aria-pressed="true"] { outline: 1.5px solid var(--foreground); outline-offset: -1.5px; }
+.xt-pick-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-pick-end { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 45%; text-align: right; }
+.xt-pick-end b { font-size: 15px; line-height: 20px; font-weight: 600; }
+
+/* Chân màn: đồng hồ giữ chỗ → dòng tóm tắt → CTA */
+.xt-foot { display: flex; flex-direction: column; gap: 10px; }
+.xt-foot > button { width: 100%; }
+.xt-foot-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-foot-meta strong { flex: none; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.xt-holdbar { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); font-size: 13px; line-height: 18px; color: var(--foreground); }
+.xt-holdbar > svg { flex: none; }
+.xt-holdbar b { margin-left: auto; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.xt-holdbar.is-warn { background: color-mix(in srgb, var(--danger) 10%, var(--background)); color: var(--danger); }
+
+/* Phòng chờ */
+.xt-queue-card { gap: 12px; }
+.xt-lane { display: flex; align-items: center; justify-content: space-between; }
+.xt-lane small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-queue-num { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 4px 0 0; }
+.xt-queue-num small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-queue-num strong { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+.xt-queue-num span { font-size: 13px; line-height: 18px; }
+.xt-progress { height: 6px; border-radius: 8px; background: var(--background); overflow: hidden; }
+.xt-progress i { display: block; height: 100%; background: var(--foreground); transition: width .25s linear; }
+.xt-queue-done { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0 4px; text-align: center; }
+.xt-queue-done svg { color: var(--success); }
+.xt-queue-done strong { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.6px; }
+.xt-queue-done p { margin: 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+
+/* Danh sách trong thẻ (giá theo khu vực, đợt mở bán, cách xếp hàng) */
+.xt-list { padding-block: 2px; }
+.xt-tier { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.xt-tier + .xt-tier { border-top: 1px solid var(--border); }
+.xt-tier > svg { flex: none; }
+.xt-tier > span { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-tier strong { font-size: 15px; line-height: 20px; font-weight: 500; }
+.xt-tier small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-tier > b { flex: none; max-width: 42%; font-size: 13px; line-height: 18px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.xt-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+/* Số lượng */
+.xt-qty-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; }
+.xt-qty-copy { display: flex; flex-direction: column; gap: 2px; }
+.xt-qty-copy strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+.xt-qty-copy small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-stepper { display: inline-flex; align-items: center; gap: 4px; margin-right: -4px; }
+.xt-stepper b { min-width: 24px; font-size: 17px; line-height: 22px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Sơ đồ khu vực / ghế */
+.xt-map-wrap { position: relative; padding: 12px; }
+.xt-stage { margin: 0 auto 10px; width: 160px; height: 24px; border-radius: 9999px; background: var(--foreground); color: var(--background); font-size: 10px; font-weight: 600; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; }
+.xt-map-scroll { overflow: auto; scrollbar-width: none; }
+.xt-map-scroll::-webkit-scrollbar { display: none; }
+.xt-map { display: block; height: auto; transition: width .25s ease; }
+.xt-zone { cursor: pointer; outline: none; }
+.xt-zone:focus-visible rect { stroke: var(--foreground); stroke-width: 2.5; }
+.xt-zone-sold { cursor: not-allowed; }
+.xt-zoom { position: absolute; top: 2px; right: 2px; z-index: 1; display: inline-flex; }
+.xt-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 12px; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.xt-legend i { width: 16px; height: 12px; border-radius: 3px; border: 1.5px solid transparent; display: inline-block; }
+.xt-seat-scroll { overflow: auto; scrollbar-width: none; }
+.xt-seat-scroll::-webkit-scrollbar { display: none; }
+.xt-seats { display: block; margin: 0 auto; }
+.xt-seat { cursor: pointer; }
+.xt-seat-taken { cursor: not-allowed; }
+.xt-seat:focus-visible { outline: none; }
+.xt-seat:focus-visible rect { stroke: var(--foreground); stroke-width: 2; }
+.xt-picked { display: flex; flex-wrap: wrap; gap: 8px; }
+.xs-section-head .inline-flex svg { margin-right: 2px; }
+
+/* Voucher: ô mã + nút */
+.xt-code { display: flex; gap: 8px; align-items: flex-start; padding-top: 12px; }
+.xt-code > div { flex: 1; }
+.xt-code > button { flex: none; margin-top: 6px; }
+.xt-payment-error { margin: 0; padding: 0 12px; }
+.xt-payment-error p { margin: 0; font-size: 13px; line-height: 18px; color: var(--danger); }
+
+/* Thanh toán: tổng tiền */
+.xt-total-card { gap: 4px; }
+.xt-total-card strong { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+.xt-total-card em { font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+
+/* Kết quả (pattern Draft: icon thành công + tiêu đề + mô tả căn giữa) */
+.xt-flow .xs-screen > :first-child:not(:has(button)) + .xs-content { padding-top: 24px; }
+.xt-result-head { padding: 16px 0 20px; }
+.xt-result-head svg { color: var(--success); }
+.xt-qr-card { align-items: center; }
+
+/* QR vé */
+.xt-pass { gap: 12px; }
+.xt-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.xt-qrbox { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; }
+.xt-qrbox-code { display: grid; place-items: center; width: 232px; height: 232px; border-radius: 8px; corner-shape: round; background: var(--color-white, var(--background)); }
+.xt-qrbox-code img { display: block; width: 216px; height: 216px; image-rendering: pixelated; }
+.xt-qrbox-skeleton { display: block; width: 216px; height: 216px; border-radius: 8px; background: var(--background); }
+.xt-qrbox strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 2px; }
+
+/* Vé của tôi: thẻ vé */
+.xt-chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 8px 22px 4px; background: var(--background); scrollbar-width: none; }
+.xt-chips::-webkit-scrollbar { display: none; }
+.xt-chips > * { flex: none; }
+.xt-ticket-card > span:last-child { align-items: flex-start; }
+.xt-ticket-card .xt-ticket-art { flex: none; width: 88px; height: 88px; border-radius: 8px; corner-shape: round; }
+.xt-ticket-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.xt-ticket-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; line-height: 22px; font-weight: 600; }
+.xt-ticket-copy em { font-style: normal; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-ticket-copy [class*="rounded-full"] { margin-top: 6px; }
+
+/* Thông báo: danh sách thật, mục chưa đọc có nền nổi bật (EP_MNTF.US01 AC 03) */
+.xt-notices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.xt-notices li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+.xt-notices li + li { border-top: 1px solid var(--border); }
+.xt-notices li.is-unread { padding-inline: 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xt-notice-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--secondary); }
+.xt-notices li.is-unread .xt-notice-icon { background: var(--background); }
+.xt-notice-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-notice-copy strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+.xt-notice-copy small { font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xt-notices time { flex: none; font-size: 13px; line-height: 22px; color: var(--foreground-secondary); }
+
+@media (prefers-reduced-motion: reduce) { .xt-map, .xt-progress i { transition: none; } }
+
+/* Vòng 2: nhãn/thông điệp nằm trong thẻ --secondary lấy nền trắng để còn đọc được (Badge default, InformMessage secondary). */
+.xt-card :is(.bg-secondary), .xt-ticket-card .bg-secondary { background: var(--background); }
+.xt-pick-copy b { margin-top: 6px; font-size: 15px; line-height: 20px; font-weight: 600; }
+.xt-pick-copy [class*="rounded-full"] { margin-top: 8px; background: var(--background); }
+.xt-chips { padding-bottom: 16px; }
+
+/* Vòng 3: khối không tiêu đề đứng sau khối khác cách 16 (không thêm heading ngoài câu chữ PO). */
+.xt-flow .xs-section + .xs-section:not(:has(> .xs-section-head)) { margin-top: 16px; }
+
+/* Vòng 3 §3–4 (round3-critique.md): mỗi nhóm 1 bề mặt, không viền, không lồng. Chọn = icon check, không outline. */
+.xt-flow :is(.xt-card.is-on, .xt-pick-card[aria-pressed="true"], .xt-option[aria-pressed="true"], .xt-points-on) { outline: 0; }
+.xt-flow .xs-info .xt-event { padding: 0; }
+.xt-flow .xs-info-head .xt-iconrow .xt-kv > span > span { font-size: 15px; line-height: 20px; font-weight: 500; }
+/* Nguồn tiền: 1 bề mặt, các lựa chọn là dòng radio ngăn divider mảnh. */
+.xt-radio-list { display: flex; flex-direction: column; padding: 0 16px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xt-radio-list > .xt-pick-card { padding: 12px 0; border-radius: 0; background: transparent; min-height: 64px; }
+.xt-radio-list > .xt-pick-card + .xt-pick-card { border-top: 0.5px solid var(--border); }
+.xt-radio-list + .xt-payment-error { margin-top: 8px; padding: 0; }
+/* Kết quả: không back, chỉ chừa khoảng như nav. */
+.xt-nav-gap { display: block; height: 8px; flex-shrink: 0; }
+/* §4: chừa đáy đủ để khối cuối không nằm sát/dưới chân màn (đồng hồ giữ chỗ + CTA). */
+.xt-flow .xs-screen:not(.xs-inline) > .xs-content { padding-bottom: 32px; }
+
+/* ── Vòng 3 · từng màn (round3/tickets) ── */
+/* Thanh toán: 1 khối Tổng (số lớn 32 + phép tính trong cùng bề mặt) */
+.xt-total-head { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.xt-total-head small { font-size: 14px; line-height: 20px; color: var(--foreground-secondary); }
+.xt-total-head strong { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.xt-total-head em { font-style: normal; font-size: 14px; line-height: 20px; color: var(--foreground-secondary); }
+/* Nguồn tiền: 1 bề mặt, dòng icon tròn 40 · tên + số dư · radio/toggle phải (như sheet Nguồn thanh toán Core Wallet) */
+.xt-src { display: flex; flex-direction: column; padding: 0 16px; border-radius: 14px; corner-shape: round; background: var(--secondary); }
+.xt-src-group { display: contents; }
+.xt-src-row { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 0; }
+.xt-src-row + .xt-src-row, .xt-src > .xt-src-row + .xt-src-group > .xt-src-row:first-child { border-top: 0.5px solid var(--border); }
+.xt-src-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--background); }
+.xt-src-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.xt-src-copy strong { font-size: 16px; line-height: 22px; font-weight: 500; }
+.xt-src-copy em { font-style: normal; font-size: 14px; line-height: 20px; color: var(--foreground-secondary); }
+.xt-src-row.is-off .xt-src-copy, .xt-src-row.is-off .xt-src-icon { opacity: .45; }
+.xt-src + .xt-payment-error { margin-top: 8px; padding: 0; }
+/* Kết quả: illus + tiêu đề + mô tả 1 dòng căn giữa, không khoảng trắng chết; 2 CTA cạnh nhau như Core Wallet */
+.xt-done { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0 24px; text-align: center; }
+.xt-done img { display: block; width: 112px; height: 112px; margin-bottom: 8px; }
+.xt-flow .xt-done h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px; }
+.xt-flow .xt-done p { margin: 0; font-size: 15px; line-height: 22px; color: var(--foreground-secondary); }
+.xt-cta2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.xt-cta2 > button { width: 100%; }
+/* Chi tiết vé & Vé của tôi: 1 Badge dưới tên; meta chữ thường (Button kit đặt w600 cho con) */
+.xt-event > span > [class*="rounded-full"] { align-self: flex-start; margin-top: 6px; }
+.xt-pass .xt-event + * { padding-top: 12px; border-top: 0.5px solid var(--border); }
+.xt-ticket-copy em { font-weight: 400; }
+.xt-ticket-copy small { font-weight: 500; }
+/* Phòng chờ: số người phía trước & "Đến lượt bạn" cùng cỡ số lớn của khối Tổng; giá theo khu = giá trị InfoRows (15 w500) */
+.xt-flow .xt-queue-num strong { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px; }
+.xt-flow .xt-queue-done strong { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.4px; }
+.xt-flow .xt-tier > b { font-size: 15px; line-height: 20px; font-weight: 500; }

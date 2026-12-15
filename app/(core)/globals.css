@@ -1,0 +1,1221 @@
+@import "tailwindcss";
+@import "../../packages/design-system/src/react-dom/tailwind-radius.css";
+@source "../../packages/design-system/components"; /* DLS React components (http://127.0.0.1:3314) */
+@import "./brand-themes.css";
+@import "./wallet-radius.css";
+@import "./wallet-funding.css";
+/* Design reference exports contain escaped Figma names, not app utilities. */
+@source not "../docs/core-payment/redesign/references";
+@source not "../design/mobbin-home-options/figma-reference";
+/* Driver Care: biến màu hạng dùng trong CSS module (home.module.css .rankBorder) → ép Tailwind xuất --color-* trên prod */
+@source inline("text-{teal,green,yellow,orange}-{300,500,600}");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Standalone engineering handoff has its own Tailwind build. */
+@source not "../../vsp-design-kit";
+/* Build caches: handoff/.gitignore bỏ qua cả apps/prototype nên Tailwind không còn đọc .gitignore ở đây — loại tường minh, nếu không file cache nhị phân sinh class rác làm hỏng build Turbopack. */
+@source not "../../.next";
+@source not "../../.next-ds-consumer";
+@source not "../../.next-verify";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   VSP PRIMITIVE PALETTE
+   Static colors — do NOT change between light/dark.
+   These generate Tailwind utilities: bg-grey-50, text-green-500, etc.
+   ============================================================ */
+@theme {
+  /* Brand Grey */
+  --color-grey-00:   var(--vp-palette-grey-0);
+  --color-grey-25:   var(--vp-palette-grey-25);
+  --color-grey-50:   var(--vp-palette-grey-50);
+  --color-grey-100:  var(--vp-palette-grey-100);
+  --color-grey-150:  var(--vp-palette-grey-150);
+  --color-grey-200:  var(--vp-palette-grey-200);
+  --color-grey-300:  var(--vp-palette-grey-300);
+  --color-grey-400:  var(--vp-palette-grey-400);
+  --color-grey-500:  var(--vp-palette-grey-500);
+  --color-grey-600:  var(--vp-palette-grey-600);
+  --color-grey-700:  var(--vp-palette-grey-700);
+  --color-grey-750:  var(--vp-palette-grey-750);
+  --color-grey-800:  var(--vp-palette-grey-800);
+  --color-grey-850:  var(--vp-palette-grey-850);
+  --color-grey-900:  var(--vp-palette-grey-900);
+  --color-grey-950:  var(--vp-palette-grey-950);
+  --color-grey-1000: var(--vp-palette-grey-1000);
+
+  /* Contextual Green */
+  --color-green-50:  var(--vp-palette-green-50);
+  --color-green-100: var(--vp-palette-green-100);
+  --color-green-200: var(--vp-palette-green-200);
+  --color-green-300: var(--vp-palette-green-300);
+  --color-green-400: var(--vp-palette-green-400);
+  --color-green-500: var(--vp-palette-green-500);
+  --color-green-600: var(--vp-palette-green-600);
+  --color-green-700: var(--vp-palette-green-700);
+  --color-green-800: var(--vp-palette-green-800);
+  --color-green-900: var(--vp-palette-green-900);
+  --color-green-950: var(--vp-palette-green-950);
+
+  /* Contextual Red */
+  --color-red-50:  var(--vp-palette-red-50);
+  --color-red-100: var(--vp-palette-red-100);
+  --color-red-200: var(--vp-palette-red-200);
+  --color-red-300: var(--vp-palette-red-300);
+  --color-red-400: var(--vp-palette-red-400);
+  --color-red-500: var(--vp-palette-red-500);
+  --color-red-600: var(--vp-palette-red-600);
+  --color-red-700: var(--vp-palette-red-700);
+  --color-red-800: var(--vp-palette-red-800);
+  --color-red-900: var(--vp-palette-red-900);
+  --color-red-950: var(--vp-palette-red-950);
+
+  /* Contextual Blue */
+  --color-blue-50:  var(--vp-color-component-sonner-info-surface);
+  --color-blue-100: var(--vp-color-component-sonner-info-surface);
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-450: var(--vp-color-extra-foreground-legacy-info-accent);
+  --color-blue-500: var(--vp-color-decor-foreground-blue);
+  --color-blue-600: var(--vp-color-component-vinclub-bill-pay-status-card-surface-blue);
+  --color-blue-700: var(--vp-color-component-vinclub-bill-pay-status-card-surface-blue);
+  --color-blue-800: #193cb8;
+  --color-blue-900: var(--vp-color-extra-foreground-vinclub-wallet-blue-ink);
+  --color-blue-950: #162456;
+
+  /* Contextual Yellow */
+  --color-yellow-50:  #fefce8;
+  --color-yellow-100: var(--vp-color-extra-background-vinclub-goldleaf-gradient-start);
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: var(--vp-color-extra-background-vinclub-header-gold-base);
+  --color-yellow-600: var(--vp-color-extra-background-vinclub-goldleaf-gradient-end);
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: var(--vp-color-component-sonner-warning-surface-dark);
+
+  /* Swatches */
+  --color-rose-50:  var(--vp-color-component-sonner-error-surface);
+
+  --color-rose-400: #fb7185;
+  --color-rose-500: var(--vp-color-component-sonner-error-border);
+  --color-rose-600: var(--vp-color-extra-border-tet-duo-button-border);
+
+  --color-rose-950: var(--vp-color-component-sonner-error-surface-dark);
+
+  --color-orange-50:  #fff7ed;
+  --color-orange-100: var(--vp-color-extra-background-tet-game-progress-track);
+  --color-orange-200: #fed7aa;
+  --color-orange-300: var(--vp-color-extra-background-vinclub-duo-aura-warm-highlight);
+  --color-orange-400: var(--vp-color-extra-background-vinclub-duo-bottom-glow);
+  --color-orange-500: var(--vp-color-decor-foreground-orange);
+  --color-orange-700: var(--vp-palette-orange-700);
+  --color-orange-800: var(--vp-color-extra-background-vinclub-wallet-light-accent);
+  --color-orange-900: var(--vp-color-extra-foreground-driver-glass-badge-orange-ink);
+  --color-orange-950: var(--vp-color-extra-background-vinclub-wallet-and-metal);
+
+  --color-lime-50:  #f7fee7;
+  --color-lime-200: #d9f99d;
+  --color-lime-300: #bef264;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: var(--vp-color-extra-background-vinclub-cool-surface-accent);
+  --color-teal-200: #99f6e4;
+  --color-teal-300: var(--vp-color-extra-border-driver-rank-accent-soft);
+  --color-teal-500: var(--vp-color-extra-background-driver-rank-glow);
+  --color-teal-600: var(--vp-color-extra-foreground-driver-rank-good);
+  --color-teal-950: var(--vp-color-extra-background-vinclub-wallet-cool-accent);
+
+  --color-cyan-100: var(--vp-color-extra-background-driver-glass-badge-light);
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-400: var(--vp-color-extra-background-driver-glass-badge-accent);
+  --color-cyan-900: var(--vp-color-extra-foreground-driver-glass-badge-ink);
+
+  --color-indigo-300: var(--vp-color-extra-background-member-wallet-action-halo);
+  --color-indigo-500: var(--vp-color-extra-background-duo-upstream-button-accent);
+  --color-indigo-600: var(--vp-color-extra-border-duo-upstream-button-outline);
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: var(--vp-color-extra-background-search-idle-glow-light);
+  --color-purple-300: #d8b4fe;
+  --color-purple-400: #c084fc;
+  --color-purple-500: var(--vp-color-extra-background-revolut-theme-gradient-accent);
+  --color-purple-600: #9333ea;
+  --color-purple-800: var(--vp-color-extra-background-revolut-theme-metal-deep);
+  --color-purple-900: var(--vp-color-extra-background-revolut-theme-metal-end);
+  --color-purple-950: var(--vp-color-extra-background-revolut-theme-dark-surface);
+
+  /* XanhSM (GreenSM brand) — Figma VSP-DLS › Primitive Colors › XanhSM/* */
+  --color-xsm-grey-30:  var(--vp-color-button-outlined-disabled-background);
+
+  /* Elevation — Figma effect styles */
+  --shadow-subtle: 0 1px 4px 0 rgba(0,0,0,0.1);  /* Elevation/Subtle */
+  --shadow-card:   0 2px 10px 0 #00000033; /* Elevation/Card */
+  --shadow-tooltip: 0 2px 5px 0 #00000033; /* [VSP] Tooltips, 5678:469 */
+  --shadow-sheet:  0 0 40px 0 rgba(0, 0, 0, 0.15);   /* Elevation/Sheet, VSP glass */
+  --shadow-hairline: 0 1px 0 0 rgba(0, 0, 0, 0.3);  /* Elevation/Border */
+  --shadow-soft: 0 1px 2px 0 rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(0,0,0,0.1); /* Layered, for floating cards over brand header */
+  --shadow-float: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 8px 20px -4px rgba(0, 0, 0, 0.12), 0 20px 40px -12px rgba(0, 0, 0, 0.16); /* Layered, rõ hơn soft — khối nổi trên nền xám (Driver Care Home: cụm tài chính) */
+
+  /* ============================================================
+     VSP TYPOGRAPHY SCALE (Mobile)
+     font-size / line-height
+     ============================================================ */
+  --text-3xs: 0.5rem;
+  --text-3xs--line-height: 0.75rem;
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.75rem;
+
+  --text-1_5xs: 0.6875rem;
+  --text-1_5xs--line-height: 1rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 2rem;
+
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2.5rem;
+
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.5rem;
+
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 3rem;
+
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 3rem;
+
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+}
+
+/* ============================================================
+   SEMANTIC TOKEN → TAILWIND UTILITY MAPPING
+   References CSS vars, resolves dynamically at runtime.
+   ============================================================ */
+@theme inline {
+  /* Shadcn core */
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-border:              var(--border);
+  --color-border-bold:         var(--border-bold);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+
+  /* VSP Semantic extras */
+  --color-success:             var(--success);
+  --color-success-foreground:  var(--success-foreground);
+  --color-warning:             var(--warning);
+  --color-warning-foreground:  var(--warning-foreground);
+  --color-info:                var(--info);
+  --color-info-foreground:     var(--info-foreground);
+  --color-danger:              var(--danger);
+  --color-danger-foreground:   var(--danger-foreground);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-foreground-secondary: var(--foreground-secondary);
+
+  /* Disabled state */
+  --color-disabled-fg:         var(--disabled-fg);
+  --color-disabled-bg:         var(--disabled-bg);
+  --color-disabled-border:     var(--disabled-border);
+
+  /* Surface hierarchy */
+  --color-sub-primary:         var(--sub-primary);
+
+  /* Component-specific */
+  --color-overlay:             var(--overlay);
+  --color-toast:               var(--toast);
+  --color-island:              var(--island);
+  --color-search:              var(--search);
+  --color-btn-secondary-bg:    var(--btn-secondary-bg);
+
+  /* Figma Global Themes — full semantic set (brand-aware: VSP Light / VSP Dark / GreenSM) */
+  --color-foreground-tertiary: var(--foreground-tertiary);
+  --color-foreground-brand: var(--foreground-brand);
+  --color-foreground-info: var(--foreground-info);
+  --color-foreground-amount-total: var(--foreground-amount-total); /* UI-foregroundAmountTotal (user 2026-11-19): số Tổng, không đổi theo brand */
+  --color-foreground-warning: var(--foreground-warning);
+  --color-foreground-danger: var(--foreground-danger);
+  --color-foreground-success: var(--foreground-success);
+  --color-tertiary:            var(--tertiary);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-pressed: var(--brand-pressed);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-info-subtle:         var(--info-subtle);
+  --color-warning-subtle:      var(--warning-subtle);
+  --color-danger-subtle:       var(--danger-subtle);
+  --color-success-subtle:      var(--success-subtle);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-brand: var(--border-brand);
+  --color-btn-border:          var(--btn-border-color);
+  --color-inverse:             var(--inverse);            /* BG.Contextual.Inverse */
+  --color-inverse-foreground:  var(--inverse-foreground); /* FG.Inverse */
+  --color-on-surface:          var(--on-surface);         /* Border.OnSurface */
+  --color-code-background:     var(--code-background);    /* Machine-readable artwork stays light in every theme. */
+  --color-background-muted: var(--background-muted);   /* BG.Surface.Primary-muted */
+  --color-overlay-evaluated:   var(--overlay-evaluated);  /* BG.Contextual.Overlay-evaluated (glass) */
+
+  /* Additional DLS semantic utilities. */
+  --color-background-brand-secondary: var(--background-brand-secondary);
+  --color-border-glass: var(--border-glass);
+  --color-border-success: var(--border-success);
+  --color-decor-blue: var(--decor-blue);
+  --color-decor-blue-subtle: var(--decor-blue-subtle);
+  --color-decor-blue-subtle-2: var(--decor-blue-subtle-2);
+  --color-decor-cyan: var(--decor-cyan);
+  --color-decor-cyan-subtle: var(--decor-cyan-subtle);
+  --color-decor-fuchsia: var(--decor-fuchsia);
+  --color-decor-fuchsia-subtle: var(--decor-fuchsia-subtle);
+  --color-decor-green: var(--decor-green);
+  --color-decor-biometric: var(--decor-biometric);
+  --color-decor-green-subtle: var(--decor-green-subtle);
+  --color-decor-indigo: var(--decor-indigo);
+  --color-decor-indigo-subtle: var(--decor-indigo-subtle);
+  --color-decor-lime: var(--decor-lime);
+  --color-decor-lime-subtle: var(--decor-lime-subtle);
+  --color-decor-orange: var(--decor-orange);
+  --color-decor-orange-subtle: var(--decor-orange-subtle);
+  --color-decor-purple: var(--decor-purple);
+  --color-decor-purple-subtle: var(--decor-purple-subtle);
+  --color-decor-rose: var(--decor-rose);
+  --color-decor-rose-subtle: var(--decor-rose-subtle);
+  --color-decor-teal: var(--decor-teal);
+  --color-decor-teal-subtle: var(--decor-teal-subtle);
+  --color-decor-yellow: var(--decor-yellow);
+  --color-decor-yellow-subtle: var(--decor-yellow-subtle);
+  --color-foreground-black: var(--foreground-black);
+  --color-foreground-brand-secondary: var(--foreground-brand-secondary);
+  --color-foreground-white: var(--foreground-white);
+  --color-glass: var(--glass);
+  --color-info-pressed: var(--info-pressed);
+  --color-masker-bottom: var(--masker-bottom);
+  --color-masker-top: var(--masker-top);
+  --color-overlay-btn: var(--overlay-btn);
+  --color-overlay-strong: var(--overlay-strong);
+  --color-progress-active: var(--progress-active);
+  --color-surface-black: var(--surface-black);
+  --color-surface-white: var(--surface-white);
+
+  /* Fonts — Figma Typography collection (VSP = Inter, GreenSM = Google Sans) */
+  --font-sans:    var(--font-body-family);
+  --font-heading: var(--font-heading-family);
+  --font-title:   var(--font-title-family);
+  --font-body:    var(--font-body-family);
+  --font-caption: var(--font-caption-family);
+
+  /* Sidebar */
+  --color-sidebar:                       var(--sidebar);
+  --color-sidebar-foreground:            var(--sidebar-foreground);
+  --color-sidebar-primary:               var(--sidebar-primary);
+  --color-sidebar-primary-foreground:    var(--sidebar-primary-foreground);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-foreground);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-ring:                  var(--sidebar-ring);
+
+  /* Radius */
+  /* VSP Design System radius tokens */
+  --radius-3:  var(--vp-size-status-battery-radius);    /* Battery indicator */
+  --radius-6:  var(--vp-radius-surface-corner);    /* Label */
+  --radius-8:  var(--vp-radius-surface-compact);    /* Checkbox */
+  --radius-10: var(--vp-radius-control-option);   /* Tooltip */
+  --radius-12: var(--vp-radius-surface-inset);   /* ToastBar */
+  --radius-14: var(--vp-radius-list-group);   /* TextField, InformMessage, Frame */
+  --radius-16: var(--vp-radius-card-compact);   /* radius/md — Note, Method Card Horizontal */
+  --radius-20: var(--vp-radius-card-medium);   /* radius/lg — Transfer Card, beneficiary */
+  --radius-28: var(--vp-radius-card);   /* Cards, Dialog, ItemList containers, Sheet top */
+
+  /* Brand-aware button radius — VSP: full pill, GreenSM: 12px */
+  --radius-btn:           var(--btn-radius);
+  --radius-btn-secondary: var(--btn-secondary-radius);
+}
+
+/* Explicit token-backed corners keep component layers consistent. */
+:root {
+  --code-background: var(--vp-color-background-contextual-white);
+  --radius-8: var(--vp-radius-surface-compact);
+  --radius-14: var(--vp-radius-list-group);
+  --radius-16: var(--vp-radius-card-compact);
+  --radius-20: var(--vp-radius-card-medium);
+  --radius-28: var(--vp-radius-card);
+}
+.rounded-8 { border-radius: var(--vp-radius-surface-compact); }
+.rounded-14 { border-radius: var(--vp-radius-list-group); }
+.rounded-16 { border-radius: var(--vp-radius-card-compact); }
+.rounded-20 { border-radius: var(--vp-radius-card-medium); }
+.rounded-28 { border-radius: var(--vp-radius-card); }
+.rounded-t-28 { border-top-left-radius: var(--vp-radius-card); border-top-right-radius: var(--vp-radius-card); }
+
+/* Corner smoothing is rendered by SmoothCornersProvider from computed radii.
+   Do not mask rounded elements: a border-box mask cuts off their outer shadows. */
+
+/* ============================================================
+   LIGHT MODE — Semantic Color Values
+   ============================================================ */
+:root {
+  --radius: var(--vp-radius-surface-compact);
+
+  /* Surface */
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+
+  --popover: var(--vp-color-background-surface-primary);
+  --popover-foreground: var(--vp-color-foreground-primary);
+
+  /* Primary = Brand (dark fill button) */
+  --primary: var(--vp-color-background-inverse-strong);              /* BG.Contextual.Brand = Grey.850 */
+  --primary-foreground: var(--vp-color-extra-foreground-primary);   /* FG.Inverse */
+
+  /* Secondary */
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+
+  /* Sub-primary — BG.Surface.Sub-primary = Grey.50 */
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+
+  /* Muted */
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-secondary);
+
+  /* Accent */
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);               /* BG.Contextual.Brand-subtle = Grey.50 */
+  --accent-foreground: var(--vp-color-extra-foreground-accent);
+
+  /* Semantic status */
+  --destructive: #eb002b;          /* FG.Danger / Red.500 */
+  --danger: #eb002b;
+  --danger-foreground: var(--vp-color-extra-foreground-danger);
+
+  --success: #00b182;              /* FG.Success = Green.600 */
+  --success-foreground: var(--vp-color-extra-foreground-success);
+
+  --warning: var(--vp-color-background-contextual-warning);
+  --warning-foreground: var(--vp-color-extra-foreground-warning);
+
+  --info: var(--vp-color-background-contextual-info);
+  --info-foreground: var(--vp-color-extra-foreground-info);
+
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  /* Border */
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-border-focus-ring);
+
+  /* Disabled */
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  /* RWA card accent — rose tint for active holdings */
+  --card-accent: var(--vp-color-extra-background-card-accent);          /* Rose.50 */
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  /* Component */
+  --overlay: var(--vp-color-extra-background-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);
+  --search: var(--vp-color-component-background-search);
+  --btn-secondary-bg: var(--vp-color-extra-background-secondary-button); /* Component.Background.Secondary-btn */
+
+  /* Sidebar */
+  --sidebar: var(--vp-color-background-surface-sub-primary);
+  --sidebar-foreground: var(--vp-color-extra-foreground-sidebar);
+  --sidebar-primary: var(--vp-color-background-inverse-strong);
+  --sidebar-primary-foreground: var(--vp-color-extra-foreground-sidebar-primary);
+  --sidebar-accent: var(--vp-color-background-surface-secondary);
+  --sidebar-accent-foreground: var(--vp-color-extra-foreground-sidebar-accent);
+  --sidebar-border: var(--vp-color-border-primary);
+  --sidebar-ring: var(--vp-color-border-focus-ring);
+
+  /* ── Figma Global Themes · VSP Light (extended set) ── */
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);
+  --brand-foreground:    var(--vp-color-extra-foreground-brand);  /* FG.White */
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-extra-border-brand);  /* Grey.950 */
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-extra-background-overlay-evaluated);
+  /* Hero header gradient (Driver Care) — tối ở trên, vệt sáng chéo, tan dần về nền */
+  --hero-base:  linear-gradient(162deg, var(--vp-color-extra-background-driver-hero-light-start) 0%, var(--vp-color-extra-background-driver-hero-light-upper) 34%, var(--vp-color-extra-background-driver-hero-light-middle) 58%, var(--vp-color-extra-background-driver-hero-light-end) 74%);
+  /* Thẻ hạng — mỗi hạng 1 bản sắc màu (VSP: đá → bạc → graphite → đen) */
+  --tier-1-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-1-background-start) 0%, var(--vp-color-extra-background-driver-tier-1-background-end) 100%);   --tier-1-fg: var(--vp-color-foreground-black);
+  --tier-2-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-2-background-start) 0%, var(--vp-color-extra-background-driver-tier-2-background-end) 100%);   --tier-2-fg: var(--vp-color-foreground-black);
+  --tier-3-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-3-background-start) 0%, var(--vp-color-extra-background-driver-tier-3-background-end) 100%);   --tier-3-fg: var(--vp-color-foreground-white);
+  --tier-4-bg: linear-gradient(135deg, var(--vp-color-extra-background-driver-tier-4-background-start) 0%, var(--vp-color-extra-background-driver-tier-4-background-end) 100%);   --tier-4-fg: var(--vp-color-foreground-white);
+
+  /* Button component tokens (Figma Button/*) */
+  --btn-radius:             var(--vp-radius-button-primary);
+  --btn-secondary-radius:   var(--vp-radius-button-secondary);
+  --btn-border-width:       0px;
+  --btn-border-color:       transparent;
+  --btn-shadow:             none;
+  --btn-backdrop-blur:      0px;
+
+  /* Typography families */
+  --font-heading-family: var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-title-family:   var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-body-family:    var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-caption-family: var(--font-inter, "Inter"), system-ui, sans-serif;
+
+  /* Additional live DLS semantic roles (2026-10-30). */
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-white: var(--vp-color-foreground-white);
+  --foreground-black: var(--vp-color-foreground-black);
+  --background-evaluated: var(--vp-color-background-surface-primary-elevated);
+  --background-brand-secondary: var(--vp-color-background-contextual-brand-secondary);
+  --info-pressed: var(--vp-color-background-contextual-info-pressed);
+  --surface-white: var(--vp-color-extra-background-surface-white);
+  --surface-black: var(--vp-color-extra-background-surface-black);
+  --overlay-btn: var(--vp-color-extra-background-button-overlay);
+  --border-tertiary: var(--vp-color-border-tertiary);
+  --border-info: var(--vp-color-border-info);
+  --border-warning: var(--vp-color-border-warning);
+  --border-danger: var(--vp-color-border-danger);
+  --border-success: var(--vp-color-border-success);
+  --decor-lime: var(--vp-color-decor-foreground-lime);
+  --decor-indigo: var(--vp-color-decor-foreground-indigo);
+  --decor-rose: var(--vp-color-decor-foreground-rose);
+  --decor-cyan: var(--vp-color-decor-foreground-cyan);
+  --decor-green: var(--vp-color-decor-foreground-green);
+  --decor-biometric: var(--vp-color-extra-foreground-biometric);
+  --decor-purple: var(--vp-color-decor-foreground-purple);
+  --decor-orange: var(--vp-color-decor-foreground-orange);
+  --decor-teal: var(--vp-color-decor-foreground-teal);
+  --decor-yellow: var(--vp-color-decor-foreground-yellow);
+  --decor-fuchsia: var(--vp-color-decor-foreground-fuchsia);
+  --decor-blue: var(--vp-color-decor-foreground-blue);
+  --decor-lime-subtle: var(--vp-color-decor-background-lime-subtle);
+  --decor-indigo-subtle: var(--vp-color-decor-background-indigo-subtle);
+  --decor-rose-subtle: var(--vp-color-decor-background-rose-subtle);
+  --decor-cyan-subtle: var(--vp-color-decor-background-cyan-subtle);
+  --decor-green-subtle: var(--vp-color-decor-background-green-subtle);
+  --decor-purple-subtle: var(--vp-color-decor-background-purple-subtle);
+  --decor-orange-subtle: var(--vp-color-decor-background-orange-subtle);
+  --decor-teal-subtle: var(--vp-color-decor-background-teal-subtle);
+  --decor-yellow-subtle: var(--vp-color-decor-background-yellow-subtle);
+  --decor-fuchsia-subtle: var(--vp-color-decor-background-fuchsia-subtle);
+  --decor-blue-subtle: var(--vp-color-decor-background-blue-subtle);
+  --decor-blue-subtle-2: var(--vp-color-decor-background-blue-subtle-2);
+  --masker-top: var(--vp-color-extra-background-masker-top);
+  --masker-bottom: var(--vp-color-component-background-masker-bot);
+  --progress-active: var(--vp-color-background-contextual-progress-active);
+  --overlay-strong: var(--vp-color-extra-background-overlay-strong);
+  --glass: var(--vp-color-extra-background-global-glass-tint);
+  --border-glass: var(--vp-color-extra-border-glass);
+  --foreground-native: var(--vp-color-foreground-native);
+}
+
+/* ============================================================
+   DARK MODE — Semantic Color Values
+   ============================================================ */
+/* Primary button = brand yellow (user 2026-11-17). VinClub gold with a dark-brown label, flat, no border, shadow
+   or animation. Applies to the default VSP / VinClub look in light and
+   dark; brand themes that define their own --btn-primary-bg (or data-brand of another company) keep theirs. */
+:root:where(:not([data-brand]), [data-brand="vsp"], [data-brand="vinclub"]) {
+  --brand-yellow: var(--vp-color-background-brand);       /* VinClub Gold #D9B06F hue, more saturated and brighter */
+  --brand-yellow-ink: var(--vp-color-foreground-on-brand);   /* dark brown label */
+  --btn-primary-bg: var(--vp-color-button-primary-background);
+  --btn-primary-fg: var(--vp-color-foreground-on-brand);
+  /* Nạp vào Sinh lời: the black payment header turns this green while the toggle is on. */
+  --wallet-earn-header: var(--vp-color-extra-background-wallet-earn-header);
+  --wallet-earn-shader-a: var(--vp-color-extra-background-wallet-earn-shader-a);
+  --wallet-earn-shader-b: var(--vp-color-extra-background-wallet-earn-shader-b);
+  --wallet-earn-shader-c: var(--vp-color-extra-background-wallet-earn-shader-c);
+  --wallet-earn-shader-d: var(--vp-color-extra-background-wallet-earn-shader-d);
+  /* Wallet noir = the warm black of the wallet card on Tiện ích; the payment header is this black with the shared shader. */
+  --wallet-noir-base: var(--vp-color-component-header-payment-background);
+  --wallet-noir-shader-a: var(--vp-color-component-header-payment-shader-a);
+}
+
+.dark {
+  /* Surface */
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+
+  --popover: var(--vp-color-background-surface-primary);
+  --popover-foreground: var(--vp-color-foreground-primary);
+
+  /* Primary */
+  --primary: var(--vp-color-background-inverse-strong);              /* BG.Contextual.Brand dark = Grey.00 */
+  --primary-foreground: var(--vp-color-extra-foreground-primary);
+
+  /* Secondary */
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+
+  /* Muted */
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-secondary);
+
+  /* Accent */
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);
+  --accent-foreground: var(--vp-color-extra-foreground-accent);
+
+  /* Semantic status */
+  --destructive: var(--vp-color-background-contextual-danger);
+  --danger: var(--vp-color-background-contextual-danger);
+  --danger-foreground: var(--vp-color-extra-foreground-danger);
+
+  --success: var(--vp-color-background-contextual-success);
+  --success-foreground: var(--vp-color-extra-foreground-success);
+
+  --warning: var(--vp-color-background-contextual-warning);
+  --warning-foreground: var(--vp-color-extra-foreground-warning);
+
+  --info: var(--vp-color-background-contextual-info);
+  --info-foreground: var(--vp-color-extra-foreground-info);
+
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  /* Border */
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-extra-border-ring);
+
+  /* Disabled */
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  /* RWA card accent — dark rose tint */
+  --card-accent: var(--vp-color-extra-background-card-accent);          /* Dark rose */
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  /* Component */
+  --overlay: var(--vp-color-extra-background-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);               /* Grey.900 */
+  --search: var(--vp-color-component-background-search);               /* Grey.900 */
+  --btn-secondary-bg: var(--vp-color-extra-background-secondary-button); /* Component.Background.Secondary-btn dark */
+
+  /* Sidebar */
+  --sidebar: var(--vp-color-extra-background-sidebar);
+  --sidebar-foreground: var(--vp-color-extra-foreground-sidebar);
+  --sidebar-primary: var(--vp-color-extra-background-sidebar-primary);
+  --sidebar-primary-foreground: var(--vp-color-extra-foreground-sidebar-primary);
+  --sidebar-accent: var(--vp-color-extra-background-sidebar-accent);
+  --sidebar-accent-foreground: var(--vp-color-extra-foreground-sidebar-accent);
+  --sidebar-border: var(--vp-color-extra-border-sidebar);
+  --sidebar-ring: var(--vp-color-extra-border-sidebar-ring);
+
+  /* ── Figma Global Themes · VSP Dark (extended set) ── */
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);  /* BG.Contextual.Brand dark = Grey.00 */
+  --brand-foreground:    var(--vp-color-extra-foreground-brand);
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);  /* Grey.25 */
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-extra-border-brand);  /* Grey.950 */
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-extra-background-overlay-evaluated);
+  --hero-base:  linear-gradient(162deg, var(--vp-color-foreground-absolute-black) 0%, var(--vp-color-extra-background-driver-hero-dark-center) 40%, var(--vp-color-extra-background-driver-hero-dark-end) 70%);
+
+  /* Additional live DLS semantic roles (2026-10-30). */
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-white: var(--vp-color-foreground-white);
+  --foreground-black: var(--vp-color-foreground-black);
+  --background-evaluated: var(--vp-color-background-surface-primary-elevated);
+  --background-brand-secondary: var(--vp-color-background-contextual-brand-secondary);
+  --info-pressed: var(--vp-color-background-contextual-info-pressed);
+  --surface-white: var(--vp-color-extra-background-surface-white);
+  --surface-black: var(--vp-color-extra-background-surface-black);
+  --overlay-btn: var(--vp-color-extra-background-button-overlay);
+  --border-tertiary: var(--vp-color-border-tertiary);
+  --border-info: var(--vp-color-border-info);
+  --border-warning: var(--vp-color-border-warning);
+  --border-danger: var(--vp-color-border-danger);
+  --border-success: var(--vp-color-border-success);
+  --decor-lime: var(--vp-color-decor-foreground-lime);
+  --decor-indigo: var(--vp-color-decor-foreground-indigo);
+  --decor-rose: var(--vp-color-decor-foreground-rose);
+  --decor-cyan: var(--vp-color-decor-foreground-cyan);
+  --decor-green: var(--vp-color-decor-foreground-green);
+  --decor-biometric: var(--vp-color-extra-foreground-biometric);     /* Face ID glyph + its check (Figma k8O71 40030242:265179) */
+  --decor-purple: var(--vp-color-decor-foreground-purple);
+  --decor-orange: var(--vp-color-decor-foreground-orange);
+  --decor-teal: var(--vp-color-decor-foreground-teal);
+  --decor-yellow: var(--vp-color-decor-foreground-yellow);
+  --decor-fuchsia: var(--vp-color-decor-foreground-fuchsia);
+  --decor-blue: var(--vp-color-decor-foreground-blue);
+  --decor-lime-subtle: var(--vp-color-decor-background-lime-subtle);
+  --decor-indigo-subtle: var(--vp-color-decor-background-indigo-subtle);
+  --decor-rose-subtle: var(--vp-color-decor-background-rose-subtle);
+  --decor-cyan-subtle: var(--vp-color-decor-background-cyan-subtle);
+  --decor-green-subtle: var(--vp-color-decor-background-green-subtle);
+  --decor-purple-subtle: var(--vp-color-decor-background-purple-subtle);
+  --decor-orange-subtle: var(--vp-color-decor-background-orange-subtle);
+  --decor-teal-subtle: var(--vp-color-decor-background-teal-subtle);
+  --decor-yellow-subtle: var(--vp-color-decor-background-yellow-subtle);
+  --decor-fuchsia-subtle: var(--vp-color-decor-background-fuchsia-subtle);
+  --decor-blue-subtle: var(--vp-palette-blue-950);
+  --decor-blue-subtle-2: var(--vp-palette-blue-950);
+  --masker-top: var(--vp-palette-ui-foundation-masker-top);
+  --masker-bottom: var(--vp-palette-grey-1000);
+  --progress-active: var(--vp-color-background-contextual-progress-active);
+  --overlay-strong: var(--vp-color-extra-background-overlay-strong);
+  --glass: var(--vp-color-extra-background-global-glass-tint);
+  --border-glass: var(--vp-color-extra-border-glass);
+  --foreground-native: var(--vp-color-foreground-native);
+}
+
+/* ============================================================
+   GREENSM BRAND — Figma Global Themes · "GreenSM" mode
+   Usage: <html data-brand="gsm"> (or any wrapper — vars cascade).
+   GreenSM has no dark mode in Figma, so this block declares the
+   full set and wins over .dark when both are present.
+   ============================================================ */
+[data-brand="gsm"],
+.dark [data-brand="gsm"],
+.dark[data-brand="gsm"] {
+  color-scheme: light;
+  font-family: var(--font-body-family);
+
+  --background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-foreground-primary);
+  --card: var(--vp-color-background-surface-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+  --popover: var(--vp-color-background-surface-primary);
+  --popover-foreground: var(--vp-color-foreground-primary);
+
+  --primary: var(--vp-color-background-inverse-strong);              /* BG.Contextual.Brand = XanhSM Cyan.70 */
+  --primary-foreground: var(--vp-color-extra-foreground-primary);
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+  --muted: var(--vp-color-background-surface-secondary);
+  --muted-foreground: var(--vp-color-foreground-secondary);
+  --accent: var(--vp-color-background-contextual-brand-subtle-alt);               /* XanhSM Cyan.10 */
+  --accent-foreground: var(--vp-color-extra-foreground-accent);
+
+  --destructive: var(--vp-color-background-contextual-danger);          /* XanhSM Red.70 */
+  --danger: var(--vp-color-background-contextual-danger);
+  --danger-foreground: var(--vp-color-extra-foreground-danger);
+  --success: var(--vp-color-background-contextual-success);              /* XanhSM Green.70 */
+  --success-foreground: var(--vp-color-extra-foreground-success);
+  --warning: var(--vp-color-background-contextual-warning);              /* XanhSM Orange.70 */
+  --warning-foreground: var(--vp-color-extra-foreground-warning);
+  --info: var(--vp-color-background-contextual-info);                 /* Blue.500 */
+  --info-foreground: var(--vp-color-extra-foreground-info);
+  --brand-secondary: var(--vp-color-background-contextual-brand-secondary);      /* Green.500 */
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+
+  --border: var(--vp-color-border-primary);
+  --border-bold: var(--vp-color-border-bold-primary);
+  --input: var(--vp-color-border-primary);
+  --ring: var(--vp-color-extra-border-ring);
+
+  --disabled-fg: var(--vp-color-disabled-foreground);
+  --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-border: var(--vp-color-disabled-border);
+
+  --card-accent: var(--vp-color-extra-background-card-accent);
+  --card-accent-foreground: var(--vp-color-extra-foreground-card-accent);
+
+  --overlay: var(--vp-color-extra-background-overlay);
+  --toast: var(--vp-color-component-background-toast);
+  --island: var(--vp-color-component-background-island);
+  --search: var(--vp-color-component-background-search);               /* XanhSM Grey.20 */
+  --btn-secondary-bg: var(--vp-color-extra-background-secondary-button);
+
+  --sidebar: var(--vp-color-extra-background-sidebar);
+  --sidebar-foreground: var(--vp-color-extra-foreground-sidebar);
+  --sidebar-primary: var(--vp-color-extra-background-sidebar-primary);
+  --sidebar-primary-foreground: var(--vp-color-extra-foreground-sidebar-primary);
+  --sidebar-accent: var(--vp-color-extra-background-sidebar-accent);
+  --sidebar-accent-foreground: var(--vp-color-extra-foreground-sidebar-accent);
+  --sidebar-border: var(--vp-color-extra-border-sidebar);
+  --sidebar-ring: var(--vp-color-extra-border-sidebar-ring);
+
+  --foreground-tertiary: var(--vp-color-foreground-tertiary);
+  --foreground-brand:    var(--vp-color-foreground-inverse-strong);
+  --foreground-info:     var(--vp-color-foreground-info);
+  --foreground-warning:  var(--vp-color-foreground-warning);
+  --foreground-danger:   var(--vp-color-foreground-danger);
+  --foreground-success:  var(--vp-color-foreground-success);
+  --tertiary:            var(--vp-color-background-surface-tertiary);
+  --brand:               var(--vp-color-background-inverse-strong);  /* Primary button fill = FG.Brand */
+  --brand-foreground:    var(--vp-color-extra-foreground-brand);
+  --brand-pressed:       var(--vp-color-background-inverse-strong-pressed);  /* XanhSM Cyan.80 */
+  --brand-subtle:        var(--vp-color-background-contextual-brand-subtle-alt);  /* XanhSM Cyan.10 */
+  --info-subtle:         var(--vp-color-background-contextual-info-subtle);
+  --warning-subtle:      var(--vp-color-background-contextual-warning-subtle);
+  --danger-subtle:       var(--vp-color-background-contextual-danger-subtle);
+  --success-subtle:      var(--vp-color-background-contextual-success-subtle);
+  --border-secondary:    var(--vp-color-border-secondary);
+  --border-brand:        var(--vp-color-extra-border-brand);
+  --inverse:             var(--vp-color-background-contextual-inverse);
+  --inverse-foreground:  var(--vp-color-foreground-inverse);
+  --on-surface:          var(--vp-color-border-on-surface);
+  --background-muted:    var(--vp-color-background-surface-primary-muted);
+  --overlay-evaluated:   var(--vp-color-extra-background-overlay-evaluated);
+  --hero-base:  linear-gradient(162deg, var(--vp-color-extra-background-driver-hero-gsm-start) 0%, var(--vp-color-extra-background-driver-hero-gsm-upper) 30%, var(--vp-color-extra-background-driver-hero-gsm-middle) 56%, var(--vp-color-extra-background-driver-hero-gsm-end) 72%); /* đen → XanhSM Cyan 90/80/50 */
+  /* Thẻ hạng GSM — Xanh Mầm (mint) → Xanh Lá → Xanh Ngọc (jade) → Xanh Kim Cương (đen–teal) */
+  --tier-1-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-mint-start) 0%, var(--vp-color-extra-background-gsm-rank-mint-end) 100%);   --tier-1-fg: var(--vp-color-extra-foreground-gsm-rank-mint);
+  --tier-2-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-green-start) 0%, var(--vp-color-extra-background-gsm-rank-green-end) 100%);   --tier-2-fg: var(--vp-color-foreground-white);
+  --tier-3-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-jade-start) 0%, var(--vp-color-extra-background-gsm-rank-jade-end) 100%);   --tier-3-fg: var(--vp-color-foreground-white);
+  --tier-4-bg: linear-gradient(135deg, var(--vp-color-extra-background-gsm-rank-jade-end) 0%, var(--vp-color-extra-background-gsm-rank-diamond-end) 70%);    --tier-4-fg: var(--vp-color-foreground-white);
+
+  /* Button component tokens — GreenSM: 12px radius, hairline border, soft shadow + inner glow */
+  --btn-radius:           var(--vp-radius-button-primary);
+  --btn-secondary-radius: var(--vp-radius-button-secondary);
+  --btn-border-width:     1px;
+  --btn-border-color:     var(--vp-color-extra-border-gsm-button);
+  --btn-shadow:           0 1px 1px -0.5px var(--vp-color-extra-border-driver-rank-accent-soft), inset 0 3px 3px 0 var(--vp-color-extra-background-gsm-button-inner-glow);
+  --btn-backdrop-blur:    12px;
+
+  --font-heading-family: var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-title-family:   var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-body-family:    var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+  --font-caption-family: var(--font-google-sans, "Google Sans Flex"), system-ui, sans-serif;
+
+  /* Additional live DLS semantic roles (2026-10-30). */
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --foreground-white: var(--vp-color-foreground-white);
+  --foreground-black: var(--vp-color-foreground-black);
+  --background-evaluated: var(--vp-color-background-surface-primary-elevated);
+  --background-brand-secondary: var(--vp-color-background-contextual-brand-secondary);
+  --info-pressed: var(--vp-color-background-contextual-info-pressed);
+  --surface-white: var(--vp-color-extra-background-surface-white);
+  --surface-black: var(--vp-color-extra-background-surface-black);
+  --overlay-btn: var(--vp-color-extra-background-button-overlay);
+  --border-tertiary: var(--vp-color-border-tertiary);
+  --border-info: var(--vp-color-border-info);
+  --border-warning: var(--vp-color-border-warning);
+  --border-danger: var(--vp-color-border-danger);
+  --border-success: var(--vp-color-border-success);
+  --decor-lime: var(--vp-color-decor-foreground-lime);
+  --decor-indigo: var(--vp-color-decor-foreground-indigo);
+  --decor-rose: var(--vp-color-decor-foreground-rose);
+  --decor-cyan: var(--vp-palette-cyan-500);
+  --decor-green: var(--vp-palette-green-500);
+  --decor-biometric: var(--vp-palette-ui-foundation-decor-biometric);     /* Face ID glyph + its check (Figma k8O71 40030242:265179) */
+  --decor-purple: var(--vp-palette-purple-500);
+  --decor-orange: var(--vp-palette-orange-500);
+  --decor-teal: var(--vp-palette-teal-500);
+  --decor-yellow: var(--vp-palette-yellow-500);
+  --decor-fuchsia: var(--vp-palette-fuchsia-500);
+  --decor-blue: var(--vp-palette-blue-500);
+  --decor-lime-subtle: var(--vp-palette-lime-50);
+  --decor-indigo-subtle: var(--vp-palette-indigo-50);
+  --decor-rose-subtle: var(--vp-palette-rose-50);
+  --decor-cyan-subtle: var(--vp-palette-cyan-50);
+  --decor-green-subtle: var(--vp-palette-green-50);
+  --decor-purple-subtle: var(--vp-palette-indigo-50);
+  --decor-orange-subtle: var(--vp-palette-orange-50);
+  --decor-teal-subtle: var(--vp-palette-teal-50);
+  --decor-yellow-subtle: var(--vp-palette-yellow-50);
+  --decor-fuchsia-subtle: var(--vp-palette-fuchsia-50);
+  --decor-blue-subtle: var(--vp-palette-blue-50);
+  --decor-blue-subtle-2: var(--vp-palette-cyan-50);
+  --masker-top: var(--vp-palette-dark-matter-transparent);
+  --masker-bottom: var(--vp-palette-grey-0);
+  --progress-active: var(--vp-palette-gsm-cyan-500);
+  --overlay-strong: var(--vp-color-extra-background-overlay-strong);
+  --glass: var(--vp-palette-ui-foundation-glass);
+  --border-glass: var(--vp-color-extra-border-glass);
+  --foreground-native: var(--vp-color-foreground-native);
+}
+
+/* DLS form component tokens — layout follows the active Global Themes mode. */
+:root {
+  --field-height: 58px;
+  --field-padding-x: var(--vp-space-input-inline-inset);
+  --field-padding-y: var(--vp-space-stack-sm);
+  --field-gap: var(--vp-space-item-gap);
+  --field-value-height: 42px;
+  --field-external-label: none;
+  --field-floating-label: flex;
+  --field-resting-opacity: 0;
+  --field-input-weight: 500;
+  --field-input-color: var(--foreground);
+  --field-focus-border: var(--foreground); /* user 2026-11-17: input focus border is ink, not green */
+  --field-focus-width: 1.5px;
+  --field-focus-shadow: none;
+  --field-error-shadow: none;
+  --field-caret: var(--foreground);
+  --field-help-inset: var(--vp-space-input-inline-inset);
+  --pin-radius: var(--radius-8);
+  --pin-empty-bg: var(--background);
+  --pin-border: var(--border-bold);
+  --pin-border-width: 1.5px;
+  --pin-focus-border: var(--foreground); /* user 2026-11-17: input focus border is ink, not green */
+  --pin-error-border: var(--danger);
+  --pin-focus-shadow: 0 0 transparent;
+  --pin-error-shadow: 0 0 transparent;
+  --pin-shadow: 0 0 transparent;
+  --pin-caret: var(--foreground);
+}
+[data-brand="gsm"], .dark [data-brand="gsm"], .dark[data-brand="gsm"] {
+  --field-height: 48px;
+  --field-padding-x: var(--vp-space-inline-lg);
+  --field-padding-y: var(--vp-layout-empty-inset);
+  --field-gap: var(--vp-space-inline-xs);
+  --field-value-height: 20px;
+  --field-external-label: block;
+  --field-floating-label: none;
+  --field-resting-opacity: 1;
+  --field-input-weight: 400;
+  --field-input-color: var(--foreground-secondary);
+  --field-focus-border: var(--border);
+  --field-focus-width: 1px;
+  --field-focus-shadow: 0 0 0 1.5px var(--vp-palette-core-field-focus-shadow-layer-1);
+  --field-error-shadow: 0 0 0 3px var(--vp-palette-core-field-error-shadow-layer-1);
+  --field-caret: var(--brand);
+  --field-help-inset: var(--vp-layout-empty-inset);
+  --pin-radius: 12px;
+  --pin-empty-bg: var(--vp-color-extra-background-pin-empty);
+  --pin-border: var(--vp-color-extra-border-pin);
+  --pin-border-width: 1px;
+  --pin-focus-border: var(--pin-border);
+  --pin-error-border: var(--pin-border);
+  --pin-focus-shadow: 0 0 0 1.5px var(--vp-color-extra-border-pin-focus-shadow);
+  --pin-error-shadow: 0 0 0 1.5px var(--vp-color-extra-border-pin-error-shadow);
+  --pin-shadow: 0 1px 1px -0.5px var(--vp-color-extra-border-pin), inset 0 3px 3px 0 var(--vp-color-extra-background-pin-inner-glow);
+  --pin-caret: var(--vp-color-background-inverse-strong);
+}
+.vsp-text-field-external-label { display: var(--field-external-label); margin-bottom: var(--vp-space-stack-xs); }
+.vsp-text-field-floating-label { display: var(--field-floating-label); }
+.vsp-text-field-control { height: var(--field-height); padding: var(--field-padding-y) var(--field-padding-x); gap: var(--field-gap); }
+.vsp-text-field-value { height: var(--field-value-height); }
+.vsp-text-field-input { font-weight: var(--field-input-weight); color: var(--field-input-color); caret-color: var(--field-caret); }
+.vsp-text-field[data-resting] .vsp-text-field-input { opacity: var(--field-resting-opacity); }
+.vsp-text-field[data-focused]:not([data-error]) .vsp-text-field-control { border-color: var(--field-focus-border); border-width: var(--field-focus-width); box-shadow: var(--field-focus-shadow); }
+.vsp-text-field[data-focused] .vsp-text-field-input { color: var(--vp-color-foreground-primary); }
+.vsp-text-field[data-error] .vsp-text-field-control { border-width: var(--field-focus-width); }
+.vsp-text-field[data-error][data-focused] .vsp-text-field-control { box-shadow: var(--field-error-shadow); }
+.vsp-text-field[data-error] .vsp-text-field-input { caret-color: var(--vp-color-foreground-caret); }
+.vsp-text-field[data-disabled] .vsp-text-field-input { color: var(--disabled-fg); }
+.vsp-text-field[data-disabled] .vsp-text-field-external-label { color: var(--disabled-fg); }
+.vsp-text-field > p { padding-inline: var(--field-help-inset); }
+.vsp-pin-input { border-radius: var(--pin-radius); border-color: var(--pin-border); box-shadow: var(--pin-shadow); caret-color: var(--pin-caret); }
+.vsp-pin-input:disabled { border-color: var(--vp-color-border-secondary); }
+.vsp-pin-input:not([data-filled]):not(:disabled) { background: var(--pin-empty-bg); }
+.vsp-pin-input:focus:not(:disabled) { border-width: var(--pin-border-width); border-color: var(--pin-focus-border); box-shadow: var(--pin-focus-shadow), var(--pin-shadow); }
+.vsp-pin-input[data-error]:not(:disabled) { border-width: var(--pin-border-width); border-color: var(--pin-error-border); box-shadow: var(--pin-error-shadow), var(--pin-shadow); caret-color: var(--vp-color-foreground-caret); }
+
+/* ============================================================
+   TYPOGRAPHY STYLES — Figma text styles (VSP-DLS)
+   Font family follows brand via --font-*-family.
+   ============================================================ */
+@utility typo-heading-xl  { font-family: var(--font-heading-family); font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: -1.5px; }
+@utility typo-heading-l   { font-family: var(--font-heading-family); font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -1.5px; }
+@utility typo-heading-m   { font-family: var(--font-heading-family); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -1px; }
+@utility typo-title-xl    { font-family: var(--font-title-family); font-size: 28px; line-height: 40px; font-weight: 600; letter-spacing: -0.75px; }
+@utility typo-title-l     { font-family: var(--font-title-family); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.25px; }
+@utility typo-title-m     { font-family: var(--font-title-family); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.1px; }
+@utility typo-title-m-subtle  { font-family: var(--font-title-family); font-size: 20px; line-height: 24px; font-weight: 500; letter-spacing: -0.1px; }
+@utility typo-title-s     { font-family: var(--font-title-family); font-size: 16px; line-height: 24px; font-weight: 600; }
+@utility typo-title-s-subtle  { font-family: var(--font-title-family); font-size: 16px; line-height: 24px; font-weight: 500; }
+@utility typo-title-xs    { font-family: var(--font-title-family); font-size: 14px; line-height: 20px; font-weight: 600; }
+@utility typo-title-xs-subtle { font-family: var(--font-title-family); font-size: 14px; line-height: 20px; font-weight: 500; }
+@utility typo-body-l      { font-family: var(--font-body-family); font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -0.1px; }
+@utility typo-body-m      { font-family: var(--font-body-family); font-size: 16px; line-height: 24px; font-weight: 400; }
+@utility typo-body-s      { font-family: var(--font-body-family); font-size: 14px; line-height: 20px; font-weight: 400; }
+@utility typo-body-xs     { font-family: var(--font-body-family); font-size: 12px; line-height: 20px; font-weight: 400; }
+@utility typo-caption-m   { font-family: var(--font-caption-family); font-size: 12px; line-height: 20px; font-weight: 600; }
+@utility typo-caption-m-subtle { font-family: var(--font-caption-family); font-size: 12px; line-height: 20px; font-weight: 500; }
+@utility typo-caption-2xs { font-family: var(--font-caption-family); font-size: 11px; line-height: 16px; font-weight: 600; }
+@utility typo-caption-s   { font-family: var(--font-caption-family); font-size: 10px; line-height: 16px; font-weight: 600; }
+@utility typo-caption-l-caps { font-family: var(--font-caption-family); font-size: 14px; line-height: 16px; font-weight: 500; text-transform: uppercase; }
+@utility typo-caption-m-caps { font-family: var(--font-caption-family); font-size: 12px; line-height: 20px; font-weight: 500; text-transform: uppercase; }
+@utility typo-caption-s-caps { font-family: var(--font-caption-family); font-size: 10px; line-height: 16px; font-weight: 500; text-transform: uppercase; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body-family);
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Bill sheet savings badge — shiny sweep, loops with pause */
+@keyframes shine-sweep {
+  0%   { transform: translateX(-140%); }
+  35%  { transform: translateX(140%); }   /* swept across in 35% of duration */
+  100% { transform: translateX(140%); }   /* stay offscreen, pause */
+}
+.animate-shine-sweep {
+  animation: shine-sweep 3500ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide Next.js dev error badge in design review iframes */
+nextjs-portal { display: none !important; }
+
+/* ============================================================
+   HERO GRADIENT — Driver Care header (token --hero-base theo brand)
+   Lớp: tan về nền ở dưới · 2 vệt sáng chéo · bóng tối góc phải · màu nền brand
+   ============================================================ */
+@utility bg-hero {
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 34%, var(--vp-color-background-surface-primary) 60%),
+    linear-gradient(118deg, transparent 28%, rgb(from var(--vp-color-background-contextual-white) r g b / 0.1) 40%, transparent 49%, rgb(from var(--vp-color-background-contextual-white) r g b / 0.07) 57%, transparent 66%),
+    radial-gradient(110% 60% at 90% 38%, rgb(from var(--vp-color-background-absolute-black) r g b / 0.35), transparent 62%),
+    var(--hero-base);
+}
+/* Grain mịn như ảnh tham chiếu */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+/* Mép răng cưa (kiểu "Sale sập sàn") — vòng tròn màu nền khoét lên mép trên khối promo */
+@utility scallop-top {
+  background-image: radial-gradient(circle at 10px 0, var(--vp-color-background-surface-primary) 7px, transparent 7.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Thẻ hạng — nền gradient + màu chữ theo token --tier-N-* (đổi theo brand) */
+@utility bg-tier-1 { background: var(--tier-1-bg); color: var(--tier-1-fg); }
+@utility bg-tier-2 { background: var(--tier-2-bg); color: var(--tier-2-fg); }
+@utility bg-tier-3 { background: var(--tier-3-bg); color: var(--tier-3-fg); }
+@utility bg-tier-4 { background: var(--tier-4-bg); color: var(--tier-4-fg); }
+
+/* Driver Care — màn Hạng: confetti rơi khi vào, huy hiệu lật khi chạm */
+@keyframes confetti-fall { 0% { transform: translateY(-40px) rotate(0deg); opacity: 0 } 10% { opacity: 1 } 100% { transform: translateY(520px) rotate(540deg); opacity: 0 } }
+@utility animate-confetti { animation: confetti-fall 3.2s ease-in forwards; }
+@utility preserve-3d { transform-style: preserve-3d; }
+@utility backface-hidden { backface-visibility: hidden; }
+@utility perspective-800 { perspective: 800px; }
+@utility rotate-y-180 { transform: rotateY(180deg); }
+
+/* Reserve onboarding: Figma 40039222:169686 contextual tokens. */
+:root {
+  --reserve-hero-start: var(--vp-color-background-contextual-brand-subtle-alt);
+  --reserve-hero-end: var(--vp-color-background-surface-primary);
+  --reserve-disabled-bg: var(--disabled-bg);
+  --reserve-legal-font: var(--font-inter), sans-serif;
+  --reserve-card-radius: 16px;
+}
+[data-brand="gsm"] {
+  --reserve-hero-start: var(--vp-color-extra-background-reserve-hero-gsm-start);
+  --reserve-hero-end: var(--vp-color-extra-background-reserve-hero-gsm-end);
+  --reserve-disabled-bg: var(--vp-color-extra-background-reserve-disabled);
+}
+
+/* V-Smart Earn onboarding — Figma 40027285:174254. */
+:root {
+  --earn-hero-start: var(--tertiary);
+  --earn-hero-middle: var(--vp-color-background-surface-secondary);
+  --earn-chart-bg: var(--vp-color-background-surface-secondary);
+  --earn-benefits-radius: 20px;
+  --earn-chart-radius: 16px;
+  --earn-benefits-outline: var(--vp-color-extra-border-earn-benefits-outline);
+  --earn-chart-shadow: 0 2px 1.5px -.5px var(--vp-color-extra-background-earn-chart-shadow);
+  --earn-benefits-shadow: 0 10px 40px var(--vp-color-extra-background-earn-benefits-shadow-soft), 0 5px 12.71px var(--vp-color-extra-background-earn-benefits-shadow-strong);
+}
+[data-brand="gsm"] {
+  /* Huy 15/12 "màu này dùng màu xanh của GSM": nền đầu Giới thiệu Sinh lời = teal GSM, không bạc hà */
+  --earn-hero-start: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 45%, var(--vp-color-background-surface-primary));
+  --earn-hero-middle: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 14%, var(--vp-color-background-surface-primary));
+  --earn-chart-bg: var(--vp-color-extra-background-earn-chart);
+}
+
+/* Driver Care trên điện thoại thật ([data-dc-device], preview-frame.tsx):
+   full chiều ngang (bỏ khung 390), thay status bar giả 9:41 bằng vùng an toàn thật, ẩn home indicator giả, chạm như app */
+[data-dc-device] [class*="max-w-[390px]"] { max-width: none !important; }
+[data-dc-device] [data-status-bar] { height: env(safe-area-inset-top, 0px) !important; min-height: 0; padding: 0; visibility: hidden; }
+[data-dc-device] :is([data-slot="screen-system-home-bar"], [class*="w-[139px]"][class*="h-[5px]"]) { visibility: hidden; height: max(var(--vp-size-home-indicator-height), calc(env(safe-area-inset-bottom, 0px) - var(--vp-space-stack-sm))); }
+[data-dc-device] { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior-y: none; touch-action: manipulation; }
+html:has([data-dc-device]), body:has([data-dc-device]) { overscroll-behavior-y: none; background: var(--sub-primary); }
+[data-dc-device] [data-rank-gem] { top: calc(env(safe-area-inset-top, 0px) - var(--vp-space-detail-stack)) !important; }
+
+/* Driver Care trên điện thoại: chuyển màn kiểu iOS, phản hồi chạm, sheet/popup có chuyển động (device-motion.tsx) */
+@keyframes dc-push { from { transform: translateX(100%); box-shadow: -12px 0 32px rgb(from var(--vp-color-component-surface-shadow-pigment) r g b / 0.12) } to { transform: none; box-shadow: none } }
+@keyframes dc-pop { from { transform: translateX(-30%); opacity: .6 } to { transform: none; opacity: 1 } }
+@keyframes dc-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes dc-sheet-up { from { transform: translateY(100%) } to { transform: none } }
+@keyframes dc-overlay-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes dc-pop-in { from { opacity: 0; transform: scale(.92) } to { opacity: 1; transform: none } }
+.dc-anim-push { animation: dc-push 320ms cubic-bezier(.2,.8,.2,1); }
+.dc-anim-pop { animation: dc-pop 280ms cubic-bezier(.2,.8,.2,1); }
+.dc-anim-fade { animation: dc-fade 180ms ease-out; }
+[data-dc-device] :where(a, button, [role="button"], [role="tab"]):not([aria-disabled="true"]):not(:disabled) { transition: transform 120ms ease, opacity 120ms ease; }
+[data-dc-device] :where(a, button, [role="button"], [role="tab"]):not([aria-disabled="true"]):not(:disabled):active { transform: scale(.97); opacity: .8; }
+[data-dc-device] a[class*="absolute"][class*="inset-0"]:active { transform: none; opacity: 1; }
+[data-dc-device] .fixed.inset-0.bg-overlay { animation: dc-overlay-in 200ms ease-out; }
+[data-dc-device] .fixed.inset-0.bg-overlay > [role="dialog"] { animation: dc-sheet-up 320ms cubic-bezier(.2,.8,.2,1); }
+[data-dc-device] .fixed.inset-0.bg-overlay.items-center > * { animation: dc-pop-in 220ms cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .dc-anim-push, .dc-anim-pop, .dc-anim-fade { animation: none } }
+
+
+/* Core Wallet — dòng phí khi được miễn: một vệt sáng lướt qua rồi tắt,
+   chữ giữ nguyên màu (không đổi sang xanh). */
+@keyframes fee-flash {
+  from { background-position: -120% 0; }
+  to   { background-position: 220% 0; }
+}
+.animate-fee-flash {
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--success-subtle) 50%,
+    transparent 65%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  border-radius: var(--vp-radius-surface-compact);
+  animation: fee-flash 900ms ease-out 1 both;
+}
+
+/* View-transition pseudo-elements belong to the document root, outside CSS Modules. */
+::view-transition-group(home-wallet-art) { animation-duration: 480ms; animation-timing-function: cubic-bezier(.2, .85, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(home-wallet-art) { animation: none; } }
+
+/* Status bar ink follows the background (StatusInk provider sets html[data-status-ink]). Text/SVG use currentColor;
+   image-based bars (history) are recoloured with a filter. Explicit per-screen colours stay overridden on purpose. */
+html[data-status-ink=light] [data-status-bar],html[data-status-ink=light] [data-status-bar] *{color:var(--vp-color-foreground-white)!important;border-color:currentColor}
+html[data-status-ink=dark] [data-status-bar],html[data-status-ink=dark] [data-status-bar] *{color:var(--vp-color-foreground-black)!important;border-color:currentColor}
+html[data-status-ink=light] [data-status-bar] img{filter:brightness(0) invert(1)}
+html[data-status-ink=dark] [data-status-bar] img{filter:brightness(0)}
+
+/* VinPay mark theo brand (user 2026-11-19): VinClub = mark glass vàng 3D; GreenSM = mark phẳng màu chữ header / chữ chính. */
+.vinpay-mark-mono { display: none; }
+/* Chỉ trên header thanh toán / kết quả (nền mint của GreenSM); các chỗ khác giữ mark 3D (user 2026-11-19 "logo đen trắng tùm lum"). */
+[data-brand="gsm"] :is([data-wallet-header],[data-result-header],[data-receive-card]) .vinpay-mark-3d { display: none !important; }
+[data-brand="gsm"] :is([data-wallet-header],[data-result-header]) .vinpay-mark-mono { display: inline-block; color: var(--pay-header-ink); }
+[data-brand="gsm"] [data-receive-card] .vinpay-mark-mono { display: inline-block; color: var(--vp-color-foreground-primary); }
+/* GreenSM (DLS GSM): tiêu đề header căn giữa màn (user 2026-11-19 "bên GreenSM tất cả center title header"). */
+/* removed 2026-11-23: DLS Header căn giữa title cho mọi brand (lưới 3 cột); rule absolute cũ làm trailing đè title */ /* [data-brand="gsm"] [data-slot="header-row"] { position: relative; } */
+/* removed 2026-11-23: DLS Header căn giữa title cho mọi brand (lưới 3 cột); rule absolute cũ làm trailing đè title */ /* [data-brand="gsm"] [data-slot="header-title"] { position: absolute; left: 66px; right: 66px; justify-content: center; pointer-events: none; } */
+/* removed 2026-11-23: DLS Header căn giữa title cho mọi brand (lưới 3 cột); rule absolute cũ làm trailing đè title */ /* [data-brand="gsm"] [data-slot="header-title"] > p { text-align: center; } */
+/* Tiêu đề ra khỏi luồng → nút bên phải (flash, đóng…) vẫn bám mép phải. */
+/* removed 2026-11-23: DLS Header căn giữa title cho mọi brand (lưới 3 cột); rule absolute cũ làm trailing đè title */ /* [data-brand="gsm"] [data-slot="header-row"] > [data-slot="header-title"] ~ * { margin-left: auto; } */
+.merchant-art-gsm { display: none; }
+[data-brand="gsm"] .merchant-art-vcl { display: none !important; }
+[data-brand="gsm"] .merchant-art-gsm { display: block; }
+/* Nền header thanh toán = gradient dọc từ token (Shader-A → Background). VinClub: hai token cùng màu đen + shader vẽ lên trên;
+   GreenSM: nền trắng như header Lịch sử, không shader, không foil (user 2026-11-19 "header ở history và các màn core payment phải same" → chọn "Core payment theo History"; thay gradient mint). */
+:root { --pay-header-surface: linear-gradient(180deg, var(--wallet-noir-shader-a) 0px, var(--wallet-noir-base) 220px); }
+/* Huy 10/12 "Sinh lời bug tùm lum": sheet "Nạp vào Sinh lời" ở GSM mất nền xanh (biến shader Sinh lời chỉ khai cho VinClub) → banner xám, chữ trắng khó đọc. Sinh lời dùng cùng token nền xanh ở mọi brand. */
+[data-brand="gsm"] {
+  --wallet-earn-shader-a: var(--vp-color-extra-background-wallet-earn-shader-a);
+  --wallet-earn-shader-b: var(--vp-color-extra-background-wallet-earn-shader-b);
+  --wallet-earn-shader-c: var(--vp-color-extra-background-wallet-earn-shader-c);
+  --wallet-earn-shader-d: var(--vp-color-extra-background-wallet-earn-shader-d);
+}
+
+/* Horizontal rows that bleed to the screen edge fade out over the screen inset on both sides — white 100% → 0%
+   (user 2026-11-26 "trên app có mấy chỗ kiểu này thì sửa hết lớp 100-0"). The fade sits inside the inset padding,
+   so the first/last item at rest stays sharp; an item cut by the edge reads as "more to scroll". */
+.vp-scroll-fade { -webkit-mask-image: linear-gradient(to right, transparent, var(--vp-color-background-surface-primary) var(--vp-space-screen-inset), var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset) * 4), transparent calc(100% - var(--vp-space-screen-inset))); mask-image: linear-gradient(to right, transparent, var(--vp-color-background-surface-primary) var(--vp-space-screen-inset), var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset) * 4), transparent calc(100% - var(--vp-space-screen-inset))); }
+
+/* user 2026-11-27 "thiếu background": màn giới thiệu Sinh lời (route (core)) cần biến nền hero như bản (vinpay) — Figma 40027285:174254. */
+[data-earn-onboarding] {
+  --earn-hero-start: var(--vp-color-background-surface-tertiary);
+  --earn-hero-middle: var(--vp-color-background-surface-secondary);
+  --earn-chart-bg: var(--vp-color-background-surface-secondary);
+  --earn-benefits-radius: var(--vp-radius-card-medium);
+  --earn-chart-radius: var(--vp-radius-card-compact);
+  --earn-benefits-outline: color-mix(in srgb, var(--vp-color-foreground-primary) 15%, transparent);
+  --earn-chart-shadow: 0 2px 1.5px -.5px color-mix(in srgb, var(--vp-color-foreground-primary) 3%, transparent);
+  --earn-benefits-shadow: 0 10px 40px color-mix(in srgb, var(--vp-color-foreground-primary) 5%, transparent), 0 5px 12.71px color-mix(in srgb, var(--vp-color-foreground-primary) 8%, transparent);
+}
+[data-brand="gsm"] [data-earn-onboarding], [data-earn-onboarding][data-brand="gsm"] {
+  /* Huy 15/12 "màu này dùng màu xanh của GSM": nền đầu Giới thiệu Sinh lời = teal GSM, không bạc hà */
+  --earn-hero-start: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 45%, var(--vp-color-background-surface-primary));
+  --earn-hero-middle: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 14%, var(--vp-color-background-surface-primary));
+  --earn-chart-bg: var(--vp-color-extra-background-earn-chart);
+}
+
+/* Huy 15/12 "trong đây làm sao phù hợp với cái thẻ đi", "bỏ chữ Sinh lời": Giới thiệu Sinh lời GSM — phần đầu dùng đúng chất liệu thẻ Sinh lời GSM trên ví
+   (teal aurora-glow → aurora-top, vệt ánh 115°), phủ tới hết dòng "Cung cấp bởi", mép dưới tan vào nền; chữ phần đầu trắng. */
+[data-earn-onboarding][data-earn-gsm-card] [data-earn-hero-bg] {
+  height: calc(var(--vp-size-280) + var(--vp-size-120));
+  background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-background-contextual-white) r g b / .14) 48%, transparent 66%),
+    linear-gradient(160deg, var(--vp-color-extra-background-gsm-aurora-glow) 0%, var(--vp-color-extra-background-gsm-aurora-top) 70%);
+  -webkit-mask: linear-gradient(black 78%, transparent); mask: linear-gradient(black 78%, transparent);
+}
+[data-earn-onboarding][data-earn-gsm-card] :is(h1, h1 + p, h1 ~ div > span) { color: var(--vp-color-foreground-white); }
+[data-earn-onboarding][data-earn-gsm-card] h1 ~ div > span { opacity: .8; }
+[data-earn-onboarding][data-earn-gsm-card] [data-earn-rate] { color: var(--vp-color-foreground-white); }
+[data-earn-onboarding][data-earn-gsm-card] [data-earn-provider] { box-sizing: content-box; padding: var(--vp-space-2) var(--vp-space-8); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-primary); }

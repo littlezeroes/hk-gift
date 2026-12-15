@@ -1,0 +1,193 @@
+/* GENERATED — do not edit */
+{
+  "id": "fixed-bottom",
+  "name": "FixedBottom",
+  "tier": "composite",
+  "purpose": "Anchor caller-provided action content to the bottom of a screen.",
+  "componentRules": {
+    "ghep": [
+      {
+        "code": "fixed-bottom.ghep-b1fe58",
+        "rule": "Màn không có việc để chốt vẫn giữ vùng đáy, chỉ có thanh home; không đặt nút giả hay nút tắt.",
+        "related": [
+          "button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "fixed-bottom.ghep-bcb76c",
+        "rule": "Vùng đáy xếp từ trên xuống: ghi chú hoặc nút phụ, nút chính, bàn phím số nếu có, thanh home.",
+        "related": [
+          "button",
+          "keypad-ios"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "fixed-bottom.ghep-df8f59",
+        "rule": "Ở màn nhập số tiền, nguồn tiền nằm ngay trên nút chính trong vùng đáy để không bị cuộn mất.",
+        "related": [
+          "payment-amount",
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "fixed-bottom.ghep-vertical-actions",
+        "rule": "Nhóm hành động dọc đặt nút chính trước nút phụ trong footer nằm trong luồng.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "screen",
+          "ref": "apps/vinclub/home-kit/react/notification-center.tsx"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-scale",
+      "description": "Only values on the scale (even, exception 22)"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    },
+    {
+      "code": "R-one-primary",
+      "description": "At most one primary button per screen"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "fixed-bottom.ghep-b1fe58"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "fixed-bottom.ghep-bcb76c"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "fixed-bottom.ghep-df8f59"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "fixed-bottom.ghep-vertical-actions"
+      },
+      {
+        "relation": "composition",
+        "to": "keypad-ios",
+        "rule": "fixed-bottom.ghep-bcb76c"
+      },
+      {
+        "relation": "composition",
+        "to": "payment-amount",
+        "rule": "fixed-bottom.ghep-df8f59"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-c9d76d"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-4182e9"
+      },
+      {
+        "relation": "composition",
+        "from": "header",
+        "rule": "header.ghep-e4fc30"
+      },
+      {
+        "relation": "composition",
+        "from": "template-result",
+        "rule": "template-result.ghep-52ff04"
+      },
+      {
+        "relation": "use-instead",
+        "from": "text-button",
+        "rule": "text-button.thay-bang-98b37b"
+      },
+      {
+        "relation": "composition",
+        "from": "text-field",
+        "rule": "text-field.ghep-1d7fbb"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-border-primary",
+    "color-foreground-primary",
+    "layout-home-indicator",
+    "radius-indicator-round",
+    "size-divider-stroke",
+    "size-home-indicator-frame",
+    "size-home-indicator-height",
+    "size-home-indicator-width",
+    "space-card-padding",
+    "space-screen-inset",
+    "space-stack-lg",
+    "space-stack-md",
+    "space-stack-sm",
+    "x-fixed-bottom-club-shadow"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-02",
+      "decision": "Typography follows Figma. Only the web (JS) set is kept as the standard; the native set (23 styles) is dropped."
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    },
+    {
+      "id": "DS-20261123-09",
+      "decision": "Radius scale = Figma (0,4,6,8,12,16,20,24,28,32,100,full) + 14 (used 350× in code). Roles: radius-card 28, radius-list-group 14, radius-button-primary full (VP)/12 (GSM), radius-button-secondary 100 (VP)/12 (GSM), radius-chip full, radius-sheet 24, radius-input 12. Shadow = Figma effect styles: elevation-border, -subtle, -card, -sheet, -glass. Size: touch-target 44, icon sm/md/lg 16/20/24, control sm/md/lg 32/40/48, avatar 44. Layout: screen-width 390, inset 22, status-bar 54, nav-bar 56, tab-bar 64, home-indicator 34, clearance-tabbar = tab-bar + home-indicator + space-24."
+    }
+  ]
+}

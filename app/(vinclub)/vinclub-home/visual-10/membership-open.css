@@ -1,0 +1,385 @@
+/* Membership open state (membership-open.tsx). Light page like the rest of the tier detail; the PnL cards sit on a
+   cream panel like the production "Tiến trình xét hạng" tab.
+   Feature text uses --foreground / --foreground-secondary only (AAA 7:1), 12px floor, 44px targets.
+   Gold (--vsp-v15-home-brand-gold) is decoration only: panel/band tint, borders, bar fill — never text. */
+.vk-phone .td-body-custom {
+  padding-top: var(--vsp-v15-space-4px, 4px);
+}
+/* The detail was one screen tall until now. Stretched in .td-root's grid, .td-fade stayed at the viewport height (852)
+   and a longer body ran past the white page onto Home. Not stretching lets it grow with its content; its own
+   min-height:100% still fills the screen when content is short. (minmax(100%,max-content) does not work: no free space.) */
+.vk-phone .td-root:has(.td-body-custom) {
+  align-items: start;
+}
+.vk-phone .mo {
+  --mo-gold: var(--vsp-v15-home-brand-gold);
+  --mo-cream: color-mix(in srgb, var(--mo-gold) 14%, var(--background));
+  --mo-line: color-mix(in srgb, var(--mo-gold) 32%, var(--border));
+  color: var(--foreground);
+}
+.vk-phone .mo-title {
+  margin: 0;
+  padding: var(--vsp-v15-space-24px) 0 var(--vsp-v15-space-12px);
+  font-size: var(--vsp-v15-type-size-20px);
+  line-height: var(--vsp-v15-type-leading-28px);
+  font-weight: var(--vsp-v15-font-weight-650);
+  letter-spacing: var(--vsp-v15-dimension-negative-point-3px);
+}
+.vk-phone .mo-hint {
+  margin: calc(-1 * var(--vsp-v15-space-8px, 8px)) 0 var(--vsp-v15-space-8px, 8px);
+  font-size: var(--vsp-v15-type-size-13px);
+  line-height: var(--vsp-v15-type-leading-18px);
+  color: var(--foreground-secondary);
+}
+
+/* Panel + lead ------------------------------------------------------------ */
+.vk-phone .mo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vsp-v15-space-12px);
+  padding: var(--vsp-v15-space-16px) var(--vsp-v15-space-12px) var(--vsp-v15-space-12px);
+  border-radius: var(--vsp-v15-radius-24px);
+  background: var(--mo-cream);
+}
+.vk-phone .mo-lead {
+  margin: 0;
+  padding: 0 var(--vsp-v15-space-4px, 4px);
+  font-size: var(--vsp-v15-type-size-15px);
+  line-height: var(--vsp-v15-type-leading-22px);
+}
+.vk-phone .mo-lead b {
+  font-weight: var(--vsp-v15-font-weight-650);
+}
+.vk-phone .mo-done {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vsp-v15-space-10px);
+  margin: 0;
+  padding: 0 var(--vsp-v15-space-4px, 4px);
+  font-size: var(--vsp-v15-type-size-14px);
+  line-height: var(--vsp-v15-type-leading-20px);
+}
+.vk-phone .mo-done strong {
+  display: block;
+  font-size: var(--vsp-v15-type-size-16px);
+  line-height: var(--vsp-v15-type-leading-22px);
+  font-weight: var(--vsp-v15-font-weight-650);
+}
+.vk-phone .mo-done-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--vsp-v15-dimension-24px);
+  height: var(--vsp-v15-dimension-24px);
+  margin-top: var(--vsp-v15-space-2px);
+  border-radius: 50%;
+  background: var(--foreground);
+  color: var(--background);
+}
+.vk-phone .mo-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vsp-v15-space-12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* PnL card ---------------------------------------------------------------- */
+.vk-phone .mo-card {
+  overflow: hidden;
+  border: var(--vsp-v15-dimension-1px) solid var(--mo-line);
+  border-radius: var(--vsp-v15-radius-16px);
+  background: var(--background);
+}
+.vk-phone .mo-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--vsp-v15-space-10px);
+  padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-12px) var(--vsp-v15-space-4px, 4px) var(--vsp-v15-space-16px);
+}
+.vk-phone .mo-brand-logo {
+  flex: none;
+  width: var(--vsp-v15-dimension-40px);
+  height: var(--vsp-v15-dimension-40px);
+  object-fit: contain;
+}
+.vk-phone .mo-brand {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--vsp-v15-type-size-17px);
+  line-height: var(--vsp-v15-type-leading-22px);
+  font-weight: var(--vsp-v15-font-weight-650);
+}
+.vk-phone .mo-policy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--vsp-v15-space-4px, 4px);
+  min-height: var(--vsp-v15-dimension-44px);
+  padding: 0 var(--vsp-v15-space-4px, 4px);
+  color: var(--foreground);
+  font-size: var(--vsp-v15-type-size-13px);
+  font-weight: var(--vsp-v15-font-weight-600);
+  text-decoration: none;
+}
+.vk-phone .mo-policy:focus-visible,
+.vk-phone .mo-more:focus-visible,
+.vk-phone .mo-link:focus-visible {
+  outline: var(--vsp-v15-dimension-2px) solid var(--foreground);
+  outline-offset: calc(-1 * var(--vsp-v15-dimension-2px));
+  border-radius: var(--vsp-v15-radius-8px);
+}
+
+/* Rank box (production "Gold Rank" box) */
+.vk-phone .mo-rank {
+  margin: var(--vsp-v15-space-8px, 8px) var(--vsp-v15-space-12px) 0;
+  padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-14px) var(--vsp-v15-space-4px, 4px);
+  border: var(--vsp-v15-dimension-1px) solid var(--mo-line);
+  border-radius: var(--vsp-v15-radius-12px);
+}
+.vk-phone .mo-rank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vsp-v15-space-8px, 8px);
+  font-size: var(--vsp-v15-type-size-15px);
+  line-height: var(--vsp-v15-type-leading-20px);
+  font-weight: var(--vsp-v15-font-weight-600);
+}
+.vk-phone .mo-rank-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vsp-v15-space-6px, 6px);
+}
+/* Ranks other than the member's: grey box and icons, text in --foreground-secondary (7.17:1 on --secondary). */
+.vk-phone .mo-rank[data-disabled] {
+  border-color: var(--border);
+  background: var(--secondary);
+  color: var(--foreground-secondary);
+}
+.vk-phone .mo-rank[data-disabled] .mo-icon {
+  background: var(--background);
+}
+.vk-phone [data-disabled] .mo-icon img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.vk-phone .mo-lines[data-disabled] li {
+  color: var(--foreground-secondary);
+}
+.vk-phone .mo-lines-page[data-disabled] .mo-icon {
+  background: var(--secondary);
+}
+.vk-phone .mo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vsp-v15-space-4px, 4px);
+  padding: 0 var(--vsp-v15-space-8px, 8px);
+  border-radius: var(--vsp-v15-radius-999px);
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: var(--vsp-v15-type-size-12px);
+  line-height: var(--vsp-v15-type-leading-22px);
+  font-weight: var(--vsp-v15-font-weight-600);
+  white-space: nowrap;
+}
+.vk-phone .mo-pill-dark {
+  background: var(--foreground);
+  color: var(--background);
+}
+.vk-phone .mo-lines {
+  margin: 0;
+  padding: var(--vsp-v15-space-4px, 4px) 0;
+  list-style: none;
+}
+.vk-phone .mo-lines li {
+  display: flex;
+  align-items: center;
+  gap: var(--vsp-v15-space-12px);
+  padding: var(--vsp-v15-space-8px, 8px) 0;
+  font-size: var(--vsp-v15-type-size-14px);
+  line-height: var(--vsp-v15-type-leading-20px);
+}
+.vk-phone .mo-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--vsp-v15-dimension-44px);
+  height: var(--vsp-v15-dimension-44px);
+  border-radius: 50%;
+  background: var(--mo-cream);
+}
+.vk-phone .mo-icon img {
+  width: var(--vsp-v15-dimension-32px);
+  height: var(--vsp-v15-dimension-32px);
+  object-fit: contain;
+}
+.vk-phone .mo-lines-page {
+  padding: 0 0 var(--vsp-v15-space-8px, 8px);
+}
+
+/* Milestone (production "Tiến trình xét hạng" card) */
+.vk-phone .mo-goal {
+  padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px) var(--vsp-v15-space-16px);
+}
+.vk-phone .mo-goal-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vsp-v15-space-6px, 6px);
+  margin: 0 0 var(--vsp-v15-space-12px);
+  font-size: var(--vsp-v15-type-size-14px);
+  line-height: var(--vsp-v15-type-leading-20px);
+}
+.vk-phone .mo-goal-none {
+  margin: 0;
+  font-size: var(--vsp-v15-type-size-13px);
+  line-height: var(--vsp-v15-type-leading-18px);
+  color: var(--foreground-secondary);
+}
+.vk-phone .mo-or {
+  display: flex;
+  align-items: center;
+  gap: var(--vsp-v15-space-12px);
+  margin: var(--vsp-v15-space-14px) 0;
+  font-size: var(--vsp-v15-type-size-13px);
+  line-height: var(--vsp-v15-type-leading-18px);
+  color: var(--foreground-secondary);
+}
+.vk-phone .mo-or::before,
+.vk-phone .mo-or::after {
+  content: "";
+  flex: 1;
+  height: var(--vsp-v15-dimension-1px);
+  background: var(--border);
+}
+/* Bar with a hollow knob at the current point; the knob centre runs from 9px to (100% − 9px). */
+.vk-phone .mo-track {
+  position: relative;
+  height: var(--vsp-v15-dimension-8px, 8px);
+  margin: 0 0 var(--vsp-v15-space-2px);
+  border-radius: var(--vsp-v15-radius-999px);
+  background: var(--border);
+}
+.vk-phone .mo-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--vsp-v15-dimension-9px) + (100% - var(--vsp-v15-dimension-18px)) * var(--p, 0));
+  border-radius: inherit;
+  background: var(--mo-gold);
+}
+.vk-phone .mo-track i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--vsp-v15-dimension-negative-9px);
+  width: var(--vsp-v15-dimension-18px);
+  height: var(--vsp-v15-dimension-18px);
+  box-sizing: border-box;
+  border: var(--vsp-v15-dimension-3px) solid var(--mo-gold);
+  border-radius: 50%;
+  background: var(--background);
+  transform: translateY(-50%);
+}
+.vk-phone .mo-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vsp-v15-space-12px);
+  min-height: var(--vsp-v15-dimension-48px, 48px);
+  padding: var(--vsp-v15-space-2px) var(--vsp-v15-space-8px, 8px) var(--vsp-v15-space-2px) var(--vsp-v15-space-16px);
+  background: var(--mo-cream);
+  font-size: var(--vsp-v15-type-size-13px);
+  line-height: var(--vsp-v15-type-leading-18px);
+  font-variant-numeric: tabular-nums;
+}
+.vk-phone .mo-more {
+  flex: none;
+  min-height: var(--vsp-v15-dimension-44px);
+  padding: 0 var(--vsp-v15-space-8px, 8px);
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--vsp-v15-type-size-14px);
+  font-weight: var(--vsp-v15-font-weight-650);
+  cursor: pointer;
+}
+.vk-phone .mo-detail {
+  padding: 0 var(--vsp-v15-space-16px) var(--vsp-v15-space-14px);
+  background: var(--mo-cream);
+  font-size: var(--vsp-v15-type-size-13px);
+  line-height: var(--vsp-v15-type-leading-18px);
+  color: var(--foreground-secondary);
+}
+.vk-phone .mo-detail p,
+.vk-phone .mo-detail ul {
+  margin: 0 0 var(--vsp-v15-space-6px, 6px);
+}
+.vk-phone .mo-detail ul {
+  padding-left: var(--vsp-v15-space-18px);
+  color: var(--foreground);
+}
+.vk-phone .mo-detail b {
+  color: var(--foreground);
+  font-weight: var(--vsp-v15-font-weight-600);
+}
+
+/* Links ------------------------------------------------------------------- */
+.vk-phone .mo-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--vsp-v15-space-24px);
+  overflow: hidden;
+  border-radius: var(--vsp-v15-radius-16px);
+  background: var(--secondary);
+}
+.vk-phone .mo-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--vsp-v15-dimension-52px, 52px);
+  padding: 0 var(--vsp-v15-space-16px);
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--vsp-v15-type-size-15px);
+  font-weight: var(--vsp-v15-font-weight-500);
+  text-align: left;
+  cursor: pointer;
+}
+.vk-phone .mo-link + .mo-link {
+  box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--border);
+}
+
+/* The open state's card back drops the VPoint "còn N VPoint" bar: rank progress is per PnL, shown in the cards. */
+.vk-phone.gold-tier-host .gold-member-progress {
+  display: none;
+}
+
+/* Status bar: the same V15 bar as Home / Tiện ích (gold-status: 54px, 0 28px, 14/600), dark ink on a white strip so the page
+   scrolls under it cleanly. It sits above .td-root (z 90) and fades with the page (420ms in, 480ms out like .td-fade). */
+.vk-phone.gold-tier-host>.gold-detail-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 95;
+  height: var(--vsp-v15-dimension-54px);
+  padding-inline: var(--vsp-v15-space-28px);
+  background: var(--background);
+  color: var(--foreground);
+  pointer-events: none;
+  transform: none;
+  animation: mo-status-in 420ms ease both;
+  transition: opacity 480ms ease;
+}
+.vk-phone.gold-tier-host[data-closing]>.gold-detail-status {
+  opacity: 0;
+}
+@keyframes mo-status-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vk-phone.gold-tier-host>.gold-detail-status { animation: none; transition: none; }
+}

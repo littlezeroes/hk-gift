@@ -1,0 +1,119 @@
+/* Illustrated 2D game — all interaction happens in DOM, with no WebGL runtime. */
+[data-game="2d"] { --g2-envelope:var(--vp-palette-vinclub-tet-g2-envelope); --g2-envelope-fold:var(--vp-palette-vinclub-tet-g2-envelope-fold); --g2-envelope-shade:var(--vp-palette-vinclub-tet-g2-envelope-shade); --g2-jade:var(--vp-palette-vinclub-tet-g2-jade); --g2-light:var(--vp-palette-vinclub-tet-g2-light); }
+.g2-app { background:var(--background); }
+.g2-scene { position:absolute; inset:0; }
+.g2-backdrop { position:absolute; inset:0; overflow:hidden; }
+.g2-backdrop img { object-fit:cover; object-position:50% 50%; }
+.g2-backdrop::after { content:''; position:absolute; inset:0; background:linear-gradient(var(--festival-veil) 65%,var(--festival-frost)); transition:background 300ms; }
+.g2-scene.is-playing .g2-backdrop::after { background:var(--festival-paper-translucent); }
+.g2-scene.is-reward .g2-backdrop::after { background:var(--festival-frost); }
+.g2-app .g3-header { top:calc(var(--vp-space-section-break-spacious) + var(--vp-space-stack-md)); background:linear-gradient(var(--festival-veil),var(--festival-veil)); }
+.g2-app .g3-brand h1 { font-size:31px; }
+.g2-app .g3-tools { top:265px; right:10px; gap:var(--vp-space-inline-sm); }
+.g2-app .g3-tools .g3-icon-button { width:34px; height:34px; }
+.g2-app .g3-mission-paper { background:var(--festival-paper-translucent); }
+.g2-app .g3-mission { bottom:73px; }
+.g2-app .g3-footer { bottom:calc(var(--vp-space-section-heading-inset) + var(--vp-space-detail-gap)); }
+.g2-app .g3-demo { bottom:61px; }
+.g2-app .g3-counter { background:var(--festival-paper); }
+.g2-app .g3-primary > span:first-child { background:var(--g2-envelope); box-shadow:0 3px 0 var(--g2-envelope-shade); }
+.g2-app .g3-primary > span:last-child { font-size:14px; }
+.g2-doors { position:absolute; top:170px; left:0; right:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--vp-space-inline-xs); }
+.g2-door-stop { min-width:0; padding:var(--vp-space-stack-sm) var(--vp-space-detail-gap); min-height:65px; }
+.g2-door-stop > span:first-child { background:var(--festival-paper-translucent); border-radius:var(--vp-radius-list-group); }
+.g2-door-stop > span:last-child { display:flex; flex-direction:column; gap:var(--vp-space-stack-xs); width:100%; }
+.g2-door-stop > span:last-child > span { display:grid; place-items:center; font-size:11px; height:16px; }
+.g2-door-stop strong { font-size:9px; font-weight:600; }
+.g2-door-stop small { font-size:8px; font-weight:400; }
+.g2-door-stop.is-current > span:first-child { background:var(--g2-envelope); }
+.g2-door-stop.is-current > span:last-child { color:var(--brand-foreground); }
+.g2-enter-door { position:absolute; top:30%; left:14%; width:72%; height:39%; padding:0; align-items:flex-end; }
+.g2-enter-door > span:first-child { background:transparent; }
+.g2-door-invite { display:flex; align-items:center; gap:var(--vp-space-inline-xs); background:var(--festival-paper); box-shadow:var(--festival-shadow); padding:var(--vp-space-stack-sm) var(--vp-space-surface-block-inset); border-radius:var(--vp-radius-list-group); font-size:11px; margin-bottom:var(--vp-space-section-heading-inset); }
+.g2-entry-light { position:absolute; inset:0; pointer-events:none; background:var(--g2-light); animation:g2-open-door 700ms ease-in both; }
+.g2-play-area { position:absolute; top:200px; bottom:278px; left:0; right:0; display:flex; flex-direction:column; gap:var(--vp-space-stack-lg); }
+.g2-step-caption { display:flex; align-items:center; justify-content:space-between; color:var(--g2-jade); font-size:9px; letter-spacing:.1em; padding:var(--vp-space-detail-gap) 0; }
+.g2-envelopes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--vp-space-section-gap) var(--vp-space-item-gap); padding:var(--vp-space-stack-sm) var(--vp-space-surface-inline-inset) 0; flex:1; max-height:315px; }
+.g2-envelope { padding:0; min-height:126px; position:relative; }
+.g2-envelope > span:first-child { background:transparent; }
+.g2-envelope > span:last-child { width:100%; height:100%; display:block; }
+.g2-envelope-card { position:absolute; top:8px; left:10px; right:10px; height:109px; padding:var(--vp-space-inline-md); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--vp-space-detail-stack); background:var(--g2-light); border-radius:var(--vp-radius-surface-compact); box-shadow:0 3px 9px var(--festival-stage-scrim); transform:translateY(20px); transition:transform 400ms ease; color:var(--foreground); }
+.g2-envelope-card strong { font-family:var(--festival-display); font-size:16px; white-space:normal; line-height:1.1; font-weight:600; }
+.g2-envelope-card > svg { color:var(--foreground-warning); }
+.g2-envelope-card small { font-size:8px; color:var(--g2-jade); }
+.g2-envelope-pocket { position:absolute; bottom:0; left:0; right:0; height:107px; background:var(--g2-envelope); border-radius:var(--vp-radius-surface-compact); box-shadow:0 6px 12px var(--g3-shadow); transition:height 400ms; }
+.g2-envelope-pocket::before { content:''; position:absolute; inset:0; background:linear-gradient(145deg,var(--g2-envelope-fold),var(--g2-envelope)); clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%); border-radius:var(--vp-radius-surface-compact); }
+.g2-envelope-flap { position:absolute; top:0; left:0; width:100%; height:62%; background:var(--g2-envelope-fold); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform 350ms,opacity 350ms; }
+.g2-envelope-seal { position:absolute; top:39%; left:50%; transform:translate(-50%,-50%); background:var(--festival-gold); color:var(--g2-envelope-shade); display:grid; place-items:center; width:33px; height:33px; border-radius:50%; transition:top 350ms; }
+.g2-envelope.is-open .g2-envelope-card { transform:translateY(-14px); }
+.g2-envelope.is-open .g2-envelope-pocket { height:32px; }
+.g2-envelope.is-open .g2-envelope-flap { transform:scaleY(-1); opacity:0; }
+.g2-envelope.is-open .g2-envelope-seal { width:22px; height:22px; top:50%; background:var(--g2-jade); color:var(--brand-foreground); }
+.g2-foods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--vp-space-stack-md) var(--vp-space-inline-md); }
+.g2-food { min-width:0; padding:var(--vp-space-inline-xs); min-height:102px; touch-action:none; }
+.g2-food > span:first-child { background:var(--festival-paper); border-radius:var(--vp-radius-list-group); box-shadow:0 4px 10px var(--g3-shadow); }
+.g2-food > span:last-child { display:flex; flex-direction:column; gap:var(--vp-space-detail-gap); width:100%; font-size:10px; white-space:normal; line-height:1.4; }
+.g2-food-art { display:block; width:100%; height:70px; background-image:url('/vinclub/tet-2027/painted/food.webp'); background-size:300% 200%; background-repeat:no-repeat; }
+.g2-food.is-packed > span:first-child { background:var(--success-subtle); box-shadow:inset 0 0 0 1px var(--g2-jade); }
+.g2-food.is-dragged { opacity:.3; }
+.g2-packed-check { position:absolute; top:0; right:0; height:16px; width:16px; background:var(--g2-jade); color:var(--brand-foreground); display:grid; place-items:center; border-radius:50%; }
+.g2-drag-ghost { position:absolute; z-index:40; width:95px; height:95px; transform:translate(-50%,-50%) rotate(-8deg); pointer-events:none; filter:drop-shadow(0 8px 6px var(--g3-shadow)); }
+.g2-drag-ghost .g2-food-art { height:95px; }
+.g2-basket { position:relative; width:245px; height:100px; flex-shrink:0; margin:0 auto; }
+.g2-basket-handle { position:absolute; left:45px; right:45px; top:-17px; height:68px; border-radius:60% 60% 0 0; box-shadow:inset 0 0 0 5px var(--festival-gold); }
+.g2-basket-slots { position:absolute; top:-12px; left:14px; right:14px; display:grid; grid-template-columns:repeat(3,1fr); height:75px; align-items:end; z-index:2; }
+.g2-basket-slots > span { display:grid; place-items:center; height:61px; color:var(--foreground-warning); font-family:var(--festival-display); font-size:22px; }
+.g2-basket-slots > span:not(.is-filled) { width:45px; height:45px; margin:auto; background:var(--festival-frost); border-radius:50%; box-shadow:inset 0 0 0 1px var(--festival-gold); }
+.g2-basket-slots .g2-food-art { height:67px; transform:rotate(-7deg); }
+.g2-basket-slots > span:nth-child(2) .g2-food-art { transform:rotate(8deg); }
+.g2-basket-weave { position:absolute; bottom:9px; left:0; right:0; height:58px; clip-path:polygon(0 0,100% 0,90% 100%,10% 100%); background:repeating-linear-gradient(0deg,transparent 0 6px,var(--foreground-warning) 7px 8px),repeating-linear-gradient(90deg,var(--festival-gold) 0 12px,var(--warning-subtle) 13px 14px); border-radius:var(--vp-radius-surface-compact); opacity:.95; z-index:3; }
+.g2-basket-label { position:absolute; left:50%; bottom:21px; transform:translateX(-50%); display:block; white-space:nowrap; background:var(--g2-envelope); color:var(--brand-foreground); font-size:10px; padding:var(--vp-space-stack-xs) var(--vp-space-surface-block-inset); border-radius:var(--vp-radius-surface-compact); z-index:4; }
+.g2-play-area.is-packing { gap:var(--vp-space-item-gap); }
+.g2-play-area.is-packing .g2-basket { margin-top:var(--vp-space-item-gap-compact); }
+.g2-payments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--vp-space-inline-md); }
+.g2-payment { padding:var(--vp-space-card-padding-compact) var(--vp-space-inline-xs); min-height:128px; }
+.g2-payment > span:first-child { background:var(--festival-paper); box-shadow:var(--festival-shadow); border-radius:var(--vp-radius-list-group); }
+.g2-payment > span:last-child { width:100%; flex-direction:column; gap:var(--vp-space-item-gap-compact); font-size:12px; white-space:normal; }
+.g2-payment small { font-size:9px; font-weight:400; line-height:1.5; }
+.g2-payment svg { color:var(--g2-jade); }
+.g2-payment.is-chosen > span:first-child { background:var(--warning-subtle); }
+.g2-play-area.is-payment { justify-content:center; gap:var(--vp-space-section-gap); }
+.g2-reward-art { position:absolute; top:220px; bottom:280px; left:16px; right:16px; display:flex; align-items:center; justify-content:center; }
+.g2-reward-sun { position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(var(--warning-subtle),var(--festival-veil) 70%); }
+.g2-reward-art .g2-basket { transform:scale(1.1); }
+.g2-gift { position:relative; width:170px; height:170px; }
+.g2-gift-body { position:absolute; bottom:0; left:15px; width:140px; height:100px; background:var(--g2-envelope); border-radius:var(--vp-radius-surface-compact); }
+.g2-gift-lid { position:absolute; bottom:115px; left:5px; width:160px; height:24px; background:var(--g2-envelope-fold); border-radius:var(--vp-radius-surface-compact); transform:rotate(-8deg); }
+.g2-gift-ribbon { position:absolute; bottom:0; left:76px; width:18px; height:100px; background:var(--festival-gold); }
+.g2-gift-flower { position:absolute; top:0; left:50px; color:var(--foreground-warning); animation:g2-flower 3s ease-in-out infinite; }
+.g2-paper-petals { position:absolute; inset:0; }
+.g2-paper-petals i { position:absolute; left:var(--petal-x); top:var(--petal-y); width:8px; height:12px; border-radius:50% 0 50% 0; background:var(--g2-envelope); transform:rotate(var(--petal-turn)); animation:g2-petal 650ms ease-out both; animation-delay:var(--petal-delay); }
+.g2-paper-petals i:nth-child(2n) { background:var(--festival-gold); }
+@keyframes g2-open-door { 0%{opacity:0} 70%{opacity:.85} 100%{opacity:0} }
+@keyframes g2-petal { from{opacity:0;transform:translateY(-30px) rotate(0)} to{opacity:1;transform:translateY(0) rotate(var(--petal-turn))} }
+@keyframes g2-flower { 50%{transform:translateY(-7px) rotate(8deg)} }
+@media(max-height:760px) { .g2-play-area { top:190px; bottom:265px; gap:var(--vp-space-inline-md); } .g2-envelopes { gap:var(--vp-space-inline-lg); } .g2-envelope{min-height:110px} .g2-food{min-height:82px} .g2-food-art{height:54px} .g2-play-area.is-packing .g2-basket{margin-top:0;height:86px} .g2-doors{top:162px} }
+
+.g2-app .g3-tools { top:113px; right:16px; flex-direction:row; }
+.g2-backdrop img { object-position:35% 50%; }
+.g2-door-stop strong, .g2-door-stop small { line-height:1.2; }
+.g2-envelope-pocket::after { content:'Chạm để mở'; position:absolute; bottom:12px; left:0; right:0; color:var(--brand-foreground); font-size:10px; font-weight:400; letter-spacing:.02em; }
+.g2-envelope.is-open .g2-envelope-pocket::after { display:none; }
+@media(max-height:760px) {
+ .g2-play-area { top:188px; bottom:260px; gap:var(--vp-space-inline-sm); }
+ .g2-step-caption { font-size:8px; padding:0; }
+ .g2-play-area.is-packing { gap:var(--vp-space-inline-sm); }
+ .g2-foods { gap:var(--vp-space-inline-sm); }
+ .g2-food { min-height:65px; padding:var(--vp-space-detail-gap); }
+ .g2-food-art { height:42px; }
+ .g2-basket { height:68px; width:215px; }
+ .g2-basket-handle { height:49px; top:-9px; }
+ .g2-basket-slots { height:55px; top:-3px; }
+ .g2-basket-slots .g2-food-art { height:49px; }
+ .g2-basket-weave { height:40px; bottom:0; }
+ .g2-basket-label { bottom:9px; }
+ .g2-envelopes { padding-top:var(--vp-space-detail-gap); gap:var(--vp-space-item-gap-compact) var(--vp-space-item-gap); }
+ .g2-envelope { min-height:96px; }
+ .g2-envelope-pocket { height:87px; }
+ .g2-envelope-card { height:90px; top:4px; }
+}

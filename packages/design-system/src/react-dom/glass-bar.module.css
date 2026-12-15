@@ -1,0 +1,236 @@
+/* Shared material for canonical glass-bar and glass-surface; see their spec.json contracts. ARCHITECTURE §4. */
+.root {
+  --glass-surface: var(--vp-color-component-glass-surface);
+  --glass-foreground: var(--vp-color-component-glass-ink);
+  --glass-tertiary: var(--vp-color-component-glass-muted);
+  --glass-brand: var(--vp-color-component-glass-action);
+  --glass-on-brand: var(--vp-color-component-glass-surface);
+  box-sizing: border-box;
+  width: min(var(--vp-size-surface-glass-maximum), 100%);
+  isolation: isolate;
+  color: var(--glass-foreground);
+  background: linear-gradient(
+    to top,
+    var(--glass-surface),
+    color-mix(in srgb, var(--glass-surface) 75%, transparent) 40%,
+    transparent
+  );
+}
+.root[hidden] {
+  display: none;
+}
+.floating {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 8;
+}
+.defs {
+  position: absolute;
+  pointer-events: none;
+}
+.menu {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--vp-space-stack-md);
+  padding: var(--vp-space-section-gap) var(--vp-space-screen-inset)
+    var(--vp-space-stack-lg);
+}
+.tabs {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: var(--vp-size-surface-search-dock);
+  padding: var(--vp-space-inline-sm);
+  box-sizing: border-box;
+  border-radius: var(--vp-radius-card);
+}
+.surface {
+  position: relative;
+  border-radius: var(--vp-radius-card);
+}
+.tabs,
+.surface {
+  background: color-mix(in srgb, var(--glass-surface) 62%, transparent);
+  backdrop-filter: var(--glass-lens) blur(var(--vp-size-surface-key-inset))
+    saturate(1.08);
+  -webkit-backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.08);
+  box-shadow: inset 0 var(--vp-size-surface-stroke) 0
+      color-mix(in srgb, var(--glass-surface) 90%, transparent),
+    inset 0 0 0 calc(var(--vp-size-surface-glass-edge) / 2)
+      color-mix(in srgb, var(--glass-surface) 55%, transparent),
+    0 var(--vp-size-surface-connector-offset) var(--vp-size-surface-key-inset)
+      var(--vp-color-component-glass-shadow-faint),
+    0 var(--vp-size-surface-caption) var(--vp-size-surface-leading-icon)
+      calc(-1 * var(--vp-size-surface-connector-offset))
+      var(--vp-color-component-glass-shadow-strong);
+}
+.thumb {
+  position: absolute;
+  left: var(--vp-size-surface-key-gap);
+  top: var(--vp-size-surface-key-gap);
+  height: var(--vp-size-surface-glass-thumb);
+  width: calc((100% - var(--vp-size-surface-caption)) / var(--glass-count));
+  border-radius: calc(
+    var(--vp-radius-surface-glass-thumb) - var(--vp-space-input-label-gap)
+  );
+  background: color-mix(in srgb, var(--glass-tertiary) 16%, transparent);
+  transform: translateX(calc(var(--glass-index) * 100%));
+  transition: transform var(--vp-motion-surface-glass-thumb-duration)
+    var(--vp-motion-surface-glass-thumb-easing);
+  pointer-events: none;
+}
+.item,
+.action {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: var(--vp-size-surface-glass-thumb);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vp-space-inline-xs);
+  border-radius: calc(
+    var(--vp-radius-surface-glass-thumb) - var(--vp-space-input-label-gap)
+  );
+  background: transparent;
+}
+.icon,
+.action > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon svg {
+  width: var(--vp-size-surface-leading-icon);
+  height: var(--vp-size-surface-leading-icon);
+}
+.label {
+  font-family: inherit;
+  font-size: var(--vp-type-caption-s-size);
+  line-height: var(--vp-type-caption-s-line-height);
+  font-weight: var(--vp-type-caption-s-weight);
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+.actionSlot,
+.action {
+  width: var(--vp-size-surface-search-dock);
+  height: var(--vp-size-surface-search-dock);
+  flex-shrink: 0;
+}
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--glass-brand);
+  color: var(--glass-on-brand);
+}
+.action svg {
+  width: var(--vp-size-surface-compact-control);
+  height: var(--vp-size-surface-compact-control);
+}
+.item:focus-visible,
+.action:focus-visible {
+  outline: var(--vp-size-surface-focus-stroke) solid var(--glass-foreground);
+  outline-offset: var(--vp-size-surface-focus-stroke);
+}
+.home {
+  height: var(--vp-size-surface-home-area);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home > span {
+  width: var(--vp-size-surface-home-width);
+  height: var(--vp-size-surface-overlay-blur);
+  border-radius: var(--vp-radius-chip);
+  background: var(--glass-foreground);
+}
+.safeArea {
+  height: env(safe-area-inset-bottom, 0);
+}
+.safeArea > span {
+  display: none;
+}
+@media (max-width: 500px) {
+  :global(html:not([data-framed])) .autoHome {
+    height: env(safe-area-inset-bottom, 0);
+  }
+  :global(html:not([data-framed])) .autoHome > span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
+/* One soft edge instead of stacked inset highlights. */
+.tabs,
+.surface {
+  box-shadow: inset 0 0 0 calc(var(--vp-size-surface-glass-edge) / 2)
+      color-mix(
+        in srgb,
+        var(--vp-color-component-glass-surface) 16%,
+        transparent
+      ),
+    0 var(--vp-size-surface-key-gap) var(--vp-size-surface-pin-dot)
+      calc(-1 * var(--vp-size-surface-key-inset))
+      color-mix(in srgb, var(--vp-color-component-glass-ink) 18%, transparent);
+}
+
+/* Slot for an animated material, clipped independently from the scan glyph. */
+.action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.actionBackground {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--glass-brand);
+}
+.actionIcon {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Liquid glass cho thanh tab (liquid-glass.tsx). Chỉ .tabs; .surface giữ kính cũ.
+   Dự phòng (Safari/Firefox, prefers-reduced-transparency, trước khi map sinh xong): kính mờ đục. */
+.tabs {
+  background: color-mix(in srgb, var(--glass-surface) 55%, transparent);
+  backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+}
+.tabs[data-liquid-glass="refraction"] {
+  background: color-mix(in srgb, var(--glass-surface) 30%, transparent);
+  backdrop-filter: var(--glass-lens);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tabs[data-liquid-glass="refraction"] {
+    background: color-mix(in srgb, var(--glass-surface) 55%, transparent);
+    backdrop-filter: blur(var(--vp-size-surface-key-inset)) saturate(1.4);
+  }
+}

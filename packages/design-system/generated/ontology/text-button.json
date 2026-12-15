@@ -1,0 +1,168 @@
+/* GENERATED — do not edit */
+{
+  "id": "text-button",
+  "name": "TextButton",
+  "tier": "base",
+  "purpose": "Trigger a lightweight inline action.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "text-button.khi-dung-17e914",
+        "rule": "Nút chữ có màu riêng, không gạch chân; chỉ liên kết nằm giữa câu mới gạch chân.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "text-button.thay-bang-98b37b",
+        "rule": "Nút chữ chỉ cho việc phụ trong nội dung (trợ giúp, gửi lại mã, xem tất cả); không làm nút chốt bước.",
+        "related": [
+          "button",
+          "fixed-bottom"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "text-button.ghep-955813",
+        "rule": "Nút chữ dùng cỡ 20.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "text-button.trang-thai-9653e8",
+        "rule": "Nút 'Gửi lại mã' tắt khi mã hiện tại còn hạn (còn đếm ngược).",
+        "related": [
+          "pin-input"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "text-button.variant-colour",
+        "rule": "Primary uses foregroundPrimary; secondary uses foregroundInfo (dark blue).",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261120-02"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "related-to",
+        "to": "pin-input",
+        "rule": "text-button.trang-thai-9653e8"
+      },
+      {
+        "relation": "use-instead",
+        "to": "button",
+        "rule": "text-button.thay-bang-98b37b"
+      },
+      {
+        "relation": "use-instead",
+        "to": "fixed-bottom",
+        "rule": "text-button.thay-bang-98b37b"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "card",
+        "rule": "card.ghep-b0da8f"
+      },
+      {
+        "relation": "composition",
+        "from": "feedback-state",
+        "rule": "feedback-state.ghep-06564e"
+      },
+      {
+        "relation": "composition",
+        "from": "inform-message",
+        "rule": "inform-message.ghep-527fda"
+      },
+      {
+        "relation": "composition",
+        "from": "toast-bar",
+        "rule": "toast-bar.ghep-19c5f9"
+      }
+    ]
+  },
+  "tokens": [
+    "color-border-focus-ring",
+    "color-component-control-foreground",
+    "color-disabled-foreground",
+    "color-foreground-brand-secondary",
+    "color-foreground-info",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-success",
+    "color-foreground-white",
+    "motion-control-easing",
+    "motion-input-control-duration",
+    "radius-surface-compact",
+    "size-focus-ring",
+    "size-icon-md",
+    "size-icon-sm",
+    "size-inputs-stroke",
+    "size-text-button-lg",
+    "size-text-button-sm",
+    "size-touch-target",
+    "space-inline-xs",
+    "space-text-button-hit",
+    "type-body-xs",
+    "type-button-s",
+    "type-button-xs",
+    "type-title-s",
+    "type-title-xs",
+    "x-text-button-active-opacity",
+    "x-text-button-inline-line",
+    "x-text-button-inline-size",
+    "x-text-button-large-inline-line",
+    "x-text-button-large-inline-size"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

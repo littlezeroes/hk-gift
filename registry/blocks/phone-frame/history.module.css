@@ -1,0 +1,245 @@
+/* Measured from the two requested Figma History pages, at native 390px width. */
+.screen {
+  /* +amount (list row + Chi tiết) = DLS Foreground/Success (Figma k8O7 40027454:44582 binds it) — not the XanhSM green ramp (review DC-detail-nhan-vsp-success "màu sai token"). */
+  --history-source-incoming: var(--vp-color-foreground-success);
+  --history-source-success: var(--vp-color-foreground-success);
+  --history-source-mask: var(--vsp-colors-backgroundSurfaceSecondary);
+  position: relative; width: 100%; max-width: none; height: min(844px, 100dvh);
+  display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  transform: translateZ(0); background: var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-primary);
+  font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight); letter-spacing: var(--vp-type-body-m-letter-spacing); font-feature-settings: "liga" 0;
+}
+.backButton[class] { padding: 0; }
+.backAsset { max-width: none; width: 44px; height: 44px; }
+.filterFrame { --brand-secondary: var(--vp-color-foreground-primary); --background-brand-secondary: var(--vp-color-foreground-primary); }
+.header { position: relative; flex-shrink: 0; z-index: 2; }
+.status { position: relative; width: 100%; height: 44px; overflow: hidden; }
+.status > div { height: 44px; }
+.status img { position: absolute; max-width: none; }
+.time { left: 33.45px; top: 17.17px; }
+.signal { right: 64.33px; top: 17.67px; }
+.wifi { right: 44.03px; top: 17.33px; }
+.battery { right: 17px; top: 17.33px; }
+.charge { right: 19px; top: 19.33px; }
+.cap { right: 14.67px; top: 21px; }
+.iconButton[class] { width: 44px; height: 44px; padding: var(--vp-space-surface-block-inset); }
+.iconButton > span:first-child { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.tabs > div:last-child { padding-inline: var(--vp-space-screen-inset); scrollbar-width: none; }
+.tabs button { height: 44px; }
+.tabs > span { height: 2px; }
+/* user 2026-11-26 "tab cho dài ra fill", "fill đi với case 2 tab": a 2-tab bar (VPoint · Ví) shares the width equally and the DLS
+   underline spans the whole tab; 3+ tabs (Sinh lời) keep the DLS hug layout. */
+.tabsFill > div { gap: 0; } /* giữ lề 22px của .tabs: gạch chân thẳng hàng icon ← và ô tìm kiếm (user 2026-11-26) */
+.tabsFill button { flex: 1 1 0; }
+/* Search + filter of the active tab, under the tab bar (user 2026-11-20: no search/filter in the header). */
+.tools { padding: var(--vp-space-stack-md) var(--vp-space-screen-inset); }
+/* Tab VPoint (user 01/12): no search, so a label sits left of the filter button to keep the row aligned — same idea as the DLS
+   Section heading (Title S + trailing action), centred on the 44px button, same screen inset as the search row. */
+.toolsRow { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.toolsLabel { flex: 1; min-width: 0; margin: 0; font-family: var(--vp-type-title-s-family); font-size: var(--vp-type-title-s-size); line-height: var(--vp-type-title-s-line-height); font-weight: var(--vp-type-title-s-weight); letter-spacing: var(--vp-type-title-s-letter-spacing); }
+.scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.sectionTitle { padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) var(--vp-space-stack-md); height: 60px; font-family: var(--vp-type-title-s-family); font-size: var(--vp-type-title-s-size); line-height: var(--vp-type-title-s-line-height); font-weight: var(--vp-type-title-s-weight); letter-spacing: var(--vp-type-title-s-letter-spacing); }
+.list { padding-inline: var(--vp-space-screen-inset); padding-bottom: var(--vp-layout-clearance-action); }
+/* Month group heading ("Tháng 11/2026"), Ví and VPoint tabs: same box as .sectionTitle but lighter than the Title-S label
+   "Tất cả giao dịch" so the two lines don't repeat (user Huy 2026-12-01 "Tháng mờ hơn dùng font khác"): Body-S regular + Foreground/Secondary. */
+.monthTitle { composes: sectionTitle; color: var(--vp-color-foreground-secondary); font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); }
+.row[class] { height: 84px; padding-block: var(--vp-space-surface-block-inset); gap: var(--vp-space-inline-lg); }
+.row > div:first-child { width: 48px; height: 48px; overflow: visible; background: transparent; }
+.row > div:nth-child(2) { height: 64px; gap: 0; justify-content: flex-end; }
+.row > div:nth-child(2) > p:first-child { font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight); letter-spacing: var(--vp-type-body-xs-letter-spacing); }
+/* Row title keeps the text style supplied by the component. */
+.row > div:nth-child(2) > p:nth-child(2) { color: var(--vp-color-foreground-primary); }
+.row > div:nth-child(2) > p:nth-child(3) { font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight); letter-spacing: var(--vp-type-body-xs-letter-spacing); }
+.row > div:nth-child(3) { width: 100px; height: 64px; gap: 0; justify-content: flex-end; padding-bottom: var(--vp-space-stack-xl); }
+
+.row > div:nth-child(3) > span:nth-child(2) { font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight); letter-spacing: var(--vp-type-body-xs-letter-spacing); }
+.pending > div:nth-child(3), .failed > div:nth-child(3) { padding-bottom: 0; }
+.incoming > div:nth-child(3) > span:first-child { color: var(--history-source-incoming); }
+.pending > div:nth-child(3) > span:nth-child(2) { color: var(--vp-color-foreground-info); }
+.failed { opacity: .4; }
+.failed > div:nth-child(3) > span:nth-child(2) { color: var(--vp-color-foreground-danger); }
+.serviceIcon { position: relative; width: 48px; height: 48px; border-radius: 0; background: transparent; }
+.serviceIcon > img { position: absolute; width: 40px; height: 40px; left: 4px; top: 4px; }
+.serviceIcon > .rideArt { width: 48px; height: 48px; left: 0; top: 0; }
+.statusBadge { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; border-radius: var(--vp-radius-indicator-round); border: 2px solid var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-white); background: var(--vp-color-background-contextual-info); display: grid; place-items: center; font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight); letter-spacing: var(--vp-type-body-xs-letter-spacing); }
+.failed .statusBadge { background: var(--vp-color-background-contextual-danger); }
+.empty { padding-inline: var(--vp-space-screen-inset); }
+.empty h3 { }
+.empty p { white-space: pre-line; }
+/* Home indicator only — the 132px bottom fade over the list was removed (review LD-list-ready "dư cái overlay"). */
+.homeIndicatorDock { position: absolute; bottom: 0; left: 0; width: 100%; height: 34px; pointer-events: none; z-index: 3; }
+.indicator { position: absolute; bottom: var(--vp-space-stack-sm); left: calc(50% - calc(var(--vp-space-section-display-gap) + var(--vp-space-inline-xs))); z-index: 1; }
+.darkHomeIndicator[class] { position: absolute; bottom: 0; z-index: 1; display: none; }
+.darkHomeIndicator > div { width: 134px; }
+.footer { flex-shrink: 0; z-index: 3; background: var(--vp-color-background-surface-primary); }
+.homeBar { margin: var(--vp-space-stack-sm) auto; width: 140px; height: 5px; background: var(--vp-color-foreground-primary); border-radius: var(--radius-btn); }
+.filterActions { display: flex; gap: var(--vp-space-inline-lg); padding: var(--vp-space-stack-md) var(--vp-space-screen-inset) var(--vp-space-stack-lg); }
+.filterActions > button { flex: 1; min-width: 0; padding-inline: var(--vp-space-inline-md); }
+.filterSection { padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) var(--vp-space-stack-lg); }
+.filterSection h3 { font-family: var(--vp-type-title-s-family); font-size: var(--vp-type-title-s-size); line-height: var(--vp-type-title-s-line-height); font-weight: var(--vp-type-title-s-weight); letter-spacing: var(--vp-type-title-s-letter-spacing); margin-bottom: var(--vp-space-stack-md); }
+.calendarHead { display: flex; align-items: center; gap: var(--vp-space-item-gap); padding-block: var(--vp-space-stack-sm); margin-bottom: var(--vp-space-stack-sm); }
+.calendarHead > span { flex: 1; text-align: center; font-family: var(--vp-type-title-s-subtle-family); font-size: var(--vp-type-title-s-subtle-size); line-height: var(--vp-type-title-s-subtle-line-height); font-weight: var(--vp-type-title-s-subtle-weight); letter-spacing: var(--vp-type-title-s-subtle-letter-spacing); }
+.calendarHead button { width: 44px; height: 44px; padding: var(--vp-space-surface-block-inset); border: 1px solid var(--vp-color-border-primary); }
+.options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--vp-space-inline-md); }
+.months { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.option[class] { width: 100%; height: 44px; padding: var(--vp-space-stack-md) var(--vp-space-inline-md); border-radius: var(--vp-radius-surface-inset); font-family: var(--vp-type-title-xs-subtle-family); font-size: var(--vp-type-title-xs-subtle-size); line-height: var(--vp-type-title-xs-subtle-line-height); font-weight: var(--vp-type-title-xs-subtle-weight); letter-spacing: var(--vp-type-title-xs-subtle-letter-spacing); }
+/* Disabled month: DLS SelectBox disabled tokens only (disabled-bg / disabled-border / disabled-fg) — no screen override. */
+.skeletonRow { display: flex; align-items: center; gap: var(--vp-space-inline-lg); height: 84px; }
+.skeletonCopy { flex: 1; display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.loadingList { padding-top: var(--vp-space-stack-sm); }
+/* Row geometry + glass material come from DLS GlassSearchBar (Figma glassSearch); the screen only docks it. */
+.searchDock { position: absolute; bottom: var(--vp-layout-home-indicator); left: 0; right: 0; z-index: 4; }
+.searchWithKeyboard { bottom: var(--vp-layout-text-keyboard); }
+.searchTrigger { position: absolute; bottom: var(--vp-space-section-break); right: var(--vp-space-screen-inset); z-index: 4; }
+.searchButton[class] { width: 44px; height: 44px; padding: var(--vp-space-surface-block-inset); }
+.clearFilter { position: absolute; bottom: 42px; left: var(--vp-space-screen-inset); z-index: 4; }
+.detail { height: 881px; }
+.detail:has(.detailInform) { height: 961px; }
+.detailPattern { position: absolute; top: 62px; left: 0; width: 390px; height: 395px; pointer-events: none; opacity: .2; mix-blend-mode: multiply;
+  /* user 2026-11-17 "dư cái line": the image's hard bottom edge drew a full-width line; fade it out instead. */
+  -webkit-mask-image: linear-gradient(var(--vp-color-component-mask-opaque) 55%, transparent); mask-image: linear-gradient(var(--vp-color-component-mask-opaque) 55%, transparent); } /* mask alpha only, not a paint */
+.detail .scroll { padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) var(--vp-space-stack-md); }
+.detailStatus { display: flex; flex-direction: column; align-items: center; height: 160px; gap: var(--vp-space-stack-xs); padding-bottom: var(--vp-space-stack-lg); }
+.detailStatus > img { width: 56px; height: 56px; margin-bottom: var(--vp-space-stack-sm); }
+.detailStatus h2 { font-family: var(--vp-type-title-m-subtle-family); font-size: var(--vp-type-title-m-subtle-size); line-height: var(--vp-type-title-m-subtle-line-height); font-weight: var(--vp-type-title-m-subtle-weight); letter-spacing: var(--vp-type-title-m-subtle-letter-spacing); }
+.detailAmount { font-family: var(--vp-type-heading-m-family); font-size: var(--vp-type-heading-m-size); line-height: var(--vp-type-heading-m-line-height); font-weight: var(--vp-type-heading-m-weight); letter-spacing: var(--vp-type-heading-m-letter-spacing); }
+.detailAmount:global(.text-foreground-success) { color: var(--history-source-success); }
+.detailAmount small { font-family: var(--vp-type-title-l-family); font-size: var(--vp-type-title-l-size); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); }
+.detailStatus > span:last-child { display: flex; align-items: center; gap: var(--vp-space-inline-sm); font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); }
+.detailCard { position: relative; background: var(--vp-color-background-surface-primary); border: 1px solid var(--vp-color-border-primary); border-radius: var(--vp-radius-card-compact); margin-top: var(--vp-space-stack-lg); padding: var(--vp-space-stack-xs) var(--vp-space-card-padding); }
+.parties { padding: var(--vp-space-surface-block-inset) var(--vp-space-inline-md); }
+/* user 2026-11-26 "circle xám nền trắng cho logo bank, icon service": every party image sits in a white disc with a Border ring, like VAS LogoTile.
+   DLS bank logos carry that tile in the SVG; VAS provider logos fill the tile edge to edge. Transaction icons (hero) keep the grey disc. */
+.party > img { flex-shrink: 0; box-sizing: border-box; width: 44px; height: 44px; padding: var(--vp-space-inline-sm); object-fit: contain; border-radius: var(--vp-radius-round); background: var(--vp-color-background-surface-primary); border: 1px solid var(--vp-color-border-primary); }
+.party > img[src*="/bank-logos/"] { padding: 0; border: 0; background: transparent; }
+.party > img[src*="/vas/logos/"] { padding: 0; object-fit: cover; }
+.noteCard { display: flex; align-items: center; gap: var(--vp-space-inline-lg); min-height: 56px; padding: var(--vp-space-card-padding-compact) var(--vp-space-card-padding); font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight); letter-spacing: var(--vp-type-body-m-letter-spacing); }
+.noteCard svg { flex-shrink: 0; }
+.party { display: flex; gap: var(--vp-space-inline-lg); align-items: center; min-height: 56px; }
+.party > div { flex: 1; min-width: 0; }
+.party strong { display: block; font-family: var(--vp-type-title-s-family); font-size: var(--vp-type-title-s-size); line-height: var(--vp-type-title-s-line-height); font-weight: var(--vp-type-title-s-weight); letter-spacing: var(--vp-type-title-s-letter-spacing); }
+.party p { font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); margin-top: var(--vp-space-stack-xs); }
+.direction { margin-left: var(--vp-space-inline-md); width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--vp-radius-round); background: transparent; margin-block: calc(-1 * var(--vp-space-detail-gap)); }
+.metadataRow { display: flex; align-items: center; gap: var(--vp-space-inline-md); min-height: 44px; font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); }
+.metadataRow > span:first-child { flex: 1; }
+.metadataRow strong { font-family: var(--vp-type-title-xs-family); font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height); font-weight: var(--vp-type-title-xs-weight); letter-spacing: var(--vp-type-title-xs-letter-spacing); }
+.metadataRow button { padding: 0; width: 24px; height: 24px; }
+.supportCard { padding: 0; }
+.support[class] { min-height: 54px; padding: var(--vp-space-stack-md) var(--vp-space-card-padding); }
+.support > div:nth-child(2) > p { font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight); letter-spacing: var(--vp-type-body-m-letter-spacing); }
+.detailInform { margin-top: var(--vp-space-stack-lg); border-radius: var(--radius-14); padding: var(--vp-space-card-padding-compact); display: flex; align-items: flex-start; gap: var(--vp-space-inline-lg); font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); }
+.detailInform svg { flex-shrink: 0; margin-top: var(--vp-space-detail-gap); }
+/* token Header/Payment/Background — nền sau góc bo sheet. Huy 10/12 "bỏ gạch divider": nền tối chỉ phủ nửa trên (sau header + góc bo);
+   nửa dưới là nền trắng như thân kết quả và footer — không thì khi khung bị thu nhỏ (Engine), khe dưới 1px giữa vùng cuộn và cụm nút lộ nền tối thành một đường kẻ. */
+.result { background: var(--pay-header-surface) top / 100% 50% no-repeat, var(--vp-color-background-surface-primary); }
+.resultHeader { position: relative; overflow: hidden; height: 116px; flex-shrink: 0; background: var(--pay-header-surface); } /* token Header/Payment/* */
+.resultFoil { position: absolute; inset: 0 0 auto; width: 100%; height: auto; color: var(--vp-color-component-header-payment-foil); opacity: .14; pointer-events: none; mask-image: linear-gradient(var(--vp-color-component-mask-opaque), transparent 95%); }
+.earn .resultFoil { display: none; }
+/* user 01/12 "bug dư cái màu xanh lá" (SL-withdraw/deposit-*): bỏ nền xanh riêng của Earn, header kết quả dùng nền Header/Payment như mọi giao dịch. */
+.inverseStatus { color: var(--vp-color-component-header-payment-foreground); }
+.inverseStatus > img { display: none; }
+.inverseStatus > div { color: var(--vp-color-component-header-payment-foreground); }
+.inverseStatus > div > * { visibility: visible; }
+.resultLogo { position: absolute; top: 73px; left: calc(50% - 86px); } /* logo + wordmark: see .resultLogo below (single source core-wallet/_wallet-logo.tsx) */
+.resultBody { padding: var(--vp-space-section-gap) var(--vp-space-screen-inset) var(--vp-space-stack-md); border-radius: var(--vp-radius-sheet-result) var(--vp-radius-sheet-result) 0 0; background: var(--vp-color-background-surface-primary); }
+/* Huy 09/12 "check lại rule radius" (D021: R trong = max(0, R ngoài − đệm), calc từ token): thẻ trạng thái nằm ở góc sheet Kết quả (bo --vp-radius-sheet-result 34, đệm --vp-space-screen-inset 22) → thẻ bo 12, đồng tâm với góc sheet. Sheet 24 cho thẻ 2px (gần vuông) nên dùng token vai trò sheet-result. */
+.resultStatus { position: relative; height: 148px; border: 1px solid var(--vp-color-border-success); border-radius: max(var(--vp-radius-0), calc(var(--vp-radius-sheet-result) - var(--vp-space-screen-inset))); padding: var(--vp-space-stack-md) var(--vp-space-card-padding); display: flex; flex-direction: column; gap: var(--vp-space-item-gap-compact); overflow: hidden; }
+.resultStatus > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .1; pointer-events: none; }
+.resultStatus > :not(:first-child) { position: relative; }
+.resultStatus h2 { font-family: var(--vp-type-title-m-family); font-size: var(--vp-type-title-m-size); line-height: var(--vp-type-title-m-line-height); font-weight: var(--vp-type-title-m-weight); letter-spacing: var(--vp-type-title-m-letter-spacing); color: var(--vp-color-foreground-secondary); }
+.resultStatus .resultAmount { font-family: var(--vp-type-heading-l-family); font-size: var(--vp-type-heading-l-size); line-height: var(--vp-type-heading-l-line-height); font-weight: var(--vp-type-heading-l-weight); letter-spacing: var(--vp-type-heading-l-letter-spacing); }
+.resultAmount small { font-family: var(--vp-type-title-l-family); font-size: var(--vp-type-title-l-size); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); }
+.resultStatusPending { border-color: var(--vp-color-foreground-info); }
+.resultStatusFailed { border-color: var(--vp-color-foreground-danger); }
+.result .metadataRow { min-height: 40px; }
+:global(.dark) .screen { --history-source-mask: var(--vp-color-background-surface-primary); }
+:global(.dark) .status > img { display: none; }
+:global(.dark) .status > div > * { visibility: visible; }
+:global(.dark) .detailPattern { mix-blend-mode: screen; opacity: .08; }
+:global(.dark) .indicator { display: none; }
+:global(.dark) .darkHomeIndicator[class] { display: flex; }
+
+/* Source detail groups: 56px icon + 12px gap + 24px title + 4px + 64px amount/status. */
+.detailStatus { height: auto; min-height: 160px; padding-bottom: 0; gap: var(--vp-space-inline-xs); flex-shrink: 0; }
+.detailStatus > img { flex-shrink: 0; margin-bottom: var(--vp-space-stack-sm); }
+.detailStatus > span:last-child { height: 20px; }
+.parties { padding: 0; }
+.party { min-height: 76px; padding: var(--vp-space-surface-block-inset); }
+.party p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.direction { position: absolute; left: 25px; top: 63px; margin: 0; z-index: 1; }
+.detailCard:has(.metadataRow) { padding-block: var(--vp-space-stack-xs); }
+.detail .metadataRow { height: 44px; min-height: 44px; }
+.detail .metadataRow > strong { margin-left: auto; }
+.detail .metadataRow:has(button) > span:first-child { flex: 1; }
+.semanticAsset { display: inline-block; flex-shrink: 0; background: var(--vp-color-foreground-primary); mask-position: center; mask-repeat: no-repeat; mask-size: contain; }
+.detailAmount { display: flex; align-items: baseline; justify-content: center; gap: 0; }
+.party { min-height: 75px; padding-block: var(--vp-space-stack-sm); }
+.detail .support[class] { min-height: 52px; }
+.detail .metadataRow { gap: var(--vp-space-inline-lg); }
+.metadataRow .iconButton[class] { width: 24px; height: 24px; min-width: 24px; }
+/* Party logo on the card inset 16 (Card lg) — same edge as the metadata rows (align-check R3). */
+.party { padding-inline: var(--vp-space-card-padding); }
+.detailCard:has(.metadataRow) { padding-block: var(--vp-space-detail-gap); }
+.detail .support[class] { min-height: 54px; }
+
+/* New transaction icons: white border and soft lift instead of a grey disc. */
+.serviceIcon[data-v2] { width:48px; height:48px; background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+.serviceIcon[data-v2] img { width:48px; height:48px; left:0; top:0; }
+
+/* Dark mode: the white ring is for light pages only; here it would glare, so the chip stays quiet. */
+:global(.dark) .serviceIcon[data-v2] { background: transparent; }
+
+/* Compact reward summary. */
+.resultVpoint{display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-lg);min-height:48px;padding:var(--vp-space-stack-md) var(--vp-space-card-padding);border-radius:var(--vp-radius-surface-compact);background:linear-gradient(112deg,var(--color-yellow-50) 0%,color-mix(in srgb,var(--color-yellow-200) 65%,var(--color-orange-200)) 38%,var(--color-yellow-100) 68%,var(--color-orange-200) 100%); color:var(--color-yellow-950);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 70%,transparent)}
+.resultVpoint>span{font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); }
+.resultVpoint>strong{font-family: var(--vp-type-title-xs-family); font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height); font-weight: var(--vp-type-title-xs-weight); letter-spacing: var(--vp-type-title-xs-letter-spacing); white-space:nowrap}
+
+.resultLogo{left:50%;top:64px;transform:translateX(-50%);width:auto;height:40px;display:flex;align-items:center;gap:var(--vp-space-item-gap-compact);background:none;mask:none;-webkit-mask:none;z-index:1; color:var(--vp-color-component-header-payment-foreground);font-family: var(--vp-type-title-l-family); font-size: var(--vp-type-title-l-size); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); white-space:nowrap}
+.resultLogo>img{width:44px;height:36px;object-fit:contain} /* user 2026-11-17: VinPay glass logo (VINPAY_GLASS_MARK), not the flat gold mark */
+.resultWordmark{display:block;width:104px;height:30px;background:var(--vp-color-component-header-payment-foreground);mask:url("/core-wallet/history/v2/vinpay-wordmark.svg") center / contain no-repeat;-webkit-mask:url("/core-wallet/history/v2/vinpay-wordmark.svg") center / contain no-repeat} /* "VINPAY" in the brand serif wordmark, not UI text (user 2026-11-17) */
+.resultBrandName{display:none}
+:global(:is([data-brand="gsm"],[data-theme="gsm"])) .resultWordmark{display:none}
+:global(:is([data-brand="gsm"],[data-theme="gsm"])) .resultBrandName{display:block}
+.resultFoil{z-index:1}
+
+/* Reward is the footer of the result card, sharing its outside corners. */
+.resultStatus:has(+.resultVpoint){z-index:1;background:var(--vp-color-background-surface-primary)}
+.resultStatus+.resultVpoint{position:relative;z-index:0; margin-top:calc(-1 * var(--vp-space-stack-lg));padding-top:var(--vp-space-section-heading-inset);min-height:64px;border-radius:var(--vp-radius-card-compact);box-shadow:none}
+
+/* HistoryTransactionList embedded outside HistoryFrame (Tiện ích · "Ví của bạn"): the host sets the inset. */
+.embedded { display: flex; flex-direction: column; color: var(--vp-color-foreground-primary); font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); font-weight: var(--vp-type-body-m-weight); letter-spacing: var(--vp-type-body-m-letter-spacing); }
+.embedded .sectionTitle { height: auto; padding: 0 0 var(--vp-space-stack-xs); }
+.embedded .list { padding-inline: 0; padding-bottom: 0; }
+.embeddedEmpty { margin: 0; padding: var(--vp-space-stack-md) 0; font-family: var(--vp-type-body-s-family); font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height); font-weight: var(--vp-type-body-s-weight); letter-spacing: var(--vp-type-body-s-letter-spacing); color: var(--vp-color-foreground-secondary, currentColor); }
+.embeddedHead { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); }
+.embedded .embeddedHead .sectionTitle { flex: 1; }
+.seeAll { flex: none; height: 32px; padding: 0; border: 0; background: none; color: var(--vp-color-foreground-primary); font-family: var(--vp-type-title-xs-family); font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height); font-weight: var(--vp-type-title-xs-weight); letter-spacing: var(--vp-type-title-xs-letter-spacing); cursor: pointer; }
+
+/* PRD US-TXH-01: every history row identifies its source of funds. */
+.rowWithSource { position: relative; padding-bottom: var(--vp-space-stack-sm); }
+.sourceBadge { margin-left: var(--vp-space-section-display-gap); max-width: calc(100% - 60px); }
+/* user 2026-11-19 "TEXT PHẢI ĐỎ ĐẬM, ÁP DỤNG CHO TẤT CẢ INFORM MESSAGE": inform báo lỗi (nền danger-subtle) → chữ + icon Foreground/Danger,
+   một chỗ cho mọi màn kết quả / chi tiết / voucher dùng .detailInform. */
+.detailInform[class*="bg-danger-subtle"], .detailInform[class*="bg-danger-subtle"] p, .detailInform[class*="bg-danger-subtle"] svg { color: var(--vp-color-foreground-danger); }
+/* user 2026-11-27 Lịch sử GreenSM: hàng tab theo loại ôm chữ, xếp từ trái, vuốt ngang (không chia đều bề ngang). */
+.tabsHug { overflow-x: auto; scrollbar-width: none; }
+.tabsHug::-webkit-scrollbar { display: none; }
+.tabsHug [role="tablist"] { justify-content: flex-start; width: max-content; min-width: 100%; }
+.tabsHug [role="tab"] { flex: 0 0 auto !important; width: auto !important; }
+.tabsHug :global(.vp-tab-standard-list) { gap: var(--vp-space-24); padding-inline: var(--vp-space-screen-inset); }
+.tabsHug :global(.vp-tab-standard-trigger) { padding-inline: 0 !important; min-width: 0 !important; }
+
+/* Keep each history underline attached to its selected tab, including the scaled flow canvas. */
+.tabsHug :global(.vp-tab-standard-list)::after { display: none; }
+.tabsHug :global(.vp-tab-standard-trigger[aria-selected="true"])::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: var(--vp-size-inputs-focus-stroke); background: var(--vp-color-foreground-primary); border-radius: var(--vp-radius-indicator-round) var(--vp-radius-indicator-round) 0 0; }
+/* Đề xuất PO 08/12: hàng chip Loại giao dịch dưới ô tìm kiếm (?typeChips=1), cuộn ngang, giữ lề màn. */
+.typeChips { display: flex; gap: var(--vp-space-inline-sm); overflow-x: auto; padding: 0 var(--vp-space-screen-inset) var(--vp-space-stack-md); scrollbar-width: none; }
+.typeChips::-webkit-scrollbar { display: none; }
+.typeChips > * { flex: none; }
+/* Huy 15/12: logo VinPay đã chốt (logo ngang vàng) trên header kết quả — một ảnh, không ghép dấu + wordmark. */
+.resultLogo[data-vinpay-logo]>img{width:auto;height:var(--vp-size-40);object-fit:contain}
+/* Huy 15/12 "spacing cao lên tí" rồi "cao quá rồi": logo kết quả lên 8 (64 → 56). */
+.resultLogo[data-vinpay-logo]{top:var(--vp-size-56)!important}
+/* Huy 15/12 "Giao dịch thành công chữ bé quá" (18) rồi "to quá bé lại tí" (24): tiêu đề trạng thái 20 (title-m-subtle) ở Kết quả và chi tiết. "padding kì": khung kết quả cao theo nội dung, lề trên = dưới = hai bên. */
+.resultStatus h2,.detailStatus h2{font-family:var(--vp-type-title-m-subtle-family);font-size:var(--vp-type-title-m-subtle-size);line-height:var(--vp-type-title-m-subtle-line-height);font-weight:var(--vp-type-title-m-subtle-weight);letter-spacing:var(--vp-type-title-m-subtle-letter-spacing)}
+.resultStatus{height:auto;padding:var(--vp-space-card-padding)}

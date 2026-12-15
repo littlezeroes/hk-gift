@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "funding-summary",
+  "name": "FundingSummary",
+  "tier": "composite",
+  "purpose": "Render the wallet balance and optional yield row with an on/off action button.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "balance",
+      "required": true
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "yield",
+      "required": false
+    },
+    {
+      "slot": "copy",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "details",
+      "required": false
+    },
+    {
+      "slot": "banner",
+      "required": false
+    },
+    {
+      "slot": "banner-row",
+      "required": false
+    },
+    {
+      "slot": "banner-copy",
+      "required": false
+    },
+    {
+      "slot": "rate",
+      "required": false
+    },
+    {
+      "slot": "art",
+      "required": false
+    },
+    {
+      "slot": "coin",
+      "required": false
+    },
+    {
+      "slot": "pig",
+      "required": false
+    },
+    {
+      "slot": "caption",
+      "required": false
+    },
+    {
+      "slot": "table-frame",
+      "required": false
+    },
+    {
+      "slot": "comparison",
+      "required": false
+    },
+    {
+      "slot": "benefit",
+      "required": false
+    },
+    {
+      "slot": "available",
+      "required": false
+    },
+    {
+      "slot": "footnote",
+      "required": false
+    }
+  ],
+  "props": {
+    "balance": {
+      "type": "string"
+    },
+    "balanceLabel": {
+      "type": "string",
+      "default": "Số dư ví"
+    },
+    "yieldText": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "onEnabledChange": {
+      "type": "object",
+      "description": "Existing TypeScript signature: (enabled: boolean) => void."
+    },
+    "onDetails": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    },
+    "yieldLabel": {
+      "type": "string",
+      "description": "Optional prefix before the highlighted rate or daily earnings."
+    },
+    "rate": {
+      "type": "string",
+      "description": "Formatted rate displayed by FundingDetails."
+    },
+    "background": {
+      "type": "object",
+      "description": "Product artwork behind the details banner."
+    },
+    "pig": {
+      "type": "string",
+      "description": "Source of the pig illustration."
+    },
+    "coin": {
+      "type": "string",
+      "description": "Source of the coin illustration."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Dismiss the details sheet."
+    }
+  },
+  "states": [
+    "balance-only",
+    "yield-row",
+    "enabled",
+    "disabled",
+    "details",
+    "wallet"
+  ],
+  "tokens": {
+    "balance.gap": "space-stack-sm",
+    "balance.text": "type-body-s",
+    "balance.text-color": "color-foreground-secondary",
+    "value.text": "type-title-xs",
+    "value.text-color": "color-foreground-primary",
+    "value.text-color@enabled": "color-foreground-success",
+    "copy.gap": "space-inline-xs",
+    "label.text": "type-body-s",
+    "label.text-color": "color-foreground-primary",
+    "details.gap": "space-stack-lg",
+    "details.padding-block": "space-stack-sm",
+    "banner.padding-block": "space-stack-xl",
+    "banner.radius": "radius-card",
+    "banner.radius@wallet": "radius-field",
+    "banner.text-color": "color-foreground-white",
+    "banner-row.gap": "space-inline-lg",
+    "rate.text": "type-heading-m",
+    "rate.gap": "space-inline-md",
+    "art.size": "size-product-earn-art-frame",
+    "coin.size": "size-product-earn-coin",
+    "pig.size": "size-product-earn-pig",
+    "table-frame.fill": "color-background-surface-secondary",
+    "table-frame.padding-inline": "space-card-padding-compact",
+    "table-frame.radius": "radius-list-group",
+    "comparison.text": "type-body-xs",
+    "comparison.stroke": "color-border-primary",
+    "comparison.stroke-width": "size-divider-stroke",
+    "available.icon-size": "size-icon-md"
+  },
+  "spacing": [
+    {
+      "relation": "balance label to value",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "yield row vertical inset",
+      "level": "frame",
+      "token": "space-inline-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

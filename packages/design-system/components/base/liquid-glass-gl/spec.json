@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "liquid-glass-gl",
+  "name": "GlassLayer",
+  "tier": "base",
+  "purpose": "Liquid glass material drawn in WebGL2 behind a host element: bends and frosts what lies behind it. Vendored from liquid-glass (MIT).",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ],
+  "props": {
+    "material": {
+      "type": "enum",
+      "enum": [
+        "clear",
+        "tinted"
+      ],
+      "default": "clear",
+      "description": "Clear bends the page behind; tinted paints the host's own background colour."
+    },
+    "tint": {
+      "type": "number",
+      "default": 0.6,
+      "description": "Clear glass: how much of the tint covers the backdrop (0–1). Tint colour comes from --glass-tint on the host."
+    },
+    "blur": {
+      "type": "number",
+      "default": 0,
+      "description": "Clear glass: frost the backdrop."
+    },
+    "swell": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hover/press swell; false for still surfaces such as a wallet pocket."
+    },
+    "pull": {
+      "type": "boolean",
+      "default": true,
+      "description": "Drag stretch; false for still surfaces."
+    },
+    "optics": {
+      "type": "object",
+      "description": "Shader constants (refraction, reflection, rim, border…)."
+    }
+  },
+  "states": [
+    "webgl",
+    "fallback",
+    "reduced-motion"
+  ],
+  "tokens": {},
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [],
+  "decisions": [
+    "DS-20261215-01"
+  ],
+  "a11y": {
+    "labels": "Decorative: the canvas is aria-hidden; the host keeps its own label and role.",
+    "compatibility": "Without WebGL2 or before the first frame the host keeps its CSS look; Reduced Motion stops the springs."
+  }
+}

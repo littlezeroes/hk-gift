@@ -1,0 +1,988 @@
+[
+{
+"id": "F01",
+"title": "Nạp tiền qua OTP / Smart OTP",
+"states": [
+{
+"id": "F01-S01",
+"label": "Chưa nhập tiền; trường tiền focus, CTA disabled"
+},
+{
+"id": "F01-S02",
+"label": "Đã nhập tiền, có nguồn nạp và phí"
+},
+{
+"id": "F01-S03",
+"label": "Biometric đang xác thực trên màn nạp"
+},
+{
+"id": "F01-S04",
+"label": "Biometric không nhận diện, cho thử lại"
+},
+{
+"id": "F01-S05",
+"label": "Biometric sai lần hai, chuyển nhánh PIN"
+},
+{
+"id": "F01-S06",
+"label": "Chưa kích hoạt Smart OTP; màn giới thiệu kích hoạt"
+},
+{
+"id": "F01-S07",
+"label": "OTP chưa nhập"
+},
+{
+"id": "F01-S08",
+"label": "OTP nhập một phần"
+},
+{
+"id": "F01-S09",
+"label": "OTP sai có thông báo số lần còn lại"
+},
+{
+"id": "F01-S10",
+"label": "OTP sai và đã clear các ô"
+},
+{
+"id": "F01-S11",
+"label": "Điểm quyết định OTP còn hiệu lực"
+},
+{
+"id": "F01-S12",
+"label": "Điểm quyết định quá giới hạn thử OTP"
+},
+{
+"id": "F01-S13",
+"label": "Tiền dưới tối thiểu"
+},
+{
+"id": "F01-S14",
+"label": "Tiền vượt tối đa mỗi giao dịch"
+},
+{
+"id": "F01-S15",
+"label": "Tiền vượt tối đa mỗi ngày"
+}
+]
+},
+{
+"id": "F02",
+"title": "Nạp tiền xác thực qua ứng dụng ngân hàng",
+"states": [
+{
+"id": "F02-S01",
+"label": "Chưa nhập tiền"
+},
+{
+"id": "F02-S02",
+"label": "Đã nhập tiền"
+},
+{
+"id": "F02-S03",
+"label": "Smart OTP trước bước ngân hàng"
+},
+{
+"id": "F02-S04",
+"label": "Chờ xác thực ngân hàng, có countdown và nút mở app"
+},
+{
+"id": "F02-S05",
+"label": "Thành công sau khi quay về"
+},
+{
+"id": "F02-S06",
+"label": "Đang xử lý sau khi quay về"
+},
+{
+"id": "F02-S07",
+"label": "Thất bại sau khi quay về"
+}
+]
+},
+{
+"id": "F03",
+"title": "Nạp tiền bằng mã xác thực từ ngân hàng",
+"states": [
+{
+"id": "F03-S01",
+"label": "Chưa nhập tiền"
+},
+{
+"id": "F03-S02",
+"label": "Đã nhập tiền"
+},
+{
+"id": "F03-S03",
+"label": "Màn hướng dẫn lấy mã từ ngân hàng"
+},
+{
+"id": "F03-S04",
+"label": "Bottom sheet đếm ngược trước khi mở app ngân hàng"
+},
+{
+"id": "F03-S05",
+"label": "Auto-fill mã và hiện CTA tiếp tục theo annotation"
+},
+{
+"id": "F03-S06",
+"label": "Nhập mã thủ công chưa đủ 8 chữ số"
+},
+{
+"id": "F03-S07",
+"label": "Nhập đủ 8 chữ số"
+},
+{
+"id": "F03-S08",
+"label": "Biến thể cho phép dán mã tùy ngân hàng"
+},
+{
+"id": "F03-S09",
+"label": "Mã sai và clear textfield"
+},
+{
+"id": "F03-S10",
+"label": "Mã sai khi vẫn thấy dãy số trong fixture"
+},
+{
+"id": "F03-S11",
+"label": "Thiết bị nhỏ cần giữ trường nhập khỏi bị bàn phím che"
+},
+{
+"id": "F03-S12",
+"label": "Hướng dẫn mở bằng webview"
+}
+]
+},
+{
+"id": "F04",
+"title": "Nạp tiền theo nhánh Auto topup",
+"states": [
+{
+"id": "F04-S01",
+"label": "Chưa nhập tiền"
+},
+{
+"id": "F04-S02",
+"label": "Đã nhập tiền"
+},
+{
+"id": "F04-S03",
+"label": "Điểm quyết định kiểm tra còn tiền"
+},
+{
+"id": "F04-S04",
+"label": "Smart OTP"
+}
+]
+},
+{
+"id": "F05",
+"title": "Rút tiền từ ví",
+"states": [
+{
+"id": "F05-S01",
+"label": "Chưa nhập tiền rút"
+},
+{
+"id": "F05-S02",
+"label": "Đã nhập tiền rút"
+},
+{
+"id": "F05-S03",
+"label": "Biến thể chỉ có nguồn ngân hàng"
+},
+{
+"id": "F05-S04",
+"label": "Chọn tài khoản rút về trong bottom sheet"
+},
+{
+"id": "F05-S05",
+"label": "Xem xác nhận rút tiền"
+},
+{
+"id": "F05-S06",
+"label": "Biến thể xác nhận cùng nội dung"
+},
+{
+"id": "F05-S07",
+"label": "Smart OTP xác thực rút tiền"
+}
+]
+},
+{
+"id": "F06",
+"title": "Chuyển tiền trong ví VinPay / P2P",
+"states": [
+{
+"id": "F06-S01",
+"label": "Mở tìm người nhận với bàn phím"
+},
+{
+"id": "F06-S02",
+"label": "Tìm theo tên có kết quả"
+},
+{
+"id": "F06-S03",
+"label": "Tìm theo số có kết quả"
+},
+{
+"id": "F06-S04",
+"label": "Không tìm thấy người nhận"
+},
+{
+"id": "F06-S05",
+"label": "Tìm kiếm đang chờ dữ liệu"
+},
+{
+"id": "F06-S06",
+"label": "Dán thay toàn bộ từ khóa đang có"
+},
+{
+"id": "F06-S07",
+"label": "Mặc định tối đa 4 người nhận gần đây"
+},
+{
+"id": "F06-S08",
+"label": "Mở rộng người nhận gần đây tối đa 10"
+},
+{
+"id": "F06-S09",
+"label": "Không có người nhận gần đây"
+},
+{
+"id": "F06-S10",
+"label": "Chưa nhập số tiền"
+},
+{
+"id": "F06-S11",
+"label": "Đã nhập số tiền"
+},
+{
+"id": "F06-S12",
+"label": "Số dư không đủ, có lối sang nạp tiền"
+},
+{
+"id": "F06-S13",
+"label": "Ví người nhận không đủ điều kiện"
+},
+{
+"id": "F06-S14",
+"label": "Tiền dưới tối thiểu"
+},
+{
+"id": "F06-S15",
+"label": "Tiền vượt tối đa giao dịch"
+},
+{
+"id": "F06-S16",
+"label": "Vượt hạn mức ngày"
+},
+{
+"id": "F06-S17",
+"label": "Vượt hạn mức tháng"
+}
+]
+},
+{
+"id": "F07",
+"title": "Chuyển tiền tới ngân hàng",
+"states": [
+{
+"id": "F07-S01",
+"label": "Danh sách ngân hàng"
+},
+{
+"id": "F07-S02",
+"label": "Tìm ngân hàng có kết quả"
+},
+{
+"id": "F07-S03",
+"label": "Tìm ngân hàng không có kết quả"
+},
+{
+"id": "F07-S04",
+"label": "Tìm ngân hàng đang chờ kết quả"
+},
+{
+"id": "F07-S05",
+"label": "Chưa nhập số tài khoản"
+},
+{
+"id": "F07-S06",
+"label": "Tài khoản hợp lệ, có tên người nhận"
+},
+{
+"id": "F07-S07",
+"label": "Biến thể lưu thông tin người nhận"
+},
+{
+"id": "F07-S08",
+"label": "Số tài khoản không tồn tại"
+},
+{
+"id": "F07-S09",
+"label": "Đã nhập số tiền chuyển đến ngân hàng"
+},
+{
+"id": "F07-S10",
+"label": "Hạn mức ngày/tháng là nhánh lỗi riêng"
+},
+{
+"id": "F07-S11",
+"label": "Tiền dưới tối thiểu là nhánh lỗi riêng"
+},
+{
+"id": "F07-S12",
+"label": "Tiền vượt tối đa là nhánh lỗi riêng"
+}
+]
+},
+{
+"id": "F08",
+"title": "Đồng bộ danh bạ và cấp quyền",
+"states": [
+{
+"id": "F08-S01",
+"label": "Chưa có quyền, hiển thị đề nghị đồng bộ"
+},
+{
+"id": "F08-S02",
+"label": "Android: yêu cầu quyền hệ thống"
+},
+{
+"id": "F08-S03",
+"label": "Android: quay về với danh bạ"
+},
+{
+"id": "F08-S04",
+"label": "iOS: hộp thoại xin quyền"
+},
+{
+"id": "F08-S05",
+"label": "iOS: cho phép tất cả"
+},
+{
+"id": "F08-S06",
+"label": "iOS: đang đồng bộ, spinner"
+},
+{
+"id": "F08-S07",
+"label": "iOS: chỉ chọn một số liên hệ"
+},
+{
+"id": "F08-S08",
+"label": "iOS: danh bạ theo quyền giới hạn"
+},
+{
+"id": "F08-S09",
+"label": "iOS: từ chối quyền"
+},
+{
+"id": "F08-S10",
+"label": "Hộp thoại giải thích và yêu cầu cấp lại quyền"
+},
+{
+"id": "F08-S11",
+"label": "Lần mở thứ hai tự focus bàn phím theo annotation"
+}
+]
+},
+{
+"id": "F09",
+"title": "Mời bạn bè từ danh bạ",
+"states": [
+{
+"id": "F09-S01",
+"label": "Danh bạ có đối tượng có thể mời"
+},
+{
+"id": "F09-S02",
+"label": "Share sheet mời bạn bè"
+}
+]
+},
+{
+"id": "F10",
+"title": "Quét QR hoặc tải ảnh QR",
+"states": [
+{
+"id": "F10-S01",
+"label": "Scanner camera chờ quét, có tải ảnh lên"
+},
+{
+"id": "F10-S02",
+"label": "Giới thiệu thanh toán tại cửa hàng"
+},
+{
+"id": "F10-S03",
+"label": "Chưa có quyền camera, hướng dẫn mở cài đặt"
+},
+{
+"id": "F10-S04",
+"label": "QR không hợp lệ"
+},
+{
+"id": "F10-S05",
+"label": "Dịch vụ quét tạm gián đoạn"
+},
+{
+"id": "F10-S06",
+"label": "Mất kết nối mạng"
+},
+{
+"id": "F10-S07",
+"label": "Ảnh không có mã QR"
+},
+{
+"id": "F10-S08",
+"label": "Người nhận chưa thể nhận tiền"
+},
+{
+"id": "F10-S09",
+"label": "QR mờ hoặc nghiêng"
+},
+{
+"id": "F10-S10",
+"label": "Nhiều QR trong khung hình"
+},
+{
+"id": "F10-S11",
+"label": "Loại mã chưa được hỗ trợ"
+}
+]
+},
+{
+"id": "F11",
+"title": "Chuyển tiền bằng QR có sẵn số tiền",
+"states": [
+{
+"id": "F11-S01",
+"label": "Người nhận là ví"
+},
+{
+"id": "F11-S02",
+"label": "Người nhận là ngân hàng"
+},
+{
+"id": "F11-S03",
+"label": "Nguồn thanh toán đã chuyển sang ngân hàng"
+},
+{
+"id": "F11-S04",
+"label": "Không đủ số dư, thông báo lỗi và disable CTA"
+},
+{
+"id": "F11-S05",
+"label": "Có phí giao dịch"
+},
+{
+"id": "F11-S06",
+"label": "Tiền dưới tối thiểu"
+},
+{
+"id": "F11-S07",
+"label": "Tiền vượt tối đa"
+},
+{
+"id": "F11-S08",
+"label": "Ví nhận không đáp ứng điều kiện"
+},
+{
+"id": "F11-S09",
+"label": "Vượt hạn mức ngày"
+},
+{
+"id": "F11-S10",
+"label": "Vượt hạn mức tháng"
+}
+]
+},
+{
+"id": "F12",
+"title": "Chuyển tiền bằng QR chưa có số tiền",
+"states": [
+{
+"id": "F12-S01",
+"label": "Chưa nhập tiền, bàn phím mở"
+},
+{
+"id": "F12-S02",
+"label": "Đang kiểm tra phí, skeleton"
+},
+{
+"id": "F12-S03",
+"label": "Đã nhập tiền, miễn phí"
+},
+{
+"id": "F12-S04",
+"label": "Đã nhập tiền, có phí"
+},
+{
+"id": "F12-S05",
+"label": "Tiền dưới tối thiểu"
+},
+{
+"id": "F12-S06",
+"label": "Tiền vượt tối đa"
+},
+{
+"id": "F12-S07",
+"label": "Ví người nhận không đủ điều kiện"
+},
+{
+"id": "F12-S08",
+"label": "Vượt hạn mức ngày"
+},
+{
+"id": "F12-S09",
+"label": "Vượt hạn mức tháng"
+}
+]
+},
+{
+"id": "F13",
+"title": "Tạo, lưu và chia sẻ mã nhận tiền",
+"states": [
+{
+"id": "F13-S01",
+"label": "QR nhận tiền chưa gắn số tiền"
+},
+{
+"id": "F13-S02",
+"label": "QR nhận tiền có số tiền và ghi chú"
+},
+{
+"id": "F13-S03",
+"label": "Biến thể số điện thoại được che"
+},
+{
+"id": "F13-S04",
+"label": "Thêm số tiền: chưa nhập"
+},
+{
+"id": "F13-S05",
+"label": "Thêm số tiền: dưới tối thiểu hiển thị"
+},
+{
+"id": "F13-S06",
+"label": "Thêm số tiền: fixture mang thông báo tối đa"
+},
+{
+"id": "F13-S07",
+"label": "Thêm số tiền: giá trị đã nhập và nút lưu"
+},
+{
+"id": "F13-S08",
+"label": "Ghi chú đang nhập"
+},
+{
+"id": "F13-S09",
+"label": "Ghi chú đã nhập"
+},
+{
+"id": "F13-S10",
+"label": "Lưu ảnh thành công"
+},
+{
+"id": "F13-S11",
+"label": "Lưu ảnh thất bại"
+},
+{
+"id": "F13-S12",
+"label": "Ảnh xuất có số điện thoại che"
+},
+{
+"id": "F13-S13",
+"label": "Share sheet hệ điều hành"
+}
+]
+},
+{
+"id": "F14",
+"title": "Hiển thị mã thanh toán QR / barcode",
+"states": [
+{
+"id": "F14-S01",
+"label": "Đang tạo mã / biến thể trước khi mã sẵn sàng"
+},
+{
+"id": "F14-S02",
+"label": "Mã tạo lỗi, có nút tạo lại"
+},
+{
+"id": "F14-S03",
+"label": "Mã sẵn sàng, đếm ngược làm mới 59 giây"
+},
+{
+"id": "F14-S04",
+"label": "Biometric trên flow hiển thị mã"
+},
+{
+"id": "F14-S05",
+"label": "Biến thể biometric thứ hai"
+},
+{
+"id": "F14-S06",
+"label": "Xem mã QR"
+},
+{
+"id": "F14-S07",
+"label": "Xem barcode"
+},
+{
+"id": "F14-S08",
+"label": "Cảnh báo khi chụp màn hình mã thanh toán"
+}
+]
+},
+{
+"id": "F15",
+"title": "Thanh toán VNPAY QR Type 1",
+"states": [
+{
+"id": "F15-S01",
+"label": "Scanner của nhánh Type 1"
+},
+{
+"id": "F15-S02",
+"label": "Xác nhận khoản thanh toán nhập số tiền"
+},
+{
+"id": "F15-S03",
+"label": "Không đủ số dư, đề nghị nạp"
+},
+{
+"id": "F15-S04",
+"label": "Nạp thêm trong nhánh thanh toán"
+},
+{
+"id": "F15-S05",
+"label": "QR có sẵn số tiền, hiển thị xác nhận"
+},
+{
+"id": "F15-S06",
+"label": "Mã QR đã được thanh toán"
+}
+]
+},
+{
+"id": "F16",
+"title": "Thanh toán VNPAY QR Type 4",
+"states": [
+{
+"id": "F16-S01",
+"label": "Scanner của nhánh Type 4"
+},
+{
+"id": "F16-S02",
+"label": "Xác nhận có thời hạn thanh toán"
+},
+{
+"id": "F16-S03",
+"label": "Biến thể thông tin thời gian hết hạn và mô tả"
+},
+{
+"id": "F16-S04",
+"label": "Mã QR hết hạn"
+},
+{
+"id": "F16-S05",
+"label": "Không đủ số dư"
+},
+{
+"id": "F16-S06",
+"label": "Nạp thêm"
+},
+{
+"id": "F16-S07",
+"label": "Biến thể nhập tiền tồn tại trong canvas Type 4, cần xác nhận applicability"
+}
+]
+},
+{
+"id": "F17",
+"title": "Thanh toán VietQR Pay và biến thể tiền tệ",
+"states": [
+{
+"id": "F17-S01",
+"label": "Chưa nhập số tiền"
+},
+{
+"id": "F17-S02",
+"label": "Đã nhập số tiền, miễn phí"
+},
+{
+"id": "F17-S03",
+"label": "Có phí giao dịch"
+},
+{
+"id": "F17-S04",
+"label": "Bottom sheet chi tiết phí"
+},
+{
+"id": "F17-S05",
+"label": "QR có sẵn số tiền, mô tả và thời hạn"
+},
+{
+"id": "F17-S06",
+"label": "Biến thể LAK/VND có thông tin merchant"
+},
+{
+"id": "F17-S07",
+"label": "Biến thể LAK/VND thứ hai"
+}
+]
+},
+{
+"id": "F18",
+"title": "Sửa nội dung chuyển tiền / ghi chú",
+"states": [
+{
+"id": "F18-S01",
+"label": "Nội dung trống"
+},
+{
+"id": "F18-S02",
+"label": "Nội dung trống bị báo lỗi bắt buộc"
+},
+{
+"id": "F18-S03",
+"label": "Đang sửa nội dung đã có"
+},
+{
+"id": "F18-S04",
+"label": "Nội dung dài trong trường nhập"
+},
+{
+"id": "F18-S05",
+"label": "Nội dung dài sau outfocus, có rút gọn"
+},
+{
+"id": "F18-S06",
+"label": "QR chưa có nội dung: dùng nội dung mặc định"
+},
+{
+"id": "F18-S07",
+"label": "Đạt giới hạn ký tự thì ngừng nhập, không báo inline"
+},
+{
+"id": "F18-S08",
+"label": "Chuyển đến ngân hàng: backend loại dấu"
+}
+]
+},
+{
+"id": "F19",
+"title": "Chọn nguồn thanh toán và xử lý thiếu số dư",
+"states": [
+{
+"id": "F19-S01",
+"label": "Sheet nguồn gồm ngân hàng và ví thiếu số dư"
+},
+{
+"id": "F19-S02",
+"label": "Sheet mở rộng có Earn / Pay Later và trạng thái thiếu số dư"
+},
+{
+"id": "F19-S03",
+"label": "Nguồn ngân hàng đang được chọn"
+},
+{
+"id": "F19-S04",
+"label": "Không đủ tiền, cảnh báo và CTA disabled"
+},
+{
+"id": "F19-S05",
+"label": "Tự chọn ngân hàng giao dịch gần nhất theo annotation"
+},
+{
+"id": "F19-S06",
+"label": "Lối sang flow nạp tiền dùng chung"
+}
+]
+},
+{
+"id": "F20",
+"title": "Hiển thị kết quả giao dịch",
+"states": [
+{
+"id": "F20-S01",
+"label": "Giao dịch thành công"
+},
+{
+"id": "F20-S02",
+"label": "Giao dịch đang xử lý"
+},
+{
+"id": "F20-S03",
+"label": "Giao dịch thất bại"
+}
+]
+},
+{
+"id": "F21",
+"title": "Xem chi tiết giao dịch",
+"states": [
+{
+"id": "F21-S01",
+"label": "Chi tiết giao dịch thành công"
+},
+{
+"id": "F21-S02",
+"label": "Chi tiết giao dịch đang xử lý"
+},
+{
+"id": "F21-S03",
+"label": "Chi tiết giao dịch thất bại"
+},
+{
+"id": "F21-S04",
+"label": "Không có ưu đãi/phí bổ sung"
+},
+{
+"id": "F21-S05",
+"label": "Có một ưu đãi và một phí"
+},
+{
+"id": "F21-S06",
+"label": "Nhiều ưu đãi/phí: thu gọn theo annotation"
+},
+{
+"id": "F21-S07",
+"label": "Nhiều ưu đãi/phí: mở rộng"
+}
+]
+},
+{
+"id": "F22",
+"title": "Xem danh sách lịch sử giao dịch",
+"states": [
+{
+"id": "F22-S01",
+"label": "Đang tải dữ liệu dạng skeleton"
+},
+{
+"id": "F22-S02",
+"label": "Chưa có giao dịch"
+},
+{
+"id": "F22-S03",
+"label": "Có giao dịch, nhóm theo tháng và trạng thái"
+}
+]
+},
+{
+"id": "F23",
+"title": "Tìm kiếm lịch sử giao dịch",
+"states": [
+{
+"id": "F23-S01",
+"label": "Mở chế độ tìm kiếm"
+},
+{
+"id": "F23-S02",
+"label": "Có kết quả cho từ khóa"
+},
+{
+"id": "F23-S03",
+"label": "Đang tải kết quả tìm kiếm"
+},
+{
+"id": "F23-S04",
+"label": "Không tìm thấy giao dịch"
+},
+{
+"id": "F23-S05",
+"label": "Thoát tìm kiếm trở về danh sách"
+},
+{
+"id": "F23-S06",
+"label": "Cuộn làm ẩn keyboard theo annotation"
+},
+{
+"id": "F23-S07",
+"label": "Ẩn search icon trên header trong chế độ tìm kiếm"
+}
+]
+},
+{
+"id": "F24",
+"title": "Lọc và xóa bộ lọc lịch sử giao dịch",
+"states": [
+{
+"id": "F24-S01",
+"label": "Mở bộ lọc mặc định"
+},
+{
+"id": "F24-S02",
+"label": "Thay đổi lựa chọn bộ lọc"
+},
+{
+"id": "F24-S03",
+"label": "Tháng không khả dụng mang variant Disabled trong fixture"
+},
+{
+"id": "F24-S04",
+"label": "Đang tải sau thao tác lọc"
+},
+{
+"id": "F24-S05",
+"label": "Lọc có kết quả"
+},
+{
+"id": "F24-S06",
+"label": "Lọc không có kết quả"
+},
+{
+"id": "F24-S07",
+"label": "Đang áp dụng bộ lọc, hiện indicator"
+},
+{
+"id": "F24-S08",
+"label": "Xóa bộ lọc và reset lựa chọn mặc định"
+},
+{
+"id": "F24-S09",
+"label": "Xóa xong mất indicator"
+},
+{
+"id": "F24-S10",
+"label": "Danh sách được khôi phục sau xóa"
+}
+]
+},
+{
+"id": "F25",
+"title": "Xác thực giao dịch dùng chung",
+"states": [
+{
+"id": "F25-S01",
+"label": "Ngưỡng <= 10 triệu: FIDO Face ID/Touch ID theo annotation"
+},
+{
+"id": "F25-S02",
+"label": "Ngưỡng > 10 triệu: Face Authentication theo annotation"
+},
+{
+"id": "F25-S03",
+"label": "Hướng dẫn đưa khuôn mặt vào khung"
+},
+{
+"id": "F25-S04",
+"label": "Đang nhận diện khuôn mặt, giữ trong giây lát"
+},
+{
+"id": "F25-S05",
+"label": "Biometric thiết bị"
+},
+{
+"id": "F25-S06",
+"label": "Smart OTP tự điền theo mô tả trên màn"
+},
+{
+"id": "F25-S07",
+"label": "Biometric sai lần hai chuyển sang flow nhập PIN được tham chiếu"
+}
+]
+}
+]

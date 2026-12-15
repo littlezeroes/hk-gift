@@ -1,0 +1,205 @@
+{
+  "verifiedAt": "2026-11-21T09:55:35.445Z",
+  "target": "https://huykieu-design.vercel.app/home?menus=1&launch=0",
+  "deployment": {
+    "id": "dpl_3FyGFVWHVWTGCATGHvbyuVTziY9T",
+    "url": "https://vinpay-2q2fva8sf-huykieudesign-gmailcoms-projects.vercel.app",
+    "appCommit": "1501fce",
+    "buildPages": 298,
+    "promoted": true
+  },
+  "total": 98,
+  "passed": 98,
+  "failures": [],
+  "matrix": [
+    {
+      "engine": "Chrome",
+      "device": "iPhone SE",
+      "viewport": [
+        320,
+        568
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "Chrome",
+      "device": "iPhone 13",
+      "viewport": [
+        390,
+        664
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "Chrome",
+      "device": "Pixel 7",
+      "viewport": [
+        412,
+        839
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "Chrome",
+      "device": "iPhone 15 Pro Max",
+      "viewport": [
+        430,
+        739
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "WebKit",
+      "device": "iPhone SE",
+      "viewport": [
+        320,
+        568
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "WebKit",
+      "device": "iPhone 13",
+      "viewport": [
+        390,
+        664
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    },
+    {
+      "engine": "WebKit",
+      "device": "iPhone 15 Pro Max",
+      "viewport": [
+        430,
+        739
+      ],
+      "cases": 14,
+      "passed": 14,
+      "mockClocks": 0,
+      "javascriptErrors": 0
+    }
+  ],
+  "checks": [
+    "No mock 9:41 status clock on mobile, including visible nested frames",
+    "No document horizontal overflow",
+    "Screen shell size equals CSS layout size; intentional onboarding artwork excluded",
+    "Visible images load and retain aspect ratio or use explicit contain/cover",
+    "Deposit scroll/input area remains at least 48px high",
+    "QR upload opens the image selection sheet without mode tabs intercepting clicks"
+  ],
+  "fixes": [
+    "App-level mobile viewport and safe-area handling across all three root layouts",
+    "Remove synthetic status bar spacing from composed wallet headers",
+    "48px keypad keys on short phones",
+    "Contain VPoint artwork in existing icon slots",
+    "Prevent QR mask from being compressed horizontally",
+    "Responsive square QR viewfinder and scrollable controls for viewports below 750px"
+  ],
+  "desktopRegression": {
+    "origin": "https://huykieu-design.vercel.app",
+    "total": 1,
+    "passed": 1,
+    "failures": []
+  },
+  "functionalJourneys": {
+    "origin": "https://huykieu-design.vercel.app",
+    "results": [
+      {
+        "id": "home-notifications",
+        "pass": true,
+        "ms": 2664
+      },
+      {
+        "id": "home-membership",
+        "pass": true,
+        "ms": 1100
+      },
+      {
+        "id": "deposit-from-home",
+        "pass": true,
+        "ms": 13311
+      },
+      {
+        "id": "withdraw-from-home",
+        "pass": true,
+        "ms": 8421
+      },
+      {
+        "id": "transfer-wallet-from-home",
+        "pass": true,
+        "ms": 10202
+      },
+      {
+        "id": "qr-from-home",
+        "pass": true,
+        "ms": 6484
+      },
+      {
+        "id": "history-from-home",
+        "pass": true,
+        "ms": 9899
+      },
+      {
+        "id": "insurance-entry-from-home",
+        "pass": true,
+        "ms": 1989
+      },
+      {
+        "id": "loan-entry-from-home",
+        "pass": true,
+        "ms": 3254
+      },
+      {
+        "id": "vpoint-from-home",
+        "pass": true,
+        "ms": 2138
+      },
+      {
+        "id": "earn-from-home",
+        "pass": true,
+        "ms": 3041
+      },
+      {
+        "id": "shopping-from-home",
+        "pass": true,
+        "ms": 3975
+      }
+    ],
+    "deployment": "dpl_2ii2WuxvuvQGWrLUYxCPU2UyUBzF",
+    "note": "12 journeys passed before final QR breakpoint adjustment; final build separately verifies QR upload on every device profile."
+  },
+  "artifacts": [
+    "output/mobile-verified",
+    "output/mobile-verified-webkit",
+    "output/mobile-production-journeys"
+  ],
+  "earlierAttemptsRetained": [
+    "output/mobile-audit",
+    "output/mobile-final",
+    "output/mobile-production",
+    "output/mobile-production-webkit"
+  ],
+  "limitations": [
+    "Browser device emulation in portrait; no physical phone/notch verification",
+    "22 pre-existing TypeScript diagnostics remain; no new mobile viewport diagnostics",
+    "One chunk load error occurred during an earlier production run; the final 42-case WebKit run has zero JavaScript errors"
+  ]
+}

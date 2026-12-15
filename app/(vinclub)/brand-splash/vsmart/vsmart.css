@@ -1,0 +1,19 @@
+/* Same optical scene and stage geometry as the VinClub splash, isolated for VinPay. */
+.vsmart-preview{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-stack-lg);padding:var(--vp-space-section-gap);background:var(--vp-color-component-vsmart-preview-canvas)}
+.vsmart-preview-phone{position:relative;width:393px;height:852px;max-width:100%;overflow:hidden;background:var(--vp-color-background-absolute-black);isolation:isolate}
+.vsmart-preview-phone>.vsmart-launch{position:absolute;inset:0;width:100%;height:100%;min-height:0;border-radius:inherit;background:var(--vp-color-background-absolute-black)}
+.vsmart-launch{--glass-prism-black:var(--vp-palette-overlay-black);--glass-ink:var(--vp-palette-overlay-black);--glass-white:var(--vp-palette-grey-0)}
+.vsmart-film{position:absolute;inset:12% 0 20%;overflow:visible}
+.vsmart-render-poster,.vsmart-render-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:rotate(-7deg);transform-origin:50% 50%}
+.vsmart-render-video{opacity:0}.vsmart-render-poster{opacity:0}
+.vsmart-launch[data-video-ready=true] .vsmart-render-video{opacity:1}
+.vsmart-launch[data-reduced=true] .vsmart-render-poster{opacity:1}
+.vsmart-launch[data-reduced=true] .vsmart-render-video{opacity:0}
+.vsmart-wordmark{font-family:var(--font-geist-sans),system-ui,sans-serif;font-size:38px;line-height:1.1;font-weight:500;letter-spacing:-1.8px;color:var(--glass-gold)}
+.vsmart-home-indicator{position:absolute;left:50%;bottom:var(--vp-space-item-gap-compact);transform:translateX(-50%);width:139px;height:5px;border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-contextual-white)}
+.vsmart-preview-controls{display:flex;align-items:center;gap:var(--vp-space-item-gap);font-size:13px}.vsmart-preview-controls>a{color:var(--vp-color-component-vsmart-preview-navigation-ink);text-decoration:underline}
+@media(max-width:500px){.vsmart-preview{padding:0;background:var(--vp-color-background-absolute-black);display:block}.vsmart-preview-phone{width:100%;height:100dvh;max-width:none;border-radius:0}.vsmart-preview-controls{padding:var(--vp-space-card-padding);background:var(--vp-color-background-absolute-black);justify-content:center;color:var(--vp-color-foreground-white)}.vsmart-preview-controls>a{color:var(--vp-color-component-vsmart-preview-navigation-edge)}}
+@media(prefers-reduced-motion:reduce){.vsmart-render-video{display:none}.vsmart-render-poster{opacity:1}}
+
+/* VinPay wordmark; retain the splash's champagne-gold typography. */
+.vsmart-launch .vsmart-wordmark{display:block;width:auto;height:auto}

@@ -1,0 +1,58 @@
+/* AmountOption slots and states; contract: ./spec.json (ARCHITECTURE §4). Decisions DS-20261201-01, DS-20261201-02. */
+@layer utilities {
+.vp-amount-option {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; min-width: 0; min-height: var(--vp-size-touch-target);
+  padding-inline: var(--vp-space-stack-xs); padding-block: var(--vp-space-stack-lg);
+  border-radius: var(--vp-radius-field);
+  background: var(--vp-color-background-surface-primary-muted); color: var(--vp-color-foreground-primary);
+  overflow: hidden; font-family: inherit; text-align: center; cursor: pointer;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--vp-motion-control-duration);
+  transition-timing-function: var(--vp-motion-control-easing);
+}
+/* Stroke drawn inside the box so the selected state never changes the cell size. */
+.vp-amount-option::before {
+  content: ''; pointer-events: none; position: absolute; inset: 0; border-radius: inherit;
+  border: var(--vp-size-selection-stroke) solid var(--vp-color-border-primary);
+}
+.vp-amount-option-label {
+  white-space: nowrap;
+  font-family: var(--vp-type-title-m-family); font-size: var(--vp-type-title-m-size);
+  line-height: var(--vp-type-title-m-line-height); font-weight: var(--vp-type-title-m-weight);
+  letter-spacing: var(--vp-type-title-m-letter-spacing);
+}
+.vp-amount-option-caption {
+  white-space: nowrap; color: var(--vp-color-foreground-secondary);
+  font-family: var(--vp-type-body-xs-family); font-size: var(--vp-type-body-xs-size);
+  line-height: var(--vp-type-body-xs-line-height); font-weight: var(--vp-type-body-xs-weight);
+  letter-spacing: var(--vp-type-body-xs-letter-spacing);
+}
+/* Selected = SelectBox compact look (white fill, normal text) with the outline and corner check in strong blue,
+   so it differs from the black-outlined source card (user 2026-12-01 "chỉ đổi màu cái border và check thôi"; DS-20261201-02).
+   Subtle shadow kept from the earlier request "có shadow để primary hơn": Elevation/Subtle only lifts the cell, it adds no colour. */
+.vp-amount-option[data-selected] {
+  background: var(--vp-color-background-surface-primary);
+  box-shadow: var(--vp-elevation-subtle);
+}
+.vp-amount-option[data-selected]::before {
+  border-width: calc(var(--vp-size-selection-stroke) * 1.5); border-color: var(--vp-color-border-selection-strong);
+}
+.vp-amount-option-indicator {
+  position: absolute; right: 0; top: 0; height: var(--vp-size-icon-sm); width: var(--vp-size-icon-md);
+  border-bottom-left-radius: var(--vp-radius-input-key); display: flex; align-items: center; justify-content: center;
+  background: var(--vp-color-border-selection-strong);
+}
+.vp-amount-option-check-glyph { max-width: none; }
+.vp-amount-option:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-border-focus-ring);
+}
+.vp-amount-option:disabled {
+  cursor: not-allowed; box-shadow: none;
+  background: var(--vp-color-disabled-background); color: var(--vp-color-disabled-foreground);
+}
+.vp-amount-option:disabled::before { border-color: var(--vp-color-disabled-border); }
+.vp-amount-option:disabled .vp-amount-option-caption { color: var(--vp-color-disabled-foreground); }
+/* A disabled cell cannot be the current choice: no corner check. */
+.vp-amount-option:disabled .vp-amount-option-indicator { display: none; }
+}

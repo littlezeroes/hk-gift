@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "sonner",
+  "name": "Toaster",
+  "tier": "composite",
+  "purpose": "Configure the existing Sonner toast host and status artwork.",
+  "anatomy": [
+    {
+      "slot": "success-glyph",
+      "required": false
+    },
+    {
+      "slot": "svg-2",
+      "required": false
+    },
+    {
+      "slot": "svg-3",
+      "required": false
+    },
+    {
+      "slot": "svg-4",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "span-6",
+      "required": false
+    },
+    {
+      "slot": "success-icon-7",
+      "required": false
+    },
+    {
+      "slot": "span-8",
+      "required": false
+    },
+    {
+      "slot": "info-solid-icon-9",
+      "required": false
+    },
+    {
+      "slot": "span-10",
+      "required": false
+    },
+    {
+      "slot": "warning-icon-11",
+      "required": false
+    },
+    {
+      "slot": "span-12",
+      "required": false
+    },
+    {
+      "slot": "error-icon-13",
+      "required": false
+    },
+    {
+      "slot": "loader2-icon-14",
+      "required": false
+    }
+  ],
+  "props": {
+    "profile": {
+      "type": "enum",
+      "enum": ["default", "vinclub"],
+      "description": "VinClub preserves its shipped Sonner status colors and explicit next-themes selection."
+    },
+    "loadingIcon": {
+      "type": "object",
+      "description": "Optional loading artwork for an existing product host."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "theme": {
+      "type": "string",
+      "description": "Existing Sonner theme override; defaults to next-themes system value."
+    },
+    "icons": {
+      "type": "object",
+      "description": "Existing Sonner icons override."
+    },
+    "toastOptions": {
+      "type": "object",
+      "description": "Existing Sonner toast options forwarded unchanged."
+    }
+  },
+  "states": [
+    "system",
+    "light",
+    "dark",
+    "success",
+    "info",
+    "warning",
+    "error",
+    "loading"
+  ],
+  "tokens": {
+    "color-component-sonner-success-surface": "color-component-sonner-success-surface",
+    "color-component-sonner-success-surface-dark": "color-component-sonner-success-surface-dark",
+    "color-component-sonner-success-border": "color-component-sonner-success-border",
+    "color-component-sonner-error-surface": "color-component-sonner-error-surface",
+    "color-component-sonner-error-surface-dark": "color-component-sonner-error-surface-dark",
+    "color-component-sonner-error-border": "color-component-sonner-error-border",
+    "color-component-sonner-warning-surface": "color-component-sonner-warning-surface",
+    "color-component-sonner-warning-surface-dark": "color-component-sonner-warning-surface-dark",
+    "color-component-sonner-warning-border": "color-component-sonner-warning-border",
+    "color-component-sonner-info-surface": "color-component-sonner-info-surface",
+    "color-component-sonner-info-surface-dark": "color-component-sonner-info-surface-dark",
+    "color-component-sonner-info-border": "color-component-sonner-info-border",
+    "color-decor-foreground-blue": "color-decor-foreground-blue",
+    "color-decor-foreground-orange": "color-decor-foreground-orange",
+    "color-background-contextual-danger-subtle": "color-background-contextual-danger-subtle",
+    "color-background-contextual-info-subtle": "color-background-contextual-info-subtle",
+    "color-background-contextual-success-subtle": "color-background-contextual-success-subtle",
+    "color-background-contextual-warning-subtle": "color-background-contextual-warning-subtle",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-danger": "color-border-danger",
+    "color-border-info": "color-border-info",
+    "color-border-primary": "color-border-primary",
+    "color-border-success": "color-border-success",
+    "color-border-warning": "color-border-warning",
+    "color-component-surface-danger": "color-component-surface-danger",
+    "color-foreground-info": "color-foreground-info",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-success": "color-foreground-success",
+    "color-foreground-warning": "color-foreground-warning",
+    "color-foreground-white": "color-foreground-white",
+    "motion-button-spin-duration": "motion-button-spin-duration",
+    "motion-button-spin-easing": "motion-button-spin-easing",
+    "radius-input": "radius-input",
+    "size-icon-sm": "size-icon-sm",
+    "size-surface-icon": "size-surface-icon"
+  },
+  "spacing": [],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Sonner continues to own its generated toast DOM, ARIA and layout defaults. This wrapper owns its supplied icons, theme and color/radius custom properties.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "sheet",
+  "name": "Sheet",
+  "tier": "composite",
+  "purpose": "Compose the existing Radix edge sheet primitives.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "close",
+      "required": false
+    },
+    {
+      "slot": "portal",
+      "required": false
+    },
+    {
+      "slot": "overlay",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "close-button",
+      "required": false
+    },
+    {
+      "slot": "close-icon",
+      "required": false
+    },
+    {
+      "slot": "close-label",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Controls whether the modal is open."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Sets its initial uncontrolled visibility."
+    },
+    "onOpenChange": {
+      "type": "object",
+      "description": "Receives modal visibility changes."
+    },
+    "modal": {
+      "type": "boolean",
+      "description": "Enables modal focus and interaction behavior."
+    },
+    "className": {
+      "type": "string",
+      "description": "Preserves inherited primitive class hooks."
+    },
+    "style": {
+      "type": "object",
+      "description": "Passes through existing primitive compatibility styles."
+    },
+    "children": {
+      "type": "object",
+      "description": "Supplies composed sheet content."
+    },
+    "side": {
+      "type": "enum",
+      "description": "Chooses the edge from which the content enters.",
+      "enum": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "right"
+    },
+    "showCloseButton": {
+      "type": "boolean",
+      "description": "Shows the built-in dismiss control.",
+      "default": true
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "top",
+    "right",
+    "bottom",
+    "left",
+    "close-hidden",
+    "focus",
+    "hover",
+    "disabled",
+    "transition",
+    "fade",
+    "animation"
+  ],
+  "tokens": {
+    "root.fill": "color-background-contextual-overlay",
+    "overlay.fill": "color-background-contextual-overlay",
+    "overlay.motion@fade": "x-sheet-fade-duration",
+    "overlay.motion@animation": "x-sheet-animation-easing",
+    "content.fill": "color-background-surface-primary",
+    "content.gap": "space-stack-lg",
+    "content.shadow": "elevation-dialog",
+    "content.shadow@top": "elevation-edge-sheet",
+    "content.shadow@right": "elevation-edge-sheet",
+    "content.shadow@bottom": "elevation-edge-sheet",
+    "content.shadow@left": "elevation-edge-sheet",
+    "content.width": "x-sheet-maximum-width",
+    "content.stroke": "color-border-primary",
+    "content.stroke-width": "x-sheet-stroke",
+    "content.motion@open": "x-sheet-enter-duration",
+    "content.motion@closed": "x-sheet-exit-duration",
+    "content.motion@transition": "motion-control-easing",
+    "content.motion@animation": "x-sheet-animation-easing",
+    "close-button.radius": "radius-input-corner-small",
+    "close-button.padding-inline": "space-stack-lg",
+    "close-button.opacity": "x-sheet-close-opacity",
+    "close-button.opacity@hover": "x-sheet-close-hover-opacity",
+    "close-button.motion": "motion-control-duration",
+    "close-button.motion@transition": "motion-control-easing",
+    "close-button.fill@open": "color-background-surface-secondary",
+    "close-button.stroke@focus": "color-component-surface-ring",
+    "close-button.stroke-width@focus": "size-focus-ring",
+    "close-icon.size": "x-sheet-close-icon",
+    "close-label.size": "x-sheet-hidden-label",
+    "footer.gap": "space-stack-sm",
+    "footer.padding-inline": "space-stack-lg",
+    "footer.padding-block": "space-stack-lg",
+    "title.text": "type-sheet-title",
+    "title.text-color": "color-foreground-primary",
+    "description.text": "type-input-text",
+    "description.text-color": "color-component-surface-muted",
+    "content.width@left": "x-sheet-edge-width",
+    "content.width@right": "x-sheet-edge-width",
+    "overlay.opacity@closed": "x-sheet-hidden-opacity"
+  },
+  "spacing": [
+    {
+      "relation": "content child \u2194 child",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "footer action \u2194 action",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "footer edges \u2194 actions",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "close button \u2194 top and trailing edges",
+      "level": 3,
+      "token": "space-stack-lg"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06",
+    "DS-20261124-sheet-standard"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep the existing side and showCloseButton API. Use the current heading/description primitives for accessible names.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement.",
+    "focus": "Preserve modal/trigger focus and close callbacks, including existing read-only preview exceptions."
+  }
+}

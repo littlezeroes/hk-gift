@@ -1,0 +1,15 @@
+@reference "../../../globals.css";
+.screen { width: 390px; max-width: 100%; height: 100dvh; margin: auto; background: var(--sub-primary); color: var(--foreground); }
+.header { position: relative; }
+.body { overflow-y: auto; display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); height: calc(100dvh - 207px); padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4); }
+.card { padding: calc(var(--spacing) * 3); background: var(--background); flex: none; border-radius: var(--radius-28); }
+.sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 3); height: auto; min-height: 24px; }
+.sectionHeading h1, .sectionHeading h2 {
+ @apply typo-title-s; }
+.rows { margin-top: calc(var(--spacing) * 3); }
+.row { align-items: flex-start; padding-block: calc(var(--spacing) * 3); min-height: 48px; }
+.row > div:first-child > p { color: var(--foreground-secondary); }
+.row > div:last-child { max-width: 173px; flex-shrink: 1; }
+.row > div:last-child > span { white-space: pre-line; }
+.issuer > div:last-child { width: 167px; max-width: 167px; }
+.footer { width: 390px; max-width: 100%; margin: auto; padding-inline: calc(var(--spacing) * 4); }

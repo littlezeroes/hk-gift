@@ -1,0 +1,70 @@
+/* Chip slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  :where(.vp-chip-root) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vp-space-inline-sm);
+    border-radius: var(--vp-radius-chip);
+    padding-inline: var(--vp-space-chip-inset);
+    font-size: var(--vp-type-control-label-size);
+    line-height: var(--vp-type-control-label-line-height);
+    font-weight: var(--vp-type-control-label-weight);
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--vp-motion-control-duration);
+    transition-timing-function: var(--vp-motion-control-easing);
+  }
+  :where(.vp-chip-leading), :where(.vp-chip-close) {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--vp-size-icon-sm);
+    height: var(--vp-size-icon-sm);
+  }
+  :where(.vp-chip-close) { cursor: pointer; }
+  [data-slot="chip-close-glyph"] {
+    width: var(--vp-size-chip-close);
+    height: var(--vp-size-chip-close);
+  }
+  .vp-chip-h-7 { height: var(--vp-size-chip-sm); }
+  .vp-chip-h-9 { height: var(--vp-size-chip-md); }
+  .vp-chip-bg-secondary { background-color: var(--vp-color-background-surface-secondary); }
+  .vp-chip-text-foreground { color: var(--vp-color-component-control-foreground); }
+  .vp-chip-bg-foreground { background-color: var(--vp-color-component-control-foreground); }
+  .vp-chip-text-background { color: var(--vp-color-component-control-background); }
+  .vp-chip-border { border-width: var(--vp-size-selection-stroke); }
+  .vp-chip-border-border { border-color: var(--vp-color-border-primary); }
+  .vp-chip-transparent { background-color: transparent; }
+  .vp-chip-border-foreground { border-color: var(--vp-color-component-control-foreground); }
+  .vp-chip-root:focus-visible {
+    outline-style: none;
+    box-shadow: 0 0 0 var(--vp-size-selection-stroke) var(--vp-color-background-contextual-white),
+      0 0 0 calc(var(--vp-size-focus-ring) + var(--vp-size-selection-stroke)) var(--vp-color-component-control-ring);
+  }
+}
+
+@layer utilities {
+  :where([data-chip-surface]).vp-chip-text-foreground { color: var(--vp-color-foreground-primary); }
+  :where([data-chip-surface]).vp-chip-bg-foreground { background-color: var(--vp-color-foreground-primary); }
+  :where([data-chip-surface]).vp-chip-text-background { color: var(--vp-color-background-surface-primary); }
+  :where([data-chip-surface]).vp-chip-border-foreground { border-color: var(--vp-color-foreground-primary); }
+  [data-chip-surface] [data-slot="chip-close"] > svg { width: var(--vp-size-chip-close); height: var(--vp-size-chip-close); }
+}
+
+/* Membership feed uses the host theme for its two selection states. */
+[data-slot="chip"][data-appearance="membership-filter"] {
+  flex: none;
+  padding: var(--vp-space-stack-sm) var(--vp-space-surface-inline-inset);
+  border-radius: var(--vp-radius-action-tile);
+  background: var(--vp-color-background-surface-secondary);
+  font-size: var(--vp-type-home-inline-action-size);
+  font-weight: var(--vp-type-control-label-weight);
+}
+[data-slot="chip"][data-appearance="membership-filter"][aria-pressed="true"] {
+  background: var(--vp-color-foreground-primary);
+  color: var(--vp-color-background-surface-primary);
+}

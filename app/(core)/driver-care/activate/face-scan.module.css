@@ -1,0 +1,29 @@
+/* FaceScan — màn Đang xác thực (Huy 10/12, ref Pinterest 7cd53d36 FACE RECOGNITION): "ở trên cao quá", "không giống" → bỏ khung Dynamic Island,
+   đặt giữa màn cỡ 280 trên quầng xanh đậm như ref: mặt chấm xanh (canvas), khung 4 góc trắng + vạch quét trắng (CSS, cùng chu kỳ --cycle với canvas).
+   --dot-rgb = blue-500, --dot2-rgb = cyan-300 (đọc trong shader). */
+.island{
+ --x-face-scan-size:280px;
+ --dot-rgb:70 140 255; --dot2-rgb:120 235 255;
+ --laser:var(--vp-palette-cyan-400); /* Huy 10/12 "trắng trắng chuyển qua laser xanh": khung 4 góc + vạch quét xanh phát sáng */
+ position:relative;width:var(--x-face-scan-size);height:var(--x-face-scan-size);margin-inline:auto;display:grid;place-items:center;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--vp-palette-blue-900) 55%,transparent),transparent)}
+.gl{grid-area:1/1;width:92%;height:92%;display:block;animation:show .5s .35s ease both}
+.frame{grid-area:1/1;position:relative;width:60%;height:62%;animation:frame var(--cycle) ease-in-out infinite both}
+.frame i{position:absolute;width:26%;height:24%;border:0 solid var(--laser);border-width:3px 0 0 3px;border-radius:12px 0 0 0;
+ filter:drop-shadow(0 0 3px var(--laser)) drop-shadow(0 0 8px color-mix(in srgb,var(--laser) 60%,transparent))}
+.frame i:nth-child(1){left:0;top:0}
+.frame i:nth-child(2){right:0;top:0;rotate:90deg}
+.frame i:nth-child(3){right:0;bottom:0;rotate:180deg}
+.frame i:nth-child(4){left:0;bottom:0;rotate:270deg}
+.scan{position:absolute;left:-4%;right:-4%;top:0;height:2px;border-radius:2px;background:var(--vp-palette-cyan-200);
+ box-shadow:0 0 4px 1px var(--laser),0 0 14px 3px color-mix(in srgb,var(--laser) 70%,transparent);animation:scan var(--cycle) ease-in-out infinite both}
+/* khung: hiện (0–8%), giữ trong lúc quét, nở to + mờ (58–68%) đúng lúc mặt tan; vạch quét: xuống rồi lên trong 10–56% */
+@keyframes frame{0%{opacity:0;scale:1.25}8%{opacity:1;scale:1}58%{opacity:1;scale:1}68%{opacity:0;scale:1.45}100%{opacity:0;scale:1.25}}
+@keyframes scan{0%,10%{top:0;opacity:0}14%{opacity:1}33%{top:100%}52%{top:0;opacity:1}56%,100%{top:0;opacity:0}}
+@keyframes show{from{opacity:0;scale:.85}}
+@media(prefers-reduced-motion:reduce){.gl,.frame,.scan{animation:none}.scan{display:none}}
+:global(.flow-body) .gl{animation:none!important}
+/* Huy 15/12 "cái face scan animation phải màu teal" (GSM): chấm mặt, khung 4 góc, vạch quét và quầng nền theo teal. */
+:global(html[data-brand="gsm"]) .island{--dot-rgb:20 184 166 /* dls-allow: hex-color — shader đọc bộ số RGB, ≈ teal-500 */; --dot2-rgb:153 246 228 /* ≈ teal-200 */; --laser:var(--vp-palette-teal-300);
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--vp-palette-teal-900) 60%,transparent),transparent)}
+:global(html[data-brand="gsm"]) .scan{background:var(--vp-palette-teal-100)}

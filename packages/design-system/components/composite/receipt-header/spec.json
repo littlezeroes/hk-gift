@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "receipt-header",
+  "name": "ReceiptHeader",
+  "tier": "composite",
+  "purpose": "Render the cached receipt texture, foil, Header and existing VinPay marks.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "receipt-texture",
+      "required": false
+    },
+    {
+      "slot": "receipt-foil",
+      "required": false
+    },
+    {
+      "slot": "receipt-logo",
+      "required": false
+    },
+    {
+      "slot": "receipt-glass-mark",
+      "required": false
+    },
+    {
+      "slot": "receipt-mono-mark",
+      "required": false
+    },
+    {
+      "slot": "receipt-wordmark",
+      "required": false
+    }
+  ],
+  "props": {},
+  "states": [
+    "default"
+  ],
+  "tokens": {
+    "color-component-header-payment-background": "color-component-header-payment-background",
+    "color-component-header-payment-foil": "color-component-header-payment-foil",
+    "color-component-header-payment-foreground": "color-component-header-payment-foreground",
+    "size-product-amount-size": "size-product-amount-size",
+    "size-product-bank-logo": "size-product-bank-logo",
+    "size-product-bank-mark": "size-product-bank-mark",
+    "size-product-compact-caret": "size-product-compact-caret",
+    "size-product-mismatch-art-width": "size-product-mismatch-art-width",
+    "size-product-receipt-header": "size-product-receipt-header",
+    "size-product-wordmark-width": "size-product-wordmark-width",
+    "space-product-account-identity-offset": "space-product-account-identity-offset",
+    "space-surface-block-inset": "space-surface-block-inset"
+  },
+  "spacing": [
+    {
+      "relation": ".vsp-receipt-logo: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-surface-block-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

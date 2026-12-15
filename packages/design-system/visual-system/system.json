@@ -1,0 +1,379 @@
+{
+  "id": "vsp-visual-system",
+  "title": "VSP · Opal glass",
+  "revision": "opal-glass-v11-semantic-v12",
+  "status": "Service final · chốt ngày 20.11.2026",
+  "scope": "31 service icon; 22 illustration và 14 empty state đang dùng được đưa vào cùng thư viện theo đúng vai trò. GSM giữ hệ riêng.",
+  "intro": "Kính trắng mờ tạo chiều sâu, bạc satin tạo cấu trúc, gold tạo điểm nhấn; các chi tiết đậm giúp nhận diện từ xa. Premium đến từ hình khối rõ và phối vật liệu có chủ đích.",
+  "referenceNote": "Áo và máy bay là hai ảnh chuẩn được người dùng chọn. Chuông thông báo là chuẩn vật liệu riêng cho empty state. Giữ các khác biệt có ý nghĩa giữa từng vật thể.",
+  "references": [
+    "service--fashion",
+    "service--flight",
+    "service--bank",
+    "empty--contacts-empty"
+  ],
+  "parameterNote": "Các ảnh hiện tại là raster sinh bằng imagegen, không có scene 3D hoặc camera/PBR gốc. Các khoảng số bên dưới là điểm khởi tạo cho lần dựng tiếp theo, không phải thông số đã đo từ ảnh. Khi khác nhau, ảnh chuẩn và độ rõ ở kích thước thật quyết định kết quả.",
+  "sections": [
+    {
+      "id": "roles",
+      "title": "Vai trò & hierarchy",
+      "lead": "Chọn đúng loại asset trước khi chọn vật liệu.",
+      "rows": [
+        {
+          "label": "Service icon",
+          "value": "Một vật thể chính, tối đa một ký hiệu bổ trợ trực tiếp. Dùng trong lưới dịch vụ ở 44–48px; phải nhận ra chủ thể trước khi đọc nhãn. Không dùng cảnh minh họa nhiều đồ vật ở vị trí này."
+        },
+        {
+          "label": "Benefit / illustration",
+          "value": "Một thông điệp chính, có thể ghép 2–3 vật thể theo quan hệ rõ. Dùng 128–200px tùy màn/card hiện có. Illustration sinh lời là lọ tiền + mũi tên xanh; icon service sinh lời là đồng xu + mũi tên đậm. Hai asset có vai trò khác nhau."
+        },
+        {
+          "label": "Empty / error",
+          "value": "Vật thể theo đúng ngữ cảnh: ngân hàng, danh bạ, tìm kiếm, hóa đơn hoặc lỗi tải. Mặc định 112px; 128px chỉ khi layout màn hiện có yêu cầu. Dùng EmptyState / EmptyVisual dùng chung, giữ nguyên title, mô tả và CTA từ Figma."
+        },
+        {
+          "label": "Status illustration",
+          "value": "Thành công, thất bại, đang xử lý phải diễn đạt đúng trạng thái bằng biểu tượng. Không dùng hình xác nhận thành công cho yêu cầu còn đang xử lý."
+        },
+        {
+          "label": "Logo / nền / GSM",
+          "value": "Logo dùng nguyên file gốc, không gen lại. Nền có bố cục riêng cho UI. Không phủ material của service lên tất cả nền, logo, transaction icon hay bộ GSM."
+        }
+      ],
+      "examples": [
+        "service--saving-service",
+        "illustration--saving",
+        "illustration--earn-activation-success",
+        "empty--search"
+      ]
+    },
+    {
+      "id": "object",
+      "title": "Object · hình khối & chi tiết",
+      "lead": "Silhouette rõ trước, chất liệu sau.",
+      "rows": [
+        {
+          "label": "Silhouette",
+          "value": "Giữ đặc trưng lớn của vật thể: ba cột + mái cho ngân hàng, răng SIM cho mã thẻ, miệng túi + quai cho mua sắm. Không thay thành tấm kính có glyph dán lên nếu vật thể có thể dựng thành khối."
+        },
+        {
+          "label": "Geometry",
+          "value": "Khối bo mềm, độ dày thật, cạnh có bevel đọc được. Cạnh kính mỏng hơn thân; bạc/gold là bộ phận có chức năng như nẹp, khóa, quai, chip hoặc viền cổ."
+        },
+        {
+          "label": "Detail budget",
+          "value": "Service chỉ giữ 2–4 nhóm hình lớn. Bỏ chữ li ti, dãy số, đường chia vụn và đồ trang trí không giúp gọi tên vật thể. Chi tiết quan trọng vẫn đọc được khi thu về 44px."
+        },
+        {
+          "label": "Độ đậm",
+          "value": "Mảng graphite/navy là phần vật thể có chiều sâu: cửa kính, lốp, mặt chip, ký hiệu hoặc khoảng lõm. Không biến tất cả thành kính trắng hoặc viền chrome sáng giống nhau."
+        }
+      ],
+      "examples": [
+        "service--bank",
+        "service--card",
+        "service--car",
+        "service--electronics"
+      ]
+    },
+    {
+      "id": "camera",
+      "title": "Camera · góc quay & perspective",
+      "lead": "Gần chính diện, nhìn hơi từ trên; thay đổi vừa đủ để vật thể dễ nhận diện.",
+      "rows": [
+        {
+          "label": "Preset khởi tạo",
+          "value": "Yaw khoảng 10–25°, elevation khoảng 8–15°. Ưu tiên gần chính diện với cạnh phải nhìn thấy. Dùng phối cảnh nhẹ hoặc orthographic tương đương lens dài khoảng 70–100mm; không wide-angle phóng đại."
+        },
+        {
+          "label": "Hướng trong family",
+          "value": "Empty state dùng cùng hướng gần chính diện và cạnh phải, elevation khởi tạo khoảng 12°. Service được thay đổi góc nhỏ theo vật thể; giữ cùng cảm giác độ sâu, không máy móc xoay mọi hình bằng một góc."
+        },
+        {
+          "label": "Ngoại lệ có chủ đích",
+          "value": "Máy bay và xe cần góc 3/4 để nhận ra đầu, cánh hoặc bánh. Ngân hàng, receipt, SIM có thể gần chính diện hơn. Bám ảnh đã chốt; không lật ngang tự động để ép cùng hướng."
+        },
+        {
+          "label": "Roll & focus",
+          "value": "Roll chủ yếu 0°, chỉ nghiêng nhẹ khi bố cục gốc cần. Toàn bộ vật thể sắc nét; không dùng DOF làm mờ ký hiệu hoặc phần rìa. Không crop cánh, quai, bánh hay mái."
+        }
+      ],
+      "examples": [
+        "service--flight",
+        "service--car",
+        "service--bill"
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "Material · bộ vật liệu",
+      "lead": "Phối 3–4 vật liệu theo chức năng; không phủ một chất liệu lên toàn bộ vật thể.",
+      "rows": [
+        {
+          "label": "Opal glass · thân trắng",
+          "value": "Kính trắng sữa bán trong, tán xạ mềm bên trong; bề mặt mịn, có viền trong thấy được độ dày. Đây là chất thân áo và máy bay đã chọn. Tránh nhựa đục, sứ phấn hoặc pha lê hoàn toàn trong khiến mất khối."
+        },
+        {
+          "label": "Clear glass · viền / lớp ngoài",
+          "value": "Kính quang học trung tính ở mép, cạnh bo và lớp lồng mỏng. Refraction nhẹ, không nhiều lớp viền kép, cầu vồng hoặc glint vụn. Không thêm opacity CSS lên cả ảnh để giả kính."
+        },
+        {
+          "label": "Satin silver · cấu trúc",
+          "value": "Bạc satin hoặc titanium trung tính cho bản lề, viền, khóa, đế và nẹp. Highlight rộng và mềm; vân xước rất nhỏ, cùng chiều bề mặt. Tránh chrome gương chói và bạc xỉn cũ."
+        },
+        {
+          "label": "Brushed gold · điểm nhấn",
+          "value": "Gold ấm vừa, bề mặt xước mịn, dành cho vài bộ phận: đồng xu, tag, chip, cổ áo, khóa hoặc dải cánh. Gold không phủ nền hoặc toàn thân; đồng xu có thể có diện tích gold lớn vì đúng bản chất vật thể; icon Điện là bóng đèn kính mờ, gold chỉ ở dây tóc/chi tiết nhỏ."
+        },
+        {
+          "label": "Graphite / enamel · nhận diện",
+          "value": "Graphite hoặc navy sâu, dạng khối đặc/sơn men mịn. Dùng ở ký hiệu, cửa, mặt chip, lốp; giữ độ đậm sau khi thêm kính. Màu semantic có thể là kính màu, men hoặc vải tùy phần vật thể."
+        },
+        {
+          "label": "PBR khởi tạo · chưa đo",
+          "value": "Glass: metallic 0, roughness 0.12–0.25, IOR khoảng 1.45–1.5; điều chỉnh transmission + volume theo độ dày. Silver/gold: metallic 1, roughness 0.25–0.4. Graphite/enamel: metallic 0, roughness 0.3–0.5. Đây là preset tham khảo cho dựng 3D, không phải token UI hay vật liệu nguồn đã xác minh."
+        }
+      ],
+      "examples": [
+        "service--fashion",
+        "service--flight",
+        "service--consumer",
+        "service--fund"
+      ]
+    },
+    {
+      "id": "palette",
+      "title": "Color · phân bổ & tương phản",
+      "lead": "Nền vật liệu sáng; gold là điểm nhấn, màu đậm giúp scan.",
+      "rows": [
+        {
+          "label": "Diện tích tham khảo",
+          "value": "Với service thông thường: khoảng 60–75% trắng/kính, 15–25% bạc và phần còn lại là dark/gold/màu semantic. Các khoảng chỉ hướng dẫn thị giác, không phải tỷ lệ cố định cộng dồn cho mọi icon."
+        },
+        {
+          "label": "Gold",
+          "value": "Gold xuất hiện ở nhiều icon trong cả bộ, nhưng chiếm ít diện tích trên từng icon. Không hiểu ‘gold là accent chính’ thành mọi vật thể đều vàng. Giữ vài icon có accent đỏ, xanh hoặc xanh lá theo ngữ nghĩa."
+        },
+        {
+          "label": "Red / blue",
+          "value": "Dùng đỏ rượu và xanh navy/cobalt sâu ở phần nhỏ: tay áo, đuôi máy bay, nốt nhạc, chip hoặc ký hiệu. Không dùng các mảng pastel loãng khó nhìn, cũng không mở rộng màu ra toàn thân."
+        },
+        {
+          "label": "Semantic",
+          "value": "Xanh lá cho tăng trưởng/thành công; đỏ cho thất bại khi đúng trạng thái; đang xử lý dùng gold + graphite. Màu luôn đi kèm hình dạng dễ hiểu: check, cross, clock hoặc mũi tên."
+        },
+        {
+          "label": "Empty palette",
+          "value": "Empty state theo chuông gốc: kính không màu/trắng mờ + graphite đen. Không thêm gold, đỏ, xanh vào bộ empty chỉ để làm đa dạng."
+        },
+        {
+          "label": "Light / dark",
+          "value": "Cùng một asset alpha phải rõ trên nền sáng và tối. Kiểm cả cạnh kính lẫn ký hiệu đậm. Không tint hoặc dùng CSS filter/invert để chuyển theme; màu UI xung quanh tiếp tục lấy semantic token DLS."
+        },
+        {
+          "label": "Service đã chốt · ngữ nghĩa cụ thể",
+          "value": "Nạp tiền: mũi tên xuống xanh lá emerald. Điện: bóng đèn kính trắng mờ + đế bạc + dây tóc gold, không dùng tia sét. Xanh SM: biển nóc và dải bên xe dùng cyan GSM #2DCCD3 theo token thương hiệu; thân xe vẫn kính trắng/bạc của VSP. Xanh lá của mũi tên và cyan thương hiệu GSM là hai vai trò khác nhau."
+        }
+      ],
+      "examples": [
+        "service--deposit",
+        "service--electric",
+        "service--greensm"
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Pattern · cách phối & biến thiên",
+      "lead": "Đa dạng có chủ đích theo vật thể; giữ một ngôn ngữ chung thay vì nhân bản cùng công thức.",
+      "rows": [
+        {
+          "label": "A · Glass body + metal hardware",
+          "value": "Thân kính trắng mờ, nẹp bạc, một chi tiết gold, ký hiệu đậm. Ví dụ túi mua sắm, hóa đơn, vali. Dùng khi vật thể có phần thân lớn và phần cứng nhỏ."
+        },
+        {
+          "label": "B · Opaque structure + glass inset",
+          "value": "Cấu trúc bạc hoặc phần đậm giữ khối; kính ở mặt lõm/lớp bao. Ví dụ ngân hàng, chip và két. Không bắt mọi bộ phận kim loại phải thành kính."
+        },
+        {
+          "label": "C · Glass + semantic accent",
+          "value": "Thân sáng/kính, một mảng màu sâu diễn tả chủ thể. Máy bay có đuôi xanh; áo có dải đỏ; vé có nốt nhạc đỏ. Điểm nhấn khác nhau nhưng độ bóng, ánh sáng và độ dày vẫn cùng hệ."
+        },
+        {
+          "label": "D · Material follows object",
+          "value": "Đồng xu được gold nhiều hơn; lốp graphite; quai bạc; vải ở dải áo. Đây là ngoại lệ theo cấu tạo vật thể, không phải lý do thêm vật liệu ngẫu nhiên."
+        },
+        {
+          "label": "Surface pattern",
+          "value": "Chỉ dùng pattern gắn với cấu tạo thật: vân xước kim loại, dải vải dệt, rãnh SIM, mép đồng xu. Pattern phải mịn và cục bộ; ở 44px biến thành cảm giác vật liệu, không thành nhiễu hoặc họa tiết phủ toàn ảnh."
+        },
+        {
+          "label": "Curated variation",
+          "value": "Chọn và lưu cố định công thức cho từng asset. Không random màu/material lúc render, không thêm confetti/hologram để tạo ‘người hơn’. Nhìn cả lưới phải có nhịp giữa khối sáng, accent nhỏ và khoảng đậm."
+        }
+      ],
+      "examples": [
+        "service--consumer",
+        "service--electronics",
+        "service--fashion",
+        "service--electric"
+      ]
+    },
+    {
+      "id": "light",
+      "title": "Light · ánh sáng & reflection",
+      "lead": "Ánh sáng mềm giúp thấy độ dày và chất liệu, không làm trắng bệt vật thể.",
+      "rows": [
+        {
+          "label": "Key",
+          "value": "Softbox lớn từ trên trái, highlight rộng, chuyển sắc mềm. Giữ cùng hướng sáng trong family. Nhiệt độ studio trung tính khoảng 5000–6000K là điểm khởi tạo, không nhuộm vàng toàn ảnh."
+        },
+        {
+          "label": "Fill / rim",
+          "value": "Fill nhẹ phía trước để mặt vật thể đọc được; rim rất tiết chế ở cạnh kính. Có phản chiếu champagne gần gold, nhưng không có hào quang hoặc viền phát sáng quanh toàn vật thể."
+        },
+        {
+          "label": "Shadow",
+          "value": "AO cục bộ ở khe, chân nẹp, bản lề và phần chồng. Asset alpha hiện tại không có sàn, đế bóng hoặc bóng đổ ngoài. Không dùng bóng đậm để cứu silhouette bị yếu."
+        },
+        {
+          "label": "Exposure",
+          "value": "Giữ vùng trắng có độ chuyển, gold có vân, graphite có thể tích. Không cháy sáng, HDR halo, môi trường phản chiếu phức tạp, sparkles hoặc rainbow caustics."
+        }
+      ],
+      "examples": [
+        "service--flight",
+        "service--fashion"
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "Composition · tỉ lệ & khoảng trống",
+      "lead": "Giữ trọng lượng thị giác tương đương, không chỉ bằng kích thước file.",
+      "rows": [
+        {
+          "label": "Framing",
+          "value": "Một vật thể ở giữa khung vuông, toàn bộ các phần trong safe area. Điểm khởi tạo cho asset mới: khối chính chiếm khoảng 75–82% cạnh dài; đối chiếu và giữ framing của ảnh đã chốt."
+        },
+        {
+          "label": "Optical scale",
+          "value": "Icon thấp/rộng như máy bay được cân theo chiều ngang; vật thể cao như SIM theo chiều dọc. So trong lưới thật trước khi quyết định scale. Không phóng tất cả đến sát mép để bằng nhau về bounding box."
+        },
+        {
+          "label": "Read order",
+          "value": "Silhouette → ký hiệu lớn → vật liệu → texture. Một điểm chú ý chính; chi tiết phụ không cạnh tranh với chủ thể. Không bake title, số, CTA hay badge UI vào ảnh."
+        },
+        {
+          "label": "Placement",
+          "value": "Dùng object-fit contain / resizeMode contain. Không kéo dãn, crop, xoay hoặc lật bằng CSS. Giữ khoảng cách nhãn và layout theo component DLS hiện có."
+        }
+      ],
+      "examples": [
+        "service--flight",
+        "service--card",
+        "service--experience"
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "Empty state · kính + đen",
+      "lead": "Một family riêng, tham chiếu trực tiếp chuông thông báo gốc.",
+      "rows": [
+        {
+          "label": "Material & hướng",
+          "value": "Kính trong dày vừa, mặt trong trắng mờ, ít bộ phận graphite có chiều dày thật. Tỷ lệ nhìn tham khảo 80% kính / 20% đen. Cùng hướng gần chính diện, cạnh phải, sáng trên trái; tránh outline đen phẳng dán lên kính."
+        },
+        {
+          "label": "Coverage",
+          "value": "Bao gồm search-no-result, chưa liên kết, dữ liệu trống và load-error. Lỗi tải có ảnh + nội dung gốc + hành động retry thực; không để state chỉ còn chữ và nút nếu family đang dùng illustration."
+        },
+        {
+          "label": "Shared component",
+          "value": "EmptyState xử lý title/description/action; EmptyVisual nhận semantic kind và default size 112. Không tạo component mới ở mỗi flow hoặc thay nội dung Figma để vừa ảnh."
+        },
+        {
+          "label": "Alias & chuông",
+          "value": "tickets-empty dùng artwork vouchers-empty; notifications-empty dùng chuông gốc. Hai alias nằm trong source helper, không cần gen thêm ảnh trùng ý nghĩa. Bộ 14 ảnh empty trong library không bao gồm file chuông gốc được bảo toàn."
+        }
+      ],
+      "examples": [
+        "empty--contacts-empty",
+        "empty--search",
+        "empty--load-error",
+        "empty--bank-unlinked"
+      ]
+    },
+    {
+      "id": "output",
+      "title": "Output · asset & tích hợp",
+      "lead": "Một asset có ID ổn định, bản raster có alpha và nguồn truy được.",
+      "rows": [
+        {
+          "label": "Master / runtime",
+          "value": "Lưu master PNG có alpha thật ở độ phân giải gốc. Runtime hiện tại WebP 512×512; gallery review WebP 600×600. Không upscale bản 44px thành master; không thêm matte trắng/đen vào cạnh alpha."
+        },
+        {
+          "label": "Naming",
+          "value": "kind/id: service/fashion, illustration/saving, empty/search. Trong DLS snapshot dùng kind--id.webp để không trùng ID giữa các vai trò. Giữ file nguyên gốc cho logo và mascot được bảo toàn."
+        },
+        {
+          "label": "Runtime API",
+          "value": "serviceVisualUrl(name), illustrationVisualUrl(name), emptyVisualUrl(kind) từ packages/design-system/components/ui. Giữ alias cũ tại helper; không hardcode một bộ URL mới ở từng màn."
+        },
+        {
+          "label": "Version & provenance",
+          "value": "Manifest DLS lưu SHA-256 của bytes WebP, revision từng asset, đường dẫn runtime, master và prompt đã dùng. Spec là contract dùng lại; prompt lịch sử được giữ riêng và không bị gọi là thông số 3D chính xác."
+        },
+        {
+          "label": "Theme / content",
+          "value": "Không đổi copy, data, CTA, tỉ lệ card hay logic khi thay artwork. GSM dùng gsmServiceVisualUrl / gsmIllustrationVisualUrl / gsmEmptyVisualUrl và nguồn ảnh GSM riêng."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "qa",
+      "title": "Quality · điều kiện bàn giao",
+      "lead": "Đánh giá ảnh thật ở kích thước dùng thật, rồi mới kiểm chi tiết lớn.",
+      "rows": [
+        {
+          "label": "44px service",
+          "value": "Nhìn không đọc nhãn vẫn gọi được tên chủ thể. Ký hiệu, phần đậm, gold và viền không hòa thành một đốm sáng. So cạnh áo/máy bay và cả lưới, không chỉ nhìn một ảnh phóng to."
+        },
+        {
+          "label": "112px empty",
+          "value": "Hiểu đúng tình huống, cùng hướng và cùng vật liệu với chuông. Hình không quá lớn so với nội dung. Retry thực sự gọi lại hành động gốc; không thay lỗi mạng thành không có kết quả."
+        },
+        {
+          "label": "Alpha & themes",
+          "value": "Kiểm nền sáng/tối, cạnh sạch, không viền trắng/đen, không floor/shadow ngoài; không crop hoặc stretch. File tải được và decode đầy đủ ở source thực tế."
+        },
+        {
+          "label": "Tính toàn vẹn",
+          "value": "Đối chiếu hash DLS với runtime, kiểm alias và cache-version helper. Khi thay file giữ nguyên content và asset được bảo toàn. Chụp lại flow/screen liên quan theo gate của repo khi UI thay đổi."
+        },
+        {
+          "label": "Không đạt",
+          "value": "Sứ/nhựa đục khô; gold phủ toàn thân; kính trong suốt mất khối; mọi icon cùng một màu; phản chiếu quá nhiều; outline dán; góc quay lộn xộn; thêm pattern trang trí không có lý do."
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "prompt": {
+    "system": "Create one VSP service asset using the attached approved fashion/shirt and airplane references. Use soft milky opal-glass main surfaces with smooth pearly internal diffusion and slim clear rounded edges. Combine satin-silver functional hardware, a few brushed-gold details and strong opaque graphite/navy semantic parts. Preserve the subject silhouette and readable large shapes. Use a near-frontal or restrained three-quarter product view, slightly above, adjusted only to reveal the object's identifying features. Soft large key light upper-left, neutral studio fill, restrained reflections, no external shadow or floor. Choose a material-placement pattern by the object's construction, not random decoration. The icon must remain recognizable at 44px. True transparent alpha, square frame, full object with safe margins. No text, watermark, UI label, old chalky ceramic, all-gold body, bloom, rainbow glints or ghost edges. Preserve the requested subject and state.",
+    "user": "Subject: {object and identifying parts}. Role: {service | illustration | empty}. Material pattern: {glass body / structural metal + glass inset / semantic accent / object-specific exception}. Fixed dark parts: {parts}. Gold details: {parts}. Accent: {meaning and limited placement}. Reference camera: {approved asset}. Intended display size: {px}. Keep the approved family silhouette, framing and lighting; do not change interface content. Service-specific constraints: deposit arrow is emerald green; electricity is a light bulb, never a lightning bolt; Xanh SM taxi roof lamp and side stripe use GSM cyan #2DCCD3, never forest green.",
+    "emptyOverride": "For an empty state, use the original notification bell as the material/camera reference instead of the service references. Colourless clear/milky glass plus physical sculptural graphite parts only; no gold or coloured accents. Near-frontal three-quarter view with right side visible, elevation about 12 degrees as a starting point, soft upper-left light. Recognizable at 112px. Use the requested empty/error subject; no flat printed outline sticker. Preserve original title, description and retry action in UI, never bake them into the artwork.",
+    "illustrationOverride": "For a benefit or status illustration, keep the opal-glass, satin-silver and restrained-gold material language but compose 2–3 meaningful objects around one message. Use the approved illustration reference and the actual layout size (typically 128–200px), rather than forcing a 44px single-object service icon. Preserve meaningful semantic colour: green for growth/success, red only for failure, gold + graphite for processing. Actual service activation and pending states must remain distinct. Keep transparent alpha and do not bake UI text into the artwork."
+  },
+  "amendments": [
+    {
+      "revision": "semantic-corrections-v12",
+      "date": "2026-11-20",
+      "requestedChanges": [
+        "Nạp tiền: mũi tên đi xuống xanh lá",
+        "Điện: bóng đèn kính mờ, không dùng tia sét",
+        "Xanh SM: chi tiết cyan GSM #2DCCD3, không dùng xanh rêu"
+      ]
+    }
+  ]
+}

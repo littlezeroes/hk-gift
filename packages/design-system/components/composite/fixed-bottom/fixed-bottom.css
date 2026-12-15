@@ -1,0 +1,61 @@
+/* FixedBottom root; actions retain their own contracts. See ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  :where(.vp-fixed-bottom) {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+}
+.vp-fixed-bottom:not([data-native-surface]) {
+  background: var(--vp-color-background-surface-primary);
+  padding-inline: var(--vp-space-screen-inset);
+  padding-top: var(--vp-space-stack-md);
+  padding-bottom: var(--vp-layout-home-indicator);
+}
+
+.vp-fixed-bottom[data-placement="payment"] {
+  position: static; display: flex; flex-direction: column; width: 100%;
+  gap: var(--vp-space-stack-sm); padding-bottom: var(--vp-space-stack-lg);
+  background: transparent; z-index: auto;
+}
+
+.vp-fixed-bottom:not([data-native-surface])[data-home-indicator] { padding-bottom: 0; }
+[data-slot="fixed-bottom-home-indicator"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--vp-size-home-indicator-frame);
+  margin-top: var(--vp-space-stack-lg);
+}
+[data-slot="fixed-bottom-home-indicator-bar"] {
+  width: var(--vp-size-home-indicator-width);
+  height: var(--vp-size-home-indicator-height);
+  border-radius: var(--vp-radius-indicator-round);
+  background: var(--vp-color-foreground-primary);
+}
+
+
+@layer components {
+  .vp-fixed-bottom[data-native-surface] {
+    background: var(--vp-color-background-surface-primary);
+    padding: var(--vp-space-stack-md) var(--vp-space-card-padding) var(--vp-layout-home-indicator);
+  }
+  .vp-fixed-bottom[data-native-surface="club"] {
+    padding-inline: var(--vp-space-screen-inset);
+    border-top: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);
+    box-shadow: var(--vp-x-fixed-bottom-club-shadow);
+  }
+  .vp-fixed-bottom[data-native-surface][data-home-indicator] { padding-bottom: 0; }
+}
+
+.vp-fixed-bottom-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vp-space-stack-md);
+  padding: var(--vp-space-stack-lg) var(--vp-space-screen-inset);
+  background: var(--vp-color-background-surface-primary);
+}
+.vp-fixed-bottom-actions > button { width: 100%; }

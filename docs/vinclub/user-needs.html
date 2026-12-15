@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VinClub Home — Là một user, tôi cần gì</title>
+<style>
+:root{--ink:#1a1714;--sub:#6b655e;--line:#ebe7e2;--bg:#f6f4f1;--card:#fff;--red:#911c2a;--gold:#caa973;--navy:#111d35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 64px}
+nav{display:flex;gap:8px;margin-bottom:24px}
+nav a{padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+nav a[aria-current]{background:var(--ink);color:#fff}
+h1{font-size:28px;line-height:34px;letter-spacing:-.4px;margin:0}
+h2{font-size:18px;line-height:24px;margin:36px 0 10px;letter-spacing:-.2px}
+h2 small{display:block;font-size:12px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:2px}
+.lead{margin:6px 0 20px;color:var(--sub);max-width:760px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;margin:0 0 8px;border-radius:14px;background:#fbf3e3;color:#5a3d12;font-size:13px}
+.rule b{white-space:nowrap}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+th{text-align:left;padding:0 16px 4px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--sub)}
+td{background:var(--card);padding:12px 16px;vertical-align:top;font-size:13px;line-height:19px}
+tr td:first-child{border-radius:16px 0 0 16px;font-weight:600;white-space:nowrap}
+tr td:last-child{border-radius:0 16px 16px 0}
+td em{font-style:normal;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card b{display:block;font-size:15px;line-height:20px;margin-bottom:4px}
+.card p{margin:0;font-size:13px;line-height:19px}
+.card p+p{margin-top:6px}
+.card .q{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#efece8;color:var(--sub)}
+.card.miss .q{background:#fde8ea;color:var(--red)}
+.card.off .q{background:#fbf3e3;color:#5a3d12}
+.card.ok .q{background:#e6f4ec;color:#1d6b3a}
+.quote{margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;font-size:13px}
+ol.order{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ol.order li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;padding:10px 14px;font-size:13px;line-height:19px}
+ol.order li>span{flex:1;min-width:0}
+ol.order li::before{content:counter(n);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg);font-weight:700;font-size:12px}
+ol.order li b{display:block}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:800px){.ask{grid-template-columns:1fr}table,thead,tbody,tr,td{display:block}th{display:none}tr td:first-child,tr td:last-child{border-radius:0}tr{display:block;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:6px}}
+</style>
+</head>
+<body><div class="wrap">
+<nav><a href="home-user-needs.html">Block × User × Nội dung</a><a href="visual-inventory.html">Visual theo vai trò</a><a href="user-needs.html" aria-current>Là một user, tôi cần gì</a><a href="block-options.html">11 block × 10 option</a></nav>
+
+<h1>Là một user, tôi cần gì ở Home</h1>
+<p class="lead">Đọc lại 11 block từ phía người dùng, không từ phía block. Kết quả: 3 nhu cầu chưa có block nào trả lời, 3 block đang phục vụ nhu cầu của tập đoàn hơn là của tôi, và 2 việc cần chốt với Joey.</p>
+
+<h2>1. Tôi mở app lúc nào?<small>Không phải "mỗi ngày". Tôi mở khi có cớ.</small></h2>
+<table>
+<thead><tr><th>Cớ</th><th>Ví dụ</th><th>Tần suất</th><th>Home phải trả lời</th></tr></thead>
+<tbody>
+<tr><td>Sắp trả tiền</td><td>Đang ở quầy WinMart, sắp đặt Xanh SM</td><td>Nhiều lần/tuần</td><td>Có ưu đãi áp được không, tự áp hay tôi phải làm gì</td></tr>
+<tr><td>Sắp mất gì đó của tôi</td><td>VPoint hết hạn, voucher hết hạn, hóa đơn quá hạn</td><td>Khi được nhắc</td><td>Mất gì, khi nào, bấm đâu để giữ</td></tr>
+<tr><td>Vừa tiêu tiền</td><td>Vừa xong chuyến Xanh SM</td><td>Ngay sau giao dịch</td><td>Đã ghi nhận chưa, được bao nhiêu</td></tr>
+<tr><td>Rảnh, tò mò có gì lợi</td><td>Lướt voucher</td><td>Hiếm</td><td><em>Chỉ xảy ra khi 3 cớ trên đã tạo được niềm tin</em></td></tr>
+</tbody>
+</table>
+<p class="quote">Game và tin Vingroup là cớ phụ, chỉ đúng với nhóm săn deal. Doc đang xếp "lý do mở mỗi ngày" ngang hàng với "việc phải làm".</p>
+
+<h2>2. Sáu nhu cầu thật<small>Theo thứ tự tôi quan tâm</small></h2>
+<ol class="order">
+<li><span><b>Có gì mới với TÔI từ lần trước?</b>Home giống hệt hôm qua thì tôi học được một điều: không cần mở. Thiếu một dòng kiểu "+45 VPoint · 1 voucher mới · điện 850K đến hạn 15/11".</span></li>
+<li><span><b>Tôi sắp mất gì?</b>Điểm, voucher sắp hết hạn. Doc có "Hóa đơn đến hạn" nhưng không có "Sắp hết hạn" cho điểm và voucher. Mất của mình đau hơn bỏ lỡ khuyến mãi.</span></li>
+<li><span><b>Tôi vừa được gì?</b>Vừa đi Xanh SM xong, tôi muốn thấy "+12 VPoint · Xanh SM · 10:42". Không block nào trả lời. Đây là vòng lặp làm loyalty có thật: tiêu → thấy điểm nhảy → tin → tiêu tiếp.</span></li>
+<li><span><b>Trước khi trả, có ưu đãi áp được không, tôi có phải tự làm gì không?</b>Tôi không muốn săn. Tôi muốn "voucher −30% Xanh SM sẽ tự áp khi bạn trả bằng VinPay".</span></li>
+<li><span><b>Tôi đứng ở đâu, còn bao xa?</b>"Lên Vàng 55%" không nói gì. 55% của cái gì? Tôi cần đơn vị tôi hiểu: "còn 4,5 triệu chi tiêu" hoặc "còn 8 chuyến Xanh SM". Nếu phải mua xe VinFast mới lên Vàng thì nói thẳng.</span></li>
+<li><span><b>Tiền và danh tính của tôi an toàn chứ?</b>Số dư, eKYC. Đã có.</span></li>
+</ol>
+
+<h2>3. Đối chiếu với 11 block<small>Thiếu gì, lệch gì</small></h2>
+<div class="grid">
+<div class="card miss"><span class="q">Thiếu</span><b>Vừa được gì</b><p>Hoạt động gần đây, 3 dòng: giao dịch → điểm sinh ra. Khép vòng lặp tin tưởng.</p></div>
+<div class="card miss"><span class="q">Thiếu</span><b>Sắp mất gì</b><p>VPoint và voucher sắp hết hạn, gộp cùng hóa đơn và eKYC thành một khối "việc của tôi".</p></div>
+<div class="card miss"><span class="q">Thiếu</span><b>Từ lần trước</b><p>Một dòng tóm tắt thay đổi kể từ lần mở gần nhất. Lý do mở app thật sự, không cần game.</p></div>
+<div class="card off"><span class="q">Lệch mục đích</span><b>Vingroup hôm nay</b><p>Nhu cầu của Ban Truyền thông, không phải của tôi. Thành nhu cầu khi đổi thành <b>Mới gần bạn</b>: WinMart mới mở cách 500 m, tuyến Xanh SM mới, lái thử VF 3 cuối tuần. Cùng nguồn tin, khác góc kể.</p></div>
+<div class="card off"><span class="q">Lệch mục đích</span><b>VPoint là gì?</b><p>Tôi không cần hiểu VPoint, tôi cần thấy nó có ích cho tôi. Thuyết phục nhất là nói thẳng cái đang bỏ lỡ: "Tháng này bạn đi 12 chuyến Xanh SM. Nếu là Vàng, bạn đã có 240 VPoint ≈ 1 chuyến miễn phí."</p></div>
+<div class="card off"><span class="q">Lệch mục đích</span><b>Thẻ hạng làm hero</b><p>Đúng với Bạch Kim / Kim Cương (địa vị). Với Thành viên / Bạc, hero là tấm thẻ bạc nói "bạn chưa là ai" chiếm 200 px đầu màn. Hero của họ nên là voucher áp được hôm nay hoặc tiến độ lên Vàng tính bằng tiền.</p></div>
+<div class="card off"><span class="q">Rào cản</span><b>Chưa đăng ký: chạm tab nào cũng về đăng ký</b><p>Bức tường. Giá để qua là CCCD + quét mặt, chỉ để vào chương trình tích điểm. Lý do là ví, nhưng tôi chưa muốn ví, tôi mới muốn xem điểm.</p><p>"eKYC một lần cho cả hai" là lợi ích theo góc hệ thống; theo góc tôi, là chi phí trả trước cho thứ chưa hiểu.</p></div>
+<div class="card off"><span class="q">Lệch đơn vị</span><b>Tiến độ lên hạng bằng %</b><p>Đổi sang tiền hoặc số chuyến. % là đơn vị của hệ thống, không phải của tôi.</p></div>
+<div class="card ok"><span class="q">Đúng</span><b>Header, hóa đơn, eKYC, ưu đãi theo thói quen</b><p>Trả lời đúng nhu cầu 4 và 6. Giữ.</p></div>
+</div>
+
+<h2>4. Mỗi hạng, một nhu cầu cốt lõi</h2>
+<table>
+<thead><tr><th>Hạng</th><th>Điều tôi cần nhất</th><th>Hệ quả cho Home</th></tr></thead>
+<tbody>
+<tr><td>Chưa đăng ký</td><td>Thấy tôi đã bỏ lỡ gì, bằng dữ liệu thật của tôi, trước khi bắt tôi đưa mặt</td><td>Khớp số điện thoại với Xanh SM / WinMart (có hỏi quyền). Vào VinClub bằng số điện thoại; eKYC chỉ khi muốn nhận / chuyển tiền</td></tr>
+<tr><td>Thành viên · Bạc</td><td>Rẻ và ngay</td><td>Voucher dùng được hôm nay lên đầu. Lên Vàng tính bằng tiền. Thẻ hạng thu thành một dòng</td></tr>
+<tr><td>Vàng</td><td>Tôi bắt đầu tích được. Cho tôi thấy từng giao dịch sinh bao nhiêu, và cách trả nào lợi nhất</td><td>Hoạt động gần đây có điểm. "Trả bằng VinPay +X VPoint" ngay trên voucher</td></tr>
+<tr><td>Bạch Kim · Kim Cương</td><td>Thời gian và sự thừa nhận, không phải giảm giá</td><td>"Xe đến hạn bảo dưỡng 15/11, đặt lịch?" · "Phí quản lý tháng 11 đã trả tự động". Voucher −50% ở hạng này đọc thành rẻ tiền</td></tr>
+<tr><td>Nhân viên</td><td>Quyền lợi cho người thân quan trọng hơn cho bản thân</td><td>Vinmec, Vinschool cho con lên đầu. Tin nội bộ giữ</td></tr>
+</tbody>
+</table>
+
+<h2>5. Ba câu hỏi mở, trả lời từ phía user</h2>
+<div class="ask">
+<div class="card"><b>Nhân viên có tích VPoint khi chi tiêu?</b><p>Là nhân viên, tôi mặc định kỳ vọng có; không thì VinClub với tôi chỉ là thẻ ưu đãi nội bộ. <em>Gợi ý: nhân viên tích như Vàng.</em></p></div>
+<div class="card"><b>Quà game cho Thành viên / Bạc có là VPoint?</b><p>Theo luật thì được (game là Vingroup "chuyển tặng"). Nhưng không tích được từ chi tiêu mà lại nhặt được từ game thì VPoint thành tiền chơi. <em>Gợi ý: Thành viên / Bạc nhận voucher dùng ngay; Vàng trở lên mới nhận VPoint từ game.</em></p></div>
+<div class="card"><b>Lịch sử khách chưa đăng ký lấy từ đâu?</b><p>Khớp số điện thoại với tài khoản Xanh SM / WinMart, có hỏi quyền. Đây chính là dữ liệu để nói "bạn đã bỏ lỡ 240 VPoint".</p></div>
+</div>
+
+<h2>6. Thứ tự Home nếu xếp theo tôi</h2>
+<ol class="order">
+<li><span><b>Từ lần trước</b>Được gì, sắp mất gì, phải làm gì. Một khối, gộp hóa đơn / eKYC / hết hạn.</span></li>
+<li><span><b>Tiền và điểm của tôi</b>Header như hiện tại.</span></li>
+<li><span><b>Thẻ hạng</b>Tiến độ tính bằng tiền. Thành viên / Bạc thu xuống một dòng.</span></li>
+<li><span><b>Ưu đãi áp được cho việc tôi sắp làm</b>Kèm "tự áp" hay "cần lưu".</span></li>
+<li><span><b>Hoạt động gần đây</b>3 dòng, có điểm sinh ra.</span></li>
+<li><span><b>Game</b>Chỉ khi tôi đã chơi ít nhất một lần.</span></li>
+<li><span><b>Mới gần bạn</b>Thay Vingroup hôm nay.</span></li>
+</ol>
+
+<div class="rule" style="margin-top:28px"><b>Cần chốt với Joey</b><span>(1) Tách đăng ký VinClub khỏi eKYC: số điện thoại để vào, eKYC khi cần ví. (2) Đổi đơn vị tiến độ lên hạng từ % sang tiền / số chuyến. Hai việc còn lại (khối "từ lần trước", "hoạt động gần đây") là việc thiết kế, không cần quyết định nghiệp vụ.</span></div>
+</div></body></html>

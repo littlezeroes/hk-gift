@@ -1,0 +1,194 @@
+.vh-page { --ink: var(--vsp-v15-material-1f1a18); --sub: var(--vsp-v15-material-6d6663); --bg: var(--vsp-v15-material-f5f4f2);
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--vsp-v15-space-32px); min-height: 100dvh; padding: var(--vsp-v15-space-24px); background: var(--vsp-v15-material-e9e7e4); color: var(--ink);
+  font-family: var(--vsp-v15-font-family-4c0516f4); -webkit-font-smoothing: antialiased; }
+/* Page resets skip the shared Lịch sử giao dịch ([data-history-source], user 2026-11-20): it must render exactly as in VinPay.
+   :where() keeps the old specificity, so nothing that overrides these resets changes. */
+.vh-page *:where(:not([data-history-source], [data-history-source] *)), .vh-page *::before { box-sizing: border-box; margin: 0; }
+/* user 2026-11-27 "nó vẫn bug": reset này không áp cho Button DLS (.vsp-button) — trước đó làm nút DLS mất padding/font → dẹt 24px */
+.vh-page button:where(:not([data-history-source] *, .vsp-button)) { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.vh-page small:where(:not([data-history-source] *)), .vh-page em:where(:not([data-history-source] *)), .vh-page b:where(:not([data-history-source] *)) { font-style: normal; }
+.vh-phone { position: relative; flex: none; width: var(--vsp-v15-dimension-390px); height: var(--vsp-v15-dimension-844px); overflow: hidden; border-radius: var(--vsp-v15-radius-28px); background: var(--bg); }
+.vh-scroll { position: relative; z-index: 0; isolation: isolate; height: 100%; overflow-y: auto; padding-bottom: var(--vsp-v15-space-132px); scrollbar-width: none; }
+.vh-scroll::-webkit-scrollbar { display: none; }
+.vh-status { display: flex; align-items: flex-end; height: var(--vsp-v15-dimension-54px); padding: 0 var(--vsp-v15-space-22px) var(--vsp-v15-space-4px); font-size: var(--vsp-v15-type-size-16point-5px); font-weight: var(--vsp-v15-font-weight-700); }
+.vh-header { display: flex; align-items: center; justify-content: flex-end; height: var(--vsp-v15-dimension-44px); padding: 0 var(--vsp-v15-space-22px); }
+.vh-header button { display: flex; }
+
+/* Measured source height 260pt: back 237 + glass overhang 23. Sinh lời peek 44, Số dư 88, leather 40 above the glass, glass 76. */
+.vh-wallet { position: relative; height: var(--vsp-v15-dimension-260px); margin: var(--vsp-v15-space-8px) var(--vsp-v15-space-22px) 0; }
+.vh-wallet-back { position: absolute; inset-inline: 0; top: 0; height: var(--vsp-v15-dimension-237px); border-radius: var(--vsp-v15-radius-26px); background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-1f1512), var(--vsp-v15-material-2a1d19)); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-e00cc4f9), inset 0 0 var(--vsp-v15-dimension-18px) var(--vsp-v15-material-rgba-0-0-0-point-4), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-31-26-24-point-05), 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-16px) var(--vsp-v15-material-rgba-31-26-24-point-06), 0 var(--vsp-v15-dimension-20px) var(--vsp-v15-dimension-40px) var(--vsp-v15-material-rgba-31-26-24-point-09), 0 var(--vsp-v15-dimension-36px) var(--vsp-v15-dimension-72px) var(--vsp-v15-material-rgba-31-26-24-point-08); }
+.vh-cards { position: absolute; inset-inline: 0; top: 0; height: var(--vsp-v15-dimension-237px); clip-path: inset(var(--vsp-v15-dimension-negative-130px) 0 0 0); }
+.vh-page .vh-card { position: absolute; inset-inline: var(--vsp-v15-dimension-11px); display: flex; border-radius: var(--vsp-v15-radius-14px) var(--vsp-v15-radius-14px) 0 0; }
+.vh-page .vh-card-earn { top: var(--vsp-v15-dimension-12px); height: var(--vsp-v15-dimension-70px); align-items: flex-start; justify-content: space-between; padding: var(--vsp-v15-space-12px) var(--vsp-v15-space-16px); color: var(--vsp-v15-material-1b1c1d); background: linear-gradient(var(--vsp-v15-angle-100deg), var(--vsp-v15-material-e4e5e7) 0%, var(--vsp-v15-material-f8f8f9) 38%, var(--vsp-v15-material-ffffff) 48%, var(--vsp-v15-material-e9eaec) 62%, var(--vsp-v15-material-d8d9dc) 100%); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-51d52d73), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-6px) var(--vsp-v15-material-rgba-20-8-4-point-24), 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-18px) var(--vsp-v15-material-rgba-20-8-4-point-24); }
+.vh-card-earn span, .vh-card-balance span { font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-600); letter-spacing: var(--vsp-v15-dimension-negative-point-1px); }
+.vh-card-earn strong { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-20px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-1px); font-variant-numeric: tabular-nums; }
+.vh-page .vh-card-balance { top: var(--vsp-v15-dimension-56px); height: var(--vsp-v15-dimension-112px); flex-direction: column; padding: var(--vsp-v15-space-14px) var(--vsp-v15-space-16px); color: var(--vsp-v15-material-2a1f1a); background: linear-gradient(var(--vsp-v15-angle-112deg), var(--vsp-v15-material-e2c9b2) 0%, var(--vsp-v15-material-f1dcca) 30%, var(--vsp-v15-material-fff4ea) 47%, var(--vsp-v15-material-f6dacd) 58%, var(--vsp-v15-material-e6c8b4) 78%, var(--vsp-v15-material-d6b9a2) 100%); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-86e99583), 0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-3px) var(--vsp-v15-material-rgba-20-8-4-point-16), 0 var(--vsp-v15-dimension-negative-8px) var(--vsp-v15-dimension-22px) var(--vsp-v15-material-rgba-20-8-4-point-22); }
+.vh-card-balance strong { padding-top: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-24px); line-height: var(--vsp-v15-type-leading-38px); font-weight: var(--vsp-v15-font-weight-700); letter-spacing: var(--vsp-v15-dimension-negative-point-4px); font-variant-numeric: tabular-nums; }
+.vh-page .vh-card-balance button { position: absolute; top: var(--vsp-v15-dimension-12px); right: var(--vsp-v15-dimension-12px); display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-28px); height: var(--vsp-v15-dimension-28px); border-radius: 50%; background: var(--vsp-v15-material-ba015e77); }
+/* Leather sampled from the material reference: #433836 body, #3d2f2c low, lit top lip, tone-on-tone stitching. */
+.vh-pocket { position: absolute; inset-inline: 0; top: var(--vsp-v15-dimension-144px); height: var(--vsp-v15-dimension-93px); clip-path: path("M0 8Q0 0 8 0H108C114 0 117 2 120 6L124 10.5C126.5 13 129 13 134 13H212C217 13 219.5 13 222 10.5L226 6C229 2 232 0 238 0H338Q346 0 346 8V59C346 79 336 93 314 93H32C10 93 0 79 0 59Z"); background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-6b4a3e) 0 var(--vsp-v15-dimension-1px), var(--vsp-v15-material-3a2822) var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-3px), var(--vsp-v15-material-rgba-8-4-3-point-42) var(--vsp-v15-dimension-3point-5px), transparent var(--vsp-v15-dimension-12px)), linear-gradient(var(--vsp-v15-angle-0deg), var(--vsp-v15-material-rgba-10-5-4-point-42), transparent var(--vsp-v15-dimension-26px)), radial-gradient(120% 90% at 50% 18%, var(--vsp-v15-material-987aa585), transparent 72%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-3b2a25), var(--vsp-v15-material-2a1d19)); }
+.vh-pocket svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--vsp-v15-material-0cb6c56d); stroke-width: 1; stroke-dasharray: 4 3.5; stroke-linecap: round; }
+/* Tint and fade stops are source samples at x300: 137,95,85 body, then 150,130,129 at 74%, 191 at 86%, 216 at the bottom. */
+.vh-actions { position: absolute; top: var(--vsp-v15-dimension-184px); inset-inline: var(--vsp-v15-dimension-24px); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: var(--vsp-v15-dimension-76px); overflow: hidden; border-radius: var(--vsp-v15-radius-32px); background: var(--vsp-v15-material-e35ac623); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-81efe20e), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-df274988), 0 var(--vsp-v15-dimension-2px) var(--vsp-v15-dimension-4px) var(--vsp-v15-material-rgba-31-26-24-point-06), 0 var(--vsp-v15-dimension-10px) var(--vsp-v15-dimension-20px) var(--vsp-v15-material-rgba-31-26-24-point-09), 0 var(--vsp-v15-dimension-22px) var(--vsp-v15-dimension-44px) var(--vsp-v15-material-rgba-31-26-24-point-1); -webkit-backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(160%)); backdrop-filter: var(--vsp-wallet-backdrop, blur(var(--vsp-v15-dimension-18px)) saturate(160%)); }
+.vh-actions[data-count="4"] { inset-inline: var(--vsp-v15-dimension-12px); }
+.vh-actions[data-count="5"] { inset-inline: 0; }
+.vh-page .vh-actions button { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--vsp-v15-space-4px); min-width: 0; padding-top: var(--vsp-v15-space-9px); color: var(--vsp-v15-material-fff); }
+.vh-page .vh-actions button + button::before { content: ""; position: absolute; left: 0; top: var(--vsp-v15-dimension-11px); height: var(--vsp-v15-dimension-32px); width: var(--vsp-v15-dimension-1px); background: var(--vsp-v15-material-81efe20e); }
+.vh-page .vh-actions[data-count="1"] button, .vh-page .vh-actions[data-count="2"] button { flex-direction: row; justify-content: center; gap: var(--vsp-v15-space-8px); padding-top: 0; align-items: center; }
+.vh-actions strong { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-16px); font-weight: var(--vsp-v15-font-weight-600); letter-spacing: var(--vsp-v15-dimension-negative-point-1px); white-space: nowrap; }
+.vh-actions[data-count="1"] strong, .vh-actions[data-count="2"] strong { font-size: var(--vsp-v15-type-size-15px); line-height: var(--vsp-v15-type-leading-24px); }
+.vh-actions[data-count="4"] strong { font-size: var(--vsp-v15-type-size-12point-5px); }
+.vh-actions[data-count="5"] strong { font-size: var(--vsp-v15-type-size-11point-5px); letter-spacing: var(--vsp-v15-dimension-negative-point-2px); }
+
+.vh-stack { position: relative; margin: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) 0; }
+.vh-stack[data-multiple="true"] { padding-bottom: var(--vsp-v15-space-16px); }
+.vh-stack i { position: absolute; top: var(--vsp-v15-dimension-16px); inset-inline: var(--vsp-v15-dimension-16px); height: var(--vsp-v15-dimension-60px); border: var(--vsp-v15-dimension-1px) solid var(--vsp-v15-material-79c24e5c); border-radius: var(--vsp-v15-radius-24px); background: var(--vsp-v15-material-de3d1909); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-16px)); backdrop-filter: blur(var(--vsp-v15-dimension-16px)); box-shadow: 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-31-26-24-point-05); }
+.vh-stack i[data-layer="2"] { top: var(--vsp-v15-dimension-8px); inset-inline: var(--vsp-v15-dimension-8px); background: var(--vsp-v15-material-4a98d7d3); }
+.vh-stack > button { position: relative; display: block; width: 100%; }
+.vh-reminder { position: relative; display: flex; align-items: center; gap: var(--vsp-v15-space-10px); min-height: var(--vsp-v15-dimension-60px); padding: var(--vsp-v15-space-8px) var(--vsp-v15-space-10px) var(--vsp-v15-space-8px) var(--vsp-v15-space-12px); border-radius: var(--vsp-v15-radius-24px); border: var(--vsp-v15-dimension-1px) solid var(--vsp-v15-material-6b1eb4b0); background: linear-gradient(var(--vsp-v15-angle-135deg), var(--vsp-v15-material-71f2dba5), var(--vsp-v15-material-de3d1909) 55%, var(--vsp-v15-material-e3442195)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(170%); backdrop-filter: blur(var(--vsp-v15-dimension-24px)) saturate(170%); box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-51d52d73), inset 0 var(--vsp-v15-dimension-negative-1px) 0 var(--vsp-v15-material-483adf70), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-6px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-31-26-24-point-05), 0 var(--vsp-v15-dimension-18px) var(--vsp-v15-dimension-36px) var(--vsp-v15-material-rgba-31-26-24-point-08); }
+.vh-reminder > span { display: flex; flex: 1; flex-direction: column; gap: var(--vsp-v15-space-2px); min-width: 0; }
+.vh-reminder strong { font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-18px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-reminder small { color: var(--sub); font-size: var(--vsp-v15-type-size-12point-5px); line-height: var(--vsp-v15-type-leading-16px); }
+.vh-reminder b { flex: none; padding: var(--vsp-v15-space-7px) var(--vsp-v15-space-12px); border-radius: var(--vsp-v15-radius-16px); background: var(--vsp-v15-material-f92139fc); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-material-cb22b0b0); font-size: var(--vsp-v15-type-size-13px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-overlay { position: absolute; inset: 0; z-index: 20; padding: 0 var(--vsp-v15-space-22px); background: var(--vsp-v15-material-rgba-31-26-24-point-22); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-12px)); backdrop-filter: blur(var(--vsp-v15-dimension-12px)); animation: vh-overlay-in var(--vsp-v15-motion-time-point-2s) ease-out both; }
+.vh-overlay > div { display: grid; gap: var(--vsp-v15-space-12px); animation: vh-overlay-list var(--vsp-v15-motion-time-point-28s) cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes vh-overlay-in { from { opacity: var(--vsp-v15-opacity-0); } }
+@keyframes vh-overlay-list { from { opacity: var(--vsp-v15-opacity-0); transform: scale(.96); } }
+
+.vh-services { padding: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) 0; }
+.vh-page .vh-service-row { display: flex; align-items: center; gap: var(--vsp-v15-space-12px); width: 100%; padding: var(--vsp-v15-space-12px); border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-fff); }
+.vh-service-row span, .vh-service-cards span { display: flex; flex-direction: column; gap: var(--vsp-v15-space-2px); min-width: 0; }
+.vh-service-row span { flex: 1; }
+.vh-service-row strong { font-size: var(--vsp-v15-type-size-16px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-service-row small { color: var(--sub); font-size: var(--vsp-v15-type-size-13px); }
+.vh-service-row b { display: flex; align-items: center; gap: var(--vsp-v15-space-2px); font-size: var(--vsp-v15-type-size-14px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page .vh-service-row, .vh-page .vh-service-cards button, .vh-page .vh-promo { box-shadow: 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-02), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-10px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgba-31-26-24-point-04); }
+.vh-service-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vsp-v15-space-12px); }
+.vh-page .vh-service-cards button { display: flex; flex-direction: column; gap: var(--vsp-v15-space-12px); padding: var(--vsp-v15-space-12px); border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-fff); }
+.vh-service-cards small { font-size: var(--vsp-v15-type-size-14px); }
+.vh-service-cards strong { font-size: var(--vsp-v15-type-size-14px); font-weight: var(--vsp-v15-font-weight-600); white-space: nowrap; }
+.vh-service-grid { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: var(--vsp-v15-space-16px); }
+.vh-page .vh-service-grid button { display: flex; flex-direction: column; align-items: center; gap: var(--vsp-v15-space-8px); }
+.vh-service-grid small { font-size: var(--vsp-v15-type-size-13px); line-height: var(--vsp-v15-type-leading-18px); white-space: nowrap; }
+
+.vh-offers { display: grid; gap: var(--vsp-v15-space-12px); padding: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) 0; }
+.vh-offers h2 { font-size: var(--vsp-v15-type-size-18px); line-height: var(--vsp-v15-type-leading-24px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-page .vh-promo { position: relative; display: flex; min-height: var(--vsp-v15-dimension-244px); overflow: hidden; padding: var(--vsp-v15-space-20px) var(--vsp-v15-space-16px); border-radius: var(--vsp-v15-radius-14px); background: var(--vsp-v15-material-fff); }
+.vh-promo-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--vsp-v15-space-8px); width: 68%; }
+.vh-promo-copy small { color: var(--sub); font-size: var(--vsp-v15-type-size-10px); letter-spacing: var(--vsp-v15-dimension-1point-2px); }
+.vh-promo-copy strong { font-size: var(--vsp-v15-type-size-28px); line-height: var(--vsp-v15-type-leading-32px); font-weight: var(--vsp-v15-font-weight-550); letter-spacing: var(--vsp-v15-dimension-negative-1px); }
+.vh-promo-copy em { color: var(--sub); font-size: var(--vsp-v15-type-size-14px); line-height: var(--vsp-v15-type-leading-20px); }
+.vh-promo-copy b { display: flex; align-items: center; gap: var(--vsp-v15-space-4px); padding-top: var(--vsp-v15-space-8px); font-size: var(--vsp-v15-type-size-13px); font-weight: var(--vsp-v15-font-weight-600); }
+.vh-promo img { position: absolute; right: var(--vsp-v15-dimension-negative-16px); bottom: var(--vsp-v15-dimension-negative-24px); width: var(--vsp-v15-dimension-200px); height: var(--vsp-v15-dimension-180px); object-fit: contain; }
+
+/* VSP GlassBar as used by the green wallet Home: 3 items, 66×46, 24 icon, caption 10/16/600. */
+.vh-bar-fade { position: absolute; inset: auto 0 0; z-index: 4; height: var(--vsp-v15-dimension-44px); background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+.vh-bar { position: absolute; left: var(--vsp-v15-dimension-22px); bottom: var(--vsp-v15-dimension-40px); z-index: 5; display: flex; align-items: center; justify-content: center; min-width: var(--vsp-v15-dimension-180px); padding: var(--vsp-v15-space-10px) var(--vsp-v15-space-8px); border-radius: var(--vsp-v15-radius-9999px); background: linear-gradient(var(--vsp-v15-angle-180deg), var(--vsp-v15-material-e3f36fbd), var(--vsp-v15-material-71f2dba5)); -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-30px)) saturate(180%); backdrop-filter: blur(var(--vsp-v15-dimension-30px)) saturate(180%); box-shadow: inset 0 0 0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-material-79c24e5c), inset 0 var(--vsp-v15-dimension-1px) 0 var(--vsp-v15-material-cb22b0b0), 0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-31-26-24-point-03), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-10px) var(--vsp-v15-material-rgba-31-26-24-point-04), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-28px) var(--vsp-v15-material-rgba-31-26-24-point-07), 0 var(--vsp-v15-dimension-24px) var(--vsp-v15-dimension-56px) var(--vsp-v15-material-rgba-31-26-24-point-07); }
+.vh-page .vh-bar button { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--vsp-v15-space-4px); width: var(--vsp-v15-dimension-66px); height: var(--vsp-v15-dimension-46px); border-radius: var(--vsp-v15-radius-9999px); color: var(--sub); opacity: var(--vsp-v15-opacity-point-72); }
+.vh-page .vh-bar button[aria-current="page"] { color: var(--ink); opacity: var(--vsp-v15-opacity-1); }
+.vh-main-item { display: flex; flex: none; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-66px); }
+.vh-page .vh-bar .vh-main-item button { box-shadow: 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-10px) var(--vsp-v15-material-rgba-31-26-24-point-22); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform var(--vsp-v15-motion-time-point-16s) cubic-bezier(.2, .8, .2, 1); width: var(--vsp-v15-dimension-46px); height: var(--vsp-v15-dimension-46px); border-radius: var(--vsp-v15-radius-12px); background: var(--vsp-v15-material-2b211e); color: var(--vsp-v15-material-fff); opacity: var(--vsp-v15-opacity-1); corner-shape: superellipse(1.6); }
+.vh-bar small { font-size: var(--vsp-v15-type-size-10px); line-height: var(--vsp-v15-type-leading-16px); font-weight: var(--vsp-v15-font-weight-600); white-space: nowrap; }
+.vh-indicator { z-index: 5; position: absolute; inset: auto 0 var(--vsp-v15-dimension-11px); width: var(--vsp-v15-dimension-139px); height: var(--vsp-v15-dimension-5px); margin-inline: auto; border-radius: var(--vsp-v15-radius-5px); background: var(--ink); }
+
+.vh-controls { display: grid; gap: var(--vsp-v15-space-18px); width: var(--vsp-v15-dimension-300px); padding: var(--vsp-v15-space-20px); border-radius: var(--vsp-v15-radius-22px); background: var(--vsp-v15-material-fff); }
+.vh-controls h1 { font-size: var(--vsp-v15-type-size-17px); }
+.vh-control p { padding-bottom: var(--vsp-v15-space-8px); color: var(--sub); font-size: var(--vsp-v15-type-size-13px); }
+.vh-control > div { display: flex; flex-wrap: wrap; gap: var(--vsp-v15-space-6px); }
+.vh-page .vh-control button { min-width: var(--vsp-v15-dimension-36px); height: var(--vsp-v15-dimension-34px); padding: 0 var(--vsp-v15-space-10px); border-radius: var(--vsp-v15-radius-17px); background: var(--bg); font-size: var(--vsp-v15-type-size-13px); font-weight: var(--vsp-v15-font-weight-600); text-align: center; }
+.vh-page .vh-control button[aria-pressed="true"] { background: var(--ink); color: var(--vsp-v15-material-fff); }
+
+/* Shadows on the stacked wallet layers. The pocket is clip-pathed, so its shadow sits on a wrapper. */
+.vh-pocket-shadow { position: absolute; inset: 0; filter: drop-shadow(0 var(--vsp-v15-dimension-negative-1px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-rgba-20-8-4-point-1)) drop-shadow(0 var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-dimension-14px) var(--vsp-v15-material-rgba-20-8-4-point-2)); pointer-events: none; }
+
+/* Smooth corners, equal to Figma smoothing .6 by eye. corner-shape keeps shadows and backdrop blur, which a mask would clip.
+   Browsers without it, such as Safari, fall back to the normal radius. */
+.vh-phone, .vh-wallet-back, .vh-page .vh-card, .vh-actions, .vh-reminder, .vh-stack i, .vh-page .vh-service-row, .vh-page .vh-service-cards button, .vh-page .vh-promo, .vh-controls { corner-shape: superellipse(1.6); }
+
+/* QR main item: a scan beam sweeps the code; press compresses the button. */
+.vh-page .vh-bar .vh-main-item button:active { transform: scale(.92); }
+.vh-scan-beam { position: absolute; left: var(--vsp-v15-dimension-7px); right: var(--vsp-v15-dimension-7px); top: var(--vsp-v15-dimension-8px); height: var(--vsp-v15-dimension-2px); border-radius: var(--vsp-v15-radius-2px); background: var(--vsp-v15-material-fff); box-shadow: 0 0 var(--vsp-v15-dimension-8px) var(--vsp-v15-dimension-2px) var(--vsp-v15-material-cc9ded16); animation: vh-scan var(--vsp-v15-motion-time-2point-4s) cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes vh-scan { 0%, 100% { transform: translateY(0); opacity: var(--vsp-v15-opacity-point-25); } 50% { transform: translateY(var(--vsp-v15-dimension-28px)); opacity: var(--vsp-v15-opacity-1); } }
+@media (prefers-reduced-motion: reduce) { .vh-scan-beam { animation: none; display: none; } }
+
+/* Reveal motion measured from the reference frames: 300ms sink, then a staggered spring with overshoot. */
+.vh-cards[data-animate="true"] .vh-card-balance { animation: vh-card-front var(--vsp-v15-motion-time-1s) linear both; }
+.vh-cards[data-animate="true"] .vh-card-earn { animation: vh-card-back var(--vsp-v15-motion-time-1s) linear both; }
+.vh-cards[data-animate="true"] strong { animation: vh-value-in var(--vsp-v15-motion-time-point-36s) cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes vh-card-front {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  30%, 36% { transform: translateY(var(--vsp-v15-dimension-116px)) scale(.95); animation-timing-function: cubic-bezier(.16, .8, .3, 1); }
+  60% { transform: translateY(var(--vsp-v15-dimension-negative-16px)) scale(1); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  78% { transform: translateY(var(--vsp-v15-dimension-3px)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  90% { transform: translateY(var(--vsp-v15-dimension-negative-1px)); }
+  100% { transform: translateY(0); }
+}
+@keyframes vh-card-back {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  28%, 36% { transform: translateY(var(--vsp-v15-dimension-158px)) scale(.95); animation-timing-function: cubic-bezier(.16, .8, .3, 1); }
+  66% { transform: translateY(var(--vsp-v15-dimension-negative-34px)) scale(1); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  84% { transform: translateY(var(--vsp-v15-dimension-5px)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  93% { transform: translateY(var(--vsp-v15-dimension-negative-1px)); }
+  100% { transform: translateY(0); }
+}
+@keyframes vh-value-in { from { opacity: var(--vsp-v15-opacity-0); filter: blur(var(--vsp-v15-dimension-6px)); transform: translateY(var(--vsp-v15-dimension-8px)); } to { opacity: var(--vsp-v15-opacity-1); filter: blur(0); transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .vh-cards[data-animate="true"] .vh-card, .vh-cards[data-animate="true"] strong { animation: none; } }
+
+/* A nested backdrop-filter cannot see through the overlay's own blur, so cards inside it are frosted solids. */
+.vh-overlay .vh-reminder { background: var(--vsp-v15-material-9f225aab); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.vh-3d { flex: none; object-fit: contain; filter: drop-shadow(0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-1px) var(--vsp-v15-material-rgba-31-26-24-point-14)); }
+
+/* Shared VinClub / VinPay CTA finish, in both appearances. */
+/* user 2026-11-27 chọn "Vàng như Button DLS": Button primary trong app VinPay (.vh-page) giữ màu DLS; CTA nâu/kem chỉ còn .vh-rv-cta* và .rk-page (đồng bộ packages/design-system/.../vsp.css) */.vh-page .vh-phone :is(.vh-rv-cta,.vh-rv-cta2):not(:disabled):not([data-intent="danger"]),.vh-page :is(.vh-rv-start .vh-rv-cta,.vh-rv-start .vh-rv-cta2):not(:disabled),.rk-page button[data-variant="primary"]:not(.vsp-text-button):not([data-slot="text-button"]):not(:disabled){background:var(--vinclub-cta-bg)!important;color:var(--vinclub-cta-fg)!important}
+.rk-page button[data-variant="primary"]:not(.vsp-text-button):not([data-slot="text-button"]):not(:disabled)>span:first-child{background:var(--vinclub-cta-bg)!important}
+
+.vh-page,.rk-page{--vinclub-cta-bg:color-mix(in srgb,var(--color-grey-1000) 82%,var(--color-yellow-950));--vinclub-cta-fg:var(--color-orange-200)}
+
+.vh-payment-services{margin-top:var(--vsp-v15-space-24px);column-gap:var(--vsp-v15-space-8px)}
+.vh-payment-services small{white-space:normal;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-18px)}
+
+.vh-service-grid[data-payment-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--vsp-v15-space-12px);row-gap:var(--vsp-v15-space-20px)}
+.vh-service-grid[data-payment-count] small{white-space:normal;text-align:center;min-height:var(--vsp-v15-dimension-36px)}
+
+/* One gold icon family on a shared 44px frame. */
+.vh-service-grid[data-payment-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--vsp-v15-space-8px);row-gap:var(--vsp-v15-space-20px)}
+.vh-service-grid[data-payment-count] .vh-3d{width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);object-fit:contain;flex:none}
+.vh-service-grid[data-payment-count] button{min-width:0;gap:var(--vsp-v15-space-8px)}
+
+/* Nhúng trong VinClub (Tiện ích): "Dành cho bạn" vuốt ngang, thẻ sau ló ra để gợi vuốt */
+.vh-page[data-embedded] .vh-offers{grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:84%;column-gap:var(--vsp-v15-space-12px);row-gap:var(--vsp-v15-space-12px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vsp-v15-space-22px);padding-right:var(--vsp-v15-space-22px);scrollbar-width:none}
+.vh-page[data-embedded] .vh-offers::-webkit-scrollbar{display:none}
+.vh-page[data-embedded] .vh-offers h2{grid-row:1;grid-column:1/-1;position:sticky;left:0}
+.vh-page[data-embedded] .vh-offers .vh-promo{grid-row:2;scroll-snap-align:start}
+/* ?tint=blue (VinClub Tiện ích): không còn lớp vàng phía sau khi cuộn */
+.vh-page[data-tint="blue"] .vh-phone .vh-scroll,.vh-page[data-tint="blue"] .vh-mini-flow{background:var(--bg)!important}
+.vh-page[data-tint="blue"] .vh-earn-skeleton{background:var(--bg)}
+.vh-reminder-rail{display:flex;gap:var(--vsp-v15-space-8px);margin-top:var(--vsp-v15-space-24px);padding:0 var(--vsp-v15-space-22px) var(--vsp-v15-space-8px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vsp-v15-space-22px);scrollbar-width:none}
+.vh-reminder-rail::-webkit-scrollbar{display:none}
+.vh-reminder-slide{flex:0 0 calc(100% - var(--vsp-v15-dimension-56px));scroll-snap-align:start}
+/* Header Tiện ích cùng cỡ với Trải nghiệm, VinCare */
+.vh-page[data-tint="blue"] .vh-host-tab-title{font-size:var(--vsp-v15-type-size-24px);font-weight:var(--vsp-v15-font-weight-600);line-height:var(--vsp-v15-type-leading-32px);letter-spacing:var(--vsp-v15-dimension-negative-point-6px)}
+.vh-page[data-tint="blue"] .vh-status{align-items:flex-start;padding:var(--vsp-v15-space-18px) var(--vsp-v15-space-22px) 0;font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vh-reminder-slide{flex-basis:calc(100% - var(--vsp-v15-dimension-40px))}
+.vh-reminder-slide .vh-reminder :is(strong,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Mobile thật (≤500px): ẩn giờ và vạch home giả của khung điện thoại. */
+@media (max-width:500px){ .vh-page .vh-status{visibility:hidden} .vh-page .vh-indicator{display:none} }
+@media (max-width:500px){ html,body{touch-action:pan-x pan-y} }
+@media (max-width:500px){
+  html,body{overflow-x:hidden;overscroll-behavior-x:none}
+  .vh-page .vh-status{height:max(var(--vsp-v15-dimension-10px),env(safe-area-inset-top));padding:0;overflow:hidden}
+}
+/* ?tint=blue → navy VinClub (#111d35): chữ header trắng trên nền navy */
+.vh-page[data-tint="blue"] .vh-phone :is(.vh-status,.vh-host-tab-title){color:var(--color-grey-00)}
+.vh-page[data-tint="blue"] .vh-phone .vh-host-tab-history{color:var(--color-grey-00);background:color-mix(in srgb,var(--color-grey-00) 14%,transparent)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 18%,transparent)!important}
+
+/* Tiện ích · Sáng: nền xanh nhạt → chữ và nút Lịch sử tối */
+.vh-page[data-tint="blue"]:not([data-mode="dark"]) .vh-phone :is(.vh-status,.vh-host-tab-title){color:var(--color-grey-1000)}
+.vh-page[data-tint="blue"]:not([data-mode="dark"]) .vh-phone .vh-host-tab-history{color:var(--vsp-v15-material-0d3f9c);background:color-mix(in srgb,var(--vsp-v15-material-ffffff) 70%,transparent)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--vsp-v15-material-0d3f9c) 18%,transparent)!important}
+
+/* Tiện ích · nền shader theo hạng (data-tier-tone do ShaderBackdrop đặt): chữ header theo độ sáng nền */
+.vh-page.vh-page[data-tint="blue"][data-tier-tone="light"] .vh-phone :is(.vh-status,.vh-host-tab-title){color:var(--color-grey-1000)}
+.vh-page.vh-page[data-tint="blue"][data-tier-tone="light"] .vh-phone .vh-host-tab-history{color:var(--color-grey-1000);background:color-mix(in srgb,var(--color-grey-00) 60%,transparent)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-1000) 12%,transparent)!important}
+.vh-page.vh-page[data-tint="blue"][data-tier-tone="dark"] .vh-phone :is(.vh-status,.vh-host-tab-title){color:var(--color-grey-00)}
+.vh-page.vh-page[data-tint="blue"][data-tier-tone="dark"] .vh-phone .vh-host-tab-history{color:var(--color-grey-00);background:color-mix(in srgb,var(--color-grey-00) 14%,transparent)!important;box-shadow:inset 0 0 0 var(--vsp-v15-dimension-1px) color-mix(in srgb,var(--color-grey-00) 18%,transparent)!important}

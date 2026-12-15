@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "dropdown",
+  "name": "Dropdown",
+  "tier": "composite",
+  "purpose": "Choose an option from a labeled dropdown field.",
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Caption above the selected value."
+    },
+    "options": {
+      "type": "array",
+      "description": "Available label/value choices."
+    },
+    "value": {
+      "type": "string",
+      "description": "Controlled selected option value."
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Receives the selected option value."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Prompt when no option is selected."
+    },
+    "error": {
+      "type": "string",
+      "description": "Error copy beneath the control."
+    },
+    "helpText": {
+      "type": "string",
+      "description": "Supporting copy when there is no error."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Prevents opening and selecting options."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes on the root."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "placeholder",
+    "selected",
+    "disabled",
+    "error",
+    "hover",
+    "easing",
+    "offset",
+    "blur",
+    "spread",
+    "secondary-offset",
+    "secondary-blur",
+    "enter-start",
+    "enter-end"
+  ],
+  "tokens": {
+    "trigger.min-height": "x-dropdown-field-height",
+    "trigger.radius": "radius-field",
+    "trigger.stroke-width": "x-dropdown-stroke",
+    "trigger.stroke": "color-border-primary",
+    "trigger.gap": "space-stack-lg",
+    "trigger.padding-inline": "space-input-inline-inset",
+    "trigger.padding-block": "space-input-block-inset",
+    "trigger.motion": "motion-input-control-duration",
+    "trigger.motion@easing": "motion-control-easing",
+    "trigger.stroke@disabled": "color-disabled-border",
+    "trigger.fill@disabled": "color-background-surface-secondary",
+    "trigger.stroke@open": "color-border-focus-ring",
+    "trigger.stroke@error": "color-background-contextual-danger",
+    "content.gap": "space-input-label-gap",
+    "label.text": "type-input-helper",
+    "label.text-color": "color-foreground-secondary",
+    "label.text-color@disabled": "color-disabled-foreground",
+    "label.text-color@error": "color-background-contextual-danger",
+    "value.text": "type-control-label",
+    "value.text-color": "color-foreground-primary",
+    "value.text-color@disabled": "color-disabled-foreground",
+    "value.text@placeholder": "type-input-text",
+    "value.text-color@placeholder": "color-foreground-placeholder",
+    "indicator.icon-size": "size-icon-sm",
+    "indicator.icon-color": "color-foreground-secondary",
+    "indicator.motion": "motion-input-tab-duration",
+    "indicator.motion@easing": "motion-control-easing",
+    "indicator-glyph.icon-size": "size-icon-sm",
+    "menu.gap": "space-inline-xs",
+    "menu.fill": "color-background-surface-primary",
+    "menu.radius": "radius-field",
+    "menu.stroke-width": "x-dropdown-stroke",
+    "menu.stroke": "color-border-primary",
+    "menu.height": "x-dropdown-menu-height",
+    "menu.shadow": "color-component-input-shadow-soft",
+    "menu.shadow@offset": "x-dropdown-shadow-offset",
+    "menu.shadow@blur": "x-dropdown-shadow-blur",
+    "menu.shadow@spread": "x-dropdown-shadow-spread",
+    "menu.shadow@secondary-offset": "x-dropdown-shadow-secondary-offset",
+    "menu.shadow@secondary-blur": "x-dropdown-shadow-secondary-blur",
+    "menu.motion": "motion-input-control-duration",
+    "menu.motion@easing": "motion-tooltip-easing",
+    "menu.opacity@enter-start": "x-dropdown-hidden",
+    "menu.opacity@enter-end": "x-dropdown-visible",
+    "option.min-height": "size-touch-target",
+    "option.padding-inline": "space-input-inline-inset",
+    "option.text": "type-input-text",
+    "option.text-color": "color-foreground-primary",
+    "option.text@selected": "type-control-label",
+    "option.motion": "motion-input-quick-duration",
+    "option.motion@easing": "motion-control-easing",
+    "option.fill@hover": "color-background-surface-secondary",
+    "selected-glyph.icon-size": "size-icon-sm",
+    "selected-glyph.gap": "space-stack-sm",
+    "selected-glyph.icon-color": "color-foreground-primary",
+    "help.gap": "space-inline-xs",
+    "help.padding-inline": "space-input-inline-inset",
+    "help.text": "type-input-helper",
+    "help.text-color": "color-foreground-secondary",
+    "help.text-color@error": "color-background-contextual-danger"
+  },
+  "spacing": [
+    {
+      "relation": "trigger edge ↔ content",
+      "level": 3,
+      "token": "space-input-inline-inset"
+    },
+    {
+      "relation": "trigger top/bottom ↔ content",
+      "level": 3,
+      "token": "space-input-block-inset"
+    },
+    {
+      "relation": "label ↔ value",
+      "level": 1,
+      "token": "space-input-label-gap"
+    },
+    {
+      "relation": "content ↔ indicator",
+      "level": 2,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "trigger ↔ menu / help",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "option label ↔ selected glyph",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "dropdown.phan-biet-e7f61a",
+      "rule": "Chọn một giá trị trong form hay để lọc thì dùng ô chọn này, không dùng menu hành động.",
+      "type": "phan-biet",
+      "related": [
+        "dropdown-menu"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/menu/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+        }
+      ]
+    },
+    {
+      "code": "dropdown.trang-thai-816ccc",
+      "rule": "Có lựa chọn mặc định hợp lý thì chọn sẵn; không có mới để lời nhắc chọn.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/selection-and-input/select.mdx"
+        }
+      ]
+    },
+    {
+      "code": "dropdown.noi-dung-645590",
+      "rule": "Luôn có nhãn nói rõ chọn gì, không thay nhãn bằng placeholder.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "container",
+      "required": true
+    },
+    {
+      "slot": "trigger",
+      "required": true
+    },
+    {
+      "slot": "content",
+      "required": true
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": true
+    },
+    {
+      "slot": "indicator",
+      "required": true
+    },
+    {
+      "slot": "indicator-glyph",
+      "required": false
+    },
+    {
+      "slot": "menu",
+      "required": false
+    },
+    {
+      "slot": "option",
+      "required": false
+    },
+    {
+      "slot": "option-label",
+      "required": false
+    },
+    {
+      "slot": "selected-glyph",
+      "required": false
+    },
+    {
+      "slot": "help",
+      "required": false
+    }
+  ]
+}

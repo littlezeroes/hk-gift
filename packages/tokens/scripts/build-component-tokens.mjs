@@ -1,0 +1,11 @@
+import fs from 'node:fs';import * as T from '../src/tokens/generated.ts';
+const contract=JSON.parse(fs.readFileSync('tokens/components.json','utf8'));
+const namespaces={space:T.space,spaceLegacy:T.spaceLegacy,radius:T.radius,palette:T.palette,text:T.text,metrics:T.themeMetrics.light,colors:T.themes.light};
+function resolve(ref){let value=namespaces;for(const key of ref.split('.'))value=value?.[key];if(value===undefined)throw Error('Unresolved semantic alias '+ref);return value;}
+const literal=value=>JSON.stringify(value);
+let result="/* GENERATED from tokens/components.json. Component roles preserve the existing rendered values. */\nimport * as foundation from './generated';\n\nexport const componentTokens = {\n";
+let count=0;
+for(const [owner,roles]of Object.entries(contract.tokens)){if(!/^[A-Za-z]+$/.test(owner))throw Error('Nonsemantic component token owner '+owner);result+=`  ${owner}: {\n`;for(const [name,definition]of Object.entries(roles)){if(!/^[A-Za-z]+$/.test(name))throw Error('Nonsemantic role '+owner+'.'+name);let expression;if(definition.ref){resolve(definition.ref);expression='foundation.'+definition.ref.replace(/^metrics\./,'themeMetrics.light.').replace(/^colors\./,'themes.light.');}else expression=literal(definition.value);result+=`    ${name}: ${expression},\n`;count++;}result+='  },\n';}result+='} as const;\n';
+result+=`\nfunction resolveReference<T>(reference:string,environment:Record<string,unknown>,fallback:T):T {\n const path=reference.split('.');let value:unknown=environment;for(const key of path)value=(value as Record<string,unknown>|undefined)?.[key];return value===undefined?fallback:value as T;\n}\n\nexport function resolveComponentTokens(environment:Record<string,unknown>):typeof componentTokens {\n return {\n`;
+for(const [owner,roles]of Object.entries(contract.tokens)){result+=`  ${owner}: {\n`;for(const [name,definition]of Object.entries(roles))result+=`    ${name}: ${definition.ref?`resolveReference(${literal(definition.ref)},environment,componentTokens.${owner}.${name})`:`componentTokens.${owner}.${name}`},\n`;result+='  },\n';}result+=' };\n}\n';
+fs.writeFileSync('src/tokens/components.generated.ts',result);console.log(`Component tokens: ${count} semantic roles; no number-based ids; all aliases resolved.`);

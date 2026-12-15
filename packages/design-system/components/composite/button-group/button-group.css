@@ -1,0 +1,17 @@
+/* ButtonGroup layout contract: spec.json. Buttons own their paint. */
+@layer utilities {
+  .vp-button-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vp-space-action-gap);
+  }
+
+  .vp-button-group-action {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vp-button-group[data-layout="horizontal"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

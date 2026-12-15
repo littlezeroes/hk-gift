@@ -1,0 +1,71 @@
+/* GENERATED — do not edit */
+{
+  "id": "glass-surface",
+  "name": "GlassSurface",
+  "tier": "composite",
+  "purpose": "Apply the existing Home lens material to a content surface.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-component-glass-action",
+    "color-component-glass-ink",
+    "color-component-glass-muted",
+    "color-component-glass-shadow-faint",
+    "color-component-glass-shadow-strong",
+    "color-component-glass-surface",
+    "motion-surface-glass-thumb-duration",
+    "motion-surface-glass-thumb-easing",
+    "radius-card",
+    "radius-chip",
+    "radius-surface-glass-thumb",
+    "size-surface-caption",
+    "size-surface-compact-control",
+    "size-surface-connector-offset",
+    "size-surface-focus-stroke",
+    "size-surface-glass-edge",
+    "size-surface-glass-maximum",
+    "size-surface-glass-thumb",
+    "size-surface-home-area",
+    "size-surface-home-width",
+    "size-surface-key-gap",
+    "size-surface-key-inset",
+    "size-surface-leading-icon",
+    "size-surface-overlay-blur",
+    "size-surface-pin-dot",
+    "size-surface-search-dock",
+    "size-surface-stroke",
+    "space-inline-sm",
+    "space-inline-xs",
+    "space-input-label-gap",
+    "space-screen-inset",
+    "space-section-gap",
+    "space-stack-lg",
+    "space-stack-md",
+    "type-caption-s-line-height",
+    "type-caption-s-size",
+    "type-caption-s-weight"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

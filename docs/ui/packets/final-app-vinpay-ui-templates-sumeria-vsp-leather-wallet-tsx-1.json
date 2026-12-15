@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-ui-templates-sumeria-vsp-leather-wallet-tsx-1",
+ "title": "DLS final: app/(vinpay)/ui-templates/sumeria/vsp/leather-wallet.tsx part 1",
+ "prompt": "DLS packet final-app-vinpay-ui-templates-sumeria-vsp-leather-wallet-tsx-1. In `app/(vinpay)/ui-templates/sumeria/vsp/leather-wallet.tsx` replace EVERY literal on these lines (26 uses) with DLS tokens:\n- 105 [color]: `const TRI_BLACK={\"--lw-card-balance\":\"linear-gradient(115deg,var(--vp-palette-wallet-card-material-lw-card-balance) 30%,var(--vp-palette-wallet-card-material-lw`\n- 107 [color]: `\"--lw-card-balance\":\"linear-gradient(115deg,var(--vp-palette-dark-matter-transparent) 30%,var(--vp-palette-ui-foundation-glass) 46%,var(--vp-palette-dark-matter`\n- 108 [color]: `\"--lw-earn-bg\":\"linear-gradient(115deg,var(--vp-palette-dark-matter-transparent) 30%,var(--vp-palette-vinclub-ref-layouts-line-3) 46%,var(--vp-palette-dark-matt`\n- 216 [color]: `const barTone=scheme?.bar&&scheme.bar.ink===walletInk.light&&!walletDark?{bg:\"var(--vp-palette-ui-foundation-overlay-evaluated)\",ink:walletInk.dark}:scheme?.bar`\n- 233 [color]: `if(k===\"carbon\"){setSkinImg(\"repeating-linear-gradient(45deg,var(--vp-palette-wallet-card-material-overlay) 0 2px,var(--vp-palette-cta-material-cta-shadow-layer`\n- 235 [color]: `const veil=walletDark?\"var(--vp-palette-wallet-card-material-veil)\":\"var(--vp-palette-vinclub-v2-ob-line)\";`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-ui-templates-sumeria-vsp-leather-wallet-tsx-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/leather-wallet.tsx"
+ ],
+ "uses": 26,
+ "minDrop": 21,
+ "allowedPaths": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/leather-wallet.tsx",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/ui-templates/sumeria/vsp/leather-wallet.tsx"
+ ]
+}

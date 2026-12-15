@@ -1,0 +1,37 @@
+@reference "../../../globals.css";
+.screen { position: relative; width: 390px; max-width: 100%; min-height: 100dvh; margin: auto; background: var(--background); color: var(--foreground); }
+.header { position: relative; }
+.smsHeading { padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 2); font-family: var(--font-body-family); }
+.bankLogo { width: 64px; height: 64px; margin-bottom: calc(var(--spacing) * 4); background: var(--secondary); display: flex; align-items: center; justify-content: center; }
+.smsHeading h1 {
+ @apply typo-title-l; }
+.smsHeading p { margin-top: calc(var(--spacing) * 2); white-space: pre-wrap; @apply typo-body-m; }
+.smsHeading strong { font-weight: 600; }
+.smsPins { padding: calc(var(--spacing) * 5) calc(var(--spacing) * 4); }
+.pins { width: 100%; gap: calc(var(--spacing) * 2); }
+.error { margin-top: calc(var(--spacing) * 2); color: var(--foreground-danger); @apply typo-body-xs; }
+.bottom { position: fixed; bottom: 0; left: 0; right: 0; max-width: 390px; margin: auto; }
+.footer { position: static; padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) calc(var(--spacing) * 4); }
+.bankBody { position: relative; width: 100%; padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4); }
+.step { display: flex; gap: calc(var(--spacing) * 4); align-items: flex-start; }
+.step:first-child { padding-bottom: calc(var(--spacing) * 8); }
+.marker { position: relative; width: 18px; height: 18px; margin-top: calc(var(--spacing) * 0.5); flex: none; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--brand-foreground); @apply typo-body-s; }
+.step:first-child .marker::after { content: ""; position: absolute; top: 24px; left: 8px; width: 2px; background: var(--border); height: calc(100% + 136px); }
+.copy { flex: 1; min-width: 0; }
+.copy h1, .copy h2 {
+ @apply typo-title-s-subtle; }
+.copy h1 { width: 240px; }
+.copy strong { font-weight: 700; }
+.hint { margin-top: calc(var(--spacing) * 1); }
+.copy > button:last-child { margin-top: calc(var(--spacing) * 4); }
+.pinHeading { height: 24px; display: flex; align-items: center; justify-content: space-between; }
+.bankPins { margin-top: calc(var(--spacing) * 3); }
+.handoff { max-width: 390px; }
+.handoff > div[data-sheet-scroll] { padding: 0; overflow: visible; flex: none; }
+.handoff > div:last-child { display: none; }
+.handoffCopy { padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4); }
+.handoffCopy h2 {
+ @apply typo-title-m-subtle; }
+.handoffCopy p { margin-top: calc(var(--spacing) * 2); @apply typo-body-s; }
+.handoffFooter { position: static; padding-inline: calc(var(--spacing) * 4); }
+.pins input{ min-width: 0; flex: 1 1 0; max-width: 48px; }

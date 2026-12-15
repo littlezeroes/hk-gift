@@ -1,0 +1,52 @@
+
+.vk-phone .vc-onboarding{--background:var(--color-grey-00);--foreground:var(--color-grey-950);--foreground-secondary:var(--color-grey-700);position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;color:var(--foreground);background:linear-gradient(145deg,var(--color-yellow-100),var(--color-yellow-50) 60%,var(--color-grey-00));isolation:isolate}
+.vc-onboarding-header{flex:none}
+.vc-onboarding-header>div:first-child{background:transparent;color:var(--foreground)}
+.vc-onboarding-bars{display:flex;gap:6px;padding-inline:22px}
+.vc-onboarding-bars button{flex:1;min-height:24px;display:flex;align-items:center;background:transparent}
+.vc-onboarding-bars button>span{width:100%;height:3px;border-radius:var(--radius-8);background:color-mix(in srgb,var(--foreground) 15%,transparent)}
+.vc-onboarding-bars button[data-complete]>span{background:var(--foreground)}
+.vc-onboarding-nav{display:flex;justify-content:flex-end;padding-inline:22px;height:36px;align-items:center}
+.vc-onboarding-nav button{width:36px;height:36px;padding:0}
+.vc-onboarding-nav button>span:first-child,.vc-onboarding-step button>span:first-child{background:transparent}
+.vc-onboarding-content{position:relative;flex:none;padding-top:12px;padding-bottom:12px;min-width:0}
+.vc-onboarding-kicker{font-size:10px;line-height:16px;font-weight:600;letter-spacing:.7px;color:var(--foreground-secondary);white-space:normal}
+.vk-phone .vc-onboarding h1{font-size:28px;line-height:34px;letter-spacing:-.7px;font-weight:650;margin-top:8px;white-space:normal;overflow:visible;word-break:normal}
+.vc-onboarding-description{font-size:13px;line-height:20px;margin:12px 0 0;padding-left:18px;list-style:disc;color:var(--foreground-secondary)}
+.vc-onboarding-description li{padding-left:2px;margin-top:5px}
+.vc-story-art{position:relative;flex:1;min-height:120px;margin:0 22px;overflow:hidden}
+.vc-story-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vc-story-rive{position:absolute;inset:0;width:100%;height:100%}
+.vc-story-art[data-rive-ready=true]>img{visibility:hidden}
+.vc-onboarding-footer{flex:none;display:flex;flex-direction:column;gap:8px;padding-top:8px;padding-bottom:8px}
+.vc-onboarding-step{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--foreground-secondary)}
+.vc-onboarding-step button{width:36px;height:36px;min-height:36px;padding:0}
+.vc-onboarding-step button:disabled{opacity:.25}
+.vc-onboarding-later>span:first-child{background:color-mix(in srgb,var(--color-grey-00) 65%,transparent)}
+.vc-onboarding-later{color:var(--foreground)!important}
+.vc-onboarding-footer>div:last-child{align-self:center;border-radius:var(--radius-8);margin-top:4px}
+@media(max-height:700px){.vk-phone .vc-onboarding h1{font-size:24px;line-height:29px}.vc-onboarding-description{font-size:12px;line-height:18px}.vc-story-art{min-height:90px}.vc-onboarding-footer{gap:4px}}
+
+/* Campaign artwork fills the complete story, behind the copy and CTA. */
+.vk-phone .vc-onboarding{--foreground:var(--color-grey-00);--foreground-secondary:var(--color-grey-00);background:var(--color-blue-950);overflow:hidden}
+.vc-story-art{position:absolute;inset:0;z-index:-2;flex:none;min-height:0;margin:0;overflow:hidden}
+.vc-story-art>img{object-fit:cover;width:100%;height:100%}
+.vc-story-rive{width:100%;height:100%}
+.vc-onboarding::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--color-grey-950) 68%,transparent),color-mix(in srgb,var(--color-grey-950) 35%,transparent) 36%,transparent 60%,color-mix(in srgb,var(--color-grey-950) 50%,transparent))}
+.vc-onboarding-footer{margin-top:auto}
+.vc-onboarding-footer .w-full{--foreground:var(--color-grey-950);--background:var(--color-grey-00)}
+.vc-onboarding-description{max-width:320px;text-shadow:0 1px 8px color-mix(in srgb,var(--color-grey-950) 35%,transparent)}
+.vc-onboarding-footer>div:last-child{background:var(--color-grey-00)}
+
+/* Keep the source art's quiet upper zone behind the text. */
+.vc-story-art>img{object-fit:cover;object-position:center bottom}
+.vc-onboarding-content{padding-top:8px;padding-bottom:12px}
+.vk-phone .vc-onboarding h1{font-size:26px;line-height:31px;margin-top:6px}
+.vc-onboarding-description{font-size:12px;line-height:18px;margin-top:10px}
+.vc-onboarding-description li{margin-top:4px}
+
+/* White CTA on the full-bleed onboarding artwork. */
+.vk-phone .vc-onboarding-footer>.w-full{--foreground:var(--color-grey-00);--background:var(--color-grey-950);--btn-primary-bg:var(--color-grey-00);--btn-primary-fg:var(--color-grey-950);color:var(--color-grey-950)}
+.vk-phone .vc-onboarding-footer>.w-full>span[aria-hidden]{background:var(--color-grey-00)}
+.vk-phone .vc-onboarding-footer>.w-full>span:last-child{color:var(--color-grey-950)}
+.vk-phone .vc-onboarding-footer>.w-full{--vinclub-cta-bg:var(--color-grey-00);--vinclub-cta-fg:var(--color-grey-950)}

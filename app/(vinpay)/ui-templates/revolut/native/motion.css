@@ -1,0 +1,144 @@
+/*
+ * Tầng chuyển động — thông số lấy từ motion breakdown của 60fps.design/apps/revolut.
+ * Mỗi recipe ghi rõ shot nguồn. Chỉ dựng lại CHUYỂN ĐỘNG (thời lượng, easing,
+ * thứ tự state), không chép asset/brand của app.
+ *
+ * Quy đổi motion_params của 60fps sang web:
+ *   timing  fast→220ms · medium→420ms · slow→640ms
+ *   easing  spring + springiness "subtle"  → cubic-bezier(.32,.72,0,1)   (mượt, không nảy)
+ *           spring + springiness "bouncy"  → cubic-bezier(.34,1.26,.64,1) (nảy nhẹ)
+ *   stagger subtle → 40ms/phần tử
+ */
+[data-rev] {
+  /* thời lượng lấy từ settle time của spring thật trong spring.css */
+  --rev-fast: 220ms;
+  --rev-med: var(--rev-spring-ms, 343ms);
+  --rev-slow: 640ms;
+  /* --rev-spring / --rev-spring-pop / --rev-spring-snap định nghĩa ở spring.css
+     (port từ .spring(response:dampingFraction:) của code 60fps MCP) */
+  --rev-spring-bounce: var(--rev-spring-pop, cubic-bezier(.34,1.26,.64,1));
+  --rev-stagger: 40ms;
+}
+
+/* ── Chạm hàng · mọi màn list ─────────────────────────────────────── */
+.rev-row[data-press] { transition: background-color var(--rev-fast) var(--rev-spring); cursor: pointer; }
+.rev-row[data-press]:active { background: color-mix(in srgb, var(--rev-fg) 8%, transparent); }
+
+/* ── Pill chọn: kéo giãn rồi trượt tới mục mới ────────────────────
+ * shot: revolut-number-of-transactions-interaction (tap · spring · subtle)
+ * Pill giãn ngang khi đang bay, co lại khi tới nơi → cảm giác đàn hồi.
+ */
+.rev-m-segment { position: relative; display: flex; }
+.rev-m-segment-pill { position: absolute; top: 0; bottom: 0; border-radius: var(--vp-radius-chip); background: var(--rev-pill);
+  transition: transform var(--rev-med) var(--rev-spring), width var(--rev-med) var(--rev-spring); }
+.rev-m-segment[data-moving="true"] .rev-m-segment-pill { transform: scaleX(1.08); }
+
+/* ── Mở/đóng chiều cao + hàng hiện dần ──────────────────────────────
+ * cùng shot: container cao dần, các hàng mới hiện lệch nhau 40ms
+ */
+.rev-m-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--rev-med) var(--rev-spring); }
+.rev-m-expand[data-open="true"] { grid-template-rows: 1fr; }
+.rev-m-expand > * { overflow: hidden; min-height: 0; }
+.rev-m-stagger > * { opacity: 0; transform: translateY(6px);
+  transition: opacity var(--rev-med) var(--rev-spring), transform var(--rev-med) var(--rev-spring); }
+.rev-m-expand[data-open="true"] .rev-m-stagger > * { opacity: 1; transform: none; }
+.rev-m-stagger > *:nth-child(1) { transition-delay: 0ms}
+.rev-m-stagger > *:nth-child(2) { transition-delay: calc(var(--rev-stagger) * 1)}
+.rev-m-stagger > *:nth-child(3) { transition-delay: calc(var(--rev-stagger) * 2)}
+.rev-m-stagger > *:nth-child(4) { transition-delay: calc(var(--rev-stagger) * 3)}
+.rev-m-stagger > *:nth-child(5) { transition-delay: calc(var(--rev-stagger) * 4)}
+
+/* ── Vệt sáng quét viền nút CTA ──────────────────────────────────────
+ * shot: revolut-coachmark-button-highlight-glow-interaction (idle · subtle)
+ * Một vệt sáng chạy vòng quanh viền nút để kéo mắt, lặp chậm.
+ */
+.rev-m-sweep { position: relative; overflow: hidden; }
+.rev-m-sweep::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--rev-fg) 55%, transparent) 50%, transparent 62%);
+  transform: translateX(-120%); animation: rev-sweep 2.6s var(--rev-spring) infinite; }
+@keyframes rev-sweep { 0% { transform: translateX(-120%)} 55%, 100% { transform: translateX(120%)} }
+
+/* ── Vòng sáng nhấp nháy quanh nút nhanh ─────────────────────────────
+ * shot: revolut-feature-buttons-coachmark-border-pulse-interaction
+ */
+.rev-m-pulse { position: relative; }
+.rev-m-pulse::before { content: ""; position: absolute; inset: var(--uit-space-neg-3); border-radius: inherit;
+  border: 2px solid var(--rev-accent); opacity: 0; animation: rev-pulse 1.8s var(--rev-spring) infinite; }
+@keyframes rev-pulse { 0% { opacity: 0; transform: scale(.94)} 45% { opacity: 1} 100% { opacity: 0; transform: scale(1.06)} }
+
+/* ── Sheet trồi lên từ đáy ───────────────────────────────────────────
+ * shot: revolut-create-close-pocket-interaction (bottom-sheet · slide · spring)
+ */
+.rev-m-sheet { transform: translateY(100%); transition: transform var(--rev-med) var(--rev-spring); }
+.rev-m-sheet[data-open="true"] { transform: none; }
+.rev-m-scrim { opacity: 0; transition: opacity var(--rev-med) var(--rev-spring); }
+.rev-m-scrim[data-open="true"] { opacity: 1; }
+
+/* ── Toggle iOS: núm trượt + nền đổi màu ─────────────────────────── */
+.rev-toggle { transition: background-color var(--rev-fast) var(--rev-spring); }
+.rev-toggle::after { transition: left var(--rev-fast) var(--rev-spring-bounce); }
+
+/* ── Số đếm nhảy bậc (hero amount) ───────────────────────────────────
+ * shot: revolut-graph-glow-drag-interaction (ticker · counter)
+ */
+.rev-m-ticker { font-variant-numeric: tabular-nums; transition: color var(--rev-fast) var(--rev-spring); }
+
+/* ── Crossfade nội dung carousel ─────────────────────────────────────
+ * shot: revolut-feature-intro-value-prop-swipe-animation (crossfade · medium)
+ */
+.rev-m-crossfade > * { transition: opacity var(--rev-med) var(--rev-spring); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rev] * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ── Đường biểu đồ tự vẽ từ trái sang khi màn mở ────────────────────
+ * shot: revolut-graph-glow-load-animation · revolut-graph-trail-load-animation
+ * (draw · reveal · timing balanced). Dùng stroke-dashoffset trên <path>.
+ * Bản glow thêm một lớp path thứ hai bị blur nằm dưới.
+ */
+.rev-m-draw path { stroke-dasharray: var(--rev-len, 1000); stroke-dashoffset: var(--rev-len, 1000);
+  animation: rev-draw var(--rev-slow) var(--rev-spring) forwards; }
+@keyframes rev-draw { to { stroke-dashoffset: 0} }
+.rev-m-draw-glow { filter: blur(6px); opacity: .55; }
+
+/* ── Chữ số nảy khi đổi bậc ──────────────────────────────────────────
+ * code 60fps: textScale = 1.22 rồi .spring(response: 0.28, dampingFraction: 0.45)
+ */
+.rev-m-numpop { animation: rev-numpop var(--rev-spring-pop-ms, 615ms) var(--rev-spring-pop); transform-origin: center; transform-box: fill-box; }
+@keyframes rev-numpop { from { scale: 1.22} to { scale: 1} }
+
+/* ── Thẻ trong stack hiện lệch nhau khi mở màn ───────────────────────
+ * shot: revolut-number-of-transactions-interaction (reveal · stagger subtle 40ms)
+ */
+.rev-stack > * { animation: rev-rise var(--rev-spring-ms, 343ms) var(--rev-spring, ease-out) both; }
+.rev-stack > *:nth-child(1) { animation-delay: 0ms}
+.rev-stack > *:nth-child(2) { animation-delay: 40ms}
+.rev-stack > *:nth-child(3) { animation-delay: 80ms}
+.rev-stack > *:nth-child(4) { animation-delay: 120ms}
+.rev-stack > *:nth-child(5) { animation-delay: 160ms}
+.rev-stack > *:nth-child(6) { animation-delay: 200ms}
+@keyframes rev-rise { from { opacity: 0; transform: translateY(8px)} to { opacity: 1; transform: none} }
+
+/* ── Sheet trồi lên + lớp phủ hiện dần khi mở ────────────────────────
+ * shot: revolut-create-close-pocket-interaction (bottom-sheet · slide · spring)
+ */
+.rev-sheet { animation: rev-sheet-up var(--rev-spring-snap-ms, 533ms) var(--rev-spring-snap, ease-out) both; }
+@keyframes rev-sheet-up { from { transform: translateY(104%)} to { transform: none} }
+.rev-scrim { animation: rev-fade var(--rev-spring-ms, 343ms) var(--rev-spring, ease-out) both; }
+@keyframes rev-fade { from { opacity: 0} to { opacity: 1} }
+
+/* ── Số tiền lớn nảy nhẹ khi màn mở ──────────────────────────────── */
+.rev-amt, .rev-enter, .rev-hero { animation: rev-amt-in var(--rev-spring-ms, 343ms) var(--rev-spring, ease-out) both; }
+@keyframes rev-amt-in { from { opacity: 0; transform: scale(.94)} to { opacity: 1; transform: none} }
+
+/* ── Hàng bấm được: nền sáng lên khi chạm ───────────────────────── */
+.rev-row[data-press], .rev-prod, .rev-copy { transition: background-color var(--rev-fast) var(--rev-spring, ease); }
+.rev-row[data-press]:active, .rev-prod:active, .rev-copy:active { background: color-mix(in srgb, var(--rev-fg) 8%, transparent); }
+
+/* ── Vành nút quick: thu nhẹ khi chạm ───────────────────────────── */
+.rev-act-circle, .rev-quick-circle { transition: transform var(--rev-fast) var(--rev-spring-pop, ease); }
+.rev-act-item:active .rev-act-circle, .rev-quick-item:active .rev-quick-circle { transform: scale(.9); }
+
+/* thanh tỉ lệ mọc ngang khi mở màn */
+@keyframes rev-grow { from { transform: scaleX(0); transform-origin: left} to { transform: none} }

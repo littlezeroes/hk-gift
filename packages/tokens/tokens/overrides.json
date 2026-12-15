@@ -1,0 +1,1333 @@
+{
+  "$comment": "CODE OVERRIDE LAYER on top of tokens/figma.json (Figma VSP-DLS is NOT edited). Every entry fixes a rule the Figma value breaks (principles/principles.json) and names the Figma change designers must make (figmaSync; full list in loop/reports/figma-sync.md). Applied by scripts/build-tokens.mjs, verified by scripts/gates/tokens.mjs (well-formed + cited; any other drift from figma.json fails). kind: variable = new value for an existing Figma variable in the listed modes only · new = token Figma does not have yet (all modes) · component = a component binding that replaces a Figma instance override / raw value (no token value changes). Values: {Primitive/Path} or {Global Themes/Path} alias, {alias, opacity}, #hex, or a number (metrics, radius).",
+  "version": 1,
+  "decided": "2026-11-06 — user: fixes live in code, Figma gets a sync list. Minimum set that makes gate:theme pass in light, dark and gsm; light values change only where a rule fails in light.",
+  "overrides": [
+    {
+      "id": "OV-01",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Success",
+      "key": "foregroundSuccess",
+      "values": {
+        "light": "#296b4d",
+        "dark": "#b3d8a9"
+      },
+      "rule": "TH-06",
+      "evidence": {
+        "before": "light #00b182: 2.76 on surfacePrimary, 2.57 on successSubtle · gsm #29bd4e: 2.48 / 2.32",
+        "after": "light #005841: 8.49 / 7.92; gsm restored to Figma XanhSM/Green/70 #29bd4e",
+        "audit": "token-audit.json contrastFailures (foregroundSuccess), D-05, TP: success as text",
+        "note": "GreenSM retains its original Figma success colour after user correction. Contrast is reported separately; do not substitute the VSP green ramp."
+      },
+      "figmaSync": "Global Themes › Foreground/Success: VSP Light {Contextual/Green/600} → {Contextual/Green/800}. Keep GreenSM XanhSM/Green/70 unchanged.",
+      "ui": {
+        "rule": "UI-01",
+        "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+        "evidence": {
+          "before": "DLS mint/red/blue status colours",
+          "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+        },
+        "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+      }
+    },
+    {
+      "id": "OV-02",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Danger",
+      "key": "foregroundDanger",
+      "values": {
+        "light": "#9b231b",
+        "dark": "#f4b4a4"
+      },
+      "rule": "TH-06",
+      "evidence": {
+        "before": "light #eb002b: 4.60 on surfacePrimary, 3.85 on dangerSubtle (Button secondary danger) · gsm #d3492d: 4.41 / 4.00",
+        "after": "light #bc0022: 6.64 / 5.56; gsm retains Figma XanhSM/Red/70 #d3492d (user colour correction)",
+        "audit": "token-audit.json contrastFailures (foregroundDanger), D-06"
+      },
+      "figmaSync": "Global Themes › Foreground/Danger: VSP Light {Contextual/Red/500} → {Contextual/Red/600}. Keep GreenSM XanhSM/Red/70 unchanged.",
+      "ui": {
+        "rule": "UI-01",
+        "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+        "evidence": {
+          "before": "DLS mint/red/blue status colours",
+          "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+        },
+        "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+      }
+    },
+    {
+      "id": "OV-03",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Danger",
+      "key": "backgroundContextualDanger",
+      "values": {
+        "dark": "#f4b4a4",
+        "light": "#9b231b"
+      },
+      "rule": "TH-07",
+      "evidence": {
+        "before": "Button primary danger, foregroundWhite on fill: dark #ef3355 3.98 · gsm #d3492d 4.41",
+        "after": "dark #bc0022 6.64; gsm retains Figma XanhSM/Red/70 #d3492d (user colour correction)",
+        "audit": "token-audit.json contrastFailures (Button danger), D-06",
+        "note": "Dark Red/500 would also pass (4.60) but equals light (TH-02), so Red/600. The white label is kept (no component change)."
+      },
+      "figmaSync": "Global Themes › Background/Contextual/Danger: VSP Dark {Contextual/Red/400} → {Contextual/Red/600}. Keep GreenSM XanhSM/Red/70 unchanged.",
+      "ui": {
+        "rule": "UI-01",
+        "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+        "evidence": {
+          "before": "DLS mint/red/blue status colours",
+          "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+        },
+        "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+      }
+    },
+    {
+      "id": "OV-05",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Bold Primary",
+      "key": "borderBoldPrimary",
+      "values": {
+        "light": "{Brand/Grey/400}"
+      },
+      "rule": "TH-05",
+      "evidence": {
+        "before": "vs surfacePrimary: light #d4d4d4 1.48 · gsm #d0d9d9 1.44 (rule ≥ 1.5)",
+        "after": "light #a1a1a1 2.58; gsm restored to Figma XanhSM/Grey/40",
+        "audit": "token-audit.json contrastFailures (borderBoldPrimary), TP-08, D-02",
+        "note": "Brand/Grey has no step between 300 (1.48) and 400; the next step is taken."
+      },
+      "figmaSync": "Global Themes › Border/Bold Primary: VSP Light {Brand/Grey/300} → {Brand/Grey/400}. Keep GreenSM XanhSM/Grey/40 unchanged."
+    },
+    {
+      "id": "OV-06",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Brand",
+      "key": "foregroundBrand",
+      "values": {
+        "dark": "{Brand/Grey/25}"
+      },
+      "rule": "TH-07",
+      "evidence": {
+        "before": "InformMessage action (foregroundBrand on surfacePrimary): dark #080808 on #121212 1.07 (also TH-02: dark = light) · gsm #2dccd3 1.96",
+        "after": "dark #fdfdfd 18.42; gsm restored to Figma #2dccd3 (1.96 on white), no brand colour override",
+        "audit": "token-audit.json TP-01, figmaSuspects 3667:3587",
+        "note": "User reported incorrect GreenSM colour. Keep the original brand cyan; contrast on white remains unresolved and must be addressed by usage, not silently replacing the brand token."
+      },
+      "figmaSync": "Global Themes › Foreground/Brand: VSP Dark {Brand/Grey/1000} → {Brand/Grey/25}. GreenSM retains Figma XanhSM/Cyan/70 (#2dccd3), restored after user reported incorrect brand colour."
+    },
+    {
+      "id": "OV-08",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Brand",
+      "key": "borderBrand",
+      "values": {
+        "dark": "{Brand/Grey/00}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #121212 = light, 1.00 on the dark page (Tab 32 underline, Toggle/Checkbox/Radio on-border vanish) · gsm #2dccd3 1.96",
+        "after": "dark #ffffff 18.73; gsm restored to Figma #2dccd3, no brand border override",
+        "audit": "token-audit.json TP-02"
+      },
+      "figmaSync": "Global Themes › Border/Brand: VSP Dark {Brand/Grey/950} → {Brand/Grey/00}. GreenSM retains Figma XanhSM/Cyan/70 (#2dccd3), restored after user reported incorrect brand colour."
+    },
+    {
+      "id": "OV-09",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Tertiary",
+      "key": "foregroundTertiary",
+      "values": {
+        "dark": "{Brand/Grey/400}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #737373 = light; 3.95 on #121212",
+        "after": "dark #a1a1a1 7.25 (ladder primary 18.4 > secondary 14.9 > tertiary 7.25)",
+        "audit": "token-audit.json TP-04",
+        "note": "gsm tertiary (3.49) already passes TH-03 (≥ 3) and is left as Figma has it."
+      },
+      "figmaSync": "Global Themes › Foreground/Tertiary: VSP Dark {Brand/Grey/500} → {Brand/Grey/400}"
+    },
+    {
+      "id": "OV-10",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Brand-subtle",
+      "key": "backgroundContextualBrandSubtleAlt",
+      "values": {
+        "dark": "{Brand/Grey/900}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #fafafa = light: a light surface on the dark page, foregroundPrimary on it 1.03",
+        "after": "dark #171717, foregroundPrimary #fdfdfd on it 17.62",
+        "audit": "token-audit.json TP-03"
+      },
+      "figmaSync": "Global Themes › Background/Contextual/Brand-subtle (the solid one, not 'Brand subtle'): VSP Dark {Brand/Grey/50} → {Brand/Grey/900}"
+    },
+    {
+      "id": "OV-11",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Warning",
+      "key": "borderWarning",
+      "values": {
+        "dark": "{Contextual/Yellow/400}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #eab308 = light (only *White/*Black/decor* may be fixed)",
+        "after": "dark #facc15 12.23 on #121212 (matches Background/Contextual/Warning dark)",
+        "audit": "theme.json TH-02"
+      },
+      "figmaSync": "Global Themes › Border/Warning: VSP Dark {Contextual/Yellow/500} → {Contextual/Yellow/400}"
+    },
+    {
+      "id": "OV-12",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Component/Background/toast",
+      "key": "componentBackgroundToast",
+      "values": {
+        "dark": "{Brand/Grey/750}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #262626 = light; ToastBar did not use it (filled with foregroundSecondary → a light #e5e5e5 toast in dark)",
+        "after": "dark #343434: toast lifts off the #121212 page; foregroundWhite on it 12.45, action foregroundSuccessOnInverse 7.04",
+        "audit": "token-audit.json TP-10, figmaSuspects 5122:14073"
+      },
+      "figmaSync": "Global Themes › Component/Background/toast: VSP Dark {Brand/Grey/800} → {Brand/Grey/750}"
+    },
+    {
+      "id": "OV-13",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Glass",
+      "key": "backgroundContextualGlass",
+      "values": {
+        "dark": "{Brand/Grey/Overlay button dark}"
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #ffffff29 = light (white 16 % glares on dark content)",
+        "after": "dark #ffffff1a (white 10 %, the existing dark overlay-button step)",
+        "audit": "theme.json TH-02"
+      },
+      "figmaSync": "Global Themes › Background/Contextual/Glass: VSP Dark #ffffff29 → {Brand/Grey/Overlay button dark} #ffffff1a"
+    },
+    {
+      "id": "OV-14",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Glass",
+      "key": "borderGlass",
+      "values": {
+        "dark": {
+          "alias": "Brand/Grey/00",
+          "opacity": 0.24
+        }
+      },
+      "rule": "TH-02",
+      "evidence": {
+        "before": "dark #ffffff59 = light",
+        "after": "dark #ffffff3d (white 24 %): same edge, scaled with the dark glass fill (16 → 10 %)",
+        "audit": "theme.json TH-02"
+      },
+      "figmaSync": "Global Themes › Border/Glass: VSP Dark #ffffff59 → Brand/Grey/00 at 24 % (#ffffff3d)"
+    },
+    {
+      "id": "OV-15",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Button/Secondary/Radius",
+      "key": "buttonSecondaryRadius",
+      "values": {
+        "dark": 100
+      },
+      "rule": "TH-11",
+      "evidence": {
+        "before": "An override incorrectly forced VSP button corners to radius 12.",
+        "after": "VSP Light/Dark use pill corners (radius 100); GreenSM retains radius 12.",
+        "audit": "User correction 2026-11-06: restore the VSP Button radius. Dark secondary uses the same pill shape as light instead of the snapshot anomaly radius 0."
+      },
+      "figmaSync": "Button/Secondary/Radius: VSP Light/Dark radius 100; GreenSM radius 12."
+    },
+    {
+      "id": "NEW-01",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/On-brand",
+      "key": "foregroundOnBrand",
+      "values": {
+        "light": "{Brand/Grey/00}",
+        "dark": "{Brand/Grey/1000}",
+        "gsm": "{Foreground/Inverse}"
+      },
+      "rule": "TH-07",
+      "evidence": {
+        "before": "Button primary / Label special / Checkbox tick used foregroundInverse on the brand fill: gsm white on #2dccd3 1.96. foregroundInverse cannot turn dark in gsm (TH-08: it must stay light on the black Background/Contextual/Inverse)",
+        "after": "light #ffffff on #1f1f1f 16.48; dark #080808 on #ffffff 20.0; gsm restored to foregroundInverse #ffffff on original brand cyan #2dccd3",
+        "audit": "token-audit.json D-01",
+        "note": "User corrected GreenSM: on-brand labels and ticks must remain white as in Figma. Contrast failures are reported, not resolved by silently changing the brand or label colours."
+      },
+      "replaces": [
+        "foregroundInverse on backgroundContextualBrand (Button, Label special, Checkbox, SelectBox, ItemList check)"
+      ],
+      "figmaSync": "Global Themes › add Foreground/On-brand as alias Foreground/Inverse in all modes. GreenSM labels/ticks stay white; do not apply the historical black-label proposal."
+    },
+    {
+      "id": "NEW-02",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/Success-on-inverse",
+      "key": "foregroundSuccessOnInverse",
+      "values": {
+        "light": "{Contextual/Green/600}",
+        "dark": "{Contextual/Green/500}",
+        "gsm": "{XanhSM/Green/70}"
+      },
+      "rule": "TH-07",
+      "evidence": {
+        "before": "Toast action = foregroundSuccess on the toast fill: light with OV-01 #005841 on #262626 1.78 · dark #00dda3 on the old #e5e5e5 fill 1.40",
+        "after": "light #00b182 on #262626 5.48 · dark #00dda3 on #343434 7.04 · gsm #29bd4e on #262626 6.11",
+        "audit": "token-audit.json TP-10"
+      },
+      "replaces": [
+        "foregroundSuccess as the ToastBar action colour"
+      ],
+      "figmaSync": "Global Themes › add Foreground/Success-on-inverse = VSP Light {Contextual/Green/600}, VSP Dark {Contextual/Green/500}, GreenSM {XanhSM/Green/70}; bind ToastBar action label 5122:14061"
+    },
+    {
+      "id": "NEW-03",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/Caret",
+      "key": "foregroundCaret",
+      "values": {
+        "light": "{Button/Primary/Background}",
+        "dark": "{Button/Primary/Background}",
+        "gsm": "{XanhSM/Cyan/80}"
+      },
+      "rule": "P-A11Y-02",
+      "evidence": {
+        "before": "five tokens drew the caret (foregroundSuccess, foregroundInfo, borderBrandSecondary, borderBrand, primitive XanhSM/Cyan/70); light #00b182 2.76 and gsm #2dccd3 1.96 < 3 on surfacePrimary",
+        "after": "VinClub light/dark: shared primary gold; GreenSM: existing cyan caret.",
+        "audit": "token-audit.json missingTokens foregroundCaret"
+      },
+      "replaces": [
+        "FieldShell caretToken (foregroundSuccess / foregroundInfo)",
+        "SearchBar foregroundInfo",
+        "SpecialTextField borderBrandSecondary",
+        "PinInput foregroundSuccess / foregroundDanger / borderBrand / borderDanger",
+        "TextField palette.xanhsmCyan70",
+        "TransactionNote foregroundSuccess"
+      ],
+      "figmaSync": "Bind every caret/indicator to Foreground/Caret; VinClub = primary gold, GreenSM = cyan.",
+      "ui": {
+        "decided": "2026-11-20 — user: con trỏ vàng trong tất cả input; GreenSM giữ caret theo brand."
+      }
+    },
+    {
+      "id": "NEW-04",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Border/Focus-ring",
+      "key": "borderFocusRing",
+      "values": {
+        "light": "{Foreground/Primary}",
+        "dark": "{Foreground/Primary}",
+        "gsm": "{XanhSM/Grey/90}"
+      },
+      "rule": "P-TOKEN-05",
+      "evidence": {
+        "before": "raw #3a4040 (unbound) in TextField GreenSM 40019189:1221 and PIN GreenSM 40019073:1897; the same hex in every mode (black ring on the dark page)",
+        "after": "light #008562 4.63 · dark #33e4b5 11.51 · gsm #3a3f40 10.69 (ΔE 1.0 from the Figma hex)",
+        "audit": "token-audit.json missingTokens borderFocusRing"
+      },
+      "replaces": [
+        "#3a4040"
+      ],
+      "figmaSync": "Global Themes › add Border/Focus-ring = VSP Light {Contextual/Green/700}, VSP Dark {Contextual/Green/400}, GreenSM {XanhSM/Grey/90}; bind the drop-shadow ring of 40019189:1221 and 40019073:1897",
+      "ui": {
+        "rule": "UI-01",
+        "decided": "2026-11-17 — user: giữ màu UI; viền focus ô nhập là màu mực (FG/Primary), không xanh. GreenSM giữ màu riêng."
+      }
+    },
+    {
+      "id": "NEW-05",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Border/Danger-subtle",
+      "key": "borderDangerSubtle",
+      "values": {
+        "light": "{Contextual/Red/200}",
+        "dark": "{Contextual/Red/800}",
+        "gsm": "{XanhSM/Red/30}"
+      },
+      "rule": "P-TOKEN-05",
+      "evidence": {
+        "before": "raw #eebaaf (unbound) error halo in TextField GreenSM 40019189:1243, same hex in dark",
+        "after": "decorative halo per mode: light #f9b2bf, dark #5e0011, gsm #eeb9af (ΔE 0.54 from the Figma hex); the 1.4.11 indicator stays the Border/Danger stroke",
+        "audit": "token-audit.json missingTokens borderDangerSubtle"
+      },
+      "replaces": [
+        "#eebaaf"
+      ],
+      "figmaSync": "Global Themes › add Border/Danger-subtle = VSP Light {Contextual/Red/200}, VSP Dark {Contextual/Red/800}, GreenSM {XanhSM/Red/30}; bind the ring of 40019189:1243"
+    },
+    {
+      "id": "NEW-06",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/Placeholder",
+      "key": "foregroundPlaceholder",
+      "values": {
+        "light": "{Foreground/Tertiary}",
+        "dark": "{Foreground/Tertiary}",
+        "gsm": "{Foreground/Tertiary}"
+      },
+      "rule": "TH-03",
+      "evidence": {
+        "before": "focused placeholder = foregroundTertiary at opacity 0.4: light 1.69 · dark 1.62 · gsm 1.54",
+        "after": "light #737373 4.74 · dark #a1a1a1 7.25 · gsm #828b8c 3.49 (tertiary floor ≥ 3, no opacity)",
+        "audit": "token-audit.json contrastFailures (placeholder), figma 3667:2697"
+      },
+      "replaces": [
+        "foregroundTertiary + opacity 0.4 (FieldShell dim placeholder)",
+        "foregroundTertiary (placeholder)"
+      ],
+      "figmaSync": "Global Themes › add Foreground/Placeholder = alias {Foreground/Tertiary} in all modes; in 3667:2697 remove the 40 % layer opacity and bind the placeholder fill to it"
+    },
+    {
+      "id": "NEW-07",
+      "kind": "new",
+      "new": true,
+      "collection": "Radius",
+      "token": "Radius/14",
+      "key": "r14",
+      "value": 14,
+      "rule": "RA-01",
+      "evidence": {
+        "before": "raw 14 in Uploader (5153:24172) and TransactionNote (6621:1462); DateField r16 − 2",
+        "after": "radius.r14",
+        "audit": "token-audit.json missingTokens r14"
+      },
+      "replaces": [
+        "14"
+      ],
+      "figmaSync": "Radius › add 14; bind the corner radius of 5153:24172 and 6621:1462"
+    },
+    {
+      "id": "NEW-08",
+      "kind": "new",
+      "new": true,
+      "collection": "Effect styles",
+      "token": "Elevation/Raised",
+      "key": "raised",
+      "value": [
+        {
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 8,
+          "blur": 40,
+          "spread": 0,
+          "color": "#0000001a"
+        }
+      ],
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Onboarding: two raw shadows (0 8 40 black 10 %; 0 2 40 black 4 % + 0 8 40 #a8a8a8 12 %)",
+        "after": "elevation.raised 0 8 40 #0000001a for both",
+        "audit": "token-audit.json missingTokens elevation raised"
+      },
+      "replaces": [
+        "0 8 40 rgba(0,0,0,.1)",
+        "0 2 40 rgba(0,0,0,.04), 0 8 40 rgba(168,168,168,.12)"
+      ],
+      "figmaSync": "Effect styles › add Elevation/Raised = drop shadow 0 8 40 0 #0000001a; apply it to the Onboarding card shadows"
+    },
+    {
+      "id": "CMP-01",
+      "kind": "component",
+      "component": "ButtonGroup",
+      "nodes": [
+        "63:217",
+        "63:222"
+      ],
+      "token": "backgroundContextualBrand",
+      "replaces": "Fill override Foreground/Brand on the primary Button instance",
+      "rule": "TH-07",
+      "evidence": {
+        "before": "foregroundInverse label on foregroundBrand fill: dark #080808 on #080808 1.00, gsm 1.96",
+        "after": "Button default fill backgroundContextualBrand: dark 20.0, gsm 4.56 (with NEW-01)",
+        "audit": "token-audit.json figmaSuspects 63:215"
+      },
+      "figmaSync": "[VSP]buttonGroup 63:215 → instances 63:217, 63:222: reset the fill override (back to the Button default Background/Contextual/Brand)"
+    },
+    {
+      "id": "CMP-02",
+      "kind": "component",
+      "component": "FixedBottom",
+      "nodes": [
+        "5633:560"
+      ],
+      "token": "foregroundTertiary",
+      "replaces": "Checkbox stroke override Border/Bold Primary on the T&C checkbox",
+      "rule": "P-A11Y-02",
+      "evidence": {
+        "before": "unchecked boundary borderBoldPrimary 1.48 light / 1.81 dark / 1.44 gsm (< 3)",
+        "after": "Checkbox default foregroundTertiary 4.74 light / 7.25 dark / 3.49 gsm",
+        "audit": "token-audit.json figmaSuspects 5633:560"
+      },
+      "figmaSync": "FixedBottom 5621:1597 → checkbox instance 5633:560: reset the stroke override"
+    },
+    {
+      "id": "CMP-03",
+      "kind": "component",
+      "component": "ToastBar",
+      "nodes": [
+        "5122:14056",
+        "5122:14073",
+        "5122:14061"
+      ],
+      "token": "componentBackgroundToast",
+      "replaces": "Default toast fill Foreground/Secondary (a text token), text Foreground/Inverse, icon/close Background/Surface/Primary, action Foreground/Success",
+      "rule": "TH-07",
+      "evidence": {
+        "before": "dark: a light #e5e5e5 toast; action #00dda3 on it 1.40",
+        "after": "fill componentBackgroundToast + text/icons foregroundWhite: 15.13 light/gsm, 12.45 dark; action foregroundSuccessOnInverse 5.48 / 7.04 / 6.11",
+        "audit": "token-audit.json TP-10, figmaSuspects 5122:14073"
+      },
+      "figmaSync": "ToastBar default 5122:14073: fill → Component/Background/toast; title/body/icon/close → Foreground/White; action 5122:14061 → Foreground/Success-on-inverse"
+    },
+    {
+      "id": "CMP-04",
+      "kind": "component",
+      "component": "ToastBar",
+      "nodes": [
+        "5122:14282",
+        "5122:14374"
+      ],
+      "token": "backgroundContextualDangerSubtle",
+      "replaces": "Raw fills #fff1f2 (error) / #e5fcf6 (success), mapped in code to Decor/Background/Rose-subtle / Green-subtle",
+      "rule": "TH-06",
+      "evidence": {
+        "before": "decor tones (no gsm variant); TH-06 is only guaranteed on the contextual subtle backgrounds",
+        "after": "error backgroundContextualDangerSubtle (foregroundDanger 5.56 light / 7.50 gsm), success backgroundContextualSuccessSubtle (foregroundSuccess 7.92 / 7.98)",
+        "audit": "token-audit.json figmaSuspects 5122:14073"
+      },
+      "figmaSync": "ToastBar error 5122:14282 fill #fff1f2 → Background/Contextual/Danger-subtle; success 5122:14374 fill #e5fcf6 → Background/Contextual/Success-subtle"
+    },
+    {
+      "id": "CMP-05",
+      "kind": "component",
+      "component": "PinInput",
+      "nodes": [
+        "40019073:1899"
+      ],
+      "token": "borderDanger",
+      "replaces": "Raw error ring #eb002b on the GreenSM PIN cell",
+      "rule": "P-TOKEN-05",
+      "evidence": {
+        "before": "#eb002b in every mode (VSP red on the GreenSM brand)",
+        "after": "borderDanger: gsm #d3492d 4.41 (≥ 3 for a ring)",
+        "audit": "token-audit.json bindings 40019073:1899"
+      },
+      "figmaSync": "PIN GreenSM Error 40019073:1899: set explicit mode GreenSM on the variant and bind the drop-shadow ring to Border/Danger"
+    },
+    {
+      "id": "CMP-06",
+      "kind": "component",
+      "component": "ItemList",
+      "nodes": [
+        "401:7351",
+        "63:8887"
+      ],
+      "token": "borderSecondary",
+      "replaces": "Raw image stroke #f1f1f1 → Border/Secondary; dot primitive Swatches/Lime/500 → Decor/Foreground/Lime",
+      "rule": "P-TOKEN-05",
+      "evidence": {
+        "before": "#f1f1f1 in every mode (a light ring on dark); dot bound to a primitive",
+        "after": "borderSecondary light #f5f5f5 / dark #171717 / gsm #f5f6f7; decorForegroundLime #84cc16 (same value)",
+        "audit": "token-audit.json bindings 401:7351, 63:8887"
+      },
+      "figmaSync": "ItemList: image stroke 401:7351 #f1f1f1 → Border/Secondary; dot 63:8887 Swatches/Lime/500 → Decor/Foreground/Lime"
+    },
+    {
+      "id": "CMP-07",
+      "kind": "component",
+      "component": "Uploader, FixedBottom",
+      "nodes": [
+        "5153:24179",
+        "754:10331"
+      ],
+      "token": "elevation.subtle / elevation.sheet",
+      "replaces": "Raw shadows 0 1 2 black 10 % (Uploader remove) and 0 0 40 black 12 % (FixedBottom pill)",
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "two raw shadows, 1 px blur / 3 % alpha away from the nearest effect style",
+        "after": "Elevation/Subtle (0 1 4 10 %) and Elevation/Sheet (0 0 40 15 %)",
+        "audit": "token-audit.json bindings 5153:24179, 754:10331"
+      },
+      "figmaSync": "Uploader remove 5153:24179: apply Elevation/Subtle; FixedBottom pill 754:10331: apply Elevation/Sheet"
+    },
+    {
+      "id": "NEW-09",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/Hint",
+      "key": "foregroundHint",
+      "values": {
+        "light": "{Foreground/Tertiary}",
+        "dark": "{Foreground/Tertiary}",
+        "gsm": "{Foreground/Tertiary}"
+      },
+      "rule": "TH-03",
+      "evidence": {
+        "before": "Hints reused foregroundSecondary (#262626 light/gsm, #e5e5e5 dark), making helpers/resting prompts nearly as strong as content.",
+        "after": "Dedicated hint role aliases the existing tertiary foreground without recoloring the brand palette.",
+        "decision": "User 2026-11-06: all hint text colors are too dark. Bind helpers/placeholders and editor explanations to this role; keep entered values, field labels, errors and essential metadata distinct.",
+        "limits": "GSM original tertiary is 3.49:1 on white. Preserve original palette and do not use this role for essential instructions.",
+        "audit": "User review 2026-11-06; FieldShell help/resting prompts, SearchBar placeholders, ItemList captions/subMetadata and Studio Control descriptions."
+      },
+      "figmaSync": "Add Foreground/Hint alias to Foreground/Tertiary in each mode; review helper/resting-label/search-placeholder/caption bindings separately from actual content."
+    },
+    {
+      "id": "OV-17",
+      "kind": "variable",
+      "collection": "Radius",
+      "token": "Radius/card",
+      "key": "card",
+      "value": 16,
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Semantic radius.card=28.",
+        "after": "Semantic radius.card=16; raw radius scale and full-circle token unchanged.",
+        "audit": "User 2026-11-06: default corners are too rounded."
+      },
+      "figmaSync": "Radius/card 28 → 16 per user preference; primitive radius scale unchanged."
+    },
+    {
+      "id": "NEW-10",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Secondary/Background",
+      "key": "buttonSecondaryBackground",
+      "values": {
+        "light": "{Component/Background/Secondary-btn}",
+        "dark": "{Component/Background/Secondary-btn}",
+        "gsm": "{Component/Background/Secondary-btn}"
+      },
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Secondary button used a surface-primary fill with a visible outline.",
+        "after": "Secondary button uses the original secondary gray fill, foregroundPrimary label, and no border, shadow or blur.",
+        "audit": "User correction 2026-11-06: the secondary button should not be outlined; the gray balance card is correct."
+      },
+      "figmaSync": "Button secondary: Component/Background/Secondary-btn fill, Foreground/Primary label, border width 0; no shadow or blur."
+    },
+    {
+      "id": "NEW-11",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Secondary/Foreground",
+      "key": "buttonSecondaryForeground",
+      "values": {
+        "light": "{Foreground/Primary}",
+        "dark": "{Foreground/Primary}",
+        "gsm": "{Foreground/Primary}"
+      },
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Secondary button used a surface-primary fill with a visible outline.",
+        "after": "Secondary button uses the original secondary gray fill, foregroundPrimary label, and no border, shadow or blur.",
+        "audit": "User correction 2026-11-06: the secondary button should not be outlined; the gray balance card is correct."
+      },
+      "figmaSync": "Button secondary: Component/Background/Secondary-btn fill, Foreground/Primary label, border width 0; no shadow or blur."
+    },
+    {
+      "id": "NEW-12",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Secondary/Outline",
+      "key": "buttonSecondaryOutline",
+      "values": {
+        "light": "{Border/Primary}",
+        "dark": "{Border/Primary}",
+        "gsm": "{Border/Brand}"
+      },
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Secondary button used a surface-primary fill with a visible outline.",
+        "after": "Secondary button uses the original secondary gray fill, foregroundPrimary label, and no border, shadow or blur.",
+        "audit": "User correction 2026-11-06: the secondary button should not be outlined; the gray balance card is correct."
+      },
+      "figmaSync": "Secondary outline token is retained for compatibility; secondary border width is zero."
+    },
+    {
+      "id": "NEW-13",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Secondary/Border/Width",
+      "key": "buttonSecondaryBorderWidth",
+      "values": {
+        "light": 0,
+        "dark": 0,
+        "gsm": 0
+      },
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Secondary button used a surface-primary fill with a visible outline.",
+        "after": "Secondary button uses the original secondary gray fill, foregroundPrimary label, and no border, shadow or blur.",
+        "audit": "User correction 2026-11-06: the secondary button should not be outlined; the gray balance card is correct."
+      },
+      "figmaSync": "Button secondary: Component/Background/Secondary-btn fill, Foreground/Primary label, border width 0; no shadow or blur."
+    },
+    {
+      "id": "CMP-08",
+      "kind": "component",
+      "component": "Badge",
+      "nodes": [
+        "5155:9370",
+        "5155:9376"
+      ],
+      "token": "Foreground/White",
+      "replaces": "Badge inverse text turns black in dark mode.",
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Badge inverse text turns black in dark mode.",
+        "after": "Badge label/number always uses foregroundWhite.",
+        "audit": "Explicit user component review 2026-11-06."
+      },
+      "figmaSync": "Badge label/number always uses foregroundWhite."
+    },
+    {
+      "id": "CMP-09",
+      "kind": "component",
+      "component": "Button",
+      "nodes": [
+        "3549:5585"
+      ],
+      "token": "Button/Secondary/*",
+      "replaces": "Outlined secondary treatment introduced by a mistaken interpretation of user feedback.",
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "Secondary button used a surface-primary fill with a visible outline.",
+        "after": "Secondary button uses the original secondary gray fill, foregroundPrimary label, and no border, shadow or blur.",
+        "audit": "User correction 2026-11-06: the secondary button should not be outlined; the gray balance card is correct."
+      },
+      "figmaSync": "Button secondary: Component/Background/Secondary-btn fill, Foreground/Primary label, border width 0; no shadow or blur."
+    },
+    {
+      "id": "CMP-10",
+      "kind": "component",
+      "component": "ItemList, TextButton",
+      "nodes": [
+        "3549:5572",
+        "5120:11342"
+      ],
+      "token": "Foreground/Brand",
+      "replaces": "ItemList inline text action used legacy success binding.",
+      "rule": "P-TOKEN-02",
+      "evidence": {
+        "before": "ItemList inline text action used legacy success binding.",
+        "after": "Compose the real TextButton, enabled text/icon use foregroundBrand.",
+        "audit": "Explicit user component review 2026-11-06."
+      },
+      "figmaSync": "Compose the real TextButton, enabled text/icon use foregroundBrand."
+    },
+    {
+      "id": "UI-backgroundContextualSuccess",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Success",
+      "key": "backgroundContextualSuccess",
+      "values": {
+        "light": "#296b4d",
+        "dark": "#b3d8a9"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-backgroundContextualSuccessSubtle",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Success-subtle",
+      "key": "backgroundContextualSuccessSubtle",
+      "values": {
+        "light": "#f1f8ea",
+        "dark": "#253525"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-borderSuccess",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Success",
+      "key": "borderSuccess",
+      "values": {
+        "light": "#296b4d",
+        "dark": "#b3d8a9"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-backgroundContextualDangerSubtle",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Danger-subtle",
+      "key": "backgroundContextualDangerSubtle",
+      "values": {
+        "light": "#fff2ec",
+        "dark": "#49251f"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng. 2026-11-19 — user: \"đỏ ở VCL đậm quá, phải đổi token\": light #f6e3db → #fff2ec; 2026-11-19 đồng bộ độ sáng màu subtle VinClub (OKLCH L≈0.97 như Info-subtle và GreenSM, giữ hue): Danger #fff2ec · Warning #fff4dd · Success #f1f8ea (user: \"ngang light, ko phải đặt giống\").",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-borderDanger",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Border/Danger",
+      "key": "borderDanger",
+      "values": {
+        "light": "#9b231b",
+        "dark": "#f4b4a4"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-foregroundWarning",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Warning",
+      "key": "foregroundWarning",
+      "values": {
+        "light": "#77520e",
+        "dark": "#e4cf9a"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-backgroundContextualWarning",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Warning",
+      "key": "backgroundContextualWarning",
+      "values": {
+        "light": "#f59e0b",
+        "dark": "#fbbf24"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng. · 2026-11-18 — user: \"đổi màu token này sang vàng cam\" (icon cảnh báo dialog); chữ cảnh báo (foregroundWarning) giữ nâu để đọc được.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-backgroundContextualWarningSubtle",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Contextual/Warning-subtle",
+      "key": "backgroundContextualWarningSubtle",
+      "values": {
+        "light": "#fff4dd",
+        "dark": "#40311d"
+      },
+      "rule": "UI-01",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "DLS mint/red/blue status colours",
+        "after": "VinClub theme status colours used by the prototype (app/(core)/globals.css)"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-buttonPrimaryBackground",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Primary/Background",
+      "key": "buttonPrimaryBackground",
+      "values": {
+        "light": "#edbb62",
+        "dark": "#edbb62",
+        "gsm": "{Background/Contextual/Brand}"
+      },
+      "rule": "UI-02",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "Primary button filled with Background/Contextual/Brand (black)",
+        "after": "VinClub gold #edbb62, dark-brown label #2b2118, light and dark; GreenSM keeps its brand"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "UI-buttonPrimaryForeground",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Button/Primary/Foreground",
+      "key": "buttonPrimaryForeground",
+      "values": {
+        "light": "#2b2118",
+        "dark": "#2b2118",
+        "gsm": "{Foreground/On-brand}"
+      },
+      "rule": "UI-02",
+      "decided": "2026-11-17 — user: \"giữ màu ở UI\", đưa màu UI (VinClub premium) vào DLS; GreenSM giữ màu riêng.",
+      "evidence": {
+        "before": "Primary button filled with Background/Contextual/Brand (black)",
+        "after": "VinClub gold #edbb62, dark-brown label #2b2118, light and dark; GreenSM keeps its brand"
+      },
+      "figmaSync": "Cập nhật Global Themes VSP light/dark theo màu UI VinClub"
+    },
+    {
+      "id": "OV-48",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Info",
+      "key": "foregroundInfo",
+      "values": {
+        "light": "#1e3a8a"
+      },
+      "rule": "UI-info-navy",
+      "evidence": {
+        "before": "light #155dfc (Blue.700)",
+        "after": "light #1e3a8a (Blue.900, xanh dương đen)",
+        "note": "user 2026-11-18: số tiền Tổng thanh toán xanh lá → xanh dương đen; \"sửa token cũ\" (không thêm token mới)."
+      }
+    },
+    {
+      "id": "UI-foregroundAmountTotal",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Foreground/Amount-total",
+      "key": "foregroundAmountTotal",
+      "values": {
+        "light": "#1e3a8a",
+        "dark": "#93b4f0",
+        "gsm": "#1d858b"
+      },
+      "rule": "UI-amount-total",
+      "decided": "2026-11-19 — user: \"màu xanh đậm là 1 token riêng, ko dùng token xanh của GSM\". Số Tổng thanh toán không đổi theo brand.",
+      "evidence": {
+        "before": "Tổng thanh toán dùng Foreground/Info → GreenSM đổi sang xanh dương sáng của GSM",
+        "after": "token riêng Foreground/Amount-total: VSP xanh dương đen #1e3a8a (dark #60a5fa); GreenSM màu brand tối Cyan.80 #1d858b (user 2026-11-19 \"số tiền xanh dương cần màu brand nhưng tối\")"
+      },
+      "figmaSync": "Thêm biến Foreground/Amount-total vào Global Themes"
+    },
+    {
+      "id": "OV-49",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Surface/Primary",
+      "key": "backgroundSurfacePrimary",
+      "values": {
+        "dark": "#0f0f0f"
+      },
+      "rule": "UI-dark-elevation",
+      "evidence": {
+        "before": "dark #121212",
+        "after": "dark #0f0f0f",
+        "note": "user 2026-11-19 \"darkmode xấu quá … ok sửa đi\": phân lớp bằng độ sáng nền (Apple base/elevated, Material #121212 + overlay), giảm bão hoà màu nhấn — nền màn (base) tối hơn một bậc để các lớp nổi lên."
+      }
+    },
+    {
+      "id": "OV-50",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Surface/Sub-primary",
+      "key": "backgroundSurfaceSubPrimary",
+      "values": {
+        "dark": "#1c1c1c"
+      },
+      "rule": "UI-dark-elevation",
+      "evidence": {
+        "before": "dark #171717",
+        "after": "dark #1c1c1c",
+        "note": "user 2026-11-19 \"darkmode xấu quá … ok sửa đi\": phân lớp bằng độ sáng nền (Apple base/elevated, Material #121212 + overlay), giảm bão hoà màu nhấn — elevated 1 (thân màn, sheet, tờ hoá đơn) sáng hơn nền base rõ ràng."
+      }
+    },
+    {
+      "id": "OV-51",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Background/Surface/Tertiary",
+      "key": "backgroundSurfaceTertiary",
+      "values": {
+        "dark": "#2e2e2e"
+      },
+      "rule": "UI-dark-elevation",
+      "evidence": {
+        "before": "dark #343434",
+        "after": "dark #2e2e2e",
+        "note": "user 2026-11-19 \"darkmode xấu quá … ok sửa đi\": phân lớp bằng độ sáng nền (Apple base/elevated, Material #121212 + overlay), giảm bão hoà màu nhấn — elevated 3 (ô nhập, chip) giữ nhịp tăng sáng đều 8–12%."
+      }
+    },
+    {
+      "id": "OV-52",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Primary",
+      "key": "foregroundPrimary",
+      "values": {
+        "dark": "#ececec"
+      },
+      "rule": "UI-dark-elevation",
+      "evidence": {
+        "before": "dark #fdfdfd",
+        "after": "dark #ececec",
+        "note": "user 2026-11-19 \"darkmode xấu quá … ok sửa đi\": phân lớp bằng độ sáng nền (Apple base/elevated, Material #121212 + overlay), giảm bão hoà màu nhấn — chữ chính không trắng tuyệt đối (~92%)."
+      }
+    },
+    {
+      "id": "OV-53",
+      "kind": "variable",
+      "collection": "Global Themes",
+      "token": "Foreground/Secondary",
+      "key": "foregroundSecondary",
+      "values": {
+        "dark": "#c4c4c4"
+      },
+      "rule": "UI-dark-elevation",
+      "evidence": {
+        "before": "dark #e5e5e5",
+        "after": "dark #c4c4c4",
+        "note": "user 2026-11-19 \"darkmode xấu quá … ok sửa đi\": phân lớp bằng độ sáng nền (Apple base/elevated, Material #121212 + overlay), giảm bão hoà màu nhấn — chữ phụ tách bậc rõ với chữ chính."
+      }
+    },
+    {
+      "id": "UI-headerPaymentBackground",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Background",
+      "key": "headerPaymentBackground",
+      "values": {
+        "light": "#100f0c",
+        "dark": "#100f0c",
+        "gsm": "#9fe2d8"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): nền header thanh toán (VinClub đen ấm · GreenSM trắng như header Lịch sử — user 2026-11-19 \"header ở history và các màn core payment phải same\", chọn \"Core payment theo History\"; thay mint #9fe2d8).",
+      "figmaSync": "Thêm biến Header/Payment/Background vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentForeground",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Foreground",
+      "key": "headerPaymentForeground",
+      "values": {
+        "light": "#ffffff",
+        "dark": "#ffffff",
+        "gsm": "#080808"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): chữ, icon, status bar trên header thanh toán.",
+      "figmaSync": "Thêm biến Header/Payment/Foreground vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentShaderA",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Shader-A",
+      "key": "headerPaymentShaderA",
+      "values": {
+        "light": "#100f0c",
+        "dark": "#100f0c",
+        "gsm": "#d3f5f0"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): shader header · stop A.",
+      "figmaSync": "Thêm biến Header/Payment/Shader-A vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentShaderB",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Shader-B",
+      "key": "headerPaymentShaderB",
+      "values": {
+        "light": "#2c2418",
+        "dark": "#2c2418",
+        "gsm": "#a6e6de"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): shader header · stop B.",
+      "figmaSync": "Thêm biến Header/Payment/Shader-B vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentShaderC",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Shader-C",
+      "key": "headerPaymentShaderC",
+      "values": {
+        "light": "#080807",
+        "dark": "#080807",
+        "gsm": "#a6e6de"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): shader header · stop C.",
+      "figmaSync": "Thêm biến Header/Payment/Shader-C vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentShaderD",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Shader-D",
+      "key": "headerPaymentShaderD",
+      "values": {
+        "light": "#54452a",
+        "dark": "#54452a",
+        "gsm": "#a6e6de"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): shader header · stop D.",
+      "figmaSync": "Thêm biến Header/Payment/Shader-D vào Global Themes"
+    },
+    {
+      "id": "UI-headerPaymentFoil",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Header/Payment/Foil",
+      "key": "headerPaymentFoil",
+      "values": {
+        "light": "#c9a45c",
+        "dark": "#c9a45c",
+        "gsm": "#a6e6de"
+      },
+      "rule": "UI-payment-header",
+      "decided": "2026-11-19 — user: \"màu header của GSM khác … màu này nhưng logo VINPAY, shader nhé\". Header thanh toán đổi theo brand qua token (GreenSM phẳng: shader + foil = màu nền, user 2026-11-19 \"đơn giản hơn, đừng dùng shader\"): đường foil mảnh trên header (14%).",
+      "figmaSync": "Thêm biến Header/Payment/Foil vào Global Themes"
+    },
+    {
+      "id": "UI-cardReceiveShaderA",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Card/Receive/Shader-A",
+      "key": "cardReceiveShaderA",
+      "values": {
+        "light": "#14100a",
+        "dark": "#14100a",
+        "gsm": "#041a1c"
+      },
+      "rule": "UI-receive-card",
+      "decided": "2026-11-19 — user: \"mã nhận tiền: shader gold dark; GSM thì shader màu GSM dark\". Nền thẻ Mã nhận tiền: VinClub đen + vàng · GreenSM đen + teal (GSM Cyan).",
+      "figmaSync": "Thêm biến Card/Receive/Shader-A vào Global Themes"
+    },
+    {
+      "id": "UI-cardReceiveShaderB",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Card/Receive/Shader-B",
+      "key": "cardReceiveShaderB",
+      "values": {
+        "light": "#5c4419",
+        "dark": "#5c4419",
+        "gsm": "#0f4a4e"
+      },
+      "rule": "UI-receive-card",
+      "decided": "2026-11-19 — user: \"mã nhận tiền: shader gold dark; GSM thì shader màu GSM dark\". Nền thẻ Mã nhận tiền: VinClub đen + vàng · GreenSM đen + teal (GSM Cyan).",
+      "figmaSync": "Thêm biến Card/Receive/Shader-B vào Global Themes"
+    },
+    {
+      "id": "UI-cardReceiveShaderC",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Card/Receive/Shader-C",
+      "key": "cardReceiveShaderC",
+      "values": {
+        "light": "#0b0906",
+        "dark": "#0b0906",
+        "gsm": "#021012"
+      },
+      "rule": "UI-receive-card",
+      "decided": "2026-11-19 — user: \"mã nhận tiền: shader gold dark; GSM thì shader màu GSM dark\". Nền thẻ Mã nhận tiền: VinClub đen + vàng · GreenSM đen + teal (GSM Cyan).",
+      "figmaSync": "Thêm biến Card/Receive/Shader-C vào Global Themes"
+    },
+    {
+      "id": "UI-cardReceiveShaderD",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Card/Receive/Shader-D",
+      "key": "cardReceiveShaderD",
+      "values": {
+        "light": "#c99636",
+        "dark": "#c99636",
+        "gsm": "#2dccd3"
+      },
+      "rule": "UI-receive-card",
+      "decided": "2026-11-19 — user: \"mã nhận tiền: shader gold dark; GSM thì shader màu GSM dark\". Nền thẻ Mã nhận tiền: VinClub đen + vàng · GreenSM đen + teal (GSM Cyan).",
+      "figmaSync": "Thêm biến Card/Receive/Shader-D vào Global Themes"
+    },
+    {
+      "id": "UI-bankCardAccentTechcombank",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Techcombank",
+      "key": "bankCardAccentTechcombank",
+      "values": {
+        "light": "#ed1c24",
+        "dark": "#ed1c24",
+        "gsm": "#ed1c24"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Techcombank cho shader thẻ tài khoản liên kết."
+    },
+    {
+      "id": "UI-bankCardAccentVietcombank",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Vietcombank",
+      "key": "bankCardAccentVietcombank",
+      "values": {
+        "light": "#00854a",
+        "dark": "#00854a",
+        "gsm": "#00854a"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Vietcombank cho shader thẻ tài khoản liên kết."
+    },
+    {
+      "id": "UI-bankCardAccentBidv",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Bidv",
+      "key": "bankCardAccentBidv",
+      "values": {
+        "light": "#d4a42b",
+        "dark": "#d4a42b",
+        "gsm": "#d4a42b"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Bidv cho shader thẻ tài khoản liên kết."
+    },
+    {
+      "id": "UI-bankCardAccentVietinbank",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Vietinbank",
+      "key": "bankCardAccentVietinbank",
+      "values": {
+        "light": "#006bad",
+        "dark": "#006bad",
+        "gsm": "#006bad"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Vietinbank cho shader thẻ tài khoản liên kết."
+    },
+    {
+      "id": "UI-bankCardAccentMb",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Mb",
+      "key": "bankCardAccentMb",
+      "values": {
+        "light": "#e21f3d",
+        "dark": "#e21f3d",
+        "gsm": "#e21f3d"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Mb cho shader thẻ tài khoản liên kết."
+    },
+    {
+      "id": "UI-bankCardAccentLpbank",
+      "kind": "new",
+      "new": true,
+      "collection": "Global Themes",
+      "token": "Bank/Card/Accent/Lpbank",
+      "key": "bankCardAccentLpbank",
+      "values": {
+        "light": "#f7941d",
+        "dark": "#f7941d",
+        "gsm": "#f7941d"
+      },
+      "rule": "UI-bank-card",
+      "decided": "2026-11-20 — user comment aa82254c: card clean và shader theo màu bank. Accent identifies the issuing bank; foreground and surface remain semantic theme tokens.",
+      "figmaSync": "Bổ sung Bank/Card/Accent/Lpbank cho shader thẻ tài khoản liên kết."
+    }
+  ]
+}

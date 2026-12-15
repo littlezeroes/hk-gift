@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "otp-phone",
+  "name": "OtpPhone",
+  "tier": "base",
+  "purpose": "Emphasize the destination phone within OTP instructions.",
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Phone content to emphasize, or description content to split around phone numbers."
+    }
+  },
+  "states": [
+    "phone",
+    "masked-phone",
+    "description-without-phone",
+    "non-string-description"
+  ],
+  "tokens": {
+    "root.text": "type-title-xs"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ]
+}

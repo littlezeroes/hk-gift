@@ -1,0 +1,23 @@
+{
+ "id": "final-packages-design-system-components-ui-input-classes-ts-2",
+ "title": "DLS final: packages/design-system/components/ui/input-classes.ts part 2",
+ "prompt": "DLS packet final-packages-design-system-components-ui-input-classes-ts-2. In `packages/design-system/components/ui/input-classes.ts` replace EVERY literal on these lines (9 uses) with DLS tokens:\n- 369 [radius]: `\"data-[range-end=true]:rounded-md\",`\n- 371 [radius]: `\"data-[range-end=true]:rounded-r-md\",`\n- 383 [radius]: `\"data-[range-start=true]:rounded-md\",`\n- 385 [radius]: `\"data-[range-start=true]:rounded-l-md\",`\n- 416 [spacing]: `\"vp-inputs--data-slot-select-value-gap-2\": \"*:data-[slot=select-value]:gap-2\",`\n- 474 [radius]: `\"[&:first-child[data-selected=true]_button]:rounded-l-md\",`\n- 481 [spacing]: `\"vp-inputs--span-last-gap-2\": \"*:[span]:last:gap-2\",`\n- 485 [radius]: `\"[&:last-child[data-selected=true]_button]:rounded-r-md\",`\n- 487 [radius]: `\"[&:nth-child(2)[data-selected=true]_button]:rounded-l-md\",`\nRules:\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-packages-design-system-components-ui-input-classes-ts-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "packages/design-system/components/ui/input-classes.ts"
+ ],
+ "uses": 9,
+ "minDrop": 8,
+ "allowedPaths": [
+  "packages/design-system/components/ui/input-classes.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "packages/design-system/components/ui/input-classes.ts"
+ ]
+}

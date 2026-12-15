@@ -1,0 +1,89 @@
+/* Shared pearl surface and clear glass for the utility widgets. */
+.vh-page .vh-phone .vu-widgets {
+  --utility-widget-surface: var(--vsp-colors-backgroundSurfaceSecondary);
+  --utility-widget-material:
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb,var(--vsp-colors-backgroundContextualWhite) 98%,transparent), transparent 66%),
+    radial-gradient(ellipse at 100% 100%, var(--vp-palette-reference-sumeria-wallet-utility-widget-material-stop-1), transparent 72%), /* dls-allow: hex-color — artwork: widget glass material sheen */
+    linear-gradient(150deg, var(--vsp-colors-backgroundSurfaceSubPrimary), var(--vsp-colors-backgroundSurfaceSecondary));
+}
+.vh-page .vh-phone .vu-earning-entry {
+  background: var(--utility-widget-material); border-radius: var(--vp-radius-card);
+  box-shadow: inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--vp-color-border-primary) 50%,transparent), 0 4px 16px color-mix(in srgb,var(--vp-color-background-contextual-black) 3.5%,transparent);
+}
+.vh-page .vh-phone .vu-earning h2 { margin:0 0 var(--vp-space-stack-sm);font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.3px; }
+.vh-page .vh-phone .vu-earning-title { overflow-wrap:anywhere; }
+
+/* Bills · new: header opens the list; each service is its own button that preselects the type. */
+.vh-page .vh-phone .vu-bill-add {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; overflow: hidden;
+  width: 100%; padding: var(--vp-space-stack-lg) var(--vp-space-card-padding) var(--vp-space-stack-md); border: 0;
+  border-radius: var(--vp-radius-card); corner-shape: superellipse(1.6);
+  background: radial-gradient(ellipse at 100% 100%, rgb(from var(--vp-color-component-reference-sumeria-wallet-bill-add-surface-violet) r g b / 0.38), transparent 70%), linear-gradient(145deg, var(--vp-color-background-surface-sub-primary), var(--vp-color-background-surface-secondary)); /* dls-allow: hex-color — artwork: widget glass material sheen */
+  box-shadow: inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--vp-color-border-primary) 50%,transparent), 0 4px 16px color-mix(in srgb,var(--vp-color-background-contextual-black) 3.5%,transparent);
+}
+.vh-page .vh-phone button.vu-bill-header { display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-lg);width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer; }
+.vh-page .vh-phone button.vu-bill-header:active { opacity:.7; }
+.vh-page .vh-phone .vu-bill-header .vu-bills-copy { display: grid; gap: var(--vp-space-inline-xs); min-width: 0; }
+.vh-page .vh-phone .vu-bill-header .vu-bills-title { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.25px; }
+.vh-page .vh-phone .vu-bill-header .vu-bills-description { font-size: 13px; line-height: 20px; color: var(--color-grey-600); }
+.vh-page .vh-phone .vu-bill-open {
+  position: relative; display: grid; place-items: center; flex: none; box-sizing: border-box;
+  width: 36px; height: 36px; overflow: hidden; color: var(--color-grey-950);
+  border: 1px solid color-mix(in srgb,var(--vp-color-background-contextual-white) 68%,transparent); border-radius: 50%;
+  background: linear-gradient(145deg, color-mix(in srgb,var(--vp-color-background-contextual-white) 50%,transparent), color-mix(in srgb,var(--vp-color-background-contextual-white) 10%,transparent) 58%, rgb(from var(--vp-color-component-reference-sumeria-wallet-bill-open-surface-stone) r g b / 0.24)); /* dls-allow: hex-color — artwork: widget glass material sheen */
+  -webkit-backdrop-filter: blur(12px) saturate(1.12); backdrop-filter: blur(12px) saturate(1.12);
+  box-shadow: inset 0 1px 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent), inset 0 -1px 1px color-mix(in srgb,var(--vp-color-border-bold-primary) 12%,transparent), 0 3px 8px color-mix(in srgb,var(--vp-color-background-contextual-black) 4.5%,transparent);
+}
+.vh-page .vh-phone .vu-bill-open::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, color-mix(in srgb,var(--vp-color-background-contextual-white) 50%,transparent), rgb(from var(--vp-color-component-reference-sumeria-wallet-bill-open-surface-blue) r g b / 0.23) 24%, transparent 43%, rgb(from var(--vp-color-component-reference-sumeria-wallet-bill-open-surface-violet) r g b / 0.2) 62%, rgb(from var(--vp-color-component-reference-sumeria-wallet-bill-open-surface-gold) r g b / 0.22) 82%, color-mix(in srgb,var(--vp-color-background-contextual-white) 30%,transparent)); /* dls-allow: hex-color — artwork: widget glass material sheen */
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vh-page .vh-phone .vu-bill-open { background: var(--vp-color-background-surface-sub-primary); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* DLS outline icons match the wallet actions, with a neutral pearl surface. */
+.vh-page .vh-phone .vu-bill-services { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vp-space-inline-md);width:100%;margin-top:var(--vp-space-stack-xl); }
+.vh-page .vh-phone .vu-bill-service { display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);min-height:84px;padding:0;border:0;background:none;font:inherit;font-size:12px;line-height:16px;font-weight:500;color:var(--color-grey-750);cursor:pointer;-webkit-tap-highlight-color:transparent; }
+.vh-page .vh-phone .vu-bill-service-icon { display:grid;place-items:center;width:56px;height:56px;border-radius:var(--vp-radius-card-compact);corner-shape:superellipse(1.6);background:linear-gradient(145deg,color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent),color-mix(in srgb,var(--vp-color-background-surface-secondary) 80%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-black) 4%,transparent);color:var(--color-grey-950);transition:transform .12s ease-out,background-color .12s; }
+.vh-page .vh-phone .vu-bill-service-icon svg { display:block;width:28px;height:28px; }
+.vh-page .vh-phone .vu-bill-service:active .vu-bill-service-icon { transform:scale(.94);background:var(--color-grey-100); }
+.vh-page .vh-phone .vu-bill-service:focus-visible { outline:none; }
+.vh-page .vh-phone .vu-bill-service:focus-visible .vu-bill-service-icon { outline:2px solid var(--color-grey-950);outline-offset:2px; }
+
+/* Bills · header with the single "Quản lý" entry into the saved list. */
+.vh-page .vh-phone .vu-bills-head { display:flex;align-items:center;justify-content:space-between;min-height:44px; }
+.vh-page .vh-phone .vu-bills-head h2 { margin:0; }
+.vh-page .vh-phone .vu-bills-add { display:inline-flex;align-items:center;gap:var(--vp-space-inline-xs);min-height:44px;margin-right:0;padding:0 var(--vp-space-inline-md);border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--color-grey-950);cursor:pointer; }
+.vh-page .vh-phone .vu-bills-add:active { opacity:.6; }
+/* The header button sits flush with the widget edge, so its ring stays inside its own box. */
+.vh-page .vh-phone .vu-bills-add:focus-visible { outline:var(--vsp-v15-dimension-2px) solid var(--color-grey-950);outline-offset:calc(-1 * var(--vsp-v15-dimension-2px));border-radius:var(--vp-radius-surface-compact); }
+.vh-page .vh-phone .vu-bill-header:focus-visible { outline:var(--vsp-v15-dimension-2px) solid var(--color-grey-950);outline-offset:var(--vsp-v15-space-4px);border-radius:var(--vp-radius-surface-compact); }
+
+/* Bills · saved / due / overdue: urgency line, total only when it adds information, then the next bills. */
+.vh-page .vh-phone .vu-bill-list { display:flex;flex-direction:column;padding:var(--vp-space-stack-lg) 0 var(--vp-space-stack-sm);border-radius:var(--vp-radius-card);corner-shape:superellipse(1.6);
+  background:var(--utility-widget-material);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 95%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-border-primary) 50%,transparent),0 4px 16px color-mix(in srgb,var(--vp-color-background-contextual-black) 3.5%,transparent); }
+.vh-page .vh-phone .vu-bill-total { display:grid;gap:var(--vp-space-inline-xs);padding:0 var(--vp-space-card-padding) var(--vp-space-stack-xs);font-size:var(--vsp-v15-type-size-13px);line-height:var(--vsp-v15-type-leading-20px);color:var(--color-grey-600); }
+.vh-page .vh-phone .vu-bill-total-meta { font-weight:600;color:var(--color-grey-750);overflow-wrap:anywhere; }
+.vh-page .vh-phone .vu-bills[data-state="due"] .vu-bill-total-meta { color:var(--foreground-warning); }
+.vh-page .vh-phone .vu-bills[data-state="overdue"] .vu-bill-total-meta { color:var(--foreground-danger); }
+.vh-page .vh-phone .vu-bill-total-sum { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 var(--vp-space-inline-md); }
+.vh-page .vh-phone .vu-bill-total strong { font-size:var(--vsp-v15-type-size-24px);line-height:var(--vsp-v15-type-leading-32px);font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-grey-950); }
+.vh-page .vh-phone .vu-bill-row { display:flex;align-items:flex-start;gap:var(--vp-space-inline-lg);width:100%;min-height:68px;padding:var(--vp-space-stack-md) var(--vp-space-card-padding);border:0;border-radius:var(--vp-radius-card-medium);background:none;font:inherit;text-align:left;color:var(--color-grey-950);cursor:pointer;-webkit-tap-highlight-color:transparent; }
+.vh-page .vh-phone .vu-bill-row:active { background:color-mix(in srgb,var(--vp-color-background-contextual-black) 4%,transparent); }
+.vh-page .vh-phone .vu-bill-row:focus-visible { outline:2px solid var(--color-grey-950);outline-offset:-2px; }
+.vh-page .vh-phone .vu-bill-row-icon { display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--vp-radius-list-group);corner-shape:superellipse(1.6);background:var(--vp-color-background-contextual-white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-black) 6%,transparent); }
+.vh-page .vh-phone .vu-bill-row-copy { display:grid;gap:var(--vp-space-detail-gap);flex:1;min-width:0; }
+.vh-page .vh-phone .vu-bill-row-title { font-size:15px;line-height:20px;font-weight:600; }
+.vh-page .vh-phone .vu-bill-row-customer { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-18px);color:var(--color-grey-600); }
+.vh-page .vh-phone .vu-bill-row-status { font-size:12px;line-height:16px;color:var(--color-grey-600); }
+.vh-page .vh-phone .vu-bill-row-status[data-tone="warning"] { color:var(--foreground-warning); }
+.vh-page .vh-phone .vu-bill-row-status[data-tone="danger"] { color:var(--foreground-danger);font-weight:600; }
+.vh-page .vh-phone .vu-bill-row-end { display:grid;justify-items:end;gap:var(--vp-space-inline-xs);flex:none;padding-top:var(--vp-space-stack-xs); }
+.vh-page .vh-phone .vu-bill-row-amount { font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap; }
+.vh-page .vh-phone .vu-bill-row-pay { display:inline-flex;align-items:center;gap:var(--vp-space-detail-gap);font-size:12px;line-height:16px;font-weight:600;color:var(--color-grey-950); }
+.vh-page .vh-phone .vu-bill-hidden { margin:0;padding:var(--vp-space-stack-xs) var(--vp-space-card-padding) var(--vp-space-stack-sm);font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-18px);color:var(--color-grey-600); }
+
+/* Bills · paid. */
+.vh-page .vh-phone .vu-bill-focus { display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-detail-stack);padding:var(--vp-space-card-padding-spacious);border-radius:var(--vp-radius-card);background:var(--utility-widget-material);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-black) 5%,transparent); }
+.vh-page .vh-phone .vu-bill-complete { display:flex;align-items:center;gap:var(--vp-space-inline-md);font-size:17px;font-weight:600;color:var(--foreground-success); }
+.vh-page .vh-phone .vu-bill-focus-description { margin:0;font-size:13px;line-height:20px;color:var(--color-grey-600);overflow-wrap:anywhere; }

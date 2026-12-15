@@ -1,0 +1,343 @@
+/* Siri-style "Tìm kiếm hoặc hỏi" on Home. One shell morphs between states; the answer card unfolds from it.
+   Spec: capsule bars (radius 999), panel 32 / card 36; everything rests on one baseline 18px above the nav bar;
+   one ease-in-out curve, no springs, no staged delays; concentric insets (48 bar → 28 glyph at 10, 40 send at 4). */
+
+.ss-root {
+  --ss-ease: cubic-bezier(.65, 0, .35, 1);
+  --ss-dur: 420ms;
+  /* Pill bottom edge 97pt above the screen bottom: 27pt clear above the nav bar (23pt counting the 44pt tap strip).
+     Placed by Joey on the frame (2026-11-04); iOS 27 sits higher (~141pt) only because its Dock is 108pt tall. */
+  --ss-base: 97px;
+  --ss-rest: 88px;            /* thinking pill and answer card: 18px above the nav bar (keyboard is down) */
+  --ss-kb: 0px;               /* keyboard height, set from JS (simulated in the frame, visualViewport on a phone) */
+  --ss-side: 22px;            /* the nav bar's side edges */
+  --ss-bar: 48px;
+  --ss-glass-dark: color-mix(in srgb, var(--color-grey-1000) 82%, transparent);
+  --ss-rim: inset 0 0 0 .5px color-mix(in srgb, var(--color-grey-00) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-grey-00) 14%, transparent);
+  --ss-lift: 0 16px 36px color-mix(in srgb, var(--color-grey-1000) 36%, transparent);
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+:where(.ss-root) button { -webkit-tap-highlight-color: transparent; font: inherit; }
+/* Home sets `.vk-page * { corner-shape: superellipse(1.6) }`; on a 999px radius that squares the capsule off.
+   Capsules and the droplet stay truly round; the panel and card keep the system squircle. */
+.vk-page .ss-root :is(.ss-shell, .ss-send, .ss-prompt, .ss-row, .ss-close, .ss-action, .ss-follow, .ss-ribbon, .ss-dots i, .ss-shell::before) { corner-shape: round; }
+.ss-root :is(button, input):focus-visible { outline: 2px solid var(--color-grey-00); outline-offset: 2px; }
+
+.ss-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-grey-1000) 40%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transition: opacity var(--ss-dur) var(--ss-ease); pointer-events: none; }
+.ss-root:not([data-state="idle"]) .ss-scrim { opacity: 1; pointer-events: auto; }
+
+/* ---------- the shell ---------- */
+.ss-shell {
+  position: absolute; left: 50%; bottom: var(--ss-base); width: 112px; height: 36px; border-radius: 999px;
+  transform: translateX(-50%); overflow: hidden; pointer-events: auto; isolation: isolate;
+  background: rgba(255, 255, 255, .58); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .7), 0 6px 18px color-mix(in srgb, var(--color-grey-1000) 12%, transparent);
+  transition-property: bottom, width, height, background-color, box-shadow, opacity, transform;
+  transition-duration: var(--ss-dur); transition-timing-function: var(--ss-ease);
+}
+.vk-page[data-mode="dark"] .ss-shell { background: rgba(38, 38, 38, .72); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14), 0 10px 26px rgba(0, 0, 0, .45); }
+.ss-root:not([data-state="idle"]) .ss-shell { background: var(--ss-glass-dark); box-shadow: var(--ss-rim), var(--ss-lift); }
+.ss-root[data-state="open"] .ss-shell { bottom: calc(var(--ss-kb) + 10px); width: calc(100% - 2 * var(--ss-side)); height: var(--ss-bar); animation: ss-open 520ms var(--ss-ease); }
+.ss-root[data-state="thinking"] .ss-shell { bottom: var(--ss-rest); width: 168px; height: 40px; }
+.ss-root[data-state="answer"] .ss-shell { bottom: var(--ss-rest); width: 168px; height: 40px; opacity: 0; transform: translateX(-50%) scale(.92); pointer-events: none; }
+/* 44pt tap target around the 36pt pill: a strip behind the shell, so taps on the pill itself still reach the button. */
+.ss-hit { position: absolute; left: 50%; bottom: calc(var(--ss-base) - 4px); width: 112px; height: 44px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; }
+.ss-root:not([data-state="idle"]) .ss-hit { display: none; }
+
+/* Pill → droplet → field, one continuous motion. */
+@keyframes ss-open {
+  0% { bottom: var(--ss-base); width: 112px; height: 36px; background-color: rgba(255, 255, 255, .58); }
+  38% { width: 56px; height: 56px; background-color: var(--ss-glass-dark); }
+  100% { bottom: calc(var(--ss-kb) + 10px); width: calc(100% - 2 * var(--ss-side)); height: var(--ss-bar); background-color: var(--ss-glass-dark); }
+}
+
+/* Specular highlight on the dark glass */
+.ss-shell::before { content: ""; position: absolute; z-index: 3; left: 6%; right: 6%; top: 0; height: 70%; background: radial-gradient(50% 60% at 50% 0%, color-mix(in srgb, var(--color-grey-00) 10%, transparent), transparent 100%); opacity: 0; transition: opacity var(--ss-dur) var(--ss-ease); pointer-events: none; }
+.ss-root:is([data-state="open"], [data-state="thinking"]) .ss-shell::before { opacity: 1; }
+
+/* Layers cross-fade with the morph — no delays. */
+.ss-pill, .ss-droplet, .ss-field, .ss-thinking { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; transition: opacity 240ms var(--ss-ease); pointer-events: none; }
+.ss-root[data-state="idle"] .ss-pill,
+.ss-root[data-state="open"] .ss-field,
+.ss-root[data-state="thinking"] .ss-thinking { opacity: 1; pointer-events: auto; }
+.ss-root[data-state="open"] .ss-field { animation: ss-field-in 520ms var(--ss-ease); }
+.ss-root[data-state="open"] .ss-droplet { animation: ss-droplet 520ms var(--ss-ease); }
+@keyframes ss-field-in { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ss-droplet { 0% { opacity: 0; } 25%, 50% { opacity: 1; } 70%, 100% { opacity: 0; } }
+
+.ss-pill { justify-content: center; gap: 6px; padding: 0 16px; border: 0; background: none; color: var(--color-grey-1000); font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: -.1px; cursor: pointer; transition: opacity 240ms var(--ss-ease), transform 160ms var(--ss-ease); }
+.vk-page[data-mode="dark"] .ss-pill { color: var(--color-grey-00); }
+.ss-pill:active { transform: scale(.96); }
+/* Leaving idle: the label clears before the pill narrows, so it never overlaps the droplet. */
+.ss-root:not([data-state="idle"]) .ss-pill { transition-duration: 100ms; }
+
+.ss-droplet { justify-content: center; }
+.ss-droplet::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 4px; height: 24%; border-radius: 50%; background: radial-gradient(60% 70% at 50% 100%, color-mix(in srgb, var(--color-grey-00) 20%, transparent), transparent 70%); pointer-events: none; }
+.ss-droplet .ss-ribbon--lg { width: 56px; height: 56px; }
+
+/* 48px bar: glyph 28 at 10px, gap 12, send 40 at 4px. */
+.ss-field { gap: 12px; padding: 0 4px 0 10px; color: var(--color-grey-00); }
+.ss-field input { flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 0; border: 0; outline: 0; background: transparent; color: var(--color-grey-00); font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -.1px; }
+.ss-field input::placeholder { color: var(--color-grey-400); font-weight: 400; }
+.ss-root .ss-field input:focus-visible { outline: 0; }
+.ss-send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: var(--color-grey-00); color: var(--color-grey-1000); cursor: pointer; transition: opacity 200ms var(--ss-ease), transform 160ms var(--ss-ease); }
+.ss-send:disabled { opacity: .25; cursor: default; }
+.ss-send:not(:disabled):active { transform: scale(.92); }
+
+.ss-thinking { justify-content: center; gap: 10px; padding: 0 16px; color: var(--color-grey-00); font-size: 13px; line-height: 18px; font-weight: 600; }
+
+/* ---------- Siri ribbon ---------- */
+.ss-ribbon { position: relative; display: block; flex: none; overflow: hidden; border-radius: 50%; isolation: isolate; }
+.ss-ribbon--lg { width: 100%; height: 100%; -webkit-mask: radial-gradient(78% 24% at 50% 54%, #000 50%, transparent 100%); mask: radial-gradient(78% 24% at 50% 54%, #000 50%, transparent 100%); }
+.ss-ribbon--sm { width: 28px; height: 28px; background: var(--color-grey-1000); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--color-grey-00) 28%, transparent); }
+.ss-ribbon i { position: absolute; width: 62%; border-radius: 50%; mix-blend-mode: screen; animation: ss-wave 2.4s ease-in-out infinite alternate; }
+.ss-ribbon--lg i { top: 44%; height: 16%; filter: blur(2.5px); }
+.ss-ribbon--sm i { top: 41%; height: 20%; filter: blur(1.4px); animation-duration: 3.2s; }
+.ss-ribbon i:nth-child(1) { left: -6%; background: #ff2d78; animation-delay: -.2s; }
+.ss-ribbon i:nth-child(2) { left: 22%; background: #2f6bff; animation-delay: -1.1s; animation-duration: 2s; }
+.ss-ribbon i:nth-child(3) { left: 44%; background: #ff5a2e; animation-delay: -.6s; animation-duration: 2.8s; }
+.ss-ribbon i:nth-child(4) { left: 30%; background: #2fe0b0; animation-delay: -1.6s; animation-duration: 2.2s; opacity: .8; }
+.ss-ribbon b { position: absolute; left: 16%; right: 16%; top: 50%; height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-grey-00) 90%, transparent), transparent); animation: ss-line 2.4s ease-in-out infinite alternate; }
+.ss-ribbon--sm b { height: 1px; }
+@keyframes ss-wave {
+  0% { transform: translate(-18%, 10%) scale(.85, .7); }
+  50% { transform: translate(12%, -14%) scale(1.15, 1); }
+  100% { transform: translate(26%, 8%) scale(.9, .8); }
+}
+@keyframes ss-line { from { transform: translateY(-1.5px) scaleX(.8); } to { transform: translateY(1.5px) scaleX(1); } }
+
+/* ---------- ring of dots ---------- */
+.ss-dots { position: relative; display: block; flex: none; width: 18px; height: 18px; }
+.ss-dots i { position: absolute; left: 7.5px; top: 7.5px; width: 3px; height: 3px; border-radius: 999px; background: var(--color-grey-00); transform-origin: 1.5px 1.5px; animation: ss-dot .88s linear infinite; }
+@keyframes ss-dot { 0% { opacity: 1; } 100% { opacity: .2; } }
+
+/* ---------- suggestions / results panel ---------- */
+.ss-panel {
+  position: absolute; left: 16px; right: 16px; bottom: calc(var(--ss-kb) + 10px + var(--ss-bar) + 12px); max-height: calc(100% - var(--ss-kb) - 10px - var(--ss-bar) - 12px - 64px); overflow-y: auto; scrollbar-width: none;
+  padding: 18px 16px; border-radius: 32px; pointer-events: auto; color: var(--color-grey-00);
+  background: var(--ss-glass-dark); -webkit-backdrop-filter: blur(30px) saturate(160%); backdrop-filter: blur(30px) saturate(160%); box-shadow: var(--ss-rim);
+  animation: ss-rise 420ms var(--ss-ease) both;
+}
+.ss-panel h2 { margin: 0 0 12px; padding: 0 4px; color: var(--color-grey-400); font-size: 12px; line-height: 16px; font-weight: 600; }
+.ss-panel h2 + * + h2 { margin-top: 20px; }
+.ss-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ss-app { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--color-grey-00); font-size: 11px; line-height: 14px; font-weight: 500; text-align: center; cursor: pointer; }
+.vk-page .ss-app > span:last-child { display: block; width: 100%; text-align: center; }
+.ss-app-art { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: color-mix(in srgb, var(--color-grey-00) 10%, transparent); transition: transform 160ms var(--ss-ease); }
+.ss-app-art img { width: 42px; height: 42px; object-fit: contain; }
+.ss-app:active .ss-app-art { transform: scale(.94); }
+.ss-prompts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ss-prompt { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--color-grey-00) 12%, transparent); color: var(--color-grey-00); font-size: 13px; line-height: 18px; font-weight: 500; cursor: pointer; }
+.ss-results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.ss-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 999px; background: none; color: var(--color-grey-00); text-align: left; cursor: pointer; }
+.ss-row:hover, .ss-row:focus-visible { background: color-mix(in srgb, var(--color-grey-00) 8%, transparent); }
+.ss-row > span:not(.ss-ribbon):not(.ss-row-art) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ss-row strong { font-size: 14px; line-height: 20px; font-weight: 600; }
+.ss-row small { overflow: hidden; color: var(--color-grey-400); font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.ss-row > svg { flex: none; color: var(--color-grey-500); }
+.ss-row-art { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, var(--color-grey-00) 10%, transparent); color: var(--color-grey-300); }
+.ss-row-art img { width: 26px; height: 26px; object-fit: contain; }
+.ss-row--ask .ss-ribbon--sm { width: 32px; height: 32px; }
+.ss-empty { padding: 8px 10px; color: var(--color-grey-400); font-size: 12px; }
+@keyframes ss-rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- answer card ---------- */
+.ss-card {
+  position: absolute; left: 16px; right: 16px; bottom: var(--ss-rest); max-height: 560px; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 12px; border-radius: 36px; pointer-events: auto; color: var(--color-grey-00);
+  background: color-mix(in srgb, var(--color-grey-1000) 88%, transparent); -webkit-backdrop-filter: blur(30px) saturate(160%); backdrop-filter: blur(30px) saturate(160%); box-shadow: var(--ss-rim), 0 24px 60px color-mix(in srgb, var(--color-grey-1000) 45%, transparent);
+  animation: ss-unfold 480ms var(--ss-ease) both;
+}
+/* Leading-edge glow: a warm mound drifting along the edge the card grew from (top here; bottom in the capture). */
+.ss-card::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -70px; height: 140px; pointer-events: none;
+  background:
+    radial-gradient(26% 34% at 50% 50%, #fffaf0 0%, color-mix(in srgb, #fffaf0 0%, transparent) 70%),
+    radial-gradient(42% 46% at 50% 50%, #ffb04a 0%, #ff4f7a 48%, transparent 74%),
+    radial-gradient(30% 40% at 18% 50%, #3d7bff 0%, transparent 72%),
+    radial-gradient(30% 40% at 84% 50%, #8b5cf6 0%, transparent 72%);
+  filter: blur(14px); opacity: .95; animation: ss-glow-drift 4.2s ease-in-out infinite alternate, ss-glow-in 600ms var(--ss-ease) both; }
+.ss-card::after { content: ""; position: absolute; left: 22%; right: 22%; top: 0; height: 1.5px; background: linear-gradient(90deg, transparent, #9ab8ff, #ffd2a8, #fff, #ffb3cf, transparent); opacity: .9; pointer-events: none; }
+@keyframes ss-unfold {
+  from { clip-path: inset(calc(100% - 40px) calc(50% - 84px) 0 calc(50% - 84px) round 20px); }
+  to { clip-path: inset(0 0 0 0 round 36px); }
+}
+@keyframes ss-glow-drift { 0% { transform: translateX(-10%) scaleY(.85); } 50% { transform: translateX(4%) scaleY(1.08); } 100% { transform: translateX(12%) scaleY(.92); } }
+@keyframes ss-glow-in { from { opacity: 0; transform: scaleX(.4); } }
+
+.ss-card header { display: flex; align-items: center; gap: 12px; padding-left: 2px; }
+.ss-card-q { flex: 1; min-width: 0; overflow: hidden; color: var(--color-grey-400); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.ss-close { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--color-grey-00) 12%, transparent); color: var(--color-grey-00); cursor: pointer; }
+.ss-close::before { content: ""; position: absolute; width: 44px; height: 44px; } /* 44px target */
+.ss-answer-text { margin: 0; padding: 0 2px; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -.2px; min-height: 96px; }
+.ss-answer-text span { display: inline; animation: ss-word 280ms var(--ss-ease) both; }
+@keyframes ss-word { from { opacity: 0; filter: blur(5px); } }
+.ss-action { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--color-grey-00) 14%, transparent); color: var(--color-grey-00); font-size: 13px; font-weight: 600; cursor: pointer; opacity: 0; transform: translateY(4px); transition: opacity 280ms var(--ss-ease), transform 280ms var(--ss-ease); }
+.ss-action[data-show] { opacity: 1; transform: none; }
+.ss-follow { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 4px 0 16px; border-radius: 999px; background: color-mix(in srgb, var(--color-grey-00) 10%, transparent); }
+.ss-follow input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--color-grey-00); font-size: 15px; }
+.ss-follow input::placeholder { color: var(--color-grey-400); }
+.ss-follow .ss-send { width: 36px; height: 36px; }
+
+/* ---------- simulated iOS keyboard (desktop frame only) ---------- */
+.sk {
+  --sk-bg: rgba(209, 212, 219, .92); --sk-key: #fff; --sk-fn: #abb0ba; --sk-ink: #000; --sk-shadow: 0 1px 0 rgba(0, 0, 0, .3); --sk-line: rgba(0, 0, 0, .12);
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 336px; display: flex; flex-direction: column; pointer-events: auto;
+  background: var(--sk-bg); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); color: var(--sk-ink);
+  transform: translateY(100%); transition: transform var(--ss-dur) var(--ss-ease); user-select: none; -webkit-user-select: none;
+}
+.vk-page[data-mode="dark"] .sk { --sk-bg: rgba(43, 43, 46, .94); --sk-key: #6b6b6b; --sk-fn: #464646; --sk-ink: #fff; --sk-shadow: 0 1px 0 rgba(0, 0, 0, .55); --sk-line: rgba(255, 255, 255, .14); }
+.sk[data-shown] { transform: none; }
+.sk-predict { display: flex; height: 44px; align-items: center; padding: 0 4px; }
+.sk-predict button { flex: 1; height: 36px; padding: 0 6px; border: 0; background: none; color: var(--sk-ink); font-size: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.sk-predict button + button { box-shadow: -1px 0 0 var(--sk-line); }
+/* Each suggestion sits centred in its third, as on iOS (Home's button styles left-align by default). */
+.vk-page .ss-root .sk-predict button { display: block; min-width: 0; text-align: center; }
+.sk-rows { display: flex; flex-direction: column; gap: 11px; padding: 4px 3px 6px; }
+.sk-row { display: flex; gap: 6px; justify-content: center; }
+.sk-row--inset { padding: 0 19px; }
+.sk-key { flex: 1 1 0; min-width: 0; height: 42px; padding: 0; border: 0; border-radius: 8px; background: var(--sk-key); color: var(--sk-ink); box-shadow: var(--sk-shadow); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.sk-key:active { background: var(--sk-fn); }
+.sk-fn { background: var(--sk-fn); font-size: 15px; }
+.sk-fn:active { background: var(--sk-key); }
+.sk-shift { flex: 0 0 42px; }
+.sk-gap { flex: 0 0 6px; }
+.sk-123 { flex: 0 0 88px; }
+.sk-space { flex: 1 1 auto; font-size: 15px; }
+.sk-return { flex: 0 0 88px; }
+.sk-return--on { background: #0a84ff; color: #fff; }
+.sk-bottom { display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 22px; color: var(--sk-ink); opacity: .8; }
+.sk-home { display: block; width: 134px; height: 5px; margin: auto auto 8px; border-radius: 3px; background: var(--sk-ink); }
+.vk-page .ss-root .sk-key, .vk-page .ss-root .sk-home { corner-shape: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk { transition: none !important; }
+  .ss-shell, .ss-scrim, .ss-pill, .ss-droplet, .ss-field, .ss-thinking, .ss-action { transition: none !important; }
+  .ss-shell, .ss-field, .ss-droplet, .ss-panel, .ss-card, .ss-card::before, .ss-answer-text span, .ss-ribbon i, .ss-ribbon b, .ss-dots i { animation: none !important; }
+}
+
+/* Search uses dark material independently of the Home light theme. */
+.vk-page .ss-root.ss-dark .ss-shell{background:var(--ss-glass-dark);box-shadow:var(--ss-rim),var(--ss-lift)}
+.vk-page .ss-root.ss-dark .ss-pill{color:var(--color-grey-00)}
+.ss-root[data-state="idle"][data-anchor-visible="false"] :is(.ss-shell,.ss-hit){visibility:hidden;pointer-events:none}
+.ss-root[data-state="idle"] .ss-shell{transition-property:width,height,background-color,box-shadow,opacity,transform}
+
+/* Light idle search pill; keep its position above the event card. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{background:color-mix(in srgb,var(--color-grey-00) 78%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-00) 70%,transparent),0 6px 18px color-mix(in srgb,var(--color-grey-1000) 12%,transparent)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill{color:var(--color-grey-950)}
+
+/* Full-width light search bar above event cards. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{width:calc(100% - 44px);height:40px;border-radius:var(--radius-14)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill{width:100%;height:100%;justify-content:flex-start;gap:10px;padding:0 14px;font-size:14px;font-weight:400}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-hit{width:calc(100% - 44px);height:44px}
+
+/* Translucent light search with stronger backdrop blur. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{background:color-mix(in srgb,var(--color-grey-00) 40%,transparent);-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-00) 65%,transparent),0 4px 16px color-mix(in srgb,var(--color-grey-1000) 10%,transparent)}
+
+/* Soft red / blue glow beneath the light search bar. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-00) 65%,transparent),-12px 10px 24px -10px color-mix(in srgb,var(--color-red-400) 28%,transparent),12px 10px 24px -10px color-mix(in srgb,var(--color-blue-400) 28%,transparent),0 4px 12px color-mix(in srgb,var(--color-grey-1000) 5%,transparent)}
+
+/* Search alternative: a defined neutral rim and quiet elevation. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{box-sizing:border-box;border:1px solid color-mix(in srgb,var(--color-grey-950) 18%,transparent);background:color-mix(in srgb,var(--color-grey-00) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(112%);backdrop-filter:blur(18px) saturate(112%);box-shadow:0 2px 8px color-mix(in srgb,var(--color-grey-1000) 6%,transparent)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell:has(.ss-pill:focus-visible){outline:2px solid var(--foreground);outline-offset:3px}
+
+/* Softer search corners using the shared 28px radius token. */
+.vk-page .ss-root.ss-light .ss-shell,.vk-page .ss-root.ss-light .ss-panel,.vk-page .ss-root.ss-light .ss-card{border-radius:var(--radius-28)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{border-radius:var(--radius-28)}
+
+/* The complete expanded search stays light, independently of Home. */
+.ss-root.ss-light{--ss-brand-red:#9e0025;--ss-brand-gold:#d9b06f;--ss-detail-ink:var(--color-grey-950);--ss-detail-sub:var(--color-grey-600);--ss-detail-paper:color-mix(in srgb,var(--color-grey-00) 92%,transparent);--ss-rim:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-00) 80%,transparent);--ss-lift:0 16px 36px color-mix(in srgb,var(--color-grey-1000) 12%,transparent)}
+.vk-page .ss-root.ss-light:not([data-state=idle]) .ss-shell,.ss-root.ss-light .ss-panel,.ss-root.ss-light .ss-card{background:var(--ss-detail-paper);color:var(--ss-detail-ink);box-shadow:var(--ss-rim),var(--ss-lift);backdrop-filter:blur(40px) saturate(140%);-webkit-backdrop-filter:blur(40px) saturate(140%)}
+.ss-root.ss-light .ss-scrim{background:color-mix(in srgb,var(--color-grey-00) 48%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ss-root.ss-light :is(.ss-field input,.ss-follow input,.ss-thinking,.ss-app,.ss-row,.ss-answer-text){color:var(--ss-detail-ink)}
+.ss-root.ss-light :is(.ss-panel h2,.ss-row small,.ss-empty,.ss-card-q){color:var(--ss-detail-sub)}
+.ss-root.ss-light :is(.ss-field input,.ss-follow input)::placeholder{color:var(--ss-detail-sub)}
+.ss-root.ss-light :is(.ss-app-art,.ss-row-art,.ss-follow,.ss-close){background:var(--color-grey-100);color:var(--ss-detail-ink);border-radius:var(--radius-14)}
+.ss-root.ss-light .ss-row:is(:hover,:focus-visible){background:var(--color-grey-100)}
+.ss-root.ss-light :is(.ss-prompt,.ss-action){background:color-mix(in srgb,var(--ss-brand-red) 7%,var(--color-grey-00));color:var(--ss-brand-red)}
+.ss-root.ss-light .ss-send{background:var(--ss-brand-red);color:var(--color-grey-00)}
+.ss-root.ss-light .ss-dots i{background:var(--ss-brand-red)}
+.ss-root.ss-light .ss-ribbon--sm{background:color-mix(in srgb,var(--ss-brand-gold) 15%,var(--color-grey-00))}
+.ss-root.ss-light .ss-ribbon i{mix-blend-mode:multiply}
+.ss-root.ss-light .ss-ribbon i:nth-child(odd){background:var(--ss-brand-red)}
+.ss-root.ss-light .ss-ribbon i:nth-child(even){background:var(--ss-brand-gold)}
+.ss-root.ss-light .ss-card::before{opacity:.12}
+.ss-root.ss-light .ss-card::after{background:linear-gradient(90deg,transparent,var(--ss-brand-red),var(--ss-brand-gold),transparent);opacity:.5}
+.ss-root.ss-light .sk{--sk-bg:color-mix(in srgb,var(--color-grey-200) 94%,transparent);--sk-key:var(--color-grey-00);--sk-fn:var(--color-grey-300);--sk-ink:var(--color-grey-950);--sk-shadow:0 1px 0 color-mix(in srgb,var(--color-grey-1000) 18%,transparent);--sk-line:color-mix(in srgb,var(--color-grey-1000) 10%,transparent)}
+.ss-root.ss-light .sk-return--on{background:var(--ss-brand-red);color:var(--color-grey-00)}
+.ss-root.ss-light :is(button,input):focus-visible{outline-color:var(--ss-brand-red)}
+
+/* Light glass detail with a persistent close control and the VinClub CTA. */
+.ss-root.ss-light{--ss-detail-paper:color-mix(in srgb,var(--color-grey-00) 80%,transparent)}
+.vk-page .ss-root.ss-light:not([data-state=idle]) .ss-shell,.ss-root.ss-light .ss-panel,.ss-root.ss-light .ss-card{backdrop-filter:blur(60px) saturate(150%);-webkit-backdrop-filter:blur(60px) saturate(150%)}
+.ss-root.ss-light .ss-scrim{background:color-mix(in srgb,var(--color-grey-00) 35%,transparent);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+.ss-root.ss-light .ss-send{background:var(--vinclub-cta-bg,var(--color-grey-950));color:var(--vinclub-cta-fg,var(--ss-brand-gold));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 12%,transparent)}
+.ss-field-close{display:grid;place-items:center;flex:none;width:32px;height:36px;padding:0;margin-right:4px;border:0;border-radius:var(--radius-14);background:transparent;color:var(--color-grey-950);cursor:pointer}
+.ss-field-close:is(:hover,:focus-visible){background:color-mix(in srgb,var(--color-grey-950) 7%,transparent)}
+
+/* iOS-style independent dismissal, light morph and AI edge illumination. */
+.ss-root.ss-light{--ss-glass-dark:var(--ss-detail-paper)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{border:1px solid color-mix(in srgb,var(--color-grey-950) 16%,transparent);box-shadow:inset 0 1px 0 var(--color-grey-00),0 3px 10px color-mix(in srgb,var(--color-grey-1000) 5%,transparent),-12px 8px 20px -12px color-mix(in srgb,var(--color-red-400) 55%,transparent),12px 8px 20px -12px color-mix(in srgb,var(--color-blue-400) 55%,transparent)}
+.ss-idle-glow{position:absolute;left:36px;right:36px;bottom:calc(var(--ss-base) - 5px);height:14px;border-radius:var(--radius-28);background:linear-gradient(90deg,var(--color-red-400),var(--color-purple-300) 48%,var(--color-blue-400));filter:blur(14px);opacity:.38;pointer-events:none;transition:opacity 200ms ease}
+.ss-root:not([data-state=idle]) .ss-idle-glow{opacity:0}
+.ss-root.ss-light[data-state=open] .ss-shell{left:22px;width:calc(100% - 92px);transform:none;animation:ss-open-light 520ms var(--ss-ease)}
+.ss-outside-close{position:absolute;right:22px;bottom:calc(var(--ss-kb) + 14px);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--color-grey-00) 80%,transparent);color:var(--color-grey-950);box-shadow:var(--ss-rim),0 4px 16px color-mix(in srgb,var(--color-grey-1000) 10%,transparent);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);pointer-events:auto;cursor:pointer}
+@keyframes ss-open-light{0%{left:50%;bottom:var(--ss-base);width:calc(100% - 44px);height:40px;transform:translateX(-50%);background-color:color-mix(in srgb,var(--color-grey-00) 60%,transparent)}38%{left:50%;width:56px;height:56px;transform:translateX(-50%);background-color:var(--ss-detail-paper)}100%{left:22px;bottom:calc(var(--ss-kb) + 10px);width:calc(100% - 92px);height:var(--ss-bar);transform:none;background-color:var(--ss-detail-paper)}}
+@media(prefers-reduced-motion:reduce){.ss-root.ss-light[data-state=open] .ss-shell{animation:none}}
+
+/* Larger search; a continuous expansion without the intermediate droplet. */
+.ss-root.ss-light{--ss-dur:560ms;--ss-bar:52px;--ss-ease:cubic-bezier(.22,.8,.22,1)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{height:48px}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill{font-size:15px;padding:0 16px;gap:12px}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill>svg{width:19px;height:19px}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-hit{height:52px}
+.ss-root.ss-light[data-state=open] .ss-shell{animation:ss-expand-light 560ms var(--ss-ease)}
+.ss-root.ss-light .ss-droplet{display:none}
+.ss-root.ss-light .ss-field{padding-left:16px}
+.ss-root.ss-light .ss-field input{font-size:16px}
+.ss-root.ss-light .ss-outside-close{bottom:calc(var(--ss-kb) + 16px)}
+@keyframes ss-expand-light{from{left:50%;bottom:var(--ss-base);width:calc(100% - 44px);height:48px;transform:translateX(-50%);background-color:color-mix(in srgb,var(--color-grey-00) 60%,transparent)}to{left:22px;bottom:calc(var(--ss-kb) + 10px);width:calc(100% - 92px);height:52px;transform:none;background-color:var(--ss-detail-paper)}}
+@media(prefers-reduced-motion:reduce){.ss-root.ss-light[data-state=open] .ss-shell{animation:none}}
+
+/* Radius audit: product surfaces use approved tokens and 60% smooth corners. */
+.vk-page .ss-root.ss-light :is(.ss-panel,.ss-card){border-radius:var(--radius-28);corner-shape:superellipse(1.6)}
+/* Search stays a capsule, with circular dismissal and send controls. */
+.vk-page .ss-root.ss-light .ss-shell{border-radius:var(--radius-28);corner-shape:round}
+
+/* Resting search belongs to the paper sheet, with the same restrained surface language. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{height:48px;border:0;border-radius:var(--radius-14);corner-shape:superellipse(1.6);background:var(--color-grey-100);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--color-grey-950) 6%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-idle-glow{display:none}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill{color:var(--color-grey-600);font-size:15px;font-weight:400;gap:10px;padding:0 14px}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-pill svg{width:20px;height:20px;color:var(--color-grey-700)}
+
+/* A quiet edge and lift for the resting search. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{border:1px solid color-mix(in srgb,var(--color-grey-950) 9%,transparent);box-shadow:0 2px 8px color-mix(in srgb,var(--color-grey-1000) 6%,transparent);background:var(--color-grey-50)}
+
+/* Subtle AI colour under a quiet light search surface. */
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell{background:color-mix(in srgb,var(--color-grey-00) 90%,var(--color-grey-50));border:1px solid color-mix(in srgb,var(--color-grey-950) 10%,transparent);box-shadow:0 2px 6px color-mix(in srgb,var(--color-grey-1000) 4%,transparent),-10px 7px 18px -10px color-mix(in srgb,var(--color-red-400) 24%,transparent),10px 7px 18px -10px color-mix(in srgb,var(--color-blue-400) 24%,transparent)}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-idle-glow{display:block;height:9px;bottom:calc(var(--ss-base) - 3px);left:40px;right:40px;opacity:.18;filter:blur(12px);background:linear-gradient(90deg,var(--color-red-400),var(--color-purple-200) 50%,var(--color-blue-400))}
+
+/* A quiet moving red/blue edge around the resting search. */
+@property --ss-border-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.vk-page .ss-root.ss-light[data-state=idle] .ss-shell::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;corner-shape:inherit;padding:1px;background:conic-gradient(from var(--ss-border-angle),transparent 0deg 190deg,var(--color-red-400) 240deg,var(--color-purple-300) 285deg,var(--color-blue-400) 325deg,transparent 360deg);-webkit-mask:linear-gradient(var(--color-grey-00) 0 0) content-box,linear-gradient(var(--color-grey-00) 0 0);-webkit-mask-composite:xor;mask:linear-gradient(var(--color-grey-00) 0 0) content-box,linear-gradient(var(--color-grey-00) 0 0);mask-composite:exclude;opacity:.42;pointer-events:none;animation:ss-border-orbit 7s linear infinite}
+@keyframes ss-border-orbit{to{--ss-border-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.vk-page .ss-root.ss-light[data-state=idle] .ss-shell::after{animation:none}}
+
+/* Resting search lives inside the sheet, so native scroll moves it without tracking. */
+.ss-event-anchor{position:relative}
+.ss-event-anchor>.ss-root{position:absolute;inset:0;--ss-base:6px!important}
+.vk-page .ss-event-anchor .ss-root.ss-light[data-state=idle] .ss-shell{left:0;bottom:6px;width:100%;transform:none}
+.vk-page .ss-event-anchor .ss-root.ss-light[data-state=idle] .ss-hit{left:0;bottom:2px;width:100%;transform:none}
+
+/* A closed search must not leave its offscreen keyboard above the banner. */
+.ss-event-anchor .ss-root[data-state=idle] .sk{display:none;pointer-events:none}
+
+/* Align the detail headings, prompt labels and query text on the same 38px text axis. */
+.ss-root.ss-light .ss-panel{padding-left:22px;padding-right:22px}
+.ss-root.ss-light .ss-panel h2{padding-left:0;padding-right:0}
+.ss-root.ss-light .ss-prompts{margin-left:-14px;margin-right:0}
+.ss-root.ss-light .ss-prompt{padding-left:14px;padding-right:14px;text-align:left}
+.ss-root.ss-light .ss-field{padding-left:16px}

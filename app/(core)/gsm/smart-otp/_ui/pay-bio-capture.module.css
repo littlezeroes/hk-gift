@@ -1,0 +1,16 @@
+/* GSM Smart OTP · b-face-capture — bố cục màn và vòng xanh "đã căn khung" bao NGOÀI khung DS BiometricAlignmentFrame.
+   Không chạm phần trong của khung DS (ảnh, ::after); khung DS chỉ được đặt kích thước gốc (DS không khai báo kích thước gốc).
+   Figma: vòng 276x376 viền trong 4 #17B26A (token border-success), ảnh ở lề 8. 376 không có token → ghi ds-gaps.md. */
+.header { flex-shrink: 0; }
+.copy { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); padding: var(--vp-space-stack-lg) var(--vp-space-screen-inset); text-align: center; }
+.text { margin: 0; }
+.nowrap { margin: 0; white-space: nowrap; }
+.body { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-section-gap); padding: var(--vp-space-section-gap); }
+.ring {
+  box-sizing: border-box; flex-shrink: 0;
+  width: var(--vp-size-276); height: 376px;
+  padding: var(--vp-space-stack-xs);
+  border: var(--vp-size-4) solid var(--vp-color-border-success);
+  border-radius: var(--vp-radius-chip);
+}
+.photo { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: var(--vp-radius-chip); }

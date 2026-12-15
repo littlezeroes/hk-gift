@@ -1,0 +1,175 @@
+/* GENERATED — do not edit */
+{
+  "id": "toggle",
+  "name": "Toggle",
+  "tier": "base",
+  "purpose": "Switch one setting on or off.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "toggle.khi-dung-1463c9",
+        "rule": "Dùng toggle cho cài đặt bật/tắt có hiệu lực ngay, không cần bấm xác nhận.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "toggle.thay-bang-0bce76",
+        "rule": "Chọn nhiều mục liên quan, cài đặt phải lưu hoặc phụ thuộc cài đặt khác thì dùng checkbox hoặc radio.",
+        "related": [
+          "checkbox",
+          "radio"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "toggle.thay-bang-e8edb4",
+        "rule": "Toggle không thay nút hành động; việc cần xác nhận như xoá thì không dùng toggle.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "phan-biet": [
+      {
+        "code": "toggle.phan-biet-0406a6",
+        "rule": "Bật/tắt một thứ thì dùng toggle; chọn giữa hai phương án khác nhau hay hơn hai lựa chọn thì dùng segment-tab.",
+        "related": [
+          "segment-tab"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "toggle.noi-dung-c4f1d4",
+        "rule": "Toggle luôn có nhãn nói rõ nó điều khiển gì, đặt bên ngoài; cần thì thêm dòng mô tả khi bật sẽ ra sao.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "confused-with",
+        "to": "segment-tab",
+        "rule": "toggle.phan-biet-0406a6"
+      },
+      {
+        "relation": "use-instead",
+        "to": "button",
+        "rule": "toggle.thay-bang-e8edb4"
+      },
+      {
+        "relation": "use-instead",
+        "to": "checkbox",
+        "rule": "toggle.thay-bang-0bce76"
+      },
+      {
+        "relation": "use-instead",
+        "to": "radio",
+        "rule": "toggle.thay-bang-0bce76"
+      }
+    ],
+    "in": [
+      {
+        "relation": "confused-with",
+        "from": "checkbox",
+        "rule": "checkbox.phan-biet-f28631"
+      },
+      {
+        "relation": "confused-with",
+        "from": "radio",
+        "rule": "radio.phan-biet-9f0af5"
+      },
+      {
+        "relation": "confused-with",
+        "from": "segment-tab",
+        "rule": "segment-tab.phan-biet-a68568"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-inverse",
+    "color-background-contextual-white",
+    "color-background-inverse-strong",
+    "color-background-surface-primary",
+    "color-background-surface-tertiary",
+    "color-border-inverse-strong",
+    "color-border-primary",
+    "color-disabled-background",
+    "color-foreground-inverse",
+    "color-foreground-primary",
+    "color-foreground-success-on-inverse",
+    "elevation-small",
+    "motion-toggle-duration",
+    "motion-toggle-easing",
+    "radius-indicator-round",
+    "size-focus-offset",
+    "size-focus-ring",
+    "size-selection",
+    "size-selection-stroke",
+    "size-toggle-thumb",
+    "size-toggle-track",
+    "size-touch-target",
+    "space-toggle-inset",
+    "x-toggle-club-disabled",
+    "x-toggle-club-height",
+    "x-toggle-club-shadow",
+    "x-toggle-club-thumb",
+    "x-toggle-club-width",
+    "x-toggle-disabled-off",
+    "x-toggle-disabled-on",
+    "x-toggle-hidden",
+    "x-toggle-recipient-height",
+    "x-toggle-recipient-off",
+    "x-toggle-recipient-thumb",
+    "x-toggle-recipient-width",
+    "x-toggle-visible"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

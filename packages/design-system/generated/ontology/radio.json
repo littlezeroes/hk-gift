@@ -1,0 +1,210 @@
+/* GENERATED — do not edit */
+{
+  "id": "radio",
+  "name": "Radio",
+  "tier": "base",
+  "purpose": "Select an option from a mutually exclusive group.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "radio.khi-dung-18e479",
+        "rule": "Dùng radio khi người dùng chỉ được chọn một trong nhiều lựa chọn.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "radio.thay-bang-afa5f6",
+        "rule": "Được chọn nhiều lựa chọn thì dùng checkbox, không dùng radio.",
+        "related": [
+          "checkbox"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "phan-biet": [
+      {
+        "code": "radio.phan-biet-9f0af5",
+        "rule": "Bật/tắt từng mục độc lập thì dùng toggle; lựa chọn không chỉ là bật/tắt thì dùng radio.",
+        "related": [
+          "toggle"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "radio.ghep-8a296a",
+        "rule": "Mỗi radio có nhãn chữ riêng đặt ngay bên phải nút tròn.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "radio.ghep-ef0a09",
+        "rule": "Nếu được phép không chọn, thêm lựa chọn 'Không áp dụng' hoặc 'Tôi không biết'.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "radio.ghep-754774",
+        "rule": "Nhóm radio có ít nhất hai lựa chọn; một ô bật/tắt đứng riêng thì dùng checkbox.",
+        "related": [
+          "checkbox"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "radio.trang-thai-17c9e2",
+        "rule": "Chọn sẵn khi có lựa chọn mặc định an toàn hoặc chỉ có một lựa chọn; thông tin pháp lý, nhân thân, hay lựa chọn mà chọn nhầm gây hại thì để trống và bắt người dùng tự chọn.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-05"
+        }
+      }
+    ],
+    "truy-cap": [
+      {
+        "code": "radio.truy-cap-9c668f",
+        "rule": "Mỗi radio luôn có tên đọc cho trình đọc màn hình, dạng 'Chọn …'.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "radio.noi-dung-9e6268",
+        "rule": "Nhãn ngắn (dưới ba chữ), không bị cắt bằng dấu ba chấm, xếp theo thứ tự hợp lý.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "khac": [
+      {
+        "code": "radio.label-association",
+        "rule": "Labels need explicit spacing and an accessible clickable association.",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261120-05"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "checkbox",
+        "rule": "radio.ghep-754774"
+      },
+      {
+        "relation": "confused-with",
+        "to": "toggle",
+        "rule": "radio.phan-biet-9f0af5"
+      },
+      {
+        "relation": "use-instead",
+        "to": "checkbox",
+        "rule": "radio.thay-bang-afa5f6"
+      }
+    ],
+    "in": [
+      {
+        "relation": "related-to",
+        "from": "bottom-sheet",
+        "rule": "bottom-sheet.trang-thai-5f707a"
+      },
+      {
+        "relation": "related-to",
+        "from": "checkbox",
+        "rule": "checkbox.truy-cap-2a7813"
+      },
+      {
+        "relation": "use-instead",
+        "from": "checkbox",
+        "rule": "checkbox.thay-bang-518cce"
+      },
+      {
+        "relation": "composition",
+        "from": "item-list",
+        "rule": "item-list.ghep-c23943"
+      },
+      {
+        "relation": "related-to",
+        "from": "item-list",
+        "rule": "item-list.trang-thai-b831e2"
+      },
+      {
+        "relation": "use-instead",
+        "from": "toggle",
+        "rule": "toggle.thay-bang-0bce76"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-inverse",
+    "color-background-surface-primary",
+    "color-border-bold-primary",
+    "color-foreground-primary",
+    "color-foreground-tertiary",
+    "radius-control-round",
+    "size-focus-offset",
+    "size-focus-ring",
+    "size-selection",
+    "size-touch-target"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

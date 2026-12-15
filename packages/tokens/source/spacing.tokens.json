@@ -1,0 +1,900 @@
+{
+  "$description": "Spacing values from app/(core)/spacing-system/system.ts; decision DS-20261123-01.",
+  "space": {
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "22": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "screen-inset": {
+      "$type": "dimension",
+      "$value": "{space.22}",
+      "$description": "Screen edge to content; the only scale exception.",
+      "$extensions": {
+        "vp": {
+          "level": "frame"
+        }
+      }
+    },
+    "screen-top": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Header to the first content cluster.",
+      "$extensions": {
+        "vp": {
+          "level": 1
+        }
+      }
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Between sections.",
+      "$extensions": {
+        "vp": {
+          "level": 4
+        }
+      }
+    },
+    "section-title": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Section title to its content.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "card-padding": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Default card frame to content.",
+      "$extensions": {
+        "vp": {
+          "level": 3
+        }
+      }
+    },
+    "card-padding-compact": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Compact card or list-row frame to content.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "stack-xs": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Vertical label to supporting value.",
+      "$extensions": {
+        "vp": {
+          "level": 1
+        }
+      }
+    },
+    "stack-sm": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Vertical title to description.",
+      "$extensions": {
+        "vp": {
+          "level": 1
+        }
+      }
+    },
+    "stack-md": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Vertical items within a group.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "stack-lg": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Vertical groups within a card.",
+      "$extensions": {
+        "vp": {
+          "level": 3
+        }
+      }
+    },
+    "inline-xs": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Tight horizontal icon to label.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "inline-sm": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Horizontal icon to chip label.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "inline-md": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Horizontal elements within one row.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "inline-lg": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Avatar or logo to row content.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "action-gap": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Primary to secondary action in the bottom area.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "button-padding-lg-inline": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Preserve shipped button padding lg inline.",
+      "$extensions": {
+        "vp": {
+          "level": 3
+        }
+      }
+    },
+    "button-padding-lg-block": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Preserve shipped button padding lg block.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "button-padding-md-inline": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Preserve shipped button padding md inline.",
+      "$extensions": {
+        "vp": {
+          "level": 3
+        }
+      }
+    },
+    "button-padding-md-block": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserve shipped button padding md block.",
+      "$extensions": {
+        "vp": {
+          "level": 1
+        }
+      }
+    },
+    "button-padding-sm-inline": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Preserve shipped button padding sm inline.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "button-padding-sm-block": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Preserve shipped button padding sm block.",
+      "$extensions": {
+        "vp": {
+          "level": 1
+        }
+      }
+    },
+    "button-press-inline": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Preserve shipped button press inline.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "button-press-block": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Preserve shipped button press block.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "button-press-sm-inline": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Preserve shipped button press sm inline.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "header-back-inset": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Preserve shipped header back inset.",
+      "$extensions": {
+        "vp": {
+          "level": "frame"
+        }
+      }
+    },
+    "header-trailing-offset": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserve shipped header trailing offset.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "header-close-offset": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Preserve shipped header close offset.",
+      "$extensions": {
+        "vp": {
+          "level": 0
+        }
+      }
+    },
+    "header-status-inset": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Preserve shipped header status inset.",
+      "$extensions": {
+        "vp": {
+          "level": "frame"
+        }
+      }
+    },
+    "header-search-inset": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserve shipped header search inset.",
+      "$extensions": {
+        "vp": {
+          "level": "frame"
+        }
+      }
+    },
+    "header-search-leading": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Preserve shipped header search leading.",
+      "$extensions": {
+        "vp": {
+          "level": 2
+        }
+      }
+    },
+    "text-button-hit": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserved text button hit spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "text button hit ↔ control"
+        }
+      }
+    },
+    "icon-button-block": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserved icon button block spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "icon button block ↔ control"
+        }
+      }
+    },
+    "icon-button-leading": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserved icon button leading spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "icon button leading ↔ control"
+        }
+      }
+    },
+    "icon-button-trailing": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Preserved icon button trailing spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "icon button trailing ↔ control"
+        }
+      }
+    },
+    "icon-button-circle": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Preserved icon button circle spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "icon button circle ↔ control"
+        }
+      }
+    },
+    "toggle-inset": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Preserved toggle inset spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "toggle inset ↔ control"
+        }
+      }
+    },
+    "chip-inset": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Preserved chip inset spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "chip inset ↔ control"
+        }
+      }
+    },
+    "badge-inset": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserved badge inset spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "badge inset ↔ control"
+        }
+      }
+    },
+    "divider-inset": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Preserved divider inset spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "divider inset ↔ control"
+        }
+      }
+    },
+    "divider-label": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserved divider label spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "divider label ↔ control"
+        }
+      }
+    },
+    "avatar-overlap": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Preserved avatar overlap spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "avatar overlap ↔ control"
+        }
+      }
+    },
+    "tooltip-inline": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Preserved tooltip inline spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "tooltip inline ↔ control"
+        }
+      }
+    },
+    "tooltip-block": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Preserved tooltip block spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "tooltip block ↔ control"
+        }
+      }
+    },
+    "clear-hit": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Preserved clear hit spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "clear hit ↔ control"
+        }
+      }
+    },
+    "input-menu-indent": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Preserved input input menu indent.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "Input input menu indent"
+        }
+      }
+    },
+    "input-amount-inset": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Preserved unboxed amount inset and currency sign offset.",
+      "$extensions": {
+        "vp": {
+          "level": 1,
+          "relation": "Amount frame to value"
+        }
+      }
+    },
+    "input-block-inset": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserved input block inset and typing caret offset.",
+      "$extensions": {
+        "vp": {
+          "level": 1,
+          "relation": "Input frame to content"
+        }
+      }
+    },
+    "input-inline-inset": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Input frame to content.",
+      "$extensions": {
+        "vp": {
+          "level": 1,
+          "relation": "Input frame to content"
+        }
+      }
+    },
+    "input-label-gap": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Input label to value.",
+      "$extensions": {
+        "vp": {
+          "level": 1,
+          "relation": "Input label to value"
+        }
+      }
+    },
+    "surface-amount-inset": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Preserved input surface amount inset.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Preserved input surface amount inset."
+        }
+      }
+    },
+    "surface-feedback-block-inset": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Preserved feedback feedback block inset.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Preserved feedback feedback block inset."
+        }
+      }
+    },
+    "surface-feedback-text-gap": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserved feedback feedback text gap.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Preserved feedback feedback text gap."
+        }
+      }
+    },
+    "surface-feedback-screen-gap": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Preserved feedback feedback screen gap.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Preserved feedback feedback screen gap."
+        }
+      }
+    },
+    "surface-feedback-screen-inset": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Half of the preserved status feedback top inset; layout doubles it.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Half of the preserved status feedback top inset; layout doubles it."
+        }
+      }
+    },
+    "surface-inline-inset": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Preserved surface inline-inset and inline related-content gap.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "surface frame ↔ content"
+        }
+      }
+    },
+    "surface-block-inset": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Preserved surface block-inset and inline related-content gap.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "surface frame ↔ content"
+        }
+      }
+    },
+    "input-option-indent": {
+      "$type": "dimension",
+      "$value": "{space.28}",
+      "$description": "Preserves shipped product spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 2,
+          "relation": "Original product frame or content spacing"
+        }
+      }
+    },
+    "product-account-identity-offset": {
+      "$type": "dimension",
+      "$value": "{space.64}",
+      "$description": "Preserves shipped product spacing.",
+      "$extensions": {
+        "vp": {
+          "level": 2,
+          "relation": "Original product frame or content spacing"
+        }
+      }
+    },
+    "dialog-margin": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Horizontal margin between a centred dialog card and the screen edge (Figma [VSP] dialog container 16).",
+      "$extensions": {
+        "vp": {
+          "level": "frame"
+        }
+      }
+    },
+    "stack-xl": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Vertical separation between large content groups, including payment sheet sections.",
+      "$extensions": {
+        "vp": {
+          "level": 3
+        }
+      }
+    },
+    "detail-gap": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Separation of adjacent details in a dense label, breadcrumb or list item.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "Separation of adjacent details in a dense label, breadcrumb or list item.",
+          "source": "apps/vinclub/components/vinclub/shopping-journey.css · .sj-breadcrumb and registry/features/shopping/shopping.css"
+        }
+      }
+    },
+    "item-gap-compact": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Compact separation between peer items or between media and its text in a list.",
+      "$extensions": {
+        "vp": {
+          "level": 2,
+          "relation": "Compact separation between peer items or between media and its text in a list.",
+          "source": "registry/features/shopping/shopping.css · .sm-property and apps/vinclub/components/mini-app/mini-app.css"
+        }
+      }
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Separation between peer items in a row, list or grid.",
+      "$extensions": {
+        "vp": {
+          "level": 2,
+          "relation": "Separation between peer items in a row, list or grid.",
+          "source": "registry/features/shopping/shopping.css · .sm-event-row and registry/features/utilities/voucher/voucher.module.css"
+        }
+      }
+    },
+    "section-group-gap": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Separation between groups of sections in a page.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Separation between groups of sections in a page.",
+          "source": "app/(core)/spacing-system/system.ts · space-32 and apps/vinclub/home-kit/react/styles/utilities/vsp.css · .vh-page"
+        }
+      }
+    },
+    "detail-stack": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Compact vertical separation between a value and its supporting copy, or its surrounding inset.",
+      "$extensions": {
+        "vp": {
+          "level": 1,
+          "relation": "Compact vertical separation between a value and its supporting copy, or its surrounding inset.",
+          "source": "registry/features/utilities/voucher/voucher.module.css · .price"
+        }
+      }
+    },
+    "item-content-gap": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Space between the content groups of a list item.",
+      "$extensions": {
+        "vp": {
+          "level": 2,
+          "relation": "Space between the content groups of a list item.",
+          "source": "registry/features/shopping/shopping.css · .sm-pick"
+        }
+      }
+    },
+    "card-padding-spacious": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Inset from the frame of a spacious panel to its content.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Inset from the frame of a spacious panel to its content.",
+          "source": "apps/vinclub/components/vinclub/shopping-journey.css · .sj-schedule"
+        }
+      }
+    },
+    "section-heading-inset": {
+      "$type": "dimension",
+      "$value": "{space.28}",
+      "$description": "Space around a section heading or a new group of related content.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Space around a section heading or a new group of related content.",
+          "source": "app/(core)/spacing-system/system.ts · space-28 and registry/blocks/phone-frame/history.module.css · .resultStatus+.resultVpoint"
+        }
+      }
+    },
+    "section-break": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Large gap between sections of a page, including around empty states and illustrations.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Large gap between sections of a page, including around empty states and illustrations.",
+          "source": "app/(core)/spacing-system/system.ts · space-40 and app/(vinclub)/vinclub-blocks/compare/compare.css · .cmp-pair"
+        }
+      }
+    },
+    "section-break-spacious": {
+      "$type": "dimension",
+      "$value": "{space.48}",
+      "$description": "Wide interval between independent content sections in spacious page layouts.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Wide interval between independent content sections in spacious page layouts.",
+          "source": "app/(core)/spacing-system/system.ts · space-48"
+        }
+      }
+    },
+    "list-end": {
+      "$type": "dimension",
+      "$value": "{space.64}",
+      "$description": "Breathing room following scrollable list content.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Breathing room following scrollable list content.",
+          "source": "app/(core)/spacing-system/system.ts · space-64"
+        }
+      }
+    },
+    "section-display-gap": {
+      "$type": "dimension",
+      "$value": "{space.64}",
+      "$description": "Large separation of independent editorial sections and showcase panels.",
+      "$extensions": {
+        "vp": {
+          "level": 3,
+          "relation": "Editorial section to the next section",
+          "source": "app/(vinclub)/vinclub-home/showcase and app/(vinpay)/vinclub/brand-lab"
+        }
+      }
+    },
+    "badge-detected-inset": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Inline padding of the resolved transfer destination badge.",
+      "$extensions": {
+        "vp": {
+          "level": 0,
+          "relation": "recipient destination ↔ detected badge edge"
+        }
+      }
+    }
+  }
+}

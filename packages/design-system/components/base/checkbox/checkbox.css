@@ -1,0 +1,68 @@
+/* Scope the shared selection defaults so their import order cannot override Radio/Toggle.
+ * Checkbox owns its selection and state rules; contract: ./spec.json, ARCHITECTURE §4. */
+:where(.vp-checkbox).vsp-selection {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+  width: var(--vp-size-selection);
+  height: var(--vp-size-selection);
+  border-radius: var(--vp-radius-checkbox);
+}
+:where(.vp-checkbox).vsp-selection::before {
+  content: "";
+  position: absolute;
+  inset: calc(
+    -1 * (var(--vp-size-touch-target) - var(--vp-size-selection)) / 2
+  );
+  border-radius: inherit;
+}
+.vp-checkbox-box {
+  box-sizing: border-box;
+  width: var(--vp-size-selection);
+  height: var(--vp-size-selection);
+  border: var(--vp-size-selection-stroke) solid;
+  border-radius: var(--vp-radius-checkbox);
+  border-color: var(--vp-color-foreground-tertiary);
+  background: var(--vp-color-background-surface-primary);
+}
+.vp-checkbox .vsp-selection-glyph {
+  width: var(--vp-size-selection-glyph);
+  height: var(--vp-size-selection-glyph);
+  position: absolute;
+  pointer-events: none;
+  stroke: var(--vp-color-foreground-inverse);
+  stroke-width: calc(var(--vp-size-icon-stroke-base) / 2);
+}
+:where(.vp-checkbox).vsp-selection:disabled {
+  cursor: default;
+}
+:where(.vp-checkbox).vsp-selection:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-foreground-primary);
+  outline-offset: var(--vp-size-focus-offset);
+}
+.vp-checkbox[data-high-contrast] .vp-checkbox-box {
+  border-color: var(--vp-color-foreground-primary);
+}
+.vp-checkbox[data-active] .vp-checkbox-box {
+  border-color: var(--vp-color-background-contextual-inverse);
+  background: var(--vp-color-background-contextual-inverse);
+}
+/* User 01/12 (SL-registration-checked) "Checkbox ở GSM màu xanh": GSM tick = màu brand (cyan, cùng nút chính); VinClub giữ đen. */
+html:is([data-theme="gsm"], [data-brand="gsm"]) .vp-checkbox[data-active]:not(:disabled) .vp-checkbox-box {
+  border-color: var(--vp-color-background-brand);
+  background: var(--vp-color-background-brand);
+}
+.vp-checkbox:disabled .vp-checkbox-box {
+  border-color: var(--vp-color-border-bold-primary);
+  background: var(--vp-color-background-surface-tertiary);
+}
+.vp-checkbox:disabled .vsp-selection-glyph {
+  stroke: var(--vp-color-disabled-foreground);
+}

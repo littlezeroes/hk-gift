@@ -1,0 +1,22 @@
+{
+ "id": "color3-app-vinpay-globals-css-1",
+ "title": "colour: app/(vinpay)/globals.css part 1",
+ "prompt": "Colour packet color3-app-vinpay-globals-css-1. In `app/(vinpay)/globals.css` handle EVERY one of these lines (40 colour uses):\n- 40: `--color-grey-00:   var(--vp-palette-grey-0);`\n- 41: `--color-grey-25:   var(--vp-palette-grey-25);`\n- 42: `--color-grey-50:   var(--vp-palette-grey-50);`\n- 43: `--color-grey-75:   var(--vp-palette-grey-75);`\n- 44: `--color-grey-100:  var(--vp-palette-grey-100);`\n- 45: `--color-grey-150:  var(--vp-palette-grey-150);`\n- 46: `--color-grey-200:  var(--vp-palette-grey-200);`\n- 47: `--color-grey-300:  var(--vp-palette-grey-300);`\n- 48: `--color-grey-400:  var(--vp-palette-grey-400);`\n- 49: `--color-grey-500:  var(--vp-palette-grey-500);`\n- 50: `--color-grey-600:  var(--vp-palette-grey-600);`\n- 51: `--color-grey-700:  var(--vp-palette-grey-700);`\n- 52: `--color-grey-750:  var(--vp-palette-grey-750);`\n- 53: `--color-grey-800:  var(--vp-palette-grey-800);`\n- 54: `--color-grey-850:  var(--vp-palette-grey-850);`\n- 55: `--color-grey-900:  var(--vp-palette-grey-900);`\n- 56: `--color-grey-950:  var(--vp-palette-grey-950);`\n- 57: `--color-grey-1000: var(--vp-palette-grey-1000);`\n- 60: `--color-green-50:  var(--vp-palette-green-50);`\n- 61: `--color-green-100: var(--vp-palette-green-100);`\n- 62: `--color-green-200: var(--vp-palette-green-200);`\n- 63: `--color-green-300: var(--vp-palette-green-300);`\n- 64: `--color-green-400: var(--vp-palette-green-400);`\n- 65: `--color-green-500: var(--vp-palette-green-500);`\n- 66: `--color-green-600: var(--vp-palette-green-600);`\n- 67: `--color-green-700: var(--vp-palette-green-700);`\n- 68: `--color-green-800: var(--vp-palette-green-800);`\n- 69: `--color-green-900: var(--vp-palette-green-900);`\n- 70: `--color-green-950: var(--vp-palette-green-950);`\n- 73: `--color-red-50:  var(--vp-palette-red-50);`\n- 74: `--color-red-100: var(--vp-palette-red-100);`\n- 75: `--color-red-200: var(--vp-palette-red-200);`\n- 76: `--color-red-300: var(--vp-palette-red-300);`\n- 77: `--color-red-400: var(--vp-palette-red-400);`\n- 78: `--color-red-500: var(--vp-palette-red-500);`\n- 79: `--color-red-600: var(--vp-palette-red-600);`\n- 80: `--color-red-700: var(--vp-palette-red-700);`\n- 81: `--color-red-800: var(--vp-palette-red-800);`\n- 82: `--color-red-900: var(--vp-palette-red-900);`\n- 83: `--color-red-950: var(--vp-palette-red-950);`\nFor each colour value: (a) if the variable it defines is unused anywhere (grep app/ apps/ registry/ packages/ incl. this file) delete the declaration; (b) else replace the value with the DLS colour token of the same MEANING and same value: a Semantic --vp-color-* token, or a color.extra token (packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose}, named by purpose, palette primitive per mode vp-light/vp-dark/gsm, $description; reuse an existing one). Legacy names like --background/--foreground/--primary point at the same token as app/dls-bridge.css does. Gradient/shadow stops: give each stop a token if its role is clear, else leave and note in docs/ui/token-questions/color3-app-vinpay-globals-css-1.md. Never change a rendered value. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 24,
+ "allowedPaths": [
+  "app/(vinpay)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/globals.css"
+ ]
+}

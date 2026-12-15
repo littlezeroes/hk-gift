@@ -1,0 +1,42 @@
+/* The host chooses a dock or static placement. The physical key artwork keeps its intrinsic bounds. */
+[data-slot="keyboard"][data-variant="text-search"] {
+  position: absolute; inset: auto 0 0; z-index: 4;
+  height: var(--vp-layout-text-keyboard); padding-top: var(--vp-space-section-gap);
+  background: var(--vp-color-background-surface-tertiary);
+  border-radius: var(--vp-radius-card) var(--vp-radius-card) 0 0;
+}
+[data-sheet-scroll] [data-variant="text-search"] { border-radius: 0; }
+[data-slot="keyboard-key-rows"] { display: flex; flex-direction: column; gap: var(--vp-space-item-gap-compact); padding-inline: var(--vp-space-inline-md); }
+[data-slot="keyboard-key-row"] { display: flex; gap: var(--vp-space-inline-sm); }
+[data-slot="keyboard-key-row"][data-position="middle"] { padding-inline: var(--vp-space-card-padding-spacious); }
+[data-slot="keyboard-key-row"][data-position="third"] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,6fr) minmax(0,1fr); gap: var(--vp-space-item-content-gap); }
+[data-slot="keyboard-text-key"] {
+  position: relative; display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0;
+  height: var(--vp-x-keyboard-text-key-height); padding: 0; overflow: hidden; cursor: pointer;
+  border: 0; border-radius: var(--vp-radius-surface-key);
+  font: inherit; font-size: var(--vp-type-input-key-digit-size); font-weight: var(--vp-type-body-m-weight); line-height: 1;
+  color: var(--vp-color-foreground-primary); background: var(--vp-color-background-surface-primary);
+  box-shadow: 0 var(--vp-size-surface-stroke) 0 color-mix(in srgb, var(--vp-color-foreground-primary) 22%, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-slot="keyboard-text-key"]:active { background: var(--vp-color-background-surface-tertiary); }
+[data-slot="keyboard-text-key"] img { max-width: none; }
+[data-slot="keyboard-key-mask"] { display: none; background: var(--vp-color-foreground-primary); mask-size: contain; mask-repeat: no-repeat; }
+.dark [data-slot="keyboard-key-glyph"] { display: none; }
+.dark [data-slot="keyboard-key-mask"] { display: inline-block; }
+/* In the original native keyboard the switch is a third of a pixel narrower than Return. */
+[data-slot="keyboard-text-key"][data-action="mode"] { flex: 0 0 calc(var(--vp-x-keyboard-return-width) - var(--vp-size-surface-stroke) / 3); font-size: var(--vp-type-body-m-size); }
+[data-slot="keyboard-text-key"][data-action="submit"] { flex: 0 0 var(--vp-x-keyboard-return-width); }
+[data-slot="keyboard-accessories"] {
+  height: var(--vp-x-keyboard-accessories-height); padding: var(--vp-space-stack-xl) var(--vp-space-section-gap) 0;
+  display: flex; justify-content: space-between;
+}
+[data-slot="keyboard-accessory"] {
+  width: var(--vp-size-touch-target); height: var(--vp-size-touch-target); padding: var(--vp-space-surface-block-inset);
+  display: grid; place-items: center; border: 0; background: transparent; cursor: pointer;
+}
+[data-slot="keyboard-text-home"] {
+  position: absolute; bottom: var(--vp-space-stack-sm); left: 50%; translate: -50% 0;
+  width: var(--vp-x-keyboard-indicator-width); height: var(--vp-size-home-indicator-height);
+  background: var(--vp-color-foreground-primary); border-radius: var(--vp-radius-indicator-round);
+}

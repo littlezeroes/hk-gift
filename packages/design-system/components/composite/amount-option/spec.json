@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "amount-option",
+  "name": "AmountOption",
+  "tier": "composite",
+  "purpose": "Pick one fixed denomination or package from a grid; selected = strong blue outline and corner check, distinct from the black-outlined payment source card.",
+  "anatomy": [
+    { "slot": "root", "required": true },
+    { "slot": "label", "required": true },
+    { "slot": "caption", "required": false },
+    { "slot": "indicator", "required": false }
+  ],
+  "props": {
+    "label": {
+      "type": "object",
+      "description": "Main line: the denomination (500.000đ) or the package volume."
+    },
+    "caption": {
+      "type": "object",
+      "description": "Optional second line under the label, e.g. the package price."
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Selected state: white fill, strong blue outline and corner check, subtle shadow."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Option that cannot be bought now (maintenance, sold out); shown dimmed, never hidden."
+    }
+  },
+  "states": ["default", "selected", "disabled", "focus"],
+  "tokens": {
+    "root.min-height": "size-touch-target",
+    "root.padding-inline": "space-stack-xs",
+    "root.padding-block": "space-stack-lg",
+    "root.radius": "radius-field",
+    "root.fill": "color-background-surface-primary-muted",
+    "root.stroke": "color-border-primary",
+    "root.stroke-width": "size-selection-stroke",
+    "root.text-color": "color-foreground-primary",
+    "root.motion": "motion-control-duration",
+    "root.motion@easing": "motion-control-easing",
+    "label.text": "type-title-m",
+    "caption.text": "type-body-xs",
+    "caption.text-color": "color-foreground-secondary",
+    "root.fill@selected": "color-background-surface-primary",
+    "root.stroke@selected": "color-border-selection-strong",
+    "root.stroke-width@selected": "size-selection-stroke",
+    "root.shadow@selected": "elevation-subtle",
+    "indicator.fill": "color-border-selection-strong",
+    "indicator.height": "size-icon-sm",
+    "indicator.width": "size-icon-md",
+    "indicator.radius": "radius-input-key",
+    "root.stroke@focus": "color-border-focus-ring",
+    "root.stroke-width@focus": "size-focus-ring",
+    "root.fill@disabled": "color-disabled-background",
+    "root.stroke@disabled": "color-disabled-border",
+    "root.text-color@disabled": "color-disabled-foreground",
+    "caption.text-color@disabled": "color-disabled-foreground"
+  },
+  "spacing": [
+    { "relation": "box edge ↔ content (inline)", "level": 1, "token": "space-stack-xs" },
+    { "relation": "box top/bottom ↔ content", "level": 3, "token": "space-stack-lg" }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency", "R-touch-target"],
+  "decisions": ["DS-20261201-02", "DS-20261201-01", "DS-20261123-01"],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Native button with aria-pressed; the label and caption text form the accessible name.",
+    "contrast": "Text keeps the resting colours on Background/Surface-primary; the white check on Border/Selection-strong (blue-925) meets AA."
+  },
+  "componentRules": [
+    {
+      "code": "amount-option.khi-dung-luoi-menh-gia",
+      "rule": "Lưới chọn mệnh giá hoặc gói cố định (nạp tiền điện thoại, mua mã thẻ, mua data) dùng ô chọn mệnh giá, không dùng ô chọn dạng thẻ.",
+      "type": "khi-dung",
+      "related": ["select-box"],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-12-01",
+        "quote": "cái này nên define component khác"
+      }
+    },
+    {
+      "code": "amount-option.trang-thai-chon-vien-xanh",
+      "rule": "Ô đang chọn chỉ đổi màu viền và dấu check góc sang xanh dương đậm; nền và chữ giữ như thường. Khác thẻ nguồn tiền đang chọn (viền và check đen).",
+      "type": "phan-biet",
+      "related": ["select-box"],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-12-01",
+        "quote": "sai rồi ý tao là chỉ đổi màu cái border và check thôi"
+      }
+    },
+    {
+      "code": "amount-option.khong-to-nen",
+      "rule": "Ô đang chọn không tô nền màu, không đổi chữ sang trắng.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261201-02"
+      }
+    },
+    {
+      "code": "amount-option.trang-thai-tam-ngung",
+      "rule": "Mệnh giá hoặc gói tạm không bán được thì hiện mờ, không ẩn đi.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      }
+    }
+  ]
+}

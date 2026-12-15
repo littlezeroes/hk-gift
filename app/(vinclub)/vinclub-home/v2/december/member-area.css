@@ -1,0 +1,459 @@
+.ma-area{padding:0 22px 16px;color:var(--ink)}
+.ma-area button{white-space:normal;text-align:left;font-weight:500;height:auto;padding:0;justify-content:flex-start}
+.ma-area button>span[aria-hidden]{display:none}.ma-area button>span:last-child{width:100%}
+.ma-account{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;min-height:48px}
+.ma-profile{min-height:44px}.ma-profile>span:last-child{gap:8px}.ma-profile>span:last-child>span:last-child{display:flex;flex-direction:column;gap:0}
+.ma-profile small{font-size:11px;line-height:16px;color:var(--foreground-secondary)}.ma-profile strong{font-size:15px;line-height:20px;font-weight:600}.ma-profile em{font-size:11px;line-height:16px;font-style:normal;color:var(--foreground-secondary)}
+.ma-area .ma-avatar,.ma-area .ma-notification{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;corner-shape:round;background:color-mix(in srgb,var(--color-grey-00) 48%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 70%,transparent)}
+.ma-notification>span:last-child{justify-content:center}
+.ma-stats{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px}
+.ma-points{min-height:44px}.ma-points>span:last-child>span{display:flex;flex-direction:column;gap:2px}.ma-points small{font-size:11px;line-height:16px;color:var(--foreground-secondary)}.ma-points strong{font-size:28px;line-height:34px;font-weight:650;letter-spacing:-.6px}.ma-points em{font-size:11px;line-height:16px;font-weight:400;font-style:normal;letter-spacing:0}
+.ma-tier{min-height:44px}.ma-tier>span:last-child{gap:6px}.ma-tier img{width:28px;height:32px;object-fit:contain}.ma-tier>span:last-child>span{display:flex;flex-direction:column;gap:2px}.ma-tier strong{font-size:14px;line-height:20px;font-weight:600}.ma-tier small{font-size:10px;line-height:16px;color:var(--foreground-secondary)}
+.ma-actions{display:flex;gap:8px}.ma-right{flex:1;min-width:0;min-height:64px}.ma-right>span:last-child{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.ma-right img{width:40px;height:40px;object-fit:contain}.ma-right>span:last-child>span{font-size:11px;line-height:16px;text-align:center}
+.ma-unified{background:color-mix(in srgb,var(--color-grey-00) 76%,transparent);border-radius:var(--radius-14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 var(--color-grey-00)}.ma-unified .ma-actions{padding:0 12px 12px}
+.ma-area[data-layout="3"] .ma-point-line{padding:0 0 12px}.ma-area[data-layout="3"] .ma-points>span:last-child>span{flex-direction:row;align-items:baseline;gap:8px}.ma-area[data-layout="3"] .ma-points strong{font-size:24px;line-height:30px}.ma-area[data-layout="3"] .ma-actions{gap:8px}.ma-area[data-layout="3"] .ma-right{background:color-mix(in srgb,var(--color-grey-00) 75%,transparent);border-radius:var(--radius-14);padding:8px 4px}
+.ma-asset-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-22px;padding-inline:22px;scroll-padding-inline:22px}.ma-asset-rail .ma-actions{display:contents}.ma-asset-rail .ma-points-tile,.ma-asset-rail .ma-right{flex:0 0 176px;background:color-mix(in srgb,var(--color-grey-00) 80%,transparent);border-radius:var(--radius-14);height:104px;padding:12px;scroll-snap-align:start}.ma-asset-rail .ma-points-tile .ma-points strong{font-size:24px;line-height:30px}.ma-asset-rail .ma-rank-link{font-size:10px;line-height:16px;margin-top:4px;min-height:24px}.ma-asset-rail .ma-right>span:last-child{flex-direction:row;justify-content:flex-start;gap:8px}.ma-asset-rail .ma-right img{width:56px;height:56px}.ma-asset-rail .ma-right>span:last-child>span{text-align:left;font-size:14px;line-height:20px;font-weight:600}
+.ma-inline-stats{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px}.ma-inline-stats .ma-points>span:last-child>span{flex-direction:row;align-items:baseline;gap:8px}.ma-inline-stats .ma-points small{display:none}.ma-inline-stats .ma-points strong{font-size:24px;line-height:30px}.ma-inline-stats .ma-tier img{width:20px;height:24px}.ma-inline-stats .ma-tier small{display:none}.ma-area[data-layout="5"] .ma-right{min-height:48px}.ma-area[data-layout="5"] .ma-right>span:last-child{flex-direction:row;gap:4px}.ma-area[data-layout="5"] .ma-right img{width:28px;height:28px}.ma-area[data-layout="5"] .ma-right>span:last-child>span{font-size:10px;line-height:14px;text-align:left}
+.ma-membership{background:color-mix(in srgb,var(--color-grey-00) 70%,transparent);border-radius:var(--radius-14);padding:12px;backdrop-filter:blur(16px)}.ma-membership-label{font-size:9px;line-height:14px;letter-spacing:1px;color:var(--foreground-secondary)}.ma-membership .ma-stats{padding:8px 0 12px}.ma-membership .ma-tier img{width:40px;height:44px}.ma-membership .ma-tier strong{font-size:20px;line-height:26px}.ma-membership .ma-points{text-align:right}.ma-membership .ma-points strong{font-size:24px;line-height:30px}.ma-membership .ma-actions{gap:4px}.ma-membership .ma-right img{width:32px;height:32px}.ma-membership .ma-right{min-height:52px}
+.ma-area[data-layout="2"] .ma-right>span:last-child>span{font-size:12px;line-height:18px}
+.vl-welcome-lower{padding:24px 22px 0}.vl-welcome-card{width:100%;height:auto!important;min-height:80px;padding:12px!important;white-space:normal!important;text-align:left;justify-content:flex-start!important}.vl-welcome-card>span[aria-hidden]{background:var(--secondary);border-radius:var(--radius-14)}.vl-welcome-card>span:last-child{display:flex;width:100%;align-items:center;gap:12px}.vl-welcome-card img{width:56px;height:56px;object-fit:contain;flex:none}.vl-welcome-card>span:last-child>span{flex:1;min-width:0}.vl-welcome-card strong,.vl-welcome-card small{display:block}.vl-welcome-card strong{font-size:14px;line-height:20px}.vl-welcome-card small{font-size:12px;line-height:18px;color:var(--foreground-secondary);padding-top:4px}
+/* Shared icon frame and label baseline for the selected layout. */
+.ma-area[data-layout="2"] .ma-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;padding:0 12px 12px}
+.ma-area[data-layout="2"] .ma-right{width:100%;min-height:80px;padding:4px 0}
+.ma-area[data-layout="2"] .ma-right>span:last-child{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;width:100%}
+.ma-area[data-layout="2"] .ma-glass-icon{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;corner-shape:round;background:linear-gradient(140deg,color-mix(in srgb,var(--color-grey-00) 85%,transparent),color-mix(in srgb,var(--color-grey-00) 30%,transparent));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 var(--color-grey-00),0 2px 6px color-mix(in srgb,var(--color-grey-950) 5%,transparent);color:var(--ink)}
+.ma-area[data-layout="2"] .ma-action-label{display:block;width:100%;font-size:12px;line-height:20px;font-weight:500;text-align:center}
+.ma-area[data-layout="2"] .ma-stats{align-items:center;padding:12px}.ma-area[data-layout="2"] .ma-tier>span:last-child{align-items:center}.ma-area[data-layout="2"] .ma-points>span:last-child>span{gap:2px}
+/* Transparent composed actions must not inherit the library's pill mask. */
+.ma-area button{mask-image:none!important;-webkit-mask-image:none!important;clip-path:none!important;border-radius:0;corner-shape:round;overflow:visible}
+.ma-area .ma-notification{border-radius:50%;corner-shape:round}
+.ma-area[data-layout="2"] .ma-unified{border-radius:var(--radius-28);padding:0;gap:0;background:color-mix(in srgb,var(--color-grey-00) 76%,transparent);overflow:hidden}
+.ma-area[data-layout="2"] .ma-stats{display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:16px 12px 12px;gap:12px}
+.ma-area[data-layout="2"] .ma-points,.ma-area[data-layout="2"] .ma-rank-status{height:54px;min-height:54px;width:100%;padding:0;align-items:flex-start}
+.ma-area[data-layout="2"] .ma-rank-status>span:last-child>span,.ma-area[data-layout="2"] .ma-points>span:last-child>span{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ma-area[data-layout="2"] .ma-rank-status small,.ma-area[data-layout="2"] .ma-points small{font-size:11px;line-height:16px;font-weight:400;color:var(--foreground-secondary)}
+.ma-area[data-layout="2"] .ma-rank-status strong,.ma-area[data-layout="2"] .ma-points strong{display:flex;align-items:center;gap:4px;font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.5px}
+.ma-area[data-layout="2"] .ma-points em{align-self:baseline;font-size:10px;line-height:16px;font-weight:400}
+.ma-rank-status img{width:24px;height:28px;object-fit:contain;flex:none}
+.ma-membership-progress{padding:0 12px 8px}.ma-membership-progress>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;line-height:16px;color:var(--foreground-secondary)}.ma-membership-progress small{font-size:10px;line-height:16px}
+.ma-membership-progress progress{display:block;width:100%;height:4px;margin-top:6px;border:0;border-radius:var(--radius-8);appearance:none;background:var(--secondary);overflow:hidden}.ma-membership-progress progress::-webkit-progress-bar{background:var(--secondary)}.ma-membership-progress progress::-webkit-progress-value{background:var(--foreground);border-radius:var(--radius-8)}.ma-membership-progress progress::-moz-progress-bar{background:var(--foreground);border-radius:var(--radius-8)}
+.ma-area .ma-progress-action{height:32px;min-height:32px;display:flex;margin-left:auto;margin-top:4px;font-size:11px;line-height:16px;font-weight:500;justify-content:flex-end}.ma-progress-action>span:last-child{justify-content:flex-end}
+.ma-area[data-layout="2"] .ma-actions{padding-top:0}
+.ma-area[data-layout="2"] .ma-points strong{align-items:baseline}.ma-area[data-layout="2"] .ma-points em{align-self:auto}
+/* Explicit number and unit boxes share a bottom axis; neither inherits em defaults. */
+.ma-area[data-layout="2"] .ma-points strong{display:flex;align-items:flex-end;gap:5px;line-height:34px}
+.ma-area[data-layout="2"] .ma-points-value{display:block;font-size:26px;line-height:34px}
+.ma-area[data-layout="2"] .ma-points em{display:block;position:static;align-self:flex-end;font-size:10px;line-height:16px;padding-bottom:3px;margin:0;font-style:normal;vertical-align:baseline;transform:none}
+.ma-membership-progress .ma-progress-track{display:flex;align-items:center;gap:10px;min-height:28px}.ma-progress-track progress{flex:1;min-width:0;margin:0}.ma-progress-track>img{width:24px;height:28px;object-fit:contain;flex:none}
+.ma-area .ma-progress-action{width:44px;height:44px;min-width:44px;min-height:44px;margin:0 0 0 auto;justify-content:center;padding:0}
+.ma-area .ma-progress-action>span:last-child{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+/* A centered glyph wrapper avoids the Button content width moving the bell. */
+.ma-area .ma-notification{position:relative;display:flex;align-items:center;justify-content:center;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;overflow:visible;border-radius:50%;corner-shape:round}
+.ma-area .ma-notification>span:last-child{display:flex;align-items:center;justify-content:center;width:44px;height:44px;gap:0}
+.ma-notification-glyph{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none}.ma-notification-glyph svg{display:block;flex:none}
+.ma-notification-badge{position:absolute;top:0;right:0;width:7px;height:7px;border-radius:50%;corner-shape:round;background:var(--destructive);box-shadow:0 0 0 2px var(--color-orange-50)}
+/* Compact selected card: stats, track, then one action row. */
+.ma-area[data-layout="2"] .ma-stats{padding:12px 12px 6px;gap:12px}
+.ma-area[data-layout="2"] .ma-points,.ma-area[data-layout="2"] .ma-rank-status{height:48px;min-height:48px}
+.ma-area[data-layout="2"] .ma-rank-status>span:last-child>span,.ma-area[data-layout="2"] .ma-points>span:last-child>span{gap:2px}
+.ma-area[data-layout="2"] .ma-rank-status strong,.ma-area[data-layout="2"] .ma-points strong,.ma-area[data-layout="2"] .ma-points-value{font-size:24px;line-height:30px}
+.ma-area[data-layout="2"] .ma-membership-progress{padding:0 12px 4px}
+.ma-membership-progress .ma-progress-track{min-height:22px;gap:8px}.ma-progress-track>img{width:20px;height:22px}
+.ma-area[data-layout="2"] .ma-actions{grid-template-columns:repeat(2,minmax(0,1fr)) 44px;gap:8px;padding:4px 12px 10px;align-items:start}
+.ma-area[data-layout="2"] .ma-right{min-height:64px;padding:0}
+.ma-area[data-layout="2"] .ma-right>span:last-child{gap:4px}
+.ma-area[data-layout="2"] .ma-glass-icon{width:36px;height:36px;min-width:36px;min-height:36px}
+.ma-area[data-layout="2"] .ma-glass-icon svg{width:20px;height:20px}
+.ma-area[data-layout="2"] .ma-action-label{font-size:11px;line-height:18px}
+.ma-area[data-layout="2"] .ma-progress-action{margin:0;width:44px;height:44px;min-height:44px}
+.ma-area[data-layout="2"] .ma-progress-action>span:last-child{width:44px;height:36px}
+.ma-area[data-layout="2"] .ma-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ma-area[data-layout="2"] .ma-progress-action{width:100%;min-width:44px;height:64px;min-height:64px;align-items:flex-start}
+.ma-area[data-layout="2"] .ma-progress-action>span:last-child{width:100%;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+/* Same outer frame as the primary wallet; text still starts at the 22px axis. */
+.ma-area[data-layout="2"]{padding-left:10px;padding-right:10px}
+.ma-area[data-layout="2"] .ma-account{padding-left:12px;padding-right:12px}
+.ma-area[data-layout="2"] .ma-actions button{align-items:flex-start}
+/* Unknown tier progress uses an animated indeterminate track, without inventing a percentage. */
+.ma-progress-track{position:relative;isolation:isolate}
+.ma-progress-track progress:not([value]){background:var(--secondary);background-image:linear-gradient(90deg,transparent,var(--foreground) 45%,transparent);background-size:36% 100%;background-repeat:no-repeat;animation:ma-progress-travel 1.8s ease-in-out infinite}
+.ma-progress-track progress:not([value])::-webkit-progress-bar{background:transparent}
+.ma-progress-track progress:not([value])::-moz-progress-bar{background:var(--foreground);width:30%}
+@keyframes ma-progress-travel{0%{background-position:-60% 0}100%{background-position:160% 0}}
+@media(prefers-reduced-motion:reduce){.ma-progress-track progress:not([value]){animation:none;background-position:50% 0}}
+/* Header controls share one 44px frame and one centered 22px glyph axis. */
+.ma-area .ma-account{align-items:center}
+.ma-area .ma-profile{height:44px;min-height:44px;align-items:center;padding:0}
+.ma-area .ma-profile>span:last-child{display:flex;align-items:center;height:44px;gap:8px}
+.ma-area .ma-avatar,.ma-area .ma-notification{width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box}
+.ma-area .ma-avatar>svg,.ma-area .ma-notification-glyph>svg{width:22px;height:22px;display:block;flex:none}
+.ma-area .ma-notification>span:last-child{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;gap:0}
+/* Profile and bell frames align to the membership card's outer frame. */
+.ma-area[data-layout="2"] .ma-account{padding-left:0;padding-right:0}
+/* White glass over the existing gold canvas; preserve readable foreground tokens. */
+.ma-area[data-layout="2"] .ma-unified{background:linear-gradient(135deg,color-mix(in srgb,var(--color-grey-00) 62%,transparent),color-mix(in srgb,var(--color-grey-00) 26%,transparent));backdrop-filter:blur(20px) saturate(1.12);-webkit-backdrop-filter:blur(20px) saturate(1.12);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 95%,transparent),inset 1px 0 0 color-mix(in srgb,var(--color-grey-00) 56%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--color-grey-00) 28%,transparent),0 4px 14px color-mix(in srgb,var(--color-grey-950) 4%,transparent)}
+.ma-progress-track progress{animation:none!important;background-image:none!important}
+/* Two owned-benefit actions, each with a white box icon frame. */
+.ma-area[data-layout="2"] .ma-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ma-area[data-layout="2"] .ma-glass-icon{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-14);corner-shape:superellipse(1.6);background:var(--color-grey-00);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+/* Compact inline actions retain a 44px touch target. */
+.ma-area[data-layout="2"] .ma-actions{padding:4px 12px 8px;gap:8px}
+.ma-area[data-layout="2"] .ma-right{height:44px;min-height:44px;padding:0;align-items:center}
+.ma-area[data-layout="2"] .ma-right>span:last-child{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;height:44px;gap:6px}
+.ma-area[data-layout="2"] .ma-glass-icon{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:var(--radius-8)}
+.ma-area[data-layout="2"] .ma-glass-icon svg{width:18px;height:18px}
+.ma-area[data-layout="2"] .ma-action-label{width:auto;font-size:11px;line-height:16px;text-align:left}
+/* Entire benefit action is a white button, rather than a white icon tile. */
+.ma-area[data-layout="2"] .ma-actions .ma-right{padding:0 10px;border-radius:var(--radius-14);corner-shape:superellipse(1.6);background:var(--color-grey-00);min-width:0}
+.ma-area[data-layout="2"] .ma-actions .ma-right>span:last-child{gap:8px;justify-content:center}
+.ma-area[data-layout="2"] .ma-actions .ma-glass-icon{width:20px;height:20px;min-width:20px;min-height:20px;background:transparent;border-radius:0;box-shadow:none}
+.ma-area[data-layout="2"] .ma-actions .ma-action-label{font-size:11px;line-height:16px;white-space:nowrap}
+.ma-area[data-layout="2"] .ma-actions .ma-right{border-radius:var(--radius-8)}
+.ma-area[data-layout="2"] .ma-stats{padding:16px;gap:16px}
+.ma-rank-chevron{flex:none;margin-left:4px;color:var(--foreground-secondary)}
+/* Blur the backdrop, never the account labels or tier artwork. */
+.ma-area[data-layout="2"] .ma-unified{backdrop-filter:blur(28px) saturate(1.08);-webkit-backdrop-filter:blur(28px) saturate(1.08)}
+.ma-area[data-layout="2"] .ma-unified .ma-stats{filter:none;opacity:1;transform:none}
+.ma-area[data-layout="2"] .ma-unified{background:linear-gradient(135deg,color-mix(in srgb,var(--color-grey-00) 82%,transparent),color-mix(in srgb,var(--color-grey-00) 66%,transparent));backdrop-filter:blur(36px) saturate(1.04);-webkit-backdrop-filter:blur(36px) saturate(1.04)}
+/* Reference header: tier by the bell, points opposite the voucher pocket. */
+.ma-account-tools{display:flex;align-items:center;gap:8px;flex:none}
+.ma-area .ma-tier-compact{height:44px;min-height:44px;padding:0;color:var(--ink);border-radius:var(--radius-28)}
+.ma-tier-compact>span:last-child{display:flex;align-items:center;justify-content:center;gap:4px;width:auto!important;min-height:32px;padding:4px 8px;background:color-mix(in srgb,var(--color-grey-00) 55%,transparent);border-radius:var(--radius-28);font-size:12px;line-height:20px;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ma-tier-compact img{width:20px;height:24px;object-fit:contain}
+.ma-area[data-layout="2"] .ma-unified{border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;overflow:visible}
+.ma-area[data-layout="2"] .ma-stats{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 12px 0}
+.ma-area[data-layout="2"] .ma-points{width:auto;height:auto;min-height:70px;flex:1;min-width:0}
+.ma-area[data-layout="2"] .ma-points small{font-size:12px;line-height:20px}
+.ma-area[data-layout="2"] .ma-points strong,.ma-area[data-layout="2"] .ma-points-value{font-size:36px;line-height:44px;letter-spacing:-.8px}
+.ma-area[data-layout="2"] .ma-points em{font-size:11px;line-height:18px;padding-bottom:4px;letter-spacing:0}
+.ma-area[data-layout="2"] .ma-voucher-pill{height:44px;min-height:44px;flex:none;align-self:flex-end;padding:0;margin-bottom:4px;border-radius:var(--radius-28);color:var(--ink)}
+.ma-voucher-pill>span:last-child{display:flex;align-items:center;justify-content:center;gap:6px;width:auto!important;min-height:40px;padding:5px 6px 5px 12px;border-radius:var(--radius-28);background:color-mix(in srgb,var(--color-grey-00) 82%,transparent);box-shadow:0 4px 12px color-mix(in srgb,var(--color-grey-950) 8%,transparent);font-size:12px;line-height:20px;font-weight:600;white-space:nowrap}
+.ma-voucher-count{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;corner-shape:round;background:transparent;color:var(--destructive);font-size:12px;line-height:18px;font-weight:600}
+.ma-tier-caption{display:flex;flex-direction:column;align-items:flex-start;gap:0}.ma-tier-caption small{font-size:9px;line-height:12px;font-weight:400;color:var(--foreground-secondary)}.ma-tier-caption strong{font-size:12px;line-height:16px;font-weight:600}.ma-area .ma-tier-compact>span:last-child{min-height:40px;gap:4px}
+.ma-ticker{height:36px;margin:12px 12px 0;overflow:hidden;color:var(--foreground-secondary)}.ma-ticker-strip{animation:ma-ticker-up 10s cubic-bezier(.22,1,.36,1) infinite;will-change:transform}.ma-ticker-line{height:36px;display:flex;align-items:center}.ma-ticker-line p{margin:0;font-size:12px;line-height:18px}.ma-ticker-line strong{font-weight:600;color:var(--ink)}
+@keyframes ma-ticker-up{0%,42%{transform:translateY(0)}50%,92%{transform:translateY(-36px)}100%{transform:translateY(-72px)}}
+@media(prefers-reduced-motion:reduce){.ma-ticker-strip{animation:none;will-change:auto}}
+/* Compact tier badge on the same header control axis. */
+.ma-area .ma-tier-compact>span:last-child{min-height:32px;height:32px;padding:3px 7px;gap:4px}
+.ma-tier-compact img{width:16px;height:20px}
+.ma-tier-caption small{font-size:8px;line-height:10px}
+.ma-tier-caption strong{font-size:11px;line-height:14px}
+.ma-area .ma-tier-compact>span:last-child>svg{width:12px;height:12px}
+.ma-account-tools{align-items:center}
+.ma-ticker{margin-top:4px}
+/* Account assets and rotating copy share one readable frosted card. */
+.ma-area[data-layout="2"] .ma-unified{padding:12px;border-radius:var(--radius-28);background:color-mix(in srgb,var(--color-grey-00) 78%,transparent);backdrop-filter:blur(28px) saturate(1.08);-webkit-backdrop-filter:blur(28px) saturate(1.08);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 90%,transparent);overflow:hidden}
+.ma-area[data-layout="2"] .ma-stats{padding:0;gap:12px}
+.ma-area[data-layout="2"] .ma-ticker{margin:4px 0 0}
+
+/* Match profile and bell touch targets; keep the tier chip centered on the same row. */
+.ma-area .ma-account{min-height:44px;align-items:center}
+.ma-area .ma-profile,.ma-area .ma-profile>span:last-child,.ma-area .ma-account-tools{height:44px;min-height:44px;align-items:center}
+.ma-area .ma-avatar,.ma-area .ma-notification{width:44px;height:44px;min-width:44px;min-height:44px}
+.ma-area .ma-tier-compact{height:44px;min-height:44px;align-items:center}
+.ma-area .ma-tier-compact>span:last-child{min-height:44px;height:44px;padding:6px 8px}
+.ma-area .ma-voucher-count{color:var(--color-grey-00);background:var(--destructive)}
+
+/* Final spacing: shared account axis and balanced assets in the frosted card. */
+.ma-area[data-layout="2"] .ma-account{padding-bottom:16px;gap:12px}
+.ma-area[data-layout="2"] .ma-account-tools{gap:8px}
+.ma-area[data-layout="2"] .ma-unified{padding:12px}
+.ma-area[data-layout="2"] .ma-stats{align-items:flex-end;gap:12px}
+.ma-area[data-layout="2"] .ma-points{min-height:64px}
+.ma-area[data-layout="2"] .ma-points>span:last-child>span{gap:4px}
+.ma-area[data-layout="2"] .ma-points strong,.ma-area[data-layout="2"] .ma-points-value{font-size:32px;line-height:40px;letter-spacing:-.6px}
+.ma-area[data-layout="2"] .ma-points em{padding-bottom:3px}
+.ma-area[data-layout="2"] .ma-voucher-pill{height:40px;min-height:44px;margin:0;align-self:flex-end;align-items:center}
+.ma-area[data-layout="2"] .ma-voucher-pill>span:last-child{height:36px;min-height:36px;padding:4px 5px 4px 10px;gap:6px}
+.ma-area[data-layout="2"] .ma-voucher-count{min-width:24px;width:24px;height:24px;padding:0;font-size:12px;line-height:16px;border-radius:50%;corner-shape:round}
+.ma-area[data-layout="2"] .ma-ticker{height:32px;margin:8px 0 0}
+.ma-area[data-layout="2"] .ma-ticker-line{height:32px}
+.ma-area[data-layout="2"] .ma-ticker-strip{animation-name:ma-ticker-compact}
+@keyframes ma-ticker-compact{0%,42%{transform:translateY(0)}50%,92%{transform:translateY(-32px)}100%{transform:translateY(-64px)}}
+/* One card: VPoint, then VinPay balance, then the ticker. Text stays on the card's 12px inner axis. */
+.ma-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 0}
+.ma-wallet-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ma-wallet-label{display:flex;align-items:center;gap:4px;font-size:11px;line-height:16px;color:var(--foreground-secondary)}
+.ma-area .ma-wallet-eye{width:24px;height:24px;min-width:24px;min-height:24px;padding:0;justify-content:center;color:var(--foreground-secondary)}
+.ma-area .ma-wallet-eye>span:last-child{display:flex;align-items:center;justify-content:center;width:24px}
+.ma-wallet-text strong{display:flex;align-items:flex-end;gap:4px;font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.5px;white-space:nowrap}
+.ma-wallet-text strong small{font-size:14px;line-height:22px;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.ma-wallet-actions{display:flex;gap:8px;flex:none}
+.ma-area .ma-wallet-actions .ma-right{width:52px;min-width:52px;min-height:56px;padding:0;align-items:flex-start}
+.ma-area .ma-wallet-actions .ma-right>span:last-child{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.ma-area .ma-wallet-actions .ma-glass-icon{display:grid;place-items:center;width:36px;height:36px;min-width:36px;border-radius:50%;corner-shape:round;background:linear-gradient(140deg,color-mix(in srgb,var(--color-grey-00) 85%,transparent),color-mix(in srgb,var(--color-grey-00) 30%,transparent));box-shadow:inset 0 1px 0 var(--color-grey-00),0 2px 6px color-mix(in srgb,var(--color-grey-950) 5%,transparent);color:var(--ink)}
+.ma-area .ma-wallet-actions .vr-snap-logo{width:20px;height:20px;background:var(--ink)}
+.ma-area .ma-wallet-actions .ma-action-label{font-size:11px;line-height:18px;text-align:center}
+.ma-area[data-layout="2"] .ma-unified[data-wallet] .ma-ticker{margin-top:8px}
+/* ===== Card đen (VinPay làm chính): same VPoint + VinPay content, short copy, icon-only actions. Text stays on the 22px axis (card 10px + 12px inside). ===== */
+.ma-row-chevron{display:none}
+.ma-area[data-layout="2"] .ma-unified[data-dark]{--dk-ink:var(--color-grey-00);--dk-sub:color-mix(in srgb,var(--color-grey-00) 60%,transparent);--dk-btn:color-mix(in srgb,var(--color-grey-00) 12%,transparent);background:var(--color-grey-1000);color:var(--dk-ink);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--color-grey-00) 14%,transparent);position:relative;isolation:isolate}
+.ma-unified[data-dark] .ma-stats{display:flex!important;align-items:center;justify-content:space-between;padding:4px 0 0!important}
+.ma-unified[data-dark] .ma-points small,.ma-unified[data-dark] .ma-wallet-label{color:var(--dk-sub)}
+.ma-unified[data-dark] .ma-points strong,.ma-unified[data-dark] .ma-wallet-text strong{color:var(--dk-ink)}
+.ma-unified[data-dark] .ma-points em{color:var(--dk-sub)}
+.ma-area[data-layout="2"] .ma-unified[data-dark] .ma-voucher-pill{align-self:center;height:36px;min-height:36px;padding:0;background:none;color:var(--dk-ink);box-shadow:none}
+.ma-area[data-layout="2"] .ma-unified[data-dark] .ma-voucher-pill>span:last-child{background:var(--dk-btn);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--dk-ink);padding:4px 5px 4px 10px}
+.ma-unified[data-dark] .ma-voucher-glyph{color:var(--dk-ink)}
+.ma-unified[data-dark] .ma-wallet{padding-top:16px}
+.ma-unified[data-dark] .ma-wallet-eye{color:var(--dk-sub)}
+.ma-unified[data-dark] .ma-wallet-actions .ma-right{width:36px;min-width:36px;min-height:36px}
+.ma-unified[data-dark] .ma-wallet-actions .ma-action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon{background:var(--dk-btn);box-shadow:none;color:var(--dk-ink)}
+.ma-unified[data-dark] .ma-wallet-actions .vr-snap-logo{background:var(--dk-ink)}
+.ma-area[data-layout="2"] .ma-unified[data-dark]{padding-bottom:14px}
+/* 3 VinPay làm chính: balance first and large, VPoint as a quiet line. */
+.ma-unified[data-dark="3"]{display:flex!important;flex-direction:column}
+.ma-unified[data-dark="3"] .ma-wallet{order:-1;padding-top:4px}
+.ma-unified[data-dark="3"] .ma-wallet-text strong{font-size:30px;line-height:36px}
+.ma-unified[data-dark="3"] .ma-stats{padding-top:14px!important}
+.ma-unified[data-dark="3"] .ma-points>span:last-child>span{flex-direction:row!important;align-items:baseline!important;gap:8px!important}
+.ma-unified[data-dark="3"] .ma-points strong,.ma-unified[data-dark="3"] .ma-points-value{font-size:16px!important;line-height:22px!important}
+.ma-unified[data-dark="3"] .ma-points{height:auto!important;min-height:36px!important}
+/* Tucked: the merged card's tail slides under the sheet edge, like a wallet in a pocket. Content stays above the edge. */
+.ma-area[data-layout="2"] .ma-unified[data-wallet]{padding-bottom:68px!important}
+.ma-area[data-layout="2"]:has(.ma-unified[data-wallet]){padding-bottom:0}
+.vr-stack .ma-area:has(.ma-unified[data-wallet])~.vl-tab-surface,.vr-stack .ma-area:has(.ma-unified[data-wallet])~.vr-sheet{margin-top:-52px;position:relative;z-index:3}
+/* Dark cards: VinPay balance is the biggest number; Nạp and Chi tiết are labeled buttons. */
+.ma-unified[data-dark] .ma-wallet-text strong{font-size:32px;line-height:38px;letter-spacing:-.8px}
+.ma-unified[data-dark] .ma-wallet-text strong small{font-size:16px;line-height:26px}
+.ma-unified[data-dark] .ma-wallet{align-items:flex-end;flex-wrap:wrap;row-gap:12px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions{display:flex!important;gap:8px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right{width:auto;min-width:0;height:36px;min-height:36px;padding:0 14px 0 6px;border-radius:18px;corner-shape:round;background:var(--dk-btn);align-items:center}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right>span:last-child{flex-direction:row;gap:4px;width:auto}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon{width:24px;height:24px;min-width:24px;background:none}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon svg,.ma-area .ma-unified[data-dark] .ma-wallet-actions .vr-snap-logo{width:18px;height:18px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:13px;line-height:18px;font-weight:600;color:var(--dk-ink)}
+.ma-unified[data-dark] .ma-wallet>.ma-row-chevron{display:none}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{white-space:nowrap}
+/* Dark cards: balance left, two round buttons with labels on the right. */
+.ma-unified[data-dark] .ma-wallet{flex-wrap:nowrap;align-items:flex-end}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions{gap:12px;flex:none}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right{width:48px;min-width:48px;height:auto;min-height:62px;padding:0;border-radius:0;background:none;align-items:flex-start}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right>span:last-child{flex-direction:column;gap:4px;width:100%}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon{width:40px;height:40px;min-width:40px;border-radius:50%;background:var(--dk-btn)}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon svg,.ma-area .ma-unified[data-dark] .ma-wallet-actions .vr-snap-logo{width:20px;height:20px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{font-size:12px;line-height:18px;font-weight:500}
+/* VPoint sits under the VinPay balance. */
+.ma-unified[data-dark="3"] .ma-wallet{order:-1;padding-top:4px}
+.ma-unified[data-dark="3"] .ma-stats{order:0;padding-top:14px!important}
+/* Nạp · Chi tiết: larger round buttons. */
+.ma-area .ma-unified[data-dark] .ma-wallet-actions{gap:16px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right{width:56px;min-width:56px;min-height:74px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right>span:last-child{gap:6px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon{width:52px;height:52px;min-width:52px;min-height:52px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon svg{width:24px;height:24px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{font-size:13px;line-height:18px}
+/* Larger card type; card drops lower so the header background shows above it. */
+.ma-unified[data-dark] .ma-wallet-label{font-size:14px;line-height:20px}
+.ma-unified[data-dark="3"] .ma-points strong,.ma-unified[data-dark="3"] .ma-points-value{font-size:20px!important;line-height:26px!important}
+.ma-area[data-layout="2"] .ma-unified[data-dark] .ma-points em{font-size:14px;line-height:20px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{font-size:14px;line-height:20px}
+/* Same material as the V-Care summary card: black with the iridescent glass edge. Card sits lower so the header background shows. */
+.ma-area[data-layout="2"] .ma-unified[data-dark]{margin-top:20px;padding:20px 20px 76px!important;border-radius:24px;corner-shape:superellipse(1.6);background:var(--color-grey-1000);position:relative;overflow:hidden;isolation:isolate;box-shadow:none}
+.ma-area[data-layout="2"] .ma-unified[data-dark]::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.58;filter:saturate(.72);background:url(/vinclub-duo/voucher/glass.webp) center/104% 106% no-repeat;pointer-events:none}
+.ma-unified[data-dark] .ma-wallet-label{font-size:13px;line-height:18px}
+.ma-unified[data-dark="3"] .ma-wallet{padding-top:0}
+.ma-unified[data-dark="3"] .ma-stats{padding-top:16px!important}
+/* Spacing: text on the 22px screen axis (card at 10px + 12px inset), buttons centred on the balance block, even air above and below. */
+.ma-area[data-layout="2"] .ma-unified[data-dark]{padding:22px 12px 66px!important}
+.ma-unified[data-dark] .ma-wallet{align-items:center!important}
+.ma-unified[data-dark="3"] .ma-stats{padding-top:12px!important}
+/* Nạp · Chi tiết sit at the vertical middle of the whole money block (balance + VPoint). */
+.ma-area[data-layout="2"] .ma-unified[data-dark="3"]{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.ma-unified[data-dark="3"] .ma-wallet{display:contents}
+.ma-unified[data-dark="3"] .ma-wallet-text{grid-column:1;grid-row:1}
+.ma-unified[data-dark="3"] .ma-stats{grid-column:1;grid-row:2}
+.ma-area .ma-unified[data-dark="3"] .ma-wallet-actions{grid-column:2;grid-row:1/span 2;align-self:center}
+.ma-unified[data-dark="3"] .ma-row-chevron{display:none}
+/* Nạp is the gold primary action. */
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:first-child .ma-glass-icon{background:linear-gradient(160deg,var(--color-yellow-200),var(--color-yellow-500));color:var(--color-grey-1000)}
+/* Calm the card: one hero (balance). Buttons smaller, circle centred on the balance line, labels share the VPoint row; VPoint is a quiet secondary line. */
+.ma-area .ma-unified[data-dark="3"] .ma-wallet-actions{gap:12px;align-self:start}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right{width:48px;min-width:48px;min-height:0}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right>span:last-child{gap:8px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon{width:44px;height:44px;min-width:44px;min-height:44px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-glass-icon svg{width:22px;height:22px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-action-label{font-size:12px;line-height:16px;color:var(--dk-sub)}
+.ma-unified[data-dark="3"] .ma-points strong,.ma-unified[data-dark="3"] .ma-points-value{font-size:17px!important;line-height:22px!important;font-weight:600!important;color:var(--dk-ink)}
+.ma-area[data-layout="2"] .ma-unified[data-dark] .ma-points em{font-size:13px;line-height:18px;color:var(--dk-sub)}
+.ma-area .ma-unified[data-dark="3"] .ma-wallet-actions{margin-top:23px}
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right>span:last-child{gap:12px}
+/* Nạp: gold-on-dark with an iridescent rim echoing the wallet card's glass edge (replaces the solid gold fill). */
+.ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:first-child .ma-glass-icon{border:1.5px solid transparent;background:linear-gradient(var(--color-grey-1000),var(--color-grey-1000)) padding-box,conic-gradient(from 200deg,color-mix(in srgb,var(--color-grey-00) 70%,transparent),color-mix(in srgb,var(--color-blue-300) 70%,transparent),color-mix(in srgb,var(--color-purple-300) 60%,transparent),color-mix(in srgb,var(--color-yellow-300) 75%,transparent),color-mix(in srgb,var(--color-grey-00) 20%,transparent),color-mix(in srgb,var(--color-indigo-300) 60%,transparent),color-mix(in srgb,var(--color-grey-00) 70%,transparent)) border-box;color:var(--color-yellow-400);box-shadow:0 0 10px color-mix(in srgb,var(--color-indigo-300) 18%,transparent)}
+
+/* Nạp: viền gradient vàng gold kim loại (2px), sáng tối xen kẽ như mép card đen */
+.vk-phone .ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:first-child .ma-glass-icon{border:2px solid transparent;background:radial-gradient(80% 60% at 30% 10%,color-mix(in srgb,var(--color-yellow-200) 14%,transparent),transparent 70%) padding-box,linear-gradient(var(--color-grey-1000),var(--color-grey-1000)) padding-box,conic-gradient(from 210deg,var(--color-yellow-100),var(--color-yellow-400) 12%,var(--color-yellow-700) 24%,var(--color-orange-200) 36%,var(--color-yellow-500) 48%,var(--color-yellow-800) 60%,var(--color-yellow-200) 72%,var(--color-yellow-600) 86%,var(--color-yellow-100)) border-box;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-yellow-200) 12%,transparent),0 0 8px color-mix(in srgb,var(--color-yellow-400) 28%,transparent)}
+/* Nạp: dấu + màu trắng */
+.vk-phone .ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:first-child .ma-glass-icon{color:var(--color-grey-00)}
+.vk-phone .ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:first-child .ma-glass-icon svg *{stroke:currentColor}
+/* Chi tiết: nền đen, viền trắng nhạt */
+.vk-phone .ma-area .ma-unified[data-dark] .ma-wallet-actions .ma-right:nth-child(2) .ma-glass-icon{background:var(--color-grey-1000);border:1.5px solid color-mix(in srgb,var(--color-grey-00) 28%,transparent);color:var(--color-grey-00);box-shadow:none}
+/* Glass của card đen rõ hơn */
+.ma-area[data-layout="2"] .ma-unified[data-dark]::before{opacity:.92;filter:saturate(.85)}
+/* Card đen hạ thấp: 128px nền phía trên. */
+.ma-area[data-layout="2"] .ma-unified[data-dark]{margin-top:128px}
+/* Trang chủ: bỏ thẻ VinPay; số dư VPoint lên đầu trang cạnh chip Hạng. Tiện ích (VinPay): giữ thẻ ví, ẩn chip số dư */
+.vk-phone .vr-stack[data-home-content=vinclub] .ma-area .ma-unified[data-dark]{display:none!important}
+.ma-vpoint-compact{display:none}
+.vr-stack[data-home-content=vinclub] .ma-vpoint-compact{display:flex;align-items:center;height:auto;padding:6px 14px;border-radius:var(--radius-14);background:var(--secondary);text-align:left}
+.ma-vpoint-compact .ma-tier-caption{display:flex;flex-direction:column}
+.ma-vpoint-compact small{font-size:10px;line-height:14px;color:var(--foreground-secondary)}
+.ma-vpoint-compact strong{font-size:14px;line-height:20px;font-weight:650}
+.ma-vpoint-compact em{font-style:normal;font-size:10px;font-weight:500}
+/* Lịch sử giao dịch trên cùng tab Tiện ích */
+.vp-history-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+.vp-history-head h2{font-size:20px;line-height:28px;font-weight:650}
+.vp-history-all{height:auto;padding:0;background:transparent;color:var(--foreground-secondary);font-size:13px;gap:2px}
+.vp-history-list{display:flex;flex-direction:column;border-radius:var(--radius-14);background:var(--color-grey-00);padding:4px 12px}
+.vp-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.vp-history-row+.vp-history-row{box-shadow:inset 0 .5px 0 var(--color-grey-100)}
+.vp-history-row span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vp-history-row strong{font-size:15px;line-height:20px;font-weight:600}
+.vp-history-row small{font-size:12px;line-height:16px;color:var(--foreground-secondary)}
+.vp-history-row b{font-size:15px;line-height:20px;font-weight:650;white-space:nowrap}
+.vp-history-row b[data-in]{color:var(--color-green-600)}
+.vk-page .vk-phone .vr-stack[data-home-content=vinclub]>.vl-tab-surface{margin-top:24px}
+/* Chip số dư cùng chất liệu chip Hạng */
+.vk-phone .vr-stack[data-home-content=vinclub] .ma-vpoint-compact{background:color-mix(in srgb,var(--color-grey-00) 45%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-grey-00) 55%,transparent)}
+/* Story Truyền thông: hàng bong bóng tròn dưới header, chỉ trên Trang chủ. Nhẹ: viền mảnh, khe cùng màu nền */
+.vl-story-row{display:none}
+.vk-phone[data-tab=home] .vl-story-row{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding:20px 22px 4px}
+.vl-story-row::-webkit-scrollbar{display:none}
+.vk-phone .vl-story-bubble{flex:none;width:56px;height:auto;min-height:0;padding:0;background:transparent;overflow:visible}
+.vk-phone .vl-story-bubble>span:first-child{display:none}
+.vk-phone .vl-story-bubble>span:last-child{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vk-phone .vl-story-ring{position:relative;flex:none;display:block;width:56px;height:56px;border-radius:50%;corner-shape:round}
+.vk-phone .vl-story-ring img{display:block;width:100%;height:100%;border-radius:50%;corner-shape:round;object-fit:cover}
+.vk-phone .vl-story-ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;corner-shape:round;padding:1.5px;background:conic-gradient(from 210deg,var(--vinpay-champagne),var(--color-yellow-500),var(--vinpay-champagne),var(--color-orange-300),var(--vinpay-champagne));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.vk-phone .vl-story-bubble[data-seen] .vl-story-ring::after{background:color-mix(in srgb,var(--color-grey-1000) 16%,transparent)}
+.vk-phone .vl-story-label{font-size:11px;line-height:14px;font-weight:500;color:var(--foreground-secondary);white-space:nowrap}
+/* Story viewer: ảnh tràn màn, chữ trắng ở đáy */
+.vl-group-story{background:var(--color-grey-1000);color:var(--color-grey-00)}
+.vl-group-story-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vl-group-story-shade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--color-grey-1000) 55%,transparent) 0%,transparent 22%,transparent 50%,color-mix(in srgb,var(--color-grey-1000) 85%,transparent) 100%);pointer-events:none}
+.vl-group-story .vr-story-progress,.vl-group-story .vr-story-nav{position:relative;z-index:1}
+.vl-group-story-copy{position:absolute;left:22px;right:22px;bottom:56px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.vl-group-story-copy small{font-size:12px;line-height:16px;letter-spacing:1.2px;text-transform:uppercase;color:var(--vinpay-champagne)}
+.vl-group-story-copy h2{font-size:28px;line-height:34px;font-weight:650;letter-spacing:-.4px}
+.vl-group-story-copy p{font-size:15px;line-height:22px;color:color-mix(in srgb,var(--color-grey-00) 80%,transparent)}
+.vl-group-story-copy .vl-group-story-note{font-size:11px;line-height:16px;color:color-mix(in srgb,var(--color-grey-00) 55%,transparent)}
+/* Header circles share the card frame (10px); their glyphs land on the 22px text axis. */
+.ma-area[data-layout="2"] .ma-account{margin-inline:0}
+/* Story copy: heavier, brighter type for legibility over art. */
+.vl-group-story-copy h2{font-weight:750;color:var(--color-grey-00)}
+.vl-group-story-copy p{font-weight:550;color:color-mix(in srgb,var(--color-grey-00) 94%,transparent)}
+.vl-group-story-copy small{font-weight:700}
+.vl-group-story-copy .vl-group-story-note{font-weight:500;color:color-mix(in srgb,var(--color-grey-00) 72%,transparent)}
+/* Card đen options 1–10 (restored; 3 = default, styled above) */
+.ma-unified[data-dark="2"] .ma-voucher-pill{align-self:flex-start!important}
+.ma-unified[data-dark="1"]{background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--color-grey-00) 9%,transparent),transparent 60%),var(--color-grey-1000)!important}
+.ma-unified[data-dark="2"]{display:grid!important;grid-template-columns:1fr 1fr;column-gap:12px}
+.ma-unified[data-dark="2"] .ma-stats{flex-direction:column;align-items:flex-start!important;gap:12px}
+.ma-unified[data-dark="2"] .ma-wallet{flex-direction:column;align-items:flex-start;padding-top:4px}
+.ma-unified[data-dark="2"] .ma-points strong,.ma-unified[data-dark="2"] .ma-wallet-text strong,.ma-unified[data-dark="2"] .ma-points-value{font-size:20px!important;line-height:26px!important}
+.ma-unified[data-dark="2"] .ma-wallet-text strong small{font-size:12px;line-height:18px}
+.ma-unified[data-dark="4"] .ma-points-value{background:linear-gradient(180deg,var(--color-yellow-200),var(--color-yellow-500) 55%,var(--color-yellow-700));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ma-unified[data-dark="4"] .ma-points em{color:var(--color-yellow-400)}
+.ma-area[data-layout="2"] .ma-unified[data-dark="5"]{background:color-mix(in srgb,var(--color-grey-1000) 72%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.ma-area[data-layout="2"] .ma-unified[data-dark="6"]{background:linear-gradient(160deg,color-mix(in srgb,var(--color-grey-1000) 30%,transparent),color-mix(in srgb,var(--color-grey-1000) 70%,transparent)),url(/vinclub-duo/skin/matte.webp) center/cover,var(--color-grey-1000)}
+.ma-unified[data-dark="7"] .ma-voucher-pill,.ma-unified[data-dark="7"] .ma-wallet-actions{display:none!important}
+.ma-unified[data-dark="7"] .ma-row-chevron{display:block;color:var(--dk-sub);flex:none}
+.ma-area[data-layout="2"] .ma-unified[data-dark="8"]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-yellow-500) 45%,transparent),inset 0 1px 0 color-mix(in srgb,var(--color-yellow-200) 35%,transparent)}
+.ma-unified[data-dark="8"] .ma-wallet-actions .ma-glass-icon,.ma-area[data-layout="2"] .ma-unified[data-dark="8"] .ma-voucher-pill>span:last-child{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-yellow-500) 35%,transparent)}
+.ma-unified[data-dark="9"]::after{content:"";position:absolute;right:-28px;bottom:-36px;width:180px;height:180px;z-index:-1;background:var(--color-grey-00);opacity:.06;-webkit-mask:url(/brand-splash/vinclub-symbol.svg) center/contain no-repeat;mask:url(/brand-splash/vinclub-symbol.svg) center/contain no-repeat;pointer-events:none}
+.ma-unified[data-dark="10"] .ma-points small,.ma-unified[data-dark="10"] .ma-wallet-label>:not(button){display:none}
+.ma-unified[data-dark="10"] .ma-wallet-label{font-size:0;line-height:0;height:0;overflow:visible}
+.ma-unified[data-dark="10"] .ma-wallet-eye{display:none}
+.ma-unified[data-dark="10"] .ma-points{height:auto!important;min-height:36px!important}
+.ma-unified[data-dark="10"] .ma-wallet{padding-top:6px}
+.ma-unified[data-dark="10"] .ma-wallet-text strong{color:var(--dk-sub)!important;font-size:18px;line-height:24px}
+.ma-unified[data-dark="8"] .ma-wallet-actions .ma-right{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-yellow-500) 35%,transparent)}
+.ma-unified[data-dark="2"] .ma-wallet-text strong{font-size:24px!important;line-height:30px!important}
+.ma-unified[data-dark="10"] .ma-wallet-text strong{font-size:32px!important;line-height:38px!important;color:var(--dk-ink)!important}
+.ma-unified[data-dark="8"] .ma-wallet-actions .ma-glass-icon{box-shadow:none!important}
+.ma-unified[data-dark="8"] .ma-wallet-actions .ma-right{box-shadow:none}
+.ma-unified[data-dark="8"] .ma-wallet-actions .ma-glass-icon{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-yellow-500) 35%,transparent)!important}
+.ma-unified[data-dark="2"] .ma-wallet{flex-direction:column;align-items:flex-start}
+
+/* Header Trang chủ: Số dư VinPay + VPoint thay pill Hạng. */
+.ma-area .ma-asset-compact>span:last-child{padding:6px 10px}
+.ma-asset-compact .ma-tier-caption strong{white-space:nowrap}
+
+/* Bell badge shows the unread count from the shared ledgers. */
+.ma-notification-badge[data-count]{top:-6px;right:-8px;width:auto;height:16px;min-width:16px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:16px;font-weight:700;color:var(--color-grey-00);border-radius:999px;font-variant-numeric:tabular-nums}
+
+/* VinPay + VPoint: one card, two tap targets split by a hairline. */
+.ma-asset-card{display:flex;align-items:center;height:44px;border-radius:var(--radius-28);background:var(--header-control-glass);backdrop-filter:blur(16px) saturate(1.12);box-shadow:inset 0 1px 0 var(--header-control-rim),0 2px 8px color-mix(in srgb,var(--foreground) 4%,transparent)}
+.ma-area .ma-asset-seg{position:relative;height:44px;min-height:44px;padding:0;color:var(--ink);background:transparent;border-radius:var(--radius-28)}
+.ma-area .ma-asset-seg>span:first-child{display:none}
+.ma-area .ma-asset-seg>span:last-child{padding:6px 12px;background:transparent}
+.ma-asset-seg .ma-tier-caption strong{white-space:nowrap}
+.ma-asset-seg+.ma-asset-seg::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:color-mix(in srgb,var(--foreground) 14%,transparent)}
+.ma-asset-tier .ma-tier-caption strong{display:flex;align-items:center;gap:4px}
+.ma-asset-tier .ma-tier-caption strong img{width:12px;height:14px;object-fit:contain}
+/* Nền đen: kính header (profile, chuông, VinClub/VPoint) chuyển sang kính đen, chữ trắng. */
+.vk-phone:has([data-background="shader-dark"]){--header-control-glass:color-mix(in srgb,var(--color-grey-1000) 55%,transparent);--header-control-rim:color-mix(in srgb,var(--color-grey-00) 14%,transparent)}
+.vk-phone:has([data-background="shader-dark"]) .ma-asset-seg,.vk-phone:has([data-background="shader-dark"]) .ma-asset-seg :is(small,strong){color:var(--color-grey-00)!important}
+.vk-phone:has([data-background="shader-dark"]) .ma-asset-seg small{opacity:.72}
+.vk-phone:has([data-background="shader-dark"]) .ma-asset-seg+.ma-asset-seg::before{background:color-mix(in srgb,var(--color-grey-00) 18%,transparent)}
+.ma-wallet-row{display:flex;align-items:center;gap:6px}.ma-wallet-row strong{font-size:14px;line-height:20px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.ma-wallet-row svg{flex:none}
+.vk-phone:has([data-background="shader-dark"]) .ma-asset-wallet :is(svg,strong){color:var(--color-grey-00)!important}
+.ma-area .ma-asset-wallet>span:last-child{padding:6px 10px}
+/* Header số dư + VPoint: gọn lại cho vừa cạnh lời chào và chuông. */
+.ma-area .ma-asset-card{height:36px}
+.ma-area .ma-asset-card .ma-asset-wallet{height:36px;min-height:36px}
+.ma-area .ma-asset-card .ma-asset-wallet>span:last-child{padding:0 8px;height:36px;min-height:36px}
+.ma-area .ma-asset-card .ma-wallet-row{gap:4px}
+.ma-area .ma-asset-card .ma-wallet-row svg{width:14px;height:14px}
+.ma-area .ma-asset-card .ma-wallet-row strong{font-size:12px;line-height:16px;letter-spacing:-.1px}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg::before{top:10px;bottom:10px}
+.ma-area .ma-account:has(.ma-asset-card) .ma-profile{min-width:0;flex:0 1 auto}
+.ma-area .ma-account:has(.ma-asset-card) .ma-account-tools{gap:6px}
+.ma-area .ma-asset-card .ma-wallet-row strong small{font-size:10px;font-weight:500;opacity:.72}
+/* Số tiền dòng trên, VPoint dòng dưới. */
+.ma-area .ma-asset-card{flex-direction:column;align-items:flex-start;justify-content:center;height:44px;padding:0 14px 0 12px;gap:0}
+.ma-area .ma-asset-card .ma-asset-wallet,.ma-area .ma-asset-card .ma-asset-wallet>span:last-child{height:18px;min-height:18px;padding:0}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg::before{display:none}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row strong{font-size:11px;font-weight:600;opacity:.8}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row{padding-left:18px}
+.ma-area .ma-asset-card{height:38px;padding:0 12px 0 10px}
+.ma-area .ma-asset-card .ma-asset-wallet,.ma-area .ma-asset-card .ma-asset-wallet>span:last-child{height:15px;min-height:15px}
+.ma-area .ma-asset-card .ma-wallet-row svg{width:12px;height:12px}
+.ma-area .ma-asset-card .ma-wallet-row strong{font-size:11px;line-height:15px}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row strong{font-size:10px}
+.ma-area .ma-asset-card .ma-wallet-row strong small{font-size:9px}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row{padding-left:16px}
+/* Pill cao 44 như avatar/chuông; icon ví căn giữa theo chiều dọc, 2 dòng số bên phải. */
+.ma-area .ma-asset-card{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:8px;height:44px;padding:0 14px 0 12px}
+.ma-area .ma-asset-card .ma-asset-icon{grid-row:1/3;grid-column:1;width:20px;height:20px;color:var(--color-grey-00)}
+.ma-area .ma-asset-card .ma-asset-seg{grid-column:2;justify-content:flex-start}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row{padding-left:0}
+.ma-area .ma-asset-card .ma-asset-wallet,.ma-area .ma-asset-card .ma-asset-wallet>span:last-child{height:16px;min-height:16px;justify-content:flex-start}
+.ma-area .ma-asset-card .ma-wallet-row strong{font-size:12px;line-height:16px}
+.ma-area .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row strong{font-size:11px}
+/* VinCare header vẫn sáng (nền vàng) dù Trang chủ dùng nền shader tối: chip "Vị trí hiện tại" giữ kính sáng. */
+.vk-phone .vo-heading .vo-location{--header-control-glass:color-mix(in srgb,var(--background) 38%,transparent);--header-control-rim:color-mix(in srgb,var(--background) 65%,transparent)}
+/* Header Trang chủ: avatar/chuông cùng trục 22px với card. */
+.vk-phone .ma-area:has(.ma-asset-card){padding-left:22px!important;padding-right:22px!important}
+/* Icon header (hồ sơ, ví, chuông): Solid, vàng gold VinClub. */
+.vk-phone .ma-gold-icon,.vk-phone:has([data-background]) :is(.ma-account,.ma-account-tools) :is(.ma-profile,.ma-tier-compact,.ma-notification) svg.ma-gold-icon{color:var(--tier-accent,#caa973)!important}
+
+/* Translucent header glass over the tier shader. */
+.vk-page .vk-phone .ma-area .ma-account {
+  --header-control-glass:color-mix(in srgb,var(--color-grey-1000) 28%,transparent);
+  --header-control-rim:color-mix(in srgb,var(--color-grey-00) 18%,transparent);
+}
+.vk-page .vk-phone .ma-area .ma-account :is(.ma-avatar,.ma-notification,.ma-asset-card) {
+  background:var(--header-control-glass);
+  backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);
+  box-shadow:inset 0 1px 0 var(--header-control-rim),inset 0 -1px 0 color-mix(in srgb,var(--color-grey-00) 16%,transparent),0 3px 12px color-mix(in srgb,var(--color-grey-1000) 8%,transparent);
+}
+.vk-page .vk-phone .ma-area .ma-account .ma-notification>span[aria-hidden] {background:transparent;box-shadow:none}
+
+/* Dark glass carries light foregrounds, including the solid header icons. */
+.vk-page .vk-phone .ma-area .ma-account :is(.ma-avatar,.ma-notification,.ma-asset-card,.ma-asset-seg,.ma-wallet-row strong,.ma-wallet-row small),
+.vk-page .vk-phone .ma-area .ma-account svg.ma-gold-icon {
+  color:var(--color-grey-00)!important;
+}

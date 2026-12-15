@@ -1,0 +1,338 @@
+/* Cash App hierarchy polish. Product composition, hero sizes and artwork remain native. */
+:root .ca-screen {
+  --ca-quality-secondary-light: var(--vp-palette-reference-revolut-key-surface);
+  --ca-native-gray-777: var(--ca-quality-secondary-light);
+}
+
+/* Product-green screens need dark secondary text rather than a mid-gray tint. */
+:root .ca-screen.ca-green {
+  --ca-native-gray-777: var(--ca-native-black);
+}
+
+/* The signature card chip remains part of the native card artwork. */
+:root .ca-bank-card {
+  --ca-quality-card-chip: var(--vp-palette-reference-cashapp-metadata);
+  --ca-muted: var(--ca-quality-card-chip);
+}
+
+:root .ca-screen .ca-row-copy > strong {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+  letter-spacing: var(--uit-type-tracking-0);
+  color: var(--ca-ink);
+}
+
+:root .ca-screen .ca-row-copy > small,
+:root .ca-screen .ca-row-end > small,
+:root .ca-screen .ca-balance-title > small,
+:root .ca-screen .ca-tile > small,
+:root .ca-screen .ca-receipt-hero > small {
+  font-size: var(--uit-type-list-secondary-size);
+  line-height: var(--uit-type-list-secondary-leading);
+  font-weight: var(--uit-type-list-secondary-weight);
+  letter-spacing: var(--uit-type-tracking-0);
+  color: var(--ca-muted);
+}
+
+:root .ca-screen .ca-section > h2 {
+  font-size: var(--uit-type-section-size);
+  line-height: var(--uit-type-section-leading);
+  font-weight: var(--uit-type-section-weight);
+  letter-spacing: var(--uit-type-tracking-0);
+  color: var(--ca-ink);
+}
+
+:root .ca-screen .ca-nav > b {
+  font-size: var(--uit-type-nav-size);
+  line-height: var(--uit-type-nav-leading);
+  font-weight: var(--uit-type-nav-weight);
+  letter-spacing: var(--uit-type-tracking-0);
+  color: var(--ca-ink);
+}
+
+/* Keep the original row spine; only internal optical rhythm is shared. */
+:root .ca-screen .ca-row {
+  align-items: center;gap: var(--vp-space-inline-lg);
+  min-width: 0;
+}
+:root .ca-screen .ca-row-copy {
+  min-width: 0;gap: var(--vp-space-inline-xs);
+}
+:root .ca-screen .ca-row-wrap {
+  align-items: center;gap: var(--vp-space-inline-md);
+}
+:root .ca-screen .ca-row-icon,
+:root .ca-screen .ca-row-end,
+:root .ca-screen .ca-row-icon > svg,
+:root .ca-screen .ca-row-end > svg,
+:root .ca-screen .ca-nav > button,
+:root .ca-screen .ca-nav > button > svg,
+:root .ca-screen .ca-tabs > svg,
+:root .ca-screen .ca-search > svg,
+:root .ca-screen .ca-chat-prompt > svg {
+  flex-shrink: 0;
+}
+:root .ca-screen .ca-row-icon,
+:root .ca-screen .ca-row-end {
+  color: var(--ca-ink);
+}
+:root .ca-screen .ca-row-icon:has(> svg),
+:root .ca-screen .ca-row-icon > svg {
+  width: var(--uit-space-24);
+  height: var(--uit-space-24);
+}
+:root .ca-screen .ca-two > *,
+:root .ca-screen .ca-chat-input input,
+:root .ca-screen .ca-search input {
+  min-width: 0;
+}
+
+/* Financial columns share a stable right edge without changing their hero scale. */
+:root .ca-screen .ca-row-end {
+  justify-content: flex-end;
+  text-align: right;
+}
+:root .ca-screen .ca-row-end > span:not(:empty) {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-list-primary-weight);
+}
+:root .ca-screen .ca-row-end,
+:root .ca-screen .ca-balance > strong,
+:root .ca-screen .ca-balance-title,
+:root .ca-screen .ca-stock-price,
+:root .ca-screen .ca-amount,
+:root .ca-screen .ca-amount-grid button,
+:root .ca-screen .ca-investment strong,
+:root .ca-screen .ca-receipt-hero > strong,
+:root .ca-screen .ca-tile > strong {
+  font-variant-numeric: tabular-nums;
+}
+:root .ca-screen .ca-investment > div:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* The floating Money bar inherits the dark header color in native mode.
+   Resolve its ink from the local footer palette so icons stay visible on its pill. */
+:root .ca-screen:has(.ca-money-wrap) > footer {
+  color: var(--ca-ink);
+}
+:root .ca-screen .ca-search input::placeholder,
+:root .ca-screen .ca-chat-input input::placeholder {
+  color: var(--ca-muted);
+  opacity: 1;
+}
+
+/* Keep the dimmed backdrop surface while rendering its readable text at full opacity. */
+:root .ca-screen .ca-backdrop-balance {
+  opacity: 1;
+  color: var(--ca-muted);
+  background: color-mix(in srgb, var(--ca-soft) 35%, var(--ca-bg));
+}
+/* A header without a trailing action keeps its original spacer, not an empty tab stop. */
+:root .ca-screen .ca-nav > .ca-nav-spacer {
+  width: var(--uit-space-32);
+  flex-shrink: 0;
+}
+
+/* A product-green focus ring vanishes on the payment canvas. Native ink
+   provides contrast in every product mode without changing resting paint. */
+:root .ca-screen button:focus-visible,
+:root .ca-screen input:focus-visible {
+  outline-color: var(--ca-ink);
+}
+/* Only longer entered amounts step down; the native initial hero is unchanged. */
+:root .ca-screen .ca-amount-compact {
+  font-size: var(--uit-type-size-64);
+}
+
+/* Four-pixel shared layout rhythm. Product type sizes and illustration geometry
+   remain native; explicit text leading follows the common four-pixel baseline. */
+:root .ca-screen {
+  line-height: var(--uit-type-list-primary-leading);
+}
+:root .ca-screen .ca-keypad button,
+:root .ca-screen.ca-green .ca-keypad button {
+  height: var(--uit-space-grid-64);
+  line-height: calc(var(--uit-space-grid-4) * 8);
+}
+:root .ca-screen h1,
+:root .ca-screen .ca-tile h2 {
+  line-height: calc(var(--uit-space-grid-4) * 8);
+}
+:root .ca-screen p {
+  line-height: var(--uit-type-list-primary-leading);
+}
+:root .ca-screen .ca-legal {
+  line-height: var(--uit-type-list-primary-leading)!important;
+}
+:root .ca-screen .ca-row small,
+:root .ca-screen .ca-balance-title small,
+:root .ca-screen small {
+  line-height: var(--uit-type-list-secondary-leading);
+}
+:root .ca-screen .ca-amount {
+  line-height: calc(var(--uit-space-grid-4) * 22);
+}
+:root .ca-screen .ca-amount-compact {
+  line-height: calc(var(--uit-space-grid-4) * 17);
+}
+:root .ca-screen .ca-balance > strong,
+:root .ca-screen .ca-balance-title {
+  line-height: calc(var(--uit-space-grid-4) * 15);
+}
+:root .ca-screen .ca-money-wrap .ca-balance > strong,
+:root .ca-screen .ca-receipt-hero > strong {
+  line-height: calc(var(--uit-space-grid-4) * 17);
+}
+:root .ca-screen .ca-stock-price {
+  line-height: calc(var(--uit-space-grid-4) * 16);
+}
+:root .ca-screen .ca-tile > strong,
+:root .ca-screen .ca-investment strong {
+  line-height: calc(var(--uit-space-grid-4) * 9);
+}
+:root .ca-screen .ca-interest-card h2,
+:root .ca-screen .ca-code-name b {
+  line-height: var(--uit-type-section-leading);
+}
+:root .ca-screen .ca-large {
+  line-height: calc(var(--uit-space-grid-4) * 10);
+}
+:root .ca-screen .ca-toggle {
+  width: var(--uit-space-grid-44);
+  height: var(--uit-space-grid-28);
+  padding: var(--vp-space-inline-xs);
+}
+:root .ca-screen .ca-toggle i {
+  width: var(--uit-space-grid-20);
+  height: var(--uit-space-grid-20);
+}
+:root .ca-screen .ca-toggle.is-on i {
+  transform: translateX(var(--uit-space-grid-16));
+}
+
+/* Savings source composition: observed balance, disabled withdrawal, passive
+   setup states and original content order. Shared system owns control skins. */
+:root .ca-screen .ca-savings .ca-balance-title {
+  padding-top: var(--vp-space-section-group-gap);
+  padding-bottom: var(--vp-space-card-padding);
+}
+:root .ca-screen .ca-savings .ca-balance-title small {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  color: var(--ca-ink);
+  gap: var(--vp-space-inline-md);
+  margin-top: var(--vp-space-stack-sm);
+}
+:root .ca-screen .ca-savings .ca-inline-actions {
+  margin: var(--vp-space-stack-sm) 0 var(--vp-space-section-group-gap);
+}
+:root .ca-screen .ca-savings-goal {
+  padding-bottom: var(--vp-space-card-padding);
+  box-shadow: 0 1px var(--ca-soft);
+}
+:root .ca-screen .ca-savings .ca-section {
+  padding-top: var(--vp-space-section-group-gap);
+  padding-bottom: var(--vp-space-card-padding);
+  box-shadow: 0 1px var(--ca-soft);
+}
+:root .ca-screen .ca-savings .ca-section h2 {
+  margin-bottom: var(--vp-space-stack-sm);
+}
+:root .ca-screen .ca-savings .ca-row {
+  gap: var(--vp-space-item-gap);
+  min-height: var(--uit-space-grid-80);
+}
+:root .ca-screen .ca-savings .ca-row-copy > small {
+  color: var(--ca-ink);
+}
+:root .ca-screen .ca-savings .ca-row-icon:has(> .ca-savings-icon) {
+  width: var(--uit-space-grid-48);
+  height: var(--uit-space-grid-48);
+}
+:root .ca-screen .ca-savings-icon {
+  width: var(--uit-space-grid-48);
+  height: var(--uit-space-grid-48);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ca-muted);
+  background: var(--ca-soft);
+}
+:root .ca-screen .ca-savings .ca-row-end {
+  gap: var(--vp-space-item-gap);
+}
+:root .ca-screen .ca-savings .ca-row-end small {
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+}
+:root .ca-screen .ca-savings-interest {
+  position: relative;
+  min-height: var(--uit-space-grid-144);
+  margin-top: var(--vp-space-section-group-gap);
+  padding: var(--vp-space-card-padding);
+  border: 1px solid var(--ca-soft);
+  border-radius: var(--vp-radius-card);
+  overflow: hidden;
+}
+:root .ca-screen .ca-savings-interest h2 {
+  position: relative;
+  z-index: 1;
+  font-size: var(--uit-type-list-primary-size);
+  line-height: var(--uit-type-list-primary-leading);
+  font-weight: var(--uit-type-section-weight);
+  margin: 0;
+}
+:root .ca-screen .ca-savings-sprout {
+  position: absolute;
+  right: var(--uit-space-grid-8);
+  bottom: var(--uit-space-grid-8);
+  width: 140px;
+  height: 155px;
+}
+:root .ca-screen .ca-savings-configure {
+  position: absolute;
+  left: var(--uit-space-grid-16);
+  bottom: var(--uit-space-grid-16);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ca-muted);
+  text-decoration: underline;
+  font: inherit;
+}
+:root .ca-screen:has(.ca-savings) > footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+}
+:root .ca-screen:has(.ca-savings) > footer .ca-fixed {
+  padding: 0 var(--vp-space-card-padding);
+}
+:root .ca-screen .ca-savings-tabs {
+  width: min(280px,100%);
+  padding: var(--vp-space-inline-xs);
+  gap: 0;
+  background: var(--ca-bg);
+  box-shadow: 0 4px 24px var(--ca-native-shadow);
+}
+:root .ca-screen .ca-savings-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: var(--uit-space-grid-48);
+  flex: 1;
+  border-radius: var(--vp-radius-card);
+  text-decoration: none;
+  font-size: var(--uit-type-section-size);
+  font-weight: var(--uit-type-section-weight);
+  color: var(--ca-muted);
+}
+:root .ca-screen .ca-savings-tabs a[aria-current="page"] {
+  background: var(--ca-soft);
+  color: var(--ca-ink);
+}

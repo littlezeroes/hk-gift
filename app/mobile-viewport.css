@@ -1,0 +1,30 @@
+/* Apply at the app boundary, including same-origin nested flows. Desktop phone
+   previews retain their mock status bar; real narrow viewports use system chrome. */
+html[data-mobile-viewport] { --app-safe-top: env(safe-area-inset-top, 0px); }
+html[data-mobile-embedded] { --app-safe-top: 0px; }
+html[data-mobile-viewport][data-mobile-viewport] body :is([data-status-bar], .gold-status, .vh-status, .vk-status, .sm-status) {
+  height: var(--app-safe-top) !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  flex-shrink: 0;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
+/* The source PNG has transparent non-square bounds. Keep the actual coin round
+   inside every existing icon slot rather than stretching those bounds. */
+img[src="/vinclub/dls/vpoint.png"] { object-fit: contain; }
+
+/* These composed headers previously reserved 54px for the mock status bar. */
+html[data-mobile-viewport] [data-wallet-header-layout="standard"] {
+  min-height: calc(56px + var(--app-safe-top)) !important;
+}
+@media (max-height: 650px) {
+  html[data-mobile-viewport] [data-payment-keypad] button { height: 48px; }
+}
+
+/* user 30/11 "sao có cái scroll gớm vậy, xem lại tất cả màn hình": app là màn điện thoại — không vẽ thanh cuộn
+   (Windows/Chrome "luôn hiện scrollbar" vẽ thanh xám có mũi tên trong khung). Vẫn cuộn được bằng chạm/bánh xe. */
+/* !important: vài màn tự đặt scrollbar-width: thin (Chrome ≥121 khi có scrollbar-width thì bỏ qua ::-webkit-scrollbar) → luật chung phải thắng. */
+*, *::before, *::after { scrollbar-width: none !important; }
+*::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }

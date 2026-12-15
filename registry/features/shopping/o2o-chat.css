@@ -1,0 +1,42 @@
+/* Huy 07/12 (O2O, Tờ trình QHSP): thẻ chuyên viên và khung chat Duhat dùng chung cho mua nhà, mua xe. Chỉ token. */
+.o2o-agent { display: flex; flex-direction: column; gap: var(--vp-space-section-gap); padding: var(--vp-space-stack-md) var(--vp-space-screen-inset); }
+.o2o-agent-card { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-md); padding: var(--vp-space-stack-lg) var(--vp-space-stack-md); border-radius: var(--vp-radius-card-compact); background: var(--vp-color-background-surface-primary); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); text-align: center; }
+.o2o-agent-who { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-detail-gap); }
+.o2o-agent-meta { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); }
+.o2o-chat { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--vp-color-background-surface-primary); }
+.o2o-chat-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.o2o-chat-list { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); padding: var(--vp-space-stack-md) var(--vp-space-screen-inset) var(--vp-space-section-gap); }
+.o2o-chat-agent { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-sm); }
+.o2o-chat-day { align-self: center; margin-block: var(--vp-space-stack-xs); }
+.o2o-chat-row { display: flex; align-items: flex-end; gap: var(--vp-space-inline-sm); max-width: 86%; }
+.o2o-chat-row[data-me] { align-self: flex-end; }
+.o2o-chat-bubble { padding: var(--vp-space-stack-sm) var(--vp-space-stack-md); border-radius: var(--vp-radius-card-compact); background: var(--vp-color-background-surface-secondary); }
+.o2o-chat-row[data-me] .o2o-chat-bubble { background: var(--vp-color-background-contextual-info-subtle); }
+.o2o-chat-card { flex: 1; overflow: hidden; border-radius: var(--vp-radius-card-compact); background: var(--vp-color-background-surface-primary); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+.o2o-chat-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.o2o-chat-card-body { display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); padding: var(--vp-space-stack-md); }
+.o2o-chat-compose { display: flex; align-items: center; gap: var(--vp-space-inline-sm); padding: var(--vp-space-stack-sm) var(--vp-space-screen-inset) calc(var(--vp-space-stack-sm) + env(safe-area-inset-bottom)); background: var(--vp-color-background-surface-primary); border-top: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+.o2o-chat-compose > input { flex: 1; min-width: 0; margin: 0; }
+.o2o-chat-compose > button { flex: none; align-self: center; }
+.o2o-chat-ai-face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--vp-size-avatar-sm); height: var(--vp-size-avatar-sm); border-radius: var(--vp-radius-indicator-round); background: var(--vp-color-background-surface-tertiary); color: var(--vp-color-foreground-info); }
+.o2o-chat-bubble[data-ai] { display: flex; flex-direction: column; gap: var(--vp-space-detail-gap); background: var(--vp-color-background-surface-secondary); border: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary); }
+.o2o-chat-suggest { display: flex; gap: var(--vp-space-inline-sm); overflow-x: auto; scrollbar-width: none; padding: var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0; background: var(--vp-color-background-surface-primary); }
+.o2o-chat-suggest > * { flex: none; }
+/* Huy 07/12 "bubble chat xám và border trắng", "chat clean" */
+.o2o-chat-bubble, .o2o-chat-card, .o2o-chat-bubble[data-ai] { background: var(--vp-color-background-surface-secondary); border: var(--vp-size-divider-stroke) solid var(--vp-color-background-surface-primary); }
+.o2o-chat-row[data-me] .o2o-chat-bubble { background: var(--vp-color-background-contextual-inverse); color: var(--vp-color-foreground-inverse); border-color: transparent; }
+.o2o-chat-compose { border-top: 0; }
+.o2o-chat-ctx { display: flex; align-items: center; gap: var(--vp-space-inline-md); padding: var(--vp-space-stack-sm); border-radius: var(--vp-radius-card-compact); background: var(--vp-color-background-surface-secondary); }
+.o2o-chat-ctx img { flex: none; width: 88px; aspect-ratio: 16 / 10; object-fit: contain; padding: 2px 4px; background: var(--vp-color-background-surface-primary); image-rendering: auto; border-radius: var(--vp-radius-8); corner-shape: superellipse(1.6); }
+.o2o-chat-ctx > span { display: flex; flex-direction: column; min-width: 0; }
+.o2o-chat-who { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+/* Huy 07/12 "ô nhắn tin quá nhỏ": ô nhập cao như nút lớn, bo tròn, chữ cỡ thân */
+.o2o-chat-compose { padding-top: var(--vp-space-stack-md); }
+.o2o-chat-compose > input { height: var(--vp-size-48); padding: 0 var(--vp-space-inline-lg, var(--vp-space-stack-md)); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-secondary); border: 0;
+  font-family: var(--vp-type-body-m-family); font-size: var(--vp-type-body-m-size); line-height: var(--vp-type-body-m-line-height); }
+/* Huy 07/12: thẻ lái thử / đặt cọc có ảnh xe đúng mẫu + màu — hiện trọn xe, không cắt */
+.o2o-chat-card img[src*="/vinclub-car/"] { object-fit: contain; aspect-ratio: 2.2 / 1; padding: var(--vp-space-stack-md) var(--vp-space-stack-md) 0; background: var(--vp-color-background-surface-primary); }
+
+/* Huy 07/12: khoảng home bar dưới ô nhắn tin, nền trắng liền ô nhắn tin */
+.o2o-chat-home { flex: none; background: var(--vp-color-background-surface-primary); }
+.o2o-chat-compose { padding-bottom: var(--vp-space-stack-sm); }

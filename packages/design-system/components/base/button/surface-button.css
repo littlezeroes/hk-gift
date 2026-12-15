@@ -1,0 +1,34 @@
+@layer components {
+  .vp-surface-button-lg, .vp-surface-button-md {
+    gap: var(--vp-space-inline-sm);
+    padding: var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-lg-inline);
+  }
+
+  .vp-surface-button-md {
+    padding: var(--vp-space-button-padding-md-block) var(--vp-space-button-padding-md-inline);
+  }
+
+  .vp-surface-button-sm {
+    gap: var(--vp-space-inline-xs);
+    padding: var(--vp-space-button-padding-sm-block) var(--vp-space-button-padding-sm-inline);
+  }
+
+  .vp-surface-button-loading-gap { gap: var(--vp-x-button-loading-gap); }
+  .vp-surface-button-danger-gap, .vp-surface-button-label { gap: var(--vp-space-inline-xs); }
+  .vp-surface-button-press-lg:active { inset: var(--vp-space-button-press-block) var(--vp-space-button-press-inline); }
+  .vp-surface-button-press-sm:active { inset: var(--vp-space-button-press-sm-inline); }
+  .vp-surface-button-icon-lg { width: var(--vp-size-button-icon-lg); height: var(--vp-size-button-icon-lg); }
+  .vp-surface-button-icon-sm { width: var(--vp-size-icon-sm); height: var(--vp-size-icon-sm); }
+  .vp-surface-button-background { inset: 0; transition-duration: var(--vp-motion-button-press-duration); }
+
+  /* Embedded payment templates provide these surface-level semantic bindings. */
+  .vp-surface-button-payment-edge {
+    border: var(--vp-size-button-border-primary) solid var(--vp-color-button-primary-border-color);
+    box-shadow: var(--vp-elevation-button-drop), inset var(--vp-elevation-button-inner);
+  }
+
+  .vp-surface-button-club-danger-fill { background-color: var(--vp-x-button-club-danger-fill); }
+  .dark .vp-surface-button-club-danger-fill { background-color: var(--vp-x-button-club-danger-fill-dark); }
+  .vp-surface-button-club-danger-ink { color: var(--vp-color-foreground-danger); }
+  .dark .vp-surface-button-club-danger-ink { color: var(--vp-x-button-club-danger-ink-dark); }
+}

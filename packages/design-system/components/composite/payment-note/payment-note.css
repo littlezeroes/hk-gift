@@ -1,0 +1,23 @@
+[data-slot="payment-note"] { width: 100%; padding-inline: var(--vp-space-screen-inset); margin-top: var(--vp-space-stack-md); }
+[data-slot="payment-note-action"] {
+  display: flex; align-items: center; width: 100%; min-width: 0; height: var(--vp-size-inputs-control);
+  gap: var(--vp-space-inline-lg); padding-block: var(--vp-space-stack-sm); text-align: left;
+}
+[data-slot="payment-note-text"] {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family);
+  color: var(--vp-color-foreground-tertiary);
+}
+[data-slot="payment-note-icon"] { flex-shrink: 0; width: var(--vp-size-product-icon); height: var(--vp-size-product-icon); color: var(--vp-color-foreground-tertiary); }
+
+[data-slot="payment-note"][data-labeled] [data-slot="payment-note-action"] { height: auto; min-height: var(--vp-size-inputs-control); gap: var(--vp-space-inline-sm); justify-content: space-between; padding: var(--vp-space-stack-md); border: var(--vp-size-surface-stroke) dashed var(--vp-color-border-primary); border-radius: var(--vp-radius-field); }
+[data-slot="payment-note-copy"] { min-width: 0; display: flex; align-items: baseline; gap: var(--vp-space-inline-xs); }
+/* User 30/11 "bị cắt": nhãn không xuống dòng, phần chữ ghi chú tự rút gọn. */
+[data-slot="payment-note-label"] { flex: none; white-space: nowrap; font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); color: var(--vp-color-foreground-secondary); }
+[data-slot="payment-note"][data-labeled] [data-slot="payment-note-text"] { color: var(--vp-color-foreground-primary); font-weight: var(--vp-type-title-xs-weight); }
+
+[data-slot="payment-note"][data-labeled] { padding-inline: calc(var(--vp-space-screen-inset) - var(--vp-space-stack-md) - var(--vp-size-surface-stroke)); margin-top: 0; margin-bottom: var(--vp-space-stack-xl); }
+
+/* chatIcon: icon chat thay nhãn "Nội dung:", cùng cỡ / màu icon sửa. */
+[data-slot="payment-note-label-icon"] { flex: none; align-self: center; width: var(--vp-size-product-icon); height: var(--vp-size-product-icon); color: var(--vp-color-foreground-secondary); }
+[data-slot="payment-note-copy"]:has([data-slot="payment-note-label-icon"]) { align-items: center; gap: var(--vp-space-inline-sm); }

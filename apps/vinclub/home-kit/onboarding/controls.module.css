@@ -1,0 +1,42 @@
+/* Anatomy/metrics: canonical VSP Button, Header, FieldShell, PinInput and Keyboard. */
+.button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 24px;min-height:48px;border:0;border-radius:var(--dls-buttonPrimaryRadius);font-family:inherit;font-size:var(--dls-titleS-fontSize);font-weight:var(--dls-titleS-fontWeight);line-height:var(--dls-titleS-lineHeight);color:var(--dls-foregroundOnBrand);background:transparent;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.buttonBackground{position:absolute;inset:0;background:var(--dls-backgroundContextualBrand);border-radius:inherit;transition:inset .15s ease-out}
+.buttonLabel{position:relative;display:flex;align-items:center;justify-content:center;gap:4px}
+.button[data-vsp-button="secondary"]{border-radius:var(--dls-buttonSecondaryRadius);color:var(--dls-buttonSecondaryForeground)}
+.button[data-vsp-button="secondary"] .buttonBackground{background:var(--dls-buttonSecondaryBackground)}
+.button:active:not(:disabled) .buttonBackground{inset:2px 4px}
+.button:disabled{color:var(--dls-disabledForeground);cursor:default}
+.button:disabled .buttonBackground{background:var(--dls-disabledBackground)}
+.button:focus-visible,.back:focus-visible,.keys>button:focus-visible,.suggestion button:focus-visible{outline:2px solid var(--dls-borderFocusRing);outline-offset:3px}
+.nav{display:flex;align-items:center;height:56px;flex-shrink:0;padding:0 var(--dls-screenInset) 0 6px}
+.back{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--dls-full);background:transparent;color:var(--dls-foregroundPrimary);cursor:pointer}
+.field{height:var(--dls-fieldMinHeight);padding:var(--dls-fieldPaddingY) 14px;display:flex;align-items:center;gap:var(--dls-fieldGap);border-radius:var(--dls-r12);box-shadow:inset 0 0 0 1px var(--dls-borderPrimary);background:var(--dls-backgroundSurfacePrimary);cursor:text}
+.field[data-focused]{box-shadow:inset 0 0 0 1.5px var(--dls-borderBrandSecondary)}
+.field[data-error]{box-shadow:inset 0 0 0 1.5px var(--dls-borderDanger)}
+.country{font-size:var(--dls-bodyM-fontSize);line-height:var(--dls-bodyM-lineHeight);color:var(--dls-foregroundPrimary)}
+.fieldText{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fieldLabel{font-size:var(--dls-bodyXs-fontSize);line-height:var(--dls-bodyXs-lineHeight);color:var(--dls-foregroundSecondary)}
+.field input{display:block;width:100%;height:20px;outline:none;border:0;padding:0;margin:0;background:transparent;color:var(--dls-foregroundPrimary);caret-color:var(--dls-foregroundCaret);font-family:inherit;font-weight:var(--dls-titleXsSubtle-fontWeight);font-size:var(--dls-titleXsSubtle-fontSize);line-height:var(--dls-titleXsSubtle-lineHeight)}
+.field input::placeholder{color:var(--dls-foregroundPlaceholder);opacity:.4}
+.help{margin:4px 0 0;font-size:var(--dls-bodyXs-fontSize);line-height:var(--dls-bodyXs-lineHeight);color:var(--dls-foregroundHint)}
+.help[data-error]{color:var(--dls-foregroundDanger)}
+.pin{position:relative;width:max-content;max-width:100%}
+.pinRow{display:flex;gap:8px}
+.pinCell{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--dls-r8);background:var(--dls-backgroundSurfacePrimary);box-shadow:inset 0 0 0 1px var(--dls-borderBoldPrimary);font-size:var(--dls-titleMSubtle-fontSize);line-height:var(--dls-titleMSubtle-lineHeight);font-weight:var(--dls-titleMSubtle-fontWeight);letter-spacing:var(--dls-titleMSubtle-letterSpacing);font-variant-numeric:tabular-nums}
+.pinCell[data-active]{box-shadow:inset 0 0 0 1.5px var(--dls-borderBrandSecondary)}
+.pinCell[data-active]::after{content:"";position:absolute;left:24px;top:13px;width:1px;height:22px;background:var(--dls-foregroundCaret);animation:blink 1s steps(1) infinite}
+.pinInput{position:absolute;inset:0;opacity:.011;width:100%;height:48px;caret-color:transparent;font-size:1px;border:0;outline:none}
+.keyboard{flex-shrink:0;background:var(--dls-backgroundSurfacePrimary)}
+.suggestion{height:52px;display:flex;align-items:center;justify-content:center}
+.suggestion button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;background:transparent;font-family:inherit;color:var(--dls-foregroundPrimary);cursor:pointer}
+.suggestion small{font-size:var(--dls-bodyXs-fontSize);line-height:var(--dls-bodyXs-lineHeight);color:var(--dls-foregroundHint)}
+.suggestion span{font-size:var(--dls-titleSSubtle-fontSize);line-height:var(--dls-titleSSubtle-lineHeight);font-weight:var(--dls-titleSSubtle-fontWeight)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:16px}
+.keys>button{height:56px;display:grid;place-items:center;padding:4px 0;border:0;background:transparent;color:var(--dls-foregroundPrimary);font-family:inherit;font-size:var(--dls-titleXl-fontSize);line-height:var(--dls-titleXl-lineHeight);font-weight:var(--dls-titleXl-fontWeight);letter-spacing:var(--dls-titleXl-letterSpacing);cursor:pointer}
+.keys>button:active svg{transform:scale(.8889)}
+.homeIndicator{height:21px;margin-top:16px;display:flex;justify-content:center;align-items:flex-start;padding-top:8px}
+.homeIndicator span{width:139px;height:5px;border-radius:var(--dls-full);background:var(--dls-foregroundPrimary)}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.buttonBackground{transition:none}.pinCell::after{animation:none}}
+
+.pin[data-error] .pinCell{box-shadow:inset 0 0 0 1.5px var(--dls-borderDanger)}

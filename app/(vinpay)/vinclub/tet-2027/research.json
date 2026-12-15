@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-29",
+  "scope": "Alternative playable concept for /vinclub/tet-2027, implemented in the repository serving port 3147",
+  "audit": [
+    "The previous core interaction was selecting a required number of options, followed by automatic completion; it had little skill, risk or player agency.",
+    "The full-screen courtyard competed with many counters, door controls and mission overlays.",
+    "Five doors, sequential opening dates and a personal collection are useful campaign assets to retain."
+  ],
+  "sources": [
+    {
+      "url": "https://www.momo.vn/lac-xi",
+      "type": "Official campaign example, not a controlled effectiveness study",
+      "observation": "A seasonal campaign combines a culturally familiar narrative with collection and multiple activities.",
+      "application": "Keep the five seasonal doors as the outer journey, while simplifying the activity inside each session."
+    },
+    {
+      "url": "https://scottnicholson.com/pubs/meaningfulframework.pdf",
+      "type": "Research preprint, Nicholson 2012",
+      "observation": "Meaningful gamification should provide personally relevant play rather than relying exclusively on extrinsic points and rewards.",
+      "application": "A puzzle requires decisions; the collection makes a successful round feel like bringing something home."
+    },
+    {
+      "url": "https://www.ama.org/research-insights/driving-mobile-app-engagement-through-gamification/",
+      "type": "Research association summary of a Journal of Marketing Research study",
+      "observation": "Game rewards and real-world perks can work together, with tradeoffs around motivation and engagement translating into business value.",
+      "application": "Keep vouchers and prize codes secondary to play. Do not interrupt a puzzle with transactional calls to action."
+    }
+  ],
+  "alternatives": [
+    {
+      "concept": "3D exploration hub",
+      "decision": "Not selected for this iteration",
+      "tradeoff": "High art, camera, navigation and device-performance cost before the quality of the core loop is established."
+    },
+    {
+      "concept": "Shake or reveal lucky envelopes",
+      "decision": "Not selected",
+      "tradeoff": "Low instruction cost, but little agency and too close to the previous tap-to-complete loop."
+    },
+    {
+      "concept": "Swap-based match-3",
+      "decision": "Not selected",
+      "tradeoff": "Familiar and strategic, but introduces invalid swaps, move discovery and a more complex first-time explanation."
+    },
+    {
+      "concept": "Tap adjacent groups, collect a Tet basket",
+      "decision": "Implemented",
+      "tradeoff": "One-finger input, clear goals and bounded rounds; repeat variety and later-door content remain product design work."
+    }
+  ],
+  "implemented": {
+    "name": "Ghép vị Tết. Kết lộc nhà.",
+    "loop": "Find orthogonally adjacent groups of two or more identical foods; collect them; gravity fills the board; complete both targets to earn an existing campaign item and Loc.",
+    "board": "6 by 6, five food kinds, automatic recovery from a dead board",
+    "prototype_balance": "10 of each of two target kinds in 20 moves; winning costs one daily turn; failed attempts are free",
+    "presentation": "Quiet home screen, collection shelf showing the earned item names, five-door journey, focused puzzle screen, explicit result screen",
+    "accessibility": "Native library buttons, keyboard tile activation, visible focus, dialog focus wrap and Escape handling, reduced-motion support",
+    "persistence": "Existing browser-local campaign store; no real reward claims or transactions"
+  },
+  "validation": {
+    "engine": "7,500 simulated moves check adjacency, row boundaries, gravity, tile IDs, removed tiles and legal moves",
+    "browser": "Seeded win, forced loss, free retry, locked door, persisted reward, reload, sheets, responsive widths, page errors",
+    "balance_observation": "An exploratory 1,000-board greedy simulation won about 31% at 12+12 targets/16 moves and about 82% at 10+10 targets/20 moves. These are bot simulations, not human success rates.",
+    "typescript": "No diagnostics in the new puzzle files; repository-wide tsc has existing errors in legacy game3d, DLS, command/sidebar components and stale generated route types.",
+    "production_build": "Isolated Next.js Webpack production build passed (30 routes). Default Turbopack build fails on the existing node_modules symlink outside the root; next.config.ts already skips build-time type checks, so this is not a clean repository-wide typecheck."
+  },
+  "open_product_questions": [
+    "Test first-time comprehension, round completion time, perceived control and willingness to replay with actual members.",
+    "Later doors currently reuse the food puzzle with rotated goals; themed content and difficulty progression need dedicated design.",
+    "The inherited 30-level, 8-code campaign economy is not rebalanced: 15 one-time stages at 40 Loc cannot reach level 30. Returning daily content and campaign reward math must be specified before production.",
+    "The shelf is a collection preview using food illustrations, not a complete room-decoration editor.",
+    "Drop fairness, server-side validation, reward eligibility and actual delivery are outside this local prototype."
+  ],
+  "recommended_user_test": {
+    "participants": "5 to 8 VinClub members with mixed mobile game familiarity",
+    "tasks": [
+      "Explain the objective without opening help",
+      "Complete one round",
+      "Find the collected item",
+      "Explain why a later door is locked",
+      "Choose whether to play another round"
+    ],
+    "metrics": [
+      "Time to first valid group",
+      "Unaided objective comprehension",
+      "First-round win and retry rates",
+      "Round duration",
+      "Reward findability",
+      "Voluntary replay"
+    ],
+    "note": "This is a proposed test, not completed user research."
+  }
+}

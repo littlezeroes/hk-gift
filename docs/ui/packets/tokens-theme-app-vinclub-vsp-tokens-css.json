@@ -1,0 +1,18 @@
+{
+ "id": "tokens-theme-app-vinclub-vsp-tokens-css",
+ "title": "tokens: app/(vinclub)/vsp-tokens.css",
+ "prompt": "Token packet tokens-theme-app-vinclub-vsp-tokens-css. `app/(vinclub)/vsp-tokens.css` defines a legacy variable system parallel to the DLS (504 literal values). Make it point at the DLS: every legacy variable either becomes an alias of the DLS Semantic token with the same MEANING (var(--vp-color-…) etc.), or is removed if nothing in app/, apps/, registry/, packages/ uses it anymore (grep before removing). Keep every variable name that is still used so screens keep working.\nRules for choosing a token (docs/dls/ARCHITECTURE.md, packages/tokens/source/*.tokens.json, generated CSS variables --vp-*):\n- Choose by MEANING, never by matching the number/hex: what is this value for (page background, card surface, primary text, secondary text, border, brand accent, success/error state, spacing between siblings, card radius, title text style…)? Pick the Semantic token whose name and description say that role. Components use Semantic tokens or their own Exception tokens; never Primitive/palette tokens in screens.\n- Typography: replace font-size/line-height/weight literals with the DLS text-style token for that role (title, body, caption…).\n- Spacing and radius: DLS spacing/radius tokens; even values only (2px rule).\n- Colours inside brand themes (default / GSM data-brand) must stay correct for both brands.\n- If no Semantic token fits the meaning, do NOT invent one and do NOT pick a near number: leave the literal and add a line \"file:line value — role — why no token fits\" to docs/ui/token-questions/<packet id>.md.\n- Priority (user 25/11): correct token over pixel identity; a small shift from using the right token is accepted. Layout must not break (same structure, order, content).\n- Effects (glass, shader, gradients used as illustration) are outside the token standard: leave them.\nRun `npm run tokens:publish && npm run ds:ontology && npm run ds:check` at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/vsp-tokens.css"
+ ],
+ "allowedPaths": [
+  "app/(vinclub)/vsp-tokens.css",
+  "docs/ui/token-questions/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/vsp-tokens.css"
+ ]
+}

@@ -1,0 +1,76 @@
+/* Label styles; contract: ./spec.json, ARCHITECTURE §4. */
+.vp-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--vp-space-inline-xs) var(--vp-space-stack-sm);
+  border-radius: var(--vp-radius-label);
+}
+[data-slot="label-background"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vp-label-text {
+  position: relative;
+  white-space: nowrap;
+  font-family: var(--vp-type-button-xs-family);
+  font-size: var(--vp-type-button-xs-size);
+  line-height: var(--vp-type-button-xs-line-height);
+  font-weight: var(--vp-type-button-xs-weight);
+  letter-spacing: var(--vp-type-button-xs-letter-spacing);
+}
+.vp-label[data-appearance="general"]:not([data-measured]) {
+  background: var(--vp-color-background-surface-secondary);
+}
+.vp-label[data-appearance="general"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-surface-secondary);
+}
+.vp-label[data-appearance="general"] .vp-label-text {
+  color: var(--vp-color-foreground-primary);
+}
+.vp-label[data-appearance="success"]:not([data-measured]) {
+  background: var(--vp-color-background-contextual-success-subtle);
+}
+.vp-label[data-appearance="success"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-contextual-success-subtle);
+}
+.vp-label[data-appearance="success"] .vp-label-text {
+  color: var(--vp-color-foreground-success);
+}
+.vp-label[data-appearance="info"]:not([data-measured]) {
+  background: var(--vp-color-background-contextual-info-subtle);
+}
+.vp-label[data-appearance="info"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-contextual-info-subtle);
+}
+.vp-label[data-appearance="info"] .vp-label-text {
+  color: var(--vp-color-foreground-info);
+}
+.vp-label[data-appearance="warning"]:not([data-measured]) {
+  background: var(--vp-color-background-contextual-warning-subtle);
+}
+.vp-label[data-appearance="warning"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-contextual-warning-subtle);
+}
+.vp-label[data-appearance="warning"] .vp-label-text {
+  color: var(--vp-color-foreground-warning);
+}
+.vp-label[data-appearance="error"]:not([data-measured]) {
+  background: var(--vp-color-background-contextual-danger-subtle);
+}
+.vp-label[data-appearance="error"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-contextual-danger-subtle);
+}
+.vp-label[data-appearance="error"] .vp-label-text {
+  color: var(--vp-color-foreground-danger);
+}
+.vp-label[data-appearance="special"]:not([data-measured]) {
+  background: var(--vp-color-background-inverse-strong);
+}
+.vp-label[data-appearance="special"] [data-slot="label-background"] {
+  fill: var(--vp-color-background-inverse-strong);
+}
+.vp-label[data-appearance="special"] .vp-label-text {
+  color: var(--vp-color-foreground-inverse);
+}

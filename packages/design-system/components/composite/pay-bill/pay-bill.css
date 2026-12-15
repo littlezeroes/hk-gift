@@ -1,0 +1,76 @@
+[data-slot="pay-bill"] {
+  width: 100%;
+  padding: var(--vp-space-stack-md) var(--vp-space-surface-block-inset) 0;
+  overflow: hidden;
+}
+[data-slot="pay-bill"][data-payment-bill="hidden"] {
+  visibility: hidden;
+}
+[data-slot="pay-bill-paper"] {
+  padding: var(--vp-space-stack-md) var(--vp-space-stack-md)
+    calc(var(--vp-space-stack-lg) + var(--vp-space-button-press-block));
+  background: var(--vp-color-background-surface-sub-primary);
+  -webkit-mask: linear-gradient(var(--vp-color-component-glass-ink) 0 0) top /
+      100% calc(100% - var(--vp-size-product-bill-tooth-height)) no-repeat,
+    radial-gradient(
+        circle at 50% 0,
+        var(--vp-color-component-glass-ink)
+          var(--vp-size-product-bill-tooth-radius),
+        transparent calc(var(--vp-size-product-bill-tooth-radius) + var(--vp-size-product-stroke) / 2)
+      )
+      bottom / var(--vp-size-product-caption)
+      var(--vp-size-product-bill-tooth-height) repeat-x; /* dls-allow: hex-color — mask: chỉ dùng kênh alpha, không phải màu */
+  mask: linear-gradient(var(--vp-color-component-glass-ink) 0 0) top / 100%
+      calc(100% - var(--vp-size-product-bill-tooth-height)) no-repeat,
+    radial-gradient(
+        circle at 50% 0,
+        var(--vp-color-component-glass-ink)
+          var(--vp-size-product-bill-tooth-radius),
+        transparent calc(var(--vp-size-product-bill-tooth-radius) + var(--vp-size-product-stroke) / 2)
+      )
+      bottom / var(--vp-size-product-caption)
+      var(--vp-size-product-bill-tooth-height) repeat-x;
+}
+[data-slot="pay-bill-paper"][data-print] {
+  animation: bill-print var(--vp-motion-product-bill-print-duration)
+    var(--vp-motion-product-bill-print-easing) both;
+}
+@keyframes bill-print {
+  from {
+    transform: translateY(-104%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="pay-bill-paper"][data-print] {
+    animation: none;
+  }
+}
+
+[data-slot="pay-bill-rows"] { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+[data-slot="pay-bill-row"] { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-stack-lg); height: var(--vp-type-body-s-line-height); }
+[data-slot="pay-bill-row"][data-strong] { align-items: baseline; height: var(--vp-size-product-amount-size); padding-bottom: var(--vp-space-stack-xs); }
+[data-slot="pay-bill-label"], [data-slot="pay-bill-value"] { font: var(--vp-type-body-s-weight) var(--vp-type-body-s-size) / var(--vp-type-body-s-line-height) var(--vp-type-body-s-family); }
+[data-slot="pay-bill-label"] { color: var(--vp-color-foreground-secondary); }
+[data-slot="pay-bill-value"] { font-variant-numeric: tabular-nums; font-weight: var(--vp-type-title-xs-weight); color: var(--vp-color-foreground-primary); }
+[data-strong] > [data-slot="pay-bill-label"], [data-slot="pay-bill-total-label"] {
+  font: var(--vp-type-body-m-weight) var(--vp-type-body-m-size) / var(--vp-type-body-m-line-height) var(--vp-type-body-m-family);
+}
+[data-strong] > [data-slot="pay-bill-value"] {
+  font: var(--vp-type-product-bold-weight) var(--vp-type-title-xl-size) / var(--vp-type-title-xl-line-height) var(--vp-type-title-xl-family);
+  letter-spacing: var(--vp-type-title-xl-letter-spacing); font-variant-numeric: tabular-nums;
+}
+[data-slot="pay-bill-unit"] { font-size: 65%; vertical-align: baseline; }
+[data-slot="pay-bill-divider"] { margin-block: var(--vp-space-surface-block-inset); }
+[data-slot="pay-bill-summary"] { display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-inline-lg); height: var(--vp-size-product-amount-size); }
+[data-slot="pay-bill-total-label"] { font-weight: var(--vp-type-title-xs-weight); color: var(--vp-color-foreground-primary); }
+[data-slot="pay-bill-total"] {
+  font: var(--vp-type-product-bold-weight) var(--vp-type-heading-m-size) / var(--vp-type-heading-m-line-height) var(--vp-type-heading-m-family);
+  letter-spacing: var(--vp-type-heading-m-letter-spacing); font-variant-numeric: tabular-nums;
+  color: var(--vp-color-foreground-amount-total); white-space: nowrap;
+}
+[data-slot="pay-bill-total"][data-empty] { color: var(--vp-color-foreground-tertiary); font-weight: var(--vp-type-product-extrabold-weight); }
+[data-slot="pay-bill-loading"] { align-self: center; }
+[data-slot="pay-bill-details"] { display: flex; justify-content: flex-end; height: var(--vp-size-text-button-lg); padding-top: var(--vp-space-stack-xs); }

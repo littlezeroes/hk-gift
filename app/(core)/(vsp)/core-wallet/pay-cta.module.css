@@ -1,0 +1,8 @@
+.cta { width: 100%; margin-inline: auto; /* auto margin tắt stretch → phải giữ width 100% để nút fill */ transition: width var(--vp-duration-260) var(--vp-easing-product-resize); }
+.cta > :first-child { transition: border-radius var(--vp-duration-260) var(--vp-easing-product-resize); }
+/* Huy 10/12 "chưa nhập thì ko show button, nhập xong thì show, lỗi thì disable": ẩn nhưng giữ chỗ; hiện ra bằng mờ + trượt nhẹ. */
+.cta { transition: width var(--vp-duration-260) var(--vp-easing-product-resize), opacity var(--vp-duration-200) var(--vp-easing-ease-out), transform var(--vp-duration-200) var(--vp-easing-ease-out); }
+.cta[data-pay-hidden] { opacity: 0; transform: translateY(var(--vp-space-stack-sm)); pointer-events: none; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta > :first-child { transition: none; }
+}

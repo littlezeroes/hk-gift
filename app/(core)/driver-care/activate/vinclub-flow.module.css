@@ -1,0 +1,253 @@
+.screen{height:100dvh;width:100%;display:flex;flex-direction:column;position:relative;isolation:isolate;transform:translateZ(0);overflow:hidden;background:var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-primary)}
+.body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:calc(var(--onboarding-footer,calc(var(--vp-layout-tab-bar) + var(--vp-space-section-group-gap))) + var(--vp-space-section-gap))}
+.hero{display:flex;justify-content:center;padding-block:var(--vp-space-stack-sm) var(--vp-space-stack-lg)}
+.steps{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm)}
+.steps :global(.truncate){white-space:normal;overflow:visible;text-overflow:clip}
+.number{display:grid;place-items:center;width:var(--vsp-v15-dimension-32px);height:var(--vsp-v15-dimension-32px);flex-shrink:0;background:var(--vp-color-background-surface-secondary);border-radius:var(--vp-radius-surface-compact);font-family:var(--font-title-family);font-weight:600}
+.footnote{margin-top:var(--vp-space-stack-lg);color:var(--vp-color-foreground-secondary);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height)}
+.footer{padding-inline:var(--vp-space-screen-inset)}
+.progress{display:flex;gap:var(--vp-space-inline-md);list-style:none;margin:0;padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) var(--vp-space-stack-lg)}
+.progress li{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);color:var(--vp-color-foreground-secondary)}
+.progress li::before{content:'';height:var(--vsp-v15-dimension-2px);border-radius:var(--vp-radius-surface-compact);background:var(--vp-color-border-secondary)}
+.progress li[data-done=true]::before,.progress li[aria-current=step]::before{background:var(--vp-color-foreground-primary)}
+.progress li[aria-current=step]{color:var(--vp-color-foreground-primary);font-weight:600}
+.result{padding:var(--vp-space-section-gap) var(--vp-space-screen-inset) 0}
+.result :global(h3){text-wrap:balance}
+.consent{display:flex;align-items:flex-start;gap:var(--vp-space-inline-lg);min-height:var(--vsp-v15-dimension-44px);padding-block:var(--vp-space-stack-sm)}
+.consent label{flex:1;cursor:pointer}
+.sheetBody{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg)}
+.notice{padding-inline:var(--vp-space-screen-inset);padding-top:var(--vp-space-stack-lg)}
+.bankLogo{width:var(--vsp-v15-dimension-40px);height:var(--vsp-v15-dimension-40px);object-fit:contain;flex-shrink:0}
+.form{display:flex;flex-direction:column;gap:var(--vp-space-section-gap)}
+.bankList{border-radius:var(--vp-radius-list-group);background:var(--vp-color-background-surface-secondary);padding-inline:var(--vp-space-inline-lg)}
+.sheetBody p{margin:0}
+
+.identityArt{width:var(--vsp-v15-dimension-160px);height:var(--vsp-v15-dimension-160px)}
+
+.screen :global(h1[tabindex="-1"]:focus),.screen :global(h3[tabindex="-1"]:focus){outline:none}
+
+ .openedVisual{min-height:calc(100dvh - 100px - var(--onboarding-footer,96px));display:flex;flex-direction:column;align-items:center;padding-top:var(--vp-space-section-group-gap)}
+.screen[data-activation-step=opened] .body{padding-bottom:var(--onboarding-footer,calc(var(--vp-layout-tab-bar) + var(--vp-space-section-group-gap)));position:relative;z-index:1}
+.introHeader :global([data-slot=header-large-title]),.successCopy :global([data-slot=header-large-title]){text-align:center}
+.introPrivacy{text-align:center}
+.introPrivacy :global(p){margin:0}
+.successHeader{position:relative;z-index:2}
+.successCopy{width:100%;margin-top:var(--vp-space-section-gap);text-align:center;will-change:opacity,transform}
+.successWorld{position:absolute;inset:0 0 auto;height:min(60dvh,480px);z-index:0;overflow:hidden;background:var(--vp-color-background-surface-secondary) url('/vinclub-design/cards/machined/gold-field.webp') center/cover;mask-image:linear-gradient(to bottom,var(--vp-color-foreground-primary) 80%,transparent);will-change:clip-path,opacity}
+.worldLight{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 5%,color-mix(in srgb,var(--vp-color-background-contextual-white) 80%,transparent),transparent 75%)}
+.worldVoucher{position:absolute;left:20px;top:90px;width:120px;height:120px;object-fit:contain;transform:rotate(-10deg)}
+.worldExperience{position:absolute;right:18px;top:92px;transform:rotate(8deg)}
+.worldPoints{position:absolute;right:110px;top:64px;width:72px;height:72px;object-fit:contain;transform:rotate(12deg)}
+@media(max-height:780px){.openedVisual{padding-top:var(--vp-space-stack-md)}.successCopy{margin-top:0}.openedVisual>div:first-child{height:310px}}
+
+/* S04 có danh sách bước (PRD US04-AC01/02): bỏ khoảng trống trên/dưới của hình mở ví để thấy đủ các bước trên một màn. */
+.hero[data-compact]{margin-block:calc(-1 * calc(4 * var(--vp-space-section-heading-inset))) calc(-1 * var(--vp-space-section-break-spacious))}
+/* user 2026-11-23 "check lại spacing": trong sheet, các ô đồng ý cách nhau đúng 16px (gap sheet), không cộng thêm padding 8px trên/dưới mỗi ô. */
+.sheetBody .consent{padding-block:0;min-height:0}
+/* user 2026-11-25 "3 cái consent spacing vẫn xa": cụm đồng ý ở đáy màn bỏ đệm từng dòng, các dòng cách nhau 12px (như sheet). */
+.consentGroup .consent{padding-block:0;min-height:0}
+
+/* Chốt thông tin trước (user 2026-11-23): ẩn hình minh hoạ ở màn dùng chung (story eKYC), giữ camera/NFC chụp thật. */
+.noVisuals{display:contents}
+/* user 2026-11-25 "thiếu hình": card hướng dẫn eKYC giữ hình minh hoạ; các hình khác vẫn tắt (quyết định 23/11). */
+
+/* Template Figma "2 · Consent mở ví V-Smart" (40028564:70568) cho màn Mở ví kênh VinClub — user 2026-11-25. */
+.tplHero{position:absolute;inset:0 0 auto 0;height:360px;z-index:0;pointer-events:none;background:radial-gradient(70% 60% at 15% 0%,var(--vp-color-component-authen-hero-glow-gold),transparent 70%),radial-gradient(60% 55% at 95% 15%,var(--vp-color-component-authen-hero-glow-cream),transparent 70%),linear-gradient(180deg,var(--vp-color-component-authen-hero-top) 0%,var(--vp-color-background-surface-primary) 100%)} /* dls-allow: hex-color — nền vàng nhạt onboarding (user 2026-11-25) */
+.tplHeader{position:relative;z-index:1}
+.screen:has(.tplBody) .body{position:relative;z-index:1}
+.tplBody{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg);padding-inline:var(--vp-space-screen-inset)}
+.tplHead{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-lg)}
+.tplIcon{width:80px;height:80px;object-fit:contain}
+.tplTitles{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-xs);padding-inline:var(--vp-space-stack-md);text-align:center;padding-bottom:var(--vp-space-stack-sm)}
+.tplTitle{display:flex;flex-direction:column}
+.tplTitle span:first-child{margin-bottom:calc(-1 * var(--vp-space-stack-xs))}
+.tplCard{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding:var(--vp-space-stack-sm) var(--vp-space-stack-md);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);filter:drop-shadow(0 8px 20px var(--vp-color-component-authen-template-card-shadow))} /* dls-allow: shadow — template card Quyền lợi */
+.tplRow{display:flex;align-items:center;gap:var(--vp-space-stack-sm)}
+.tplRow>img{width:48px;height:48px;object-fit:contain;flex-shrink:0}
+.tplRow>:last-child{flex:1;min-width:0}
+.tplRow :global(.truncate){white-space:normal;overflow:visible;text-overflow:clip}
+.tplFooter{display:flex;flex-direction:column;gap:var(--vp-space-stack-md)}
+.tplConsents{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding-block:var(--vp-space-stack-sm)}
+.tplConsent{display:flex;align-items:center;gap:var(--vp-space-stack-md)}
+.tplConsent label{flex:1;cursor:pointer}
+.tplUsp{display:flex;gap:var(--vp-space-stack-sm);justify-content:center;padding:var(--vp-space-stack-md) var(--vp-space-stack-sm);border-radius:var(--vp-radius-card-feature);background:var(--vp-color-background-surface-primary);box-shadow:var(--vp-elevation-authen-usp);list-style:none;margin:0} /* dls-allow: shadow — template Card USP */
+.tplUsp li{flex:1 0 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-xs);padding-inline:var(--vp-space-stack-xs);text-align:center}
+.tplUsp img{width:56px;height:56px;object-fit:contain}
+/* user 2026-11-25 "màu đen hơi xấu, đổi màu khác": card hướng dẫn eKYC kênh VinClub dùng nền sáng ngọc trai (đồng bộ visual system trên nền sáng). */
+.noVisuals [data-story-step]{background:var(--vp-color-background-surface-secondary);color:var(--vp-color-foreground-primary)} /* user 2026-11-25 "màu xám đi" */
+.noVisuals [data-story-step] [class*=storyRail]{background:var(--vp-color-border-bold-primary)}
+.noVisuals [data-story-step] [class*=storyFill]{background:var(--vp-color-foreground-primary)}
+.noVisuals [data-story-step] [data-fidelity="step-label"]{color:var(--vp-color-foreground-secondary)}
+.noVisuals [data-story-step] [data-fidelity="step-title"]{color:var(--vp-color-foreground-primary)}
+/* user 2026-11-25 "layout gớm, think lại": khối ví + tiêu đề căn giữa dọc trong vùng trên phần đáy, ví thu 75% trong khung cố định (không lề âm). */
+.screen:has(.tplBody) .body{display:flex;flex-direction:column}
+.screen:has(.tplBody) .tplBody{flex:1;justify-content:flex-start;gap:var(--vp-space-stack-md);padding-top:var(--vp-space-stack-sm)} /* không căn giữa dọc: số đo --onboarding-footer lệch khi chart zoom → chữ bị phần đáy che */
+.tplWallet{position:relative;width:100%;display:flex;justify-content:center;pointer-events:none}
+/* user 2026-11-25 "mất chữ" trên chart: `zoom` không áp trong khung vẽ chart → ví bung 578px che chữ. Dùng transform + khung cao cố định (366×.62). */
+.tplWallet{height:227px}
+.tplWallet>*{flex:none;width:349px;background:transparent!important;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;transform:scale(.62);transform-origin:50% 0}
+/* user 2026-11-25 "mất border radius, mất miếng sau": ở Tiện ích lưng + túi ví (da trong) nằm trên nền đen của trang.
+   Trên nền sáng: tấm nền đen ĐÚNG hình ví (bo 22.5px) sau ví, cắt bo cả khối — không dùng nền đen vuông của trang. */
+.tplWallet :global(.lw-body){background:var(--vsp-colors-backgroundContextualBlack);border-radius:var(--lw-r,var(--vp-radius-22-5));clip-path:inset(0 round var(--lw-r,var(--vp-radius-22-5)))}
+/* user 2026-11-25 "mấy cái thẻ animation đi": 3 thẻ trượt lên từ túi ví lần lượt rồi đứng yên. Dùng `translate` (không đụng transform ví tự đặt). */
+.tplWallet :global(.lw-card){animation:tplCardIn .7s cubic-bezier(.2,.8,.2,1) both!important}
+/* user 2026-11-25: thẻ vàng (VPoint) nhảy ra → xu VPoint + vé; thẻ xanh (Sinh lời) nhảy ra → heo. Cùng nhịp 6s với onboarding-wallet.module.css. */
+.tplWallet :global(.lw-card[data-kind=vpoint]){animation:tplCardIn .7s cubic-bezier(.2,.8,.2,1) .15s both,tplJumpGold 6s ease-in-out 1.2s infinite!important}
+.tplWallet :global(.lw-card[data-kind=earn]){animation:tplCardIn .7s cubic-bezier(.2,.8,.2,1) .3s both,tplJumpGreen 6s ease-in-out 1.2s infinite!important}
+.tplWallet :global(.lw-card[data-kind=balance]){animation-delay:.45s!important}
+/* user 2026-11-25 "thẻ phải lật lật": lật nghiêng theo trục ngang rồi bật về, lần lượt từng thẻ (rotate riêng, không đụng transform ví) */
+.tplWallet :global(.lw-cards){perspective:700px}
+@keyframes tplJumpGold{0%,10%,100%{translate:0 0;rotate:x 0deg}3%{translate:0 -32px;rotate:x 22deg}7%{translate:0 5px;rotate:x -6deg}}
+@keyframes tplJumpGreen{0%,46%,56%,100%{translate:0 0;rotate:x 0deg}49%{translate:0 -32px;rotate:x 22deg}53%{translate:0 5px;rotate:x -6deg}}
+.tplWallet :global(.lw-chev){display:none!important} /* chỉ chừa tên thẻ */
+@keyframes tplCardIn{from{translate:0 120px;opacity:0}to{translate:0 0;opacity:1}}
+.tplWallet :global([data-still]) :global(.lw-card){animation:none!important}
+@media(prefers-reduced-motion:reduce){.tplWallet :global(.lw-card){animation:none!important}}
+/* Chart Design Engine (.flow-body) đứng yên ở t=0 → thẻ ẩn, chỉ còn nền đen. Trong chart: tắt animation, hiện trạng thái cuối. */
+:global(.flow-body) .tplWallet :global(.lw-card.lw-card.lw-card){animation:none!important;translate:none!important;rotate:none!important;opacity:1!important}
+.resultArt{width:200px;height:200px;display:block} /* user 2026-11-26 "sửa lại hết theo chuẩn": đúng FeedbackState status DLS — ô hình 200 (feedbackState.illustration), cách chữ screenContainerGap 32 */
+.tplLogo{display:flex;align-items:center;gap:var(--vp-space-stack-sm);height:40px}
+.tplLogo>img{width:44px;height:36px;object-fit:contain}
+.tplWordmark{display:block;width:104px;height:30px;background:var(--vinclub-primary-gold,var(--vp-color-component-driver-activation-graphic-accent));mask:url("/core-wallet/history/v2/vinpay-wordmark.svg") center / contain no-repeat;-webkit-mask:url("/core-wallet/history/v2/vinpay-wordmark.svg") center / contain no-repeat} /* dls-allow: hex-color — fallback vàng VinClub như header kết quả */
+.successWallet{width:100%;display:flex;justify-content:center;zoom:.78}
+.faceScan{width:200px;height:204px;object-fit:contain}
+/* Card tiến trình (Figma _indicatorStatusIcon): nền secondary bo 16, hàng 48, nét chấm nối */
+.progress{list-style:none;margin:var(--vp-space-section-gap) 0 0;padding:var(--vp-space-stack-xs) var(--vp-space-stack-lg);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-secondary);display:flex;flex-direction:column;text-align:left}
+.progress li{position:relative;display:flex;align-items:center;gap:var(--vp-space-stack-md);min-height:48px}
+.progressIcon{display:flex;color:var(--vp-color-foreground-brand-secondary)}
+.progress li:not([data-done]) .progressIcon{color:var(--vp-color-foreground-info)}
+.progressLine{position:absolute;left:10px;top:-14px;height:20px;border-left:1px dashed var(--vp-color-border-bold-primary)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+/* card tiến trình: icon cạnh chữ (FeedbackState căn giữa con của nó) */
+.progress li{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important}
+.progress li>*{flex:none}
+/* Khung trạng thái theo Figma (y tính từ đỉnh màn; header 100px) */
+.st{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-lg);padding:calc(var(--vp-space-section-break) + var(--vp-space-stack-xl)) var(--vp-space-screen-inset) 0;color:var(--vp-color-foreground-primary)} /* Hoàn tất xác thực: top 170 (header 110), px 22 */
+.st[data-status=verified] .stText h1{max-width:313px}.st[data-status=verified] .stText p{max-width:312px}
+.st[data-status=success],.st[data-status=verified]{min-height:100%;justify-content:center;padding-top:var(--vp-space-section-gap);padding-bottom:var(--vp-space-section-gap)} /* user 02/12 "cụm content chưa center": canh giữa theo chiều dọc */ /* user 2026-11-25 "lệch lên trên": bỏ card LPBank nên ngang hàng màn Hoàn tất xác thực (y 170) */
+.st[data-status=verifying]{padding:calc(2 * var(--vp-space-section-display-gap) + var(--vp-space-stack-md)) var(--vp-space-section-group-gap) 0} /* top 251, px 32 */
+.stArt{display:flex;justify-content:center;align-items:center;min-height:200px;margin-bottom:var(--vp-space-stack-lg)} /* user 2026-11-26 "theo chuẩn": như FeedbackState status — ô hình ≥200, hình→chữ = gap 16 + 16 = 32 (screenContainerGap); chữ→card tiến trình giữ 16 */
+.stArt>img{width:200px;height:200px;object-fit:contain}
+.stText{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);text-align:center;width:100%}
+.st[data-status=verifying] .stText{gap:var(--vp-space-stack-md)}
+.stText p{color:var(--vp-color-foreground-primary)}
+.stExtra{width:100%;padding-inline:var(--vp-space-screen-inset);margin-top:var(--vp-space-stack-lg)} /* Teams UXUI 08/12: ô chia sẻ eKYC → VinClub nằm dưới nội dung kết quả, cuộn cùng nội dung */
+.st .stExtra{padding-inline:0;margin-top:0;max-width:346px}
+.stCard{position:relative;list-style:none;margin:0;padding:var(--vp-space-card-padding) /* Huy 10/12 "ko alignment": cùng padding trong với ô Hành vi không được thực hiện */;border-radius:var(--vp-radius-card-compact);width:100%;max-width:346px;display:flex;flex-direction:column;gap:var(--vp-space-stack-lg)}
+.stCard li{position:relative;display:flex;align-items:center;gap:var(--vp-space-stack-sm);padding-block:var(--vp-space-stack-xs)}
+.stDone{flex:none;width:var(--vp-size-icon-md);height:var(--vp-size-icon-md);color:var(--vp-color-foreground-success)}
+.stPending{flex:none;width:var(--vp-size-icon-md);height:var(--vp-size-icon-md);color:var(--vp-color-foreground-info);animation:spin 1s linear infinite}
+.stLine{position:absolute;left:calc(var(--vp-size-icon-md) / 2);top:-19px;height:18px;border-left:1px dashed var(--vp-color-border-bold-primary)}
+@media(prefers-reduced-motion:reduce){.stPending{animation:none}}
+/* Animation ví mở: nền tối của trang Tiện ích (vh-page/vh-phone) không được lọt ra thành khối/viền đen (chart, HMR) */
+.openedVisual :global(.vh-page),.openedVisual :global(.vh-phone){background:transparent!important;background-image:none!important;box-shadow:none!important}
+.stWallet{position:relative;width:349px;height:190px;display:flex;justify-content:center;pointer-events:none}
+.stWallet>*{flex:none;transform:scale(.58);transform-origin:50% 0}
+.stWallet :global(.vh-page),.stWallet :global(.vh-phone){background:transparent!important;background-image:none!important;box-shadow:none!important}
+/* user 2026-11-25 "ví quá to": Đã mở ví — ví 80% (transform, chạy cả trên chart) */
+.openedVisual>:global([data-wallet-unpack]){transform:scale(.8);transform-origin:50% 0;margin-bottom:-68px}
+
+
+
+/* review 30/11: danh sách lợi ích (thay card USP) — ItemList DLS, sát trục 22 */
+.tplBenefits{display:flex;flex-direction:column}
+/* user 03/12 "out of the box" → "UI cái ví, không bank, nền tối như Tiện ích": sân khấu tối (nền đen Tiện ích + quầng sáng vàng) với ví Tiện ích thật (3 thẻ nảy lên),
+   3 thẻ lợi ích kính tối trôi quanh ví; tấm nền trắng bo góc trượt lên chứa tiêu đề · đồng ý · nút. */
+.screen:has(.tplStage) .tplBody{padding-inline:0;padding-top:0;gap:0;min-height:0} /* màn thấp: sân khấu co lại, tiêu đề không bị khối đồng ý che */
+.screen:has(.tplStage) .tplHero{background:linear-gradient(118deg,var(--vp-palette-grey-200) 0%,var(--vp-color-background-surface-primary) 30%,var(--vp-palette-grey-100) 48%,var(--vp-color-background-surface-primary) 66%,var(--vp-palette-grey-200) 100%);height:520px} /* user 04/12 "background ko ok" + video: nền xám sáng, vệt sáng chéo */
+.tplStage{position:relative;flex:1 1 330px;min-height:0;display:flex;align-items:center;justify-content:center} /* user 03/12 "giảm spacing giữa consent và text": sân khấu giãn hết phần dư, tấm trắng ôm sát tiêu đề ngay trên khối đồng ý */
+.tplStageWallet{scale:1.3;translate:0 -12px} /* user 04/12 "ví cao lên tí" */
+.tplChip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:var(--vp-space-inline-sm);padding:var(--vp-space-stack-xs) var(--vp-space-stack-md) var(--vp-space-stack-xs) var(--vp-space-stack-xs);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-primary);box-shadow:var(--vp-elevation-card);white-space:nowrap} /* user 04/12 "badge trắng luôn cho clean" */
+.tplChip[data-pos="0"]{right:var(--vp-space-screen-inset);top:12px} /* tag VPoint bên phải: không che tên thẻ khi thẻ bay ra */
+.tplChip[data-pos="1"]{right:var(--vp-space-screen-inset);top:208px} /* user 04/12 "bị nhảy lên xuống": tag đứng yên */ /* trôi trên túi ví, không che chữ trên thẻ */
+.tplChip[data-pos="2"]{left:var(--vp-space-screen-inset);top:262px}
+.tplPanel{position:relative;flex:0 0 auto;display:flex;flex-direction:column;gap:var(--vp-space-stack-xs);padding:var(--vp-space-section-gap) var(--vp-space-screen-inset) 0;border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;background:var(--vp-color-background-surface-primary)}
+.tplPanel .tplTitle{padding-block:var(--vp-space-stack-xs)}
+.screen:has(.tplStage) .tplConsents{gap:var(--vp-space-stack-md)}
+.screen:has(.tplStage) .body{padding-bottom:calc(var(--onboarding-footer) + var(--vp-space-stack-lg))} /* tấm trắng chạm khối đồng ý: không cộng section-gap */
+
+/* user 04/12 "X glass đen": nút đóng kính tối trên nền đen */
+
+/* user 04/12 "phải có sự liên kết hơn" với màn Tiện ích chưa kích hoạt: quầng sáng mờ sau ví như điện thoại mờ ở màn trước */
+.tplPanel .tplConsents{padding-top:var(--vp-space-stack-lg)}
+/* user 04/12 "tăng padding X": nút đóng thẳng lề nội dung (tag, tiêu đề) và lùi xuống khỏi mép trên */
+/* user 04/12 "ví thẻ bay ra giới thiệu từng thẻ": thẻ nào đang bay ra thì tag của nó sáng, tag khác lùi lại */
+.tplChip{opacity:0;scale:.6;transition:opacity .3s ease,scale .5s cubic-bezier(.34,1.56,.64,1)}
+.tplChip[data-shown]{opacity:1;scale:1}
+.tplChip[data-shown][data-active]{scale:1.06}
+/* user 04/12 "thẻ phải nhảy ra trước chứ": cả trong chart Engine, tag chỉ hiện sau khi thẻ của nó bay ra (chạy bằng rAF, không phụ thuộc CSS animation) */
+@media (prefers-reduced-motion:reduce){.tplChip{transition:none}}
+/* thẻ bay ra khỏi ví không bị cắt ở mép trên ví (lw-cards mặc định overflow hidden) */
+.tplStageWallet :global(.lw-cards){overflow:visible!important;clip-path:inset(-200px -40px 0 -40px)!important}
+/* user 04/12 "mấy cái badge bỏ icon và màu khác pastel": mỗi tag một màu pastel theo thẻ (VPoint vàng, Sinh lời xanh lá, Tài khoản chính tím) */
+.tplChip{padding:var(--vp-space-stack-sm) var(--vp-space-stack-lg)!important;box-shadow:none}
+.tplChip[data-pos="0"]{background:var(--vp-palette-gold-75)}
+.tplChip[data-pos="1"]{background:var(--vp-palette-green-75)}
+.tplChip[data-pos="2"]{background:var(--vp-palette-purple-100)}
+/* user 04/12 "header transparent": thẻ bay lên đi xuyên dưới header trong suốt, không bị cắt ở mép thân màn (body mặc định overflow auto) */
+.screen:has(.tplStage) .body{overflow:visible}
+/* Huy 10/12 ref Revolut Switch, "nền đen", "tất cả là gold": nền sân khấu = ảnh 2 khối icon vàng trên gờ đá đen, tràn ngang, tấm trắng che phần chân gờ. */
+.screen:has(.tplStage) .tplHero{background:radial-gradient(70% 50% at 50% 46%,color-mix(in srgb,var(--vp-palette-gold-900) 55%,var(--vp-palette-overlay-black)) 0%,color-mix(in srgb,var(--vp-palette-gold-950) 50%,var(--vp-palette-overlay-black)) 50%,var(--vp-palette-overlay-black) 100%),var(--vp-palette-overlay-black);height:100%;pointer-events:auto} /* Huy 10/12 "background kiểu khối nâu đen phía sau thay vì đen thui"; pointer-events để StatusInk thấy nền tối */
+/* Huy 10/12 "badge glass": badge kính (GlassSurface) đặt quanh hai khối vàng, trôi lệch nhịp. Vị trí theo % sân khấu. */
+.tplBadge{position:absolute;display:flex;flex-direction:column;padding:var(--vp-space-stack-xs) var(--vp-space-stack-md);border-radius:var(--vp-radius-card-medium);color:var(--vp-color-foreground-white);white-space:nowrap;background:color-mix(in srgb,var(--vp-color-component-glass-surface) 14%,transparent);backdrop-filter:blur(var(--vp-size-surface-key-inset)) saturate(1.4);-webkit-backdrop-filter:blur(var(--vp-size-surface-key-inset)) saturate(1.4);box-shadow:inset 0 0 0 calc(var(--vp-size-surface-glass-edge) / 2) color-mix(in srgb,var(--vp-color-component-glass-surface) 12%,transparent);opacity:0;animation:tplBadgeSeq 7s cubic-bezier(.65,0,.35,1) infinite}
+.tplBadge[data-liquid-glass="refraction"]{background:color-mix(in srgb,var(--vp-palette-overlay-black) 30%,transparent);backdrop-filter:var(--glass-lens) saturate(1.3)}
+.tplBadgeDefs{position:absolute;width:0;height:0}
+.tplBadgeTitle{font-weight:var(--vp-font-weight-semibold)}
+.tplBadgeBody{opacity:.72}
+/* Toạ độ theo khung ảnh khối (lớp 2 ≈ 50%, lớp 3 ≈ 63%, lớp 4 ≈ 80% chiều cao), so le trái / phải. Cùng nhịp 7s với khối, lệch 0,35s mỗi badge. */
+.tplBadge[data-i="0"]{left:-12%;top:28%;z-index:6}
+.tplBadge[data-i="1"]{right:-12%;top:44%;z-index:6;animation-delay:.35s}
+.tplBadge[data-i="2"]{left:-12%;top:64%;z-index:6;animation-delay:.7s}
+@keyframes tplBadgeSeq{0%,40%{opacity:0;transform:translateY(var(--vp-size-8)) scale(.96)}50%,80%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(var(--vp-size-8)) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.tplBadge{animation:none;opacity:1}}
+.tplStage .tplStack{position:absolute;inset-inline:0;margin-inline:auto;top:calc(-1 * var(--vp-size-40)) /* Huy 15/12 "dịch cái này lên 1 tí" */;height:calc(100% + var(--vp-size-24));width:auto;max-width:72%;z-index:1} /* Huy 10/12 "ko để nó đụng sheet": cao theo sân khấu (nội dung khối chiếm 8–92% khung) → đáy khối luôn trên tấm trắng */
+/* Huy 10/12 "nằm sát bottom": sân khấu nhận phần dư, tấm trắng chỉ ôm tiêu đề + đồng ý và nằm sát nút (nền trắng phủ khe tới nút). */
+.screen:has(.tplStage) .body{background:linear-gradient(transparent calc(100% - var(--onboarding-footer) - var(--vp-space-stack-lg) - var(--vp-size-24)),var(--vp-color-background-surface-primary) 0)}
+/* Huy 10/12 "thêm gradient vàng và ô vuông ở dưới": quầng vàng dưới chân khối + sàn lưới ô vuông vàng phối cảnh, mờ dần lên trên; vẽ trên sân khấu để đáy trùng mép tấm trắng. */
+.tplStage::before{content:"";position:absolute;z-index:0;pointer-events:none;inset:auto 0 0;height:60%;background:radial-gradient(60% 70% at 50% 100%,color-mix(in srgb,var(--vp-palette-gold-500) 60%,transparent),color-mix(in srgb,var(--vp-palette-gold-800) 28%,transparent) 50%,transparent 80%)}
+.tplStage::after{content:"";position:absolute;z-index:0;pointer-events:none;left:-50%;right:-50%;bottom:0;height:45%;transform:perspective(var(--vp-size-240)) rotateX(58deg);transform-origin:50% 100%;background:linear-gradient(color-mix(in srgb,var(--vp-palette-gold-300) 35%,transparent) 1px,transparent 1px) 0 0/var(--vp-size-32) var(--vp-size-32),linear-gradient(90deg,color-mix(in srgb,var(--vp-palette-gold-300) 35%,transparent) 1px,transparent 1px) 0 0/var(--vp-size-32) var(--vp-size-32);mask-image:linear-gradient(to top,var(--vp-palette-overlay-black) 20%,transparent 100%)}
+/* Huy 10/12 "cần full = button": card tiến trình (Xác thực / Liên kết ngân hàng) và ô Hành vi không được thực hiện rộng bằng nút (cùng lề màn), không giới hạn 346px. */
+.st .stCard,.st .stExtra{max-width:none}
+
+
+/* Huy 10/12 "cái face animation nguyên cái page đen nhé": màn Đang xác thực (quét mặt lưới sáng 3D) nền đen cả trang, chữ trắng / phụ trắng 70%. */
+.screen[data-activation-step="identity-check"]{background:var(--vp-palette-overlay-black);color:var(--vp-color-foreground-white)}
+.screen[data-activation-step="identity-check"] .st{color:var(--vp-color-foreground-white)}
+.screen[data-activation-step="identity-check"] .st p{color:color-mix(in srgb,var(--vp-color-foreground-white) 70%,transparent)}
+/* Island Face ID nằm ở đỉnh khung (ngoài luồng chữ); khối chữ Đang xác thực canh giữa màn. */
+.screen[data-activation-step="identity-check"] .st{padding-top:max(0px,calc(50dvh - 340px))} /* Huy 10/12 "ở trên cao quá": cụm face scan + chữ căn giữa màn như ref */
+.screen[data-activation-step="identity-check"] .footer{background:transparent} /* thanh đáy (home indicator) không còn dải trắng trên nền đen */
+
+/* Huy 11/12: màn Kích hoạt VinPay thành công dùng icon app logo kính (bo góc kiểu icon app, bóng nhẹ). */
+.appGlass{display:block;width:var(--vp-size-120);height:var(--vp-size-120);object-fit:contain}
+
+/* Huy 15/12 "khúc dưới đây là màu của GSM và lazer line": GSM — quầng sáng + sàn lưới laser phối cảnh theo xanh GSM (VinClub giữ vàng). */
+.tplSub{color:var(--vp-color-foreground-secondary)}
+:global(html[data-brand="gsm"]) .tplStage::before{background:radial-gradient(60% 70% at 50% 100%,color-mix(in srgb,var(--vp-palette-teal-400) 62%,transparent),color-mix(in srgb,var(--vp-palette-green-600) 34%,transparent) 48%,transparent 80%)} /* Huy 15/12 "phía dưới đây phải là gradient xanh teal xanh lá": tâm teal, loang ra xanh lá */
+:global(html[data-brand="gsm"]) .tplStage::after{background:linear-gradient(color-mix(in srgb,var(--vp-palette-teal-300) 45%,transparent) 1px,transparent 1px) 0 0/var(--vp-size-32) var(--vp-size-32),linear-gradient(90deg,color-mix(in srgb,var(--vp-palette-teal-300) 45%,transparent) 1px,transparent 1px) 0 0/var(--vp-size-32) var(--vp-size-32)}
+/* Huy 15/12 "đổi background khác" (GSM): nền = aurora Tiện ích GSM (dải cyan · xanh lá chéo, mờ, trôi chậm, cùng token gsm-aurora), bỏ lưới sàn; quầng sáng dưới khối giữ teal → xanh lá. */
+:global(html[data-brand="gsm"]) .screen:has(.tplStage) .tplHero{overflow:hidden;background:linear-gradient(180deg,var(--vp-color-extra-background-gsm-aurora-top) 0%,var(--vp-color-extra-background-gsm-aurora-bottom) 70%,var(--vp-palette-overlay-black) 100%)}
+:global(html[data-brand="gsm"]) .screen:has(.tplStage) .tplHero::before{content:"";position:absolute;inset:-20% -40% 0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(105deg,transparent 0%,rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .38) 6%,transparent 13%,transparent 19%,rgb(from var(--vp-color-extra-background-gsm-aurora-green) r g b / .26) 24%,transparent 31%,transparent 40%),radial-gradient(70% 55% at 50% 0%,rgb(from var(--vp-color-extra-background-gsm-aurora-glow) r g b / .55),transparent 75%);
+  filter:blur(var(--vp-size-16)) saturate(1.3);-webkit-mask-image:linear-gradient(180deg,var(--vp-color-background-contextual-black) 45%,transparent 100%);mask-image:linear-gradient(180deg,var(--vp-color-background-contextual-black) 45%,transparent 100%);
+  /* Huy 15/12 "màn này lag quá": nền blur lớn không chạy animation (vẽ lại mỗi khung hình) */}
+@keyframes gsmHeroAurora{from{transform:translateX(-6%) skewX(-4deg)}to{transform:translateX(6%) skewX(4deg)}}
+@media (prefers-reduced-motion:reduce){:global(html[data-brand="gsm"]) .screen:has(.tplStage) .tplHero::before{animation:none}}
+:global(html[data-brand="gsm"]) .tplStage::after{display:none}
+/* Huy 15/12 "tăng spacing consent và header" (GSM): tiêu đề và câu chính sách cách nhau một khoảng section. */
+:global(html[data-brand="gsm"]) .tplPanel{padding-bottom:var(--vp-space-section-gap)}
+/* Huy 15/12 GSM Kích hoạt thành công: "hình to quá làm bé lại tí" (Figma khung 130, hình ~96); thẻ thanh toán tự động nền teal nhạt, cùng bo góc / đệm với ô bước xác thực. */
+.appGlass[data-brand="gsm"]{width:var(--vp-size-96);height:var(--vp-size-96)}
+.autoPay{display:flex;align-items:flex-start;gap:var(--vp-space-inline-lg);padding:var(--vp-space-card-padding-compact);border-radius:var(--vp-radius-card-medium);background:color-mix(in srgb,var(--vp-palette-teal-50) 70%,var(--vp-color-background-surface-primary));margin-top:var(--vp-space-stack-md)}
+.autoPayText{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-stack-xs)}
+.autoPayLink{color:var(--vp-palette-teal-600)}
+
+.appGlass[data-kyc]{width:var(--vp-size-120);height:var(--vp-size-120)}
+/* Huy 15/12 "Kích hoạt VinPay thành công … cao lên": cụm hình + chữ + card bám trên thay vì canh giữa dọc */
+.st[data-status=success]{justify-content:flex-start;padding-top:var(--vp-space-section-break)}
+/* Huy 15/12 "logo trống quá": GSM thành công — ô hình ôm sát hình 96, không giữ khung 200 */
+.st[data-status=success] .stArt:has(.appGlass[data-brand="gsm"]){min-height:0;margin-bottom:0}
+/* Huy 15/12 "bị dính quá" (sheet Điều khoản mở ví): nội dung cách tiêu đề sheet một khoảng chuẩn */
+.sheetBody{padding-top:var(--vp-space-stack-lg)}

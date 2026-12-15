@@ -1,0 +1,21 @@
+@font-face{font-family:"VSP UI";src:url('/vsp-dls/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"VSP UI";src:url('/vsp-dls/fonts/Inter-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+.header{flex-shrink:0;background:var(--vsp-dls-color-background-surface-primary);color:var(--vsp-dls-color-foreground-primary);font-family:var(--vsp-v15-font-family-VSP-UI-sans-serif)}
+.row{display:flex;align-items:center;gap:var(--vsp-v15-space-8px);height:var(--vsp-v15-dimension-56px);padding:0 var(--vsp-v15-space-22px) 0 var(--vsp-v15-space-6px)}
+.row h1{flex:1;min-width:0;font-size:var(--vsp-v15-type-size-18px);line-height:var(--vsp-v15-type-leading-24px);font-weight:var(--vsp-v15-font-weight-600);letter-spacing:var(--vsp-v15-dimension-negative-point-018px);text-align:left;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);display:flex;align-items:center;justify-content:center;padding:var(--vsp-v15-space-10px) var(--vsp-v15-space-12px) var(--vsp-v15-space-10px) var(--vsp-v15-space-8px);border:0;background:transparent;color:inherit;flex-shrink:0;cursor:pointer}
+.back svg{width:var(--vsp-v15-dimension-24px);height:var(--vsp-v15-dimension-24px);flex-shrink:0}.back:active{background:var(--vsp-dls-color-background-contextual-overlay-btn)}
+.back:focus-visible,.tab:focus-visible{outline:var(--vsp-v15-dimension-2px) solid var(--vsp-dls-color-border-brand);outline-offset:var(--vsp-v15-dimension-negative-2px)}
+.status{position:relative;height:var(--vsp-v15-dimension-44px)}.time{position:absolute;top:var(--vsp-v15-dimension-17px);left:var(--vsp-v15-dimension-33px)}.signals{position:absolute;right:var(--vsp-v15-dimension-17px);top:var(--vsp-v15-dimension-17px);display:flex;align-items:center;gap:var(--vsp-v15-space-5px)}.battery{position:relative;width:var(--vsp-v15-dimension-22px);height:var(--vsp-v15-dimension-11point-3333px);display:block}.capacity{position:absolute;left:var(--vsp-v15-dimension-2px);top:var(--vsp-v15-dimension-2px)}.cap{position:absolute;left:var(--vsp-v15-dimension-23px);top:var(--vsp-v15-dimension-3point-67px)}
+.tabs{position:relative;flex-shrink:0;overflow-x:auto;scrollbar-width:none;font-family:var(--vsp-v15-font-family-VSP-UI-sans-serif);box-shadow:inset 0 var(--vsp-v15-dimension-negative-2px) var(--vsp-dls-color-border-secondary);background:var(--vsp-dls-color-background-surface-primary)}
+.tabRow{display:flex;gap:var(--vsp-v15-space-16px);padding:0 var(--vsp-v15-space-22px);min-width:100%;width:max-content;position:relative}.tabs[data-layout=fill] .tabRow{width:100%}.tabs[data-layout=fill] .tab{flex:1;justify-content:center}
+.tab{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:var(--vsp-v15-space-6px);border:0;background:transparent;min-height:var(--vsp-v15-dimension-44px);padding:var(--vsp-v15-space-12px) 0;color:var(--vsp-dls-color-foreground-secondary);font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600);white-space:nowrap;cursor:pointer}
+.tab[aria-selected=true]{color:var(--vsp-dls-color-foreground-primary)}
+.indicator{position:absolute;bottom:0;height:var(--vsp-v15-dimension-2px);background:var(--vsp-dls-color-foreground-primary);left:var(--vsp-tab-left);width:var(--vsp-tab-width);transition:left var(--vsp-v15-motion-time-200ms) ease-out,width var(--vsp-v15-motion-time-200ms) ease-out;pointer-events:none}
+.badge{width:var(--vsp-v15-dimension-6px);height:var(--vsp-v15-dimension-6px);border-radius:50%;background:var(--vsp-dls-color-background-contextual-danger);flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.indicator{transition:none}}
+
+/* Header default title overlay follows header.spec.json: left x52, never centred. */
+.row{position:relative}.row h1{position:absolute;left:var(--vsp-v15-dimension-52px);right:var(--vsp-v15-dimension-22px);pointer-events:none}
+
+.header[data-background=false]{background:transparent}

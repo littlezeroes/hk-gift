@@ -1,0 +1,162 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "avatar",
+  "name": "Avatar",
+  "tier": "base",
+  "purpose": "Identify a person with an image or fallback.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "image",
+      "required": false
+    },
+    {
+      "slot": "fallback",
+      "required": false
+    },
+    {
+      "slot": "badge",
+      "required": false
+    },
+    {
+      "slot": "group",
+      "required": false
+    },
+    {
+      "slot": "group-count",
+      "required": false
+    },
+    {
+      "slot": "recipient",
+      "required": false
+    }
+  ],
+  "props": {
+    "size": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "sm",
+        "lg",
+        "inline",
+        "compact",
+        "profile"
+      ],
+      "default": "default",
+      "description": "Avatar supports default, sm and lg. RecipientAvatar supports default, inline, compact and profile."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "control",
+        "surface"
+      ],
+      "default": "control",
+      "description": "SurfaceAvatar and SurfaceAvatarGroup use the page tone between group members. In a mixed-size group the count follows the small members."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": ["default", "bank"],
+      "default": "default",
+      "description": "RecipientAvatar uses the bank destination treatment for bank transfers."
+    },
+    "initials": {
+      "type": "string",
+      "description": "Initials displayed by RecipientAvatar."
+    }
+  },
+  "states": [
+    "default",
+    "sm",
+    "lg",
+    "image",
+    "fallback",
+    "badge",
+    "group",
+    "group-count"
+  ],
+  "tokens": {
+    "root.size": "size-avatar-md",
+    "root.size@sm": "size-avatar-sm",
+    "root.size@lg": "size-avatar-lg",
+    "root.radius": "radius-media-round",
+    "fallback.fill": "color-background-surface-secondary",
+    "fallback.text": "type-control-label",
+    "fallback.text@sm": "type-control-caption",
+    "fallback.text-color": "color-component-control-muted-foreground",
+    "fallback.radius": "radius-action-pill",
+    "badge.fill": "color-background-inverse-strong",
+    "badge.text-color": "color-foreground-inverse",
+    "badge.radius": "radius-media-round",
+    "badge.stroke-width": "size-focus-ring",
+    "badge.stroke": "color-component-control-background",
+    "badge.size": "size-avatar-badge-md",
+    "badge.size@sm": "size-avatar-badge-sm",
+    "badge.size@lg": "size-avatar-badge-lg",
+    "badge.icon-size": "size-avatar-badge-sm",
+    "group.gap": "space-avatar-overlap",
+    "group.stroke-width": "size-focus-ring",
+    "group.stroke": "color-component-control-background",
+    "group-count.size": "size-avatar-md",
+    "group-count.size@sm": "size-avatar-sm",
+    "group-count.size@lg": "size-avatar-lg",
+    "group-count.icon-size": "size-icon-sm",
+    "group-count.icon-size@sm": "size-icon-xs",
+    "group-count.icon-size@lg": "size-icon-md",
+    "group-count.fill": "color-background-surface-secondary",
+    "group-count.text": "type-control-label",
+    "group-count.text-color": "color-component-control-muted-foreground",
+    "group-count.radius": "radius-media-round",
+    "group-count.stroke": "color-component-control-background",
+    "group-count.stroke-width": "size-focus-ring",
+    "fallback.text-color@surface": "color-foreground-tertiary",
+    "badge.stroke@surface": "color-background-surface-primary",
+    "group.stroke@surface": "color-background-surface-primary",
+    "group-count.stroke@surface": "color-background-surface-primary",
+    "recipient.size": "size-avatar",
+    "recipient.size@inline": "x-avatar-recipient-inline",
+    "recipient.size@compact": "size-avatar-md",
+    "recipient.size@profile": "x-avatar-recipient-profile",
+    "recipient.text@profile": "x-avatar-recipient-profile-type",
+    "recipient.fill": "color-background-surface-secondary",
+    "recipient.text-color": "color-foreground-primary",
+    "recipient.fill@bank": "color-component-transfer-destination-bank-fill",
+    "recipient.text-color@bank": "color-component-transfer-destination-bank-ink",
+    "recipient.text": "type-body-s",
+    "recipient.text@initials": "type-product-bold"
+  },
+  "spacing": [
+    {
+      "relation": "avatar overlap ↔ control",
+      "level": 0,
+      "token": "space-avatar-overlap"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Compose the existing AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup and AvatarGroupCount exports. Image/fallback loading remains owned by Radix. Supply appropriate image alt text and group labels; caller owns fallback content.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

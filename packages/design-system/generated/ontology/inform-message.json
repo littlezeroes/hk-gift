@@ -1,0 +1,244 @@
+/* GENERATED — do not edit */
+{
+  "id": "inform-message",
+  "name": "InformMessage",
+  "tier": "composite",
+  "purpose": "Present contextual information and an optional inline action.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "inform-message.khi-dung-144b14",
+        "rule": "Thông tin phụ không chặn (hạn dùng, hướng dẫn, lưu ý an toàn) đặt trong nội dung; không nút đóng, không báo lỗi ô nhập.",
+        "related": [
+          "dialog"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "thay-bang": [
+      {
+        "code": "inform-message.thay-bang-9a9502",
+        "rule": "Lỗi ô nhập hay số tiền báo ngay dưới ô đó, không dùng khối thông báo thay thế.",
+        "related": [
+          "text-field",
+          "payment-amount"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "phan-biet": [
+      {
+        "code": "inform-message.phan-biet-3dafdf",
+        "rule": "Khối thông báo nằm yên, không tự biến mất, không che nội dung; thông tin quan trọng không để trong toast.",
+        "related": [
+          "toast-bar"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "inform-message.ghep-643551",
+        "rule": "Đặt sát thứ nó nói tới: của cả màn thì ngay dưới header, của một nhóm thì trong nhóm, dưới tiêu đề.",
+        "related": [
+          "header",
+          "section"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "inform-message.ghep-527fda",
+        "rule": "Khối thông báo có tối đa một thao tác, là một nút chữ.",
+        "related": [
+          "text-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "inform-message.ghep-6f022a",
+        "rule": "Khối thông báo có icon ở đầu.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "inform-message.ghep-c09b3f",
+        "rule": "Mỗi màn chỉ một khối thông báo; nhiều thì gộp lại hoặc chỉ giữ cái quan trọng nhất.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "inform-message.trang-thai-e113dc",
+        "rule": "Thông báo có nội dung quan trọng hoặc bước bắt buộc thì không cho đóng.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "inform-message.noi-dung-794ddc",
+        "rule": "Nội dung 1–2 câu ngắn, một ý; chỉ có tiêu đề khi cần, thân không lặp lại tiêu đề.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "inform-message.noi-dung-36df13",
+        "rule": "Thông báo lỗi nói rõ lỗi từ đâu và cách đi tiếp, không đổ lỗi cho người dùng.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    },
+    {
+      "code": "R-icon-set",
+      "description": "Icons come from Hugeicons only — the icon set of the Figma DLS (Style=Stroke, Type=Standard; Solid for the active/main item). No other icon library (lucide, radix-icons, react-icons, heroicons) in DLS components, their examples, or the playbook. Hand-drawn SVG is allowed only for a glyph that is part of a component's own shape (check mark, radio dot, spinner, caret), for brand/bank logos, and for artwork exported from Figma."
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "header",
+        "rule": "inform-message.ghep-643551"
+      },
+      {
+        "relation": "composition",
+        "to": "section",
+        "rule": "inform-message.ghep-643551"
+      },
+      {
+        "relation": "composition",
+        "to": "text-button",
+        "rule": "inform-message.ghep-527fda"
+      },
+      {
+        "relation": "confused-with",
+        "to": "toast-bar",
+        "rule": "inform-message.phan-biet-3dafdf"
+      },
+      {
+        "relation": "related-to",
+        "to": "dialog",
+        "rule": "inform-message.khi-dung-144b14"
+      },
+      {
+        "relation": "use-instead",
+        "to": "payment-amount",
+        "rule": "inform-message.thay-bang-9a9502"
+      },
+      {
+        "relation": "use-instead",
+        "to": "text-field",
+        "rule": "inform-message.thay-bang-9a9502"
+      }
+    ],
+    "in": [
+      {
+        "relation": "use-instead",
+        "from": "dialog",
+        "rule": "dialog.thay-bang-940d19"
+      },
+      {
+        "relation": "related-to",
+        "from": "template-result",
+        "rule": "template-result.khi-dung-4a4ae6"
+      },
+      {
+        "relation": "related-to",
+        "from": "template-result",
+        "rule": "template-result.trang-thai-7bc210"
+      },
+      {
+        "relation": "use-instead",
+        "from": "toast-bar",
+        "rule": "toast-bar.thay-bang-0a7efc"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-danger-subtle",
+    "color-background-contextual-info-subtle",
+    "color-background-contextual-success-subtle",
+    "color-background-contextual-warning-subtle",
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-secondary",
+    "color-foreground-danger",
+    "color-foreground-primary",
+    "radius-input",
+    "radius-surface-inset",
+    "size-icon-lg",
+    "size-icon-md",
+    "space-inline-lg",
+    "space-inline-xs",
+    "space-stack-md",
+    "space-stack-sm",
+    "space-stack-xs",
+    "space-surface-inline-inset",
+    "type-body-s",
+    "type-body-xs",
+    "x-inform-message-club-info-fill",
+    "x-inform-message-club-info-fill-dark",
+    "x-inform-message-club-radius",
+    "x-inform-message-glyph-size"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

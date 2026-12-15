@@ -1,0 +1,28 @@
+{
+ "id": "raw2-3",
+ "title": "raw UI → DLS: registry/features/utilities/voucher/_parts.tsx, registry/blocks/phone-frame/history-frame.tsx, registry/features/utilities/voucher/_explore.tsx, apps/vinclub/dls/react/notification-center.tsx",
+ "prompt": "Raw-UI packet raw2-3. Goal (docs/dls/SCOPE.md): every screen element that IS a DLS component must render through that component (@vsp/design-system/components/{base|composite}/<name>/<name>), so Flutter can map component → widget. Replace hand-built HTML in these files:\n- registry/features/utilities/voucher/_parts.tsx: 3× image-frame / icon, 2× button / icon-button / text-button, 1× icon (Hugeicons)\n- registry/blocks/phone-frame/history-frame.tsx: 2× header, 1× image-frame / icon, 1× icon (Hugeicons)\n- registry/features/utilities/voucher/_explore.tsx: 3× image-frame / icon, 1× button / icon-button / text-button\n- apps/vinclub/dls/react/notification-center.tsx: 1× image-frame / icon, 1× item-list, 1× item-list row, 1× button / icon-button / text-button\nDLS components: base/avatar, base/badge, base/button, base/checkbox, base/chip, base/clear-icon, base/divider, base/icon, base/icon-button, base/icons-home, base/icons-navigation, base/icons-solid, base/input, base/input-caret, base/label, base/otp-phone, base/radio, base/segment-tab, base/separator, base/skeleton, base/slot-popup, base/text, base/text-button, base/toggle, base/tooltip, composite/bank-link-content, composite/bank-logo, composite/bottom-sheet, composite/breadcrumb, composite/button-group, composite/calendar, composite/card, composite/chart, composite/command, composite/date-field, composite/date-wheel, composite/dialog, composite/dropdown, composite/dropdown-menu, composite/earn-benefits, composite/earn-pig, composite/empty-visual, composite/feedback-state, composite/figma-embed, composite/fixed-bottom, composite/funding-summary, composite/glass-bar, composite/glass-surface, composite/header, composite/history-transaction-row, composite/image-frame, composite/inform-message, composite/item-list, composite/keyboard, composite/keypad-ios, composite/linked-account-card, composite/linked-bank-picker, composite/onboarding, composite/pay-bill, composite/payment-amount, composite/payment-note, composite/payment-parts, composite/payment-sources, composite/pin-input, composite/popover, composite/preview-context, composite/qr-graphic, composite/receipt-header, composite/receipt-status, composite/screen, composite/scroll-area, composite/search-bar, composite/section, composite/select, composite/select-box, composite/service-artwork, composite/service-grid, composite/service-icon, composite/sheet, composite/sheet-header, composite/sidebar, composite/sonner, composite/special-text-field, composite/stepper, composite/tab, composite/table, composite/tabs, composite/template-form, composite/template-result, composite/terms, composite/text-area, composite/text-field, composite/tip, composite/toast-bar, composite/visual-artwork, composite/wallet-actions, composite/wallet-asset-card.\nRules:\n- Read the component's props first; use existing variants only. DLS originals are read-only (do not edit packages/design-system/components/**).\n- Icons: Hugeicons via the DLS icon component only, no inline <svg> icons, no lucide.\n- Keep layout, order, text and behaviour (handlers, state). A small visual shift from using the correct component is accepted; a broken layout is not.\n- If no DLS component fits an element (decorative art, canvas, illustration), leave it and add \"file:line — element — why\" to docs/ui/token-questions/raw2-3.md.\n- Money format 500.000đ.\nPrevious runs replaced only 1 of 18. Work file by file: voucher _parts.tsx, _explore.tsx, history-frame.tsx, notification-center.tsx. Raw <button> → DLS Button/IconButton/TextButton; list rows → item-list; <svg>/<img> icons → DLS Icon with Hugeicons. Replace every element that has a fitting DLS component (buttons, list rows, headers, icons, inputs). For EACH element you leave, add one line to docs/ui/token-questions/raw2-3.md (file:line — element — why no DLS component fits). Gate: at least 4 raw elements replaced. Then run npx tsc --noEmit -p . and fix what you broke.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "rawFiles": [
+  "registry/features/utilities/voucher/_parts.tsx",
+  "registry/blocks/phone-frame/history-frame.tsx",
+  "registry/features/utilities/voucher/_explore.tsx",
+  "apps/vinclub/dls/react/notification-center.tsx"
+ ],
+ "minRawDrop": 4,
+ "allowedPaths": [
+  "registry/features/utilities/voucher/_parts.tsx",
+  "registry/blocks/phone-frame/history-frame.tsx",
+  "registry/features/utilities/voucher/_explore.tsx",
+  "apps/vinclub/dls/react/notification-center.tsx",
+  "docs/ui/token-questions/"
+ ],
+ "affectedFiles": [
+  "registry/features/utilities/voucher/_parts.tsx",
+  "registry/blocks/phone-frame/history-frame.tsx",
+  "registry/features/utilities/voucher/_explore.tsx",
+  "apps/vinclub/dls/react/notification-center.tsx"
+ ]
+}

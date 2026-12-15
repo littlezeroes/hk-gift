@@ -1,0 +1,51 @@
+/* VPoint screen sections (vpoint-deck.tsx). Same DLS tokens and surfaces as wallet-deck.css: surface cards, radius 16, 22px page inset. */
+.vpd-banner{position:relative;display:flex;gap:var(--vp-space-inline-lg);align-items:flex-start;padding:var(--vp-space-stack-lg) var(--vp-space-section-break) var(--vp-space-stack-lg) var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.vpd-banner>img{flex-shrink:0}
+.vpd-banner>div{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap);min-width:0}
+.vpd-banner b{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vpd-banner span{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--wd-fg2)}
+.vpd-banner-link{display:inline-flex;align-items:center;gap:var(--vp-space-detail-gap);align-self:flex-start;margin-top:var(--vp-space-detail-stack);padding:0;border:0;background:none;color:var(--wd-fg);font:inherit;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600);cursor:pointer}
+.vpd-banner-close{position:absolute;top:var(--vsp-v15-space-8px);right:var(--vsp-v15-space-8px);display:grid;place-items:center;width:var(--vsp-v15-dimension-32px,32px);height:var(--vsp-v15-dimension-32px,32px);padding:0;border:0;border-radius:var(--vp-radius-action-pill);background:none;color:var(--wd-fg2);cursor:pointer}
+
+.vpd-section{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding-top:var(--vp-space-stack-md)}
+.vpd-section h3{margin:0;font-size:var(--vsp-v15-type-size-18px,18px);line-height:var(--vsp-v15-type-leading-24px,24px);font-weight:var(--vsp-v15-font-weight-600);color:var(--wd-fg)}
+
+.vpd-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--vp-space-inline-md)}
+.vpd-tiles>.vpd-tile{grid-column:span 2}
+/* Hàng 1: 2 ô ngang (ảnh + tên), không mô tả. */
+.vpd-tiles>.vpd-tile-half{grid-column:span 3;flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--vp-space-inline-md);min-height:0}
+.wd-root .vpd-tile-half{padding:var(--vp-space-stack-md) var(--vp-space-card-padding-compact)}
+.vpd-tile-half b{white-space:normal}
+.vh-page .vpd-tile-half>.vpd-tile-icon{display:grid;place-items:center;align-self:center}
+.vpd-tile-icon{display:grid;place-items:center;width:var(--vsp-v15-dimension-40px,40px);height:var(--vsp-v15-dimension-40px,40px);flex-shrink:0;border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-secondary);color:var(--wd-fg)}
+.vpd-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--vp-space-stack-sm);min-height:var(--vsp-v15-dimension-112px,112px);padding:var(--vp-space-card-padding-compact);border:0;border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface);color:var(--wd-fg);font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+/* Beats the page-wide `.vh-page button{padding:0;background:none;font:inherit}` reset. */
+/* Every card in this screen insets its text 16px (x=38), like the deck's own cards. */
+.wd-root .vpd-tile{padding:var(--vp-space-stack-md) var(--vp-space-card-padding) var(--vp-space-stack-lg);background:var(--wd-card-surface)}
+.wd-root .vpd-tile-wide{padding:var(--vp-space-card-padding)}
+.wd-root .vpd-list button{padding:var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-md-inline)}
+.wd-root .vpd-banner-link{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vpd-tile:active,.vpd-list button:active{transform:scale(.98)}
+.vpd-tile b{display:block;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpd-tile>span{display:block;min-width:0;max-width:100%}
+/* The "Tính năng đang được phát triển" note must show above the VPoint screen (deck z-index 80). */
+.vh-page .vh-dev-note{z-index:95}
+.vpd-tile small{display:block;margin-top:var(--vp-space-detail-gap);font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--wd-fg2)}
+.vpd-tile-wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:var(--vsp-v15-dimension-96px,96px);padding:var(--vp-space-card-padding)}
+.vpd-tile-wide b{font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px)}
+.vpd-tile img{display:block;object-fit:contain}
+
+.vpd-list{display:flex;flex-direction:column;border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface);overflow:hidden}
+.vpd-list button{display:flex;align-items:center;gap:var(--vp-space-inline-lg);min-height:var(--vsp-v15-dimension-56px,56px);padding:var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-md-inline);border:0;background:none;color:var(--wd-fg);font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.vpd-list button+button{box-shadow:inset 0 1px 0 var(--vsp-dls-color-border-secondary)}
+.vpd-list button>svg:last-child{margin-left:auto;color:var(--wd-fg2);flex-shrink:0}
+.vpd-list span{display:flex;flex-direction:column;min-width:0}
+.vpd-list b{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.vpd-list small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--wd-fg2)}
+@media (prefers-reduced-motion:reduce){.vpd-tile,.vpd-list button{transition:none}}
+/* user 04/12 "Điều khoản sử dụng VPoint vừa được cập nhật phải đồng bộ": cùng kiểu thẻ nhắc Chi tiêu bằng Sinh lời (leather-wallet.css):
+   nền trắng surface-primary + elevation-subtle, bo card-compact như các thẻ trong Ví của tôi, icon trong ô tròn xám 40px, chữ title-xs / body-xs, căn giữa dọc. */
+html body .vh-page .wd-root .vpd-banner.vpd-banner{align-items:center;background:var(--vp-color-background-surface-primary)!important;box-shadow:var(--vp-elevation-subtle);border-radius:var(--vp-radius-card-compact);padding:var(--vp-space-stack-md) var(--vp-space-section-break) var(--vp-space-stack-md) var(--vp-space-card-padding);gap:var(--vp-space-inline-lg)}
+html body .vh-page .wd-root .vpd-banner.vpd-banner>img{width:40px!important;height:40px!important;padding:var(--vp-space-6);box-sizing:border-box;border-radius:var(--vp-radius-full);background:var(--vp-color-background-surface-secondary);object-fit:contain}
+html body .vh-page .wd-root .vpd-banner.vpd-banner b{color:var(--vp-color-foreground-primary);font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);font-weight:var(--vp-type-title-xs-weight);letter-spacing:var(--vp-type-title-xs-letter-spacing)}
+html body .vh-page .wd-root .vpd-banner.vpd-banner span{color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-body-xs-weight)}

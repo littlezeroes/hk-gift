@@ -1,0 +1,22 @@
+{
+ "id": "color3-app-core-brand-themes-css-2",
+ "title": "colour: app/(core)/brand-themes.css part 2",
+ "prompt": "Colour packet color3-app-core-brand-themes-css-2. In `app/(core)/brand-themes.css` handle EVERY one of these lines (40 colour uses):\n- 97: `--brand-secondary: var(--brand);`\n- 98: `--primary: var(--brand);`\n- 99: `--primary-foreground: var(--brand-foreground);`\n- 100: `--foreground-brand: var(--brand);`\n- 101: `--foreground-brand-secondary: var(--brand-pressed);`\n- 102: `--background-brand-secondary: var(--brand);`\n- 103: `--border-brand: var(--brand);`\n- 104: `--ring: var(--brand);`\n- 106: `--wallet-header-color: var(--brand);`\n- 109: `--wallet-selection: var(--brand);`\n- 115: `--brand-foreground: var(--foreground-white);`\n- 116: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 117: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 118: `--brand-secondary: var(--brand);`\n- 119: `--primary: var(--brand);`\n- 120: `--primary-foreground: var(--brand-foreground);`\n- 121: `--foreground-brand: var(--brand);`\n- 122: `--foreground-brand-secondary: var(--brand-pressed);`\n- 123: `--background-brand-secondary: var(--brand);`\n- 124: `--border-brand: var(--brand);`\n- 125: `--ring: var(--brand);`\n- 127: `--wallet-header-color: var(--brand);`\n- 130: `--wallet-selection: var(--brand);`\n- 136: `--brand-foreground: var(--foreground-white);`\n- 137: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 138: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 139: `--brand-secondary: var(--brand);`\n- 140: `--primary: var(--brand);`\n- 141: `--primary-foreground: var(--brand-foreground);`\n- 142: `--foreground-brand: var(--brand);`\n- 143: `--foreground-brand-secondary: var(--brand-pressed);`\n- 144: `--background-brand-secondary: var(--brand);`\n- 145: `--border-brand: var(--brand);`\n- 146: `--ring: var(--brand);`\n- 148: `--wallet-header-color: var(--brand);`\n- 151: `--wallet-selection: var(--brand);`\nFor each colour value: (a) if the variable it defines is unused anywhere (grep app/ apps/ registry/ packages/ incl. this file) delete the declaration; (b) else replace the value with the DLS colour token of the same MEANING and same value: a Semantic --vp-color-* token, or a color.extra token (packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose}, named by purpose, palette primitive per mode vp-light/vp-dark/gsm, $description; reuse an existing one). Legacy names like --background/--foreground/--primary point at the same token as app/dls-bridge.css does. Gradient/shadow stops: give each stop a token if its role is clear, else leave and note in docs/ui/token-questions/color3-app-core-brand-themes-css-2.md. Never change a rendered value. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/brand-themes.css"
+ ],
+ "uses": 40,
+ "minDrop": 24,
+ "allowedPaths": [
+  "app/(core)/brand-themes.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/(core)/brand-themes.css"
+ ]
+}

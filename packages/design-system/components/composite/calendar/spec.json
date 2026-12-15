@@ -1,0 +1,158 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "calendar",
+  "name": "Calendar",
+  "tier": "composite",
+  "purpose": "Choose dates with the existing DayPicker modes and slots.",
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "buttonVariant": {
+      "type": "enum",
+      "enum": ["primary", "secondary", "surface"],
+      "default": "secondary",
+      "description": "Existing Button variant type; see Button for all accepted aliases."
+    },
+    "showOutsideDays": {
+      "type": "boolean",
+      "default": true
+    },
+    "captionLayout": {
+      "type": "enum",
+      "enum": ["label", "dropdown", "dropdown-months", "dropdown-years"],
+      "default": "label"
+    },
+    "classNames": {
+      "type": "object",
+      "description": "Existing DayPicker class slots, including --cell-size customization."
+    },
+    "components": {
+      "type": "object",
+      "description": "Existing DayPicker component overrides."
+    },
+    "formatters": {
+      "type": "object",
+      "description": "Existing DayPicker locale formatters."
+    }
+  },
+  "states": [
+    "default",
+    "today",
+    "outside",
+    "disabled",
+    "selected-single",
+    "range-start",
+    "range-middle",
+    "range-end",
+    "focused"
+  ],
+  "tokens": {
+    "color-background-contextual-brand-subtle-alt": "color-background-contextual-brand-subtle-alt",
+    "color-background-inverse-strong": "color-background-inverse-strong",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-border-primary": "color-border-primary",
+    "color-component-input-on-brand": "color-component-input-on-brand",
+    "color-component-input-shadow-faint": "color-component-input-shadow-faint",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "radius-input-corner": "radius-input-corner",
+    "size-inputs-compact-control": "size-inputs-compact-control",
+    "size-inputs-focus-halo": "size-inputs-focus-halo",
+    "size-inputs-focus-stroke": "size-inputs-focus-stroke",
+    "size-inputs-icon": "size-inputs-icon",
+    "size-inputs-small-icon": "size-inputs-small-icon",
+    "size-inputs-stroke": "size-inputs-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "space-stack-sm": "space-stack-sm",
+    "type-body-s-weight": "type-body-s-weight",
+    "type-control-label-weight": "type-control-label-weight",
+    "type-input-base-size": "type-input-base-size",
+    "type-input-caption-line-height": "type-input-caption-line-height",
+    "type-input-caption-size": "type-input-caption-size",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within calendar",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within calendar",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stack lg within calendar",
+      "level": 1,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "stack md within calendar",
+      "level": 1,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "stack sm within calendar",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency", "R-touch-target"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "chevronlefticon-2",
+      "required": false
+    },
+    {
+      "slot": "chevronrighticon-3",
+      "required": false
+    },
+    {
+      "slot": "chevrondownicon-4",
+      "required": false
+    },
+    {
+      "slot": "td-5",
+      "required": false
+    },
+    {
+      "slot": "div-6",
+      "required": false
+    },
+    {
+      "slot": "button-7",
+      "required": false
+    }
+  ]
+}

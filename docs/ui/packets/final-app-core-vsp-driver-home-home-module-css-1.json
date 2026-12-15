@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-vsp-driver-home-home-module-css-1",
+ "title": "DLS final: app/(core)/(vsp)/driver-home/home.module.css part 1",
+ "prompt": "DLS packet final-app-core-vsp-driver-home-home-module-css-1. In `app/(core)/(vsp)/driver-home/home.module.css` replace EVERY literal on these lines (18 uses) with DLS tokens:\n- 107 [color]: `background-color: var(--wallet-home-page-background, var(--background));`\n- 115 [color]: `--foreground-secondary: var(--color-grey-800);`\n- 135 [color]: `border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);`\n- 144 [color]: `color: var(--foreground);`\n- 173 [color]: `color: var(--foreground);`\n- 178 [color]: `color: var(--foreground);`\n- 181 [color]: `inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);`\n- 185 [color]: `background: color-mix(in srgb, var(--foreground) 18%, transparent);`\n- 190 [color]: `--quiet-foreground: var(--foreground);`\n- 191 [color]: `--quiet-secondary: var(--foreground-secondary);`\n- 192 [color]: `--quiet-tertiary: var(--foreground-tertiary);`\n- 194 [color]: `background-color: var(--wallet-home-content-surface, var(--background));`\n- 248 [color]: `color: var(--foreground);`\n- 264 [color]: `.earningToggle[data-slot=\"text-button\"] { color: var(--foreground); }`\n- 286 [color]: `background: var(--wallet-home-page-background, var(--background));`\n- 298 [color]: `color: var(--foreground);`\n- 303 [color]: `.balanceCard > div:nth-child(2) > span { color: var(--foreground-secondary); }`\n- 305 [color]: `.balanceCard .balanceEye[data-slot=\"button\"] { color: var(--foreground); padding: var(--vp-space-inline-xs); }`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-vsp-driver-home-home-module-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/(vsp)/driver-home/home.module.css"
+ ],
+ "uses": 18,
+ "minDrop": 15,
+ "allowedPaths": [
+  "app/(core)/(vsp)/driver-home/home.module.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/(vsp)/driver-home/home.module.css"
+ ]
+}

@@ -1,0 +1,84 @@
+/* Semantic styles for adapter-icon-button; see ../base/icon-button/spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  .vp-adapter-icon-button-rounded-full {
+    border-radius: var(--vp-radius-action-pill);
+  }
+  .vp-adapter-icon-button-gap-0 {
+    gap: 0 !important;
+  }
+  .vp-adapter-icon-button-size-44 {
+    width: var(--vp-size-touch-target);
+    height: var(--vp-size-touch-target);
+  }
+  .vp-adapter-icon-button-size-24 {
+    width: var(--vp-size-icon-lg);
+    height: var(--vp-size-icon-lg);
+  }
+  .vp-adapter-icon-button-p-0 {
+    padding: 0 !important;
+  }
+  .vp-adapter-icon-button-p-4 {
+    padding: var(--vp-space-icon-button-circle) !important;
+  }
+  .vp-adapter-icon-button-py-10 {
+    padding-block: var(--vp-space-icon-button-block) !important;
+  }
+  .vp-adapter-icon-button-pl-12 {
+    padding-left: var(--vp-space-icon-button-trailing) !important;
+  }
+  .vp-adapter-icon-button-pr-8 {
+    padding-right: var(--vp-space-icon-button-leading) !important;
+  }
+  .vp-adapter-icon-button-p-10 {
+    padding: var(--vp-space-icon-button-block) !important;
+  }
+  .vp-adapter-icon-button-text-inherit {
+    color: inherit;
+  }
+  .vp-adapter-icon-button-text-foreground {
+    color: var(--vp-color-component-control-foreground);
+  }
+  .vp-adapter-icon-button-size-36 {
+    width: var(--vp-size-icon-button-circle);
+    height: var(--vp-size-icon-button-circle);
+  }
+  .vp-adapter-icon-button-border {
+    border-width: var(--vp-size-selection-stroke);
+  }
+  .vp-adapter-icon-button-border-border {
+    border-color: var(--vp-color-border-primary);
+  }
+  .vp-adapter-icon-button-bg-background {
+    background-color: var(--vp-color-component-control-background);
+  }
+}
+
+@layer utilities {
+  .vp-adapter-icon-button-hide-background > span:first-child {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* tone="inverse" circle: filled dark CTA, white glyph; disabled falls back to the disabled tokens. */
+  .vp-adapter-icon-button-inverse {
+    border-color: var(--vp-color-background-contextual-inverse);
+    background-color: var(--vp-color-background-contextual-inverse);
+    color: var(--vp-color-foreground-white);
+  }
+  :disabled > .vp-adapter-icon-button-inverse {
+    border-color: var(--vp-color-disabled-border);
+    background-color: var(--vp-color-disabled-background);
+    color: var(--vp-color-disabled-foreground);
+  }
+  .vp-adapter-icon-button-white {
+    color: var(--vp-color-foreground-white);
+  }
+}
+
+/* User 2026-11-30 (header Ví VinPay nền tối): `.vsp-button[data-primary=false]` không thuộc layer nên thắng
+   `.vp-adapter-icon-button-white` trong @layer utilities → tone="white" luôn ra màu tối. Đặt tone white ngoài layer.
+   30/11 (QD-scan-blurred): cùng độ đặc hiệu vẫn thua vì button.css nạp sau → thêm [data-slot] để chắc thắng. */
+.vsp-button[data-slot='icon-button'].vp-adapter-icon-button-white {
+  color: var(--vp-color-foreground-white);
+}

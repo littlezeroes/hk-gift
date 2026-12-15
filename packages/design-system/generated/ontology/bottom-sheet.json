@@ -1,0 +1,203 @@
+/* GENERATED — do not edit */
+{
+  "id": "bottom-sheet",
+  "name": "BottomSheet",
+  "tier": "composite",
+  "purpose": "Present bottom-anchored modal content with optional header, footer and home indicator.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "bottom-sheet.khi-dung-2509ae",
+        "rule": "Trên điện thoại, menu và danh sách chọn dài dùng bottom sheet, không dùng popover hay sheet trượt cạnh.",
+        "related": [
+          "popover",
+          "dropdown-menu",
+          "sheet"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "bottom-sheet.ghep-4ba71b",
+        "rule": "Sheet có nhiều nhất một nút chính, rộng hết sheet, đặt cuối nội dung, dùng cụm nút chuẩn.",
+        "related": [
+          "button",
+          "button-group"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "bottom-sheet.ghep-506d74",
+        "rule": "Sheet danh sách hay thông tin có tiêu đề ở header; sheet xác nhận để header trống, tiêu đề nằm trong nội dung.",
+        "related": [
+          "header"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "bottom-sheet.ghep-283f14",
+        "rule": "Sheet đổi được chiều cao thì có thanh kéo ở trên; chạm thanh kéo để đổi chiều cao.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "bottom-sheet.trang-thai-85391b",
+        "rule": "Sheet mở đầu tiên có nút X; chỉ sheet mở tiếp bên trong sheet khác mới có mũi tên quay lại.",
+        "related": [
+          "icon-button"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "bottom-sheet.trang-thai-18da92",
+        "rule": "Sheet luôn có cách đóng rõ ràng, không bắt làm xong mới thoát được.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "bottom-sheet.trang-thai-5f707a",
+        "rule": "Chạm một dòng radio trong sheet chọn một là chọn luôn và đóng sheet, không cần nút xác nhận.",
+        "related": [
+          "radio"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button-group",
+        "rule": "bottom-sheet.ghep-4ba71b"
+      },
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "bottom-sheet.ghep-4ba71b"
+      },
+      {
+        "relation": "composition",
+        "to": "header",
+        "rule": "bottom-sheet.ghep-506d74"
+      },
+      {
+        "relation": "related-to",
+        "to": "dropdown-menu",
+        "rule": "bottom-sheet.khi-dung-2509ae"
+      },
+      {
+        "relation": "related-to",
+        "to": "icon-button",
+        "rule": "bottom-sheet.trang-thai-85391b"
+      },
+      {
+        "relation": "related-to",
+        "to": "popover",
+        "rule": "bottom-sheet.khi-dung-2509ae"
+      },
+      {
+        "relation": "related-to",
+        "to": "radio",
+        "rule": "bottom-sheet.trang-thai-5f707a"
+      },
+      {
+        "relation": "related-to",
+        "to": "sheet",
+        "rule": "bottom-sheet.khi-dung-2509ae"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-7c4df1"
+      },
+      {
+        "relation": "use-instead",
+        "from": "dialog",
+        "rule": "dialog.thay-bang-67676d"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-contextual-overlay",
+    "color-background-surface-primary",
+    "color-background-surface-primary-muted",
+    "color-background-surface-tertiary",
+    "color-foreground-primary",
+    "layout-nav-bar",
+    "radius-card",
+    "radius-indicator-round",
+    "size-home-indicator-height",
+    "size-home-indicator-width",
+    "size-icon-lg",
+    "size-surface-dialog-icon",
+    "size-surface-grabber-height",
+    "size-surface-home-area",
+    "size-surface-overlay-blur",
+    "size-surface-stroke",
+    "size-touch-target",
+    "space-inline-xs",
+    "space-screen-inset",
+    "space-stack-lg",
+    "space-stack-sm",
+    "space-surface-block-inset",
+    "type-title-m",
+    "x-bottom-sheet-maximum-height"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

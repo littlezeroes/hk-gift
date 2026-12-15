@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-tokens-css-1",
+ "title": "DLS final: apps/vinclub/home-kit/react/tokens.css part 1",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-tokens-css-1. In `apps/vinclub/home-kit/react/tokens.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 4 [color]: `--color-blue-100: var(--vp-palette-blue-100);`\n- 5 [color]: `--color-blue-200: var(--vp-palette-blue-200);`\n- 6 [color]: `--color-blue-300: var(--vp-palette-blue-300);`\n- 7 [color]: `--color-blue-400: var(--vp-palette-blue-400);`\n- 8 [color]: `--color-blue-50: var(--vp-palette-blue-50);`\n- 9 [color]: `--color-blue-500: var(--vp-palette-blue-500);`\n- 10 [color]: `--color-blue-600: var(--vp-palette-blue-600);`\n- 11 [color]: `--color-blue-900: var(--vp-palette-blue-900);`\n- 12 [color]: `--color-blue-950: var(--vp-palette-blue-950);`\n- 13 [color]: `--color-green-100: var(--vp-palette-green-100);`\n- 14 [color]: `--color-green-200: var(--vp-palette-green-200);`\n- 15 [color]: `--color-green-300: var(--vp-palette-green-300);`\n- 16 [color]: `--color-green-400: var(--vp-palette-green-400);`\n- 17 [color]: `--color-green-50: var(--vp-palette-green-50);`\n- 18 [color]: `--color-green-500: var(--vp-palette-green-500);`\n- 19 [color]: `--color-green-700: var(--vp-palette-green-700);`\n- 20 [color]: `--color-green-800: var(--vp-palette-green-800);`\n- 21 [color]: `--color-green-900: var(--vp-palette-green-900);`\n- 22 [color]: `--color-green-950: var(--vp-palette-green-950);`\n- 23 [color]: `--color-grey-00: var(--vp-palette-grey-0);`\n- 24 [color]: `--color-grey-100: var(--vp-palette-grey-100);`\n- 25 [color]: `--color-grey-1000: var(--vp-palette-grey-1000);`\n- 26 [color]: `--color-grey-150: var(--vp-palette-grey-150);`\n- 27 [color]: `--color-grey-200: var(--vp-palette-grey-200);`\n- 28 [color]: `--color-grey-300: var(--vp-palette-grey-300);`\n- 29 [color]: `--color-grey-400: var(--vp-palette-grey-400);`\n- 30 [color]: `--color-grey-50: var(--vp-palette-grey-50);`\n- 31 [color]: `--color-grey-500: var(--vp-palette-grey-500);`\n- 32 [color]: `--color-grey-600: var(--vp-palette-grey-600);`\n- 33 [color]: `--color-grey-700: var(--vp-palette-grey-700);`\n- 34 [color]: `--color-grey-750: var(--vp-palette-grey-750);`\n- 35 [color]: `--color-grey-800: var(--vp-palette-grey-800);`\n- 36 [color]: `--color-grey-850: var(--vp-palette-grey-850);`\n- 37 [color]: `--color-grey-900: var(--vp-palette-grey-900);`\n- 38 [color]: `--color-grey-950: var(--vp-palette-grey-950);`\n- 39 [color]: `--color-lime-200: var(--vp-palette-lime-200);`\n- 40 [color]: `--color-lime-300: var(--vp-palette-lime-300);`\n- 41 [color]: `--color-lime-50: var(--vp-palette-lime-50);`\n- 42 [color]: `--color-orange-100: var(--vp-palette-orange-100);`\n- 43 [color]: `--color-orange-200: var(--vp-palette-orange-200);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-tokens-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/tokens.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ]
+}

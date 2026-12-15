@@ -1,0 +1,217 @@
+/* Activation adapter for the shipped web-v15-22 DLS profile.
+   Controls keep their library anatomy; only screen composition lives here. */
+.screen {
+  --activation-inset: var(--vp-space-screen-inset);
+  --activation-width: 100%; /* fill the device: a 390 cap centred in 393 shifted every rail by 1.5px */
+  width: 100%; max-width: var(--activation-width); height: 100dvh;
+  margin-inline:auto; position: relative; display: flex; flex-direction: column;
+  overflow: hidden; isolation: isolate; transform: translateZ(0);
+  background: var(--vp-color-background-surface-primary); color: var(--vp-color-foreground-primary);
+}
+.header { flex-shrink: 0; }
+/* Core Header's slot is var(--vsp-v15-dimension-16px); this adapter follows the active var(--vsp-v15-dimension-22px) profile. */
+.sectionContent { padding-inline:0; } /* user 2026-11-25 "ko alignment": Section variant=page đã lề 22px, không cộng thêm --activation-inset (thành 44px) */
+.walletBody {
+  position: relative; flex: 1; min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: none;
+  padding-bottom:calc(var(--activation-footer-height, var(--vp-layout-empty-inset)) + var(--vp-space-section-gap));
+}
+.footer { max-width: var(--activation-width); margin-inline:auto; padding-inline:var(--activation-inset); }
+/* Honor the hardware inset without duplicating the DLS home indicator. */
+.footer > div:last-child { padding-bottom:env(safe-area-inset-bottom, var(--vp-layout-empty-inset)); height: calc(var(--vsp-v15-dimension-21px) + env(safe-area-inset-bottom, var(--vsp-v15-dimension-0px))); }
+.sheet { max-width: var(--activation-width); }
+.sheet [data-sheet-scroll] { padding-inline:var(--activation-inset); padding-top:var(--vp-space-card-padding); }
+.sheet > div:last-child { padding-bottom:env(safe-area-inset-bottom, var(--vp-layout-empty-inset)); height: calc(var(--vsp-v15-dimension-21px) + env(safe-area-inset-bottom, var(--vp-layout-empty-inset))); }
+.introPage { padding-top:var(--vp-space-stack-sm); }
+.introPage .introGraphic { width: min(100%, var(--vsp-v15-dimension-200px)); margin:var(--vp-space-stack-lg) auto; }
+.introSteps { display: flex; flex-direction: column; }
+.introStepIcon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--vsp-v15-dimension-40px); height: var(--vsp-v15-dimension-40px); border-radius: var(--vp-radius-list-group); background: var(--vp-color-background-surface-secondary); color: var(--vp-color-foreground-primary); }
+.introPrivacy { margin-top:var(--vp-space-stack-lg); }
+.introPrivacy button, .privacyLink { font: inherit; letter-spacing: inherit; }
+.introPrivacy button { display: inline; height: auto; min-height: 0; padding:0; white-space: normal; vertical-align: baseline; }
+.introPrivacy button > span { font: inherit; }
+.guide { margin:var(--vp-space-stack-sm) var(--activation-inset) 0; padding:var(--vp-space-card-padding); border-radius: var(--vp-radius-card-compact); /* user 03/12 V-42: thẻ hướng dẫn bo 16 */ background: radial-gradient(ellipse at 0 15%, color-mix(in srgb, var(--vsp-v15-material-73ddcd) 14%, transparent), transparent 65%), radial-gradient(ellipse at 100% 85%, color-mix(in srgb, var(--vsp-v15-material-a293ee) 14%, transparent), transparent 60%), linear-gradient(135deg, var(--vp-color-background-surface-primary), var(--vsp-v15-material-e9e5f0), var(--vp-color-background-surface-primary)); touch-action: pan-y; user-select: none; }
+.storyControls, .storyTracks { display: flex; align-items: center; gap:var(--vp-space-inline-md); }
+.storyTracks { flex: 1; min-width: 0; }
+.storyTrack { flex: 1; min-width: 0; height: var(--vsp-v15-dimension-44px); padding:0; }
+/* user 2026-11-25 "còn processbar": TextButton DS co về bằng nội dung → thanh rộng 0. Cho nhãn bên trong giãn hết nút. */
+.storyTrack > * { flex: 1; min-width: 0; width: 100%; }
+.storyRail { display: block; width: 100%; height: var(--vsp-v15-dimension-3px); position: relative; overflow: hidden; border-radius: var(--vp-radius-surface-compact); background: var(--vp-color-border-bold-primary); }
+.storyFill { position: absolute; inset: 0; background: var(--vp-color-foreground-primary); transform-origin: left; }
+.storyContent { display: flex; flex-direction: column; min-width: 0; }
+.storyContent .storyGraphic { position: relative; width: min(100%, var(--vsp-v15-dimension-240px)); margin:var(--vp-space-stack-lg) auto 0; }
+.privacy { display: flex; align-items: flex-start; gap:var(--vp-space-inline-lg); margin:var(--vp-space-stack-lg) var(--activation-inset) 0; }
+.verificationConsent { margin-bottom:var(--vp-space-stack-lg); }
+.bankLogo { display: flex; align-items: center; justify-content: center; width: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-44px); border-radius: 50%; background: var(--vp-color-background-surface-secondary); }
+.bankLogo img { max-width: var(--vsp-v15-dimension-28px); max-height: var(--vsp-v15-dimension-28px); }
+.walletBody .resultGraphic { width: min(100%, var(--vsp-v15-dimension-200px)); margin-inline:auto; }
+.scanGraphic { width: min(100%, var(--vsp-v15-dimension-160px)); }
+.reviewImage { display: block; width: 100%; aspect-ratio: 1.586; object-fit: contain; }
+/* The document shutter and face mask are camera affordances, not alternative controls. */
+.camera { background: var(--vp-color-background-contextual-inverse); color: var(--vp-color-foreground-white); }
+.cameraBody { color: var(--vp-color-foreground-white); }
+/* user 2026-11-27 "dư cái trắng dưới": nền trắng mặc định của vp-fixed-bottom đè lên → lộ dải trắng 49px dưới màn camera. */
+.screen.camera .cameraFooter { background: var(--vp-color-background-contextual-inverse); } /* user 01/12 "có miếng trắng": rule nền DLS .vp-fixed-bottom:not([data-native-surface]) cùng độ ưu tiên 0,2,0 → bản production nạp CSS DLS sau nên footer camera thành trắng; tăng lên 0,3,0 để không phụ thuộc thứ tự nạp */
+.cameraFooter > div:last-child > div { background: var(--vp-color-foreground-white); }
+.documentCapture { position: relative; padding:0 var(--activation-inset) var(--vp-space-section-group-gap); }
+.documentViewport { position: relative; margin-top:var(--vp-space-section-group-gap); aspect-ratio: 1.586; overflow: hidden; border: var(--vsp-v15-dimension-2px) solid var(--vp-color-foreground-white); border-radius: var(--vp-radius-card-compact); } /* review 30/11 v.minhcnd2 A-front "cong quá": radius-card (28) → card-compact (16), dùng chung khung chụp mặt trước / mặt sau / quét QR */
+.liveVideo { width: 100%; height: 100%; object-fit: contain; }
+.captureCorners { position: absolute; inset: var(--vp-space-stack-md); width: calc(100% - var(--vp-space-section-gap)); height: calc(100% - var(--vp-space-section-gap)); pointer-events: none; }
+.captureControls { margin-top:var(--vp-space-stack-lg); text-align: center; }
+.documentCapture .captureControls { position: fixed; bottom: calc(var(--vsp-v15-dimension-80px) + env(safe-area-inset-bottom, var(--vsp-v15-dimension-0px))); left: 50%; transform: translateX(-50%); width: min(100%, var(--activation-width)); padding-inline:var(--activation-inset); margin:0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--vsp-v15-dimension-84px); }
+.captureControls p:empty { display: none; }
+.liveShutter { width: var(--vsp-v15-dimension-84px); height: var(--vsp-v15-dimension-84px); padding:0; border-radius: 50%; background: transparent; }
+.liveShutter > span:first-child { display: none; }
+.shutterDisc { display: block; width: var(--vsp-v15-dimension-64px); height: var(--vsp-v15-dimension-64px); border-radius: 50%; background: var(--vp-color-foreground-white); outline: var(--vsp-v15-dimension-3px) solid var(--vp-color-foreground-white); outline-offset: var(--vsp-v15-dimension-4px); }
+.faceCapture { padding-bottom:var(--vp-space-section-group-gap); }
+.faceViewport { position: relative; width: min(100%, 276px); height: min(42dvh, var(--vsp-v15-dimension-350px)); border-radius: 50%; border: var(--vsp-v15-dimension-2px) solid var(--vp-color-border-bold-primary); overflow: hidden; margin:var(--vp-space-section-gap) auto 0; background: var(--vp-color-background-surface-secondary); }
+.faceViewport .liveVideo { object-fit: cover; }
+.faceScanLine { position: absolute; inset-inline: 0; height: var(--vsp-v15-dimension-3px); background: var(--vp-color-foreground-info); animation: scanFace 1600ms ease-in-out infinite alternate; }
+.captureFlash { position: absolute; inset: 0; background: var(--vp-color-background-surface-primary); animation: shutterFlash 350ms ease-out forwards; pointer-events: none; }
+.screen button:focus-visible { outline: var(--vsp-v15-dimension-2px) solid var(--vp-color-border-focus-ring); outline-offset: var(--vsp-v15-dimension-3px); }
+.screen [tabindex="-1"]:focus { outline: none; }
+@keyframes scanFace { from { top: 15%; } to { top: 85%; } }
+@keyframes shutterFlash { from { opacity: .85; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .captureFlash, .faceScanLine { animation: none; } .captureFlash { opacity: 0; } .faceScanLine { top: 50%; } }
+
+.sheetClose { width: var(--vsp-v15-dimension-44px); height: var(--vsp-v15-dimension-44px); }
+.checklist { position: relative; display: flex; flex-direction: column; gap:var(--vp-space-stack-lg); padding:var(--vp-space-card-padding-compact); border-radius: var(--vp-radius-card-compact); background: var(--vp-color-background-surface-sub-primary); }
+.checklistConnector { position: absolute; left: var(--vsp-v15-dimension-24px); top: var(--vsp-v15-dimension-44px); transform: rotate(90deg); transform-origin: left top; }
+
+.nfcDevice { display: flex; align-items: flex-start; gap:var(--vp-space-inline-lg); padding-block:var(--vp-space-stack-md); margin-top:var(--vp-space-stack-md); }
+.nfcDevice > div { flex: 1; min-width: 0; }
+.nfcDevice p { margin-top:var(--vp-space-item-gap-compact); }
+.nfcDevice img { flex-shrink: 0; width: 67px; height: 131px; object-fit: contain; }
+
+/* VinPay eKYC uses neutral chrome; the NFC reader itself follows the iOS system sheet.
+   dls-allow: hex-color — the .nfcSystem* rules below reproduce iOS system chrome (CoreNFC reader sheet), not app UI. */
+
+.screen [data-graphic] { --graphic-accent: var(--vp-color-component-driver-activation-graphic-accent); } /* dls-allow: hex-color — eKYC illustration accent (gold); illustration palette pending approval in sync-round-1/authen-design.md */
+.guide { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--vp-color-foreground-primary) 84%, var(--vp-color-foreground-white)), var(--vp-color-foreground-primary) 78%); color: var(--vp-color-foreground-white); }
+.guide .storyRail { background: color-mix(in srgb, var(--vp-color-foreground-white) 19%, transparent); }
+.guide .storyFill { background: var(--vp-color-foreground-white); }
+.guide [data-fidelity="step-label"] { color: color-mix(in srgb, var(--vp-color-foreground-white) 72%, transparent); }
+.guide [data-fidelity="step-title"] { color: var(--vp-color-foreground-white); }
+.nfcDevice .nfcDeviceGraphic { flex: 0 0 76px; width: 76px; margin:0; }
+.nfcSystemBackdrop { position: absolute; z-index: 80; inset: 0; display: flex; align-items: flex-end; background: var(--vp-color-component-nfc-system-scrim); backdrop-filter: blur(3px); }
+.nfcSystemSheet { position: relative; width: 100%; min-height: 364px; padding:var(--vp-space-section-heading-inset) var(--vp-space-section-gap) var(--vp-space-section-break); border-radius: var(--vp-radius-sheet-result) var(--vp-radius-sheet-result) 0 0; background: var(--vp-color-component-nfc-system-surface); color: var(--vp-color-component-nfc-system-ink); font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; box-shadow: 0 -2px 30px var(--vp-color-component-nfc-system-shadow); }
+.nfcSystemSheet h2 { font-size: var(--vp-font-size-22); line-height: var(--vp-font-line-height-28); font-weight: var(--vp-font-weight-semibold); letter-spacing: var(--vp-font-letter-spacing-compact); }
+.nfcSystemSymbol { width: 94px; height: 94px; margin:var(--vp-space-section-gap) auto var(--vp-space-stack-xl); color: var(--vp-color-component-nfc-system-symbol); }
+.nfcSystemSymbol svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nfcSystemSymbol[data-complete="true"] { color: var(--vp-color-component-nfc-system-symbol); }
+.nfcSystemSheet p { min-height: 42px; font-size: var(--vp-font-size-17); line-height: var(--vp-font-line-height-24); letter-spacing: var(--vp-font-letter-spacing-compact); }
+.nfcSystemCancel { display: block; width: 100%; height: 50px; margin-top:var(--vp-space-stack-xl); border-radius: var(--vp-x-button-nfc-system-cancel-radius); background: var(--vp-color-component-nfc-system-cancel-surface); color: var(--vp-color-component-nfc-system-cancel-ink); font-size: var(--vp-font-size-17); font-weight: var(--vp-font-weight-semibold); }
+.nfcSystemCancel:active { background: var(--vp-color-component-nfc-system-cancel-pressed-surface); }
+.nfcSystemHomeIndicator { position: absolute; bottom: var(--vp-space-stack-sm); left: 50%; width: 134px; height: 5px; border-radius: var(--vp-radius-indicator-round); background: var(--vp-color-component-nfc-system-home-indicator); transform: translateX(-50%); }
+@media (prefers-reduced-motion: no-preference) { .nfcSystemSheet { animation: nfcSystemEnter .25s ease-out; } }
+@keyframes nfcSystemEnter { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* Tighten composition while preserving the original iPhone/NFC reference block. */
+.screen[data-activation-step="nfc"] .sectionContent { padding-top:0; }
+.storyContent { padding-top:var(--vp-space-stack-sm); }
+.guide [data-fidelity="step-label"] { font-size: var(--vp-font-size-13); line-height: var(--vp-font-line-height-18); font-weight: var(--vp-font-weight-medium); }
+.guide [data-fidelity="step-title"] { font-size: var(--vp-font-size-24); line-height: var(--vp-font-line-height-30); font-weight: var(--vp-font-weight-semibold); letter-spacing: var(--vp-font-letter-spacing-earn-heading); margin-top:var(--vp-space-stack-sm); }
+.guide .storyGraphic { width: min(100%, 224px); margin-top:var(--vp-space-stack-md); }
+/* user 02/12 "giữ cố định size card illus để card ko nhảy": tiêu đề bước luôn giữ chỗ 2 dòng, hình giữ khung vuông cố định. */
+.guide [data-fidelity="step-title"] { min-height: calc(var(--vp-font-line-height-30) * 2); }
+.guide .storyGraphic { aspect-ratio: 1; flex-shrink: 0; }
+
+/* Flow-local header alignment: 22px content rail and optical alignment of the back glyph. */
+.introPage { padding-top:var(--vp-space-stack-xs); }
+/* Enlarge only the sheet close hit area; its X stays on the same optical 22px rail. */
+.sheet > div:first-child > div > button { left: var(--vp-space-inline-sm); width: 44px; height: 44px; }
+.sheet > div:first-child > div > h2 { max-width: calc(100% - 96px); text-align: center; }
+
+.screen[data-activation-step="info"] .walletBody > section:first-child,
+.screen[data-activation-step="bank"] .walletBody > section:first-child { padding-top:var(--vp-space-section-gap); }
+.faceScanLine { height: 4px; box-shadow: 0 0 10px color-mix(in srgb, var(--vp-color-foreground-info) 40%, transparent); }
+
+
+/* Status results (FeedbackState status) + auth step (Core Wallet AuthTitle/CodeField own the 22 rail). */
+.resultPanel { display: flex; flex-direction: column; gap:var(--vp-space-section-gap); padding:var(--vp-space-section-break-spacious) var(--activation-inset) 0; }
+.authStep { padding-top:var(--vp-space-stack-sm); }
+
+/* user 02/12 Figma Quét NFC: vòng tròn icon + điện thoại nền nhạt, dãy 10 chấm tiến độ, chữ "Thành công". Màu lấy từ token nfc-system. */
+.nfcSystemSheet { text-align: center; }
+.nfcSystemSheet h2 + p { margin-top: var(--vp-space-stack-lg); }
+.nfcSystemSymbol svg circle { stroke-width: 4; }
+.nfcSystemPhone { fill: color-mix(in srgb, var(--vp-color-component-nfc-system-symbol) 14%, var(--vp-color-component-nfc-system-surface)); }
+.nfcSystemDots { display: flex; justify-content: center; gap: var(--vp-space-stack-xs); margin-top: var(--vp-space-stack-lg); }
+.nfcSystemDots i { width: var(--vp-space-section-gap); aspect-ratio: 1; border-radius: var(--vp-radius-indicator-round); background: color-mix(in srgb, var(--vp-color-component-nfc-system-symbol) 18%, var(--vp-color-component-nfc-system-surface)); transition: background .2s; }
+.nfcSystemDots i[data-on] { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--vp-color-component-nfc-system-symbol) 55%, var(--vp-color-component-nfc-system-surface)), var(--vp-color-component-nfc-system-symbol) 70%); }
+/* user 02/12 "chưa giống figma" — Figma Quét NFC Modal 390×453: nền trắng, tiêu đề 26 semibold, mô tả 16, icon 108, nút Huỷ cao 52 bo 10, khoảng cách tiêu đề→mô tả 36, mô tả→icon 24. */
+.nfcSystemSheet { min-height: 453px; background: var(--vp-color-background-contextual-white); }
+.nfcSystemSheet h2 { font-size: var(--vp-font-size-25); line-height: var(--vp-font-line-height-32); }
+.nfcSystemSheet h2 + p { margin-top: var(--vp-space-section-gap); }
+.nfcSystemSheet p { min-height: 0; font-size: var(--vp-font-size-16); color: var(--vp-color-component-nfc-system-ink); }
+.nfcSystemSymbol { width: 108px; height: 108px; margin: var(--vp-space-section-gap) auto var(--vp-space-section-gap); }
+.nfcSystemCancel { height: 52px; border-radius: var(--vp-radius-10); font-size: var(--vp-font-size-16); }
+
+/* user 02/12: hình hướng dẫn có tay + chuyển động chi tiết hơn. Vạch quét nằm trong vùng màn hình điện thoại (theo bố cục hình). */
+.storyGraphic[data-hand] { overflow: hidden; }
+.handArt { display: block; width: 100%; height: 100%; object-fit: contain; animation: handFloat 3.2s ease-in-out infinite; transform-origin: 70% 100%; }
+.handWave { position: absolute; left: 56%; top: 34%; width: 16%; aspect-ratio: 1; border-radius: 50%; border: var(--vp-size-surface-stroke) solid var(--vp-color-component-authen-scan-band); animation: handWave 1.8s ease-out infinite; }
+.storyGraphic[data-paused] .handArt, .storyGraphic[data-paused] .handWave { animation-play-state: paused; }
+@keyframes handFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(calc(-1 * var(--vp-space-stack-xs))) rotate(-1.5deg); } }
+@keyframes handWave { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .handArt, .handWave { animation: none; } .handWave { display: none; } }
+
+/* Quét QR CCCD — Figma 30/9 40030197:46685: khung 200 vuông viền trắng, góc ngắm 170, vạch quét sáng chạy lên xuống (như GSM). */
+.qrViewport { position: relative; width: var(--vsp-v15-dimension-200px); aspect-ratio: 1; margin: var(--vp-space-section-break) auto 0; overflow: hidden; border: var(--vsp-v15-dimension-2px) solid var(--vp-color-foreground-white); border-radius: var(--vp-radius-card-compact); }
+.qrImage { width: 100%; height: 100%; object-fit: cover; }
+.qrCorners { position: absolute; inset: 7.5%; width: 85%; height: 85%; pointer-events: none; }
+.qrScanLine { position: absolute; inset-inline: 7.5%; height: var(--vsp-v15-dimension-3px); border-radius: var(--vp-radius-indicator-round); background: var(--vp-color-component-authen-scan-band); box-shadow: 0 0 12px var(--vp-color-component-authen-scan-band); animation: qrSweep 1800ms ease-in-out infinite alternate; }
+@keyframes qrSweep { from { top: 12%; } to { top: 86%; } }
+@media (prefers-reduced-motion: reduce) { .qrScanLine { animation: none; top: 50%; } }
+/* user 03/12 "overlay blur", "blur đen đậm và toàn màn", "tương tự cho CCCD": nền camera (quét QR, chụp CCCD) = ảnh thẻ phóng to, mờ + phủ tối 80% toàn màn; khung viền trắng nằm trên, rõ nét. */
+.cameraBackdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background-repeat: no-repeat; filter: blur(var(--vp-space-stack-lg)); transform: scale(1.1); }
+.cameraBackdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--vp-color-background-contextual-inverse) 80%, transparent); }
+.qrBackdrop { background-image: url("/driver-care/activation/cccd-front-qr.webp"); background-position: 92% 18%; background-size: 320% auto; }
+.cardFrontBackdrop { background-image: url("/driver-care/optimized/7cc53947ede82ff6c9ea.webp"); background-position: center; background-size: 260% auto; }
+.cardBackBackdrop { background-image: url("/driver-care/optimized/c1b89261168ffeb8e72d.webp"); background-position: center; background-size: 260% auto; }
+.screen:has(.cameraBackdrop) .header { position: relative; z-index: 1; }
+.screen.camera:has(.cameraBackdrop) .cameraFooter { z-index: 1; background: transparent; }
+/* user 04/12 "1 slider 1 hình": slide hành vi không được thực hiện — hình lớn giữa khung vuông */
+.ruleSlide{display:flex;flex-direction:column;gap:var(--vp-space-stack-xs);padding-top:var(--vp-space-stack-sm)}
+.ruleArt{width:160px;height:160px;object-fit:contain;margin:var(--vp-space-stack-sm) auto var(--vp-space-section-break)}
+
+/* Huy 10/12 "theo GSM nhưng thêm hiệu ứng đổi màu premium hơn" (Figma VSP x GSM 30/9, 40030441:162533):
+ * card hướng dẫn nền sáng như GSM; lớp màu ngọc trai (vàng champagne · tím nhạt · xanh bạc) xoay chậm sau nội dung → màu card đổi dần.
+ * Lớp xoay chỉ đổi transform (GPU), không filter/blur. Hình tay cầm điện thoại khung 3:2 rộng hết card như GSM. */
+.guide { position: relative; isolation: isolate; overflow: hidden; color: var(--vp-color-foreground-primary); background: var(--vp-palette-grey-50); }
+.guide::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vp-palette-gold-200) 70%, transparent), transparent 42%),
+    radial-gradient(circle at 72% 34%, color-mix(in srgb, var(--vp-palette-red-350) 28%, transparent), transparent 40%), /* Huy 15/12 "chỉ đổi màu hồng đó thành đỏ nhạt": quầng tím (đọc ra hồng) → đỏ nhạt; các màu khác giữ nguyên */
+    radial-gradient(circle at 60% 74%, color-mix(in srgb, var(--vp-palette-cyan-100) 75%, transparent), transparent 42%),
+    radial-gradient(circle at 26% 70%, var(--vp-palette-red-25), transparent 46%); /* Huy 10/12 "màu hồng … đổi lại thành đỏ, đỏ nhạt thôi": quầng đỏ nhạt red-25 (red-100 đọc ra hồng) */
+  animation: guideHue 16s linear infinite; will-change: transform; }
+.guide::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--vp-palette-grey-0) 55%, transparent) 50%, transparent 65%); background-size: 300% 100%; animation: guideSheen 6s ease-in-out infinite; }
+@keyframes guideHue { to { rotate: 360deg; } }
+@keyframes guideSheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .guide::before, .guide::after { animation: none; } }
+.guide .storyRail { background: color-mix(in srgb, var(--vp-color-foreground-primary) 12%, transparent); }
+.guide .storyFill { background: var(--vp-color-foreground-primary); }
+.guide [data-fidelity="step-label"] { color: var(--vp-color-foreground-secondary); }
+.guide [data-fidelity="step-title"] { color: var(--vp-color-foreground-primary); }
+.guide .storyGraphic { width: 100%; aspect-ratio: 3 / 2; margin-top: var(--vp-space-stack-sm); }
+/* Huy 15/12 "animation màu đỏ nó dơ dơ": vùng đọc NFC trên ảnh mặt lưng = ô bo góc viền xanh + nền xanh nhạt, nhịp sáng nhẹ (thay khung đỏ) */
+.nfcPhone { position: relative; display: inline-block; flex: none; }
+.nfcPhone img { display: block; }
+.nfcSpot { position: absolute; left: 33%; top: 4%; width: 46%; height: 11%; border-radius: var(--vp-radius-4, 4px); border: 1.5px solid var(--vp-color-border-selection-strong, var(--vp-palette-blue-500)); background: color-mix(in srgb, var(--vp-color-border-selection-strong, var(--vp-palette-blue-500)) 18%, transparent); animation: nfcSpotPulse 1.8s ease-in-out infinite; }
+@keyframes nfcSpotPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vp-color-border-selection-strong, var(--vp-palette-blue-500)) 40%, transparent); } 50% { box-shadow: 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .nfcSpot { animation: none; } }
+/* Huy 15/12 "Sẵn sàng quét … giật quá": sheet NFC trượt lên mượt kiểu iOS, nền mờ dần; đổi pha không đổi bố cục. */
+@media (prefers-reduced-motion: no-preference) {
+  .nfcSystemBackdrop { animation: nfcBackdropIn .3s ease-out both; }
+  .nfcSystemSheet { animation: nfcSystemEnter .42s cubic-bezier(.32, .72, 0, 1) both; will-change: transform; }
+  .nfcSystemSwap { animation: nfcSwapIn .28s ease-out both; }
+  .nfcSystemSymbol { animation: nfcSymbolIn .36s cubic-bezier(.34, 1.4, .64, 1) both; }
+  .nfcSystemDots i { transition: background .25s ease, transform .25s ease; }
+  .nfcSystemDots i[data-on] { transform: scale(1.08); }
+}
+@keyframes nfcBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nfcSwapIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes nfcSymbolIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+.nfcSystemSheet p[data-hidden] { visibility: hidden; }
+.nfcSystemDots[data-idle] { visibility: hidden; }

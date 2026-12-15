@@ -1,0 +1,108 @@
+html[data-payment-transition]::view-transition-group(payment-transaction-check) { animation-duration: 300ms; animation-timing-function: cubic-bezier(.22, .8, .2, 1); }
+html[data-payment-transition]::view-transition-old(payment-transaction-check) { animation: none; opacity: 0; }
+html[data-payment-transition]::view-transition-new(payment-transaction-check) { animation: none; }
+html[data-payment-transition] [data-core-phone],
+html[data-payment-transition] [data-wallet-screen] { view-transition-name: payment-screen; }
+html[data-payment-transition="entry"] [data-payment-total],
+html[data-payment-transition] [data-auth-amount],
+html[data-payment-transition="receipt"] [data-receipt-amount] { view-transition-name: payment-total-amount; }
+html[data-payment-transition="entry"] [data-payment-action] { view-transition-name: payment-action; }
+html[data-payment-transition]::view-transition-old(root),
+html[data-payment-transition]::view-transition-new(root) { animation: none; }
+html[data-payment-transition]::view-transition-group(payment-screen) { z-index: 0; animation-duration: 300ms; }
+html[data-payment-transition]::view-transition-old(payment-screen) { animation: payment-screen-out 230ms ease both; }
+html[data-payment-transition]::view-transition-new(payment-screen) { animation: payment-screen-in 300ms ease both; }
+html[data-payment-transition]::view-transition-group(payment-total-amount),
+html[data-payment-transition="entry"]::view-transition-group(payment-action) { z-index: 2; animation-duration: 300ms; animation-timing-function: cubic-bezier(.22,.8,.2,1); }
+html[data-payment-transition]::view-transition-group(payment-transaction-check) { z-index: 3; }
+@keyframes payment-screen-out { to { opacity: 0; } }
+@keyframes payment-screen-in { from { opacity: 0; } to { opacity: 1; } }
+
+
+html[data-payment-transition="entry"] [data-payment-keypad] { view-transition-name: payment-keypad; }
+html[data-payment-transition="entry"]::view-transition-old(payment-keypad) { animation: payment-keypad-out 230ms ease both; }
+@keyframes payment-keypad-out { to { opacity:0; transform:translateY(24px); } }
+
+/* Keypad entry: a new digit slides up out of a blur. */
+.amount-digit { display: inline-block; animation: amount-digit-in .3s cubic-bezier(.22, 1.2, .36, 1) both; }
+.amount-separator { display: inline-block; animation: amount-separator-in .2s ease-out both; }
+@keyframes amount-separator-in { from { opacity: 0; } }
+@keyframes amount-digit-in { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .amount-digit, .amount-separator { animation: none; } }
+
+/* Leaving the Smart OTP sheet: it sinks away while the receipt settles in behind and the check travels up. */
+html[data-payment-transition="sheet"] [data-payment-sheet] { view-transition-name: payment-auth-sheet; }
+html[data-payment-transition="sheet"]::view-transition-group(payment-auth-sheet) { z-index: 1; animation-duration: 420ms; }
+html[data-payment-transition="sheet"]::view-transition-old(payment-auth-sheet) { animation: payment-sheet-out 320ms cubic-bezier(.32,.72,0,1) both; }
+html[data-payment-transition="sheet"]::view-transition-group(payment-screen) { animation-duration: 520ms; }
+html[data-payment-transition="sheet"]::view-transition-old(payment-screen) { animation: payment-screen-out 420ms ease both; }
+html[data-payment-transition="sheet"]::view-transition-new(payment-screen) { animation: payment-receipt-in 520ms cubic-bezier(.22,.8,.2,1) 60ms both; }
+html[data-payment-transition="sheet"]::view-transition-group(payment-transaction-check) { animation-duration: 560ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+@keyframes payment-sheet-out { to { transform: translateY(100%); } }
+@keyframes payment-receipt-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+/* The amount lands just after the screen, so the eye reads check, then amount, then details (reference: Fold). */
+html[data-payment-transition="sheet"] [data-receipt-amount] { view-transition-name: payment-receipt-amount; }
+html[data-payment-transition="sheet"]::view-transition-group(payment-receipt-amount) { z-index: 2; }
+html[data-payment-transition="sheet"]::view-transition-new(payment-receipt-amount) { animation: payment-amount-in 360ms cubic-bezier(.22,1,.36,1) 480ms both; }
+@keyframes payment-amount-in { from { opacity: 0; transform: translateY(10px); } }
+/* Title and amount wait for the check to pass, so it never crosses visible text. */
+html[data-payment-transition="sheet"] [data-receipt-title] { view-transition-name: payment-receipt-title; }
+html[data-payment-transition="sheet"]::view-transition-group(payment-receipt-title) { z-index: 2; }
+html[data-payment-transition="sheet"]::view-transition-new(payment-receipt-title) { animation: payment-amount-in 360ms cubic-bezier(.22,1,.36,1) 420ms both; }
+
+/* Result: the card lands first, details follow top to bottom. Amount entry: figure settles, keypad rises. */
+[data-result-body] > * { animation: payment-rise 480ms cubic-bezier(.22,1,.36,1) both; }
+[data-result-body] > :nth-child(2) { animation-delay: 60ms; } [data-result-body] > :nth-child(3) { animation-delay: 110ms; } [data-result-body] > :nth-child(4) { animation-delay: 160ms; } [data-result-body] > :nth-child(5) { animation-delay: 210ms; } [data-result-body] > :nth-child(n+6) { animation-delay: 260ms; }
+/* User 30/11 "số tiền mất": khung Engine có lúc dừng animation ở khung đầu → Tổng không được bắt đầu từ opacity 0. Chỉ trượt nhẹ. */
+[data-payment-total] { animation: payment-total-settle 420ms cubic-bezier(.22,1,.36,1); }
+[data-payment-keypad] { animation: payment-rise 480ms cubic-bezier(.22,1,.36,1) 70ms both; }
+/* Key press, iOS-like: a soft round highlight fades in behind the glyph and the glyph dips slightly — the 130×56 cell no longer shrinks as a block. */
+[data-payment-keypad] button { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+[data-payment-keypad] button::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 56px; height: 56px; margin: calc(-1 * var(--vp-space-section-heading-inset)) 0 0 calc(-1 * var(--vp-space-section-heading-inset)); border-radius: var(--vp-radius-control-round); background: var(--vp-color-background-surface-secondary); opacity: 0; transform: scale(.8); transition: opacity 260ms ease-out, transform 260ms cubic-bezier(.22,1,.36,1); }
+[data-payment-keypad] button:active::before { opacity: 1; transform: none; transition-duration: 70ms; }
+[data-payment-keypad] button > * { transition: transform 200ms cubic-bezier(.22,1,.36,1); }
+[data-payment-keypad] button:active > * { transform: scale(.94); transition-duration: 70ms; }
+@media (prefers-reduced-motion: reduce) { [data-payment-keypad] button::before, [data-payment-keypad] button > * { transition: none; } }
+@keyframes payment-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes payment-total-settle { from { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { [data-result-body] > *, [data-payment-total], [data-payment-keypad] { animation: none; } }
+/* The amount hero drives its own digit motion (useAmountMotion), so the CSS entrance is off there. */
+.amount-motion .amount-digit, .amount-motion .amount-separator { animation: none; }
+
+/* Black payment header = black + a light set of gold foil lines, white ink (user 2026-11-17: pattern thinned to a third, opacity .14 → .1) — one rule for every screen with
+   data-header-tone="black" (Nạp · Rút · Chuyển tiền · QR), embedded in VinClub or not. Beats the host skin's transparent header. */
+[data-header-tone="black"] [data-wallet-header]{background:var(--pay-header-foil-image,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20480%20370%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23c9a45c%22%20stroke-opacity=%22.1%22%20stroke-width=%22.55%22%3E%3Cpath%20d=%22M-170%20-40%20C-320%20160%20-90%20210%20-260%20410%22/%3E%3Cpath%20d=%22M-122%20-40%20C-272%20160%20-42%20210%20-212%20410%22/%3E%3Cpath%20d=%22M-74%20-40%20C-224%20160%206%20210%20-164%20410%22/%3E%3Cpath%20d=%22M-26%20-40%20C-176%20160%2054%20210%20-116%20410%22/%3E%3Cpath%20d=%22M22%20-40%20C-128%20160%20102%20210%20-68%20410%22/%3E%3Cpath%20d=%22M70%20-40%20C-80%20160%20150%20210%20-20%20410%22/%3E%3Cpath%20d=%22M118%20-40%20C-32%20160%20198%20210%2028%20410%22/%3E%3Cpath%20d=%22M166%20-40%20C16%20160%20246%20210%2076%20410%22/%3E%3Cpath%20d=%22M214%20-40%20C64%20160%20294%20210%20124%20410%22/%3E%3Cpath%20d=%22M262%20-40%20C112%20160%20342%20210%20172%20410%22/%3E%3Cpath%20d=%22M310%20-40%20C160%20160%20390%20210%20220%20410%22/%3E%3Cpath%20d=%22M358%20-40%20C208%20160%20438%20210%20268%20410%22/%3E%3Cpath%20d=%22M406%20-40%20C256%20160%20486%20210%20316%20410%22/%3E%3Cpath%20d=%22M454%20-40%20C304%20160%20534%20210%20364%20410%22/%3E%3Cpath%20d=%22M502%20-40%20C352%20160%20582%20210%20412%20410%22/%3E%3C/g%3E%3C/svg%3E")) top center/100% auto no-repeat,var(--pay-header-surface)!important;--foreground:var(--vp-color-component-header-payment-foreground)!important;--foreground-secondary:color-mix(in srgb,var(--vp-color-component-header-payment-foreground) 78%,transparent)!important;--foreground-tertiary:color-mix(in srgb,var(--vp-color-component-header-payment-foreground) 64%,transparent)!important;color:var(--vp-color-component-header-payment-foreground)!important} /* user 2026-11-19: chữ header theo token Header/Payment/Foreground (VinClub trắng · GreenSM đen) */
+[data-header-tone="black"] [data-wallet-header] button,[data-header-tone="black"] [data-wallet-header] button svg{color:var(--vp-color-component-header-payment-foreground)!important}
+/* user 2026-11-16: status bar khai báo theo nền — header đen thì chữ/icon trắng NGAY từ CSS (không chờ StatusInk đo bằng JS;
+   trước đó [data-wallet-header] [data-status-bar] ép màu tối nên ảnh chụp / lúc mới mở là chữ đen trên nền đen). */
+[data-header-tone="black"] [data-wallet-header] [data-status-bar],[data-header-tone="black"] [data-wallet-header] [data-status-bar] *{color:var(--vp-color-component-header-payment-foreground)!important;border-color:currentColor}
+[data-header-tone="black"] [data-wallet-header] [data-slot=avatar-fallback]{color:var(--vp-color-foreground-black)!important}
+/* Black behind the rounded content sheet (the page canvas, not the sheet), so the sheet's top corners read on black. */
+:is(main,[data-quick-transfer]):has(> * [data-header-tone="black"]),:is(main,[data-quick-transfer]):has(> [data-header-tone="black"]){background:var(--pay-header-surface)!important}
+/* Nạp / Rút tabs on the black header: the selected pill stays light with dark ink. */
+[data-header-tone="black"] [data-wallet-header] [role=tab][aria-selected=true]{color:var(--vp-color-foreground-black)!important;--foreground:var(--vp-color-foreground-black)} /* user 2026-11-19: tab đang chọn = viên trắng, chữ đen ở mọi brand */
+/* Recipient / merchant chip avatar keeps its own dark ink on the light circle (merchant store icon, initials). */
+[data-header-tone="black"] [data-wallet-header] [data-slot=avatar] *{color:var(--vp-color-foreground-black)!important}
+/* Avatar trên header: nền trắng theo độ phủ của brand (VinClub đặc trên nền đen · GreenSM trắng mờ trên mint — user 2026-11-19 "light opacity"). */
+[data-header-tone="black"] [data-wallet-header] [data-slot=avatar],[data-header-tone="black"] [data-wallet-header] [data-slot=avatar] [data-slot=avatar-fallback]{background:var(--pay-header-avatar-bg,color-mix(in srgb,var(--vp-color-background-contextual-white) var(--pay-header-avatar-fill,100%),transparent))!important}
+
+/* Transfer view transitions belong to the document, outside CSS Modules pure selectors. */
+html[data-transfer-direction]::view-transition-group(root){animation-duration:420ms}
+html[data-transfer-direction]::view-transition-old(root),html[data-transfer-direction]::view-transition-new(root){mix-blend-mode:normal;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-duration:420ms}
+html[data-transfer-direction=back]::view-transition-old(root){z-index:2}
+html[data-transfer-direction=forward]::view-transition-old(root){animation-name:transfer-under-out}
+html[data-transfer-direction=forward]::view-transition-new(root){animation-name:transfer-step-up}
+html[data-transfer-direction=back]::view-transition-old(root){animation-name:transfer-step-down}
+html[data-transfer-direction=back]::view-transition-new(root){animation-name:transfer-under-in}
+html[data-transfer-fly]::view-transition-old(qt-preposition){animation:qt-word-out 200ms ease-in both}
+/* user 2026-11-17: a smooth rise into the title, no overshoot / bounce. */
+html[data-transfer-fly]::view-transition-group(qt-destination){animation-duration:460ms;animation-timing-function:cubic-bezier(.22,.8,.25,1);z-index:10}
+html[data-transfer-fly]::view-transition-old(qt-destination),html[data-transfer-fly]::view-transition-new(qt-destination){animation-duration:460ms;height:100%;width:100%}
+html[data-transfer-fly]::view-transition-old(root),html[data-transfer-fly]::view-transition-new(root){animation-duration:260ms}
+@keyframes transfer-step-up{from{transform:translate3d(100%,0,0);box-shadow:-12px 0 32px color-mix(in srgb,var(--vp-color-background-contextual-black) 8%,transparent)}to{transform:translate3d(0,0,0);box-shadow:-12px 0 32px color-mix(in srgb,var(--vp-color-background-contextual-black) 0%,transparent)}}
+@keyframes transfer-step-down{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}
+@keyframes transfer-under-out{from{transform:translate3d(0,0,0);filter:brightness(1)}to{transform:translate3d(-28%,0,0);filter:brightness(.94)}}
+@keyframes transfer-under-in{from{transform:translate3d(-28%,0,0);filter:brightness(.94)}to{transform:translate3d(0,0,0);filter:brightness(1)}}
+@keyframes qt-word-out{to{opacity:0;transform:translate3d(0,-8px,0)}}
+/* Header Kết quả: status bar theo token Header/Payment/Foreground (VinClub trắng · GreenSM đen) — user 2026-11-19 "nền sáng thì các thứ phải đen". */
+[data-result-header] [data-status-bar],[data-result-header] [data-status-bar] *{color:var(--vp-color-component-header-payment-foreground)!important;border-color:currentColor}

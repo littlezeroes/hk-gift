@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinpay-globals-css-2",
+ "title": "DLS final: app/(vinpay)/globals.css part 2",
+ "prompt": "DLS packet final-app-vinpay-globals-css-2. In `app/(vinpay)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 125 [color]: `--color-orange-700: var(--vp-palette-orange-700);`\n- 130 [color]: `--color-lime-50:  var(--vp-palette-lime-50);`\n- 131 [color]: `--color-lime-200: var(--vp-palette-lime-200);`\n- 132 [color]: `--color-lime-300: var(--vp-palette-lime-300);`\n- 136 [color]: `--color-teal-200: var(--vp-palette-teal-200);`\n- 143 [color]: `--color-cyan-200: var(--vp-palette-cyan-200);`\n- 147 [color]: `--color-indigo-50:  var(--vp-palette-indigo-50);`\n- 148 [color]: `--color-indigo-100: var(--vp-palette-indigo-100);`\n- 153 [color]: `--color-purple-100: var(--vp-palette-purple-100);`\n- 155 [color]: `--color-purple-300: var(--vp-palette-purple-300);`\n- 156 [color]: `--color-purple-400: var(--vp-palette-purple-400);`\n- 158 [color]: `--color-purple-600: var(--vp-palette-purple-600);`\n- 165 [color]: `--color-dark-matter-25:    var(--vp-palette-dark-matter-25);`\n- 166 [color]: `--color-dark-matter-50:    var(--vp-palette-dark-matter-50);`\n- 167 [color]: `--color-dark-matter-100:   var(--vp-palette-dark-matter-100);`\n- 168 [color]: `--color-dark-matter-200:   var(--vp-palette-dark-matter-200);`\n- 169 [color]: `--color-dark-matter-300:   var(--vp-palette-dark-matter-300);`\n- 170 [color]: `--color-dark-matter-400:   var(--vp-palette-dark-matter-400);`\n- 171 [color]: `--color-dark-matter-500:   var(--vp-palette-dark-matter-500);`\n- 172 [color]: `--color-dark-matter-600:   var(--vp-palette-dark-matter-600);`\n- 173 [color]: `--color-dark-matter-700:   var(--vp-palette-dark-matter-700);`\n- 176 [color]: `--color-xsm-red-70: var(--vp-palette-gsm-red-500);`\n- 177 [color]: `--color-xsm-red-80: var(--vp-palette-gsm-red-650);`\n- 178 [color]: `--color-xsm-red-90: var(--vp-palette-gsm-red-850);`\n- 180 [color]: `--color-xsm-orange-10: var(--vp-palette-gsm-orange-25);`\n- 181 [color]: `--color-xsm-orange-20: var(--vp-palette-gsm-orange-100);`\n- 182 [color]: `--color-xsm-orange-30: var(--vp-palette-gsm-orange-200);`\n- 183 [color]: `--color-xsm-orange-40: var(--vp-palette-gsm-orange-250);`\n- 184 [color]: `--color-xsm-orange-50: var(--vp-palette-gsm-orange-50);`\n- 185 [color]: `--color-xsm-orange-60: var(--vp-palette-gsm-orange-400);`\n- 186 [color]: `--color-xsm-orange-70: var(--vp-palette-gsm-orange-500);`\n- 187 [color]: `--color-xsm-orange-80: var(--vp-palette-gsm-orange-650);`\n- 188 [color]: `--color-xsm-orange-90: var(--vp-palette-gsm-orange-850);`\n- 195 [color]: `--shadow-soft: 0 1px 2px 0 var(--vp-palette-core-shadow-soft-layer-1), 0 4px 12px -2px var(--vp-palette-ui-foundation-outline-base), 0 12px 32px -8px var(--vp-p`\n- 196 [color]: `--shadow-float: 0 1px 3px 0 var(--vp-palette-ui-foundation-outline-base), 0 8px 20px -4px var(--vp-palette-ui-foundation-outline-strong), 0 20px 40px -12px var(`\n- 245 [color]: `--color-background:          var(--background);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinpay-globals-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinpay)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(vinpay)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinpay)/globals.css"
+ ]
+}

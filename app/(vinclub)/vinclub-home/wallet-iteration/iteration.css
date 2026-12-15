@@ -1,0 +1,71 @@
+/* Wallet tuning bench: control panel on the left, real Tiện ích screens (393 × 852 at 88%) on the right. */
+.wi-page{display:grid;grid-template-columns:340px 1fr;min-height:100dvh;background:#ece9e4;color:#121212;font-family:var(--font-google-sans-flex),system-ui,sans-serif}
+.wi-page button{font:inherit;color:inherit;border:0;cursor:pointer}
+.wi-panel{position:sticky;top:0;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:28px 24px 40px;background:#fff;box-shadow:1px 0 0 rgba(18,18,18,.08)}
+.wi-panel header p:first-child{font-size:11px;letter-spacing:.16em;color:rgba(18,18,18,.5)}
+.wi-panel h1{margin:6px 0;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.4px}
+.wi-panel header p:last-child{font-size:13px;line-height:19px;color:rgba(18,18,18,.62)}
+.wi-field,.wi-range{display:flex;flex-direction:column;gap:8px}
+.wi-field>span,.wi-range>span{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.wi-range b{font-weight:500;color:rgba(18,18,18,.55);font-variant-numeric:tabular-nums}
+.wi-range input{width:100%;accent-color:#121212}
+.wi-inline{flex-direction:row;align-items:center;justify-content:space-between}
+.wi-inline select{min-height:36px;padding:0 10px;border:0;border-radius:10px;background:#f2f0ec;font:inherit;font-size:14px}
+.wi-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:#f2f0ec}
+.wi-seg button{flex:1 1 auto;min-height:34px;padding:0 10px;border-radius:10px;background:transparent;font-size:13px;color:rgba(18,18,18,.65)}
+.wi-seg button[aria-pressed=true]{background:#fff;color:#121212;font-weight:600;box-shadow:0 1px 3px rgba(18,18,18,.12)}
+.wi-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.wi-swatches button,.wi-color{position:relative;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(18,18,18,.12)}
+.wi-swatches button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #121212}
+.wi-swatches button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wi-color{overflow:hidden;background:conic-gradient(#f2c,#fc2,#2c8,#28f,#f2c);cursor:pointer}
+.wi-color input{position:absolute;inset:-8px;width:56px;height:56px;opacity:0;cursor:pointer}
+.wi-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.wi-buttons button{min-height:40px;padding:0 14px;border-radius:999px;background:#f2f0ec;font-size:13px;font-weight:500}
+.wi-buttons button[aria-pressed=true]{background:#e2ded7}
+.wi-buttons .wi-primary{background:#121212;color:#fff}
+.wi-main{display:flex;flex-direction:column;gap:48px;padding:32px 36px 72px;min-width:0}
+.wi-section{margin-bottom:18px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,18,18,.55)}
+.wi-stage{display:flex;flex-wrap:wrap;align-content:flex-start;gap:40px}
+.wi-variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(361px,1fr));gap:28px}
+.wi-variants article{display:flex;flex-direction:column;gap:12px}
+.wi-variants article>header span{font-size:12px;font-weight:600;letter-spacing:.12em;color:rgba(18,18,18,.45)}
+.wi-variants article>header h3{margin:2px 0 4px;font-size:18px;line-height:24px;font-weight:600}
+.wi-variants article>header p{min-height:40px;font-size:13px;line-height:20px;color:rgba(18,18,18,.62)}
+.wi-variants .wi-pick{align-self:flex-start;min-height:38px;padding:0 16px;border-radius:999px;background:#fff;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(18,18,18,.1)}
+.wi-variants .wi-pick[aria-pressed=true]{background:#121212;color:#fff;box-shadow:none}
+.wi-variants article[data-on] .wi-mini{box-shadow:0 0 0 3px #121212}
+/* Live preview canvas: same page colours and deck tokens as the real screen. */
+.wi-mini{position:relative;width:361px;height:560px;overflow:hidden;border-radius:32px;padding:0 22px;isolation:isolate;
+ --wd-top-ink:#121212;--wd-paper:#f5f3ef;background:radial-gradient(120% 60% at 50% 18%,#ffffff 0%,#ece7df 64%) #f5f3ef;color:var(--wd-top-ink)}
+.wi-mini[data-design=noir]{--wd-top-ink:#f5f1ea;background:radial-gradient(120% 60% at 50% 18%,#2b2621 0%,#0c0c0c 62%) #0c0c0c}
+.wi-mini[data-card=light]{--wd-balance-bg:linear-gradient(135deg,#f6f4f0,#d8d5cf 52%,#f1efea);--wd-balance-ink:#121212}
+.wi-mini[data-card=noir]{--wd-balance-bg:linear-gradient(150deg,#2b2823 0%,#16140f 55%,#1f1b15 100%);--wd-balance-ink:#ead9b4;--wd-earn-bg:linear-gradient(130deg,#4a3a27,#2c2318 45%,#3a2e20 75%,#2a2117);--wd-earn-ink:#ead9b4}
+.wi-mini[data-card=dark]{--wd-balance-bg:#080808 url("/vinclub-materials/option2/black-pearl.webp") center/cover;--wd-balance-ink:#fff}
+.wi-mini-top{display:flex;align-items:center;justify-content:space-between;height:60px;margin-top:20px}
+.wi-mini-top b{font-size:26px;font-weight:600;letter-spacing:-.4px}
+.wi-mini-top span{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:rgba(127,127,127,.14);font-size:13px}
+.wi-mini-wallet{margin-top:12px}
+.wi-mini .wd-head{padding-top:28px}
+.wi-screen{display:flex;flex-direction:column;gap:14px;margin:0}
+.wi-screen figcaption{font-size:14px;font-weight:600;letter-spacing:.04em}
+.wi-screen .wi-frame-box{width:346px;height:750px;margin:10px 0 0 10px}
+.wi-frame{width:393px;height:852px;transform:scale(.88);transform-origin:0 0;border-radius:48px;overflow:hidden;box-shadow:0 0 0 10px #121212,0 30px 60px -20px rgba(18,18,18,.5);background:#121212}
+.wi-frame iframe{display:block;width:393px;height:852px;border:0}
+@media (max-width:800px){.wi-page{grid-template-columns:1fr}.wi-panel{position:static;height:auto}}
+
+.wi-section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.wi-section-head .wi-section{margin:0}
+.wi-view{background:#fff}
+.wi-view button[aria-pressed=true]{background:#121212;color:#fff}
+
+.wi-config{display:flex;flex-direction:column;gap:12px;margin:0}
+.wi-config div{display:flex;flex-direction:column;gap:2px}
+.wi-config dt{font-size:12px;font-weight:600;letter-spacing:.04em;color:rgba(18,18,18,.5)}
+.wi-config dd{margin:0;font-size:14px;line-height:20px}
+
+/* Performance: previews skip live backdrop blur (invisible at this size) and only render when on screen. */
+.wi-mini .lw-pocket-blur{display:none}
+.wi-mini .lw-back{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wi-mini .lw-tab>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wi-variants>article{content-visibility:auto;contain-intrinsic-size:361px 640px}

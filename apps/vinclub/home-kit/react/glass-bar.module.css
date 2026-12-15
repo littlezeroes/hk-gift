@@ -1,0 +1,74 @@
+/* React DOM mapping of GlassBar.tsx: space 24/16/12/4, reference inset 22,
+   bar 64, padding 6, thumb 52, radii 28/22; captionS 10/16 semibold.
+   Semantic colour defaults: VSP Light. Consumers may bind --glass-* to their theme. */
+.root {
+  --glass-surface: var(--vsp-v15-material-ffffff);
+  --glass-foreground: var(--vsp-v15-material-080808);
+  --glass-tertiary: var(--vsp-v15-material-737373);
+  --glass-brand: var(--vsp-v15-material-1f1f1f);
+  --glass-on-brand: var(--vsp-v15-material-ffffff);
+  box-sizing: border-box;
+  width: min(var(--vsp-v15-dimension-480px), 100%);
+  isolation: isolate;
+  color: var(--glass-foreground);
+  background: linear-gradient(to top, var(--glass-surface), color-mix(in srgb, var(--glass-surface) 75%, transparent) 40%, transparent);
+}
+.root[hidden] { display: none; }
+.floating { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 8; }
+.defs { position: absolute; pointer-events: none; }
+.menu { box-sizing: border-box; display: flex; align-items: center; gap: var(--vsp-v15-space-12px); padding: var(--vsp-v15-space-24px) var(--vsp-v15-space-22px) var(--vsp-v15-space-16px); }
+.tabs {
+  position: relative; display: flex; flex: 1; min-width: 0; height: var(--vsp-v15-dimension-64px); padding: var(--vsp-v15-space-6px); box-sizing: border-box; border-radius: var(--vsp-v15-radius-28px);
+}
+.surface { position: relative; border-radius: var(--vsp-v15-radius-28px); }
+.tabs, .surface {
+  background: color-mix(in srgb, var(--glass-surface) 62%, transparent);
+  backdrop-filter: var(--glass-lens) blur(var(--vsp-v15-dimension-8px)) saturate(1.08);
+  -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-8px)) saturate(1.08);
+  box-shadow: inset 0 var(--vsp-v15-dimension-1px) 0 color-mix(in srgb, var(--glass-surface) 90%, transparent), inset 0 0 0 var(--vsp-v15-dimension-point-5px) color-mix(in srgb, var(--glass-surface) 55%, transparent), 0 var(--vsp-v15-dimension-4px) var(--vsp-v15-dimension-8px) var(--vsp-v15-material-0808081a), 0 var(--vsp-v15-dimension-12px) var(--vsp-v15-dimension-24px) var(--vsp-v15-dimension-negative-4px) var(--vsp-v15-material-08080833);
+}
+.thumb { position: absolute; left: var(--vsp-v15-dimension-6px); top: var(--vsp-v15-dimension-6px); height: var(--vsp-v15-dimension-52px); width: calc((100% - var(--vsp-v15-dimension-12px)) / var(--glass-count)); border-radius: var(--vsp-v15-radius-22px); background: color-mix(in srgb, var(--glass-tertiary) 16%, transparent); transform: translateX(calc(var(--glass-index) * 100%)); transition: transform var(--vsp-v15-motion-time-320ms) cubic-bezier(.22,.8,.22,1); pointer-events: none; }
+.item, .action { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.item { position: relative; display: flex; flex: 1; min-width: 0; height: var(--vsp-v15-dimension-52px); flex-direction: column; align-items: center; justify-content: center; gap: var(--vsp-v15-space-4px); border-radius: var(--vsp-v15-radius-22px); background: transparent; }
+.icon, .action > span { display: flex; align-items: center; justify-content: center; }
+.icon svg { width: var(--vsp-v15-dimension-24px); height: var(--vsp-v15-dimension-24px); }
+.label { font-family: inherit; font-size: var(--vsp-v15-type-size-10px); line-height: var(--vsp-v15-type-leading-16px); font-weight: var(--vsp-v15-font-weight-600); white-space: nowrap; -webkit-font-smoothing: antialiased; }
+.actionSlot, .action { width: var(--vsp-v15-dimension-64px); height: var(--vsp-v15-dimension-64px); flex-shrink: 0; }
+.action { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--glass-brand); color: var(--glass-on-brand); }
+.action svg { width: var(--vsp-v15-dimension-32px); height: var(--vsp-v15-dimension-32px); }
+.item:focus-visible, .action:focus-visible { outline: var(--vsp-v15-dimension-2px) solid var(--glass-foreground); outline-offset: var(--vsp-v15-dimension-2px); }
+.home { height: var(--vsp-v15-dimension-21px); display: flex; align-items: center; justify-content: center; }
+.home > span { width: var(--vsp-v15-dimension-140px); height: var(--vsp-v15-dimension-5px); border-radius: var(--vsp-v15-radius-999px); background: var(--glass-foreground); }
+.safeArea { height: env(safe-area-inset-bottom, var(--vsp-v15-dimension-0px)); }
+.safeArea > span { display: none; }
+@media (max-width: 500px) {
+  :global(html:not([data-framed])) .autoHome { height: env(safe-area-inset-bottom, var(--vsp-v15-dimension-0px)); }
+  :global(html:not([data-framed])) .autoHome > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }
+/* One soft edge instead of stacked inset highlights. */
+.tabs,.surface {box-shadow:var(--vsp-v15-glass-edge-soft),var(--vsp-v15-glass-shadow-soft);}
+
+/* Slot for an animated material, clipped independently from the scan glyph. */
+.action { position:relative;isolation:isolate;overflow:hidden; }
+.actionBackground { position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;background:var(--glass-brand); }
+.actionIcon { position:relative;z-index:1;pointer-events:none; }
+
+/* Liquid glass cho thanh tab (liquid-glass.tsx). Chỉ .tabs; GlassSurface giữ kính cũ.
+   Dự phòng (Safari/Firefox, prefers-reduced-transparency, trước khi map sinh xong): kính mờ đục. */
+.tabs {
+  background: color-mix(in srgb, var(--glass-surface) 55%, transparent);
+  backdrop-filter: blur(var(--vsp-v15-dimension-12px)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--vsp-v15-dimension-12px)) saturate(1.4);
+}
+/* Chromium: filter SVG tự làm frost + khúc xạ mép + viền sáng; nền mỏng để thấy khúc xạ. */
+.tabs[data-liquid-glass="refraction"] {
+  background: color-mix(in srgb, var(--glass-surface) 30%, transparent);
+  backdrop-filter: var(--glass-lens);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tabs[data-liquid-glass="refraction"] {
+    background: color-mix(in srgb, var(--glass-surface) 55%, transparent);
+    backdrop-filter: blur(var(--vsp-v15-dimension-12px)) saturate(1.4);
+  }
+}

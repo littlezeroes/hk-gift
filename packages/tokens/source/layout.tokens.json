@@ -1,0 +1,184 @@
+{
+  "layout": {
+    "screen-width": {
+      "$type": "dimension",
+      "$value": "{size.390}",
+      "$description": "Reference screen width."
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.22}",
+      "$description": "Reference inset."
+    },
+    "status-bar": {
+      "$type": "dimension",
+      "$value": "{size.54}",
+      "$description": "Reference status bar."
+    },
+    "nav-bar": {
+      "$type": "dimension",
+      "$value": "{size.56}",
+      "$description": "Reference nav bar."
+    },
+    "tab-bar": {
+      "$type": "dimension",
+      "$value": "{size.64}",
+      "$description": "Reference tab bar."
+    },
+    "home-indicator": {
+      "$type": "dimension",
+      "$value": "{size.34}",
+      "$description": "Reference home indicator."
+    },
+    "clearance-tabbar": {
+      "$type": "dimension",
+      "$value": "calc({layout.tab-bar} + {layout.home-indicator} + {space.24})",
+      "$description": "Reserved clearance for the tab bar, home indicator and content breathing room."
+    },
+    "glass-bar": {
+      "$type": "dimension",
+      "$value": "{size.66}",
+      "$description": "Height of the navigation pill in the shipped Glass Bar."
+    },
+    "clearance-glass-navigation": {
+      "$type": "dimension",
+      "$value": "calc({layout.glass-bar} + {space.card-padding} + {space.card-padding} + {layout.home-indicator})",
+      "$description": "Glass Bar including both menu insets and the home indicator. Used by the driver-home sheet."
+    },
+    "clearance-glass-navigation-content": {
+      "$type": "dimension",
+      "$value": "calc({layout.clearance-glass-navigation} + {space.stack-sm})",
+      "$description": "Space for a Glass Bar and its home indicator, with a gap after the last scroll item."
+    },
+    "clearance-action": {
+      "$type": "dimension",
+      "$value": "calc({size.control-lg} + {space.stack-md} + {layout.home-indicator} + {space.detail-stack})",
+      "$description": "One fixed action with its top inset, home indicator and compact gap after list content."
+    },
+    "clearance-action-spacious": {
+      "$type": "dimension",
+      "$value": "calc({size.control-lg} + {space.stack-md} + {layout.home-indicator} + {space.section-gap})",
+      "$description": "One fixed action with a section gap after scroll content, as in cash-loan external Screen."
+    },
+    "clearance-stacked-actions": {
+      "$type": "dimension",
+      "$value": "calc({layout.clearance-action} + {size.control-lg} + {space.action-gap})",
+      "$description": "Two full-size actions with the action gap, the footer insets and room after the final list item."
+    },
+    "carousel-portrait-width": {
+      "$type": "dimension",
+      "$value": "{size.218}",
+      "$description": "Width of a portrait membership card in the horizontal Home carousel."
+    },
+    "review-canvas-width": {
+      "$type": "dimension",
+      "$value": "{size.1200}",
+      "$description": "Maximum content width in the desktop review panel."
+    },
+    "review-canvas-wide": {
+      "$type": "dimension",
+      "$value": "{size.1440}",
+      "$description": "Maximum content width in the multi-preview desktop gallery."
+    },
+    "qr-camera-square": {
+      "$type": "dimension",
+      "$value": "{size.300}",
+      "$description": "Square camera viewfinder and overlaid permission panel on the wallet QR scanner."
+    },
+    "feed-thumbnail-width": {
+      "$type": "dimension",
+      "$value": "{size.96}",
+      "$description": "Width reserved for the side-by-side experience card photo in the Home feed."
+    },
+    "wallet-card-strip": {
+      "$type": "dimension",
+      "$value": "{size.38}",
+      "$description": "Collapsed card strip height used to vertically align wallet card controls."
+    },
+    "clearance-home-gold": {
+      "$type": "dimension",
+      "$value": "{size.232}",
+      "$description": "Scroll clearance of the gold membership wallet below its card stack."
+    },
+    "clearance-home-discovery": {
+      "$type": "dimension",
+      "$value": "{size.360}",
+      "$description": "Home discovery sheet reserve in the expanded shader wallet."
+    },
+    "clearance-home-discovery-compact": {
+      "$type": "dimension",
+      "$value": "calc({layout.clearance-home-gold} + {space.stack-lg})",
+      "$description": "Compact gold-stage discovery reserve with the sheet content inset."
+    },
+    "clearance-home-news": {
+      "$type": "dimension",
+      "$value": "calc({layout.clearance-home-discovery} + {space.stack-xl})",
+      "$description": "Discovery sheet reserve below the final Home news item."
+    },
+    "clearance-contract-signing": {
+      "$type": "dimension",
+      "$value": "{size.280}",
+      "$description": "Bottom area of the reserve-loan contract, occupied by the scroll shortcut, consent copy, signing action and home indicator."
+    },
+    "empty-inset": {
+      "$type": "dimension",
+      "$value": "{size.0}",
+      "$description": "Zero-length fallback when a system inset or measured footer has no extent."
+    },
+    "rank-gem-width": {
+      "$type": "dimension",
+      "$value": "{size.104}",
+      "$description": "Width of the rank gem and score at the right edge of the Driver Care header."
+    },
+    "clearance-loan-onboarding": {
+      "$type": "dimension",
+      "$value": "{size.220}",
+      "$description": "Room for the fixed loan introduction and consent actions at the bottom of the onboarding screen."
+    },
+    "loan-stepper": {
+      "$type": "dimension",
+      "$value": "{size.72}",
+      "$description": "Height of the three-step loan application progress header."
+    },
+    "clearance-loan-form-header": {
+      "$type": "dimension",
+      "$value": "calc({layout.status-bar} + {layout.nav-bar} + {layout.loan-stepper} + {space.stack-md})",
+      "$description": "Sticky status, navigation and loan progress header with the section anchor gap."
+    },
+    "clearance-loan-form-error": {
+      "$type": "dimension",
+      "$value": "calc({layout.clearance-loan-form-header} + {space.section-break-spacious})",
+      "$description": "Additional room above the first invalid loan field."
+    },
+    "clearance-loan-number-pad": {
+      "$type": "dimension",
+      "$value": "calc({size.control-md} + {space.section-gap} + {size.50} + {size.50} + {size.50} + {size.50} + {space.detail-stack} + {space.detail-stack} + {space.detail-stack} + {layout.clearance-form-keypad-home})",
+      "$description": "Driver Care income keypad including the Done bar, four keypad rows and bottom inset."
+    },
+    "clearance-loan-contract": {
+      "$type": "dimension",
+      "$value": "{size.240}",
+      "$description": "Reserve for the contract consent block and fixed signature action."
+    },
+    "clearance-loan-payment": {
+      "$type": "dimension",
+      "$value": "{size.190}",
+      "$description": "Fixed loan action with the instalment summary displayed above it."
+    },
+    "clearance-form-keypad-home": {
+      "$type": "dimension",
+      "$value": "calc({layout.home-indicator} + {space.section-break})",
+      "$description": "Space under the last number-key row, including the home indicator."
+    },
+    "text-keyboard": {
+      "$type": "dimension",
+      "$value": "{size.315}",
+      "$description": "Height reserved by the sourced alphabetic iOS keyboard in transaction search, transfer notes and VAS forms."
+    },
+    "phone-preview-height": {
+      "$type": "dimension",
+      "$value": "{size.844}",
+      "$description": "Logical display height of the 390 × 844 VinPay scanner preview frame."
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "image-frame",
+  "name": "ImageFrame",
+  "tier": "composite",
+  "purpose": "Display an image with existing aspect, loading, fallback and error states.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "loading",
+      "required": false
+    },
+    {
+      "slot": "error",
+      "required": false
+    },
+    {
+      "slot": "error-icon",
+      "required": false
+    },
+    {
+      "slot": "error-label",
+      "required": false
+    },
+    {
+      "slot": "image",
+      "required": false
+    },
+    {
+      "slot": "hotspot",
+      "required": false
+    },
+    {
+      "slot": "artwork",
+      "required": false
+    }
+  ],
+  "props": {
+    "src": {
+      "type": "string",
+      "description": "Primary image URL."
+    },
+    "fallbackSrc": {
+      "type": "string",
+      "description": "Fallback URL attempted after primary loading fails."
+    },
+    "alt": {
+      "type": "string",
+      "default": "",
+      "description": "Accessible image description; empty for decorative imagery."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "ratio": {
+      "type": "enum",
+      "enum": [
+        "square",
+        "wide",
+        "tall"
+      ],
+      "default": "square",
+      "description": "Square, wide or tall frame ratio."
+    },
+    "region": {
+      "type": "object",
+      "description": "ArtworkHotspot uses x, y, width and height in source frame coordinates and scales the target with its image."
+    },
+    "kind": {
+      "type": "enum",
+      "enum": [
+        "palette-value",
+        "confetti",
+        "award-spark",
+        "membership-clock",
+        "rewards-clock",
+        "envelope",
+        "envelope-fold",
+        "envelope-top",
+        "envelope-bottom",
+        "family-flower",
+        "flip-counter",
+        "counter-seam",
+        "folder",
+        "train",
+        "bill-note",
+        "banknote",
+        "receipt",
+        "voucher-artwork",
+        "flip-digit",
+        "service-crop",
+        "story-thumb"
+      ],
+      "description": "Native artwork silhouette, including the component-owned contour on child artwork and pseudo-elements."
+    }
+  },
+  "states": [
+    "square",
+    "wide",
+    "tall",
+    "loading",
+    "loaded",
+    "fallback",
+    "error",
+    "focus"
+  ],
+  "tokens": {
+    "root.radius": "radius-list-group",
+    "root.fill": "color-background-surface-secondary",
+    "loading.fill": "color-background-surface-secondary",
+    "loading.motion": "motion-skeleton-duration",
+    "loading.motion@loading": "motion-skeleton-easing",
+    "loading.opacity@loading": "x-image-frame-pulse-opacity",
+    "error.gap": "space-stack-sm",
+    "error-icon.size": "size-icon-lg",
+    "error-icon.icon-color": "color-foreground-secondary",
+    "error-label.text": "type-input-caption",
+    "error-label.text-color": "color-foreground-secondary",
+    "image.opacity": "x-image-frame-loaded-opacity",
+    "image.opacity@loading": "x-image-frame-loading-opacity",
+    "hotspot.stroke@focus": "color-decor-foreground-blue",
+    "hotspot.stroke-width@focus": "size-focus-ring",
+    "artwork.radius@palette-value": "x-image-frame-palette-swatch-radius",
+    "artwork.radius@family-flower": "x-image-frame-family-flower-petal-radius",
+    "artwork.radius@award-spark": "x-image-frame-celebration-diamond-radius",
+    "artwork.radius@train": "x-image-frame-train-body-radius",
+    "artwork.radius@train-train-roof": "x-image-frame-train-roof-radius",
+    "artwork.radius@train-train-tab": "x-image-frame-train-tab-radius",
+    "artwork.radius@flip-counter": "x-image-frame-flip-digit-corner-radius",
+    "artwork.radius@bill-note": "x-image-frame-bill-note-radius",
+    "artwork.radius@receipt": "x-image-frame-bill-paper-radius",
+    "artwork.radius@banknote": "x-image-frame-bill-paper-radius",
+    "artwork.radius@voucher-artwork": "x-image-frame-voucher-promo-art-radius",
+    "artwork.radius@folder": "x-image-frame-folder-tab-radius",
+    "artwork.radius@counter-seam": "x-image-frame-flip-digit-seam-radius",
+    "artwork.radius@flip-digit": "x-image-frame-flip-digit-corner-radius",
+    "artwork.radius@membership-clock": "x-image-frame-clock-hand-radius",
+    "artwork.radius@rewards-clock": "x-image-frame-clock-hand-large-radius",
+    "artwork.radius@envelope": "x-image-frame-envelope-corner-radius",
+    "artwork.radius@envelope-fold": "x-image-frame-envelope-fold-mark-radius",
+    "artwork.radius@envelope-top": "x-image-frame-envelope-corner-radius",
+    "artwork.radius@envelope-bottom": "x-image-frame-envelope-corner-radius",
+    "artwork.radius@confetti": "x-image-frame-celebration-confetti-radius",
+    "artwork.radius@story-thumb": "x-image-frame-story-outline-outset",
+    "artwork.radius@story-thumb-story-outline-inset": "x-image-frame-story-outline-inset",
+    "artwork.radius@service-crop": "x-image-frame-service-icon-crop-radius"
+  },
+  "spacing": [
+    {
+      "relation": "stack sm within image-frame",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep fallback retry, source changes and cached-image hydration behavior. The prototype retains additional ratios, radius and scaleBy APIs.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

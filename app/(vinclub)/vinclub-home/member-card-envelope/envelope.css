@@ -1,0 +1,66 @@
+/* DLS chrome; the silk illustration owns its material and 3D folds. */
+.envelope-experience{--background:var(--color-grey-1000);--foreground:var(--color-grey-00);--foreground-secondary:var(--color-grey-400);--secondary:var(--color-grey-900);--btn-secondary-bg:var(--color-grey-900);min-height:100dvh;background:var(--background);color:var(--foreground);font-family:var(--font-sans)}
+.envelope-page{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:var(--background)}
+.envelope-phone{position:relative;isolation:isolate;display:flex;flex-direction:column;width:393px;max-width:100%;height:100dvh;min-height:600px;max-height:932px;overflow:hidden;background:var(--background);color:var(--foreground)}
+.envelope-header{position:relative;z-index:2;flex:none;background:transparent}
+.envelope-header>div:last-child{padding-top:24px}
+.envelope-icon{width:44px;height:44px;padding:0}
+.envelope-sequence{position:relative;flex:1;min-height:350px;display:flex;align-items:center;justify-content:center}
+.envelope-stage{position:relative;width:100%;height:390px;perspective:1100px;perspective-origin:50% 42%;isolation:isolate}
+.envelope-anchor{position:absolute;left:50%;top:46%;width:260px;height:166px;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.envelope-rig{--paper-base:color-mix(in srgb,var(--vinclub-wine-red) 48%,var(--color-grey-950));--paper-light:color-mix(in srgb,var(--vinclub-wine-red) 54%,var(--color-grey-500));--paper-deep:color-mix(in srgb,var(--vinclub-wine-red) 28%,var(--color-grey-1000));--paper-edge:color-mix(in srgb,var(--vinclub-primary-gold) 24%,transparent);position:relative;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 50%;transform:translate3d(0,0,0) rotateX(22deg) rotateY(-4deg) rotateZ(-2deg) scale(.8);animation:envelope-arrive 850ms cubic-bezier(.2,.75,.2,1) both;will-change:transform}
+.envelope-body{position:absolute;inset:0;border-radius:3px;background:linear-gradient(145deg,var(--paper-deep),var(--paper-base) 65%,var(--paper-light));box-shadow:inset 0 0 0 1px var(--paper-edge),inset 0 10px 24px color-mix(in srgb,var(--color-grey-1000) 38%,transparent),0 3px 2px var(--color-grey-1000);transform-style:preserve-3d}
+.envelope-body::before,.envelope-flap::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--color-grey-00) 12%,transparent) 0 .5px,transparent .5px 2px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--color-grey-1000) 28%,transparent) 0 .5px,transparent .5px 2px),linear-gradient(122deg,transparent 12%,color-mix(in srgb,var(--color-grey-00) 20%,transparent) 28%,transparent 42%,color-mix(in srgb,var(--color-grey-1000) 20%,transparent) 58%,color-mix(in srgb,var(--color-grey-00) 12%,transparent) 76%,transparent 90%);opacity:.48}
+
+.envelope-inside-rule{position:absolute;inset:9px;border-radius:2px;box-shadow:inset 0 0 0 .5px var(--paper-edge)}
+.envelope-card{position:absolute;left:16px;right:16px;top:11px;aspect-ratio:334/210;transform:translateZ(3px);border-radius:4.8% / 7.62%;corner-shape:superellipse(1.6);overflow:hidden;box-shadow:0 4px 10px color-mix(in srgb,var(--color-grey-1000) 45%,transparent);}
+.envelope-phone .envelope-card :is(.gold-member-face,.gold-machined){width:100%;height:100%;aspect-ratio:334/210;border-radius:inherit;corner-shape:inherit;margin:0;box-shadow:none}
+.envelope-phone .gold-machined-emblem>i::before,.envelope-phone .gold-machined-emblem>i::after,.envelope-phone .gold-machined-light::before{animation:none!important}
+.envelope-card-highlight{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--color-grey-00) 25%,transparent) 45%,transparent 70%);background-size:100% 100%;opacity:0}
+.envelope-corner{position:absolute;z-index:1;width:16px;height:16px;background:linear-gradient(135deg,var(--paper-light),var(--paper-base));transform:translateZ(5px);filter:drop-shadow(0 1px 1px var(--paper-deep))}
+.corner-tl{left:11px;top:6px;clip-path:polygon(0 0,100% 0,0 100%)}.corner-tr{right:11px;top:6px;clip-path:polygon(0 0,100% 0,100% 100%)}.corner-bl{left:11px;bottom:6px;clip-path:polygon(0 0,100% 100%,0 100%)}.corner-br{right:11px;bottom:6px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.envelope-flap{position:absolute;backface-visibility:visible;transform-style:preserve-3d;background:linear-gradient(145deg,var(--paper-light),var(--paper-base) 55%,var(--paper-deep));box-shadow:inset 0 1px 0 var(--paper-edge),inset 0 -1px 0 color-mix(in srgb,var(--color-grey-1000) 45%,transparent)}
+.flap-top{height:112px;left:0;right:0;top:-112px;transform-origin:50% 100%;transform:translateZ(8px) rotateX(180deg);will-change:transform;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--paper-light),var(--paper-base) 78%,var(--paper-deep))}
+.flap-top::before{content:"";position:absolute;bottom:0;left:0;right:0;height:16px;background:linear-gradient(transparent,color-mix(in srgb,var(--color-grey-1000) 28%,transparent));pointer-events:none}
+.flap-left{width:94px;height:100%;left:-94px;top:0;transform-origin:100% 50%;transform:translateZ(6px) rotateY(180deg);will-change:transform;clip-path:polygon(0 10%,100% 0,100% 100%,0 90%);background:linear-gradient(90deg,var(--paper-light),var(--paper-base) 85%,var(--paper-deep))}
+.flap-right{width:94px;height:100%;right:-94px;top:0;transform-origin:0 50%;transform:translateZ(6px) rotateY(-180deg);will-change:transform;clip-path:polygon(0 0,100% 10%,100% 90%,0 100%);background:linear-gradient(270deg,var(--paper-base),var(--paper-deep))}
+.flap-bottom{left:0;right:0;top:100%;height:70px;transform-origin:50% 0;transform:translateZ(7px) rotateX(180deg);will-change:transform;border-radius:0 0 3px 3px;background:linear-gradient(180deg,var(--paper-deep),var(--paper-base) 14%,var(--paper-light))}
+.envelope-seal{position:absolute;left:50%;top:50%;width:38px;height:26px;transform:translate(-50%,-50%) rotateX(180deg);backface-visibility:hidden}
+.envelope-seal img{width:100%;height:100%;object-fit:contain;filter:brightness(0);opacity:.24}
+.envelope-floor{position:absolute;left:13%;right:13%;top:72%;height:24px;pointer-events:none;background:radial-gradient(ellipse,color-mix(in srgb,var(--vinclub-wine-red) 15%,transparent),transparent 70%);filter:blur(18px);animation:envelope-shadow 2200ms ease-out both}
+.envelope-action{position:relative;inset:auto;flex:none;margin-top:auto;border:0;box-shadow:none;background:transparent;animation:envelope-copy-in 500ms 400ms ease-out both}
+.envelope-bottom{flex:none;padding:0 22px 8px}.envelope-home-indicator{width:139px;height:5px;margin:0 auto;border-radius:var(--radius-8);background:var(--foreground)}
+.envelope-stage>.envelope-card-hit{position:absolute;inset:0;width:100%;height:100%;z-index:20;padding:0;border-radius:var(--radius-14);background:transparent;cursor:pointer;touch-action:manipulation}.envelope-card-hit>span[aria-hidden]{display:none}.envelope-card-hit:focus-visible{outline:1px solid var(--vinclub-primary-gold);outline-offset:-12px}.envelope-stage .envelope-anchor{pointer-events:none}
+@keyframes envelope-arrive{from{opacity:0;transform:translate3d(0,28px,0) rotateX(18deg) rotateY(-16deg) rotateZ(-2deg) scale(.76)}to{opacity:1;transform:translate3d(0,0,0) rotateX(22deg) rotateY(-4deg) rotateZ(-2deg) scale(.8)}}
+@keyframes envelope-top-open{from{transform:translateZ(8px) rotateX(180deg)}to{transform:translateZ(8px) rotateX(16deg)}}@keyframes envelope-left-open{from{transform:translateZ(6px) rotateY(180deg)}to{transform:translateZ(6px) rotateY(-13deg)}}@keyframes envelope-right-open{from{transform:translateZ(6px) rotateY(-180deg)}to{transform:translateZ(6px) rotateY(13deg)}}@keyframes envelope-bottom-open{from{transform:translateZ(7px) rotateX(180deg)}to{transform:translateZ(7px) rotateX(-15deg)}}
+@keyframes envelope-card-rise{from{transform:translateZ(2px)}to{transform:translateZ(6px)}}@keyframes envelope-card-light{0%{transform:translate3d(-100%,0,0);opacity:0}25%{opacity:1}100%{transform:translate3d(100%,0,0);opacity:0}}@keyframes envelope-copy-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes envelope-shadow{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.envelope-home-stage{position:fixed;inset:0;z-index:1;background:var(--color-grey-1000);opacity:0;animation:envelope-home-in 1000ms 120ms ease-out both}.envelope-home-stage .gold-bank-card{visibility:hidden}.envelope-experience[data-entry="done"] .envelope-home-stage{opacity:1;animation:none}.envelope-experience[data-entry="done"] .envelope-home-stage .gold-bank-card{visibility:visible}
+.envelope-experience[data-entry="flying"]>.envelope-page{position:relative;z-index:2;background:transparent;pointer-events:none;animation:envelope-page-away 650ms ease-out both}.envelope-phone[data-exiting]{background:transparent}.envelope-phone[data-exiting] .envelope-card{visibility:hidden}.envelope-phone[data-exiting] .envelope-stage{animation:envelope-retreat 550ms cubic-bezier(.3,0,.5,1) both}.envelope-phone[data-exiting] :is(.envelope-header,.envelope-action,.envelope-bottom){animation:envelope-ui-away 250ms ease-out both}
+.envelope-flight-card{position:fixed;z-index:1000;pointer-events:none;visibility:hidden;overflow:hidden;border-radius:4.8% / 7.62%;corner-shape:superellipse(1.6);will-change:transform}.envelope-flight-card>.gold-member-face{width:100%;height:100%;aspect-ratio:auto;border-radius:inherit;corner-shape:inherit;box-shadow:none}.envelope-flight-card .gold-machined-emblem>i::before,.envelope-flight-card .gold-machined-light::before{animation:none!important}
+@keyframes envelope-home-in{from{opacity:0}to{opacity:1}}@keyframes envelope-page-away{0%,20%{opacity:1}100%{opacity:0}}@keyframes envelope-retreat{to{opacity:0;transform:translateY(70px) scale(.96)}}@keyframes envelope-ui-away{to{opacity:0}}
+@media(max-height:720px){.envelope-header>div:last-child{padding-top:8px}.envelope-sequence{min-height:300px}.envelope-stage{height:330px}.envelope-rig{scale:.9}}
+@media(prefers-reduced-motion:reduce){.envelope-sequence *,.envelope-action,.envelope-home-stage,.envelope-experience>.envelope-page,.envelope-phone[data-exiting] *{animation:none!important}.envelope-rig,.envelope-action,.envelope-home-stage{opacity:1}}
+.envelope-phone[data-reduced] .envelope-sequence *{animation:none!important}
+
+@media(max-width:360px){.envelope-rig{scale:.84}}
+
+/* Satin catches a broad, soft light; a fine warp/weft stays in the material. */
+.envelope-inner-mark{position:absolute;left:50%;top:48%;width:38px;height:26px;object-fit:contain;transform:translate(-50%,-50%);backface-visibility:hidden;filter:brightness(0);opacity:.26}
+.envelope-seal{opacity:.85}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .flap-top{transform:translateZ(8px) rotateX(16deg);animation:envelope-top-open 1250ms cubic-bezier(.4,0,.2,1) both}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .flap-left{transform:translateZ(6px) rotateY(-13deg);animation:envelope-left-open 1350ms 350ms cubic-bezier(.4,0,.2,1) both}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .flap-right{transform:translateZ(6px) rotateY(13deg);animation:envelope-right-open 1350ms 450ms cubic-bezier(.4,0,.2,1) both}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .flap-bottom{transform:translateZ(7px) rotateX(-15deg);animation:envelope-bottom-open 1400ms 650ms cubic-bezier(.4,0,.2,1) both}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .envelope-card{transform:translateZ(6px);animation:envelope-card-rise 1400ms 1000ms cubic-bezier(.22,.75,.18,1) both}
+.envelope-phone:is([data-reveal="opening"],[data-reveal="open"]) .envelope-card-highlight{animation:envelope-card-light 1600ms 1150ms ease-out both}
+.envelope-experience:is([data-entry="idle"],[data-entry="preparing"]) .envelope-home-stage{visibility:hidden;opacity:0;animation:none;pointer-events:none}
+.envelope-home-stage{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.envelope-phone .envelope-sequence *{animation:none!important}}
+
+.envelope-flight-card .gold-machined{border-radius:inherit;corner-shape:inherit;box-shadow:none}
+.envelope-card .gold-machined-material,.envelope-flight-card .gold-machined-material{border-radius:inherit;corner-shape:inherit}
+
+/* Signup supplies the existing Home as the flight destination. */
+.envelope-experience[data-embedded]{height:100dvh;min-height:0}
+.envelope-experience[data-embedded] .envelope-phone{width:100%;max-height:none;min-height:0}
+.envelope-experience[data-embedded][data-entry="flying"],.envelope-experience[data-embedded][data-entry="done"]{background:transparent}

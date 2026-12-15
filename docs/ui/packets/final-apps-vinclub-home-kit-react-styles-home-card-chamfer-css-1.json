@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-styles-home-card-chamfer-css-1",
+ "title": "DLS final: apps/vinclub/home-kit/react/styles/home/card-chamfer.css part 1",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-styles-home-card-chamfer-css-1. In `apps/vinclub/home-kit/react/styles/home/card-chamfer.css` replace EVERY literal on these lines (19 uses) with DLS tokens:\n- 22 [color]: `filter: drop-shadow(0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-dimension-point-5px) var(--color-grey-1000));`\n- 24 [color]: `filter: drop-shadow(0 var(--vsp-v15-dimension-point-5px) var(--vsp-v15-dimension-point-5px) color-mix(in srgb,var(--color-grey-1000) 45%,transparent));`\n- 31 [color]: `filter: brightness(1.08) saturate(1.12) drop-shadow(0 0 var(--vsp-v15-dimension-point-6px) var(--color-grey-00)) drop-shadow(0 var(--vsp-v15-dimension-1px) var(`\n- 33 [color]: `filter: brightness(1.08) saturate(1.12) drop-shadow(0 0 var(--vsp-v15-dimension-point-6px) color-mix(in srgb,var(--color-grey-00) 55%,transparent)) drop-shadow(`\n- 43 [color]: `background: linear-gradient(var(--vsp-v15-angle-115deg),transparent 36%,var(--color-grey-00) 47%,var(--vsp-v15-material-cfe9ff) 50%,transparent 60%);`\n- 45 [color]: `background: linear-gradient(var(--vsp-v15-angle-115deg),transparent 36%,color-mix(in srgb,var(--color-grey-00) 75%,transparent) 47%,color-mix(in srgb,var(--vsp-`\n- 101 [color]: `background: linear-gradient(to top,var(--color-grey-00),transparent 42%);`\n- 103 [color]: `background: linear-gradient(to top,color-mix(in srgb,var(--color-grey-00) 20%,transparent),transparent 42%);`\n- 111 [color]: `background: linear-gradient(to top,var(--color-grey-1000),transparent 52%),radial-gradient(75% 60% at 0% 0%,var(--color-grey-1000),transparent);`\n- 113 [color]: `background: linear-gradient(to top,color-mix(in srgb,var(--color-grey-1000) 74%,transparent),transparent 52%),radial-gradient(75% 60% at 0% 0%,color-mix(in srgb`\n- 143 [color]: `opacity: var(--card-peek,0);`\n- 158 [color]: `opacity: calc(1 - var(--card-peek,0));`\n- 217 [color]: `filter: drop-shadow(0 var(--vsp-v15-dimension-1px) var(--vsp-v15-dimension-2px) color-mix(in srgb,var(--color-grey-1000) 30%,transparent));`\n- 226 [color]: `background: linear-gradient(var(--vsp-v15-angle-115deg),transparent 36%,color-mix(in srgb,var(--color-grey-00) 80%,transparent) 47%,color-mix(in srgb,var(--colo`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-styles-home-card-chamfer-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/styles/home/card-chamfer.css"
+ ],
+ "uses": 19,
+ "minDrop": 16,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/styles/home/card-chamfer.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/styles/home/card-chamfer.css"
+ ]
+}

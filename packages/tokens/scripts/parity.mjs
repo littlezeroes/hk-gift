@@ -1,0 +1,18 @@
+import {scanBindingFiles,runtimeFiles,auditBindings} from './runtime-bindings.mjs';
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {pathToFileURL} from 'node:url';import * as web from '../src/tokens/generated.ts';
+const root=process.env.NATIVE_DLS_ROOT||'/Users/huykieu/orca/workspaces/vinclub-handoff/dls';
+const native=await import(pathToFileURL(path.join(root,'src/tokens/generated.ts')));
+const flatten=(o,p='',r={})=>{for(const[k,v]of Object.entries(o)){if(typeof v==='function')continue;const key=p?p+'.'+k:k;if(v&&typeof v==='object')flatten(v,key,r);else r[key]=v}return r};
+function diff(a,b){a=flatten(a);b=flatten(b);const matched=[],missing=[],extra=[],different=[];for(const[k,v]of Object.entries(a))if(!(k in b))missing.push({path:k,expected:v});else if(JSON.stringify(v)!==JSON.stringify(b[k]))different.push({path:k,expected:v,actual:b[k]});else matched.push(k);for(const k of Object.keys(b))if(!(k in a))extra.push({path:k,actual:b[k]});return{counts:{matched:matched.length,missing:missing.length,extra:extra.length,different:different.length},matched,missing,extra,different}}
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const sources={};for(const f of ['figma.json','overrides.json','components.json','layout.json','react-dom-v15.json','tokens.json'])sources[f]=diff(read(path.join(root,'tokens',f)),read('tokens/'+f));
+const contract=read('tokens/components.json');const bindings=read('bindings.json');
+const bindingAudit=auditBindings(contract,bindings,scanBindingFiles(runtimeFiles(path.resolve('../design-system/components'))));
+const unbound=bindingAudit.missing;
+const resolveRoles=(contract,foundation,mode)=>Object.fromEntries(Object.entries(contract.tokens).map(([owner,roles])=>[owner,Object.fromEntries(Object.entries(roles).map(([role,definition])=>{if(!definition.ref)return[role,definition.value];const env={space:foundation.space,spaceLegacy:foundation.spaceLegacy,radius:foundation.radius,palette:foundation.palette,text:mode==='gsm'?foundation.textGsm:foundation.text,metrics:foundation.themeMetrics[mode],colors:foundation.themes[mode]};let value=env;for(const key of definition.ref.split('.'))value=value?.[key];if(value===undefined)throw Error('Unresolved '+owner+'.'+role+' '+definition.ref);return[role,value]}))]));
+const nativeContract=read(path.join(root,'tokens/components.json'));
+const resolvedComponentsByMode=Object.fromEntries(['light','dark','gsm'].map(mode=>[mode,diff(resolveRoles(nativeContract,native,mode),resolveRoles(contract,web,mode))]));
+const output={generatedAt:new Date().toISOString(),authority:root,foundation:diff(native,web),sourceContracts:sources,resolvedComponentsByMode,componentRuntimeBindings:bindingAudit,profiles:{canonical:'Native exact definitions; remaining runtime bindings explicitly incomplete',legacy:'legacy/web.json, legacy/components.json are restored web values, excluded from canonical parity',home:'../design-system/src/react-dom is preserved web-v15-22; excluded from canonical parity'},acceptance:'INCOMPLETE: unresolved runtime component bindings and missing web contracts remain'};
+fs.writeFileSync('../../apps/design-system-docs/reports/token-parity.json',JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify({foundation:output.foundation.counts,sourceContracts:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v.counts])),runtime:output.componentRuntimeBindings.counts,acceptance:output.acceptance},null,2));
+const hasDiff=d=>d.counts.missing||d.counts.extra||d.counts.different;
+if(process.argv.includes('--strict')&&(hasDiff(output.foundation)||Object.values(sources).some(hasDiff)||Object.values(resolvedComponentsByMode).some(hasDiff)||hasDiff(bindingAudit)))process.exitCode=1;

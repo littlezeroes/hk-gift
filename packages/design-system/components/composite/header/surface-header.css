@@ -1,0 +1,35 @@
+@layer utilities {
+  [data-status-surface="club"] { padding-inline: var(--vp-space-section-gap); }
+  [data-status-surface] { color: var(--vp-color-foreground-primary); }
+  [data-header-surface] > .vp-header-row { padding-left: var(--vp-space-inline-md); }
+  [data-header-surface="payment"] > .vp-header-row { padding-right: var(--vp-space-card-padding); }
+  [data-header-surface="payment"][data-variant="vp-header"] > .vp-header-row { padding-left: var(--vp-space-card-padding); }
+  [data-header-surface="payment"] > .vp-header-large-title { padding-inline: var(--vp-space-card-padding); }
+  .vp-club-header-title { font-size: var(--vp-type-title-m-size); }
+  .vp-club-header-heading { letter-spacing: calc(-1em * var(--vp-x-header-club-heading-tracking)); }
+
+  [data-search-surface] .vp-header-search-input { color: var(--vp-color-foreground-primary); }
+  [data-search-surface] .vp-header-search-input::placeholder,
+  [data-search-surface] .vp-header-search-icon { color: var(--vp-color-foreground-secondary); }
+  [data-search-surface="club"] .vp-header-search-field { background: var(--vp-color-background-surface-secondary); }
+  [data-search-surface="payment"] .vp-header-search-field { background: var(--vp-color-background-surface-secondary); }
+}
+@layer components {
+  .vp-club-header-tabs {
+    display: flex; width: 100%; align-items: center; gap: var(--vp-space-item-gap);
+    padding-inline: var(--vp-space-screen-inset) var(--vp-space-surface-block-inset);
+    border-bottom: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);
+  }
+  .vp-club-header-tab {
+    position: relative; display: flex; align-items: center; gap: var(--vp-space-inline-xs);
+    padding-block: var(--vp-space-card-padding-compact);
+    color: var(--vp-color-foreground-secondary);
+    transition-duration: var(--vp-motion-button-press-duration);
+  }
+  .vp-club-header-tab[aria-selected="true"] { color: var(--vp-color-foreground-primary); }
+  .vp-club-header-tab-indicator {
+    position: absolute; inset-inline: 0; bottom: 0; height: calc(var(--vp-size-divider-stroke) * var(--vp-x-header-club-tab-stroke-scale));
+    border-radius: var(--vp-radius-chip) var(--vp-radius-chip) 0 0;
+    background: var(--vp-color-foreground-primary);
+  }
+}

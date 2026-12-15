@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "tier": "composite",
+  "purpose": "Compose the current breadcrumb navigation primitives.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "list",
+      "required": false
+    },
+    {
+      "slot": "item",
+      "required": false
+    },
+    {
+      "slot": "link",
+      "required": false
+    },
+    {
+      "slot": "page",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "ellipsis",
+      "required": false
+    },
+    {
+      "slot": "breadcrumb-ellipsis-2",
+      "required": false
+    },
+    {
+      "slot": "breadcrumb-ellipsis-3",
+      "required": false
+    }
+  ],
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "BreadcrumbLink only; uses the existing Radix Slot."
+    }
+  },
+  "states": ["link", "current-page", "ellipsis"],
+  "tokens": {
+    "color-component-surface-muted": "color-component-surface-muted",
+    "color-foreground-primary": "color-foreground-primary",
+    "motion-control-duration": "motion-control-duration",
+    "motion-control-easing": "motion-control-easing",
+    "size-surface-dialog-icon": "size-surface-dialog-icon",
+    "size-surface-icon": "size-surface-icon",
+    "size-surface-small-icon": "size-surface-small-icon",
+    "size-surface-stroke": "size-surface-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "type-body-s-weight": "type-body-s-weight",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "item ↔ item",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "wide item ↔ item",
+      "level": 2,
+      "token": "space-surface-block-inset"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency"],
+  "componentRules": [
+    {
+      "code": "breadcrumb.thay-bang-9c8147",
+      "rule": "Báo tiến độ qua các bước thì dùng stepper, không dùng breadcrumb.",
+      "type": "thay-bang",
+      "related": ["stepper"],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/breadcrumb/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/breadcrumbs/"
+        }
+      ]
+    }
+  ],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "Keep asChild, current-page semantics and hidden separators/ellipsis labels.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  }
+}

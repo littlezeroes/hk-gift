@@ -1,0 +1,12 @@
+/* EmptyVisual sizing contract: spec.json. Artwork remains decorative. */
+[data-slot="empty-visual"] {
+  width: var(--vp-size-surface-empty-visual);
+  height: var(--vp-size-surface-empty-visual);
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+[data-slot="empty-visual"][data-custom-size] {
+  width: attr(data-visual-size px);
+  height: attr(data-visual-size px);
+}

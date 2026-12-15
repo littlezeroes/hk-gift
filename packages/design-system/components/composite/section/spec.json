@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "section",
+  "name": "Section",
+  "tier": "composite",
+  "purpose": "Group a titled section with an optional trailing action and directional content.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "heading",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "card",
+      "required": false
+    },
+    {
+      "slot": "card-title",
+      "required": false
+    },
+    {
+      "slot": "page",
+      "required": false
+    },
+    {
+      "slot": "page-heading",
+      "required": false
+    },
+    {
+      "slot": "page-prefix",
+      "required": false
+    },
+    {
+      "slot": "page-title",
+      "required": false
+    },
+    {
+      "slot": "page-content",
+      "required": false
+    },
+    {
+      "slot": "inner-content",
+      "required": false
+    }
+  ],
+  "props": {
+    "title": {
+      "type": "string",
+      "description": "Optional section heading."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Label for the default trailing text action."
+    },
+    "onActionPress": {
+      "type": "object",
+      "description": "Called when the default trailing action is activated."
+    },
+    "action": {
+      "type": "object",
+      "description": "Custom trailing action that replaces the default text action."
+    },
+    "paddingTop": {
+      "type": "boolean",
+      "default": true,
+      "description": "Adds the standard section inset above the content."
+    },
+    "paddingBottom": {
+      "type": "boolean",
+      "default": true,
+      "description": "Adds the standard section inset below the content."
+    },
+    "direction": {
+      "type": "enum",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "description": "Direction of the section content layout."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "wallet",
+        "payment",
+        "club"
+      ],
+      "description": "Native Section preset. Membership retains its grouped cards. Wallet and payment expose cards and page sections."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "card",
+        "page"
+      ],
+      "default": "card",
+      "description": "Native sections group children in a padded card or lay them out beside a page header."
+    },
+    "titlePrefix": {
+      "type": "object",
+      "description": "Optional 20-point icon before a native page title."
+    },
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "description": "Direction of the native content slot."
+    },
+    "actionIcon": {
+      "type": "object",
+      "description": "Optional trailing glyph beside a wallet page action."
+    }
+  },
+  "states": [
+    "title",
+    "no-title",
+    "action",
+    "vertical",
+    "horizontal",
+    "padding-disabled",
+    "card",
+    "page",
+    "club",
+    "payment",
+    "wallet"
+  ],
+  "tokens": {
+    "root.gap": "space-stack-md",
+    "root.padding-block": "space-section-gap",
+    "heading.gap": "space-stack-sm",
+    "heading.padding-inline": "space-screen-inset",
+    "title.min-width": "size-surface-stroke",
+    "content.padding-inline": "space-screen-inset",
+    "card.radius": "radius-card",
+    "card.fill": "color-background-surface-secondary",
+    "card-title.text": "type-caption-m-caps",
+    "card-title.text@club": "type-control-caption",
+    "heading.gap@page": "space-inline-md",
+    "card.padding-inline": "space-card-padding",
+    "card-title.text@weight": "type-title-s",
+    "card-title.text@tracking": "type-surface-caption",
+    "card-title.text-color": "color-foreground-secondary",
+    "card-title.gap": "space-stack-md",
+    "page-prefix.icon-size": "size-icon-md",
+    "page-prefix.height": "size-icon-lg",
+    "page-prefix.padding-block": "space-stack-xs",
+    "page-title.text-color": "color-foreground-primary",
+    "page-title.text": "type-title-s"
+  },
+  "spacing": [
+    {
+      "relation": "title ↔ action",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "heading ↔ content",
+      "level": 3,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "section boundary ↔ content",
+      "level": 4,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "screen edge ↔ content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "section.khi-dung-37e454",
+      "rule": "Nhóm nội dung có tiêu đề dùng khối nhóm dạng trang.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 8/8 · F01,F06,F07,F08,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype retains its card/page variants and titlePrefix/padding compatibility branch. Actions and content keep their existing order.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "title ↔ action",
+      "<=",
+      "heading ↔ content"
+    ],
+    [
+      "heading ↔ content",
+      "<=",
+      "section boundary ↔ content"
+    ]
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-20",
+  "authority": "Owner corrections in the current DLS review.",
+  "iconLibrary": "https://www.figma.com/design/odn9VQWuqLkEQugrUMefl4/Iconography",
+  "iconVerification": "Cached local VSP exports used. Direct re-read of the corrected file is blocked by the Figma MCP View-seat limit.",
+  "decisions": [
+    {
+      "id": "DS-20261120-01",
+      "component": "glass-bar",
+      "decision": "Reuse the exact Home GlassBar implementation and current navigation glyphs."
+    },
+    {
+      "id": "DS-20261120-02",
+      "component": "text-button",
+      "decision": "Primary uses foregroundPrimary; secondary uses foregroundInfo (dark blue)."
+    },
+    {
+      "id": "DS-20261120-03",
+      "component": "uploader",
+      "decision": "Use image-add-01 Solid Rounded from VSP Iconography; retain real upload/remove interaction."
+    },
+    {
+      "id": "DS-20261120-04",
+      "component": "special-text-field",
+      "decision": "Large unboxed amount input from Figma 3667:3230; not the generic boxed TextField."
+    },
+    {
+      "id": "DS-20261120-05",
+      "component": "radio",
+      "decision": "Labels need explicit spacing and an accessible clickable association."
+    },
+    {
+      "id": "DS-20261120-06",
+      "component": "header",
+      "decision": "Current app Header is the visual source; preserve 22px ink alignment."
+    },
+    {
+      "id": "DS-20261120-07",
+      "component": "feedback-state",
+      "decision": "Use task-specific artwork from the approved Visual System."
+    },
+    {
+      "id": "DS-20261120-08",
+      "component": "card",
+      "decision": "Use existing semantic surface and card spacing/radius contract; no generic shadcn shadow/border."
+    },
+    {
+      "id": "DS-20261120-09",
+      "component": "screen",
+      "decision": "Show a working screen composition with actual header, content and footer."
+    },
+    {
+      "id": "DS-20261120-10",
+      "component": "template-result",
+      "decision": "A visible receipt result, amount, rows and actions; no blank placeholder."
+    },
+    {
+      "id": "DS-20261120-11",
+      "component": "tabs",
+      "decision": "Show the Nạp/Rút SegmentTab instead of an unrelated primitive."
+    },
+    {
+      "id": "DS-20261120-12",
+      "component": "transaction-note",
+      "decision": "Remove from the public review catalog; current payment note action is separate."
+    },
+    {
+      "id": "DS-20261120-13",
+      "component": "input",
+      "decision": "Remove from public review; native underlying primitives may remain for internal consumers."
+    },
+    {
+      "id": "DS-20261120-14",
+      "component": "command",
+      "decision": "Remove from public review."
+    },
+    {
+      "id": "DS-20261120-15",
+      "component": "scroll-area",
+      "decision": "Remove from public review."
+    }
+  ],
+  "alignmentRule": {
+    "scope": "Text input content, excluding buttons and their hit areas.",
+    "rule": "Sibling input containers share the content column. Within each field, label, value/placeholder and help/error share a text axis, including fields with leading icons. Focus must not move that axis.",
+    "exceptions": "Centered amount and segmented OTP/PIN retain their established layouts.",
+    "focus": "2px visible focus stroke, painted without changing the content box.",
+    "logoExample": "VAS carrier/provider logo state; no invented bank-search field."
+  }
+}

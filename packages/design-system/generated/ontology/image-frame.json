@@ -1,0 +1,67 @@
+/* GENERATED — do not edit */
+{
+  "id": "image-frame",
+  "name": "ImageFrame",
+  "tier": "composite",
+  "purpose": "Display an image with existing aspect, loading, fallback and error states.",
+  "componentRules": {},
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    }
+  ],
+  "relations": {
+    "out": [],
+    "in": []
+  },
+  "tokens": [
+    "color-background-surface-secondary",
+    "color-decor-foreground-blue",
+    "color-foreground-secondary",
+    "motion-skeleton-duration",
+    "motion-skeleton-easing",
+    "radius-list-group",
+    "size-focus-ring",
+    "size-icon-lg",
+    "space-stack-sm",
+    "type-input-caption",
+    "x-image-frame-bill-note-radius",
+    "x-image-frame-bill-paper-radius",
+    "x-image-frame-celebration-confetti-radius",
+    "x-image-frame-celebration-diamond-radius",
+    "x-image-frame-clock-hand-large-radius",
+    "x-image-frame-clock-hand-radius",
+    "x-image-frame-envelope-corner-radius",
+    "x-image-frame-envelope-fold-mark-radius",
+    "x-image-frame-family-flower-petal-radius",
+    "x-image-frame-flip-digit-corner-radius",
+    "x-image-frame-flip-digit-seam-radius",
+    "x-image-frame-folder-tab-radius",
+    "x-image-frame-loaded-opacity",
+    "x-image-frame-loading-opacity",
+    "x-image-frame-palette-swatch-radius",
+    "x-image-frame-pulse-opacity",
+    "x-image-frame-service-icon-crop-radius",
+    "x-image-frame-story-outline-inset",
+    "x-image-frame-story-outline-outset",
+    "x-image-frame-train-body-radius",
+    "x-image-frame-train-roof-radius",
+    "x-image-frame-train-tab-radius",
+    "x-image-frame-voucher-promo-art-radius"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

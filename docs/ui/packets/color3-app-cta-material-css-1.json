@@ -1,0 +1,22 @@
+{
+ "id": "color3-app-cta-material-css-1",
+ "title": "colour: app/cta-material.css part 1",
+ "prompt": "Colour packet color3-app-cta-material-css-1. In `app/cta-material.css` handle EVERY one of these lines (41 colour uses):\n- 5: `--cta-surface:linear-gradient(180deg,var(--vp-palette-cta-material-cta-surface-stop-1),var(--vp-palette-cta-material-cta-surface-2));`\n- 8: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1),0 2px 5px var(--vp-palette-cta-material-cta-shadow-layer-2);`\n- 16: `--cta-surface:linear-gradient(180deg,var(--vp-palette-cta-material-cta-surface-stop-1-2) 0%,var(--vp-palette-cta-material-cta-surface-stop-2`\n- 17: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-2),inset 0 -1px 0 var(--vp-palette-cta-material-cta-shadow-layer`\n- 21: `--cta-surface:linear-gradient(180deg,var(--vp-palette-cta-material-cta-surface-stop-1-3),var(--vp-palette-cta-material-cta-surface-stop-2-2)`\n- 23: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-3),0 3px 8px var(--vp-palette-cta-material-cta-shadow-layer-2-3)`\n- 27: `--cta-surface:linear-gradient(145deg,var(--vp-palette-cta-material-cta-surface-stop-1-4),var(--vp-palette-cta-material-cta-surface-stop-2-3)`\n- 29: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-4),inset 0 -1px 0 var(--vp-palette-cta-material-cta-shadow-layer`\n- 34: `--cta-surface:repeating-linear-gradient(0deg,var(--vp-palette-vinclub-ref-layouts-line-3) 0 1px,transparent 1px 3px),linear-gradient(180deg,`\n- 36: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-5),inset 0 -1px 0 var(--vp-palette-cta-material-cta-shadow-layer`\n- 39: `--cta-surface:linear-gradient(115deg,transparent 15%,var(--vp-palette-cta-material-cta-surface-stop-1-5) 23%,transparent 35%),linear-gradien`\n- 40: `--cta-shadow:inset 0 1px 0 var(--vp-palette-cta-material-cta-shadow-layer-1-6),inset 0 -2px 0 var(--vp-palette-cta-material-cta-shadow-layer`\n- 43: `--cta-surface:linear-gradient(180deg,var(--vp-palette-vinclub-tet-festival-shadow-layer-2),var(--vp-palette-cta-material-cta-surface-stop-2-`\n- 45: `--cta-shadow:inset 0 1px 0 var(--vp-palette-grey-0),0 2px 5px var(--vp-palette-cta-material-cta-shadow-layer-2-7);`\nFor each colour value: (a) if the variable it defines is unused anywhere (grep app/ apps/ registry/ packages/ incl. this file) delete the declaration; (b) else replace the value with the DLS colour token of the same MEANING and same value: a Semantic --vp-color-* token, or a color.extra token (packages/tokens/source/color.tokens.json group color.extra.{foreground|background|border}.{purpose}, named by purpose, palette primitive per mode vp-light/vp-dark/gsm, $description; reuse an existing one). Legacy names like --background/--foreground/--primary point at the same token as app/dls-bridge.css does. Gradient/shadow stops: give each stop a token if its role is clear, else leave and note in docs/ui/token-questions/color3-app-cta-material-css-1.md. Never change a rendered value. Run npm run tokens:publish && npm run ds:ontology && npm run ds:check.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/cta-material.css"
+ ],
+ "uses": 41,
+ "minDrop": 25,
+ "allowedPaths": [
+  "app/cta-material.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/"
+ ],
+ "affectedFiles": [
+  "app/cta-material.css"
+ ]
+}

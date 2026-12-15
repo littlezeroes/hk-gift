@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "pin-input",
+  "name": "PinInput",
+  "tier": "composite",
+  "purpose": "Enter numeric PIN or OTP digits with the existing cell navigation.",
+  "props": {
+    "length": {
+      "type": "enum",
+      "enum": [
+        4,
+        6,
+        8
+      ],
+      "default": 6,
+      "description": "Number of input cells."
+    },
+    "value": {
+      "type": "string",
+      "description": "Controlled digit string.",
+      "default": ""
+    },
+    "onChange": {
+      "type": "object",
+      "description": "Receives digits after typing, paste or deletion."
+    },
+    "error": {
+      "type": "boolean",
+      "description": "Shows error borders instead of focus and disabled styling."
+    },
+    "secure": {
+      "type": "boolean",
+      "description": "Displays each entered digit as a dot."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Disables all native inputs."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes on the group."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "box",
+        "underline",
+        "asterisk"
+      ],
+      "default": "box",
+      "description": "Box compatibility, underline OTP, or masked PIN indicators."
+    },
+    "autoFocus": {
+      "type": "boolean",
+      "default": false,
+      "description": "Focus the next empty cell on mount and controlled reset; shows active state in read-only previews."
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Validation message below the cells."
+    },
+    "cellLayout": {
+      "type": "enum",
+      "enum": [
+        "fill",
+        "bank-code"
+      ],
+      "default": "fill",
+      "description": "Bank OTP places six or eight digits in the first columns of an eight-column row, using the underline gap."
+    },
+    "boxAppearance": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "club",
+        "payment"
+      ],
+      "default": "default",
+      "description": "Selects the native membership or payment treatment for boxed inputs."
+    }
+  },
+  "states": [
+    "resting",
+    "active",
+    "filled",
+    "error",
+    "disabled",
+    "box",
+    "underline",
+    "asterisk",
+    "easing",
+    "underline-resting",
+    "underline-filled",
+    "underline-active",
+    "underline-disabled",
+    "club",
+    "payment"
+  ],
+  "tokens": {
+    "root.gap": "space-stack-sm",
+    "cell.width": "x-pin-input-width",
+    "cell.height": "x-pin-input-height",
+    "cell.radius": "radius-field",
+    "cell.stroke-width": "x-pin-input-stroke",
+    "cell.stroke": "color-border-primary",
+    "cell.text": "type-input-pin-cell",
+    "cell.text-color": "color-foreground-primary",
+    "cell.motion": "motion-input-control-duration",
+    "cell.motion@easing": "motion-control-easing",
+    "cell.stroke@disabled": "color-disabled-border",
+    "cell.fill@disabled": "color-background-surface-secondary",
+    "cell.text-color@disabled": "color-disabled-foreground",
+    "cell.stroke@error": "color-background-contextual-danger",
+    "cell.stroke@active": "color-border-focus-ring",
+    "root.gap@underline": "space-stack-md",
+    "root.gap@asterisk": "space-stack-sm",
+    "root.padding-block@asterisk": "space-stack-md",
+    "cell.height@underline": "x-pin-input-underline-height",
+    "cell.text@underline": "type-title-m-subtle",
+    "cell.stroke-width@underline": "x-pin-input-active-stroke",
+    "cell.stroke@underline-resting": "color-border-primary",
+    "cell.stroke@underline-filled": "color-border-bold-primary",
+    "cell.stroke@underline-active": "color-border-inverse-strong",
+    "cell.stroke@underline-disabled": "color-border-secondary",
+    "caret.width": "x-pin-input-stroke",
+    "caret.height": "x-pin-input-caret-height",
+    "caret.padding-block": "x-pin-input-caret-top",
+    "caret.fill": "color-foreground-caret",
+    "caret.radius": "radius-indicator-round",
+    "message.gap": "space-stack-sm",
+    "message.text": "type-body-xs",
+    "message.text-color": "color-foreground-danger",
+    "message.min-height": "size-icon-md",
+    "indicator-row.gap": "space-card-padding",
+    "indicator-frame.width": "size-icon-lg",
+    "indicator-frame.height": "x-pin-input-indicator-height",
+    "indicator.size": "x-pin-input-dot-size",
+    "indicator.radius": "radius-indicator-round",
+    "indicator.stroke-width": "x-pin-input-stroke",
+    "indicator.stroke-width@active": "x-pin-input-active-stroke",
+    "indicator.stroke": "color-disabled-foreground",
+    "indicator.stroke@active": "color-decor-foreground-blue",
+    "indicator.stroke@error": "color-foreground-danger",
+    "indicator.fill@filled": "color-foreground-primary",
+    "indicator.fill@error": "color-foreground-danger",
+    "indicator.shadow@active": "x-pin-input-active-shadow-blur",
+    "indicator.motion": "motion-input-control-duration",
+    "digit.text": "type-title-l",
+    "digit.text-color": "color-foreground-primary",
+    "digit.text-color@error": "color-foreground-danger",
+    "cell.radius@club": "radius-list-group",
+    "cell.radius@payment": "radius-otp-cell",
+    "cell.text@payment": "type-title-m-subtle",
+    "cell.fill@payment": "color-background-surface-primary",
+    "cell.stroke@payment": "color-border-bold-primary",
+    "cell.stroke-width@club": "x-pin-input-box-active-stroke",
+    "cell.stroke-width@payment": "x-pin-input-box-active-stroke"
+  },
+  "spacing": [
+    {
+      "relation": "cell ↔ cell",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06",
+    "DS-20261124-B01"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "cell",
+      "required": true
+    },
+    {
+      "slot": "field",
+      "required": false
+    },
+    {
+      "slot": "caret",
+      "required": false
+    },
+    {
+      "slot": "message",
+      "required": false
+    },
+    {
+      "slot": "indicator-row",
+      "required": false
+    },
+    {
+      "slot": "indicator-frame",
+      "required": false
+    },
+    {
+      "slot": "indicator",
+      "required": false
+    },
+    {
+      "slot": "digit",
+      "required": false
+    },
+    {
+      "slot": "message-group",
+      "required": false
+    }
+  ],
+  "componentRules": [
+    {
+      "code": "pin-input.khi-dung-ef31d7",
+      "rule": "OTP và mã ngân hàng dùng kiểu gạch chân 6 hoặc 8 ô; PIN dùng kiểu dấu sao 6 ô, che số.",
+      "type": "khi-dung",
+      "related": [],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/3 · F01,F03,F25,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/digit-entry-views"
+        }
+      ]
+    },
+    {
+      "code": "pin-input.trang-thai-de1d2d",
+      "rule": "Sai OTP hay PIN thì báo ngay dưới các ô, không dùng toast hay dialog.",
+      "type": "trang-thai",
+      "related": [
+        "toast-bar",
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 6/6 · F01,F03,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "pin-input.trang-thai-d3ae67",
+      "rule": "Đang kiểm mã thì khoá các ô.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 · F01,F03,F26"
+        }
+      ]
+    },
+    {
+      "code": "pin-input.trang-thai-2aaa56",
+      "rule": "OTP qua SMS tự gửi khi nhập đủ số cuối, màn không có nút chính.",
+      "type": "trang-thai",
+      "related": [
+        "button"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3/5 · F01,F03,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "pin-input.noi-dung-e35e72",
+      "rule": "Báo sai PIN thì nói rõ còn mấy lần thử.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/2 PIN, 0/3 OTP · F01,F25,F26"
+        }
+      ]
+    }
+  ]
+}

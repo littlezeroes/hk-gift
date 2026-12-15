@@ -1,0 +1,724 @@
+
+## 0. Document Setting
+Product Name | VinClub Mua sắm: Operation Portal - cấu hình và vận hành tab Mua sắm
+Version | v0.3
+Author(s) | Khue Tran
+Last Updated | 2026-11-11
+Status | BẢN NHÁP
+Bộ tài liệu | VCL-WS3-Marketplace · PRD-MKP-01 đến PRD-MKP-07. Phần mở rộng Admin Portal (UF_MOPS) cho tab Mua sắm; phụ thuộc PRD-MKP-00, PRD-MKP-07, Loyalty VX PRD02, PRD04, PRD06, PRD_Form_thu_lead và PRD Sa bàn (sẽ viết sau).
+### Table of Contents
+[TOC]
+## 1. Executive Summary
+Admin Portal (X CMS của Loyalty VX PRD02) được mở rộng để vận hành VinClub cấu hình hub, sự kiện, bán vé, ưu đãi, duyệt nội dung Merchant/PnL gửi và xử lý đơn mua vé. Giai đoạn 1 (hạn 31/12/2026): nhân sự vận hành xử lý yêu cầu đăng ký xem nhà mẫu và lái thử trên "Quản lý Form"; đặt lịch và lịch hẹn thuộc giai đoạn sau.
+### Phạm vi sản phẩm (Product Scope)
+  - Hub: bố cục, Nổi bật, Gian hàng, "VinClub chọn cho bạn".
+  - Sự kiện và vé: sự kiện, tham số bán vé, tạm dừng bán, hủy sự kiện, đơn mua vé, hoàn tiền cho sự kiện đã hủy.
+  - Ưu đãi: Loại ưu đãi, ưu đãi hiển thị, duyệt poster và trang ưu đãi của thương hiệu.
+  - Merchant/PnL: bật chức năng theo đơn vị, tab danh sách chờ duyệt mới.
+  - Yêu cầu đăng ký (giai đoạn 1): hai form, Form ID trên hub, chăm sóc và chuyển yêu cầu cho đơn vị.
+### Ngoài phạm vi (Out of Scope)
+  - Màn của Merchant/PnL: PRD-MKP-07.
+  - Đăng nhập, phạm vi, quyền, cấu hình voucher, chiến dịch, hạng, mẫu thông báo, consent, form thu lead: trang của Loyalty VX; chỉ tham chiếu.
+  - Giai đoạn sau: đặt lịch và lịch hẹn (EP_ABKG), webhook chuyển lead (US_FRM_08 đến US_FRM_10).
+  - Gói vé kèm dịch vụ (EP_EBDL), quyền lợi khi xem nhà mẫu (EP_BADV): Post-MVP; khi vào kế hoạch sẽ thêm US vào EP_AEVT, EP_ABKG. Luồng Vinpearl × VinWonders, VinPay. Sa bàn ảo và nội dung sa bàn: PRD Sa bàn (sẽ viết sau), không quy định bên nhập ở đây.
+### Mục tiêu sản phẩm (Product Goals)
+  - Mỗi đối tượng cấu hình có đúng một nơi soạn thảo, một nơi phê duyệt (mục 4.3).
+  - Đổi nội dung tab Mua sắm không cần phát hành App.
+### Mục tiêu kinh doanh (Business Goals)
+  - Hub, Sự kiện, Ưu đãi và yêu cầu đăng ký vận hành được trước 31/12/2026.
+  - Mở thêm gian hàng, sự kiện bằng cấu hình.
+## 2. The Customer Problem
+### 2.1 Problem Statement
+Năm PRD khách hàng đều giả định nội dung "do vận hành cấu hình" và "đã duyệt"; thiếu nơi soạn thảo và phê duyệt thì dữ liệu sai tới thẳng khách hoặc mỗi thay đổi phải chờ phát hành App.
+  - Đổi nội dung hub: cần xem trước theo hạng và biết bản nào khách đang thấy.
+  - Mở bán vé: tham số phải được duyệt trước giờ mở; sự cố thì tạm dừng bán ngay.
+  - Nội dung của đơn vị: sự kiện, poster (và điểm hẹn ở giai đoạn sau) do Merchant/PnL gửi phải qua VinClub duyệt.
+  - Yêu cầu đăng ký: ở giai đoạn 1, mỗi yêu cầu xem nhà mẫu hoặc lái thử cần có nhân sự vận hành tiếp nhận và chuyển cho đơn vị.
+### 2.2 Customer Evidence
+Chưa có prototype cho phần mở rộng portal và nghiên cứu với nhân sự vận hành. Căn cứ: wireframe kit hai portal (phụ lục B), prototype tab Mua sắm, PRD-MKP-01 đến 05 và quy ước màn BO của Loyalty VX.
+Insight: Người vận hành cần ba câu trả lời: khách đang thấy gì, thay đổi của tôi ở bước nào, điều gì chặn xuất bản.
+## 3. Target Customers
+### 3.1 Primary Persona
+Chân dung dưới đây minh họa nhu cầu sử dụng, chưa phải kết quả nghiên cứu trên người dùng thật.
+Name & Role | Nhân sự vận hành tab Mua sắm (RL_OPS), người soạn
+Goals | Cập nhật hub, sự kiện, ưu đãi đúng lịch; xử lý yêu cầu đăng ký xem nhà mẫu và lái thử; xem trước rồi mới gửi duyệt.
+Frustrations | Không rõ bản nào khách đang thấy; đích hỏng chỉ lộ sau khi xuất bản; thay đổi nhỏ phải nhờ kỹ thuật.
+Tech Savviness | Trung bình đến cao; quen CMS, cấu hình chiến dịch.
+Vai trò khác: Người duyệt (RL_ADMIN) duyệt hoặc từ chối, không tự duyệt. CSKH (RL_SUP) chỉ tra cứu đơn mua vé, vé (và lịch hẹn ở giai đoạn sau).
+### 3.2 Customer Journey
+#### UF_MOPS: Cấu hình và vận hành tab Mua sắm
+  - Đăng nhập Admin Portal bằng SSO, kiểm tra chip "Phạm vi hiện tại", mở trang cần làm.
+  - Soạn bản nháp hoặc mở nội dung Merchant/PnL gửi; xem trước như khách thấy.
+  - Vận hành gửi duyệt; người duyệt quyết định ở "Trung tâm phê duyệt".
+  - Nội dung đã duyệt có hiệu lực theo lịch; vận hành theo dõi, tạm dừng khi cần.
+## 4. Solution Overview
+### 4.1 Product Vision
+Tab Mua sắm vận hành trên trang hiện có của Admin Portal và section mới "SỰ KIỆN" ("ĐẶT LỊCH" từ giai đoạn sau); bản nháp, bản chờ duyệt, bản đang hiệu lực tách bạch.
+### 4.2 Key Benefits (Customer Value)
+  - Chủ động: đổi hub, mở bán, bật gian hàng bằng cấu hình.
+  - An toàn: thay đổi khách thấy qua người thứ hai duyệt, có nhật ký.
+  - Quen tay: trang mới theo mẫu hiện có.
+### 4.3 Bản đồ cấu hình
+Trang và route của từng đối tượng: dòng Platform của US. EP_PEVT, EP_POFR, EP_PBKG, EP_PACC thuộc PRD-MKP-07; số 01 đến 05 ở cột hai là PRD-MKP-01 đến 05.
+Đối tượng cấu hình | PRD khách hàng (mã Epic) | Soạn ở đâu | Duyệt ở đâu
+Bố cục hub và khối "Trải nghiệm trước khi mua" | 01 EP_MHUB, EP_MEXP; 04 EP_BDIS; 05 EP_CCAR | EP_AHUB.US01 | EP_AHUB.US01
+Poster Nổi bật | 01 EP_MFEA; 03 EP_OPRM | EP_AHUB.US01 | EP_AHUB.US01
+Nhóm và ô Gian hàng | 01 EP_MSTO; 04 EP_BDIS; 05 EP_CCAR | EP_ASTO.US01 | EP_ASTO.US01
+Nhóm thẻ "VinClub chọn cho bạn" | 01 EP_MPIK | EP_APIK.US01 | EP_APIK.US01
+Sự kiện (trường theo PRD-MKP-00 mục 4.2) | 02 EP_EDIS, EP_ESEL, EP_EPAY; 01 EP_MRAI | Merchant: EP_PEVT; tạo hộ: EP_AEVT.US02 | EP_AEVT.US01
+Tham số bán vé (EP_AEVT.US03 AC 01 đến AC 05); tạm dừng, mở lại bán | 02 EP_EQUE, EP_ESEL, EP_ETIX; 01 EP_MFEA | EP_AEVT.US03 (đề xuất: EP_PEVT) | EP_AEVT.US03
+Xử lý đơn mua vé: hủy, cấp lại vé, hoàn tác soát vé, hoàn tiền, đánh dấu | 02 EP_ETIX, mục 5.3 | EP_ATIX.US01 | EP_ATIX.US01
+Loại ưu đãi | 03 EP_ODIS; 01 EP_MRAI | EP_AOFR.US01 | EP_AOFR.US01
+Ưu đãi hiển thị trên Mua sắm | 03 EP_ODIS, EP_OMIN; 01 EP_MRAI | EP_AOFR.US01 | EP_AOFR.US01
+Poster ưu đãi, flash sale, trang ưu đãi của thương hiệu | 03 EP_OPRM; 01 EP_MFEA | EP_POFR | EP_AOFR.US02
+Chức năng Mua sắm theo Merchant/PnL | PRD-MKP-07 EP_PACC | EP_AMER.US01 | EP_AMER.US01
+Giai đoạn 1: hai form và yêu cầu đăng ký | 04 EP_BREG; 05 EP_CREG | EP_ALED.US01 | Theo PRD_Form_thu_lead
+Giai đoạn sau: dịch vụ đặt lịch, quy tắc chung, consent, điều kiện tham gia | 04 EP_BBOK, EP_BMNG; 05 EP_CBOK, EP_CMNG; 01 EP_MEXP | EP_ABKG.US01 | EP_ABKG.US01
+Giai đoạn sau: điểm hẹn (gắn với Cửa hàng), mẫu xe, nội dung 3D; sa bàn theo PRD Sa bàn (sẽ viết sau) | 04 EP_BDIS, EP_BSAB; 05 EP_CCAR, EP_CSHR | EP_PBKG | EP_ABKG.US01
+Giai đoạn sau: khung giờ, sức chứa, ngày nghỉ | 04 EP_BBOK; 05 EP_CBOK | EP_PBKG | Không qua duyệt (EP_ABKG.US01 AC 06)
+## 5. User Stories & Requirements
+### 5.1 Must-Have (MVP)
+Quy ước chung từ Admin Portal hiện có và Loyalty VX. QƯ1, QƯ2, QƯ6, QƯ7, QƯ8 áp cho mọi trang; thay đổi khách thấy đi qua QƯ3, QƯ4, trừ khi US ghi "hiệu lực ngay".
+  - QƯ1 Truy cập: đăng nhập SSO (PRD02 EP_BAUT); chip "Phạm vi hiện tại"; quyền cấp ở "Quản lý phân quyền", nhóm quyền mới: mã [TBU]. Thiếu quyền hoặc ngoài phạm vi: không trả dữ liệu, kể cả qua URL.
+  - QƯ2 Trạng thái màn: phân biệt đang tải, "Không có dữ liệu", lỗi tải (có "Thử lại"), thiếu quyền, đang xử lý; "không tìm thấy" khác "lỗi tra cứu".
+  - QƯ3 Maker–Checker: gửi duyệt tạo một yêu cầu ở "Trung tâm phê duyệt", bản đang hiệu lực không đổi; người gửi không tự duyệt; chi tiết yêu cầu có tab "Thay đổi · Thông tin · Kết quả áp dụng" và nút "Từ chối · Phê duyệt"; lý do bắt buộc ở cả hai; từ chối thì về "Nháp"; mỗi đối tượng một yêu cầu đang chờ; điều kiện kiểm tra lại lúc áp dụng.
+  - QƯ4 Soạn → xem trước → xuất bản: bản nháp tách khỏi bản khách đang thấy; tham chiếu không hợp lệ bị đánh dấu và chặn gửi duyệt; App nhận bản mới ở lần làm mới kế tiếp.
+  - QƯ5 Vòng đời (như "CHIẾN DỊCH"): "Nháp → Chờ phê duyệt → Chờ kích hoạt → Đang hoạt động → Tạm dừng / Đã hoàn thành"; sự kiện thêm Đã hủy (EP_AEVT.US01 AC 07).
+  - QƯ6 Lưu: hộp thoại xác nhận có "Hủy" và nút động từ; toast "Đã lưu"; lỗi thì giữ dữ liệu đã nhập; gửi lại không tạo bản ghi thứ hai; dữ liệu đã đổi thì báo xung đột.
+  - QƯ7 Nhật ký: tab "Lịch sử hoạt động" ghi người, thời điểm, trước và sau, kết quả, lý do; dữ liệu cá nhân che theo quyền ("Đã che / Đầy đủ").
+  - QƯ8 Archetype: trang list có breadcrumb "Trang chủ > …", thẻ lọc kết thúc bằng "Tìm kiếm · Đặt lại", thẻ bảng "Hiển thị 10 / N <đối tượng>", cột cuối "Thao tác", phân trang "10 / trang"; trang detail có thẻ header và các tab.
+#### 5.1.1 Epic 1 - Cấu hình hub và Nổi bật
+Vận hành cấu hình bố cục hub và rail Nổi bật.
+Mã Epic: UF_MOPS.EP_AHUB
+#### US List
+US_ID | User Story | Priority | Effort
+EP_AHUB.US01 | Là nhân sự vận hành, tôi muốn bật/tắt, xếp thứ tự section và poster Nổi bật để khách thấy đúng bố cục và nội dung còn hiệu lực. | P0 | L
+#### US Detail
+##### EP_AHUB.US01 - Cấu hình bố cục hub và poster Nổi bật
+Mục | Nội dung
+Mã US | EP_AHUB.US01
+Tên US | Cấu hình bố cục hub và poster Nổi bật
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn bật/tắt, xếp thứ tự section và poster Nổi bật để khách thấy đúng bố cục và nội dung còn hiệu lực.
+Pre-condition | 
+  - Platform: Admin Portal › "QUẢN LÝ NỘI DUNG › Quản lý hiển thị" (/content/display-settings, list → detail): hiện có; mới: Loại hiển thị "Bố cục hub Mua sắm", "Nổi bật Mua sắm".
+Post-condition | 
+  - Bản đã duyệt thành bản khách đang thấy; bản trước được lưu.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Bấm "Tạo mới" hoặc "Chỉnh sửa".
+  - Sửa section, khối, poster ở tab "Thông tin hiển thị"; "Xem trước".
+  - "Gửi duyệt"; yêu cầu vào tab "Nội dung Mua sắm".
+Design/Mockup | Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Sáu section (Nổi bật, Gian hàng, VinClub chọn cho bạn, Trải nghiệm trước khi mua, Sự kiện, Tất cả ưu đãi) bật/tắt và đổi thứ tự được; header không tắt được. Bản khởi tạo theo thứ tự này.
+    AC 02: Khối "Trải nghiệm trước khi mua": chọn poster sa bàn; bật/tắt, đặt nhãn và dòng mô tả từng dòng dịch vụ; gắn điểm hẹn mà dòng "Đặt lịch xem nhà mẫu" mở (giai đoạn sau). Chỉ chọn được dịch vụ đang bật, điểm hẹn đã duyệt (EP_ABKG.US01). Điểm hẹn của dòng bị tạm dừng nhận lịch khi điểm hẹn khác còn nhận lịch: đích không hợp lệ, dòng mở màn hình Dự án BĐS (PRD-MKP-04 EP_BDIS.US01). Nhãn "xem xe 3D", "Miễn phí" do App tự tính, không nhập ở đây. Trong giai đoạn 1, dòng của dịch vụ Xem nhà mẫu mang nhãn "Đăng ký xem nhà mẫu"; dòng mô tả của hai dòng dịch vụ không nêu việc đơn vị gọi xác nhận lịch hẹn; đích của hai dòng là một Form ID (EP_ALED.US01); ô Gian hàng và thẻ gợi ý của dịch vụ mở cùng form đó. Phần điểm hẹn áp dụng từ giai đoạn sau.
+    AC 03: Poster Nổi bật có ba loại: ưu đãi/flash sale (chỉ poster đã duyệt ở EP_AOFR.US02), sa bàn ảo, sự kiện HOT (chỉ sự kiện có nhãn HOT đã duyệt ở EP_AEVT.US03).
+    AC 04: Mỗi poster có đích, thứ tự, lịch bắt đầu và kết thúc, đối tượng theo hạng, bật/tắt. Poster ưu đãi, sự kiện lấy ảnh, tiêu đề, giá từ đối tượng gốc; poster sa bàn nhập ảnh 16:9, nhãn, tiêu đề, dòng mô tả. Rail không quyết định trang ưu đãi của thương hiệu (EP_AOFR.US02 AC 04).
+    AC 05: Đích không hợp lệ (chưa duyệt, tạm dừng, đã kết thúc, đã diễn ra, Đã hủy, Đã thu hồi) và lịch kết thúc trước lịch bắt đầu chặn gửi duyệt. Sự kiện tạm dừng bán vẫn là đích hợp lệ (nhãn Tạm dừng bán). Sau xuất bản, poster tắt, ngoài lịch hoặc có đích hết hiệu lực không tới khách và được đánh dấu để thay.
+    AC 06: Cấu hình chung: ảnh thay thế khi ảnh lỗi; số phần tử tối đa mỗi rail [TBU] (giá trị prototype, cần chốt: 4 poster).
+    AC 07: Xem trước dựng hub từ bản nháp theo một hạng và một thời điểm được chọn; section sẽ rỗng được đánh dấu "sẽ ẩn".
+    AC 08: Danh sách giữ nguyên cột hiện có; chi tiết giữ "Chỉnh sửa · Ngừng hoạt động", thêm "Xem trước", "Gửi duyệt" và chỉ rõ bản nháp, bản chờ duyệt, bản khách đang thấy. Khôi phục bản liền trước là một yêu cầu duyệt mới.
+Logic xử lý | 
+  - Thứ tự dùng khối "Thiết lập thứ tự hiển thị (từ trái sang phải)" hiện có; lịch, đối tượng theo hạng, xem trước, bản nháp là phần thêm. Bố cục và Nổi bật là hai cấu hình, xuất bản độc lập. App lọc lịch, đối tượng lúc hiển thị (PRD-MKP-01 EP_MHUB.US01). Đối tượng ngoài hạng: [TBU] (Q9).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: section (mã, bật/tắt, thứ tự); khối Trải nghiệm; poster (loại, đối tượng gốc, lịch, hạng, thứ tự, trạng thái); ảnh thay thế.
+  - Đầu ra: bản nháp, bản xuất bản (phiên bản, người, thời điểm), trạng thái của đích.
+Corner Cases | 
+  - Tắt mọi section → cảnh báo hub chỉ còn header; vẫn gửi duyệt được.
+  - Sự kiện bị gỡ nhãn HOT hoặc poster ưu đãi bị thu hồi → poster ngừng hiển thị, bị đánh dấu.
+#### 5.1.2 Epic 2 - Quản lý Gian hàng
+Vận hành quản lý nhóm, ô và trạng thái từng ô.
+Mã Epic: UF_MOPS.EP_ASTO
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ASTO.US01 | Là nhân sự vận hành, tôi muốn sắp xếp nhóm, ô và đặt trạng thái từng ô để khách chỉ mở được gian hàng đã sẵn sàng. | P0 | M
+#### US Detail
+##### EP_ASTO.US01 - Quản lý nhóm và ô Gian hàng
+Mục | Nội dung
+Mã US | EP_ASTO.US01
+Tên US | Quản lý nhóm và ô Gian hàng
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn sắp xếp nhóm, ô và đặt trạng thái từng ô để khách chỉ mở được gian hàng đã sẵn sàng.
+Pre-condition | 
+  - Platform: Admin Portal › "QUẢN LÝ NỘI DUNG › Quản lý hiển thị" (/content/display-settings, list → detail): hiện có; mới: Loại hiển thị "Gian hàng Mua sắm".
+Post-condition | 
+  - Bản Gian hàng đã duyệt được xuất bản.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Mở cấu hình "Gian hàng Mua sắm", bấm "Chỉnh sửa".
+  - Sửa nhãn, icon, đích, thứ tự, trạng thái.
+  - "Xem trước", "Gửi duyệt".
+Design/Mockup | Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Nhóm: mã, tên, thứ tự. Ô: mã, nhãn, icon, nhóm, thứ tự, đích, trạng thái Hoạt động / Sắp có / Ẩn.
+    AC 02: Ô Hoạt động bắt buộc có đích chọn từ danh mục đích App công bố (PRD-MKP-01 EP_MHUB.US02); đích không hợp lệ chặn gửi duyệt. Ô Sắp có không cần đích; ô Ẩn không tới App.
+    AC 03: Xem trước lưới 4 cột cảnh báo nhãn dài quá 2 dòng và nhóm không còn ô hiển thị (App ẩn cả tên nhóm). Icon thiếu hoặc lỗi thì dùng icon mặc định đã duyệt.
+    AC 04: MVP: ô lấy từ cấu hình; vận hành đổi trạng thái, thứ tự, thêm, ẩn ô không cần phát hành App với các đích mà App đã cài đặt nhận biết được; đích App chưa nhận biết được thì ô hiển thị Sắp có.
+    AC 05: Post-MVP chỉ gồm loại đích mới (mini-app, trang web) và phiên bản App tối thiểu của đích (PRD-MKP-01 EP_MSTO.US03); loại đích được phép [TBU] (Q9).
+Logic xử lý | 
+  - Khởi tạo: hai nhóm, 12 ô theo PRD-MKP-01 EP_MSTO.US01; Đặt lịch khám và nhóm Dịch vụ thiết yếu ở Sắp có. Ô Khách sạn, Vui chơi khi luồng Vinpearl × VinWonders chưa sẵn sàng: [TBU] (PRD-MKP-01 Q10).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: nhóm và ô với các trường ở AC 01.
+  - Đầu ra: bản xuất bản; lượt chạm theo mã ô (EP_ARPT).
+Corner Cases | 
+  - Đích hết hiệu lực sau khi xuất bản → màn cảnh báo; App theo EP_MHUB.US01 AC 06.
+#### 5.1.3 Epic 3 - Tuyển chọn "VinClub chọn cho bạn"
+Bản MVP: vận hành chọn tay nhóm thẻ gợi ý.
+Mã Epic: UF_MOPS.EP_APIK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_APIK.US01 | Là nhân sự vận hành, tôi muốn chọn tay các thẻ gợi ý kèm lý do, đối tượng và lịch để khách thấy gợi ý đúng và có lý do thật. | P0 | M
+#### US Detail
+##### EP_APIK.US01 - Tuyển chọn thẻ "VinClub chọn cho bạn"
+Mục | Nội dung
+Mã US | EP_APIK.US01
+Tên US | Tuyển chọn thẻ "VinClub chọn cho bạn"
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn chọn tay các thẻ gợi ý kèm lý do, đối tượng và lịch để khách thấy gợi ý đúng và có lý do thật.
+Pre-condition | 
+  - Platform: Admin Portal › "QUẢN LÝ NỘI DUNG › Quản lý hiển thị" (/content/display-settings, list → detail): hiện có; mới: Loại hiển thị "VinClub chọn cho bạn".
+Post-condition | 
+  - Danh sách chọn thủ công đã duyệt được xuất bản.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Thêm thẻ, chọn loại và đối tượng gốc.
+  - Nhập lý do, đối tượng, lịch, thứ tự.
+  - Xem trước, gửi duyệt.
+Design/Mockup | Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Loại thẻ: sự kiện, ưu đãi, sa bàn, dự án BĐS, lái thử; đối tượng gốc đã duyệt, đang hiệu lực: sự kiện (EP_AEVT), Chiến dịch Mã khuyến mại trên Mua sắm (EP_AOFR.US01), sa bàn (PRD Sa bàn, sẽ viết sau), điểm hẹn nhà mẫu (thẻ dự án BĐS), mẫu xe (thẻ lái thử) (EP_ABKG.US01, giai đoạn sau). Ở giai đoạn 1, thẻ dự án BĐS và thẻ lái thử mở thẳng form của dịch vụ (EP_ALED.US01); [Giả định] ảnh và tiêu đề của hai loại thẻ này do nhân sự vận hành nhập khi soạn thẻ. Giá, số VPoint, ảnh lấy từ đối tượng gốc lúc hiển thị, không nhập tay. Đích theo loại thẻ: thẻ sa bàn mở sa bàn, thẻ dự án BĐS mở màn hình Dự án BĐS (PRD-MKP-00 mục 4.4).
+    AC 02: Lý do hiển thị bắt buộc. Quy tắc hệ thống: lý do nhắc tới hạng (ví dụ "Presale hạng Gold") chỉ lưu được khi đối tượng của thẻ là đúng hạng đó. Hướng dẫn cho người duyệt: từ chối lý do dựa trên hành vi cá nhân (PRD-MKP-01 EP_MPIK.US01 AC 03).
+    AC 03: Mỗi thẻ có đối tượng (mọi khách hoặc một số hạng), lịch, thứ tự, bật/tắt; đầu ra ghi theo từng thẻ có bị giới hạn theo hạng hay không (dòng "Theo hạng … của bạn", PRD-MKP-01 EP_MPIK.US01 AC 04). Số thẻ tối đa [TBU] (giá trị prototype, cần chốt: 5).
+    AC 04: Đích "Xem tất cả" của section là tùy chọn; để trống thì App ẩn lối vào này.
+    AC 05: Thẻ có đối tượng gốc hết hiệu lực bị đánh dấu và chặn gửi duyệt; xem trước theo hạng như EP_AHUB.US01 AC 07.
+Logic xử lý | 
+  - Khách cùng đối tượng thấy cùng nhóm thẻ. Dòng giải thích trên App do App sinh, không nhập tay.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: thẻ (loại, mã đối tượng gốc, lý do, hạng, lịch, thứ tự, trạng thái); đích "Xem tất cả".
+  - Đầu ra: danh sách chọn thủ công đã xuất bản (mỗi thẻ kèm thuộc tính giới hạn theo hạng); lượt xem, lượt chạm theo thẻ.
+Corner Cases | 
+  - Mọi thẻ hết hiệu lực → section tự ẩn trên App; màn cảnh báo danh sách chọn thủ công không còn thẻ.
+#### 5.1.4 Epic 4 - Quản lý sự kiện và cấu hình bán vé
+Sự kiện đều qua duyệt; tham số bán vé do VinClub kiểm soát.
+Mã Epic: UF_MOPS.EP_AEVT
+#### US List
+US_ID | User Story | Priority | Effort
+EP_AEVT.US01 | Là nhân sự vận hành, tôi muốn theo dõi sự kiện theo trạng thái và đưa qua bước duyệt để khách chỉ thấy sự kiện đã được VinClub duyệt. | P0 | L
+EP_AEVT.US02 | Là nhân sự vận hành, tôi muốn tạo hộ hoặc sửa sự kiện cùng đợt mở bán, khu vực, giá, số lượng vé để dữ liệu khách thấy đầy đủ và đúng. | P0 | L
+EP_AEVT.US03 | Là nhân sự vận hành, tôi muốn đặt tham số bán vé do VinClub kiểm soát và tạm dừng bán khi cần để mở bán công bằng và xử lý được sự cố. | P0 | L
+#### US Detail
+##### EP_AEVT.US01 - Danh sách sự kiện, vòng đời và duyệt
+Mục | Nội dung
+Mã US | EP_AEVT.US01
+Tên US | Danh sách sự kiện, vòng đời và duyệt
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn theo dõi sự kiện theo trạng thái và đưa qua bước duyệt để khách chỉ thấy sự kiện đã được VinClub duyệt.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "SỰ KIỆN" (sau "CHIẾN DỊCH") › "Danh sách sự kiện" (/events, list → detail có tab): mới, dựng theo "Danh sách chiến dịch".
+  - Sự kiện do Merchant gửi (PRD-MKP-07 EP_PEVT) hoặc vận hành tạo hộ (EP_AEVT.US02).
+Post-condition | 
+  - Duyệt: Chờ kích hoạt rồi Đang hoạt động. Từ chối: về Nháp, bên gửi thấy lý do.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Lọc danh sách, mở sự kiện.
+  - Gửi duyệt sự kiện tạo hộ, hoặc mở yêu cầu của Merchant ở "Trung tâm phê duyệt".
+  - Người duyệt duyệt hoặc từ chối kèm lý do.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Danh sách chiến dịch (list → detail).
+Acceptance Criteria | AC 01: Bộ lọc theo mẫu "Danh sách chiến dịch", thay bằng "Tìm kiếm sự kiện", "Đơn vị tổ chức". Cột "Tên sự kiện · Trạng thái · Mã sự kiện · Đơn vị tổ chức · Đơn vị sở hữu vé · Lịch diễn ra · Đợt mở bán gần nhất · Trạng thái khách thấy · Nguồn · HOT · Vé đã bán · Thao tác"; "Nguồn" là Merchant gửi hoặc tạo hộ.
+    AC 02: Theo trạng thái: Nháp → sửa, gửi duyệt; Chờ phê duyệt → chỉ xem; Chờ kích hoạt → tự sang Đang hoạt động khi tới "Thời điểm hiển thị" (để trống thì Đang hoạt động ngay khi được duyệt); Đang hoạt động → sửa qua yêu cầu mới, tạm dừng bán (EP_AEVT.US03); hết ngày diễn ra → Đã hoàn thành; yêu cầu hủy sự kiện được duyệt → Đã hủy (AC 07).
+    AC 03: Mọi sự kiện, kể cả tạo hộ, phải được người khác duyệt ở tab "Sự kiện" của "Trung tâm phê duyệt" trước khi khách thấy. Chi tiết sự kiện có tab "Báo cáo hoạt động · Cài đặt sự kiện · Khu vực và giá vé · Tham số bán vé · Lịch sử phê duyệt · Lịch sử hoạt động"; tab "Thay đổi" của yêu cầu hiện đủ các phần đó.
+    AC 04: Chỉ mở bán được khi có đợt, khu vực có giá, điều khoản đổi, hủy, hoàn và tham số bán vé đã duyệt. Thiếu các mục này vẫn duyệt được để hiển thị lịch, với thuộc tính "chưa cập nhật chi tiết" hoặc "Không bán qua VinClub". Đợt mở bán không bắt buộc khi gửi duyệt; chưa có đợt thì portal báo việc bán chưa mở, App hiển thị "Chưa có lịch mở bán"; tới giờ mở mà chưa duyệt đủ thì App hiển thị Sắp mở bán, không hiển thị thời điểm đã qua (PRD-MKP-00 mục 4.2).
+    AC 05: Từ chối: Merchant thấy lý do trên Merchant Portal và gửi lại. Sửa sự kiện Đang hoạt động: bản đang hiệu lực giữ nguyên tới khi bản sửa được duyệt.
+    AC 06: Đổi lịch diễn ra, địa điểm, khu vực của sự kiện đã có đơn Thành công: màn duyệt nêu số đơn, số vé bị ảnh hưởng; sau duyệt, khách có đơn nhận thông báo loại vé (PRD-MKP-02 mục 5.3) và một lô việc được mở ở EP_ATIX.US01.
+    AC 07: Hủy sự kiện: [Giả định] đơn vị tổ chức gửi yêu cầu (EP_PEVT; tạo hộ: vận hành gửi), VinClub duyệt ở tab "Sự kiện", màn duyệt nêu số đơn, số vé bị ảnh hưởng. Khi duyệt: sự kiện Đã hủy; vé Hết hiệu lực ngay, không hiển thị QR; chi tiết sự kiện và vé nêu rõ sự kiện đã hủy; khách hàng có đơn nhận thông báo loại vé (PRD-MKP-02 mục 5.4); đơn Thành công được hủy theo lô và hoàn tiền (EP_ATIX.US01 AC 07, AC 09).
+Logic xử lý | 
+  - Trạng thái khách thấy (Đang mở bán chỉ khi có đợt đang thực sự bán, Sắp mở bán, Tạm dừng bán, "Chưa có lịch mở bán", Đã hủy) do hệ thống tính theo PRD-MKP-00 mục 4.2, không nhập tay (PRD-MKP-02 EP_EDIS.US01 AC 07).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: bộ lọc; quyết định duyệt, lý do.
+  - Đầu ra: danh sách, chi tiết, yêu cầu duyệt.
+Corner Cases | 
+  - Hết ngày diễn ra khi còn Chờ phê duyệt → yêu cầu tự đóng.
+  - Merchant bị tắt chức năng Sự kiện → sự kiện đang bán giữ nguyên; đơn vị chỉ xem (EP_AMER.US01 AC 03).
+##### EP_AEVT.US02 - Tạo, sửa sự kiện, khu vực, giá và số lượng vé
+Mục | Nội dung
+Mã US | EP_AEVT.US02
+Tên US | Tạo, sửa sự kiện, khu vực, giá và số lượng vé
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn tạo hộ hoặc sửa sự kiện cùng đợt mở bán, khu vực, giá, số lượng vé để dữ liệu khách thấy đầy đủ và đúng.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "SỰ KIỆN" › "Tạo sự kiện mới" (/events/create, wizard) và tab "Cài đặt sự kiện", "Khu vực và giá vé" của chi tiết sự kiện: mới, dựng theo "Tạo chiến dịch mới".
+  - Đơn vị tổ chức đã được bật chức năng Sự kiện (EP_AMER.US01).
+Post-condition | 
+  - Sự kiện ở Nháp, sẵn sàng gửi duyệt ở EP_AEVT.US01.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Bước "Cài đặt chung": thông tin, lịch diễn ra.
+  - Bước "Lịch và đợt mở bán", rồi "Khu vực và giá vé".
+  - Bước "Hoàn tất": xem lại; "Lưu nháp" hoặc gửi duyệt.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Tạo chiến dịch mới (type-picker → wizard).
+Acceptance Criteria | AC 01: Trường: tên, ảnh, mô tả, thành phố, địa điểm, quy mô, đơn vị tổ chức, đơn vị sở hữu vé (ví dụ VP-OTA), có bán qua VinClub hay không, thuộc tính "chưa cập nhật chi tiết", yêu cầu Pre-checkin, điều khoản đổi, hủy, hoàn do đơn vị tổ chức cung cấp, "Thời điểm hiển thị" (không bắt buộc). Trường dùng chung với form Merchant Portal (PRD-MKP-00 mục 4.2).
+    AC 02: Lịch diễn ra và lịch mở bán nhập ngày giờ hoặc chỉ tháng; chỉ tháng thì App hiện nhãn tháng, không suy đoán ngày.
+    AC 03: Đợt mở bán (một hoặc nhiều): tên không trùng, thời điểm mở trước lịch diễn ra, thời điểm đóng nếu có. Hạng tối thiểu của đợt không nhập ở form này (tham số bán vé, EP_AEVT.US03 AC 02).
+    AC 04: "Không bán qua VinClub": không khai đợt, khu vực, giá; App hiện lịch, không có CTA mua.
+    AC 05: Khu vực: tên, hạng vé (VVIP, VIP, PREMIUM, GA, CAT), ngồi hoặc đứng, giá, số lượng vé, quyền lợi kèm theo, đợt áp dụng. Số vé còn lại = số lượng vé − số vé đã bán − số vé đang giữ; hệ thống tính, không nhập. Giá trống thì App hiện "Giá chưa cập nhật"; không hiển thị số bịa.
+    AC 06: Số lượng vé và sơ đồ chỗ: nếu hệ thống gốc là hệ thống vé của đơn vị sở hữu vé, màn chỉ hiện số đồng bộ kèm thời điểm, không cho sửa; nếu là VinClub, vận hành nhập và sửa qua duyệt; đầu vào của sơ đồ chỗ (hàng, ghế, trạng thái từng chỗ) và cách nhập: [TBU - Kiến trúc]. Hệ thống gốc: [TBU] (Q1).
+    AC 07: [Giả định] Giảm số lượng vé xuống dưới số đã bán và đang giữ bị chặn. Đổi giá khi đợt đang mở chỉ áp cho lượt giữ chỗ tạo sau khi duyệt.
+    AC 08: [Giả định] Mỗi sự kiện có một bên soạn: sự kiện Merchant gửi chỉ sửa trên Merchant Portal (vận hành trả về kèm lý do); sự kiện tạo hộ chỉ sửa ở đây. Chức năng Sự kiện của đơn vị bị tắt: đơn vị chỉ xem (EP_AMER.US01 AC 03); ai sửa sự kiện đang chạy lúc đó: [TBU - Product Owner].
+Logic xử lý | 
+  - Trạng thái khu vực (Còn vé, Sắp hết, Hết vé) do hệ thống tính từ số vé còn lại và ngưỡng ở EP_AEVT.US03. Sự kiện không có sơ đồ chỗ: [TBU] (PRD-MKP-02 Q14).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: các trường ở AC 01-05.
+  - Đầu ra: sự kiện (mã, trạng thái, nguồn, bên soạn), đợt, khu vực, số vé còn lại kèm thời điểm đồng bộ.
+Corner Cases | 
+  - Đồng bộ số vé còn lại lỗi → giữ số gần nhất kèm thời điểm và cảnh báo; không tự đặt về 0.
+  - Khởi tạo bằng 8 sự kiện của team sự kiện (06/11/2026); giá, sơ đồ chỗ của prototype không nhập.
+##### EP_AEVT.US03 - Tham số bán vé, tạm dừng và mở lại bán
+Mục | Nội dung
+Mã US | EP_AEVT.US03
+Tên US | Tham số bán vé, tạm dừng và mở lại bán
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn đặt tham số bán vé do VinClub kiểm soát và tạm dừng bán khi cần để mở bán công bằng và xử lý được sự cố.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "SỰ KIỆN" › chi tiết sự kiện › tab "Tham số bán vé"; nút header "Tạm dừng bán", "Mở lại bán": mới.
+  - Sự kiện bán qua VinClub, có ít nhất một đợt.
+Post-condition | 
+  - Tham số đã duyệt áp dụng cho đợt; lệnh tạm dừng có hiệu lực.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Nhập tham số theo sự kiện hoặc từng đợt.
+  - Gửi duyệt; người duyệt quyết định trước giờ mở bán.
+  - Có sự cố thì tạm dừng bán; mở lại qua duyệt.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Chi tiết chiến dịch (detail + tab).
+Acceptance Criteria | AC 01: Phòng chờ theo đợt: bật/tắt; hạn vào chọn vé khi tới lượt; thời gian giữ vị trí khi rời màn hoặc mất kết nối; Thời điểm mở phòng chờ trước giờ mở bán (đếm ngược, chưa có vị trí; PRD-MKP-02 EP_EQUE.US01). Giá trị [TBU] (Q5).
+    AC 02: Presale theo hạng: Hạng tối thiểu của đợt (đơn vị tổ chức không nhập), số nhóm ưu tiên, hạng của mỗi nhóm ưu tiên (Member, Gold, Platinum, Diamond), thứ tự phục vụ; mỗi hạng thuộc đúng một nhóm ưu tiên. Cách chia của prototype, cần chốt: Diamond, Platinum vào ngay khi mở bán; Gold trước Member.
+    AC 03: Thời gian giữ chỗ (giá trị prototype, cần chốt: 8 phút); Hạng tối thiểu được chọn lại ngay (ví dụ Platinum, cần xác nhận, Q5): từ hạng này trở lên được chọn lại ngay khi hết giờ giữ chỗ mà lượt vào chọn vé còn hiệu lực, thấp hơn thì xếp hàng lại (PRD-MKP-02 EP_EQUE.US01); giới hạn vé mỗi khách (prototype: 2) và phạm vi tính theo sự kiện hay theo đợt [TBU]; ngưỡng "Sắp hết" [TBU] (prototype: dưới 10% sức chứa hoặc từ 12 chỗ trở xuống).
+    AC 04: Nhãn HOT theo sự kiện; chỉ sự kiện có nhãn HOT đã duyệt mới hiện huy hiệu "HOT" trên App và chọn được làm poster (EP_AHUB.US01). "Sự kiện nổi bật" của App là sự kiện có nhãn HOT (PRD-MKP-02 EP_EDIS.US01); [Giả định] nhiều sự kiện HOT thì poster trên cùng là sự kiện mở bán sớm nhất, hoặc diễn ra sớm nhất nếu tất cả đã mở bán.
+    AC 05: Pre-checkin: khoảng thời gian N ngày trước sự kiện và giờ đóng [TBU]; chỉ nhập được khi sự kiện bật "yêu cầu Pre-checkin".
+    AC 06: Merchant xem tham số và gửi đề xuất trên Merchant Portal (EP_PEVT). Đề xuất là một ghi chú dạng văn bản hiển thị ở tab này kèm nguồn, không tự tạo bản nháp; chỉ có hiệu lực khi vận hành nhập tham số, gửi duyệt và được duyệt.
+    AC 07: [Giả định] Tham số của đợt đang mở bán chỉ sửa được khi đang tạm dừng bán; thay đổi áp cho lượt giữ chỗ tạo sau khi duyệt.
+    AC 08: Tạm dừng bán theo sự kiện hoặc đợt: bắt buộc lý do, hiệu lực ngay, người duyệt được báo; đơn vị tổ chức cũng tạm dừng được trên Merchant Portal (EP_PEVT), vận hành được thông báo. Mở lại bán, đổi lịch đợt và hủy sự kiện (kể cả yêu cầu của đơn vị) phải qua duyệt ở tab "Sự kiện" (EP_AEVT.US01 AC 07). Khi tạm dừng: không nhận lượt giữ chỗ, thanh toán mới; phòng chờ giữ vị trí; đơn Chờ thanh toán xử lý tới kết quả cuối; khách hàng thấy sự kiện kèm nhãn Tạm dừng bán, nút mua bị khóa. [Giả định] Tạm dừng không gửi thông báo, khách hàng ở phòng chờ hoặc đang giữ chỗ thấy trạng thái trên màn hình; mở lại bán gửi thông báo loại hàng đợi cho khách hàng đã bật "Nhắc tôi" và khách hàng ở phòng chờ hoặc đang giữ chỗ lúc tạm dừng; đổi lịch đợt gửi thông báo loại hàng đợi.
+Logic xử lý | 
+  - Khi tạm dừng bán, khách vẫn thấy sự kiện và lịch, không mua được. Lượt giữ chỗ đang mở lúc tạm dừng: [TBU] (Q6).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: tham số ở AC 01-05; lệnh tạm dừng, mở lại (phạm vi, lý do).
+  - Đầu ra: bản tham số đã duyệt theo phiên bản; trạng thái bán.
+Corner Cases | 
+  - Tới giờ mở bán mà tham số còn chờ duyệt → đợt dùng bản đã duyệt gần nhất; chưa có bản nào thì đợt không mở. Vận hành và người duyệt được cảnh báo trước [TBU] phút.
+#### 5.1.5 Epic 5 - Vận hành đơn mua vé
+CSKH tra cứu; vận hành xử lý thủ công qua duyệt.
+Mã Epic: UF_MOPS.EP_ATIX
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ATIX.US01 | Là CSKH hoặc nhân sự vận hành, tôi muốn tra đơn mua vé, vé và xử lý thủ công qua bước duyệt để trả lời đúng khách và xử lý sự cố mà không làm sai dữ liệu. | P0 | L
+#### US Detail
+##### EP_ATIX.US01 - Tra cứu đơn mua vé, vé và xử lý thủ công có duyệt
+Mục | Nội dung
+Mã US | EP_ATIX.US01
+Tên US | Tra cứu đơn mua vé, vé và xử lý thủ công có duyệt
+Mục tiêu của User | Là CSKH hoặc nhân sự vận hành, tôi muốn tra đơn mua vé, vé và xử lý thủ công qua bước duyệt để trả lời đúng khách và xử lý sự cố mà không làm sai dữ liệu.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "SỰ KIỆN" › "Đơn mua vé" (/events/orders, list → detail): mới; liên kết sang "Khách hàng VinClub" hiện có.
+Post-condition | 
+  - Tra cứu không đổi dữ liệu. Thao tác được duyệt áp dụng đúng một lần; khách nhận thông báo loại vé.
+User Flow (Steps) | Actor: CSKH (RL_SUP) · Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - CSKH tra đơn, xem vé và lịch sử; tạo yêu cầu xử lý nếu cần.
+  - Vận hành chọn thao tác, nhập lý do, gửi duyệt.
+  - Người duyệt quyết định; hệ thống áp dụng, báo khách.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Quản lý đơn hàng (list → detail).
+Acceptance Criteria | AC 01: Bộ lọc "Tìm kiếm theo · Giá trị tìm kiếm · Sự kiện · Trạng thái · Từ ngày · Đến ngày"; tìm theo Mã đơn mua vé, Mã vé (khớp chính xác), Số điện thoại, Mã khách hàng. Với tìm kiếm theo giá trị tự nhập, chưa nhập giá trị thì không trả danh sách và không gợi ý đơn gần giống; lọc theo Sự kiện, Trạng thái và khoảng ngày không cần giá trị tìm kiếm.
+    AC 02: Đơn hiện: mã, sự kiện, đợt, khu vực, chỗ, số vé, người nhận, tổng tiền, VPoint và ưu đãi đã dùng, trạng thái, kết quả thanh toán, mốc thời gian.
+    AC 03: Vé hiện: mã vé, trạng thái, thời điểm Pre-checkin, thời điểm và cổng soát vé (EP_PCHK). Portal không hiển thị hình QR.
+    AC 04: Danh sách "Cần xử lý": đơn Chờ thanh toán quá thời gian chờ tối đa [TBU], đơn của sự kiện đổi lịch hoặc hủy, yêu cầu do CSKH tạo; mỗi dòng ghi lý do. Mỗi sự kiện có bảng vé đã bán, đang giữ, còn lại theo khu vực để đối chiếu thủ công với hệ thống gốc.
+    AC 05: CSKH chỉ xem và tạo yêu cầu xử lý kèm ghi chú. Vận hành có bốn thao tác: hủy đơn (đơn → Đã hủy, vé → Hết hiệu lực, trả chỗ); cấp lại vé (vé về Đã lấy QR với QR mới cho cùng chỗ, QR cũ vô hiệu); hoàn tác soát vé (vé từ Đã soát vé về Đã lấy QR, cho lượt soát nhầm đơn vị chuyển tới từ EP_PCHK); đánh dấu đơn ("đã liên hệ khách", "chờ hoàn tiền thủ công", ghi chú).
+    AC 06: Hủy đơn, cấp lại vé và hoàn tác soát vé qua duyệt (QƯ3), lý do bắt buộc; đánh dấu không đổi trạng thái đơn, không cần duyệt. Vé Đã soát vé không hủy, không cấp lại được; hoàn tác soát vé chỉ thực hiện được trong thời hạn [TBU - vận hành sự kiện] sau lượt soát vé; đơn Chờ thanh toán chưa có kết quả cuối từ VinPay không hủy thủ công được trước ngưỡng [TBU].
+    AC 07: Sự kiện hủy hoặc đổi lịch (EP_AEVT.US01 AC 06, AC 07): hệ thống tạo một lô gồm mọi đơn Thành công; hủy cả lô là một yêu cầu duyệt nêu số đơn, số vé, tổng tiền; đơn trong lô chuyển sang Đã hủy; đơn lỗi thử lại riêng.
+    AC 08: Đơn bị hủy chưa hoàn tiền gắn "chờ hoàn tiền thủ công"; danh sách này xuất được cho bộ phận hoàn tiền [TBU] (Q7). Sau mỗi thao tác hủy đơn hoặc cấp lại vé được duyệt, khách hàng nhận thông báo loại vé "Đơn bị VinClub hủy" hoặc "Vé được cấp lại" (PRD-MKP-02 mục 5.4); đánh dấu đơn không tạo thông báo.
+    AC 09: Hoàn tiền cho sự kiện đã hủy: vận hành khởi tạo hoàn tiền cho lô đơn ở AC 07; yêu cầu hoàn tiền qua duyệt (QƯ3), nêu số đơn, tổng tiền. Hệ thống ghi tiến độ và kết quả hoàn tiền theo từng đơn mua vé. [Giả định] Trạng thái hoàn tiền từng đơn: Chờ hoàn tiền, Đang hoàn tiền, Đã hoàn tiền, Hoàn tiền thất bại; đơn vẫn ở Đã hủy; đơn thất bại thử lại riêng. Khách hàng nhận thông báo loại vé "Vé · đã hoàn tiền" (PRD-MKP-02 mục 5.4). Tiền hoàn có thể được chuyển vào ví của khách hàng trong VinClub (ví ở tab Tiện ích) để việc hoàn tiền diễn ra tự động; yêu cầu này được xây dựng trong giai đoạn này (31/12/2026) hoặc giai đoạn sau, [TBU - Product Owner] (Q7). [Giả định] VPoint và ưu đãi đã dùng trên đơn được hoàn lại theo Loyalty VX (EP_BPAY, EP_VUSE).
+Logic xử lý | 
+  - Trạng thái đơn và vé dùng đúng nhãn của PRD-MKP-02 (EP_EPAY, EP_ETIX). VPoint, voucher đã dùng của đơn bị hủy hoàn theo Loyalty VX (EP_BPAY, EP_VUSE); cách kích hoạt [TBU]. Nếu số vé còn lại thuộc hệ thống của đơn vị sở hữu vé: hiện mã tham chiếu bên đó; hủy, cấp lại phải được bên đó xác nhận rồi mới báo thành công (Q1). Đối soát tự động: EP_ATIX.US02. Đơn mua vé có hiện thêm ở "Quản lý đơn hàng" hay không: [TBU] (Q3).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: tiêu chí tra cứu; mã đơn hoặc lô, thao tác, lý do.
+  - Đầu ra: đơn, vé, thanh toán, lịch sử; yêu cầu duyệt, kết quả từng đơn; tiến độ và trạng thái hoàn tiền từng đơn.
+Corner Cases | 
+  - Đơn thuộc sự kiện ngoài phạm vi được cấp → không lộ tên khách, nội dung đơn.
+  - Mất phản hồi khi áp dụng → tra trạng thái trước khi gửi lại; không hủy, cấp lại hai lần. Khi QR cũ của vé được cấp lại được quét tại cổng, hệ thống trả kết quả "Mã QR đã được thay thế" (EP_PCHK).
+#### 5.1.6 Epic 6 - Ưu đãi trên Mua sắm
+Phân loại, hiển thị ưu đãi Loyalty VX; duyệt poster thương hiệu.
+Mã Epic: UF_MOPS.EP_AOFR
+#### US List
+US_ID | User Story | Priority | Effort
+EP_AOFR.US01 | Là nhân sự vận hành, tôi muốn gán Loại ưu đãi và chọn ưu đãi hiện trên Mua sắm để khách lọc được ưu đãi và không gặp lưới trống. | P0 | M
+EP_AOFR.US02 | Là người duyệt, tôi muốn kiểm tra poster và trang ưu đãi thương hiệu gửi trước khi hiển thị để khách không gặp mã, điều kiện hoặc giờ mở sai. | P0 | M
+#### US Detail
+##### EP_AOFR.US01 - Loại ưu đãi và ưu đãi hiển thị trên Mua sắm
+Mục | Nội dung
+Mã US | EP_AOFR.US01
+Tên US | Loại ưu đãi và ưu đãi hiển thị trên Mua sắm
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn gán Loại ưu đãi và chọn ưu đãi hiện trên Mua sắm để khách lọc được ưu đãi và không gặp lưới trống.
+Pre-condition | 
+  - Platform: Admin Portal › "CHIẾN DỊCH › Danh sách chiến dịch" (/campaigns), "Tạo chiến dịch mới": hiện có; mới: trường "Loại ưu đãi" trong thẻ "Thông tin hiển thị" của Chiến dịch Mã khuyến mại. "Quản lý hiển thị": hiện có; mới: Loại hiển thị "Ưu đãi trên Mua sắm".
+  - Chiến dịch Đổi điểm thưởng có quy tắc đổi thành mã khuyến mại liên kết tới Chiến dịch Mã khuyến mại (Loyalty VX PRD02 EP_XCFG.US02).
+Post-condition | 
+  - Tập ưu đãi đã gán loại và bật hiển thị được xuất bản cho màn Ưu đãi và rail hub.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Mở Chiến dịch Mã khuyến mại, điền "Loại ưu đãi".
+  - Mở cấu hình "Ưu đãi trên Mua sắm", chọn ưu đãi, đặt thứ tự.
+  - "Gửi duyệt".
+Design/Mockup | Wireframe kit › Chi tiết chiến dịch › tab "Cài đặt chiến dịch"; Quản lý hiển thị (list → detail); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Ưu đãi (thẻ) theo PRD-MKP-00 mục 4.3: một lựa chọn của quy tắc đổi thành mã khuyến mại trong Chiến dịch Đổi điểm thưởng "Đang hoạt động"; nội dung thẻ từ Chiến dịch Mã khuyến mại, giá VPoint từ quy tắc. Điều kiện, giá, số lượng vẫn sửa ở wizard và tab "Quy tắc đổi điểm" hiện có (EP_VCFG, EP_XCFG), không sửa ở cấu hình hiển thị.
+    AC 02: Trường "Loại ưu đãi" nhận đúng một trong sáu giá trị (Ăn uống, Mua sắm, Nghỉ dưỡng, Vui chơi, Xe cộ, Sức khỏe), không suy theo thương hiệu; danh sách cố định ở MVP. Gán một lần cho mỗi Chiến dịch Mã khuyến mại; mọi thẻ của chiến dịch đó có cùng Loại ưu đãi; đổi loại duyệt ở tab "Chiến dịch" hiện có.
+    AC 03: Chỉ Chiến dịch Mã khuyến mại đã có "Loại ưu đãi" mới thêm được vào cấu hình "Ưu đãi trên Mua sắm". Portal không cho thêm vào Mua sắm Chiến dịch Mã khuyến mại đang được một Chiến dịch Đổi điểm thưởng khác đang hoạt động cung cấp (một chiến dịch chỉ qua một Chiến dịch Đổi điểm thưởng); Loyalty VX có chặn từ bước liên kết không: [TBU - Product Loyalty VX]. "Danh sách chiến dịch" thêm bộ lọc "Loại ưu đãi" có giá trị "Chưa gán" để rà trước go-live.
+    AC 04: Cấu hình "Ưu đãi trên Mua sắm" đặt: ưu đãi hiển thị và thứ tự trong lưới, trên rail hub; thứ tự thương hiệu trên rail Thương hiệu; ngưỡng N ngày của khối "Sắp hết hạn". Giá trị và quy tắc mặc định: [TBU] (Q8).
+    AC 05: Ưu đãi hết hạn hoặc bị "Tạm dừng" tự rời Mua sắm; việc này chỉ ảnh hưởng màn hình Ưu đãi và rail hub của Mua sắm, không ảnh hưởng các màn hình voucher khác của Loyalty VX.
+Logic xử lý | 
+  - Khách thấy = ưu đãi Loyalty VX trả cho khách giao với cấu hình "Ưu đãi trên Mua sắm" đã xuất bản (PRD-MKP-03 EP_ODIS.US01). Khóa của thẻ là mã Chiến dịch Mã khuyến mại; nhiều quy tắc cùng cung cấp một chiến dịch thì khách hàng thấy một thẻ theo PRD-MKP-00 mục 4.3 (PRD-MKP-03 EP_ODIS.US01).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã Chiến dịch Mã khuyến mại, Loại ưu đãi, bật/tắt, thứ tự; thứ tự thương hiệu; ngưỡng N.
+  - Đầu ra: tập hiển thị đã xuất bản; số ưu đãi theo loại.
+Corner Cases | 
+  - Một loại không còn ưu đãi hiển thị → cảnh báo chip loại đó sẽ ẩn trên App.
+##### EP_AOFR.US02 - Duyệt poster, trang ưu đãi và flash sale của thương hiệu
+Mục | Nội dung
+Mã US | EP_AOFR.US02
+Tên US | Duyệt poster, trang ưu đãi và flash sale của thương hiệu
+Mục tiêu của User | Là người duyệt, tôi muốn kiểm tra poster và trang ưu đãi thương hiệu gửi trước khi hiển thị để khách không gặp mã, điều kiện hoặc giờ mở sai.
+Pre-condition | 
+  - Platform: Admin Portal › "QUẢN LÝ NỘI DUNG" › "Ưu đãi thương hiệu" (/content/brand-offers, list → detail): mới; duyệt ở tab mới "Nội dung Mua sắm" của "Trung tâm phê duyệt".
+  - Thương hiệu được bật chức năng Ưu đãi/poster (EP_AMER.US01) và đã gửi poster trên Merchant Portal (PRD-MKP-07 EP_POFR).
+Post-condition | 
+  - Poster được duyệt sẵn sàng để đặt lên Nổi bật (EP_AHUB.US01); từ chối thì thương hiệu thấy lý do.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Mở yêu cầu ở tab "Nội dung Mua sắm".
+  - Xem trước poster và trang ưu đãi như khách thấy, theo từng hạng.
+  - Duyệt hoặc từ chối kèm lý do.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Quản lý hiển thị, Trung tâm phê duyệt (list → detail).
+Acceptance Criteria | AC 01: Màn duyệt hiện đủ: ảnh, logo, nhãn nhóm, tiêu đề, loại (ưu đãi thường / flash sale), thời điểm mở và kết thúc, hạng áp dụng, mã và mức ưu đãi theo hạng, ưu đãi thanh toán, điều kiện, lưu ý hoàn đổi, tên nút chính, kênh thương hiệu mà nút mở và kênh có cần hạng của khách hàng không. Dòng mô tả do App tự tính, thương hiệu không nhập. App không chuyển dữ liệu cá nhân sang kênh thương hiệu, chỉ chuyển mã áp dụng và hạng nếu thương hiệu cần (PRD-MKP-03 EP_OPRM).
+    AC 02: Chặn duyệt khi: thời điểm mở sau thời điểm kết thúc; flash sale thiếu thời điểm mở; thiếu điều kiện áp dụng; kênh thương hiệu trống hoặc không mở được khi người duyệt mở thử liên kết (hệ thống không kiểm tra tự động).
+    AC 03: Vận hành không sửa nội dung của thương hiệu; chỉ trả về kèm lý do.
+    AC 04: Poster đã duyệt chỉ lên rail Nổi bật khi được đặt ở EP_AHUB.US01. Trang ưu đãi và lời nhắc vẫn hoạt động khi ưu đãi đã duyệt và chưa qua thời điểm kết thúc, dù poster có trên rail hay không; Tạm dừng: trang hiển thị thông báo tạm dừng (câu chữ [TBU - Design]), giữ lời nhắc; bị thu hồi hoặc đã kết thúc: "Ưu đãi đã kết thúc".
+    AC 05: Sửa poster đang hiển thị: bản cũ giữ nguyên tới khi bản sửa được duyệt. Đổi giờ mở flash sale: màn duyệt nêu số khách đã bật nhắc; lời nhắc gửi theo giờ mới.
+    AC 06: [Giả định] Vận hành thu hồi poster đang hiển thị kèm lý do, hiệu lực ngay; poster chuyển sang trạng thái Đã thu hồi; thương hiệu thấy lý do. Thương hiệu gỡ poster trên Merchant Portal (EP_POFR) cũng hiệu lực ngay, poster sang Đã thu hồi, nhân sự vận hành được thông báo.
+Logic xử lý | 
+  - Poster là nội dung giới thiệu, không phải chiến dịch voucher: không trừ VPoint, không phát voucher (PRD-MKP-03 EP_OPRM). Mã theo hạng: [TBU] (Q8). MVP không có flash sale đổi VPoint; mọi poster ưu đãi là nội dung của thương hiệu và mở trang ưu đãi của thương hiệu.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: yêu cầu duyệt, quyết định, lý do.
+  - Đầu ra: poster đã duyệt (mã, phiên bản, trạng thái).
+Corner Cases | 
+  - Poster qua thời điểm kết thúc khi còn chờ duyệt → yêu cầu tự đóng.
+#### 5.1.7 Epic 7 - Merchant/PnL tham gia Mua sắm và duyệt nội dung
+Bật chức năng theo đơn vị; duyệt ở "Trung tâm phê duyệt".
+Mã Epic: UF_MOPS.EP_AMER
+#### US List
+US_ID | User Story | Priority | Effort
+EP_AMER.US01 | Là nhân sự vận hành, tôi muốn bật từng chức năng cho Merchant/PnL và duyệt mọi yêu cầu ở Trung tâm phê duyệt để kiểm soát được ai gửi gì và không sót yêu cầu. | P0 | L
+#### US Detail
+##### EP_AMER.US01 - Bật chức năng Mua sắm cho Merchant/PnL và tab danh sách chờ duyệt
+Mục | Nội dung
+Mã US | EP_AMER.US01
+Tên US | Bật chức năng Mua sắm cho Merchant/PnL và tab danh sách chờ duyệt
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn bật từng chức năng cho Merchant/PnL và duyệt mọi yêu cầu ở Trung tâm phê duyệt để kiểm soát được ai gửi gì và không sót yêu cầu.
+Pre-condition | 
+  - Platform: Admin Portal › "Tổ chức › Quản lý Merchant" › chi tiết Merchant (/organization/merchants, detail + tab): hiện có; mới: tab "Mua sắm". "BẢNG BÁO CÁO › Trung tâm phê duyệt" (/approvals, list → detail): hiện có; mới: ba tab danh sách chờ duyệt "Sự kiện", "Nội dung Mua sắm", "Đặt lịch".
+  - Merchant/PnL và tài khoản nhân viên đã có ở Loyalty VX PRD02 EP_PBRND.
+Post-condition | 
+  - Merchant thấy đúng chức năng được bật (PRD-MKP-07 EP_PACC); mỗi yêu cầu duyệt có kết quả và lịch sử.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Vận hành chọn Merchant/PnL, bật/tắt chức năng, gửi duyệt; cấp vai trò nhóm việc ở tab "Nhân viên".
+  - Người duyệt mở tab danh sách chờ duyệt, lọc, bấm "Tìm kiếm".
+  - Mở chi tiết yêu cầu, quyết định.
+Design/Mockup | Wireframe kit › Chi tiết Merchant (detail + tab); Trung tâm phê duyệt (list; detail là [catalog]); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Tab "Mua sắm" đứng sau các tab hiện có "Thông tin · Cửa hàng · Nhân viên · Địa điểm", có bốn công tắc độc lập: Sự kiện, Soát vé, Ưu đãi/poster, Lịch hẹn, kèm trạng thái hiện tại của cả bốn; mục "Khung giờ" theo công tắc Lịch hẹn. Sau khi bật, vận hành cấp vai trò nhóm việc (Soạn nội dung, Xử lý lịch hẹn, Soát vé) ở tab "Nhân viên" (EP_PBRND.US12; PRD-MKP-07 EP_PACC.US02), hiệu lực ngay; chưa ai có vai trò thì không ai thấy mục. Điểm hẹn gắn với Cửa hàng (EP_ABKG.US01 AC 05). Công tắc Lịch hẹn, mục "Khung giờ", vai trò Xử lý lịch hẹn và việc gắn điểm hẹn với Cửa hàng áp dụng từ giai đoạn sau; ở giai đoạn 1 có ba công tắc.
+    AC 02: Trước khi gửi duyệt, màn nêu tác động: số sự kiện đang bán, poster đang hiển thị, lịch hẹn đang mở. Khi yêu cầu được duyệt, mục nav trong "DANH MỤC" của Merchant Portal và quyền gọi chức năng tương ứng đổi trong cùng một lần áp dụng; áp dụng lỗi thì cả hai giữ nguyên.
+    AC 03: Tắt một chức năng: đơn vị không tạo, không gửi mục mới; trang vẫn hiển thị để xử lý xong mục đang mở (lịch hẹn: xác nhận, đổi, hủy, ghi kết quả; sự kiện đang chạy: xem), hết mục đang mở thì mục điều hướng ẩn. Nội dung đang hiển thị, đơn mua vé giữ nguyên tới khi vận hành xử lý. Tắt Soát vé khi còn sự kiện chưa diễn ra bị cảnh báo.
+    AC 04: [Giả định] Không có danh sách chờ duyệt riêng. Ba tab mới đứng sau các tab hiện có ("Chiến dịch · Scheme · … · Webhook"): "Sự kiện" (sự kiện, tham số bán vé, mở lại bán, hủy sự kiện, xử lý đơn mua vé, hoàn tiền); "Nội dung Mua sắm" (cấu hình hiển thị, ưu đãi thương hiệu, bật chức năng cho Merchant); "Đặt lịch" (dịch vụ, quy tắc, điểm hẹn, mẫu xe, hủy lịch hẹn hàng loạt; tab này có từ giai đoạn sau); gồm cả yêu cầu của Merchant và của vận hành.
+    AC 05: Mỗi tab dùng lại bộ lọc "Tìm kiếm yêu cầu · Loại thao tác · Trạng thái yêu cầu · Đơn vị phát hành · Người gửi · Khung thời gian · Khoảng ngày" ("Trạng thái yêu cầu" mặc định "Chờ phê duyệt") và cột "Mã yêu cầu · Loại thao tác · Đơn vị phát hành · Người gửi · Thời gian gửi · Thao tác"; cột "Chiến dịch" thay bằng tên đối tượng.
+    AC 06: Chi tiết yêu cầu theo QƯ3; quy tắc riêng từng loại ở EP_AEVT.US01, EP_AOFR.US02, EP_ABKG.US01. Yêu cầu đã quyết định không quyết định lại được.
+    AC 07: Người gửi rút được yêu cầu đang chờ của mình. Yêu cầu của Merchant bị từ chối: Merchant thấy lý do trên Merchant Portal.
+    AC 08: Yêu cầu cần có hiệu lực trong vòng [TBU] giờ được đánh dấu "gấp" và xếp trên đầu.
+Logic xử lý | 
+  - Người duyệt chỉ thấy loại yêu cầu mình có quyền duyệt. Cột và bộ lọc riêng của từng tab mới: [TBU] (Q2).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: Merchant/PnL, chức năng, bật/tắt; bộ lọc; quyết định, lý do.
+  - Đầu ra: cấu hình chức năng; yêu cầu (mã, loại, trạng thái, lịch sử quyết định, kết quả áp dụng).
+Corner Cases | 
+  - Yêu cầu vừa được người khác xử lý → tải lại trạng thái, bỏ quyết định cũ.
+  - Merchant ngừng hoạt động ở EP_PBRND → mọi chức năng coi như tắt.
+#### 5.1.8 Epic 8 - Vận hành yêu cầu đăng ký
+Giai đoạn 1 của Xem nhà mẫu và Lái thử (quyết định ngày 11/11/2026).
+Mã Epic: UF_MOPS.EP_ALED
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ALED.US01 | Là nhân sự vận hành, tôi muốn quản lý hai form và xử lý yêu cầu đăng ký để mọi yêu cầu được liên hệ và chuyển tới đơn vị. | P0 | S
+#### US Detail
+##### EP_ALED.US01 - Form và yêu cầu đăng ký
+Mục | Nội dung
+Mã US | EP_ALED.US01
+Tên US | Form và yêu cầu đăng ký
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn quản lý hai form và xử lý yêu cầu đăng ký để mọi yêu cầu được liên hệ và chuyển tới đơn vị.
+Pre-condition | 
+  - Platform: Admin Portal › "Quản lý Form" theo Loyalty VX PRD_Form_thu_lead (US_FRM_01, 02, 05, 06, 07). PRD này không định nghĩa lại màn hình nào; quyền theo PRD đó.
+Post-condition | 
+  - Mỗi yêu cầu đăng ký có trạng thái chăm sóc và ghi chú về việc chuyển cho đơn vị.
+User Flow (Steps) | Actor: Vận hành (RL_OPS).
+  - Tạo, bật hai form; gắn Form ID vào hub.
+  - Liên hệ khách hàng, cập nhật trạng thái chăm sóc.
+  - Xuất danh sách, chuyển cho đơn vị, ghi chú.
+Design/Mockup | Theo PRD_Form_thu_lead; không có màn hình mới.
+Acceptance Criteria | AC 01: Nhân sự vận hành tạo hai form cố định "Đăng ký xem nhà mẫu" và "Đăng ký lái thử", bật hoặc chuyển từng form sang Ngừng hoạt động (US_FRM_01, US_FRM_02).
+    AC 02: Nhân sự vận hành gắn Form ID của từng form vào dòng tương ứng của khối "Trải nghiệm trước khi mua" (EP_AHUB.US01 AC 02).
+    AC 03: Nhân sự vận hành xem từng yêu cầu đăng ký và cập nhật trạng thái chăm sóc: Chưa tiếp nhận, Đã tiếp nhận, Đang xử lý, Đã xử lý (US_FRM_05, US_FRM_06).
+    AC 04: Nhân sự vận hành xuất danh sách yêu cầu (US_FRM_07), chuyển yêu cầu cho Vinhomes hoặc VinFast theo cách thủ công và ghi vào ghi chú chăm sóc rằng yêu cầu đã được chuyển.
+Logic xử lý | 
+  - Giai đoạn 1 không gửi thông báo về yêu cầu. Giai đoạn sau: lead được chuyển tự động sang hệ thống của Vinhomes và VinFast qua webhook của Loyalty VX (US_FRM_08 đến US_FRM_10).
+  - Phụ thuộc trước go-live: D-01, D-02, D-03 và nút "Xuất dữ liệu" của US_FRM_07 (PRD-MKP-00 mục 4.4).
+Data requirement | 
+  - Đầu vào: Form ID, trạng thái chăm sóc, ghi chú.
+  - Đầu ra: danh sách yêu cầu đăng ký, file xuất.
+Corner Cases | 
+  - Một khách hàng tạo hai yêu cầu (cho tới khi Loyalty VX xử lý D-02) → nhân sự vận hành gộp khi liên hệ.
+### 5.2 Nice-to-Have (Post-MVP)
+#### 5.2.1 Epic 9 - Báo cáo tab Mua sắm
+Số liệu tổng hợp cho vận hành.
+Mã Epic: UF_MOPS.EP_ARPT
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ARPT.US01 | Là nhân sự vận hành, tôi muốn xem số liệu tab Mua sắm theo section, sự kiện, ưu đãi, lịch hẹn để biết nội dung nào hiệu quả và chỗ nào đang nghẽn. | P1 | L
+#### US Detail
+##### EP_ARPT.US01 - Báo cáo tab Mua sắm
+Mục | Nội dung
+Mã US | EP_ARPT.US01
+Tên US | Báo cáo tab Mua sắm
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn xem số liệu tab Mua sắm theo section, sự kiện, ưu đãi, lịch hẹn để biết nội dung nào hiệu quả và chỗ nào đang nghẽn.
+Pre-condition | 
+  - Platform: Admin Portal › trang report "Báo cáo tab Mua sắm": mới; section đặt trang [TBU] (Q3).
+Post-condition | 
+  - Vận hành xem và xuất được số liệu trong phạm vi được cấp.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Chọn khoảng thời gian, bộ lọc.
+  - Xem số liệu từng nhóm.
+  - Xuất file theo quyền.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Báo cáo tích tiêu điểm (report).
+Acceptance Criteria | AC 01: Bốn nhóm: lượt xem và lượt chạm theo section, poster, ô, thẻ; vé bán và doanh thu theo sự kiện, đợt, khu vực; lượt đổi ưu đãi có nguồn "Mua sắm"; lịch hẹn theo dịch vụ, điểm hẹn, trạng thái, thời gian xác nhận.
+    AC 02: Mỗi số liệu ghi thời điểm cập nhật; nhóm chưa có dữ liệu hiện "chưa có dữ liệu", không hiện 0.
+Logic xử lý | 
+  - Nguồn: đo lường của App (mục 6.2 của PRD-MKP-01 đến 05), đơn mua vé, Loyalty VX, lịch hẹn. Trước đó dùng công cụ phân tích của App [TBU].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: khoảng thời gian, bộ lọc.
+  - Đầu ra: bảng, biểu đồ, file xuất.
+Corner Cases | 
+  - Đơn trên kênh thương hiệu không đo được.
+#### 5.2.2 Epic 10 - Tuyển chọn: quy tắc gợi ý tự động
+Thay chọn tay bằng quy tắc theo tín hiệu của khách.
+Mã Epic: UF_MOPS.EP_APIK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_APIK.US02 | Là nhân sự vận hành, tôi muốn đặt quy tắc gợi ý theo tín hiệu của khách để "VinClub chọn cho bạn" tự chọn thẻ hợp với từng khách. | P2 | L
+#### US Detail
+##### EP_APIK.US02 - Quy tắc gợi ý tự động
+Mục | Nội dung
+Mã US | EP_APIK.US02
+Tên US | Quy tắc gợi ý tự động
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn đặt quy tắc gợi ý theo tín hiệu của khách để "VinClub chọn cho bạn" tự chọn thẻ hợp với từng khách.
+Pre-condition | 
+  - Platform: Admin Portal › "QUẢN LÝ NỘI DUNG › Quản lý hiển thị" (/content/display-settings, list → detail): hiện có; mới: tab "Quy tắc gợi ý" trong chi tiết cấu hình "VinClub chọn cho bạn".
+Post-condition | 
+  - Quy tắc đã duyệt được bật; danh sách chọn thủ công là phương án dự phòng.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Chọn tín hiệu, trọng số, thẻ ghim, thẻ loại trừ.
+  - Xem trước cho một khách mẫu.
+  - Gửi duyệt.
+Design/Mockup | Wireframe kit › Quản lý hiển thị (list → detail); phần mới cần wireframe.
+Acceptance Criteria | AC 01: Vận hành bật/tắt quy tắc, chọn tín hiệu và trọng số [TBU], đặt thẻ ghim và thẻ loại trừ. Xem trước nêu lý do hiển thị từng thẻ, đúng với tín hiệu đã dùng.
+    AC 02: Chỉ dùng dữ liệu của khách đã đồng ý cá nhân hóa (Loyalty VX PRD01 EP_ICNS); khách không đồng ý hoặc thiếu dữ liệu nhận danh sách chọn thủ công (EP_APIK.US01).
+Logic xử lý | 
+  - Phục vụ PRD-MKP-01 EP_MPIK.US02 và PRD-MKP-03 EP_OPER.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: quy tắc (tín hiệu, trọng số, ghim, loại trừ).
+  - Đầu ra: quy tắc đã duyệt; kết quả xem trước.
+Corner Cases | 
+  - Thiếu thẻ → bù bằng danh sách chọn thủ công.
+#### 5.2.3 Epic 11 - Vận hành đơn mua vé: hoàn tiền và đối soát
+Hoàn tiền theo yêu cầu của khách hàng (EP_ERFD) và đối soát; hoàn tiền cho sự kiện đã hủy: EP_ATIX.US01 AC 09.
+Mã Epic: UF_MOPS.EP_ATIX
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ATIX.US02 | Là nhân sự vận hành, tôi muốn xử lý yêu cầu hủy, hoàn tiền và đối soát đơn mua vé trên portal để khách nhận lại đúng khoản và số liệu khớp hệ thống gốc. | P1 | L
+#### US Detail
+##### EP_ATIX.US02 - Hoàn tiền và đối soát đơn mua vé
+Mục | Nội dung
+Mã US | EP_ATIX.US02
+Tên US | Hoàn tiền và đối soát đơn mua vé
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn xử lý yêu cầu hủy, hoàn tiền và đối soát đơn mua vé trên portal để khách nhận lại đúng khoản và số liệu khớp hệ thống gốc.
+Pre-condition | 
+  - Platform: Admin Portal › "ĐỐI SOÁT" › trang report "Đối soát đơn mua vé": mới; yêu cầu hủy của khách xử lý ở "SỰ KIỆN › Đơn mua vé".
+  - Chính sách đổi, hủy, hoàn của sự kiện đã duyệt (EP_AEVT.US01).
+Post-condition | 
+  - Đơn hoàn xong ở trạng thái Đã hoàn tiền; dòng lệch đối soát có trạng thái xử lý.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Mở yêu cầu hủy hoặc kỳ đối soát.
+  - Chấp thuận hoặc từ chối; gửi duyệt.
+  - Theo dõi khoản hoàn và dòng lệch.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Đối soát nạp điểm (report).
+Acceptance Criteria | AC 01: Yêu cầu hủy của khách (PRD-MKP-02 EP_ERFD) vào danh sách việc; chấp thuận hoặc từ chối qua duyệt. Đơn chỉ thành Đã hoàn tiền khi tiền (VinPay), VPoint và ưu đãi (Loyalty VX) đều hoàn xong; khoản lỗi thử lại riêng.
+    AC 02: Đối soát theo kỳ giữa đơn Thành công, số vé còn lại của hệ thống gốc và giao dịch VinPay; mỗi dòng lệch có lý do và trạng thái xử lý.
+Logic xử lý | 
+  - Chính sách hoàn từng sự kiện và quan hệ với cổng đối soát của Loyalty VX PRD07: [TBU].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: yêu cầu hủy, kỳ đối soát.
+  - Đầu ra: trạng thái hoàn từng khoản; bảng lệch.
+Corner Cases | 
+  - Vé Đã soát vé không hoàn được.
+#### 5.2.4 Epic 12 - Dịch vụ đặt lịch và lịch hẹn
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Dùng chung cho Xem nhà mẫu (PRD-MKP-04) và Lái thử (PRD-MKP-05).
+Mã Epic: UF_MOPS.EP_ABKG
+#### US List
+US_ID | User Story | Priority | Effort
+EP_ABKG.US01 | Là nhân sự vận hành, tôi muốn bật dịch vụ đặt lịch cho từng đơn vị, đặt quy tắc chung và duyệt điểm hẹn để khách chỉ đặt được ở nơi đã sẵn sàng nhận lịch. | P0 | L
+EP_ABKG.US02 | Là nhân sự vận hành, tôi muốn tra mọi lịch hẹn và can thiệp khi đơn vị không xử lý để khách không chờ mãi ở Chờ xác nhận. | P0 | M
+#### US Detail
+##### EP_ABKG.US01 - Dịch vụ đặt lịch, quy tắc chung và duyệt điểm hẹn
+Mục | Nội dung
+Mã US | EP_ABKG.US01
+Tên US | Dịch vụ đặt lịch, quy tắc chung và duyệt điểm hẹn
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn bật dịch vụ đặt lịch cho từng đơn vị, đặt quy tắc chung và duyệt điểm hẹn để khách chỉ đặt được ở nơi đã sẵn sàng nhận lịch.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "ĐẶT LỊCH" › "Dịch vụ đặt lịch" (/bookings/services, list → detail có tab "Quy tắc · Điểm hẹn · Mẫu xe · Lịch sử hoạt động"): mới. Dùng lại tab "Cửa hàng" của chi tiết Merchant, "Địa điểm" (/organization/locations), "Điều khoản & chính sách" (/consents) hiện có.
+  - Đơn vị (Vinhomes, VinFast) đã được bật chức năng Lịch hẹn (EP_AMER.US01).
+Post-condition | 
+  - Dịch vụ và quy tắc đã duyệt có hiệu lực; điểm hẹn đã duyệt ở trạng thái đang nhận lịch.
+User Flow (Steps) | Actor: Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Vận hành cấu hình dịch vụ và quy tắc, gửi duyệt.
+  - Đơn vị gửi điểm hẹn, mẫu xe trên Merchant Portal (PRD-MKP-07 EP_PBKG).
+  - Người duyệt xem trước như khách thấy, duyệt hoặc từ chối.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Quản lý Scheme (list → detail có tab).
+Acceptance Criteria | AC 01: Hai dịch vụ: Xem nhà mẫu (Vinhomes), Lái thử (VinFast); bật/tắt theo đơn vị. Dịch vụ bị tắt: hệ thống không nhận lịch hẹn mới, lịch hẹn đang mở giữ nguyên; App ẩn dòng trên hub trừ khi khách hàng có lịch hẹn đang mở, thẻ gợi ý rời rail, ô Gian hàng mở màn hình "Dịch vụ tạm ngừng nhận lịch" (PRD-MKP-01 EP_MEXP.US01 AC 08); áp dụng cả khi không có điểm hẹn nào đang nhận lịch.
+    AC 02: Quy tắc chung theo dịch vụ: khoảng thời gian cho phép đặt trước (sớm nhất, xa nhất), hạn đổi/hủy trước giờ hẹn, số lần đổi tối đa (chỉ tính lần đổi do khách hàng; đạt số này thì App ẩn "Đổi lịch", giữ "Hủy lịch", hiển thị số điện thoại đơn vị; PRD-MKP-05 EP_CMNG.US02), thời điểm nhắc lịch, thời hạn đơn vị xác nhận, danh sách lý do hủy. Số lịch hẹn đang mở mỗi khách hàng cho mỗi điểm hẹn cố định là 1 trong MVP. Hết khung giờ hẹn mà còn Chờ xác nhận: hệ thống tự động hủy; trước đó đơn vị ghi được Hoàn tất từ Chờ xác nhận (không có thông báo xác nhận); có thể đổi theo API Vinhomes, VinFast (PRD-MKP-00 mục 4.4 quy tắc 10). Giá trị [TBU - Vinhomes, VinFast].
+    AC 03: Mỗi dịch vụ chọn một "Loại tài liệu" ở "Điều khoản & chính sách" (trang "Tài liệu đồng ý"; Loyalty VX PRD04 EP_ACNS); chưa có bản đang hiệu lực thì không bật được. Vận hành nhập một nội dung điều kiện tham gia cho mỗi dịch vụ ở tab "Quy tắc" theo nội dung đơn vị cung cấp; đơn vị chỉ xem (EP_PBKG); App chỉ hiển thị, không kiểm tra điều kiện của khách hàng; Lái thử chưa có nội dung này thì không bật được.
+    AC 04: Merchant chỉ xem dịch vụ và quy tắc (EP_PBKG). [Giả định] Quy tắc mới chỉ áp cho lịch hẹn tạo sau thời điểm hiệu lực.
+    AC 05: Tab "Điểm hẹn", "Mẫu xe" liệt kê bản do đơn vị gửi từ Merchant Portal. Mỗi điểm hẹn (nhà mẫu hoặc showroom) gắn với đúng một Cửa hàng, phải tồn tại trước khi duyệt; Cửa hàng quyết định nhân viên nào thấy lịch hẹn và khung giờ; địa chỉ lấy từ Địa điểm của Cửa hàng, đơn vị không nhập lại. Điểm hẹn có thêm ảnh, tỉnh/thành, tọa độ, giờ mở cửa, số liên hệ, mẫu xe nhận lái thử; mẫu xe có mô tả, nội dung 3D (kèm bật/tắt), liên kết chi tiết; sa bàn: PRD Sa bàn. Trường bắt buộc: [TBU - Vinhomes, VinFast; EP_PBKG.US01]. [Giả định] Mọi nhà mẫu, showroom đều là một Cửa hàng (đối chiếu Loyalty VX). Duyệt ở tab "Đặt lịch"; thiếu trường bắt buộc thì không duyệt được.
+    AC 06: Thay đổi thông tin hiển thị cho khách của điểm hẹn, mẫu xe phải qua duyệt; bản đang hiển thị giữ nguyên tới khi duyệt. Khung giờ, sức chứa, ngày nghỉ do đơn vị cập nhật trên Merchant Portal, không qua duyệt, trong khuôn khổ quy tắc ở AC 02.
+    AC 07: [Giả định] Vận hành đặt thứ tự điểm hẹn, thứ tự mẫu xe trên App và tạm dừng nhận lịch một điểm hẹn kèm lý do, hiệu lực ngay; điểm hẹn tạm dừng không nhận lịch hẹn mới, lịch hẹn đang mở giữ nguyên. Bên đã tạm dừng là bên mở lại, không cần duyệt; VinClub tạm dừng thì chỉ VinClub mở lại.
+    AC 08: Điểm hẹn "đang nhận lịch" khi dịch vụ bật, chức năng Lịch hẹn của đơn vị đang bật (EP_AMER.US01), điểm hẹn đã duyệt và không tạm dừng nhận lịch (PRD-MKP-04 EP_BDIS.US02). Chức năng Lịch hẹn bị tắt: đơn vị vẫn xử lý xong lịch hẹn đang mở (EP_AMER.US01 AC 03).
+Logic xử lý | 
+  - Vận hành không soạn điểm hẹn, mẫu xe, nội dung 3D, khung giờ thay đơn vị; chỉ trả về kèm lý do và đặt thứ tự (AC 07). Hệ thống gốc của lịch showroom: [TBU] (Q11).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: dịch vụ (mã, đơn vị, trạng thái, quy tắc, loại consent, điều kiện tham gia); quyết định duyệt điểm hẹn, mẫu xe.
+  - Đầu ra: cấu hình dịch vụ theo phiên bản; điểm hẹn (trạng thái duyệt, đang nhận lịch hoặc tạm dừng, thứ tự).
+Corner Cases | 
+  - Văn bản consent hết hiệu lực khi dịch vụ đang bật → App khóa gửi lịch (PRD-MKP-04 EP_BBOK.US02); màn dịch vụ cảnh báo.
+  - Điểm hẹn tạm dừng nhận lịch khi còn lịch hẹn đang mở → lịch hẹn không tự mất; khách hàng hủy được, không đổi giờ được; đơn vị hoặc VinClub đổi giờ hoặc hủy (EP_ABKG.US02).
+##### EP_ABKG.US02 - Tra cứu và can thiệp lịch hẹn
+Mục | Nội dung
+Mã US | EP_ABKG.US02
+Tên US | Tra cứu và can thiệp lịch hẹn
+Mục tiêu của User | Là nhân sự vận hành, tôi muốn tra mọi lịch hẹn và can thiệp khi đơn vị không xử lý để khách không chờ mãi ở Chờ xác nhận.
+Pre-condition | 
+  - Platform: Admin Portal › section mới "ĐẶT LỊCH" › "Lịch hẹn" (/bookings/appointments, list → detail): mới; liên kết sang "Khách hàng VinClub" hiện có.
+Post-condition | 
+  - Can thiệp (nếu có) được ghi kèm lý do; khách và đơn vị được báo.
+User Flow (Steps) | Actor: CSKH (RL_SUP) · Vận hành (RL_OPS) · Người duyệt (RL_ADMIN).
+  - Tra theo mã lịch hẹn hoặc số điện thoại.
+  - Xem chi tiết và lịch sử chuyển trạng thái.
+  - Vận hành nhắc đơn vị hoặc can thiệp có lý do.
+Design/Mockup | Mới, cần wireframe; mẫu: Wireframe kit › Quản lý đơn hàng (list → detail).
+Acceptance Criteria | AC 01: Bộ lọc "Tìm kiếm theo · Giá trị tìm kiếm · Dịch vụ · Điểm hẹn · Trạng thái · Từ ngày · Đến ngày"; tìm theo Mã lịch hẹn, Số điện thoại, Mã khách hàng. Thẻ bảng kèm số lịch hẹn theo trạng thái; "Xuất Excel" theo quyền. CSKH chỉ xem.
+    AC 02: Chi tiết: mã, dịch vụ, điểm hẹn, mẫu xe (lái thử), khung giờ, số điện thoại nhận cuộc gọi, ghi chú, nguồn, trạng thái (Đã hủy thì kèm bên hủy và lý do), phiên bản consent khách đã đồng ý, lịch sử chuyển trạng thái kèm bên thực hiện.
+    AC 03: Danh sách "Quá hạn xử lý": lịch hẹn Chờ xác nhận quá thời hạn xác nhận và lịch hẹn đã qua giờ hẹn mà chưa có kết quả; vận hành gửi nhắc tới đơn vị từ đây.
+    AC 04: [Giả định] Vận hành can thiệp bằng đổi khung giờ (giữ mã lịch hẹn, khung mới phải còn chỗ) hoặc hủy có lý do, khi đơn vị không xử lý hoặc điểm hẹn tạm dừng nhận lịch; hiệu lực ngay, ghi chú đã liên hệ khách là bắt buộc. Vận hành đổi giờ thì trạng thái lịch hẹn không đổi, khách hàng vẫn đổi, hủy được trong hạn (PRD-MKP-00 mục 4.4). Vận hành không xác nhận, không ghi hay sửa Hoàn tất, Khách không đến thay đơn vị; đơn vị sửa kết quả một lần trong thời hạn [TBU] (EP_PBKG.US04), sau đó là cuối cùng trong MVP.
+    AC 05: Sau can thiệp, khách hàng nhận đúng một thông báo loại lịch hẹn ("Đổi khung giờ" nêu khung cũ và mới, hoặc "Lịch hẹn bị hủy" nêu lý do) bên thực hiện là VinClub, không hiển thị như của đơn vị; hệ thống tự hủy thì bên thực hiện là hệ thống (PRD-MKP-00 mục 4.4). Đơn vị thấy thay đổi trên Merchant Portal (EP_PBKG).
+    AC 06: Hủy hàng loạt lịch hẹn của một điểm hẹn tạm dừng nhận lịch là một yêu cầu duyệt (QƯ3), nêu số lịch hẹn bị ảnh hưởng.
+Logic xử lý | 
+  - Xác nhận, đổi, hủy và ghi kết quả thường ngày do đơn vị làm trên Merchant Portal (EP_PBKG). Báo cáo tổng hợp: EP_ARPT.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: tiêu chí tra cứu; thao tác can thiệp, lý do, ghi chú.
+  - Đầu ra: lịch hẹn, lịch sử, thông báo đã gửi.
+Corner Cases | 
+  - Đơn vị và vận hành cùng sửa một lịch hẹn → thao tác sau nhận báo xung đột.
+### 5.3 Error & Handling
+Trường hợp | Hành động hệ thống | Người dùng tiếp tục thế nào
+Tự duyệt, hoặc yêu cầu đã được người khác xử lý | Từ chối quyết định, giữ trạng thái yêu cầu. | Chuyển người duyệt khác; tải lại "Trung tâm phê duyệt".
+Duyệt xong nhưng áp dụng lỗi | Không coi là có hiệu lực; nêu phần lỗi, giữ phần đã ghi. | Thử lại phần lỗi; không gửi yêu cầu mới.
+Đồng bộ từ hệ thống ngoài lỗi (số vé còn lại, VinPay, Loyalty VX) | Giữ số gần nhất kèm thời điểm, cảnh báo; không hiện 0. | Thử lại; báo kỹ thuật nếu kéo dài.
+### 5.4 Engagement & Message Delivery
+Giai đoạn 1 không gửi thông báo về yêu cầu đăng ký; nội dung về lịch hẹn trong bảng áp dụng từ giai đoạn sau.
+Nhóm thông tin | Điều kiện phát sinh | Nội dung cần thấy | Điểm đến
+Yêu cầu duyệt mới | Vận hành hoặc Merchant gửi duyệt | Loại, tên đối tượng, bên gửi, thời điểm cần hiệu lực, nhãn "gấp" | "Trung tâm phê duyệt" (người duyệt)
+Kết quả duyệt | Duyệt, từ chối hoặc áp dụng lỗi | Kết quả, lý do, người duyệt | Chi tiết đối tượng; Merchant Portal nếu bên gửi là Merchant
+Cảnh báo vận hành | Đích hết hiệu lực; tham số chưa duyệt sát giờ mở bán; đồng bộ lỗi; đơn Chờ thanh toán quá ngưỡng; lịch hẹn quá hạn | Đối tượng, lý do | Danh sách tương ứng
+Thông báo tới khách do thao tác trên portal | Mở lại bán (tạm dừng không gửi), đổi lịch đợt, sự kiện đổi hoặc hủy, hủy đơn, cấp lại vé, hoàn tiền, can thiệp lịch hẹn (bên thực hiện: VinClub) | Theo mục 5.4 của PRD-MKP-02, 04, 05 | App: danh sách thông báo của tab (EP_MNTF)
+Kênh báo cho nhân sự: [TBU]. Mẫu thông báo tới khách soạn ở "MARKETING › Mẫu nội dung" hiện có (PRD06 EP_MTPL; Q11).
+## 6. Success Metrics
+### 6.1 Customer Success Metrics
+Metric | Current | Target
+Thời gian từ gửi duyệt tới có quyết định (trung vị, theo loại yêu cầu) | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ yêu cầu bị từ chối hoặc chặn vì tham chiếu không hợp lệ | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ ưu đãi đang hoạt động đã gán loại; tỷ lệ lịch hẹn Chờ xác nhận quá hạn (giai đoạn sau) | Chưa có số liệu ban đầu | [TBU]
+### 6.2 How We'll Measure
+  - Từ nhật ký (QƯ7) và "Trung tâm phê duyệt": gửi duyệt, quyết định, xuất bản, tạm dừng, can thiệp.
+  - Báo cáo tổng hợp thuộc EP_ARPT (Post-MVP); trước đó trích từ nhật ký, cách trích [TBU].
+## 7. Risks & Assumptions
+### 7.1 Key Assumptions We're Making
+  - [Giả định] Nhân sự PnL dùng Merchant Portal như một Merchant (PRD-MKP-00).
+  - [Giả định] Không tạo menu "Mua sắm" riêng; vị trí theo dòng Platform của từng US, chủ sản phẩm chưa chốt (Q2, Q3); route của trang mới là đề xuất.
+  - [Giả định] Ba tab danh sách chờ duyệt mới của "Trung tâm phê duyệt" chứa cả yêu cầu của Merchant và vận hành; cách chia là đề xuất (EP_AMER.US01).
+  - [Giả định] Yêu cầu hủy sự kiện do đơn vị tổ chức gửi (tạo hộ: vận hành gửi), VinClub duyệt (EP_AEVT.US01 AC 07); trạng thái hoàn tiền từng đơn gồm Chờ hoàn tiền, Đang hoàn tiền, Đã hoàn tiền, Hoàn tiền thất bại; VPoint, ưu đãi đã dùng hoàn lại theo Loyalty VX (EP_ATIX.US01 AC 09).
+  - [Giả định] Một bên soạn mỗi sự kiện; không giảm số lượng vé dưới số đã bán và đang giữ; đổi giá, tham số khi đang mở bán chỉ áp cho lượt giữ chỗ mới (EP_AEVT.US02, US03).
+  - [Giả định] Tạm dừng bán không gửi thông báo; mở lại bán báo cho khách hàng đã bật "Nhắc tôi" và khách hàng ở phòng chờ hoặc đang giữ chỗ lúc tạm dừng (EP_AEVT.US03 AC 08).
+  - [Giả định] Nhiều sự kiện HOT: poster trên cùng là sự kiện mở bán sớm nhất, hoặc diễn ra sớm nhất nếu tất cả đã mở bán (EP_AEVT.US03 AC 04).
+  - [Giả định] Hiệu lực ngay, có lý do: thu hồi poster (EP_AOFR.US02), tạm dừng nhận lịch điểm hẹn (EP_ABKG.US01), can thiệp lịch hẹn (EP_ABKG.US02); EP_ABKG thuộc giai đoạn sau.
+  - [Giả định] Quy tắc đặt lịch mới chỉ áp dụng cho lịch hẹn tạo sau thời điểm hiệu lực (EP_ABKG.US01 AC 04).
+  - [Giả định] Mọi nhà mẫu và showroom đều là một Cửa hàng; cần đối chiếu mô hình dữ liệu Loyalty VX (EP_ABKG.US01 AC 05).
+  - [Giả định] Vận hành chỉ đổi khung giờ hoặc hủy lịch hẹn; không xác nhận thay đơn vị (EP_ABKG.US02).
+  - [Giả định] Ở giai đoạn 1, ảnh và tiêu đề của thẻ dự án BĐS, thẻ lái thử do nhân sự vận hành nhập (EP_APIK.US01 AC 01).
+### 7.2 Risks & Mitigation
+Risk | Impact | Mitigation
+Phần cấu hình hub, Sự kiện, Ưu đãi chưa xong trước 31/12/2026; chưa chốt hệ thống gốc của số vé còn lại | High | Chốt Q1, Q4; nếu trễ, kỹ thuật nạp cấu hình cùng cấu trúc dữ liệu.
+Vị trí trong sidebar chưa được chủ sản phẩm chốt; IA quét bằng một tài khoản, có thể thiếu trang | Medium | Chốt Q2, Q3; quét lại IA trước khi vẽ wireframe.
+Giai đoạn 1 của đăng ký xem nhà mẫu và lái thử phụ thuộc Loyalty VX PRD_Form_thu_lead: D-01 (từ chối lead thiếu đồng ý), D-02 (chống gửi trùng), D-03 (thời gian lưu lead), nút "Xuất dữ liệu" (US_FRM_07) | High | Theo dõi cùng nhóm Loyalty VX; nếu nút xuất chưa có, nhân sự vận hành chuyển từng yêu cầu cho đơn vị.
+### 7.3 Open Questions
+# | Câu hỏi cần chốt | Ai trả lời | Ảnh hưởng tới
+Q1 | Hệ thống gốc của số vé còn lại và sơ đồ chỗ: VinClub hay hệ thống vé của đơn vị sở hữu vé (ví dụ VP-OTA)? Nếu ở ngoài: bên nào hủy và cấp lại vé? | Kiến trúc; đơn vị sở hữu vé | EP_AEVT.US02, EP_ATIX.US01
+Q2 | Chốt hai vị trí: section mới "SỰ KIỆN" hay gộp vào "CHIẾN DỊCH"; cấu hình hub dùng "Quản lý hiển thị" hay trang riêng? Đã chốt ngày 11/11/2026: giai đoạn 1 dùng "Quản lý Form"; lịch hẹn là đối tượng riêng ở giai đoạn sau. Ba tab danh sách chờ duyệt mới chia loại yêu cầu thế nào? | Product Owner; Product Loyalty VX | Toàn bộ; EP_AMER.US01
+Q3 | Trang hiện có phải sửa: "Quản lý hiển thị", chi tiết Merchant, chiến dịch, "Địa điểm" (đủ trường cho điểm hẹn chưa), "Quản lý phân quyền" (vai trò cho CSKH)? Đơn mua vé có vào "Quản lý đơn hàng" không; báo cáo đặt ở section nào? Chi tiết yêu cầu phê duyệt là [catalog], cần quét lại. | Product Loyalty VX; Design Lead; Engineering Lead | EP_AHUB, EP_AOFR, EP_AMER, EP_ABKG, EP_ATIX, EP_ARPT
+Q4 | Phạm vi tối thiểu phải sẵn sàng trước 31/12/2026 (phần phục vụ hub, Sự kiện, Ưu đãi) và mốc trung gian. Đã chốt ngày 11/11/2026: giai đoạn 1 (EP_ALED) có hạn 31/12/2026 cho cả hai dịch vụ; hạn của giai đoạn sau: [TBU - chủ sản phẩm]. | Product Owner | Mục 8; EP_ALED, EP_ABKG
+Q5 | Giá trị các tham số bán vé ở EP_AEVT.US03 AC 01 đến AC 05, gồm thời điểm mở phòng chờ trước giờ mở bán và Hạng tối thiểu được chọn lại ngay (ví dụ Platinum) (PRD-MKP-02 Q2-Q4, Q9). | Chủ sản phẩm; vận hành sự kiện | EP_AEVT.US03
+Q6 | Đã chốt ngày 11/11/2026: tạm dừng bán (vận hành hoặc đơn vị) hiệu lực ngay, không cần duyệt; mở lại bán và hủy sự kiện qua duyệt (EP_AEVT.US03 AC 08). Còn mở: lượt giữ chỗ đang mở lúc tạm dừng xử lý thế nào? | Product Owner; vận hành sự kiện | EP_AEVT.US03
+Q7 | Đã chốt ngày 11/11/2026: hoàn tiền cho sự kiện đã hủy làm trên portal, có duyệt (EP_ATIX.US01 AC 09); chuyển tiền hoàn vào ví VinClub (tab Tiện ích): giai đoạn này hoặc sau, [TBU]. Còn mở: kênh hoàn tiền khi chưa có ví; thời gian chờ tối đa cho kết quả thanh toán; cách hoàn VPoint, voucher. | VinPay; Tài chính; Product Loyalty VX | EP_ATIX.US01
+Q8 | Đã chốt ngày 11/11/2026: "Loại ưu đãi" gán cho từng Chiến dịch Mã khuyến mại (EP_AOFR.US01; PRD-MKP-00 mục 4.3); MVP không có flash sale đổi VPoint. Còn mở: thứ tự mặc định; ngưỡng N ngày "Sắp hết hạn"; thương hiệu nào có trang ưu đãi trước 31/12/2026; mã theo hạng (PRD-MKP-03 Q5, Q7, Q11)? | Product Loyalty VX; Product Owner; đại diện thương hiệu | EP_AOFR
+Q9 | Đối tượng hiển thị ngoài hạng (nhóm khách hàng như banner); số phần tử tối đa mỗi rail; loại đích được phép cho ô và poster (PRD-MKP-01 Q8, Q9, Q11)? | Product Owner; Engineering Lead | EP_AHUB.US01, EP_ASTO.US01, EP_APIK.US01
+Q10 | Đã chốt ngày 11/11/2026: điều kiện tham gia do vận hành nhập theo nội dung đơn vị cung cấp, đơn vị chỉ xem, App chỉ hiển thị (EP_ABKG.US01 AC 03). Còn mở: giá trị quy tắc đặt lịch; "Loại tài liệu" consent nào dùng (PRD-MKP-04 Q4-Q8; PRD-MKP-05 Q2, Q6, Q7, Q12)? | Vinhomes; VinFast; Pháp chế | EP_ABKG.US01
+Q11 | Hệ thống gốc của lịch showroom (PRD-MKP-05 Q9)? Mẫu nội dung bốn loại thông báo của tab do ai soạn ở "Mẫu nội dung" (PRD-MKP-01 Q4)? | Tech Lead; VinFast; Marketing | EP_ABKG; mục 5.4
+## 8. Timeline & Milestones
+Milestone | Key Deliverables | Target Date
+Chốt PRD và phân vai hai portal | PRD-MKP-06, 07 được duyệt; trả lời Q1 đến Q4 | [TBU]
+Wireframe phần mới | Wireframe cho phần đánh dấu mới | [TBU]
+Giai đoạn 1 sẵn sàng; UAT | Tám Epic MVP; dữ liệu khởi tạo (8 sự kiện, ưu đãi đã gán loại, hai form) | Trước 31/12/2026; mốc trung gian [TBU]
+Giai đoạn sau | EP_ABKG và webhook (US_FRM_08 đến US_FRM_10), cùng PRD-MKP-04, 05 và EP_PBKG | [TBU - chủ sản phẩm]
+## 9. Stakeholders & Team
+Role | Name | Responsibility
+Product Owner tab Mua sắm | Khue Tran | Phạm vi, ưu tiên, duyệt PRD
+Vận hành (RL_OPS), người duyệt (RL_ADMIN), CSKH (RL_SUP) | [TBU] | Soạn và duyệt cấu hình; vận hành; hỗ trợ khách
+Product, Engineering Loyalty VX; Design Lead | [TBU] | Quy ước Admin Portal, quyền, màn dùng lại; thiết kế màn
+Chủ PRD-MKP-07; đầu mối Merchant/PnL | [TBU] | Phân vai hai portal; nội dung, chính sách của đơn vị
+## 10. PRD Quality Checklist
+  -  Mỗi User Story có mục tiêu, điều kiện, luồng, AC, logic, dữ liệu và tình huống cần xử lý.
+  -  Mỗi đối tượng ở mục 4.3 có đúng một nơi soạn thảo và một nơi phê duyệt, khớp PRD-MKP-00 và PRD-MKP-07.
+  -  Mọi [Giả định] có ở mục 7.1; mọi [TBU] quan trọng có ở mục 7.3; mỗi US ghi section, trang, route, archetype, hiện có hoặc mới.
+## A. Competitive Analysis & UX Benchmark
+### A.1 Key Competitors
+Chưa có nghiên cứu đối chiếu cho portal vận hành.
+### A.2 User Journey Comparison
+Step | Hiện tại | Menu Mua sắm | Điều cần kiểm chứng
+Đổi nội dung hub | Sửa trong mã nguồn prototype | Soạn, xem trước, duyệt, xuất bản | Vận hành có tự làm được không
+### A.3 UX/UI Benchmark
+Mẫu màn: dòng Design/Mockup của từng US.
+### A.4 Opportunity & Differentiation
+  - Xem trước theo hạng; chặn tham chiếu hỏng trước khi xuất bản.
+## B. Evidences & Ref
+  - Wireframe kit hai portal (vinclub-portal-wireframe-kit: admin-ia.md, merchant-ia.md, patterns.md): IA quét từ staging (tài khoản phạm vi vingroup); mục [catalog] suy từ danh mục chuỗi UI.
+  - PRD-MKP-00 (11/11/2026), PRD-MKP-01 đến 05, PRD-MKP-07 (bản nháp); Project Charter VCL-WS3-Marketplace.
+  - Loyalty VX: PRD02 (EP_BAUT, EP_HOME, EP_CLST, EP_CCFG, EP_XCFG, EP_HLOK, EP_PBRND); PRD04 (EP_AAPV, EP_AORG, EP_ACNS); PRD06 (EP_CTHB, EP_MTPL).
+  - Prototype tab Mua sắm, nhánh mua-sam-review (experience/hub.tsx, shows.ts, offers.ts); REWORK-PLAN.md; IA.md.
+

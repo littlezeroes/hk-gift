@@ -1,0 +1,42 @@
+.vsp-earn-pig {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.vsp-earn-pig-body {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vsp-earn-pig-coin {
+  position: absolute;
+  left: 46%;
+  top: -12%;
+  width: 20%;
+  height: 20%;
+  object-fit: contain;
+  opacity: 1;
+  animation: vsp-earn-pig-drop var(--vp-motion-rest-pig-drop-duration) var(--vp-motion-rest-pig-easing)
+    infinite;
+}
+@keyframes vsp-earn-pig-drop {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(-20%) rotate(-15deg);
+  }
+  18%,
+  36% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: translateY(230%) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsp-earn-pig-coin {
+    animation: none;
+  }
+}

@@ -1,0 +1,278 @@
+/* Tab slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+  .vp-tab-standard {
+    width: 100%;
+    overflow-x: auto;
+    border-bottom: var(--vp-size-selection-stroke) solid
+      var(--vp-color-border-primary);
+  }
+  .vp-tab-alternate {
+    position: relative;
+    width: 100%;
+  }
+  .vp-tab-track {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--vp-size-inputs-focus-stroke);
+    background: var(--vp-color-border-secondary);
+    pointer-events: none;
+  }
+  .vp-tab-standard-list {
+    position: relative;
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    align-items: center;
+    gap: var(--vp-space-section-gap);
+  }
+  .vp-tab-alternate-list {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--vp-x-tab-alternate-inset);
+    padding-block: var(--vp-space-stack-sm);
+  }
+  .vp-tab-standard-trigger {
+    position: relative;
+    min-height: var(--vp-size-touch-target);
+    padding-inline: 0;
+    font-size: var(--vp-type-control-label-size);
+    line-height: var(--vp-type-control-label-line-height);
+    font-weight: var(--vp-type-control-label-weight);
+    white-space: nowrap;
+    color: var(--vp-color-foreground-secondary);
+    transition: all var(--vp-motion-input-tab-duration)
+      var(--vp-motion-control-easing);
+  }
+  .vp-tab-alternate-trigger {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vp-space-inline-xs);
+    white-space: nowrap;
+    color: var(--vp-color-foreground-secondary);
+    transition-property: color, background-color, border-color, outline-color,
+      text-decoration-color, fill, stroke;
+    transition-duration: var(--vp-motion-input-tab-duration);
+    transition-timing-function: var(--vp-motion-control-easing);
+    padding-inline: var(--vp-space-input-inline-inset);
+    padding-block: var(--vp-x-tab-alternate-inset);
+    border-radius: var(--vp-radius-action-pill);
+    font-family: var(--vp-type-body-s-family);
+    font-size: var(--vp-type-body-s-size);
+    line-height: var(--vp-type-body-s-line-height);
+    font-weight: var(--vp-type-body-s-weight);
+  }
+  .vp-tab-dot {
+    width: var(--vp-x-tab-notification-size);
+    height: var(--vp-x-tab-notification-size);
+    border-radius: var(--vp-radius-indicator-round);
+    background: var(--vp-color-background-contextual-danger);
+    flex-shrink: 0;
+  }
+  /* One indicator for the whole bar (the list's ::after), placed on the selected tab by JS via CSS vars and sliding between tabs. */
+  .vp-tab-standard-list::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: var(--vp-tab-indicator-left, 0);
+    width: var(--vp-tab-indicator-width, 0);
+    pointer-events: none;
+    height: var(--vp-size-inputs-focus-stroke);
+    background: var(--vp-color-foreground-primary);
+    border-top-left-radius: var(--vp-radius-indicator-round);
+    border-top-right-radius: var(--vp-radius-indicator-round);
+    transition: left var(--vp-motion-input-tab-duration) var(--vp-motion-control-easing),
+      width var(--vp-motion-input-tab-duration) var(--vp-motion-control-easing);
+  }
+  @media (prefers-reduced-motion: reduce) { .vp-tab-standard-list::after { transition: none; } }
+  .vp-tab-alternate-indicator {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--vp-size-inputs-focus-stroke);
+    background: var(--vp-color-foreground-primary);
+    transition: all var(--vp-motion-input-tab-duration)
+      var(--vp-motion-control-easing);
+  }
+  .vp-tab-standard[data-tab-inset="screen"] .vp-tab-standard-list {
+    padding-inline: var(--vp-space-screen-inset);
+  }
+  /* Rule tab.khi-dung-c6bdcb (owner 2026-11-26): a primary tab bar with exactly 2 tabs shares the width equally (fill) —
+     the underline spans the whole tab; 3+ tabs hug their labels. Rule tab.ghep-daa1d8: the screen inset stays, so the
+     underline starts and ends in line with the header icon and the search field. */
+  .vp-tab-standard[data-tab-count="2"]:not([data-tab-surface]) .vp-tab-standard-list {
+    width: 100%;
+    box-sizing: border-box;
+    gap: 0;
+  }
+  .vp-tab-standard[data-tab-count="2"]:not([data-tab-surface]) .vp-tab-standard-trigger {
+    flex: 1 1 0;
+  }
+  .vp-tab-alternate[data-variant="primary"][data-tab-count="2"] .vp-tab-alternate-list {
+    gap: 0;
+  }
+  .vp-tab-alternate[data-variant="primary"][data-tab-count="2"] .vp-tab-alternate-trigger {
+    flex: 1 1 0;
+  }
+  .vp-tab-standard-trigger[aria-selected="true"] {
+    color: var(--vp-color-foreground-primary);
+  }
+  .vp-tab-standard-trigger:focus-visible {
+    outline-style: none;
+  }
+  .vp-tab-alternate[data-variant="primary"] .vp-tab-alternate-list {
+    padding-inline: var(--vp-space-stack-lg);
+    padding-block: 0;
+    gap: var(--vp-space-stack-lg);
+  }
+  .vp-tab-alternate[data-variant="primary"][data-size="32"]
+    .vp-tab-alternate-list {
+    height: var(--vp-size-inputs-control);
+    padding-inline: var(--vp-x-tab-alternate-inset);
+    gap: var(--vp-space-stack-md);
+  }
+  .vp-tab-alternate-trigger[aria-selected="true"] {
+    color: var(--vp-color-foreground-primary);
+    background: var(--vp-color-background-surface-secondary);
+    font-family: var(--vp-type-title-xs-subtle-family);
+    font-size: var(--vp-type-title-xs-subtle-size);
+    line-height: var(--vp-type-title-xs-subtle-line-height);
+    font-weight: var(--vp-type-title-xs-subtle-weight);
+  }
+  .vp-tab-alternate[data-size="32"] .vp-tab-alternate-trigger {
+    padding-block: var(--vp-x-tab-compact-padding);
+    font-family: var(--vp-type-body-xs-family);
+    font-size: var(--vp-type-body-xs-size);
+    line-height: var(--vp-type-body-xs-line-height);
+    font-weight: var(--vp-type-body-xs-weight);
+  }
+  .vp-tab-alternate[data-size="32"]
+    .vp-tab-alternate-trigger[aria-selected="true"] {
+    font-family: var(--vp-type-caption-m-subtle-family);
+    font-size: var(--vp-type-caption-m-subtle-size);
+    line-height: var(--vp-type-caption-m-subtle-line-height);
+    font-weight: var(--vp-type-caption-m-subtle-weight);
+  }
+  .vp-tab-alternate[data-variant="primary"] .vp-tab-alternate-trigger {
+    padding-inline: 0;
+    padding-block: var(--vp-space-stack-md);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--vp-type-title-xs-family);
+    font-size: var(--vp-type-title-xs-size);
+    line-height: var(--vp-type-title-xs-line-height);
+    font-weight: var(--vp-type-title-xs-weight);
+  }
+  .vp-tab-alternate[data-variant="primary"][data-size="32"]
+    .vp-tab-alternate-trigger {
+    height: 100%;
+    padding-block: var(--vp-space-stack-sm);
+    font-family: var(--vp-type-caption-m-family);
+    font-size: var(--vp-type-caption-m-size);
+    line-height: var(--vp-type-caption-m-line-height);
+    font-weight: var(--vp-type-caption-m-weight);
+  }
+  .vp-tab-alternate-trigger:focus-visible {
+    outline-style: none;
+    box-shadow: 0 0 0 var(--vp-size-inputs-focus-stroke) var(--vp-color-border-focus-ring);
+  }
+  .vp-tab-alternate[data-size="32"] .vp-tab-alternate-indicator {
+    background: var(--vp-color-border-inverse-strong);
+  }
+}
+
+[data-slot="tab"][data-variant="funding"] { display: block; width: var(--vp-size-inputs-segment-track); max-width: 100%; flex-shrink: 0; padding: 0; }
+[data-variant="funding"] > [data-slot="tab-list"] {
+  display: flex; position: relative; isolation: isolate; width: 100%; min-height: var(--vp-size-touch-target);
+  padding: calc(var(--vp-space-inline-sm) / 2); gap: 0; overflow: visible; border-radius: var(--vp-radius-action-pill);
+  background: color-mix(in srgb, var(--vp-color-component-header-payment-foreground) 10%, transparent);
+  border: var(--vp-size-inputs-stroke) solid color-mix(in srgb, var(--vp-color-component-header-payment-foreground) 6%, transparent);
+}
+[data-variant="funding"] > [data-slot="tab-list"]::before {
+  content: ""; position: absolute; z-index: -1; inset-block: calc(var(--vp-space-inline-sm) / 2);
+  left: calc(var(--vp-space-inline-sm) / 2); width: calc((100% - var(--vp-space-inline-sm)) / 2);
+  border-radius: var(--vp-radius-action-pill); background: color-mix(in srgb, var(--vp-color-foreground-white) 94%, transparent);
+  transition: transform var(--vp-motion-input-segment-duration) var(--vp-motion-input-segment-easing);
+}
+[data-variant="funding"] [data-slot="tab-list"]:has(> :nth-child(2)[aria-selected="true"])::before { transform: translateX(100%); }
+[data-variant="funding"] [data-slot="tab-trigger"] {
+  flex: 1; min-width: 0; min-height: var(--vp-size-inputs-control); border-radius: var(--vp-radius-action-pill);
+  padding: var(--vp-space-stack-sm) var(--vp-space-stack-md); background: transparent;
+  font-size: var(--vp-type-body-s-size); line-height: var(--vp-type-body-s-line-height);
+  color: color-mix(in srgb, var(--vp-color-component-header-payment-foreground) 64%, transparent);
+  transition: color var(--vp-motion-input-segment-label-duration) ease;
+}
+[data-variant="funding"] [data-slot="tab-trigger"][aria-selected="true"] { background: transparent; box-shadow: none; color: var(--vp-color-foreground-black); font-weight: var(--vp-type-title-xs-weight); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { [data-variant="funding"] > [data-slot="tab-list"]::before { transition: none; } }
+
+@layer utilities {
+  [data-tab-surface="club"] .vp-tab-standard-list { gap: normal; width: auto; }
+  [data-tab-surface="club"] .vp-tab-standard-trigger { padding-inline: var(--vp-space-card-padding); }
+  [data-tab-surface="club"] .vp-tab-standard-trigger[aria-selected="true"] { font-weight: var(--vp-type-title-xs-subtle-weight); }
+}
+
+@layer components {
+  [data-slot="tab-navigation"] {
+    width: 100%; background: var(--vp-color-background-surface-primary);
+    border-top: var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);
+  }
+  [data-slot="tab-navigation-list"] {
+    display: flex; align-items: center; justify-content: space-around; height: var(--vp-x-tab-navigation-height);
+  }
+  [data-slot="tab-navigation-action"] {
+    display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-detail-gap);
+    min-width: var(--vp-x-tab-navigation-min-width);
+  }
+  [data-slot="tab-navigation-glyph"] {
+    width: var(--vp-x-tab-navigation-glyph); height: var(--vp-x-tab-navigation-glyph);
+    border-radius: var(--vp-radius-surface-corner);
+    background: color-mix(in oklab, var(--vp-color-foreground-primary) calc(var(--vp-x-tab-navigation-ink-fraction) * 100%), transparent);
+  }
+  [data-slot="tab-navigation-label"] { color: var(--vp-color-foreground-secondary); font-size: var(--vp-type-caption-s-size); font-weight: var(--vp-type-button-xs-weight); }
+  [data-slot="tab-navigation-action"][aria-current="page"] [data-slot="tab-navigation-label"] { color: var(--vp-color-foreground-primary); }
+  [data-slot="tab-navigation-action"][aria-current="page"] [data-slot="tab-navigation-glyph"] { background: var(--vp-color-foreground-primary); }
+  [data-slot="tab-navigation-home"] {
+    display: flex; width: 100%; justify-content: center; align-items: flex-end;
+    height: var(--vp-size-home-indicator-frame); padding-bottom: var(--vp-space-stack-xs);
+  }
+}
+
+@layer utilities {
+  .vp-tab-notification {
+    position: relative; flex-shrink: 0; overflow-x: auto; scrollbar-width: none;
+    background: var(--vp-color-background-surface-primary);
+    box-shadow: inset 0 calc(-1 * var(--vp-size-inputs-focus-stroke)) var(--vp-color-border-secondary);
+  }
+  .vp-tab-notification-list {
+    position: relative; display: flex; gap: var(--vp-space-item-gap);
+    padding-inline: var(--vp-space-screen-inset); min-width: 100%; width: max-content;
+  }
+  .vp-tab-notification[data-layout="fill"] .vp-tab-notification-list { width: 100%; }
+  .vp-tab-notification[data-layout="fill"] .vp-tab-notification-trigger { flex: 1; justify-content: center; }
+  .vp-tab-notification-trigger {
+    position: relative; display: flex; align-items: center; justify-content: flex-start;
+    gap: var(--vp-space-inline-sm); border: 0; background: transparent;
+    min-height: var(--vp-size-touch-target); padding: var(--vp-space-stack-md) 0;
+    color: var(--vp-color-foreground-secondary); font-family: var(--vp-type-title-xs-family);
+    font-size: var(--vp-type-title-xs-size); line-height: var(--vp-type-title-xs-line-height);
+    font-weight: var(--vp-type-title-xs-weight); white-space: nowrap; cursor: pointer;
+  }
+  .vp-tab-notification-trigger[aria-selected="true"] { color: var(--vp-color-foreground-primary); }
+  .vp-tab-notification-trigger:focus-visible {
+    outline: var(--vp-size-inputs-focus-stroke) solid var(--vp-color-border-focus-ring);
+    outline-offset: calc(-1 * var(--vp-size-inputs-focus-stroke));
+  }
+  .vp-tab-notification-indicator {
+    position: absolute; bottom: 0; height: var(--vp-size-inputs-focus-stroke);
+    background: var(--vp-color-foreground-primary); pointer-events: none;
+    transition: left var(--vp-motion-input-tab-duration) var(--vp-motion-control-easing),
+      width var(--vp-motion-input-tab-duration) var(--vp-motion-control-easing);
+  }
+  @media (prefers-reduced-motion: reduce) { .vp-tab-notification-indicator { transition: none; } }
+}

@@ -1,0 +1,97 @@
+/* Màn chào động Sinh lời (earn-welcome.tsx) — cùng khung với video Kích hoạt ví (activate-welcome.css): nền đen, quầng sáng ấm,
+   chữ trắng dưới, nút chính. Một vòng = --ew-cycle; mọi phần tử chạy cùng vòng (keyframe theo % vòng), lặp mượt nhờ cả cảnh mờ dần ở cuối vòng.
+   Kích thước cảnh theo container (cqw/cqh của .ew-stage); thế giới rộng 2 màn, máy quay lia từ máy (trái) sang cột kính (phải). */
+.ew{--ew-cycle:calc(var(--vp-duration-1000) * 11);--ew-accent:var(--vp-color-background-brand);--ew-ease:var(--vp-easing-ease-in-out);
+  position:relative;min-height:100dvh;max-width:var(--vp-layout-screen-width);margin:0 auto;overflow:hidden;color:var(--vp-color-foreground-white);
+  background:radial-gradient(130% 55% at 50% 108%,color-mix(in srgb,var(--ew-accent) 38%,transparent),transparent 70%),radial-gradient(90% 40% at 50% -8%,color-mix(in srgb,var(--ew-accent) 18%,transparent),transparent 70%),var(--vp-palette-overlay-black)}
+.ew-header{position:absolute;inset:0 0 auto;z-index:3}
+
+/* Sân khấu: phần trên màn, chừa khối chữ + nút. */
+.ew-stage{position:absolute;left:0;right:0;top:0;bottom:calc(var(--vp-size-240) + var(--vp-size-40));container-type:size;pointer-events:none}
+.ew-world{--ew-floor:73cqh;--ew-slot-y:44.5cqh;position:absolute;left:0;top:0;width:200cqw;height:100cqh;animation:ew-pan var(--ew-cycle) var(--ew-ease) infinite}
+@keyframes ew-pan{0%{transform:translateX(0);opacity:0}4%{opacity:1}34%{transform:translateX(0)}46%{transform:translateX(-100cqw)}93%{transform:translateX(-100cqw);opacity:1}100%{transform:translateX(-100cqw);opacity:0}}
+.ew-world img{position:absolute;display:block;pointer-events:none;user-select:none}
+
+/* Quầng sáng sau vật thể (màu brand). */
+.ew-glow{position:absolute;width:110cqw;height:80cqh;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ew-accent) 42%,transparent),transparent);opacity:.7}
+.ew-glow[data-at=machine]{left:-8cqw;top:30cqh}
+.ew-glow[data-at=bars]{left:98cqw;top:26cqh;animation:ew-breathe calc(var(--vp-duration-1000) * 3) var(--ew-ease) infinite alternate}
+@keyframes ew-breathe{to{opacity:1;transform:scale(1.06)}}
+
+/* Máy: giữa màn đầu, hơi lệch trái để băng chuyền chạy sang phải. */
+.ew-machine{left:10cqw;top:34cqh;width:70cqw;height:auto;z-index:2}
+.ew-slot{position:absolute;left:28cqw;width:34cqw;top:0;height:var(--ew-slot-y);overflow:hidden;z-index:3}
+.ew-note{left:6cqw;width:22cqw;height:auto;bottom:0;transform:translateY(-110%);opacity:0;animation:ew-note var(--ew-cycle) var(--ew-ease) infinite}
+.ew-note[data-i="1"]{animation-delay:calc(var(--vp-duration-1000) * .9)}
+.ew-note[data-i="2"]{animation-delay:calc(var(--vp-duration-1000) * 1.8)}
+@keyframes ew-note{0%,3%{transform:translateY(-120%) rotate(-4deg);opacity:0}7%{opacity:1}10%{transform:translateY(-62%) rotate(-2deg)}17%{transform:translateY(105%) rotate(0deg);opacity:1}18%,100%{transform:translateY(105%);opacity:0}}
+
+/* Băng chuyền: dải kim loại tối có thanh ngang chạy, từ cửa ra xu sang khu cột. */
+.ew-belt{position:absolute;left:-10cqw;top:var(--ew-floor);width:190cqw;height:10cqh;z-index:1;border-radius:var(--vp-radius-6);
+  background:linear-gradient(color-mix(in srgb,var(--vp-palette-grey-0) 28%,transparent),transparent 18%,transparent 80%,color-mix(in srgb,var(--vp-palette-overlay-black) 60%,transparent)),repeating-linear-gradient(90deg,var(--vp-palette-grey-800) 0 3cqw,var(--vp-palette-grey-900) 3cqw 3.6cqw);
+  box-shadow:0 calc(-1 * var(--vp-size-1)) 0 color-mix(in srgb,var(--vp-palette-grey-0) 35%,transparent);
+  transform:perspective(40cqw) rotateX(38deg);transform-origin:50% 0;
+  animation:ew-belt calc(var(--vp-duration-1000) * .6) linear infinite;-webkit-mask-image:linear-gradient(90deg,transparent,var(--vp-palette-overlay-black) 8% 92%,transparent);mask-image:linear-gradient(90deg,transparent,var(--vp-palette-overlay-black) 8% 92%,transparent)}
+@keyframes ew-belt{to{background-position:0 0,3.6cqw 0}}
+
+/* Xu: ra từ cửa máy, lăn trên băng chuyền tới chân cột kính rồi chìm vào đó. */
+.ew-coin{left:0;top:calc(var(--ew-floor) - 5cqh);width:13cqw;height:auto;z-index:3;opacity:0;animation:ew-coin var(--ew-cycle) linear infinite}
+.ew-coin[data-i="1"]{animation-delay:calc(var(--vp-duration-1000) * .9)}
+.ew-coin[data-i="2"]{animation-delay:calc(var(--vp-duration-1000) * 1.8)}
+.ew-coin[data-i="3"]{animation-delay:calc(var(--vp-duration-1000) * 2.7)}
+@keyframes ew-coin{0%,13%{transform:translate(23cqw,-2.5cqh) scale(.45);opacity:0}15%{transform:translate(23cqw,-1.5cqh) scale(.7);opacity:1}18%{transform:translate(30cqw,0) scale(1)}21%{transform:translate(37cqw,-1.5cqh)}24%{transform:translate(44cqw,0)}54%{transform:translate(102cqw,0);opacity:1}58%{transform:translate(106cqw,2cqh) scale(.8);opacity:0}100%{opacity:0}}
+
+/* Cột kính: bốn cột mọc lần lượt (khung cắt đáy cố định, ảnh cột trượt lên). */
+.ew-bars{position:absolute;left:114cqw;top:calc(var(--ew-floor) - 38cqh + 1cqh);height:38cqh;display:flex;align-items:flex-end;gap:2.5cqw;z-index:2}
+.ew-bar{position:relative;width:17cqw;overflow:hidden;display:block}
+.ew-bar[data-i="0"]{height:32%}.ew-bar[data-i="1"]{height:52%}.ew-bar[data-i="2"]{height:74%}.ew-bar[data-i="3"]{height:100%}
+/* Ảnh cột rộng 1024, thân cột ở x 401–623: phóng để thân cột đúng bề ngang khung, phần trong suốt hai bên ra ngoài khung cắt. */
+.ew-bar img{position:absolute;left:-179.8%;top:0;width:459.2%;max-width:none;height:auto;transform:translateY(100%)}
+.ew-bar[data-i="0"] img{animation:ew-bar0 var(--ew-cycle) var(--vp-easing-ease-out) infinite}
+.ew-bar[data-i="1"] img{animation:ew-bar1 var(--ew-cycle) var(--vp-easing-ease-out) infinite}
+.ew-bar[data-i="2"] img{animation:ew-bar2 var(--ew-cycle) var(--vp-easing-ease-out) infinite}
+.ew-bar[data-i="3"] img{animation:ew-bar3 var(--ew-cycle) var(--vp-easing-ease-out) infinite}
+@keyframes ew-bar0{0%,44%{transform:translateY(100%)}50%,100%{transform:translateY(0)}}
+@keyframes ew-bar1{0%,50%{transform:translateY(100%)}56%,100%{transform:translateY(0)}}
+@keyframes ew-bar2{0%,56%{transform:translateY(100%)}62%,100%{transform:translateY(0)}}
+@keyframes ew-bar3{0%,62%{transform:translateY(100%)}68%,100%{transform:translateY(0)}}
+
+/* Mũi tên vàng: vẽ dần từ trái dưới lên phải trên sau khi cột cuối mọc, rồi nhích nhẹ. */
+.ew-arrow{position:absolute;left:108cqw;top:calc(var(--ew-floor) - 58cqh);width:80cqw;z-index:2;display:block;clip-path:inset(0 100% 0 0);animation:ew-arrow var(--ew-cycle) var(--ew-ease) infinite}
+.ew-arrow img{position:relative;width:100%;height:auto}
+@keyframes ew-arrow{0%,66%{clip-path:inset(0 100% 0 0);transform:translate(0,0)}78%{clip-path:inset(0 0 0 0);transform:translate(0,0)}92%,100%{clip-path:inset(0 0 0 0);transform:translate(1.5cqw,-1.5cqh)}}
+
+/* Đống xu dưới chân cột (các xu đã về). */
+.ew-pile{position:absolute;left:104cqw;top:calc(var(--ew-floor) - 14cqh);width:30cqw;height:20cqh;z-index:3}
+.ew-pile img{width:13cqw;height:auto;opacity:0;animation:ew-pile var(--ew-cycle) var(--vp-easing-ease-out) infinite}
+.ew-pile img[data-i="0"]{left:0;bottom:0}
+.ew-pile img[data-i="1"]{left:9cqw;bottom:1cqh;animation-name:ew-pile1}
+.ew-pile img[data-i="2"]{left:4cqw;bottom:5cqh;animation-name:ew-pile2}
+@keyframes ew-pile{0%,58%{opacity:0;transform:translateY(-4cqh)}62%,100%{opacity:1;transform:translateY(0)}}
+@keyframes ew-pile1{0%,66%{opacity:0;transform:translateY(-4cqh)}70%,100%{opacity:1;transform:translateY(0)}}
+@keyframes ew-pile2{0%,74%{opacity:0;transform:translateY(-4cqh)}78%,100%{opacity:1;transform:translateY(0)}}
+
+/* Khối chữ + nút (như .cw-foot của video Kích hoạt ví). */
+.ew-foot{position:absolute;left:0;right:0;bottom:var(--vp-size-40);z-index:2;display:flex;flex-direction:column;gap:var(--vp-size-24);padding:0 var(--vp-space-screen-inset)}
+.ew-title,.ew-sub{display:grid;margin:0}
+.ew-title{font-family:var(--vp-type-title-xl-family);font-size:var(--vp-type-title-xl-size);line-height:var(--vp-type-title-xl-line-height);font-weight:var(--vp-type-title-xl-weight);letter-spacing:var(--vp-type-title-xl-letter-spacing);text-wrap:balance}
+.ew-sub{margin-top:calc(-1 * var(--vp-size-16));text-wrap:balance;font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);color:var(--vp-color-foreground-white);opacity:.72}
+.ew-title>span,.ew-sub>span{grid-area:1/1;align-self:end;opacity:0}
+.ew-sub>span{align-self:start} /* dòng phụ bám ngay dưới tiêu đề, chương có dòng phụ ngắn không bị hụt khoảng */
+.ew [data-ch="0"]{animation:ew-ch0 var(--ew-cycle) var(--ew-ease) infinite}
+.ew [data-ch="1"]{animation:ew-ch1 var(--ew-cycle) var(--ew-ease) infinite}
+.ew [data-ch="2"]{animation:ew-ch2 var(--ew-cycle) var(--ew-ease) infinite}
+@keyframes ew-ch0{0%{opacity:0;translate:0 var(--vp-size-8)}4%,31%{opacity:1;translate:0 0}35%,100%{opacity:0;translate:0 var(--vp-size-8)}}
+@keyframes ew-ch1{0%,35%{opacity:0;translate:0 var(--vp-size-8)}39%,63%{opacity:1;translate:0 0}67%,100%{opacity:0;translate:0 var(--vp-size-8)}}
+@keyframes ew-ch2{0%,67%{opacity:0;translate:0 var(--vp-size-8)}71%,96%{opacity:1;translate:0 0}100%{opacity:0;translate:0 var(--vp-size-8)}}
+.ew-cta{width:100%}
+
+/* Giảm chuyển động: ảnh tĩnh cảnh cuối (cột đủ, mũi tên, đống xu), lời mời ở chương cuối. */
+@media (prefers-reduced-motion:reduce){
+  .ew *,.ew *::before,.ew *::after{animation:none!important}
+  .ew-world{transform:translateX(-100cqw);opacity:1}
+  .ew-bar img,.ew-pile img{transform:none;opacity:1}
+  .ew-arrow{clip-path:none}
+  .ew-note,.ew-coin{opacity:0}
+  .ew [data-ch]{opacity:0}.ew [data-ch="2"]{opacity:1;translate:0 0}
+}

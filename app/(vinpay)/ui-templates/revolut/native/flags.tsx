@@ -1,0 +1,6 @@
+/** Editable currency marks; reconstructed SVG, not cropped screenshot assets. */
+export function CurrencyFlag({code}:{code:string}) {
+ if(code==='SG')return <svg className="rev-currency-flag" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="rev-sg-circle"><circle cx="16" cy="16" r="16"/></clipPath></defs><g clipPath="url(#rev-sg-circle)"><path fill="var(--rev-flag-white)" d="M0 0h32v32H0z"/><path fill="var(--rev-flag-red)" d="M0 0h32v16H0z"/><path fill="var(--rev-flag-white)" d="M13 2a6.6 6.6 0 1 0 0 12 5.6 5.6 0 1 1 0-12Z"/>{[[15,3],[19,6],[18,11],[13,11],[11,6]].map(([x,y],i)=><path key={i} d="m0-1.4.4 1 1.1.1-.85.7.25 1.1L0 .9l-.9.6.25-1.1-.85-.7 1.1-.1Z" transform={`translate(${x} ${y})`} fill="var(--rev-flag-white)"/>)}</g></svg>;
+ if(code==='US')return <svg className="rev-currency-flag" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="rev-us-circle"><circle cx="16" cy="16" r="16"/></clipPath></defs><g clipPath="url(#rev-us-circle)"><path fill="var(--rev-flag-white)" d="M0 0h32v32H0z"/>{Array.from({length:7},(_,i)=><rect key={i} y={i*32/6.5} width="32" height={32/13} fill="var(--rev-flag-red)"/>)}<path fill="var(--rev-flag-blue)" d="M0 0h17v17H0z"/>{Array.from({length:25},(_,i)=><circle key={i} cx={1.5+(i%5)*3.2} cy={1.5+Math.floor(i/5)*3.2} r=".65" fill="var(--rev-flag-white)"/>)}</g></svg>;
+ return null;
+}

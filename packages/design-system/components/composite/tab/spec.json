@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "tab",
+  "name": "Tab",
+  "tier": "composite",
+  "purpose": "Switch controlled standard/compact underline tabs or secondary pills using the core payment presentation.",
+  "props": {
+    "labels": {
+      "type": "array",
+      "description": "Ordered labels for NavigationTabs."
+    },
+    "active": {
+      "type": "string",
+      "description": "Current destination label in NavigationTabs."
+    },
+    "presentation": {
+      "type": "enum",
+      "enum": [
+        "control",
+        "club",
+        "payment",
+        "notification"
+      ],
+      "default": "control",
+      "description": "Keeps native membership or payment tab geometry. Notification preserves the accessible VinClub tab interaction."
+    },
+    "inset": {
+      "type": "enum",
+      "enum": [
+        "none",
+        "screen"
+      ],
+      "default": "none",
+      "description": "Adds screen inset to the standard scrolling list."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "primary",
+        "secondary",
+        "funding"
+      ],
+      "default": "primary",
+      "description": "Selects primary underline tabs or secondary pills."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        "40",
+        "32"
+      ],
+      "default": "40",
+      "description": "Selects regular or compact presentation."
+    },
+    "tabs": {
+      "type": "array",
+      "description": "TabItem[] with label, value and optional notification dot or unread indicator."
+    },
+    "activeTab": {
+      "type": "string",
+      "description": "Existing activeTab API: string."
+    },
+    "onTabChange": {
+      "type": "object",
+      "description": "Existing onTabChange API: (value: string) => void."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "idPrefix": {
+      "type": "string",
+      "description": "Prefix for notification tab IDs."
+    },
+    "controls": {
+      "type": "string",
+      "description": "Panel ID controlled by notification tabs."
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible label for notification tabs."
+    },
+    "layout": {
+      "type": "enum",
+      "enum": [
+        "fill",
+        "scroll"
+      ],
+      "default": "scroll",
+      "description": "Notification tab distribution."
+    }
+  },
+  "states": [
+    "club",
+    "payment",
+    "primary",
+    "secondary",
+    "active",
+    "inactive",
+    "screen-inset",
+    "embedded",
+    "compact",
+    "notification-dot",
+    "focus-visible",
+    "compact-active",
+    "primary-compact",
+    "funding",
+    "funding-selected",
+    "notification",
+    "notification-selected"
+  ],
+  "tokens": {
+    "navigation.fill": "color-background-surface-primary",
+    "navigation.stroke": "color-border-primary",
+    "navigation.stroke-width": "size-divider-stroke",
+    "navigation-list.height": "x-tab-navigation-height",
+    "navigation-action.min-width": "x-tab-navigation-min-width",
+    "navigation-action.gap": "space-detail-gap",
+    "navigation-glyph.size": "x-tab-navigation-glyph",
+    "navigation-glyph.radius": "radius-surface-corner",
+    "navigation-glyph.opacity": "x-tab-navigation-ink-fraction",
+    "navigation-label.text": "type-caption-s",
+    "navigation-label.text@semibold": "type-button-xs",
+    "navigation-home.height": "size-home-indicator-frame",
+    "navigation-home.padding-block": "space-stack-xs",
+    "root.stroke-width": "size-selection-stroke",
+    "root.stroke": "color-border-primary",
+    "track.height": "size-inputs-focus-stroke",
+    "track.fill": "color-border-secondary",
+    "list.gap": "space-section-gap",
+    "list.padding-inline@screen-inset": "space-screen-inset",
+    "list.padding-inline@secondary": "x-tab-alternate-inset",
+    "list.padding-block@secondary": "space-stack-sm",
+    "list.padding-inline@primary": "space-stack-lg",
+    "list.gap@primary": "space-stack-lg",
+    "list.height@compact": "size-inputs-control",
+    "list.padding-inline@compact": "x-tab-alternate-inset",
+    "list.gap@compact": "space-stack-md",
+    "trigger.min-height": "size-touch-target",
+    "trigger.text": "type-control-label",
+    "trigger.text-color": "color-foreground-secondary",
+    "trigger.text-color@active": "color-foreground-primary",
+    "trigger.motion": "motion-input-tab-duration",
+    "trigger.motion@active": "motion-control-easing",
+    "trigger.gap@secondary": "space-inline-xs",
+    "trigger.padding-inline@secondary": "space-input-inline-inset",
+    "trigger.padding-block@secondary": "x-tab-alternate-inset",
+    "trigger.radius@secondary": "radius-action-pill",
+    "trigger.text@secondary": "type-body-s",
+    "trigger.text@active": "type-title-xs-subtle",
+    "trigger.fill@active": "color-background-surface-secondary",
+    "trigger.padding-block@compact": "x-tab-compact-padding",
+    "trigger.text@compact": "type-body-xs",
+    "trigger.text@compact-active": "type-caption-m-subtle",
+    "trigger.padding-block@primary": "space-stack-md",
+    "trigger.text@primary": "type-title-xs",
+    "trigger.padding-block@primary-compact": "space-stack-sm",
+    "trigger.text@primary-compact": "type-caption-m",
+    "trigger.stroke-width@focus-visible": "size-inputs-focus-stroke",
+    "trigger.stroke@focus-visible": "color-border-focus-ring",
+    "dot.size": "x-tab-notification-size",
+    "dot.radius": "radius-indicator-round",
+    "dot.fill": "color-background-contextual-danger",
+    "indicator.height": "size-inputs-focus-stroke",
+    "indicator.fill": "color-foreground-primary",
+    "indicator.radius": "radius-indicator-round",
+    "indicator.fill@compact": "color-border-inverse-strong",
+    "indicator.motion": "motion-input-tab-duration",
+    "indicator.motion@active": "motion-control-easing",
+    "root.width@funding": "size-inputs-segment-track",
+    "list.min-height@funding": "size-touch-target",
+    "list.padding-inline@funding": "space-inline-sm",
+    "list.fill@funding": "color-component-header-payment-foreground",
+    "list.stroke-width@funding": "size-inputs-stroke",
+    "list.radius@funding": "radius-action-pill",
+    "indicator.fill@funding": "color-foreground-white",
+    "indicator.motion@funding": "motion-input-segment-duration",
+    "indicator.motion@funding-selected": "motion-input-segment-easing",
+    "trigger.min-height@funding": "size-inputs-control",
+    "trigger.padding-block@funding": "space-stack-sm",
+    "trigger.padding-inline@funding": "space-stack-md",
+    "trigger.text@funding": "type-body-s",
+    "trigger.text@funding-selected": "type-title-xs",
+    "trigger.text-color@funding-selected": "color-foreground-black",
+    "trigger.motion@funding": "motion-input-segment-label-duration",
+    "trigger.padding-inline@club": "space-card-padding",
+    "root.fill@notification": "color-background-surface-primary",
+    "root.stroke@notification": "color-border-secondary",
+    "list.gap@notification": "space-item-gap",
+    "list.padding-inline@notification": "space-screen-inset",
+    "trigger.gap@notification": "space-inline-sm",
+    "trigger.padding-block@notification": "space-stack-md",
+    "trigger.text@notification": "type-title-xs",
+    "trigger.stroke@notification": "color-border-focus-ring"
+  },
+  "spacing": [
+    {
+      "relation": "standard tab ↔ tab",
+      "level": 2,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "list edge ↔ first tab",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "secondary list edge ↔ pill",
+      "level": 0,
+      "token": "x-tab-alternate-inset"
+    },
+    {
+      "relation": "secondary pill edge ↔ label",
+      "level": 0,
+      "token": "space-input-inline-inset"
+    },
+    {
+      "relation": "label ↔ notification dot",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "compact pill edge ↔ label",
+      "level": 0,
+      "token": "x-tab-compact-padding"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "tab.thay-bang-38b00d",
+      "rule": "Tab không dùng làm điều hướng chính hay chuyển trang; khu vực chính của app dùng glass-bar.",
+      "type": "thay-bang",
+      "related": [
+        "glass-bar"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/85553"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/tabs.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tabs/"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/navigation-bar/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+        }
+      ]
+    },
+    {
+      "code": "tab.trang-thai-f9e54f",
+      "rule": "Luôn có đúng một tab được chọn; tab đầu là phần người dùng cần nhất.",
+      "type": "trang-thai",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tabs/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/tabs.mdx"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tabs/"
+        }
+      ]
+    },
+    {
+      "code": "tab.khi-dung-8f4826",
+      "rule": "Không dùng tab khi người dùng cần so sánh, đọc hết theo thứ tự hoặc phải qua lại giữa tab để làm xong việc.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tabs/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/tabs/"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/tabs.mdx"
+        }
+      ]
+    },
+    {
+      "code": "tab.khi-dung-30b1a2",
+      "rule": "Tab danh mục lọc danh sách đặt ngay dưới header, kiểu chính cao 40; chuyển hai chế độ thì dùng kiểu phụ.",
+      "type": "khi-dung",
+      "related": [
+        "header"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/113233"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 4/4 · F01,F05,F06,F13,F14,F22"
+        }
+      ]
+    },
+    {
+      "code": "tab.noi-dung-e09ab0",
+      "rule": "Nhãn tab một đến hai chữ, không bị cắt; các tab cùng kiểu nhãn (cùng có icon hoặc cùng không).",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/tabs/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/tabs/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "tab.khi-dung-c6bdcb",
+      "rule": "Thanh tab kiểu chính có đúng 2 tab thì chia đều bề ngang (fill); từ 3 tab trở lên tab ôm theo chữ.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "Tab kiểu chính có đúng 2 tab thì fill (chia đều bề ngang); từ 3 tab trở lên tab ôm theo chữ."
+      }
+    },
+    {
+      "code": "tab.ghep-daa1d8",
+      "rule": "Tab fill vẫn giữ lề màn: gạch chân bắt đầu và kết thúc thẳng hàng với icon header, ô tìm kiếm và nội dung bên dưới.",
+      "type": "ghep",
+      "related": [
+        "header",
+        "search-bar"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "Tab fill vẫn giữ lề màn: gạch chân thẳng hàng với icon header và ô tìm kiếm."
+      }
+    },
+    {
+      "code": "tab.trang-thai-cd50a0",
+      "rule": "Đổi tab thì gạch chân trượt từ tab cũ sang tab mới (một gạch chung cho cả thanh), không nhảy; máy bật giảm chuyển động thì đổi ngay.",
+      "type": "trang-thai",
+      "related": [],
+      "strength": "vua",
+      "source": {
+        "type": "owner",
+        "ref": "CLAUDE.md",
+        "date": "2026-11-26",
+        "quote": "Đổi tab thì gạch chân trượt từ tab cũ sang tab mới, không nhảy."
+      }
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "navigation",
+      "required": false
+    },
+    {
+      "slot": "navigation-list",
+      "required": false
+    },
+    {
+      "slot": "navigation-action",
+      "required": false
+    },
+    {
+      "slot": "navigation-glyph",
+      "required": false
+    },
+    {
+      "slot": "navigation-label",
+      "required": false
+    },
+    {
+      "slot": "navigation-home",
+      "required": false
+    },
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "track",
+      "required": false
+    },
+    {
+      "slot": "list",
+      "required": true
+    },
+    {
+      "slot": "trigger",
+      "required": true
+    },
+    {
+      "slot": "dot",
+      "required": false
+    },
+    {
+      "slot": "indicator",
+      "required": false
+    }
+  ]
+}

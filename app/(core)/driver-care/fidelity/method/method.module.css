@@ -1,0 +1,40 @@
+@reference "../../../globals.css";
+.screen { position: relative; width: 392px; max-width: 100%; min-height: 100dvh; margin: auto; background: var(--sub-primary); color: var(--foreground); font-family: var(--font-body-family); padding-bottom: calc(2 * var(--vp-space-section-break-spacious) + var(--vp-space-detail-gap)); }
+.header { max-width: 100%; width: 100%; }
+.header > div:last-child { padding-inline: calc(var(--spacing) * 4); }
+.choices { display: flex; gap: calc(var(--spacing) * 3); position: relative; padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4) 0; }
+.choice { height: 180px; font-family: var(--font-body-family); width: auto; flex: 1; min-width: 0; padding: calc(var(--spacing) * 3); }
+.choice [data-slot="select-box-content"] { align-items: flex-start; gap: calc(var(--spacing) * 3); }
+.choice [data-slot="select-box-content"] > span { text-align: left; @apply typo-title-s; }
+.choice [data-slot="select-box-content"] > small { margin-top: calc(var(--spacing) * -2); text-align: left; @apply typo-body-xs; }
+.nfcBody, .vneidBody { background: var(--background); border-top-left-radius: var(--radius-28); border-top-right-radius: var(--radius-28); padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4); width: 100%; position: relative; height: auto; margin-top: calc(var(--spacing) * 6); }
+.video { height: 252px; object-fit: cover; width: 100%; }
+.device { display: flex; padding: 0; margin-top: calc(var(--spacing) * 6); gap: calc(var(--spacing) * 3); padding-inline: 0; }
+.device > div { width: auto; flex: 1; min-width: 0; }
+.device h2, .vneidBody h2 {
+ @apply typo-title-s; }
+.device p { @apply typo-body-s; margin-top: calc(var(--spacing) * 2); }
+.device img { width: 67px; height: 131px; }
+.vneidHeader .logo { margin-left: calc(var(--spacing) * 4); }
+.vneidHeader h1 { padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 2); @apply typo-title-xl; }
+.steps { padding-block: calc(var(--spacing) * 4); margin-top: calc(var(--spacing) * 3); display: flex; flex-direction: column; gap: calc(var(--spacing) * 6); }
+.step { display: flex; align-items: center; gap: calc(var(--spacing) * 4); }
+.step > div:first-child { flex: 1; min-width: 0; }
+.step h3 {
+ @apply typo-title-xs; }
+.step p { margin-top: calc(var(--spacing) * 1); @apply typo-body-s; }
+.step strong { color: var(--foreground-brand); font-weight: 700; }
+.consentArt { position: relative; overflow: hidden; width: 138px; height: 84px; flex: none; box-shadow: var(--shadow-card); }
+.consentArt img { position: absolute; width: 100%; height: 545.14%; max-width: none; top: -440.78%; }
+.shareArt { position: relative; overflow: hidden; width: 136px; height: 86px; flex: none; box-shadow: var(--shadow-card); }
+.shareArt img { position: absolute; width: 100%; height: 523.62%; max-width: none; top: -424.15%; }
+.footer { margin-inline: auto; padding-inline: calc(var(--spacing) * 4); width: 100%; max-width: 392px; }
+
+.legacy { width:390px; height: auto; overflow: visible; }
+.legacy .choices { padding-top:calc(var(--spacing) * 2.5); gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4) 0; }
+.legacy .choice { height:150px; }
+.legacy .choice img { width:60px; height:60px; }
+.legacy .device { margin-top: calc(var(--spacing) * 6); }
+.redirect { position:fixed; z-index:60; inset:0; display:flex; align-items:center; justify-content:center; background:var(--overlay); }
+.redirect > div { display:flex; flex-direction:column; align-items:center; gap:calc(var(--spacing) * 6); width:260px; padding:calc(var(--spacing) * 6); border-radius:var(--radius-14); background:var(--background); }
+.redirect p { text-align:center; @apply typo-body-s; }

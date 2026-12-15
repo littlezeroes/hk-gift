@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "scope": "Reviewed web adapters preserving existing CSS values in light, dark and gsm. Native API/visual parity is not asserted.",
+  "aliases": [
+    {
+      "legacy": "component-text-area-min-h-120",
+      "role": "textArea.minHeight",
+      "file": "../design-system/components/ui/text-area.tsx",
+      "property": "min-height",
+      "semantic": "Minimum height of the multiline text area"
+    },
+    {
+      "legacy": "component-text-field-min-h-58",
+      "role": "fieldShell.fieldHeight",
+      "file": "../design-system/components/ui/text-field.tsx",
+      "property": "min-height",
+      "semantic": "Default stacked field height, adapted as a minimum on web"
+    },
+    {
+      "legacy": "component-date-field-min-h-58",
+      "role": "fieldShell.fieldHeight",
+      "file": "../design-system/components/ui/date-field.tsx",
+      "property": "min-height",
+      "semantic": "Default stacked date field height"
+    },
+    {
+      "legacy": "component-dropdown-min-h-58",
+      "role": "fieldShell.fieldHeight",
+      "file": "../design-system/components/ui/dropdown.tsx",
+      "property": "min-height",
+      "semantic": "Default stacked dropdown field height"
+    },
+    {
+      "legacy": "component-text-field-px-14",
+      "role": "fieldShell.fieldPaddingHorizontal",
+      "file": "../design-system/components/ui/text-field.tsx",
+      "property": "padding-inline",
+      "semantic": "Field container horizontal padding"
+    },
+    {
+      "legacy": "component-text-area-px-14",
+      "role": "fieldShell.fieldPaddingHorizontal",
+      "file": "../design-system/components/ui/text-area.tsx",
+      "property": "padding-inline",
+      "semantic": "Multiline field horizontal padding"
+    },
+    {
+      "legacy": "component-date-field-px-14",
+      "role": "fieldShell.fieldPaddingHorizontal",
+      "file": "../design-system/components/ui/date-field.tsx",
+      "property": "padding-inline",
+      "semantic": "Date field horizontal padding"
+    },
+    {
+      "legacy": "component-dropdown-px-14",
+      "role": "fieldShell.fieldPaddingHorizontal",
+      "file": "../design-system/components/ui/dropdown.tsx",
+      "property": "padding-inline",
+      "semantic": "Dropdown field horizontal padding"
+    },
+    {
+      "legacy": "component-text-field-py-10",
+      "role": "fieldShell.fieldPaddingTop",
+      "file": "../design-system/components/ui/text-field.tsx",
+      "property": "padding-block",
+      "semantic": "Default field top padding; existing web block padding remains symmetric"
+    },
+    {
+      "legacy": "component-text-area-py-10",
+      "role": "fieldShell.fieldPaddingTop",
+      "file": "../design-system/components/ui/text-area.tsx",
+      "property": "padding-block",
+      "semantic": "Multiline field top padding"
+    },
+    {
+      "legacy": "component-date-field-py-10",
+      "role": "fieldShell.fieldPaddingTop",
+      "file": "../design-system/components/ui/date-field.tsx",
+      "property": "padding-block",
+      "semantic": "Date field top padding"
+    },
+    {
+      "legacy": "component-dropdown-py-10",
+      "role": "fieldShell.fieldPaddingTop",
+      "file": "../design-system/components/ui/dropdown.tsx",
+      "property": "padding-block",
+      "semantic": "Dropdown field top padding"
+    },
+    {
+      "legacy": "component-text-field-gap-16",
+      "role": "fieldShell.fieldGap",
+      "file": "../design-system/components/ui/text-field.tsx",
+      "property": "gap",
+      "semantic": "Gap between leading icon, stacked field content and trailing slot"
+    },
+    {
+      "legacy": "component-date-field-gap-16",
+      "role": "fieldShell.fieldGap",
+      "file": "../design-system/components/ui/date-field.tsx",
+      "property": "gap",
+      "semantic": "Gap between date field content and trailing icon"
+    },
+    {
+      "legacy": "component-dropdown-gap-16",
+      "role": "fieldShell.fieldGap",
+      "file": "../design-system/components/ui/dropdown.tsx",
+      "property": "gap",
+      "semantic": "Gap between dropdown content and trailing icon"
+    },
+    {
+      "legacy": "component-divider-h-1",
+      "role": "divider.hairlineWidth",
+      "file": "../design-system/components/ui/divider.tsx",
+      "property": "height",
+      "semantic": "Thickness of horizontal divider line"
+    },
+    {
+      "legacy": "component-divider-px-16",
+      "role": "divider.insetPaddingHorizontal",
+      "file": "../design-system/components/ui/divider.tsx",
+      "property": "padding-inline",
+      "semantic": "Horizontal inset of divider"
+    },
+    {
+      "legacy": "component-divider-px-8",
+      "role": "divider.labelPaddingHorizontal",
+      "file": "../design-system/components/ui/divider.tsx",
+      "property": "padding-inline",
+      "semantic": "Spacing around divider label"
+    },
+    {
+      "legacy": "component-inform-message-px-14",
+      "role": "informMessage.padX",
+      "file": "../design-system/components/ui/inform-message.tsx",
+      "property": "padding-inline",
+      "semantic": "Information message horizontal inset"
+    },
+    {
+      "legacy": "component-bottom-sheet-px-22",
+      "role": "bottomSheet.slotPaddingHorizontal",
+      "file": "../design-system/components/ui/bottom-sheet.tsx",
+      "property": "padding-inline",
+      "semantic": "Bottom sheet content slot horizontal padding"
+    }
+  ],
+  "rejected": [
+    {
+      "legacy": "component-search-bar-px-16",
+      "role": "searchBar.pillPadLeft",
+      "file": "../design-system/components/ui/search-bar.tsx",
+      "property": "padding-inline",
+      "semantic": "Search pill leading inset; existing symmetric right padding is preserved",
+      "reason": "Web value would change: component-search-bar-px-16 (light) 16px -> 14px"
+    },
+    {
+      "legacy": "component-search-bar-gap-8",
+      "role": "searchBar.pillGap",
+      "file": "../design-system/components/ui/search-bar.tsx",
+      "property": "gap",
+      "semantic": "Gap between search icon, input and clear action",
+      "reason": "Web value would change: component-search-bar-gap-8 (light) 8px -> 12px"
+    }
+  ]
+}

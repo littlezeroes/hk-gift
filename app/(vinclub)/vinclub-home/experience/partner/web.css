@@ -1,0 +1,86 @@
+/* Phương án 1 · vỏ native, lõi web. Token-only; prefix xw-. Trang thương hiệu mô phỏng cố ý dày và nhịp khác app (lề 16, chữ 13) để đọc ra là "site khác". */
+/* ═══ Redesign 2026-11-12 · vỏ app VinClub theo muasam-ui-rules (trang sáng, lề 22, thẻ bo 14 round, hero App Store Today) ═══ */
+/* Trang sáng như Hub: nền cuộn của tab đổi sang --background; màn con ẩn tab bar → bỏ khoảng chừa 104px để CTA dính đáy. */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xw-light),
+.vk-page.vk-home-brand-black .vk-phone[data-tab=events]:has(.xw-light) .vk-scroll,
+.vk-phone[data-tab=events]:has(.xw-light) .vk-scroll { background: var(--background) !important; }
+.vk-phone[data-tab=events]:has(.xw-light) .vk-scroll { padding-bottom: 0; }
+.xs-inline:has(.xw-light) > .xs-bottom { padding-bottom: 28px; }
+.xs-inline:has(.xw-light) > .xs-content { flex: 1 0 auto; }
+.xw-nav button { min-width: 44px; min-height: 44px; }
+
+/* Trang ưu đãi thương hiệu */
+.xw-promo { display: flex; flex-direction: column; padding-top: 4px; }
+.xw-light .xw-hero, .xw-hero.xw-light { position: relative; margin: 0 22px; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px; corner-shape: round; background: var(--vinclub-key-black); }
+.xw-hero .xw-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.xw-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 30%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / .2) 66%, rgb(0 0 0 / .72) 100%); }
+.xw-hero-top { position: absolute; z-index: 2; top: 16px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 4px; }
+.xw-hero-top small { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgb(255 255 255 / .72); }
+.xw-promo .xw-hero-top h2 { margin: 0; font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--foreground); text-wrap: pretty; }
+.xw-hero-bottom { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.xw-brand-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.xw-light .xw-brand-chip img, .xw-brand-chip img.xw-light { width: 32px; height: 32px; padding: 3px; border-radius: 8px; corner-shape: round; object-fit: contain; background: rgb(255 255 255); }
+.xw-hero-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.xw-brand-chip b { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--foreground); }
+.xw-note { padding: 12px 22px 0; }
+/* Khối điều kiện: InfoRows (bề mặt + dòng ở flow.css); ở đây lề 22 và dòng mã có nút Sao chép. */
+.xw-promo .xw-facts { margin: 16px 22px 0; }
+.xw-facts .xw-code-value { display: flex; align-items: center; gap: 10px; }
+.xw-code-value b { font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: .6px; }
+.xw-facts .xs-info-row:has(.xw-code-value) { align-items: center; padding: 6px 0; }
+.xw-terms { margin: 0; padding: 0 0 0 18px; list-style: disc; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px; color: var(--foreground); }
+.xw-terms li::marker { color: var(--foreground-secondary); }
+.xw-where { margin: 16px 0 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xw-warn { color: var(--warning); }
+.xw-terms .xw-warn { color: var(--foreground); font-weight: 600; }
+.xw-terms .xw-warn::marker { color: var(--warning); }
+.xw-ok { color: var(--success); }
+.xw-foot-note { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); text-align: center; text-wrap: pretty; }
+
+/* Vỏ app quanh webview: Header DLS + thanh địa chỉ (ranh giới app ↔ site). */
+.xw-shell { position: sticky; top: 0; z-index: 4; display: flex; flex-direction: column; padding-bottom: 10px; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
+.xw-shell button { min-width: 44px; min-height: 44px; }
+.xw-shell p.text-\[18px\] { font-size: 17px; line-height: 22px; font-weight: 600; }
+.xw-shell .xw-address { display: block; margin: 0 22px; padding: 9px 12px; border-radius: 14px; corner-shape: round; background: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+.xw-sim-note { margin: 0; padding: 12px 22px 0; font-size: 13px; line-height: 18px; color: var(--foreground-secondary); }
+
+/* Trang site mô phỏng */
+.xw-url { margin: 0; font: 400 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--foreground-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xw-site { display: flex; flex-direction: column; gap: 10px; min-height: 420px; padding: 8px 16px 20px; background: var(--secondary); color: var(--foreground); font-size: 13px; line-height: 18px; }
+.xw-brand { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-8); background: var(--background); }
+.xw-brand img { width: 24px; height: 24px; object-fit: contain; }
+.xw-brand b { font-size: 13px; font-weight: 700; }
+.xw-brand span { margin-left: auto; font-size: 11px; color: var(--foreground-secondary); }
+.xw-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.xw-filters::-webkit-scrollbar { display: none; }
+.xw-list { display: flex; flex-direction: column; gap: 8px; }
+.xw-light .xw-card, .xw-card.xw-light { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--radius-14); background: var(--background); color: var(--foreground); corner-shape: round; }
+.xw-card.xw-col { flex-direction: column; align-items: stretch; gap: 6px; }
+.xw-card-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.xw-card b { font-size: 13px; line-height: 18px; font-weight: 650; }
+.xw-card small { font-size: 11px; line-height: 15px; color: var(--foreground-secondary); }
+.xw-card small.xw-ok { color: var(--success); }
+.xw-card small.xw-warn { color: var(--warning); }
+.xw-card > button { flex-shrink: 0; }
+.xw-price { padding-top: 2px; font-size: 13px; font-weight: 700; }
+.xw-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.xw-total { padding-top: 4px; font-size: 15px; }
+.xw-total b { font-size: 15px; }
+.xw-code { display: flex; align-items: center; gap: 8px; }
+.xw-rail { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
+.xw-back { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; min-height: 32px; font-size: 12px; color: var(--foreground-secondary); }
+.xw-fine { margin: 0; font-size: 11px; line-height: 15px; color: var(--foreground-secondary); }
+.xw-h { margin: 0; font-size: 15px; line-height: 20px; font-weight: 700; }
+.xw-center { align-items: center; text-align: center; }
+.xw-self { align-self: center; }
+.xw-status { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; color: var(--foreground-secondary); }
+.xw-spin { animation: xw-spin 900ms linear infinite; }
+@keyframes xw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .xw-spin { animation: none; } }
+
+/* Sheet kết quả (native): pattern kết quả — dấu 64 tròn, tiêu đề 20/26, mô tả phụ, 2 nút. */
+.xw-sheet { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 18px; text-align: center; color: var(--foreground); }
+.xw-sheet .xw-mark { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 999px; corner-shape: round; background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+.xw-sheet h2 { margin: 4px 0 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.2px; }
+.xw-sheet p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--foreground-secondary); text-wrap: pretty; }

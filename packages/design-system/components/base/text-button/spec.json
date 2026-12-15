@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "text-button",
+  "name": "TextButton",
+  "tier": "base",
+  "purpose": "Trigger a lightweight inline action.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "leading",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": true
+    },
+    {
+      "slot": "trailing",
+      "required": false
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Action content. JSX children are also accepted."
+    },
+    "size": {
+      "type": "enum",
+      "enum": [
+        24,
+        20,
+        "small",
+        "regular",
+        "large"
+      ],
+      "default": 24,
+      "description": "Standard TextButton uses 20 or 24. InlineTextButton uses small, regular or large."
+    },
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "primary",
+        "secondary",
+        "success"
+      ],
+      "default": "primary",
+      "description": "Selects primary foreground or secondary info color."
+    },
+    "leftIcon": {
+      "type": "object",
+      "description": "Optional leading React node."
+    },
+    "rightIcon": {
+      "type": "object",
+      "description": "Optional trailing React node."
+    },
+    "pressed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Preserves the caller pressed-state hook."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables activation and applies disabled foreground."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "textRole": {
+      "type": "enum",
+      "enum": [
+        "button",
+        "title"
+      ],
+      "default": "button",
+      "description": "Source rail action uses the title typography of its section."
+    },
+    "children": {
+      "type": "object",
+      "description": "Alternative JSX content for the action label."
+    },
+    "tone": {
+      "type": "enum",
+      "description": "InlineTextButton foreground treatment.",
+      "enum": [
+        "default",
+        "muted",
+        "success"
+      ]
+    },
+    "fixedLeading": {
+      "type": "boolean",
+      "description": "Use the inline action line height supplied by the native transfer layout."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "wallet",
+        "payment"
+      ],
+      "description": "Named native text-action presets. Payment preserves its brand-colored direct text and wallet supports inherited legacy label styling."
+    }
+  },
+  "states": [
+    "default",
+    "small",
+    "secondary",
+    "active",
+    "disabled",
+    "focus-visible",
+    "title",
+    "small-title",
+    "success",
+    "wallet",
+    "payment"
+  ],
+  "tokens": {
+    "root.text@inline": "x-text-button-inline-size",
+    "root.text@large-inline": "x-text-button-large-inline-size",
+    "root.text@small-inline": "type-body-xs",
+    "root.text@inline-line": "x-text-button-inline-line",
+    "root.text@large-inline-line": "x-text-button-large-inline-line",
+    "root.text-color@muted": "color-foreground-secondary",
+    "root.text-color@inline-success": "color-foreground-success",
+    "root.height": "size-text-button-lg",
+    "root.height@small": "size-text-button-sm",
+    "root.min-height": "size-touch-target",
+    "root.gap": "space-inline-xs",
+    "root.padding-inline": "space-text-button-hit",
+    "root.text-color": "color-foreground-primary",
+    "root.text-color@secondary": "color-foreground-info",
+    "root.text-color@disabled": "color-disabled-foreground",
+    "root.opacity@active": "x-text-button-active-opacity",
+    "leading.size": "size-icon-md",
+    "leading.size@small": "size-icon-sm",
+    "label.text": "type-button-s",
+    "label.text@small": "type-button-xs",
+    "label.text-color": "color-foreground-primary",
+    "label.text-color@secondary": "color-foreground-info",
+    "label.text-color@disabled": "color-disabled-foreground",
+    "trailing.size": "size-icon-md",
+    "trailing.size@small": "size-icon-sm",
+    "label.text@title": "type-title-s",
+    "label.text@small-title": "type-title-xs",
+    "label.text-color@success": "color-foreground-success",
+    "root.text@payment": "type-title-s",
+    "root.text-color@payment": "color-foreground-brand-secondary",
+    "root.radius@payment": "radius-surface-compact",
+    "root.motion@payment": "motion-input-control-duration",
+    "root.fill@focus-offset": "color-foreground-white",
+    "root.text-color@wallet": "color-component-control-foreground",
+    "root.motion@payment-easing": "motion-control-easing",
+    "root.stroke-width@focus-offset": "size-inputs-stroke",
+    "root.stroke@focus": "color-border-focus-ring",
+    "root.text@wallet-small": "type-title-xs",
+    "root.stroke-width@focus": "size-focus-ring"
+  },
+  "spacing": [
+    {
+      "relation": "icon ↔ label",
+      "level": 0,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "content ↔ horizontal hit edge",
+      "level": 0,
+      "token": "space-text-button-hit"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-touch-target"
+  ],
+  "componentRules": [
+    {
+      "code": "text-button.variant-colour",
+      "rule": "Primary uses foregroundPrimary; secondary uses foregroundInfo (dark blue).",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261120-02"
+      }
+    },
+    {
+      "code": "text-button.thay-bang-98b37b",
+      "rule": "Nút chữ chỉ cho việc phụ trong nội dung (trợ giúp, gửi lại mã, xem tất cả); không làm nút chốt bước.",
+      "type": "thay-bang",
+      "related": [
+        "button",
+        "fixed-bottom"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 19/19 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F25,F26"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/actions/button.mdx"
+        }
+      ]
+    },
+    {
+      "code": "text-button.trang-thai-9653e8",
+      "rule": "Nút 'Gửi lại mã' tắt khi mã hiện tại còn hạn (còn đếm ngược).",
+      "type": "trang-thai",
+      "related": [
+        "pin-input"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/3 · F01,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "text-button.ghep-955813",
+      "rule": "Nút chữ dùng cỡ 20.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 16/19"
+        }
+      ]
+    },
+    {
+      "code": "text-button.khi-dung-17e914",
+      "rule": "Nút chữ có màu riêng, không gạch chân; chỉ liên kết nằm giữa câu mới gạch chân.",
+      "type": "khi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/navigation/link.mdx"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "Keep the existing 24/20 label sizes. The prototype accepts string sizes and maps children to label.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing intrinsic compact sizes are retained. Caller must provide an adequate touch area where the control has no expanded target."
+  }
+}

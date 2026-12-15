@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-core-lib-utils-ts-1",
+ "title": "DLS final: apps/core/lib/utils.ts part 1",
+ "prompt": "DLS packet final-apps-core-lib-utils-ts-1. In `apps/core/lib/utils.ts` replace EVERY literal on these lines (4 uses) with DLS tokens:\n- 4 [radius]: `/* VSP radius tokens (rounded-8/14/28…) are generated from @theme --radius-*. tailwind-merge does not know them,`\n- 5 [radius]: `so `cn(\"rounded-xl\", \"rounded-28\")` used to keep both and `rounded-xl` won (cards rendered 12px instead of 28px).`\nRules:\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-core-lib-utils-ts-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/core/lib/utils.ts"
+ ],
+ "uses": 4,
+ "minDrop": 4,
+ "allowedPaths": [
+  "apps/core/lib/utils.ts",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/core/lib/utils.ts"
+ ]
+}

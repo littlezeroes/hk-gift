@@ -1,0 +1,560 @@
+/* Shopping compositions built from shared DLS primitives. */
+.sm-editorial{position:relative;padding:0;gap:0;overflow:hidden;background:var(--background);color:var(--foreground);border:0;border-radius:var(--vp-radius-card);isolation:isolate}
+.sm-editorial-art{position:relative;overflow:hidden}.sm-editorial-image{border-radius:0}.sm-editorial-heading{position:absolute;inset:0;padding:var(--vp-space-card-padding);display:flex;flex-direction:column;align-items:start;justify-content:end;gap:var(--vp-space-stack-sm);background:linear-gradient(0deg,var(--vp-color-background-contextual-overlay),transparent 90%);pointer-events:none}.sm-editorial-heading>span{text-transform:uppercase;letter-spacing:.5px}.sm-editorial-footer{padding:var(--vp-space-card-padding-compact);width:100%}.sm-editorial-footer>div{width:100%}.sm-editorial-footer [data-slot=item-list-item]{width:100%}.sm-editorial-footer img{object-fit:contain}.sm-editorial-footer p{white-space:normal}.sm-editorial-hit{position:absolute!important;inset:0!important;width:100%;height:100%;max-width:none!important;padding:0!important;border:0;background:transparent;z-index:2;border-radius:inherit!important}.sm-editorial-hit>.vsp-button-bg{display:none}.sm-editorial-hit:focus-visible{outline:2px solid var(--foreground);outline-offset:-4px}
+.sm-editorial-rail{display:flex;gap:var(--vp-space-item-gap);overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:0 var(--vp-space-screen-inset) var(--vp-space-stack-sm) 0;margin-right:calc(-1 * var(--vp-space-screen-inset))}.sm-editorial-rail>.sm-editorial{flex:0 0 calc(100% - 36px);width:calc(100% - 36px);min-width:calc(100% - 36px);scroll-snap-align:start}.sm-editorial-compact .sm-editorial-footer{padding:var(--vp-space-card-padding-compact)}
+/* Vpass: square poster on the inverse canvas, then a white sheet. */
+.sm-view-detail .sm-content{padding-top:0}.sm-detail-media{padding:calc(2 * var(--vp-space-section-break-spacious) + var(--vp-space-stack-xl)) var(--vp-space-card-padding) var(--vp-space-section-group-gap);background:var(--vp-color-background-contextual-black)}.sm-detail-poster{aspect-ratio:1;width:100%;border-radius:var(--vp-radius-surface-compact)}.sm-detail-poster img{object-fit:cover}.sm-media-caption{display:none}.sm-detail-paper{border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;padding-top:var(--vp-space-stack-sm)}.sm-detail-heading h1{font-size:var(--vp-type-title-xl-size);line-height:var(--vp-type-title-xl-line-height);font-weight:var(--vp-type-title-xl-weight)}
+.sm-ticket-receipt,.sm-admission-pass{gap:0;padding:0;background:var(--background)}.sm-payment-total{padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-md);background:var(--background);border:1px solid var(--border);box-shadow:none}.sm-payment-total h1{margin:0;font-size:var(--vp-type-title-xl-size);line-height:var(--vp-type-title-xl-line-height)}.sm-payment-total>small{margin:0}.sm-dls-chip{min-height:44px}.sm-extra .sm-feedback{padding-block:var(--vp-space-section-gap)}
+
+.sm-detail-paper{padding:0;gap:0;border:0;box-shadow:none;overflow:hidden}.sm-detail-paper>section{display:block}.sm-detail-paper>section>div:last-child{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg)}
+
+.sm-phone.sm-dark{background:var(--vp-color-background-contextual-black)}.sm-queue-pass{background:var(--background);color:var(--foreground);gap:0;border:0}.sm-view-queue .sm-queue-pass .sm-queue-pass-head{color:var(--foreground)}
+
+.sm-top-shortcuts{display:flex;gap:var(--vp-space-item-gap);margin:var(--vp-space-stack-xs) var(--vp-space-screen-inset) var(--vp-space-stack-sm)}.sm-phone .sm-top-ticket{width:auto;flex:1;min-width:0}.sm-top-ticket>.vsp-button-label{gap:var(--vp-space-inline-md)}
+
+/* Shared Home / Utilities tokens and surfaces; compact discovery layout. */
+.sm-view-hub{background:var(--vp-color-background-contextual-black)}
+.sm-view-hub .sm-scroll{position:relative;isolation:isolate}
+.sm-view-hub .sm-header{background:transparent;color:var(--vp-color-background-contextual-white)}
+.sm-hub-ambient{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:580px;object-fit:cover;filter:blur(48px) brightness(.35);opacity:.7;pointer-events:none;mask-image:linear-gradient(var(--vp-color-background-contextual-black),transparent)}
+.sm-view-hub .sm-content{padding-bottom:0}
+.sm-shortcut-glass{flex:1;min-width:0;overflow:hidden;border-radius:var(--vp-radius-card)}
+.sm-phone .sm-shortcut-glass .sm-top-ticket{width:100%;min-height:52px;padding-inline:var(--vp-space-card-padding-compact);background:transparent}
+.sm-shortcut-glass .vsp-button-bg{display:none}
+.sm-hub-sheet{margin-top:var(--vp-space-section-gap);gap:0;border:0;border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;box-shadow:none;background:var(--secondary);overflow:hidden}
+.sm-hub-sheet>section{padding-block:var(--vp-space-section-gap)!important}
+.sm-hub-sheet>section>div:last-child{gap:var(--vp-space-inline-lg)}
+.sm-discovery-card{padding:0;gap:0;background:var(--background);border:0;border-radius:var(--vp-radius-card);box-shadow:none;overflow:hidden}
+.sm-discovery-card .sm-editorial-art,.sm-discovery-card .sm-editorial-image{border-radius:0}
+.sm-discovery-info{display:flex;flex-direction:column;align-items:start;gap:var(--vp-space-stack-xs);padding:var(--vp-space-card-padding)}
+.sm-discovery-info p,.sm-discovery-info h3{margin:0;white-space:normal}
+.sm-discovery-info h3{letter-spacing:-.25px}
+.sm-discovery-info>p:first-child:not(:last-child){text-transform:none;letter-spacing:0}
+.sm-discovery-info>p:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sm-discovery-square{aspect-ratio:1;display:flex;flex-direction:column}
+.sm-discovery-square .sm-editorial-art{flex:1;min-height:0}
+.sm-discovery-square .sm-editorial-image{height:100%;aspect-ratio:auto}
+.sm-discovery-square .sm-discovery-info{flex:none;padding:var(--vp-space-card-padding-compact);gap:var(--vp-space-inline-xs)}
+.sm-discovery-square .sm-discovery-info h3{font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sm-discovery-square .sm-discovery-info>p{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height);-webkit-line-clamp:1}
+.sm-square-rail>.sm-editorial{flex:0 0 calc((100% - var(--vp-space-item-gap))/2);width:calc((100% - var(--vp-space-item-gap))/2);min-width:calc((100% - var(--vp-space-item-gap))/2)}
+.sm-event-rail>.sm-editorial{flex:0 0 76%;width:76%;min-width:76%}
+.sm-discovery-portrait .sm-editorial-image{aspect-ratio:3/4}
+.sm-discovery-feature .sm-discovery-info{padding:var(--vp-space-card-padding) var(--vp-space-section-gap) var(--vp-space-section-gap)}
+.sm-view-hub .sm-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--vp-space-inline-md);row-gap:var(--vp-space-stack-lg)}
+.sm-view-hub .sm-service>.vsp-button-label{flex-direction:column;justify-content:start;align-items:center;font-size:var(--vp-type-caption-m-size)!important;gap:var(--vp-space-stack-sm)}
+.sm-view-hub .sm-service img{width:48px;height:48px}
+.sm-view-hub .sm-shortcut-glass{background:color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent)}
+.sm-phone .sm-shortcut-glass .sm-top-ticket{padding:var(--vp-space-card-padding-compact)!important;color:var(--vp-color-background-contextual-white)!important}
+.sm-shortcut-glass .sm-top-ticket>.vsp-button-label{gap:var(--vp-space-inline-md)}
+
+/* Match the native surface hierarchy: white sheet, secondary card, no marketing shell. */
+.sm-hub-sheet{background:var(--background)}
+.sm-discovery-card{border-radius:var(--vp-radius-surface-compact);background:var(--secondary)}
+.sm-discovery-feature{background:var(--background)}
+.sm-discovery-info{padding:var(--vp-space-card-padding-compact);gap:var(--vp-space-inline-xs)}
+.sm-discovery-feature .sm-discovery-info{padding:var(--vp-space-card-padding)}
+.sm-hub-sheet>section{padding-top:var(--vp-space-section-gap)!important;padding-bottom:0!important}
+.sm-discovery-square .sm-discovery-info{background:var(--secondary)}
+
+/* Fast service selection: the shared artwork sits in a quiet, consistent touch target. */
+.sm-view-hub .sm-service-art{display:flex;align-items:center;justify-content:center;width:100%;height:64px;border-radius:var(--vp-radius-surface-compact);background:var(--secondary)}
+.sm-view-hub .sm-service-art img{width:48px;height:48px}
+.sm-view-hub .sm-service>.vsp-button-label{gap:var(--vp-space-inline-md)!important;width:100%}
+.sm-view-hub .sm-service{width:100%;min-height:92px}
+.sm-view-hub .sm-service:active .sm-service-art{background:var(--vp-color-background-surface-secondary)}
+/* Feature event: one image, one headline, then the information needed to choose. */
+.sm-discovery-spotlight{aspect-ratio:4/3;border-radius:var(--vp-radius-card);background:var(--vp-color-background-contextual-black);color:var(--vp-color-background-contextual-white)}
+.sm-discovery-spotlight .sm-editorial-art{position:absolute;inset:0}
+.sm-discovery-spotlight .sm-editorial-image{height:100%;aspect-ratio:auto}
+.sm-discovery-spotlight .sm-editorial-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--vp-color-background-contextual-black) 60%,transparent) 30%,color-mix(in srgb,var(--vp-color-background-contextual-black) 80%,transparent) 75%,var(--vp-color-background-contextual-black))}
+.sm-discovery-spotlight .sm-discovery-info{position:relative;margin-top:auto;padding:var(--vp-space-section-gap);gap:var(--vp-space-inline-md)}
+.sm-discovery-spotlight .sm-discovery-info h3{max-width:270px;font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);text-wrap:balance}
+.sm-discovery-spotlight .sm-discovery-info>p{color:var(--vp-color-background-contextual-white)}
+.sm-discovery-spotlight .sm-discovery-info>p:first-child{font-size:var(--vp-type-caption-m-size)}
+.sm-discovery-meta{display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:var(--vp-space-stack-sm);gap:var(--vp-space-inline-md)}
+.sm-discovery-spotlight .sm-discovery-meta{border-top:1px solid color-mix(in srgb,var(--vp-color-background-contextual-white) 24%,transparent);margin-top:var(--vp-space-stack-xs)}
+/* Like Utilities widgets, a larger story and a compact follow-up have different density. */
+.sm-experiences{display:flex;flex-direction:column;gap:var(--vp-space-stack-md)}
+.sm-discovery-landscape{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:188px;border-radius:var(--vp-radius-card);background:var(--secondary)}
+.sm-discovery-landscape .sm-editorial-art{grid-column:2;grid-row:1;height:100%;min-width:0}
+.sm-discovery-landscape .sm-editorial-image{height:100%;aspect-ratio:auto}
+.sm-discovery-landscape .sm-discovery-info{grid-column:1;grid-row:1;min-width:0;padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-md);justify-content:center}
+.sm-discovery-landscape .sm-discovery-info h3{font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);text-wrap:balance}
+.sm-discovery-landscape .sm-discovery-info>p:first-child{font-size:var(--vp-type-caption-m-size)}
+.sm-discovery-landscape .sm-discovery-info>p:last-of-type{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height)}
+.sm-experience-link{display:flex;gap:var(--vp-space-inline-xs);align-items:center;margin-top:var(--vp-space-stack-sm)}
+.sm-experience-link>span{font-size:var(--vp-type-caption-m-size)}
+.sm-experience-link svg{flex:none}
+.sm-discovery-landscape.sm-discovery-compact{min-height:156px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.sm-discovery-compact .sm-experience-link{margin-top:var(--vp-space-stack-xs)}
+.sm-square-rail{gap:var(--vp-space-inline-lg)}
+.sm-square-rail>.sm-editorial{flex-basis:calc((100% - var(--vp-space-inline-lg))/2);width:calc((100% - var(--vp-space-inline-lg))/2);min-width:calc((100% - var(--vp-space-inline-lg))/2)}
+.sm-event-rail>.sm-editorial{flex-basis:72%;width:72%;min-width:72%}
+.sm-event-rail .sm-discovery-info{padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-md)}
+.sm-event-rail .sm-discovery-meta{border-top:1px solid var(--border);margin-top:var(--vp-space-stack-xs)}
+/* Home's copy / image / glass footer composition. No fictitious issued ticket or QR. */
+.sm-event-invitation{aspect-ratio:1.35;border-radius:var(--vp-radius-card);background:var(--secondary);color:var(--foreground)}
+.sm-invitation-image{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
+.sm-invitation-image img{object-position:50% 68%}
+.sm-event-invitation:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--background) 98%,transparent),color-mix(in srgb,var(--background) 82%,transparent) 32%,transparent 68%)}
+.sm-invitation-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding:var(--vp-space-section-gap);max-width:92%}
+.sm-invitation-copy>span{font-size:var(--vp-type-caption-m-size);letter-spacing:0}
+.sm-invitation-copy h3{margin:0;text-wrap:balance;font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height)}
+.sm-invitation-glass{position:absolute!important;z-index:1;bottom:var(--vsp-space-s12);left:var(--vsp-space-s12);right:var(--vsp-space-s12);min-height:64px;padding:var(--vp-space-card-padding-compact) var(--vp-space-card-padding);display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-lg);border-radius:var(--vp-radius-surface-compact)!important}
+.sm-invitation-glass>div{display:flex;flex-direction:column;gap:var(--vp-space-stack-xs);min-width:0}
+.sm-invitation-glass>svg:last-child{flex:none}
+/* Concrete benefits from the existing loyalty catalogue, with the shared object art. */
+.sm-benefit-card{aspect-ratio:1;min-height:0;background:var(--secondary);border-radius:var(--vp-radius-surface-compact);overflow:hidden;corner-shape:superellipse(1.6)}
+.sm-benefit-copy{position:relative;z-index:1;padding:var(--vp-space-card-padding-compact);display:flex;flex-direction:column;gap:var(--vp-space-stack-xs)}
+.sm-benefit-copy>span{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height)}
+.sm-benefit-copy h3{margin:0;font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);letter-spacing:var(--vp-type-title-l-letter-spacing)}
+.sm-benefit-copy p{margin:0;max-width:72px;font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height)}
+.sm-benefit-art{position:absolute;right:var(--vsp-space-s4);bottom:36px;width:66px;aspect-ratio:1;border-radius:0;background:transparent}
+.sm-benefit-art img{object-fit:contain!important}
+.sm-benefit-cost{position:absolute;inset:auto var(--vsp-space-s12) var(--vsp-space-s12);display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-xs);padding-top:var(--vp-space-stack-sm);border-top:1px solid var(--border)}
+.sm-benefit-cost>span{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height);font-weight:var(--vp-type-title-xs-weight)}
+.sm-square-rail>.sm-benefit-card{flex-basis:calc((100% - var(--vp-space-item-gap))/2);width:calc((100% - var(--vp-space-item-gap))/2);min-width:calc((100% - var(--vp-space-item-gap))/2)}
+.sm-discovery-landscape:not(.sm-discovery-compact){min-height:216px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sm-discovery-landscape:not(.sm-discovery-compact) .sm-discovery-info h3{font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height)}
+.sm-discovery-landscape.sm-discovery-compact{background:var(--background);border:1px solid var(--border);border-radius:var(--vp-radius-card);min-height:156px}
+.sm-discovery-compact .sm-editorial-art{display:flex;align-items:center;padding:var(--vp-space-card-padding-compact)}
+.sm-discovery-compact .sm-editorial-image{height:auto;aspect-ratio:1;background:transparent}
+.sm-discovery-compact .sm-editorial-image img{object-fit:contain}
+/* Keep all eight entry points visible earlier; event cards include their facts in the portrait. */
+.sm-event-invitation{aspect-ratio:16/10}
+.sm-view-hub .sm-content>section:first-of-type{padding-bottom:0!important}
+.sm-event-rail .sm-discovery-portrait{aspect-ratio:3/4;display:flex;flex-direction:column;corner-shape:superellipse(1.6)}
+.sm-event-rail .sm-discovery-portrait .sm-editorial-art{flex:1;min-height:0}
+.sm-event-rail .sm-discovery-portrait .sm-editorial-image{height:100%;aspect-ratio:auto}
+.sm-event-rail .sm-discovery-portrait .sm-editorial-image img{object-position:50% 80%}
+.sm-event-rail .sm-discovery-info{flex:none;gap:var(--vp-space-inline-xs);padding:var(--vp-space-card-padding-compact)}
+.sm-event-rail .sm-discovery-info h3{font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height)}
+.sm-event-rail .sm-discovery-info>p{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height)}
+/* Same type family and native geometry as the Home V15 and Utilities host. */
+.sm-view-hub{font-family:var(--font-google-sans-flex),var(--font-geist-sans),Arial,sans-serif;background:var(--vsp-v15-material-000000)}
+.sm-view-hub :is(h1,h2,h3,p,span,small,strong,button){font-family:inherit!important}
+.sm-view-hub .sm-header [data-slot=header-title]>p{font-size:var(--vsp-v15-type-size-24px);line-height:var(--vsp-v15-type-leading-32px);font-weight:var(--vsp-v15-font-weight-500);letter-spacing:var(--vsp-v15-dimension-negative-point-6px)}
+.sm-view-hub .sm-section h2{font-weight:var(--vsp-v15-font-weight-600)}
+.sm-home-background{position:absolute;inset:0 0 auto;height:560px;z-index:-1;overflow:hidden;background:var(--vsp-v15-material-000000);pointer-events:none}
+.sm-home-backdrop-image{position:absolute;inset:calc(-1 * var(--vp-space-section-break-spacious));width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(40px) brightness(.85);opacity:.9;mask-image:linear-gradient(var(--vp-color-background-contextual-black) 50%,transparent);pointer-events:none}
+/* Reuse Utilities' WalletActions in one shared glass surface, with actual asset values. */
+.sm-assets-glass{position:relative;margin:var(--vp-space-stack-xs) var(--vp-space-screen-inset) var(--vp-space-stack-sm);border-radius:var(--vp-radius-card);background:color-mix(in srgb,var(--vp-color-background-contextual-white) 90%,transparent)!important;overflow:hidden}
+.sm-assets-glass .vh-actions{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:var(--vp-space-card-padding-compact) 0;margin:0;border:0;background:transparent;box-shadow:none;min-height:80px}
+.sm-assets-glass .vh-actions>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--vp-space-stack-xs);min-width:0;min-height:56px;padding:0 var(--vp-space-card-padding);border:0;background:transparent;text-align:left;color:var(--foreground)}
+.sm-assets-glass .vh-actions>button+button{border-left:1px solid var(--border)}
+.sm-asset-value{display:flex;align-items:center;gap:var(--vp-space-inline-md);white-space:nowrap}
+.sm-asset-value>img{width:24px;height:24px;object-fit:contain}
+.sm-asset-value>span{font-weight:var(--vsp-v15-font-weight-600)}
+.sm-asset-value>span>span{font-size:var(--vsp-v15-type-size-12px);font-weight:var(--vsp-v15-font-weight-400)}
+.sm-assets-glass .vh-actions strong{font-size:var(--vsp-v15-type-size-13px);line-height:var(--vsp-v15-type-leading-18px);font-weight:var(--vsp-v15-font-weight-400)}
+.sm-assets-glass .vh-actions>button:focus-visible{outline:2px solid var(--foreground);outline-offset:-4px;border-radius:var(--vp-radius-surface-compact)}
+/* Utilities service components; no separate generic tile skin. */
+.sm-view-hub .sm-service-grid{display:block}
+.sm-service-grid>.vh-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--vp-space-inline-md);row-gap:var(--vp-space-stack-xl)}
+.sm-service-grid>.vh-service-grid>button{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);min-width:0;min-height:76px;padding:0;border:0;background:transparent;color:var(--foreground);font:inherit}
+.sm-service-grid>.vh-service-grid>button>img{width:var(--vsp-v15-dimension-44px);height:var(--vsp-v15-dimension-44px);object-fit:contain}
+.sm-service-grid>.vh-service-grid small{font-size:var(--vsp-v15-type-size-13px);line-height:var(--vsp-v15-type-leading-18px);font-weight:var(--vsp-v15-font-weight-400);text-align:center}
+/* Paper is reserved for content; faint edges separate assets without grey slabs. */
+.sm-hub-sheet{background:var(--vp-color-background-contextual-white);margin-top:var(--vp-space-stack-lg)}
+.sm-benefit-card{background:var(--background);border:1px solid var(--border);border-radius:var(--vp-radius-surface-compact)}
+.sm-discovery-landscape:not(.sm-discovery-compact){background:var(--background);border:1px solid var(--border)}
+.sm-event-rail .sm-discovery-portrait{aspect-ratio:4/5;background:var(--background);border:1px solid var(--border);border-radius:var(--vp-radius-surface-compact)}
+.sm-event-rail>.sm-editorial{flex-basis:66%;width:66%;min-width:66%}
+.sm-event-invitation{aspect-ratio:16/9}
+.sm-invitation-copy{padding:var(--vp-space-card-padding) var(--vp-space-section-gap);gap:var(--vp-space-inline-xs)}
+.sm-invitation-copy h3{font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);max-width:250px}
+.sm-invitation-glass{bottom:var(--vsp-space-s8);left:var(--vsp-space-s8);right:var(--vsp-space-s8);min-height:60px;padding:var(--vp-space-stack-sm) var(--vp-space-card-padding-compact)}
+.sm-phone .sm-service-grid{display:block}
+.sm-benefit-card{box-shadow:none}
+/* White glass bridges the dark canvas and paper, rather than making another opaque block. */
+.sm-assets-bridge{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-inline-lg);margin:var(--vp-space-section-gap) var(--vp-space-screen-inset) calc(-1 * var(--vp-space-section-break))}
+.sm-assets-bridge>.sm-assets-glass{margin:0;border-radius:var(--vp-radius-surface-compact);background:color-mix(in srgb,var(--vp-color-background-contextual-white) 88%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 90%,transparent),0 8px 24px color-mix(in srgb,var(--vp-color-background-contextual-black) 14%,transparent)}
+.sm-assets-bridge .vh-actions{grid-template-columns:1fr;min-height:80px;padding:var(--vp-space-card-padding-compact) 0}
+.sm-assets-bridge .vh-actions>button{min-height:56px;padding:0 var(--vp-space-card-padding-compact);gap:var(--vp-space-inline-xs)}
+.sm-assets-bridge+.sm-hub-sheet{margin-top:0}
+.sm-asset-value{gap:var(--vp-space-inline-md)}
+.sm-assets-bridge .sm-asset-value>span{font-size:var(--vp-type-title-s-size)}
+/* A single image surface, with the same dark glass material as the wallet. */
+.sm-event-invitation{border-radius:var(--vp-radius-surface-compact);background:var(--vp-color-background-contextual-black);color:var(--vp-color-background-contextual-white)}
+.sm-event-invitation:after{background:linear-gradient(180deg,color-mix(in srgb,var(--vp-color-background-contextual-black) 65%,transparent),transparent 65%)}
+.sm-invitation-copy :is(h3,span){color:var(--vp-color-background-contextual-white)!important}
+.sm-invitation-copy{padding:var(--vp-space-card-padding);max-width:94%}
+.sm-invitation-glass{border-radius:var(--vp-radius-surface-compact)!important;background:var(--vsp-v15-wallet-pocket-surface)!important;box-shadow:var(--vsp-v15-glass-edge-soft),var(--vsp-v15-glass-shadow-soft);color:var(--vp-color-background-contextual-white)}
+.sm-invitation-glass span{color:var(--vp-color-background-contextual-white)!important}
+/* Event facts stay on the photograph: no white card body or separate colour panel. */
+.sm-event-rail .sm-discovery-portrait{position:relative;border:0;background:var(--vp-color-background-contextual-black);color:var(--vp-color-background-contextual-white);border-radius:var(--vp-radius-surface-compact);isolation:isolate}
+.sm-event-rail .sm-discovery-portrait .sm-editorial-art{position:absolute;inset:0;height:100%}
+.sm-event-rail .sm-discovery-portrait .sm-editorial-image{height:100%;width:100%}
+.sm-event-rail .sm-discovery-info{position:relative;margin-top:auto;padding:var(--vp-space-card-padding);padding-top:var(--vp-space-section-display-gap);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--vp-color-background-contextual-black) 84%,transparent) 34%,var(--vp-color-background-contextual-black));gap:var(--vp-space-inline-md);z-index:1}
+.sm-event-rail .sm-discovery-info :is(h3,p,span){color:var(--vp-color-background-contextual-white)!important}
+.sm-event-rail .sm-discovery-meta{border-color:color-mix(in srgb,var(--vp-color-background-contextual-white) 24%,transparent)}
+.sm-view-hub .sm-discovery-landscape{border-radius:var(--vp-radius-surface-compact)}
+.sm-view-hub .sm-discovery-landscape.sm-discovery-compact{border-radius:var(--vp-radius-surface-compact)}
+.sm-assets-bridge{display:block;gap:0}
+.sm-assets-bridge .vh-actions{grid-template-columns:1fr 1fr}
+.sm-assets-bridge .vh-actions>button+button{border-left:1px solid color-mix(in srgb,var(--vp-color-background-contextual-black) 10%,transparent)}
+/* Brand papers follow the established Home palette; all values remain DLS tokens. */
+.sm-benefit-card[data-brand="VinWonders"]{background:color-mix(in srgb,var(--color-purple-100) 65%,var(--background));border:0}
+.sm-benefit-card[data-brand="Vinpearl"]{background:color-mix(in srgb,var(--color-yellow-100) 68%,var(--background));border:0}
+.sm-benefit-card[data-brand="WinMart"]{background:color-mix(in srgb,var(--color-red-100) 48%,var(--background));border:0}
+.sm-benefit-card[data-brand="Xanh SM"]{background:color-mix(in srgb,var(--brand-greensm) 15%,var(--background));border:0}
+.sm-benefit-card[data-brand="VinBus"]{background:color-mix(in srgb,var(--color-green-100) 70%,var(--background));border:0}
+/* Inner screens use compact task anatomy, without a second marketing header. */
+.sm-phone:is(.sm-view-events,.sm-view-home,.sm-view-car) .sm-content>section{padding-block:var(--vp-space-card-padding)!important}
+.sm-native-tabs{padding-inline:0}
+.sm-event-list-row{min-height:92px}
+.sm-event-list-row>div:first-child{border-radius:var(--vp-radius-surface-compact)!important;overflow:hidden!important;background:transparent!important}
+.sm-event-list-row img,.sm-project-row img{width:44px;height:44px;border-radius:var(--vp-radius-surface-compact);object-fit:cover}
+.sm-event-results>.sm-event-list-row+.sm-event-list-row{border-top:1px solid var(--border)}
+.sm-detail-paper .sm-detail-heading h1{font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height)}
+.sm-detail-paper>section{padding-block:var(--vp-space-card-padding)!important}
+.sm-detail-facts{display:flex;flex-direction:column}
+.sm-detail-facts [data-slot=item-list-item]{padding-block:var(--vp-space-stack-sm)}
+.sm-ticket-types>div:last-child{border-bottom:0}
+/* One header and one scroll owner in every route, including embedded recovery screens. */
+.sm-phone[data-shopping-embedded] [data-status-bar]>*{visibility:hidden!important}
+.sm-phone .sm-scroll{flex:1 1 0%;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.sm-phone .sm-footer{flex-shrink:0}
+/* Brand tints inherit the existing VinClub discovery palette. */
+.sm-benefit-card[data-brand="VinWonders"]{background:color-mix(in srgb,var(--color-purple-100) 65%,var(--background));border:0}
+.sm-benefit-card[data-brand="Vinpearl"]{background:color-mix(in srgb,var(--color-yellow-100) 65%,var(--background));border:0}
+.sm-benefit-card[data-brand="WinMart"]{background:color-mix(in srgb,var(--color-red-100) 45%,var(--background));border:0}
+.sm-benefit-card[data-brand="Xanh SM"]{background:var(--color-teal-50);border:0}
+.sm-benefit-card[data-brand="VinBus"]{background:color-mix(in srgb,var(--color-green-100) 65%,var(--background));border:0}
+.sm-phone .sm-scroll{touch-action:auto}
+.sm-phone{font-family:var(--font-google-sans-flex),var(--font-geist-sans),Arial,sans-serif}
+.sm-phone :is(h1,h2,h3,p,span,small,strong,button){font-family:inherit!important}
+.sm-native-tabs{padding-inline:0}
+.sm-event-list-row img,.sm-project-row img{width:44px;height:44px;border-radius:var(--vp-radius-surface-compact);object-fit:cover}
+.sm-view-events .sm-event-list-row{border-bottom:1px solid var(--border);padding-block:var(--vp-space-card-padding)}
+.sm-view-events .sm-event-list-row:last-child{border-bottom:0}
+.sm-discovery-landscape.sm-discovery-compact .sm-editorial-art{padding:0}
+.sm-discovery-landscape.sm-discovery-compact .sm-editorial-image{height:100%;aspect-ratio:auto}
+.sm-discovery-landscape.sm-discovery-compact .sm-editorial-image img{object-fit:cover;object-position:75% 50%}
+/* The brand detail starts on its photograph; no white navigation slab before the hero. */
+.sm-promo-immersive .sm-header{position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(180deg,color-mix(in srgb,var(--vp-color-background-contextual-black) 72%,transparent),transparent)}
+.sm-promo-immersive .sm-promo-cover{height:280px}
+.sm-promo-immersive .sm-promo-cover>span{display:none}
+.sm-promo-intro{gap:var(--vp-space-inline-md)}
+.sm-promo-intro h1{font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);letter-spacing:var(--vp-type-title-m-letter-spacing)}
+.sm-promo-intro>small{order:2;font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height);letter-spacing:0;text-transform:none}
+.sm-promo-intro>p{font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height)}
+.sm-promo-code{background:var(--background);border:1px solid var(--border);border-radius:var(--vp-radius-surface-compact)}
+/* Keep automatic focus/scroll targets above the host's fixed navigation. */
+.sm-view-hub .sm-scroll{scroll-padding-top:var(--vp-space-section-display-gap);scroll-padding-bottom:calc(3 * var(--vp-space-section-break-spacious))}
+.sm-view-hub .sm-editorial{scroll-margin-bottom:var(--vsp-space-s16)}
+.sm-shared-glassbar{pointer-events:none}
+.sm-shared-glassbar [role=tablist],.sm-shared-glassbar [data-vsp-main-action]{pointer-events:auto}
+/* Experience images are a single surface too; the generated compositions reserve copy space. */
+.sm-view-hub .sm-discovery-landscape{display:block;position:relative;border:0!important;isolation:isolate;overflow:hidden}
+.sm-view-hub .sm-discovery-landscape .sm-editorial-art{position:absolute;inset:0;width:100%;height:100%;padding:0}
+.sm-view-hub .sm-discovery-landscape .sm-editorial-image{width:100%;height:100%;aspect-ratio:auto}
+.sm-view-hub .sm-discovery-landscape .sm-editorial-image img{object-fit:cover;object-position:center}
+.sm-view-hub .sm-discovery-landscape:not(.sm-discovery-compact):after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--background) 90%,transparent),color-mix(in srgb,var(--background) 68%,transparent) 38%,transparent 70%);pointer-events:none}
+.sm-view-hub .sm-discovery-landscape .sm-discovery-info{position:relative;z-index:1;width:58%;min-height:inherit;padding:var(--vp-space-card-padding);display:flex;flex-direction:column;justify-content:center}
+.sm-view-hub .sm-discovery-landscape.sm-discovery-compact{background:var(--vp-color-background-contextual-black);color:var(--vp-color-background-contextual-white);min-height:172px}
+.sm-view-hub .sm-discovery-compact .sm-discovery-info{background:linear-gradient(90deg,color-mix(in srgb,var(--vp-color-background-contextual-black) 78%,transparent),transparent);width:62%}
+.sm-view-hub .sm-discovery-compact .sm-discovery-info :is(h3,p,span){color:var(--vp-color-background-contextual-white)!important}
+.sm-view-queue .sm-content{color:var(--foreground)}
+.sm-queue-status{display:flex;flex-direction:column;gap:var(--vp-space-stack-md)}
+.sm-queue-status h1{font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);letter-spacing:var(--vp-type-title-m-letter-spacing)}
+.sm-queue-status .sm-queue-track{height:var(--vsp-space-s8);border-radius:var(--vp-radius-surface-compact);margin:var(--vp-space-stack-sm) 0;background:var(--secondary);overflow:hidden}
+.sm-queue-status .sm-queue-track>span{background:var(--foreground);border-radius:inherit}
+
+/* Page paper owns no card inset. Section alone owns the 22px screen axis. */
+.sm-hub-sheet{display:flex;flex-direction:column;gap:0;padding:0 0 calc(var(--vp-layout-clearance-action) + var(--vp-space-section-heading-inset))}
+.sm-assets-bridge+.sm-hub-sheet{padding-top:var(--vp-space-section-break)}
+.sm-hub-sheet>section{padding-top:var(--vp-space-section-gap)!important;padding-bottom:0!important}
+.sm-view-hub .sm-service-grid{padding-block:0}
+
+/* Shopping is a light DLS surface even when mounted inside the inverse Home shell. */
+.sm-phone,.sm-loyalty-host{--background:var(--vsp-colors-backgroundSurfacePrimary);--foreground:var(--vsp-colors-foregroundPrimary);--foreground-secondary:var(--vsp-colors-foregroundSecondary);--foreground-tertiary:var(--vsp-colors-foregroundTertiary);--secondary:var(--vsp-colors-backgroundSurfaceSecondary);--border:var(--vsp-colors-borderPrimary)}
+
+/* Curated recommendations preserve the original mixed subjects and meaningful reasons. */
+.sm-picks-rail{gap:var(--vp-space-inline-lg)}
+.sm-picks-rail>.sm-editorial{flex-basis:76%;width:76%;min-width:76%}
+.sm-discovery-curated{display:flex;flex-direction:column}
+.sm-discovery-curated .sm-editorial-art{padding:0}
+.sm-discovery-curated .sm-editorial-image{aspect-ratio:4/3;width:100%;background:transparent}
+.sm-discovery-curated .sm-editorial-image img{object-fit:cover}
+.sm-discovery-curated .sm-discovery-info{padding:var(--vp-space-card-padding-compact);gap:var(--vp-space-inline-xs);flex:1}
+.sm-curated-reason{padding:var(--vp-space-stack-sm) var(--vp-space-card-padding-compact);display:flex;align-items:center;gap:var(--vp-space-inline-md);border-top:1px solid var(--border);background:color-mix(in srgb,var(--background) 35%,transparent)}
+.sm-curated-reason img{width:24px;height:24px;object-fit:contain;flex:none}
+.sm-event-results{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg)}
+.sm-event-results .sm-editorial-image{aspect-ratio:16/9;width:100%}
+.sm-event-results .sm-discovery-info{padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-md)}
+.sm-view-map .sm-scroll{display:flex;flex-direction:column}
+.sm-view-map .sm-content{flex:1;min-height:0;display:flex;padding:0}
+.sm-map-frame{width:100%;flex:1;border:0;min-height:0}
+
+.sm-hub-sheet>.sm-section:has([data-curated-picks]){padding-top:var(--vp-space-card-padding-spacious)!important}
+
+/* Comment review: coherent discovery, forms and ticket journey. Product copy and transaction gates stay in source. */
+.sm-store-icon{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.sm-store-soon img{opacity:.4}
+.sm-store-soon-label{position:absolute;right:calc(-1 * var(--vp-space-card-padding));top:calc(-1 * var(--vp-space-detail-stack));padding:var(--vp-space-detail-gap) var(--vp-space-inline-xs);border-radius:var(--vp-radius-surface-compact);background:var(--secondary);color:var(--foreground-secondary);font-size:var(--vp-type-caption-s-size);line-height:var(--vp-type-caption-s-line-height);font-weight:var(--vp-type-caption-s-weight);white-space:nowrap;box-shadow:0 0 0 1px var(--border)}
+.sm-view-stores .sm-service-grid{padding-top:var(--vp-space-stack-sm);padding-bottom:var(--vp-space-card-padding-compact)}
+.sm-event-glass{min-height:360px;isolation:isolate}
+.sm-event-glass .sm-editorial-art{position:absolute;inset:0}
+.sm-event-glass .sm-editorial-image{width:100%;height:100%;aspect-ratio:auto!important}
+.sm-event-glass .sm-editorial-image img{object-position:center}
+.sm-event-glass-surface{position:relative!important;z-index:1;margin:var(--vp-space-stack-md);margin-top:auto;overflow:hidden;border-radius:var(--vp-radius-surface-compact)!important;background:var(--vsp-v15-wallet-pocket-surface)!important;color:var(--vp-color-background-contextual-white)}
+.sm-event-glass .sm-discovery-info :is(h3,p,span){color:var(--vp-color-background-contextual-white)!important}
+.sm-event-glass .sm-discovery-info{padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-md)}
+.sm-lead-hero{position:relative;height:292px;overflow:hidden;background:var(--vp-color-background-contextual-black)}
+.sm-lead-hero>.relative{height:100%;aspect-ratio:auto;border-radius:0}
+.sm-lead-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--vp-color-background-contextual-black) 55%,transparent),transparent 45%,color-mix(in srgb,var(--vp-color-background-contextual-black) 65%,transparent))}
+.sm-lead-hero-copy{position:absolute;inset:auto var(--vp-space-screen-inset) var(--vp-space-section-break);z-index:1;display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);color:var(--vp-color-background-contextual-white)}
+.sm-lead-hero-copy :is(h1,span){color:inherit!important}
+.sm-phone:is(.sm-view-home,.sm-view-car):has(.sm-lead-hero) .sm-header{position:absolute;inset:0 0 auto;z-index:3;background:transparent}
+.sm-phone:is(.sm-view-home,.sm-view-car):has(.sm-lead-hero) .sm-content{padding-top:0}
+.sm-lead-sheet{position:relative;margin-top:calc(-1 * var(--vp-space-section-gap));border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;background:var(--background);padding-top:var(--vp-space-stack-sm);padding-bottom:var(--vp-space-section-gap)}
+.sm-lead-sheet>.sm-section{padding-block:var(--vp-space-card-padding)!important}
+.sm-lead-sheet .sm-fields{gap:var(--vp-space-inline-lg)}
+.sm-root-recovery .sm-scroll{position:relative;isolation:isolate;display:flex;flex-direction:column;background:var(--vp-color-background-contextual-black)}
+.sm-root-recovery .sm-header{background:transparent}
+.sm-root-recovery .sm-content{flex:1;margin-top:var(--vp-space-stack-lg);border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;background:var(--background);padding-bottom:calc(var(--vp-layout-clearance-action) + var(--vp-space-section-heading-inset))}
+.sm-root-recovery .sm-feedback{min-height:380px;justify-content:center}
+.sm-hub-loading>div:first-child{height:180px}
+.sm-hub-loading>div:nth-child(2){height:72px}
+.sm-status-art{width:136px;height:136px;object-fit:contain;flex:none}
+.sm-queue-status{align-items:center;text-align:center;border:1px solid var(--border);border-radius:var(--vp-radius-card);padding:var(--vp-space-section-gap);background:var(--secondary)}
+.sm-queue-status .sm-queue-track{width:100%;height:6px;border-radius:var(--vp-radius-indicator-round);overflow:hidden}
+.sm-queue-status>p{max-width:280px}
+.sm-result:has(.sm-status-art) .sm-result-icon{width:136px;height:136px;background:transparent;border-radius:0}
+.sm-view-events{background:var(--secondary)}
+.sm-view-events .sm-header,.sm-view-events .sm-native-tabs{background:var(--background)}
+.sm-view-events .sm-content{padding-top:0}
+.sm-view-orders .sm-owned-ticket{border-radius:var(--vp-radius-card);border:1px solid var(--border)}
+.sm-view-orders .sm-owned-ticket-main>img{width:88px;height:128px}
+.sm-view-orders .sm-owned-ticket-main{padding:var(--vp-space-card-padding);gap:var(--vp-space-inline-lg)}
+.sm-order-event{padding:var(--vp-space-card-padding-compact);border:1px solid var(--border);border-radius:var(--vp-radius-surface-compact);background:var(--background);gap:var(--vp-space-inline-lg)}
+.sm-order-event>img{width:80px;height:104px;border-radius:var(--vp-radius-surface-compact);object-fit:cover}
+.sm-order-event>div{gap:var(--vp-space-inline-md)}
+.sm-order-event strong{font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height)}
+.sm-hold{border-radius:var(--vp-radius-surface-compact);margin-inline:var(--vp-space-screen-inset);padding:var(--vp-space-card-padding-compact);background:var(--secondary);border:1px solid var(--border)}
+.sm-venue{border:1px solid var(--border);background:linear-gradient(180deg,var(--background),var(--secondary));box-shadow:inset 0 1px 0 var(--background)}
+.sm-stage{box-shadow:0 4px 16px color-mix(in srgb,var(--vp-color-background-contextual-black) 12%,transparent)}
+.sm-phone .sm-zone{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--background) 60%,transparent);font-size:var(--vp-type-control-seat-label-size);line-height:var(--vp-type-control-seat-label-line-height);font-weight:var(--vp-type-control-seat-label-weight)}
+.sm-phone .sm-zone.selected{box-shadow:0 4px 14px color-mix(in srgb,var(--vp-color-background-contextual-black) 18%,transparent)}
+
+.sm-payment-total{border-radius:var(--vp-radius-card);padding:var(--vp-space-section-gap);background:var(--secondary);text-align:center}
+.sm-payment-total h1{font-variant-numeric:tabular-nums}
+.sm-admission-pass{border-radius:var(--vp-radius-card);border:1px solid var(--border)}
+.sm-pass-cover{height:180px}
+.sm-pass-seat{background:var(--secondary);margin:var(--vp-space-stack-md);border-radius:var(--vp-radius-surface-compact);padding:var(--vp-space-card-padding);grid-template-columns:1fr 1fr 1fr}
+.sm-precheckin{padding-block:var(--vp-space-section-gap)}
+.sm-extra .sm-order-cover{border-radius:var(--vp-radius-card);overflow:hidden;border:1px solid var(--border)}
+
+/* Inverse Shopping offer header keeps the status glyphs readable on its image underlay. */
+.sm-loyalty-host [data-header-tone="home-light"] [data-status-bar],.sm-loyalty-host [data-header-tone="home-light"] [data-status-bar] *{color:var(--vp-color-background-contextual-white)!important;border-color:currentColor}
+
+/* Event image canvas: photo blur surrounds the poster; the white paper meets its CTA. */
+.sm-view-detail .sm-scroll{position:relative;isolation:isolate;background:var(--vp-color-background-contextual-black)}
+.sm-detail-backdrop{position:absolute;inset:0 0 auto;height:720px;z-index:-1;overflow:hidden;pointer-events:none}
+.sm-detail-backdrop img{width:100%;height:100%;object-fit:cover;filter:blur(40px) brightness(.5);transform:scale(1.15);opacity:.9}
+.sm-view-detail .sm-detail-media{position:relative;background:transparent;padding:calc(2 * var(--vp-space-section-break-spacious) + var(--vp-space-stack-xl)) var(--vp-space-screen-inset) var(--vp-space-section-gap)}
+.sm-detail-media .sm-detail-heading{position:absolute;bottom:var(--vp-space-section-gap);left:var(--vp-space-card-padding-spacious);right:var(--vp-space-card-padding-spacious);z-index:1;display:flex;flex-direction:column;align-items:start;gap:var(--vp-space-stack-sm);color:var(--vp-color-background-contextual-white)}
+.sm-detail-media .sm-detail-heading h1{color:var(--vp-color-background-contextual-white)!important;font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height)}
+.sm-detail-media .sm-detail-heading>span{background:color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent);color:var(--vp-color-background-contextual-white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 20%,transparent)}
+.sm-detail-media .sm-detail-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--vp-color-background-contextual-black) 88%,transparent));pointer-events:none}
+.sm-view-detail .sm-detail-paper{border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0}
+.sm-view-detail .sm-content{padding-bottom:0;min-height:calc(100% - 110px);display:flex;flex-direction:column}
+.sm-view-detail .sm-detail-paper{flex:1}
+.sm-view-zones .sm-footer .sm-zone-summary{padding:0;gap:var(--vp-space-inline-lg)}
+.sm-view-zones .sm-footer{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg)}
+.sm-view-zones .sm-footer>.vsp-button{width:100%}
+.sm-queue-hologram{position:relative;isolation:isolate;display:grid;place-items:center;width:180px;height:164px}
+.sm-queue-hologram .sm-status-art{position:relative;z-index:1;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 24%,transparent));animation:sm-hologram-hover 4s ease-in-out infinite}
+.sm-hologram-beam{position:absolute;inset:20px 20px 16px;background:linear-gradient(0deg,color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 20%,transparent),transparent);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);filter:blur(8px)}
+.sm-hologram-base{position:absolute;bottom:7px;width:140px;height:26px;border:1px solid color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 55%,transparent);border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 24%,transparent),transparent 70%);box-shadow:0 0 16px color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 20%,transparent),inset 0 0 10px color-mix(in srgb,var(--vp-color-foreground-brand-secondary) 20%,transparent)}
+@keyframes sm-hologram-hover{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.sm-queue-hologram .sm-status-art{animation:none}}
+
+/* Sự kiện · link + popup Điều kiện và điều khoản */
+.sm-terms-link{display:flex;justify-content:center;padding:var(--vp-space-stack-sm) 0 var(--vp-space-section-gap)}
+.sm-terms-body{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding-top:var(--vp-space-stack-sm);color:var(--foreground-secondary)}
+.sm-terms-body ol{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding-left:var(--vp-space-card-padding-spacious);list-style:decimal}
+
+/* Tiêu đề của tab Mua sắm canh theo mép nội dung. */
+.sm-view-hub .sm-header [data-slot="header-title"] { justify-self: start; text-align: left; }
+.sm-view-hub .sm-header [data-slot="header-row"][data-centered] { grid-template-columns: 0 minmax(0, 1fr) 0; column-gap: 0; padding-inline: var(--vp-space-screen-inset); }
+.sm-view-hub .sm-header [data-slot="header-row"] [data-slot="header-title"] { justify-content: flex-start; }
+.sm-view-hub .sm-header [data-slot="header-title-text"] { text-align: left; }
+/* Tăng tương phản ảnh và dùng glass tối cho lời mời tham quan. */
+.sm-view-hub .sm-event-invitation::after { background: linear-gradient(180deg, color-mix(in srgb, var(--vp-color-background-contextual-black) 65%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-black) 24%, transparent) 55%, color-mix(in srgb, var(--vp-color-background-contextual-black) 48%, transparent)); }
+.sm-view-hub .sm-invitation-glass { background: color-mix(in srgb, var(--vp-color-background-contextual-black) 58%, transparent) !important; color: var(--vp-color-background-contextual-white); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.sm-view-hub .sm-invitation-glass span { color: var(--vp-color-background-contextual-white) !important; }
+.sm-phone .sm-home-backdrop-image { max-width: none; }
+.sm-view-hub .sm-shader-background { background: var(--vp-color-background-contextual-brand-subtle); }
+.sm-view-hub .sm-header { color: var(--vp-color-foreground-primary); }
+
+/* user 01/12 tab 24/12 (Figma VCL 32077:11628): nhãn Bảo trì / Sắp ra mắt nằm giữa, đè mép dưới icon; icon không mờ */
+.sm-figma-tagged{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.sm-figma-tag{position:absolute;left:50%;bottom:calc(-1 * var(--vp-space-inline-xs));translate:-50% 0;min-width:var(--vp-space-section-break);padding:0 var(--vp-space-inline-xs);border:var(--vp-size-surface-stroke,1px) solid var(--vp-color-border-primary);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-secondary);font-size:var(--vp-type-caption-s-size);line-height:var(--vp-type-caption-s-line-height);white-space:nowrap;text-align:center}
+/* user 01/12 bản 24/12: header xanh dương đậm → tiêu đề trắng */
+.sm-view-hub[data-hub-version="2412"] .sm-header [data-slot="header-title"],.sm-view-hub[data-hub-version="2412"] .sm-header [data-slot="header-title"] *{color:var(--vp-color-foreground-white)}
+/* user 01/12 bản 24/12: Thương hiệu = hàng logo cuộn ngang (Figma VCL brands 120×120) */
+.sm-brand-rail{display:flex;gap:var(--vp-space-12);overflow-x:auto;margin-inline:calc(-1 * var(--vp-space-screen-inset));padding-inline:var(--vp-space-screen-inset)}
+.sm-brand-tile{all:unset;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-8);width:calc(2 * var(--vp-space-48));aspect-ratio:1;border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-border-primary);cursor:pointer}
+.sm-brand-logo{display:grid;place-items:center;width:var(--vp-space-48);height:var(--vp-space-32)}
+.sm-brand-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.sm-brand-name{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);color:var(--vp-color-foreground-primary)}
+/* user 01/12 Brand Detail (Figma VCL 24394:78831): bìa 224 · thân bo 12 đè bìa 10px · section trắng cách 8 · card ưu đãi 240 · lưới 2 cột gap 16 */
+.sm-view-brand{background:var(--vp-color-background-surface-secondary)}
+.sm-view-brand .sm-content{padding:0}
+.sm-view-brand .sm-scroll{position:relative}
+.sm-brand-cover{position:absolute;inset:0 0 auto;height:calc(4 * var(--vp-space-48) + var(--vp-space-32));overflow:hidden;z-index:0}
+.sm-brand-cover img{width:100%;height:100%;object-fit:cover}
+.sm-brand-body{position:relative;z-index:1;margin-top:calc(2 * var(--vp-space-48) + var(--vp-space-8)) /* bìa 224 − header 110 − đè 10 (Figma body top 214) */;display:flex;flex-direction:column;gap:var(--vp-space-8);border-radius:var(--vp-radius-card-compact) var(--vp-radius-card-compact) 0 0;overflow:hidden}
+.sm-brand-intro,.sm-brand-menu,.sm-brand-section{background:var(--vp-color-background-surface-primary)}
+.sm-brand-intro{display:flex;flex-direction:column;gap:var(--vp-space-12);padding:var(--vp-space-16)}
+.sm-brand-intro-head{display:flex;align-items:center;gap:var(--vp-space-8)}
+.sm-brand-mark{display:grid;place-items:center;width:var(--vp-space-32);height:var(--vp-space-32);flex:none;border-radius:var(--vp-radius-indicator-round);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-border-primary);overflow:hidden}
+.sm-brand-mark img{width:var(--vp-space-24);height:var(--vp-space-24);object-fit:contain}
+.sm-brand-about{color:var(--vp-color-foreground-secondary)}
+.sm-brand-hotline{font-family:var(--vp-type-title-xs-family,var(--vp-type-title-s-family));font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);font-weight:var(--vp-type-title-s-weight);color:var(--vp-color-foreground-info)}
+.sm-brand-section{display:flex;flex-direction:column;gap:var(--vp-space-16);padding:var(--vp-space-16)}
+.sm-brand-rail-products{display:flex;gap:var(--vp-space-16);overflow-x:auto;margin-inline:calc(-1 * var(--vp-space-16));padding-inline:var(--vp-space-16)}
+.sm-brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-16)}
+.sm-brand-product{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:var(--vp-space-8);min-width:0}
+.sm-brand-product-wide{flex:none;width:calc(5 * var(--vp-space-48))}
+.sm-brand-product-media{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--vp-radius-surface-compact);background:var(--vp-color-background-surface-secondary) center/cover no-repeat}
+.sm-brand-product-brand{display:flex;align-items:center;gap:var(--vp-space-4);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);color:var(--vp-color-foreground-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-brand-product-brand img{width:var(--vp-space-24);height:var(--vp-space-24);flex:none;object-fit:contain;border-radius:var(--vp-radius-indicator-round)}
+.sm-brand-product-title{font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);color:var(--vp-color-foreground-primary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sm-brand-menu [data-slot="item-list-item"]{padding-inline:var(--vp-space-16)}
+.sm-brand-menu [data-slot="item-list-label"]{font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);font-weight:var(--vp-type-body-m-weight)}
+.sm-brand-menu [data-slot="item-list-item"][data-divider]{border-bottom:0;box-shadow:inset 0 calc(-1 * var(--vp-size-surface-stroke)) 0 var(--vp-color-border-primary);background-clip:content-box}
+/* user 01/12: Ưu đãi của tôi = dải vuốt ngang, VoucherCard của màn Ưu đãi với hình vuông 1:1 */
+.sm-mine-rail{display:flex;gap:var(--vp-space-12);overflow-x:auto;margin-inline:calc(-1 * var(--vp-space-screen-inset));padding:var(--vp-space-2) var(--vp-space-screen-inset) var(--vp-space-4)}
+.sm-mine-rail>button{flex:none;width:calc(3 * var(--vp-space-48))}
+.sm-mine-rail>button>span:first-child{aspect-ratio:1}
+/* user 01/12: Dành cho bạn = rail Trang chủ, tràn mép như ở Trang chủ */
+/* user 01/12 "card bị cắt border": chừa đệm quanh dải card để viền/bóng không bị khung cuộn cắt */
+
+
+/* user 01/12 "load cả màn, skeleton": lớp Skeleton DLS phủ sheet + thanh tài sản lúc AI đang tìm gợi ý, mờ đi khi xong */
+.sm-assets-bridge,.sm-hub-sheet{position:relative}
+.sm-skel-layer{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s .35s}
+[data-loading]>.sm-skel-layer{opacity:1;visibility:visible;transition:none}
+.sm-hub-sheet[data-loading]>:not(.sm-skel-layer){visibility:hidden}
+/* thanh tài sản: giữ nền kính, chỉ ẩn số/nhãn */
+.sm-assets-bridge[data-loading] .sm-assets-glass>*{visibility:hidden}
+.sm-skel-sheet{display:flex;flex-direction:column;gap:var(--vp-space-16);padding:var(--vp-space-24) var(--vp-space-screen-inset);background:var(--vp-color-background-surface-primary);border-radius:inherit}
+.sm-skel-rail{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-12)}
+
+/* user 01/12 "header trắng": Liên kết không còn khả dụng */
+.sm-root-recovery .sm-scroll{background:var(--vp-color-background-surface-primary)}
+.sm-root-recovery .sm-content{margin-top:0;border-radius:0}
+
+/* user 04/12 bố cục mới tab Mua sắm: một thẻ gợi ý lớn duy nhất */
+
+/* user 04/12 "Giữ lại background dark và sheet. Background đó đi theo cái thẻ của hạng thành viên" + "background phía trên shader": nền tối + MeshGradient (app.tsx shaderTier) theo hạng thẻ (--card-ambient do Trang chủ đặt theo data-tier: Thành viên xanh, Vàng vàng, Bạch Kim bạc, Kim Cương xám ánh vàng); ngoài Trang chủ thì dùng màu brand */
+.sm-view-hub:not([data-hub-version]){background:var(--vp-color-background-contextual-black)}
+.sm-view-hub:not([data-hub-version]) .sm-hub-sheet{background:var(--vp-color-background-surface-primary)}
+.sm-view-hub:not([data-hub-version]) .sm-header [data-slot="header-title"],.sm-view-hub:not([data-hub-version]) .sm-header [data-slot="header-title"] *{color:var(--vp-color-foreground-white)}
+/* user 04/12 "background dark hơn": shader theo hạng chỉ ánh nhẹ trên nền đen */
+/* user 05/12 "VPoint và ưu đãi nhỏ thôi ở trên, tập trung câu chuyện nhà xe" — bản hiện tại */
+.sm-asset-chips{display:flex;gap:var(--vp-space-inline-md)}
+
+/* user 05/12 "vẫn có voucher ở dưới cùng": dải ưu đãi cuộn ngang 2,5 thẻ, mép phải mờ trắng */
+.sm-offer-rail{display:flex;gap:var(--vp-space-inline-lg);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vp-space-screen-inset);margin-inline:calc(-1 * var(--vp-space-screen-inset));padding:var(--vp-space-stack-xs) var(--vp-space-screen-inset);-webkit-mask-image:linear-gradient(to right,var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset)),transparent);mask-image:linear-gradient(to right,var(--vp-color-background-surface-primary) calc(100% - var(--vp-space-screen-inset)),transparent)}
+.sm-offer-rail::-webkit-scrollbar{display:none}
+.sm-offer-rail>.sm-offer-card{flex:none;width:calc((100% - 2 * var(--vp-space-inline-md)) / 2.5);scroll-snap-align:start}
+/* Thẻ ưu đãi không viền */
+.sm-offer-card{position:relative;background:transparent;border:0;box-shadow:none;isolation:isolate}
+.sm-offer-art{position:relative}
+.sm-offer-image{border-radius:var(--vp-radius-surface-inset)} /* user 04/12 "radius 12" */
+.sm-offer-logo{position:absolute;left:var(--vp-space-inline-md);bottom:var(--vp-space-inline-md);display:grid;place-items:center;padding:var(--vp-space-stack-xs);border-radius:var(--vp-radius-control-round);background:var(--vp-color-background-surface-primary)}
+.sm-offer-flag{position:absolute;top:var(--vp-space-inline-md);right:var(--vp-space-inline-md)}
+.sm-offer-copy{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap);padding:var(--vp-space-stack-sm) 0 0}
+.sm-offer-card[data-sold-out] .sm-offer-image{opacity:.42;filter:grayscale(1)}
+
+/* Phim nền: mỗi khung hiện 6s, mờ dần sang khung sau, zoom chậm (Ken Burns) */
+.sm-view-hub:not([data-hub-version]) .sm-hub-sheet{margin-top:0}
+.sm-film{position:absolute;inset:0 0 auto;height:calc(var(--vp-space-stack-xl) * 24);z-index:-1;overflow:hidden;pointer-events:none;background:var(--vp-color-background-contextual-black)}
+.sm-film::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--vp-color-background-contextual-black) 55%,transparent),transparent 35%,transparent 70%,color-mix(in srgb,var(--vp-color-background-contextual-black) 60%,transparent))}
+.sm-film-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;opacity:0;animation:sm-film calc(var(--sm-film-count) * 6s) linear infinite;animation-delay:calc(var(--sm-film-i) * 6s)}
+@keyframes sm-film{0%{opacity:0;scale:1.12}6%{opacity:1}30%{opacity:1}36%{opacity:0;scale:1}100%{opacity:0;scale:1}} /* user 05/12 "y như video lúc đầu": chuyển cảnh mờ + zoom chậm */
+@media (prefers-reduced-motion:reduce){.sm-film-frame{animation:none}.sm-film-frame:first-child{opacity:1}}
+
+/* Nút kính trên header — cùng chất liệu nút Hồ sơ / Thông báo Trang chủ (gold-header nav button) */
+.sm-glass-pill{height:var(--vp-size-44);min-width:var(--vp-size-44);padding:0 var(--vp-space-inline-md);gap:var(--vp-space-inline-xs);border-radius:var(--vp-radius-control-round);color:var(--vp-color-foreground-white);background:color-mix(in srgb,var(--vp-color-background-contextual-white) 8%,transparent);-webkit-backdrop-filter:blur(var(--vp-space-stack-md)) saturate(1.3);backdrop-filter:blur(var(--vp-space-stack-md)) saturate(1.3);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 26%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent),0 var(--vp-space-stack-xs) var(--vp-space-stack-sm) color-mix(in srgb,var(--vp-color-background-contextual-black) 12%,transparent)}
+.sm-glass-pill-icon{width:var(--vp-size-icon-md);height:var(--vp-size-icon-md);object-fit:contain}
+.sm-glass-pill>span,.sm-glass-pill>svg{color:var(--vp-color-foreground-white)}
+
+/* Thẻ dịch vụ trắng 3 thẻ một hàng (user 05/12 "thay vì 2.5 thì để 3 luôn") */
+.sm-category-rail{display:flex;gap:var(--vp-space-inline-md);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vp-space-screen-inset);margin-inline:calc(-1 * var(--vp-space-screen-inset));padding:var(--vp-space-stack-xs) var(--vp-space-screen-inset)}
+.sm-category-rail::-webkit-scrollbar{display:none}
+.sm-category-card{flex:0 0 calc((100% - 2 * var(--vp-space-inline-md)) / 2.5);min-width:0;aspect-ratio:1;height:auto;gap:var(--vp-space-detail-gap);scroll-snap-align:start;border-radius:var(--vp-radius-surface-inset);border:0;box-shadow:none} /* user 05/12 "cần 2.5 card", "card xám nhẹ" */
+.sm-category-icon{flex:none;align-self:flex-end;margin-top:auto;margin-inline-end:calc(-1 * var(--vp-space-inline-xs));width:72%;height:auto;aspect-ratio:1;background:transparent} /* user 05/12 "icon = nhau": cùng tỉ lệ thẻ, hình đã chuẩn hoá cùng diện tích */
+/* user 05/12 "spacing VPoint với ưu đãi không ok": nút cuối thẳng lề phải như nút Thông báo Trang chủ (header chừa lề cho tiêu đề căn giữa) */
+.sm-header .vp-header-row .vp-header-trailing:has(.sm-asset-chips){margin-right:0}
+.sm-asset-chips .sm-glass-pill{padding-inline:var(--vp-space-inline-lg)}
+.sm-asset-chips .sm-glass-pill .vsp-button-label{display:inline-flex;align-items:center;gap:var(--vp-space-inline-xs)}
+/* Hero kiểu Netflix (user 05/12) — chiếm phần trên sheet, nội dung bám đáy */
+.sm-film-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--vp-space-stack-xl);height:calc(var(--vp-space-stack-xl) * 15);padding:0 var(--vp-space-screen-inset) calc(var(--vp-space-stack-xl) * 2.4);text-align:center} /* user 05/12 "kéo lên để sheet nhiều space hơn" */
+.sm-film-copy{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);animation:sm-film-copy .7s cubic-bezier(.2,.7,.2,1) both}
+.sm-film-eyebrow{display:flex;align-items:center;gap:var(--vp-space-inline-md);text-transform:uppercase;letter-spacing:.32em;color:var(--vp-color-background-brand)}
+.sm-film-eyebrow::before,.sm-film-eyebrow::after{content:"";width:var(--vp-space-stack-xl);height:1px;background:currentColor;opacity:.6} /* dòng thương hiệu vàng kẹp giữa hai gạch mảnh — chất "luxury" (user 05/12) */
+.sm-film-title{text-wrap:balance;text-shadow:0 2px 24px color-mix(in srgb,var(--vp-color-background-contextual-black) 50%,transparent)}
+.sm-film-cta{margin-top:var(--vp-space-stack-sm);min-width:calc(var(--vp-space-stack-xl) * 8)}
+.sm-film-cta,.sm-film-cta>.vsp-button-bg{background:var(--vp-color-background-brand);color:var(--vp-color-foreground-on-brand)} /* user 05/12 "call to action màu vàng" — vàng thương hiệu VinClub */
+.sm-film-progress{display:flex;gap:var(--vp-space-inline-sm)}
+.sm-film-progress>span{position:relative;flex:none;width:6px;height:6px;border-radius:var(--vp-radius-control-round);overflow:hidden;background:color-mix(in srgb,var(--vp-color-background-contextual-white) 35%,transparent);transition:width .4s}
+.sm-film-progress>span[data-state=active]{width:calc(var(--vp-space-stack-xl) * 1.2)}
+.sm-film-progress>span::after{content:"";position:absolute;inset:0;background:var(--vp-color-background-contextual-white);transform-origin:left;scale:0 1}
+.sm-film-progress>span[data-state=active]::after{animation:sm-film-bar var(--sm-film-ms) linear both}
+@keyframes sm-film-bar{to{scale:1 1}}
+@keyframes sm-film-copy{from{opacity:0;translate:0 12px}}
+@media (prefers-reduced-motion:reduce){.sm-film-copy,.sm-film-progress>span::after{animation:none}}
+/* user 05/12 "phải có opacity đen lên trên, chữ khó đọc": lớp đen dày dần từ giữa xuống đáy vùng chữ */
+.sm-film-hero::before{content:"";position:absolute;inset:calc(-1 * var(--vp-space-stack-xl) * 4) 0 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--vp-color-background-contextual-black) 45%,transparent) 45%,color-mix(in srgb,var(--vp-color-background-contextual-black) 75%,transparent))}
+/* user 05/12 "kéo sheet xuống một chút, alignment": chấm tiến độ có khoảng thở trên mép sheet; dòng thương hiệu vàng */
+.sm-view-hub .sm-film-hero{height:calc(var(--vp-space-stack-xl) * 18);padding-bottom:calc(var(--vp-space-stack-xl) * 2)}
+.sm-film-hero[data-copy=top] .sm-film-copy{margin-bottom:auto;padding-top:var(--vp-space-stack-lg)}
+.sm-film-hero[data-copy=top]::before{inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--vp-color-background-contextual-black) 70%,transparent),transparent 55%)}
+/* Widget chọn xe VinFast (user 05/12 "gọn nhất có thể", "out the box") */
+.sm-car-widget{position:relative;overflow:hidden;border:0;box-shadow:none;border-radius:var(--vp-radius-surface-inset);background:radial-gradient(120% 80% at 50% 62%,var(--vp-color-background-contextual-white),transparent 70%),var(--secondary)}
+.sm-car-widget-top,.sm-car-widget-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-md);padding:var(--vp-space-card-padding-compact) var(--vp-space-card-padding)}
+.sm-car-widget-bottom{padding-top:0}
+.sm-car-widget-models{display:flex;gap:var(--vp-space-inline-lg)}
+.sm-car-widget-models>[data-variant=secondary]{opacity:.45}
+.sm-car-widget-stage{position:relative;aspect-ratio:390/170;overflow:hidden;touch-action:pan-y;cursor:grab}
+.sm-car-widget-stage>canvas{position:absolute;left:0;width:100%;height:auto;aspect-ratio:390/300;top:-38%}
+.sm-car-widget-mark{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(64px,30cqi,128px)/1 var(--vp-type-inputnative-heading-xl-family,inherit);letter-spacing:-.04em;color:color-mix(in srgb,var(--vp-color-foreground-primary) 6%,transparent);pointer-events:none;white-space:nowrap;container-type:inline-size}
+.sm-car-widget-colors{display:flex;gap:var(--vp-space-inline-sm)}
+.sm-car-widget .sm-car-swatch{width:var(--vp-size-icon-md);min-width:0;height:var(--vp-size-icon-md);padding:0;border-radius:var(--vp-radius-control-round);background:var(--swatch);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-black) 12%,transparent)}
+.sm-car-widget .sm-car-swatch[aria-checked=true]{outline:1.5px solid var(--vp-color-foreground-primary);outline-offset:2px}
+.sm-car-widget-cta,.sm-car-widget-cta>.vsp-button-bg{background:var(--vp-color-background-brand);color:var(--vp-color-foreground-on-brand)}
+/* "Dành cho bạn" (user 05/12): carousel thẻ 1/1,2 hàng — xe · kỳ nghỉ · căn hộ, cùng chiều cao */
+.sm-foryou-carousel{display:flex;align-items:stretch;gap:var(--vp-space-inline-md);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:var(--vp-space-screen-inset);margin-inline:calc(-1 * var(--vp-space-screen-inset));padding:var(--vp-space-stack-xs) var(--vp-space-screen-inset)}
+.sm-foryou-carousel::-webkit-scrollbar{display:none}
+.sm-foryou-carousel>*{flex:none;width:calc((100% - var(--vp-space-inline-md)) / 1.2);scroll-snap-align:start;display:flex}
+.sm-foryou-carousel>*>.sm-car-widget,.sm-foryou-carousel>.sm-dream-card{width:100%}
+.sm-car-widget-eyebrow{position:relative;z-index:1;padding:var(--vp-space-card-padding-compact) var(--vp-space-card-padding) 0;opacity:.64}
+.sm-car-widget-top{padding-top:var(--vp-space-stack-xs)}
+.sm-category-card h3{white-space:nowrap} /* user 05/12 "đừng để chữ rớt dòng" */
+.sm-car-widget .sm-car-widget-models [data-slot=text-button] [data-slot=text-button-label]{color:var(--vp-color-foreground-primary)} /* user 05/12 light mode: mẫu đang chọn đậm, mẫu khác mờ */
+.sm-dream-stage{display:grid;place-items:center;cursor:default}
+.sm-dream-object{width:88%;height:100%;object-fit:contain;object-position:50% 70%}
+.sm-dream-title,.sm-dream-place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sm-car-widget-bottom{min-height:calc(var(--vp-size-control-md) + var(--vp-space-card-padding-compact))} /* nút cùng hàng ở mọi thẻ */
+.sm-brand-line{position:relative;z-index:1;display:flex;align-items:center;gap:var(--vp-space-inline-sm);padding:var(--vp-space-card-padding-compact) var(--vp-space-card-padding) 0;text-transform:uppercase;letter-spacing:.28em;color:color-mix(in srgb,var(--vp-color-background-brand) 72%,var(--vp-color-background-contextual-black))}
+.sm-brand-line::before{content:"";width:var(--vp-space-stack-lg);height:1px;background:currentColor;opacity:.7}
+.sm-foryou-head{flex-direction:column;align-items:flex-start;gap:var(--vp-space-detail-gap);padding-bottom:0}
+.sm-foryou-head+.sm-car-widget-top{padding-top:var(--vp-space-stack-xs)}
+/* user 05/12 "xem chi tiết button -> chi tiết glass, button alignment": nút kính mờ trên thẻ xám; hàng nút luôn ở đáy thẻ để 3 thẻ thẳng hàng */
+.sm-foryou-carousel .sm-car-widget-bottom{margin-top:auto}
+/* user 05/12 "các button là glass vàng = nhau, màu vàng": cả 3 thẻ cùng nút kính vàng */
+.sm-car-widget-glass,.sm-car-widget-glass>.vsp-button-bg{color:var(--vp-color-foreground-on-brand);background:linear-gradient(180deg,color-mix(in srgb,var(--vp-color-background-brand) 70%,var(--vp-color-background-contextual-white)),color-mix(in srgb,var(--vp-color-background-brand) 78%,transparent))}
+.sm-car-widget-glass{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 30%,transparent),0 var(--vp-space-stack-xs) var(--vp-space-stack-md) color-mix(in srgb,var(--vp-color-background-brand) 35%,transparent)}
+.sm-car-widget-bottom>.sm-car-widget-cta{margin-left:auto} /* user 05/12 "bỏ Cần Giờ, TP.HCM, Phú Quốc": nút vẫn nằm phải khi không có dòng nơi chốn */
+/* user 05/12 "cuộn lên bị lỗi": header hub ghim trên cùng — trong suốt trên hero, nền trắng chữ đen khi sheet chạm tới */
+.sm-view-hub:not([data-hub-version]) .sm-header{position:sticky;top:0;z-index:6;transition:background-color .2s ease}
+/* user 06/12 "sao tự nhiên thêm màu trắng vào vậy, cái này transparent": header Mua sắm luôn trong suốt — khi sheet trắng chạm tới chỉ đổi chữ/pill sang tối, không tô nền trắng. */
+.sm-view-hub:not([data-hub-version])[data-solid] .sm-header [data-slot="header-title"],.sm-view-hub:not([data-hub-version])[data-solid] .sm-header [data-slot="header-title"] *{color:var(--vp-color-foreground-primary)}
+.sm-view-hub[data-solid] .sm-glass-pill{color:var(--vp-color-foreground-primary);background:var(--vp-color-background-surface-secondary);box-shadow:none}
+.sm-view-hub[data-solid] .sm-glass-pill>span,.sm-view-hub[data-solid] .sm-glass-pill>svg,.sm-view-hub[data-solid] .sm-glass-pill .vsp-button-label{color:var(--vp-color-foreground-primary)}

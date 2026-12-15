@@ -1,0 +1,264 @@
+/*
+ * VinClub UI — sơn mài sáng trên hình học Revolut iOS.
+ * Số đo lấy từ ảnh gốc Mobbin 1179×2676 @3x → 393×852pt:
+ *   status 54 · search row 44 (avatar/nút tròn 36) · lề 16
+ *   hero: nhãn 15 → số ~56/700 → pill 44 → chấm trang
+ *   vành nút tròn 60, nhãn 15/600 cách nút 10
+ *   thẻ bo 16 · khe thẻ 16 · hàng giao dịch 76 (avatar 44) · tab bar 5
+ * Bảng màu là của VinClub, không gradient, không tint icon.
+ */
+.vc {
+  --bg: var(--vp-palette-vinclub-layout-preview-sidebar);
+  --card: var(--vp-palette-grey-0);
+  --sunk: var(--vp-palette-vinclub-ui-sunk);
+  --fg: var(--vp-palette-vinclub-layout-preview-ink);
+  --fg2: var(--vp-palette-vinclub-ui-fg2);
+  --fg3: var(--vp-palette-vinclub-ui-fg3);
+  --line: var(--vp-palette-vinclub-ui-line);
+  --brand: var(--vp-palette-vinclub-layout-preview-selected-surface);
+  --on-brand: var(--vp-palette-vinclub-layout-preview-selected-ink);
+  --ok: var(--vp-palette-green-650);
+  --warn: var(--vp-palette-yellow-850);
+
+  width: 393px; height: 852px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-inter), Inter, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.2px;
+}
+.vc-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.vc-scroll::-webkit-scrollbar { display: none; }
+
+/* ── Mảng đầu màn: nền sơn mài đặc, bo đáy. Không gradient. ─────── */
+.vc-top { background: var(--brand); color: var(--on-brand); border-radius: 0 0 var(--vp-radius-card) var(--vp-radius-card); padding-bottom: var(--vp-space-stack-xl); flex-shrink: 0; }
+.vc-status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--vp-space-card-padding); font-size: 17px; font-weight: 600; }
+.vc-searchrow { height: 44px; display: flex; align-items: center; gap: var(--vp-space-inline-md); padding: 0 var(--vp-space-card-padding); }
+.vc-avatar { width: 36px; height: 36px; border-radius: var(--vp-radius-media-round); flex-shrink: 0; background: rgb(from var(--vp-color-component-vinclub-ui-surface-stone) r g b / 0.22); display: flex; align-items: center; justify-content: center; }
+.vc-search { flex: 1; height: 36px; border-radius: var(--vp-radius-chip); background: rgb(from var(--vp-color-component-vinclub-ui-surface-stone) r g b / 0.16); display: flex; align-items: center; gap: var(--vp-space-inline-md); padding: 0 var(--vp-space-surface-inline-inset); font-size: 15px; color: rgb(from var(--vp-color-component-vinclub-ui-foreground-stone) r g b / 0.72); }
+.vc-round { width: 36px; height: 36px; border-radius: var(--vp-radius-chip); flex-shrink: 0; background: rgb(from var(--vp-color-component-vinclub-ui-surface-stone) r g b / 0.16); display: flex; align-items: center; justify-content: center; }
+
+.vc-hero { text-align: center; padding: var(--vp-space-card-padding) var(--vp-space-card-padding) 0; }
+.vc-hero-label { font-size: 15px; line-height: 20px; color: rgb(from var(--vp-color-component-vinclub-ui-foreground-stone) r g b / 0.74); }
+.vc-hero-amt { font-size: 46px; line-height: 54px; font-weight: 700; letter-spacing: -1.6px; margin-top: var(--vp-space-detail-gap); }
+.vc-hero-amt small { font-size: 19px; font-weight: 600; letter-spacing: -.4px; margin-left: var(--vp-space-inline-sm); }
+.vc-hero-pill { height: 40px; margin: var(--vp-space-stack-md) auto 0; border-radius: var(--vp-radius-chip); background: rgb(from var(--vp-color-component-vinclub-ui-surface-stone) r g b / 0.16); display: inline-flex; align-items: center; gap: var(--vp-space-inline-md); padding: 0 var(--vp-space-card-padding); font-size: 16px; font-weight: 600; }
+
+.vc-track { width: 200px; height: 4px; border-radius: var(--vp-radius-indicator-round); background: rgb(from var(--vp-color-component-vinclub-ui-surface-stone) r g b / 0.24); margin: var(--vp-space-stack-lg) auto 0; overflow: hidden; }
+.vc-track i { display: block; height: 100%; border-radius: var(--vp-radius-indicator-round); background: var(--on-brand); }
+.vc-track-note { font-size: 13px; line-height: 18px; color: rgb(from var(--vp-color-component-vinclub-ui-foreground-stone) r g b / 0.74); text-align: center; margin-top: var(--vp-space-stack-sm); }
+
+/* ── Vành nút tròn ──────────────────────────────────────────────── */
+.vc-acts { display: flex; justify-content: space-between; padding: var(--vp-space-stack-xl) var(--vp-space-surface-inline-inset) var(--vp-space-detail-gap); }
+.vc-act { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-sm); width: 84px; }
+.vc-act-c { width: 60px; height: 60px; border-radius: var(--vp-radius-chip); background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--fg); }
+.vc-act span { font-size: 14px; font-weight: 600; text-align: center; white-space: nowrap; }
+
+/* ── Chữ ────────────────────────────────────────────────────────── */
+.vc-section { font-size: 19px; line-height: 25px; font-weight: 700; letter-spacing: -.4px; padding: var(--vp-space-section-heading-inset) var(--vp-space-card-padding) var(--vp-space-stack-md); display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.vc-section a { font-size: 15px; font-weight: 500; color: var(--brand); }
+.vc-sub { font-size: 15px; line-height: 20px; color: var(--fg2); }
+.vc-meta { font-size: 13px; line-height: 18px; color: var(--fg3); }
+
+/* ── Thẻ và hàng ────────────────────────────────────────────────── */
+.vc-stack { display: flex; flex-direction: column; gap: var(--vp-space-stack-lg); padding: 0 var(--vp-space-card-padding); }
+.vc-card { background: var(--card); border-radius: var(--vp-radius-card-compact); overflow: hidden; }
+.vc-row { display: flex; align-items: center; gap: var(--vp-space-inline-lg); padding: var(--vp-space-card-padding-compact) var(--vp-space-surface-inline-inset) var(--vp-space-card-padding-compact) var(--vp-space-card-padding); min-height: 72px; }
+.vc-row + .vc-row { box-shadow: inset 0 1px 0 var(--line); }
+.vc-row-ico { width: 40px; height: 40px; border-radius: var(--vp-radius-chip); flex-shrink: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--fg2); }
+.vc-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--vp-space-detail-gap); }
+.vc-row-t { font-size: 16px; line-height: 21px; font-weight: 500; }
+.vc-row-r { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; gap: var(--vp-space-detail-gap); align-items: flex-end; }
+.vc-row-v { font-size: 16px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+.vc-seeall { height: 52px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; box-shadow: inset 0 1px 0 var(--line); }
+
+.vc-badge { font-size: 12px; line-height: 17px; font-weight: 600; white-space: nowrap; padding: var(--vp-space-detail-gap) var(--vp-space-inline-sm); border-radius: var(--vp-radius-chip); background: var(--sunk); color: var(--fg2); }
+.vc-badge[data-t="ok"] { background: var(--vp-color-component-vinclub-layout-preview-badge-positive); color: var(--ok); }
+.vc-badge[data-t="warn"] { background: var(--vp-color-component-vinclub-layout-preview-badge-warning); color: var(--warn); }
+
+/* ── Tab bar ────────────────────────────────────────────────────── */
+.vc-tabs { display: flex; flex-shrink: 0; padding: var(--vp-space-stack-sm) var(--vp-space-inline-xs) 0; background: var(--bg); box-shadow: inset 0 1px 0 var(--line); }
+.vc-tabs > * { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-xs); font-size: 10px; color: var(--fg3); }
+.vc-tabs > *[data-on="true"] { color: var(--brand); font-weight: 600; }
+.vc-ind { flex-shrink: 0; display: flex; justify-content: center; padding: var(--vp-space-stack-sm) 0; background: var(--bg); }
+.vc-ind span { width: 139px; height: 5px; border-radius: var(--vp-radius-chip); background: var(--fg); }
+
+/* ════ Các dạng layout khác, không phải danh sách hàng ════════════ */
+
+/* Thanh điều hướng thường (màn con) */
+.vc-nav { min-height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: var(--vp-space-item-gap-compact); padding: var(--vp-space-stack-xs) var(--vp-space-card-padding) var(--vp-space-stack-sm); }
+.vc-nav-t { flex: 1; font-size: 17px; font-weight: 600; text-align: center; }
+.vc-nav-b { width: 36px; height: 36px; border-radius: var(--vp-radius-chip); background: var(--sunk); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vc-plain { background: var(--bg); color: var(--fg); }
+.vc-h1 { font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -1px; padding: var(--vp-space-detail-gap) var(--vp-space-card-padding) var(--vp-space-surface-inline-inset); }
+
+/* Chip lọc */
+.vc-chips { display: flex; gap: var(--vp-space-inline-md); padding: 0 var(--vp-space-card-padding) var(--vp-space-stack-lg); overflow-x: auto; scrollbar-width: none; }
+.vc-chips::-webkit-scrollbar { display: none; }
+.vc-chips button { height: 34px; padding: 0 var(--vp-space-surface-inline-inset); border-radius: var(--vp-radius-action-pill); font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0; background: var(--sunk); color: var(--fg2); }
+.vc-chips button[data-on="true"] { background: var(--brand); color: var(--on-brand); }
+
+/* Thẻ ảnh lớn — ưu đãi nổi bật */
+.vc-promo { border-radius: var(--vp-radius-card-medium); overflow: hidden; background: var(--card); }
+.vc-promo-img { height: 164px; background: var(--sunk); position: relative; }
+.vc-promo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-promo-tag { position: absolute; left: 12px; top: 12px; background: rgb(from var(--vp-color-component-vinclub-ui-promo-tag-surface-stone) r g b / 0.72); color: var(--vp-color-foreground-white); font-size: 12px; font-weight: 600; padding: var(--vp-space-stack-xs) var(--vp-space-surface-block-inset); border-radius: var(--vp-radius-chip); }
+.vc-promo-b { padding: var(--vp-space-surface-inline-inset) var(--vp-space-card-padding) var(--vp-space-stack-lg); display: flex; flex-direction: column; gap: var(--vp-space-detail-stack); }
+.vc-promo-b h3 { font-size: 18px; line-height: 23px; font-weight: 700; letter-spacing: -.4px; }
+.vc-promo-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); padding-top: var(--vp-space-detail-stack); }
+.vc-price { font-size: 19px; font-weight: 700; color: var(--brand); }
+
+/* Lưới 2 cột — thẻ nhỏ */
+.vc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); padding: 0 var(--vp-space-card-padding); }
+.vc-tile { background: var(--card); border-radius: var(--vp-radius-card-compact); overflow: hidden; display: flex; flex-direction: column; }
+.vc-tile-img { height: 96px; background: var(--sunk); }
+.vc-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-tile-b { padding: var(--vp-space-surface-block-inset) var(--vp-space-inline-lg) var(--vp-space-stack-md); display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); flex: 1; }
+.vc-tile-b b { font-size: 14px; line-height: 19px; font-weight: 600; }
+
+/* Màn chi tiết: ảnh tràn mép + nút nổi */
+.vc-hero-img { height: 260px; position: relative; flex-shrink: 0; background: var(--sunk); }
+.vc-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-float { position: absolute; top: 58px; left: 16px; width: 36px; height: 36px; border-radius: var(--vp-radius-chip); background: rgb(from var(--vp-color-component-vinclub-ui-float-surface-stone) r g b / 0.92); display: flex; align-items: center; justify-content: center; }
+.vc-sheet-up { margin-top: calc(-1 * var(--vp-space-stack-xl)); border-radius: var(--vp-radius-card-panel) var(--vp-radius-card-panel) 0 0; background: var(--bg); position: relative; padding-top: var(--vp-space-stack-xl); }
+
+/* Thanh đáy ghim */
+.vc-bottom { flex-shrink: 0; padding: var(--vp-space-stack-md) var(--vp-space-card-padding) 0; background: var(--bg); box-shadow: 0 -1px 0 var(--line); display: flex; gap: var(--vp-space-item-gap-compact); align-items: center; }
+.vc-btn { height: 52px; border-radius: var(--vp-radius-action-pill); display: flex; align-items: center; justify-content: center; gap: var(--vp-space-inline-md); font-size: 17px; font-weight: 600; flex: 1; }
+.vc-btn-1 { background: var(--brand); color: var(--on-brand); }
+.vc-btn-2 { background: var(--sunk); color: var(--fg); }
+
+/* Màn xác nhận / kết quả — giữa màn */
+.vc-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--vp-space-section-heading-inset); gap: var(--vp-space-detail-stack); }
+.vc-mark { width: 84px; height: 84px; border-radius: var(--vp-radius-indicator-round); display: flex; align-items: center; justify-content: center; margin-bottom: var(--vp-space-item-content-gap); background: var(--brand); color: var(--on-brand); }
+.vc-mark[data-t="ok"] { background: var(--vp-color-component-vinclub-layout-preview-badge-positive); color: var(--ok); }
+.vc-mark[data-t="wait"] { background: var(--sunk); color: var(--fg2); }
+.vc-big { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.6px; }
+.vc-amount { font-size: 44px; line-height: 50px; font-weight: 700; letter-spacing: -1.4px; }
+
+/* Bảng kê */
+.vc-kv { display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-inline-lg); padding: var(--vp-space-card-padding-compact) var(--vp-space-card-padding); }
+.vc-kv + .vc-kv { box-shadow: inset 0 1px 0 var(--line); }
+.vc-kv span:first-child { font-size: 15px; color: var(--fg2); }
+.vc-kv span:last-child { font-size: 16px; font-weight: 600; text-align: right; }
+
+/* Biểu đồ cột */
+.vc-seg { display: inline-flex; gap: var(--vp-space-detail-gap); margin: 0 var(--vp-space-item-gap); padding: var(--vp-space-detail-gap); background: var(--sunk); border-radius: var(--vp-radius-chip); align-self: flex-start; }
+.vc-seg button { height: 32px; padding: 0 var(--vp-space-button-padding-md-inline); border-radius: var(--vp-radius-action-pill); font-size: 14px; font-weight: 600; color: var(--fg2); }
+.vc-seg button[data-on="true"] { background: var(--card); color: var(--fg); }
+.vc-chart { display: flex; align-items: flex-end; gap: var(--vp-space-inline-md); height: 128px; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding) 0; }
+.vc-bar { flex: 1; border-radius: var(--vp-radius-chart-bar) var(--vp-radius-chart-bar) var(--vp-radius-progress-track) var(--vp-radius-progress-track); background: var(--sunk); }
+.vc-bar[data-on="true"] { background: var(--brand); }
+.vc-chart-x { display: flex; gap: var(--vp-space-inline-md); padding: var(--vp-space-stack-sm) var(--vp-space-card-padding) 0; }
+.vc-chart-x span { flex: 1; text-align: center; font-size: 11px; color: var(--fg3); }
+
+/* Thẻ hạng */
+.vc-tier { margin: 0 var(--vp-space-item-gap); border-radius: var(--vp-radius-card-medium); background: var(--brand); color: var(--on-brand); padding: var(--vp-space-card-padding-spacious); display: flex; flex-direction: column; gap: var(--vp-space-item-content-gap); }
+.vc-tier-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vp-space-inline-lg); }
+.vc-tier b { font-size: 26px; font-weight: 700; letter-spacing: -.6px; }
+.vc-tier small { font-size: 13px; color: rgb(from var(--vp-color-component-vinclub-ui-foreground-stone) r g b / 0.74); }
+.vc-benefit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); padding: 0 var(--vp-space-card-padding); }
+.vc-benefit > div { background: var(--card); border-radius: var(--vp-radius-card-compact); padding: var(--vp-space-surface-inline-inset); display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); min-height: 104px; }
+.vc-benefit b { font-size: 15px; line-height: 20px; font-weight: 600; }
+
+/* Mã QR */
+.vc-qr { display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-item-content-gap); padding: var(--vp-space-stack-sm) var(--vp-space-card-padding) 0; }
+.vc-qr-card { width: 100%; background: var(--card); border-radius: var(--vp-radius-card-medium); padding: var(--vp-space-card-padding-spacious); display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-item-content-gap); }
+.vc-qr-card img { width: 196px; height: 196px; display: block; }
+.vc-dots { display: flex; justify-content: center; gap: var(--vp-space-inline-sm); padding-top: var(--vp-space-surface-inline-inset); }
+.vc-dots i { width: 6px; height: 6px; border-radius: var(--vp-radius-indicator-round); background: var(--line); }
+.vc-dots i[data-on="true"] { background: var(--brand); }
+
+/* Poster sự kiện cuộn ngang */
+.vc-rail { display: flex; gap: var(--vp-space-inline-lg); padding: 0 var(--vp-space-card-padding) var(--vp-space-stack-xs); overflow-x: auto; scrollbar-width: none; }
+.vc-rail::-webkit-scrollbar { display: none; }
+.vc-poster { width: 232px; flex-shrink: 0; background: var(--card); border-radius: var(--vp-radius-card-tile); overflow: hidden; }
+.vc-poster-img { height: 130px; background: var(--sunk); }
+.vc-poster-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-poster-b { padding: var(--vp-space-stack-md) var(--vp-space-surface-inline-inset) var(--vp-space-surface-inline-inset); display: flex; flex-direction: column; gap: var(--vp-space-stack-xs); }
+.vc-poster-b b { font-size: 16px; line-height: 21px; font-weight: 700; letter-spacing: -.3px; }
+
+/* Trống */
+.vc-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--vp-space-stack-sm); padding: 0 var(--vp-space-section-group-gap); }
+.vc-empty > span { width: 76px; height: 76px; border-radius: var(--vp-radius-chip); background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--fg2); margin-bottom: var(--vp-space-stack-md); }
+
+/* ════ Bố cục đi khỏi khuôn hàng-trong-thẻ ═══════════════════════ */
+
+/* ── Bento: ô to nhỏ khác nhau, không phải danh sách ───────────── */
+.vc-bento { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-inline-lg); padding: 0 var(--vp-space-card-padding); }
+.vc-b { background: var(--card); border-radius: var(--vp-radius-card-medium); padding: var(--vp-space-card-padding); display: flex; flex-direction: column; }
+.vc-b[data-w="2"] { grid-column: span 2; }
+.vc-b[data-t="brand"] { background: var(--brand); color: var(--on-brand); }
+.vc-b-num { font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -1.6px; }
+.vc-b-lab { font-size: 13px; line-height: 18px; opacity: .78; }
+.vc-b-foot { margin-top: auto; padding-top: var(--vp-space-stack-md); font-size: 13px; opacity: .78; }
+
+/* Vòng tiến trình */
+.vc-ring { width: 104px; height: 104px; margin: var(--vp-space-detail-gap) auto 0; position: relative; }
+.vc-ring svg { transform: rotate(-90deg); display: block; }
+.vc-ring-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vc-ring-mid b { font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
+.vc-ring-mid span { font-size: 10px; opacity: .72; max-width: 64px; text-align: center; line-height: 13px; }
+
+/* ── Voucher hình vé thật: khuyết hai bên + đường răng cưa ─────── */
+.vc-ticket { position: relative; background: var(--card); border-radius: var(--vp-radius-card-tile); overflow: hidden; }
+.vc-ticket-top { display: flex; gap: var(--vp-space-item-content-gap); padding: var(--vp-space-card-padding); align-items: flex-start; }
+.vc-ticket-art { width: 72px; height: 72px; border-radius: var(--vp-radius-list-group); flex-shrink: 0; overflow: hidden; background: var(--sunk); }
+.vc-ticket-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-ticket-cut { position: relative; height: 22px; }
+.vc-ticket-cut::before, .vc-ticket-cut::after {
+  content: ""; position: absolute; top: 50%; width: 22px; height: 22px; border-radius: var(--vp-radius-indicator-round);
+  background: var(--bg); transform: translateY(-50%);
+}
+.vc-ticket-cut::before { left: -11px; }
+.vc-ticket-cut::after { right: -11px; }
+.vc-ticket-dash { position: absolute; left: 16px; right: 16px; top: 50%; height: 0;
+  border-top: 2px dashed var(--line); transform: translateY(-50%); }
+.vc-ticket-bot { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); padding: var(--vp-space-stack-xs) var(--vp-space-card-padding) var(--vp-space-stack-lg); }
+.vc-ticket-code { font-family: ui-monospace, monospace; font-size: 15px; letter-spacing: 1px; }
+
+/* Chồng vé lệch nhau */
+.vc-fan { padding: 0 var(--vp-space-card-padding); display: flex; flex-direction: column; }
+.vc-fan > *:not(:first-child) { margin-top: var(--vp-space-stack-md); }
+.vc-fan > * { position: relative; box-shadow: 0 2px 10px rgb(from var(--vp-color-component-vinclub-ui-fan-shadow-stone) r g b / 0.06); }
+
+/* ── Vé lớn trọn màn: nửa trên ảnh, nửa dưới mã ───────────────── */
+.vc-bigticket { margin: 0 var(--vp-space-item-gap); background: var(--card); border-radius: var(--vp-radius-card-feature); overflow: hidden; }
+.vc-bigticket-img { height: 176px; background: var(--sunk); position: relative; }
+.vc-bigticket-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-bigticket-b { padding: var(--vp-space-card-padding) var(--vp-space-card-padding-spacious) 0; }
+.vc-bigticket-qr { padding: var(--vp-space-card-padding) var(--vp-space-card-padding-spacious) var(--vp-space-card-padding-spacious); display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-item-gap-compact); }
+.vc-bigticket-qr img { width: 156px; height: 156px; }
+
+/* ── Editorial: chữ nằm trên ảnh ──────────────────────────────── */
+.vc-ed { position: relative; height: 420px; flex-shrink: 0; }
+.vc-ed img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vc-ed-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(from var(--vp-color-component-vinclub-ui-ed-veil-surface-stone) r g b / 0.42) 0%, rgb(from var(--vp-color-component-vinclub-ui-ed-veil-surface-stone) r g b / 0) 32%, rgb(from var(--vp-color-component-vinclub-ui-ed-veil-surface-stone) r g b / 0.78) 100%); }
+.vc-ed-b { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--vp-space-card-padding-spacious) var(--vp-space-card-padding-spacious); color: var(--vp-color-foreground-white); }
+.vc-ed-b h2 { font-size: 30px; line-height: 35px; font-weight: 800; letter-spacing: -1px; }
+.vc-ed-date { position: absolute; right: 20px; top: -34px; width: 68px; height: 68px; border-radius: var(--vp-radius-card-tile);
+  background: var(--bg); color: var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vc-ed-date b { font-size: 26px; line-height: 28px; font-weight: 700; }
+.vc-ed-date span { font-size: 11px; font-weight: 600; color: var(--fg2); }
+
+/* ── Đường tiến trình nhiệm vụ ────────────────────────────────── */
+.vc-path { padding: 0 var(--vp-space-card-padding); display: flex; flex-direction: column; }
+.vc-step { display: flex; gap: var(--vp-space-item-content-gap); }
+.vc-step-rail { width: 34px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+.vc-step-dot { width: 34px; height: 34px; border-radius: var(--vp-radius-indicator-round); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; background: var(--sunk); color: var(--fg2); flex-shrink: 0; }
+.vc-step-dot[data-on="done"] { background: var(--brand); color: var(--on-brand); }
+.vc-step-dot[data-on="now"] { background: var(--card); color: var(--brand); box-shadow: 0 0 0 3px var(--brand); }
+.vc-step-line { flex: 1; width: 2px; background: var(--line); margin: var(--vp-space-stack-xs) 0; }
+.vc-step-line[data-on="true"] { background: var(--brand); }
+.vc-step-b { flex: 1; min-width: 0; padding-bottom: var(--vp-space-stack-xl); }
+.vc-step-b b { font-size: 16px; line-height: 21px; font-weight: 600; display: block; }
+.vc-step-prize { margin-top: var(--vp-space-item-gap-compact); background: var(--card); border-radius: var(--vp-radius-list-group); padding: var(--vp-space-stack-md) var(--vp-space-surface-inline-inset);
+  display: flex; align-items: center; gap: var(--vp-space-item-gap-compact); }
+
+/* ── Thẻ hạng xếp lớp ─────────────────────────────────────────── */
+.vc-layers { padding: 0 var(--vp-space-card-padding); position: relative; }
+.vc-layer { border-radius: var(--vp-radius-card-medium); padding: var(--vp-space-card-padding) var(--vp-space-card-padding-spacious); color: var(--on-brand); }
+.vc-layer[data-i="2"] { background: var(--vp-color-component-vinclub-layout-preview-burgundy-layer-shade); margin: 0 var(--vp-space-item-content-gap); height: 54px; border-radius: var(--vp-radius-card-medium) var(--vp-radius-card-medium) 0 0; }
+.vc-layer[data-i="1"] { background: var(--vp-color-component-vinclub-layout-preview-burgundy-layer-mid); margin: calc(-1 * var(--vp-space-section-group-gap)) var(--vp-space-inline-sm) 0; height: 54px; border-radius: var(--vp-radius-card-medium) var(--vp-radius-card-medium) 0 0; }
+.vc-layer[data-i="0"] { background: var(--brand); margin-top: calc(-1 * var(--vp-space-section-group-gap)); }
+.vc-layer-row { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-item-gap-compact); }
+.vc-layer-lock { font-size: 13px; opacity: .66; display: flex; align-items: center; gap: var(--vp-space-inline-sm); }

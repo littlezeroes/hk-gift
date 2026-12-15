@@ -1,0 +1,35 @@
+/* Huy 15/12 "cho cái config menu bên trái, làm gọn": menu config cột trái (nhóm → danh sách trạng thái gọn), khung máy 393×852 bên phải. */
+.page { min-height: 100dvh; background: var(--vp-palette-grey-0); color: var(--vp-palette-grey-1000); display: grid; place-items: center; }
+.menu { position: sticky; top: 0; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--vp-space-stack-md); padding: var(--vp-space-stack-lg) var(--vp-space-stack-md); border-right: var(--vp-size-1) solid var(--vp-color-border-primary); background: var(--vp-color-background-surface-secondary); }
+.group { display: flex; flex-direction: column; gap: var(--vp-space-2, 2px); }
+.groupTitle { padding: 0 var(--vp-space-8); margin-bottom: var(--vp-space-4); color: var(--vp-color-foreground-secondary); }
+.item { width: 100%; justify-content: flex-start; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--vp-space-stack-md); padding: var(--vp-space-stack-lg); }
+.phone { width: 393px; height: 852px; flex: none; overflow: hidden; border-radius: var(--vp-radius-48); border: var(--vp-size-1) solid var(--vp-color-border-primary); box-shadow: var(--vp-elevation-card); background: var(--vp-palette-grey-0); }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--vp-space-4); }
+.dock { position: sticky; bottom: var(--vp-space-stack-md); display: flex; gap: var(--vp-space-8); padding: var(--vp-space-4); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-primary); box-shadow: var(--vp-elevation-card); }
+/* Huy 15/12 "bỏ cái menu làm cái config đơn giản thôi": khối config gọn bên phải khung máy. */
+.stage { display: grid; grid-template-columns: auto auto; grid-template-areas: "phone config" "dock dock"; align-items: start; column-gap: var(--vp-space-stack-lg); }
+.phone { grid-area: phone; }
+.dock { grid-area: dock; justify-self: center; }
+.config { grid-area: config; display: flex; flex-direction: column; gap: var(--vp-space-stack-md); width: var(--vp-size-240, 240px); padding: var(--vp-space-stack-md); border-radius: var(--vp-radius-card-medium); border: var(--vp-size-1) solid var(--vp-color-border-primary); background: var(--vp-color-background-surface-secondary); }
+.page, .page button { font-family: var(--vp-type-body-m-family); } /* bản build: chữ khối config rơi về font có chân */
+/* Home ví GSM mở bằng màn chờ nền tối: khung máy tối sẵn để không chớp trắng lúc iframe chưa vẽ (Huy 15/12) */
+.phone[data-dark] { background: var(--vp-palette-grey-1000); }
+/* Huy 15/12 "menu ko ok làm lại đi": thẻ config trắng gọn, nhóm cách đều, segment kín bề ngang. */
+.config { width: var(--vp-size-280, 280px); gap: var(--vp-space-stack-lg); padding: var(--vp-space-stack-lg) var(--vp-space-stack-md); background: var(--vp-color-background-surface-secondary); box-shadow: var(--vp-elevation-card); border-color: var(--vp-color-border-secondary, var(--vp-color-border-primary)); }
+.configTitle { margin: 0; color: var(--vp-color-foreground-primary); }
+.config .group { gap: var(--vp-space-8); }
+.config .groupTitle { padding: 0; margin: 0; }
+.config [data-slot="segment-tab"] { width: 100%; }
+.config [data-slot="segment-tab-option"] { white-space: nowrap; }
+/* khung tải ngầm: chồng đúng chỗ, chỉ khung data-live hiện */
+.phone { position: relative; }
+.phone iframe { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 160ms ease-out; }
+.phone iframe[data-live] { opacity: 1; pointer-events: auto; }
+/* Huy 15/12 "Kích hoạt, Home to lên" + ghi chú phase sau dưới dock */
+.dockWrap { grid-area: dock; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-8); }
+.dockWrap .dock { grid-area: auto; padding: var(--vp-space-8); gap: var(--vp-space-8); }
+.dockWrap .dock button { min-width: var(--vp-size-120, 120px); }
+.dockNote { margin: 0; color: var(--vp-color-foreground-secondary); text-align: center; }

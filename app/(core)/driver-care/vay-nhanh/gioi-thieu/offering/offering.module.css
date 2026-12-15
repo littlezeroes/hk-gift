@@ -1,0 +1,18 @@
+/* Animation flip khi thay đổi số tiền (UI spec 64:215418 — ref animated_flip_counter) */
+.digit {
+  display: inline-block;
+  animation: flip 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes flip {
+  from { transform: translateY(40%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.scroller {
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .digit { animation: none; }
+}

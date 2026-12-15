@@ -1,0 +1,52 @@
+/* Multiline field slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+.vp-text-area { width: 100%; }
+.vp-text-area-container {
+  width: 100%; min-height: var(--vp-x-text-area-min-height);
+  border-radius: var(--vp-radius-field);
+  border: var(--vp-x-text-area-stroke) solid var(--vp-color-border-primary);
+  display: flex; flex-direction: column;
+  padding-inline: var(--vp-space-input-inline-inset); padding-block: var(--vp-space-input-block-inset);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(--vp-motion-control-easing); transition-duration: var(--vp-motion-input-control-duration);
+}
+.vp-text-area-label {
+  flex-shrink: 0; font-size: var(--vp-type-input-helper-size); line-height: var(--vp-type-input-helper-line-height);
+  font-weight: var(--vp-type-input-helper-weight); color: var(--vp-color-foreground-secondary);
+}
+.vp-text-area-value {
+  position: relative; margin-top: var(--vp-space-input-label-gap);
+  font-size: var(--vp-type-control-label-size); line-height: var(--vp-type-control-label-line-height);
+  font-weight: var(--vp-type-control-label-weight);
+}
+.vp-text-area-input {
+  display: block; width: 100%; background: transparent; outline: none; resize: vertical;
+  font-size: var(--vp-type-control-label-size); line-height: var(--vp-type-control-label-line-height);
+  font-weight: var(--vp-type-control-label-weight); color: var(--vp-color-foreground-primary);
+}
+.vp-text-area-footer {
+  padding-inline: calc(var(--vp-space-input-inline-inset) + var(--vp-x-text-area-stroke));
+  display: flex; align-items: flex-start; justify-content: space-between; margin-top: var(--vp-space-inline-xs);
+}
+.vp-text-area-help {
+  flex: 1; font-size: var(--vp-type-input-helper-size); line-height: var(--vp-type-input-helper-line-height);
+  font-weight: var(--vp-type-input-helper-weight); color: var(--vp-color-foreground-secondary);
+}
+.vp-text-area-counter {
+  flex-shrink: 0; margin-left: var(--vp-space-stack-sm);
+  font-size: var(--vp-type-input-helper-size); line-height: var(--vp-type-input-helper-line-height);
+  font-weight: var(--vp-type-input-helper-weight); color: var(--vp-color-foreground-secondary);
+}
+.vp-text-area-input::placeholder { color: var(--vp-color-foreground-placeholder); font-weight: var(--vp-type-input-text-weight); }
+.vp-text-area[data-disabled]:not([data-error]) .vp-text-area-container {
+  border-color: var(--vp-color-disabled-border); background: var(--vp-color-background-surface-secondary);
+}
+.vp-text-area[data-disabled] .vp-text-area-label { color: var(--vp-color-disabled-foreground); }
+.vp-text-area-input:disabled { color: var(--vp-color-disabled-foreground); resize: none; cursor: not-allowed; }
+.vp-text-area[data-focused] .vp-text-area-container {
+  border-color: var(--vp-color-border-focus-ring);
+  box-shadow: inset 0 0 0 var(--vp-x-text-area-stroke) var(--vp-color-border-focus-ring);
+}
+.vp-text-area[data-error] .vp-text-area-container { border-color: var(--vp-color-background-contextual-danger); box-shadow: none; }
+.vp-text-area[data-error] :is(.vp-text-area-label, .vp-text-area-help) { color: var(--vp-color-background-contextual-danger); }
+}

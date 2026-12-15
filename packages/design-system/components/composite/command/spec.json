@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "command",
+  "name": "Command",
+  "tier": "composite",
+  "purpose": "Render the existing cmdk command primitives and Radix dialog composition.",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "Command Palette"
+    },
+    "description": {
+      "type": "string",
+      "default": "Search for a command"
+    }
+  },
+  "states": [
+    "default",
+    "dialog-closed",
+    "dialog-open",
+    "empty",
+    "selected",
+    "disabled"
+  ],
+  "tokens": {
+    "color-background-contextual-brand-subtle-alt": "color-background-contextual-brand-subtle-alt",
+    "color-background-contextual-overlay": "color-background-contextual-overlay",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-border-primary": "color-border-primary",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "radius-checkbox": "radius-checkbox",
+    "radius-label": "radius-label",
+    "radius-list-group": "radius-list-group",
+    "radius-tooltip-arrow-base": "radius-tooltip-arrow-base",
+    "size-chip-md": "size-chip-md",
+    "size-control-md": "size-control-md",
+    "size-icon-sm": "size-icon-sm",
+    "size-product-badge-icon": "size-product-badge-icon",
+    "size-product-stroke": "size-product-stroke",
+    "size-rest-command-list": "size-rest-command-list",
+    "size-status-battery-cap-width": "size-status-battery-cap-width",
+    "size-surface-dialog": "size-surface-dialog",
+    "space-card-padding": "space-card-padding",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-screen-top": "space-screen-top",
+    "space-section-gap": "space-section-gap",
+    "space-section-title": "space-section-title",
+    "space-stack-xs": "space-stack-xs",
+    "type-body-xs": "type-body-xs",
+    "type-caption-2xs": "type-caption-2xs",
+    "type-title-m-subtle": "type-title-m-subtle",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": "Existing card padding",
+      "level": 2,
+      "token": "space-card-padding"
+    },
+    {
+      "relation": "Existing inline sm",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "Existing inline xs",
+      "level": 2,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "Existing screen top",
+      "level": 2,
+      "token": "space-screen-top"
+    },
+    {
+      "relation": "Existing section gap",
+      "level": 2,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": "Existing section title",
+      "level": 2,
+      "token": "space-section-title"
+    },
+    {
+      "relation": "Existing stack xs",
+      "level": 2,
+      "token": "space-stack-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "root",
+      "required": false
+    },
+    {
+      "slot": "portal",
+      "required": false
+    },
+    {
+      "slot": "overlay",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "description",
+      "required": false
+    },
+    {
+      "slot": "close",
+      "required": false
+    },
+    {
+      "slot": "input-wrapper",
+      "required": false
+    },
+    {
+      "slot": "input",
+      "required": false
+    },
+    {
+      "slot": "list",
+      "required": false
+    },
+    {
+      "slot": "empty",
+      "required": false
+    },
+    {
+      "slot": "group",
+      "required": false
+    },
+    {
+      "slot": "separator",
+      "required": false
+    },
+    {
+      "slot": "item",
+      "required": false
+    },
+    {
+      "slot": "shortcut",
+      "required": false
+    }
+  ]
+}

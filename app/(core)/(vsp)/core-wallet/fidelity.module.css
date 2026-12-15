@@ -1,0 +1,120 @@
+/* Inter 3.19 matches the Figma font's wght/slnt generation.
+   Source: https://github.com/rsms/inter/releases/tag/v3.19 (SIL OFL). */
+@font-face { font-family: "Core Wallet Inter"; src: url("/core-wallet/figma/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Core Wallet Inter"; src: url("/core-wallet/figma/Inter-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Core Wallet Inter"; src: url("/core-wallet/figma/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+/* Screen-specific paints from Core Wallet; not Global Themes brand overrides. */
+.screen {
+  font-family: var(--font-body-family);
+  font-feature-settings: "liga" 0;
+}
+.screen:not([data-wallet-background]) {
+  background: linear-gradient(to bottom, var(--wallet-header-start, var(--vp-color-background-contextual-brand-subtle-alt)), var(--background) 18.839%);
+}
+/* Only the VSP reference uses the pinned Figma font and reference paints.
+   Other themes inherit their font and paints from Global Themes. */
+:global(html:not([data-brand])) .screen,
+:global(html[data-brand="vsp"]) .screen {
+  --font-body-family: "Core Wallet Inter", sans-serif;
+  --font-title-family: "Core Wallet Inter", sans-serif;
+  --font-heading-family: "Core Wallet Inter", sans-serif;
+  --font-caption-family: "Core Wallet Inter", sans-serif;
+  --wallet-header-color: var(--vp-color-component-wallet-wallet-header-color); /* dls-allow: hex-color — needs DLS token: reference-screen header mint (comp 40026531:7910) */
+  --wallet-header-opacity: 100%;
+  --wallet-header-start: var(--wallet-header-color);
+  --wallet-selection: var(--vp-color-component-wallet-wallet-selection); /* dls-allow: hex-color — needs DLS token: reference-screen selection green (comp 40026531:7910) */
+  --wallet-caret: var(--vsp-colors-foregroundCaret);
+  --wallet-reference-amount-width: 156px;
+  --brand: var(--foreground);
+}
+
+.merchantLogo { background: color-mix(in srgb, var(--vp-color-background-contextual-white) 60%, transparent); border-radius: var(--vp-radius-media-round); }
+.status { position: relative; height: 44px; }
+.status img { position: absolute; }
+.time { left: 33.45px; top: 17.17px; }
+.signal { right: 64.33px; top: 17.67px; }
+.wifi { right: 44.03px; top: 17.33px; }
+.battery { right: 17px; top: 17.33px; }
+.charge { right: 19px; top: 19.33px; }
+.cap { right: 14.67px; top: 21px; }
+.selectedCorner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  overflow: hidden;
+  color: var(--vp-color-foreground-inverse); /* Foreground/Inverse */
+  pointer-events: none;
+}
+.selectedCorner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 18px;
+  border-bottom-left-radius: var(--app-radius-small, var(--vp-radius-surface-compact));
+  corner-shape: inherit;
+  background: var(--vp-color-background-contextual-inverse); /* Background/Contextual/Inverse — đồng bộ Radio / Checkbox (user 2026-11-19) */
+}
+.selectedCorner > svg {
+  position: absolute;
+  top: var(--vp-space-inline-xs);
+  right: var(--vp-space-inline-sm);
+}
+/* user 2026-11-18 "bằng size": số tổng cùng cỡ số tiền phía trên → khối cao theo nội dung, chừa 12px trước CTA. */
+.total { border-top: 1px solid var(--vp-color-border-primary); padding: var(--vp-space-surface-block-inset) var(--vp-space-screen-inset) var(--vp-space-stack-md); min-height: 67px; }
+
+.referenceAmount { width: var(--wallet-reference-amount-width, auto); }
+
+/* Editor controls are outside both phone frames; only preview tokens change. */
+:global(html[data-wallet-preview]) :global([data-wallet-customized="true"]) :global(:is([data-wallet-screen], [data-core-phone])).screen {
+  --brand: var(--wallet-editor-primary);
+  --foreground-brand: var(--wallet-editor-primary);
+  --ring: var(--wallet-editor-primary);
+  --wallet-header-color: var(--wallet-editor-secondary);
+  --wallet-header-opacity: var(--wallet-editor-opacity);
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --btn-radius: var(--wallet-editor-radius);
+}
+
+:global(html.dark[data-wallet-preview="true"]) .screen {
+  --wallet-header-color: var(--vp-color-foreground-brand-secondary);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), var(--background));
+  --wallet-selection: var(--vp-color-foreground-brand-secondary);
+}
+:global(html.dark[data-wallet-preview="true"]) .status > img { display: none; }
+:global(html.dark[data-wallet-preview="true"]) .status > div > * { visibility: visible; }
+
+/* Selection geometry and paint in the two source fixtures are independent of Home presets. */
+.screen[data-wallet-appearance="reference"] :global(button[aria-pressed="true"]) > span:first-child { border-color:var(--wallet-selection); }
+.screen[data-wallet-appearance="reference"] .selectedCorner { color:var(--brand-foreground); }
+.screen[data-wallet-appearance="reference"] .selectedCorner::before {
+  width:19px; height:11px; background:var(--wallet-selection);
+  border-bottom-left-radius:var(--vp-radius-surface-compact); border-top-right-radius:var(--vp-radius-list-group);
+}
+.screen[data-wallet-appearance="reference"] .selectedCorner > svg { top:var(--vp-space-detail-gap); right:var(--vp-space-inline-xs); width:9px; height:7px; }
+/* Pinned VSP source fixtures retain their semantic paints when the live wallet theme changes. */
+:global(html:not(.dark):not([data-brand])) .screen[data-wallet-appearance="reference"],
+:global(html:not(.dark)[data-brand="vsp"]) .screen[data-wallet-appearance="reference"] {
+  --background:var(--vp-color-background-contextual-white);
+  --background-muted:color-mix(in srgb,var(--vp-color-background-contextual-white) 99.2%,var(--vp-color-foreground-black));
+  --foreground:var(--vp-color-foreground-black);
+  --foreground-secondary:var(--vsp-colors-foregroundSecondary);
+  --foreground-tertiary:var(--vsp-colors-foregroundTertiary);
+  --secondary:var(--vsp-colors-backgroundSurfaceSecondary);
+  --brand-foreground:var(--vp-color-background-contextual-white);
+  --btn-primary-bg:var(--brand);
+  --btn-primary-fg:var(--vp-color-background-contextual-white);
+}
+
+/* PayBill — tờ hoá đơn (user 2026-11-19): lề ngoài 12px so với trục chữ 22px (chữ trong giấy vẫn ở 22px), đáy răng cưa, in trượt xuống. */
+.billSlot { width: 100%; padding: var(--vp-space-stack-md) var(--vp-space-surface-block-inset) 0; overflow: hidden; }
+.billSlot[data-payment-bill="hidden"] { visibility: hidden; }
+.bill { padding: var(--vp-space-stack-md) var(--vp-space-inline-lg) var(--vp-space-card-padding);
+  -webkit-mask: linear-gradient(var(--vp-color-component-mask-opaque) 0 0) top / 100% calc(100% - 7px) no-repeat, radial-gradient(circle at 50% 0, var(--vp-color-component-mask-opaque) 5px, transparent 5.5px) bottom / 12px 7px repeat-x;
+  mask: linear-gradient(var(--vp-color-component-mask-opaque) 0 0) top / 100% calc(100% - 7px) no-repeat, radial-gradient(circle at 50% 0, var(--vp-color-component-mask-opaque) 5px, transparent 5.5px) bottom / 12px 7px repeat-x; }
+.billPrint { animation: bill-print 700ms cubic-bezier(.22,.9,.24,1) both; }
+@keyframes bill-print { from { transform: translateY(-104%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .billPrint { animation: none; } }

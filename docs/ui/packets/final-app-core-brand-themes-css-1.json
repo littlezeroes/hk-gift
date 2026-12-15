@@ -1,0 +1,23 @@
+{
+ "id": "final-app-core-brand-themes-css-1",
+ "title": "DLS final: app/(core)/brand-themes.css part 1",
+ "prompt": "DLS packet final-app-core-brand-themes-css-1. In `app/(core)/brand-themes.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 93 [color]: `--brand-foreground: var(--foreground-white);`\n- 94 [color]: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 95 [color]: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 153 [color]: `--brand-foreground: var(--foreground-white);`\n- 154 [color]: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 155 [color]: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 156 [color]: `--brand-secondary: var(--brand);`\n- 157 [color]: `--primary: var(--brand);`\n- 158 [color]: `--primary-foreground: var(--brand-foreground);`\n- 159 [color]: `--foreground-brand: var(--brand);`\n- 160 [color]: `--foreground-brand-secondary: var(--brand-pressed);`\n- 161 [color]: `--background-brand-secondary: var(--brand);`\n- 162 [color]: `--border-brand: var(--brand);`\n- 163 [color]: `--ring: var(--brand);`\n- 165 [color]: `--wallet-header-color: var(--brand);`\n- 168 [color]: `--wallet-selection: var(--brand);`\n- 174 [color]: `--brand-foreground: var(--foreground-white);`\n- 175 [color]: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 176 [color]: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\n- 177 [color]: `--brand-secondary: var(--brand);`\n- 178 [color]: `--primary: var(--brand);`\n- 179 [color]: `--primary-foreground: var(--brand-foreground);`\n- 180 [color]: `--foreground-brand: var(--brand);`\n- 181 [color]: `--foreground-brand-secondary: var(--brand-pressed);`\n- 182 [color]: `--background-brand-secondary: var(--brand);`\n- 183 [color]: `--border-brand: var(--brand);`\n- 184 [color]: `--ring: var(--brand);`\n- 186 [color]: `--wallet-header-color: var(--brand);`\n- 189 [color]: `--wallet-selection: var(--brand);`\n- 195 [color]: `--brand-foreground: var(--foreground-white);`\n- 196 [color]: `--brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));`\n- 197 [color]: `--brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-core-brand-themes-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(core)/brand-themes.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(core)/brand-themes.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(core)/brand-themes.css"
+ ]
+}

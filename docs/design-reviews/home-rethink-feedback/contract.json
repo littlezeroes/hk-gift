@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "role": "independent-home-feedback",
+  "brief": "Rethink Home layout substantially. Preserve required information, truthful eligibility and needed flows; do not preserve the old visual skeleton as a hard constraint.",
+  "source": {
+    "repo": "/Users/huykieu/Documents/vinclub-prototype",
+    "baseline": "http://localhost:3300/vinclub-home?tier=Th%C3%A0nh+vi%C3%AAn&tierBg=0&user=member",
+    "candidate": "http://localhost:3300/vinclub-home/rethink",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "hard_gates": [
+    {
+      "id": "information",
+      "question": "All required account, membership, discovery and navigation information remains findable and readable; sample values and eligibility remain truthful."
+    },
+    {
+      "id": "flows",
+      "question": "Required entry points, destinations, back/close, search, tab state and transaction boundaries work; existing working flows are not replaced with inert decoration."
+    },
+    {
+      "id": "visibility",
+      "question": "Required content is painted, not hidden, clipped, occluded or unreachable; data being present in DOM is insufficient."
+    },
+    {
+      "id": "rethink",
+      "question": "At least two of grouping, dominant object, reading order and content format materially differ from the original tier-card/search/rail skeleton."
+    },
+    {
+      "id": "motion",
+      "question": "Normal-motion and reduced-motion preserve task continuity, interruption/return and gesture ownership; no flash/jump or blocking animation."
+    }
+  ],
+  "gate_states": [
+    "pass",
+    "fail",
+    "not_tested"
+  ],
+  "rubric": [
+    {
+      "id": "identity_wow",
+      "weight": 25,
+      "question": "A coherent and memorable VinClub art direction, rather than effects added to a generic template?"
+    },
+    {
+      "id": "craft",
+      "weight": 25,
+      "question": "Typography, optical alignment, spacing, imagery, material and interaction states meet one consistent level of finish?"
+    },
+    {
+      "id": "hierarchy",
+      "weight": 20,
+      "question": "Attention follows the intended task and the next action is clear, with sensible tradeoffs in the first viewport?"
+    },
+    {
+      "id": "motion",
+      "weight": 15,
+      "question": "Motion explains state and feels physically coherent without fighting navigation, scrolling or reduced-motion?"
+    },
+    {
+      "id": "usability",
+      "weight": 15,
+      "question": "Information is readable and the tested tasks are accessible, recoverable and predictable?"
+    }
+  ],
+  "rating_scale": {
+    "0": "direct failure",
+    "1": "weak",
+    "2": "serviceable but unresolved",
+    "3": "good with stated evidence",
+    "4": "very good across relevant states",
+    "5": "exceptional with supporting evidence",
+    "null": "not enough evidence"
+  },
+  "formula": "sum(rating / 5 * weight); total is null when any dimension is unreviewed",
+  "issue_schema": {
+    "id": "stable issue identifier",
+    "severity": "P0 blocks task/data truth | P1 harms hierarchy/readability/interaction | P2 refinement",
+    "claim_type": "observed | source_documented | hypothesis | tested",
+    "state": "viewport, persona, interaction and motion preference",
+    "evidence": "screenshot/video/trace/source with frame or line",
+    "observation": "what is actually visible or happened",
+    "impact": "what the customer cannot read/understand/do or what dominates wrongly",
+    "change_request": "a concrete correction, not a generic adjective",
+    "preserve": "information, flow or visual quality that must survive the fix",
+    "acceptance": "observable result after the correction",
+    "status": "open | fixed | verified | accepted_tradeoff"
+  },
+  "loop": [
+    "designer builds one genuine layout hypothesis",
+    "capture same persona and viewport plus interaction video",
+    "independent feedback examines artifacts and gates",
+    "designer resolves P0/P1 before cosmetic P2",
+    "capture after and verify each stable issue",
+    "repeat until stopping conditions or record unresolved blocker"
+  ],
+  "stopping_conditions": [
+    "No open scoped P0/P1 layout, content visibility or interaction defects",
+    "Information and flow gates have actual test evidence",
+    "Normal-motion and reduced-motion exercised on relevant tasks",
+    "Parent fixes verified against re-rendered evidence, not the implementation claim alone",
+    "Tradeoffs and untested claims explicit; no invented user research, conversion or automatic beauty score",
+    "At batch cap, unresolved work yields incomplete for that batch; parent starts another batch autonomously if meaningful authorized progress is possible"
+  ],
+  "reviewer_rules": [
+    "Read the latest user constraint before reviewing; layout preservation was revoked.",
+    "Inspect actual screenshots and motion before rating those dimensions.",
+    "Do not edit product files while acting as independent feedback.",
+    "Do not count skin, crop or size changes alone as a new layout hypothesis.",
+    "Do not use build, axe, DOM fingerprint or option count as proof of visual quality.",
+    "Do not force a fixed CTA onto a multi-purpose Home or invent rewards for engagement.",
+    "Missing evidence stays not_tested/null, not a fabricated pass or score."
+  ],
+  "score_usage": "Comparative expert opinion only. No numeric score, including 85, can auto-pass failed or untested evidence gates.",
+  "round_budget": {
+    "default_batch_size": 3,
+    "includes_initial_and_verification": true,
+    "user_total_budget_or_pause_takes_precedence": true,
+    "on_unresolved_at_batch_end": "incomplete for batch; preserve history and global IDs; parent starts next batch autonomously when fixes/evidence can resolve remaining work",
+    "task_stop": "criteria met; explicit pause or total budget; real external block"
+  }
+}

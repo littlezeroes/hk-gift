@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "linked-account-card",
+  "name": "BankLinkScope",
+  "tier": "composite",
+  "purpose": "Render the existing issuer shader account card and bank-link scope.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "shader",
+      "required": false
+    },
+    {
+      "slot": "top",
+      "required": false
+    },
+    {
+      "slot": "logo",
+      "required": false
+    },
+    {
+      "slot": "menu",
+      "required": false
+    },
+    {
+      "slot": "identity",
+      "required": false
+    },
+    {
+      "slot": "label",
+      "required": false
+    },
+    {
+      "slot": "value",
+      "required": false
+    },
+    {
+      "slot": "pending",
+      "required": false
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "bank": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ReactNode."
+    },
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "pending": {
+      "type": "boolean",
+      "default": false
+    },
+    "onMenu": {
+      "type": "object",
+      "description": "Existing TypeScript signature: () => void."
+    }
+  },
+  "states": [
+    "default",
+    "pending-unlink",
+    "menu-present",
+    "menu-absent"
+  ],
+  "tokens": {
+    "color-background-contextual-overlay-btn": "color-background-contextual-overlay-btn",
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-background-surface-sub-primary": "color-background-surface-sub-primary",
+    "color-border-primary": "color-border-primary",
+    "color-border-secondary": "color-border-secondary",
+    "color-component-bank-card-accent-bidv": "color-component-bank-card-accent-bidv",
+    "color-component-bank-card-accent-lpbank": "color-component-bank-card-accent-lpbank",
+    "color-component-bank-card-accent-mb": "color-component-bank-card-accent-mb",
+    "color-component-bank-card-accent-techcombank": "color-component-bank-card-accent-techcombank",
+    "color-component-bank-card-accent-vietcombank": "color-component-bank-card-accent-vietcombank",
+    "color-component-bank-card-accent-vietinbank": "color-component-bank-card-accent-vietinbank",
+    "color-component-product-account-fallback-accent": "color-component-product-account-fallback-accent",
+    "color-component-product-account-vinpay-accent": "color-component-product-account-vinpay-accent",
+    "color-foreground-info": "color-foreground-info",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-secondary": "color-foreground-secondary",
+    "radius-field": "radius-field",
+    "size-product-account-card": "size-product-account-card",
+    "size-product-bank-icon": "size-product-bank-icon",
+    "size-product-bank-logo": "size-product-bank-logo",
+    "size-product-change-toast-clearance": "size-product-change-toast-clearance",
+    "size-product-focus-stroke": "size-product-focus-stroke",
+    "size-product-menu-icon": "size-product-menu-icon",
+    "size-product-small-inset": "size-product-small-inset",
+    "size-product-stroke": "size-product-stroke",
+    "size-product-toast-clearance": "size-product-toast-clearance",
+    "space-inline-xs": "space-inline-xs",
+    "space-product-account-identity-offset": "space-product-account-identity-offset",
+    "space-screen-inset": "space-screen-inset",
+    "space-section-gap": "space-section-gap",
+    "space-stack-lg": "space-stack-lg",
+    "space-stack-md": "space-stack-md",
+    "space-stack-sm": "space-stack-sm",
+    "space-surface-block-inset": "space-surface-block-inset",
+    "type-body-xs": "type-body-xs",
+    "type-title-l": "type-title-l",
+    "type-title-m": "type-title-m",
+    "type-title-s": "type-title-s",
+    "type-title-xs": "type-title-xs"
+  },
+  "spacing": [
+    {
+      "relation": ".card: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".menu: margin frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".identity: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": ".identity: margin-top frame/content or adjacent content",
+      "level": 2,
+      "token": "space-product-account-identity-offset"
+    },
+    {
+      "relation": ".pending: margin frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".list: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".list: margin-inline frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".list > div,\n.list > button: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".detail: gap frame/content or adjacent content",
+      "level": 2,
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".detail: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-md"
+    },
+    {
+      "relation": ".detail: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".detail: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-section-gap"
+    },
+    {
+      "relation": ".panel: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".panel > dl > div: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".panel > dl > div: padding frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    },
+    {
+      "relation": ".panel > dl > div:nth-child(3): margin-top frame/content or adjacent content",
+      "level": 2,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": ".panel > dl > div:nth-child(3): padding-top frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": ".detail > div > p: padding-inline frame/content or adjacent content",
+      "level": "frame",
+      "token": "space-surface-block-inset"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve the existing native roles, labels, callbacks, focus, disabled and read-only behavior. Host-owned content and compact targets remain the existing responsibility of callers.",
+    "delegation": "Owned rendered elements carry data-slot."
+  }
+}

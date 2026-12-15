@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-tokens-css-5",
+ "title": "DLS final: apps/vinclub/home-kit/react/tokens.css part 5",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-tokens-css-5. In `apps/vinclub/home-kit/react/tokens.css` replace EVERY literal on these lines (21 uses) with DLS tokens:\n- 1333 [color]: `--vsp-v15-material-181818: #181818;`\n- 1334 [color]: `--vsp-v15-material-eee0a9: #eee0a9;`\n- 1335 [color]: `--vsp-v15-material-b49c5c: #b49c5c;`\n- 1336 [color]: `--vsp-v15-material-f0e2af: #f0e2af;`\n- 1337 [color]: `--vsp-v15-material-d4c79c: #d4c79c;`\n- 1338 [color]: `--vsp-v15-material-a79a75: #a79a75;`\n- 1339 [color]: `--vsp-v15-material-e2d6ae: #e2d6ae;`\n- 1340 [color]: `--vsp-v15-material-171513: #171513;`\n- 1341 [color]: `--vsp-v15-material-5b5142: #5b5142;`\n- 1342 [color]: `--vsp-v15-material-c1b59d: #c1b59d;`\n- 1343 [color]: `--vsp-v15-material-3a332a: #3a332a;`\n- 1344 [color]: `--vsp-v15-material-11100f: #11100f;`\n- 1346 [color]: `--vsp-v15-material-77613a: #77613a;`\n- 1347 [color]: `--vsp-v15-material-b69c60: #b69c60;`\n- 1348 [color]: `--vsp-v15-material-f0dda6: #f0dda6;`\n- 1349 [color]: `--vsp-v15-material-8c7346: #8c7346;`\n- 1350 [color]: `--vsp-v15-material-9b8456: #9b8456;`\n- 1351 [color]: `--vsp-v15-material-rgb-0-0-0-0: rgb(0 0 0/0);`\n- 1352 [color]: `--vsp-v15-material-rgb-0-0-0-point-1: rgb(0 0 0/.1);`\n- 1361 [color]: `--vsp-v15-material-rgb-255-233-165-point-5: rgb(255 233 165 / .5);`\n- 1362 [color]: `--vsp-v15-material-17e465ae: rgb(255 232 163 / .13);`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-tokens-css-5.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ],
+ "uses": 21,
+ "minDrop": 17,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/tokens.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ]
+}

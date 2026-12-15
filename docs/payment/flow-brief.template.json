@@ -1,0 +1,32 @@
+{
+  "_doc": "Phiếu flow — bước intake tạo ra từ PRD + Figma, chủ dự án DUYỆT trước khi dựng. Lưu thành docs/payment/flows/<flow>/brief.json. Thứ tự ưu tiên: decisions.json > PRD > Figma.",
+  "flow": "deposit",
+  "title": "Nạp / Rút tiền",
+  "owner": "payment-owner:deposit",
+  "inputs": {
+    "prd": [{"file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_PRD_Na_p_Ru_t_tie_n.txt", "sections": ["US_01", "US_02"]}],
+    "figma": [{"fileKey": "<file key>", "node": "<node id>", "name": "<tên frame>"}]
+  },
+  "decisions_applied": ["D001", "D002", "D005", "D009", "D011", "D013"],
+  "cases": [
+    {
+      "id": "deposit-amount-empty",
+      "group": "happy | error | limit | source | auth | result | permission",
+      "title": "Nạp · chưa nhập tiền",
+      "source": "PRD+Figma | PRD | Figma",
+      "prd_quote": "<câu nguyên văn trong PRD>",
+      "figma_node": "<node>",
+      "pattern": "MoneyScreen",
+      "props": {"purpose": "topup", "variant": "empty"},
+      "catalog": {"flow": "F01", "view": "amount", "variant": "empty"},
+      "chart_label": "Chưa nhập · Phí + Tổng ẩn",
+      "status": "todo | built | gate-pass"
+    }
+  ],
+  "new_patterns": [
+    {"name": "<chỉ khi không có mẫu sẵn>", "why": "<vì sao mẫu cũ không dùng được>", "owner": "payment-core"}
+  ],
+  "open_questions": [
+    {"q": "<PRD và Figma lệch nhau ở đâu>", "options": ["<A>", "<B>"], "answer": null}
+  ]
+}

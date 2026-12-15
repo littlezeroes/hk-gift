@@ -1,0 +1,1963 @@
+{
+ "flow": "link",
+ "title": "Liên kết / Huỷ liên kết tài khoản, thẻ ngân hàng",
+ "owner": "payment-owner:link",
+ "inputs": {
+  "prd": [
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_PRD_Lie_n_ke_t_Hu_y_lie_n_ke_t_ta_i_khoa_n_the_.txt",
+    "sections": [
+     "UC_1.1.4.1 Liên kết TCB",
+     "UC_1.1.4.2 Huỷ TCB",
+     "UC_1.1.4.3 Liên kết Napas",
+     "UC_1.1.4.4 Huỷ Napas",
+     "Consent checkbox TCB"
+    ]
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_PRD__To_ng_quan_ti_nh_na_ng_Lie_n_ke_t_Na_p_Ru_t_Hu_y_lie_n_ke_t_vi_ca_nha_n.txt",
+    "sections": [
+     "Hành trình A - Liên kết ngân hàng",
+     "US_1.2 bảo trì / NH vừa liên kết",
+     "Cảnh báo pending khi huỷ"
+    ]
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_4_MOM_Review_PRD_Lie_n_ke_t_nga_n_ha_ng_Na_p_ru_t_tie_n.txt",
+    "sections": [
+     "3.1 Liên kết ngân hàng (icon đang xử lý, icon ... → x)"
+    ]
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_28_02_2025_Review_PRD_Lie_n_ke_t_Thanh_toa_n_nhanh.txt",
+    "sections": [
+     "Token / LOCK-UNLINK (tham khảo cho 1 chạm)"
+    ]
+   }
+  ],
+  "figma": [
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020704:67546",
+    "name": "Liên kết tài khoản/thẻ"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020704:68325",
+    "name": "Entry point"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020704:67547",
+    "name": "Deeplink qua bank xác thực (Không cần STK + Qua STK)"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020704:67586",
+    "name": "Xác thực qua SMS OTP"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020704:67648",
+    "name": "Qua bank lấy OTP"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40021533:22951",
+    "name": "Search ngân hàng (10 banks trở lên)"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020751:143757",
+    "name": "Custom consent banks"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020777:172777",
+    "name": "Sacombank"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020715:107090",
+    "name": "↳ Liên kết 1 chạm"
+   },
+   {
+    "fileKey": "DaYKEoxMh6A2lDamnSoD70",
+    "node": "40020777:156001",
+    "name": "Quản lý liên kết (Quản lý liên kết 156005 · Hủy liên kết 156016)"
+   }
+  ]
+ },
+ "decisions_applied": [
+  "D011",
+  "D012",
+  "D013",
+  "D014",
+  "D017",
+  "D018",
+  "D019",
+  "D020",
+  "D021",
+  "D025",
+  "D026",
+  "D027",
+  "D028",
+  "D029"
+ ],
+ "depends_on": [
+  {
+   "flow": "deposit",
+   "point": "Nạp/Rút chưa có nguồn (F01-S24, F05 amount:no-linked) → Notice 'Thêm ngân hàng' → link-banks-default",
+   "return": "Liên kết thành công → quay lại MoneyScreen Nạp, SourceCards chọn sẵn NH vừa liên kết (D011, PRD 8 US_1.2)"
+  },
+  {
+   "flow": "deposit",
+   "point": "SourcePicker 'Xem tất cả' → AddLinkedBankRow → link-banks-default",
+   "return": "Thành công → đóng về sheet nguồn, NH mới đứng đầu, đã chọn"
+  },
+  {
+   "flow": "deposit",
+   "point": "link-result-success CTA 'Nạp tiền' → MoneyScreen purpose=topup",
+   "return": "Nguồn = NH vừa liên kết"
+  },
+  {
+   "flow": "deposit",
+   "point": "Napas liên kết thành công cộng 10.000đ vào ví (transactionType LINK_BANK)",
+   "return": "Lịch sử (F22) có dòng nạp 10.000đ — cần row type riêng"
+  },
+  {
+   "flow": "deposit",
+   "point": "Huỷ nguồn cuối → isBankLinked=false, deactive VA",
+   "return": "Nạp/Rút quay về trạng thái no-linked; Mã nhận tiền F13 va-no-bank; Mã thanh toán F14 no-linked"
+  },
+  {
+   "flow": "shared-auth",
+   "point": "OTP SMS / OTP qua app NH dùng OtpScreen, BankHandoffScreen của F02/F03; Face ID huỷ liên kết dùng BiometricScreen F25",
+   "return": "Không dựng màn OTP riêng"
+  },
+  {
+   "flow": "ekyc",
+   "point": "Chưa eKYC → luồng eKYC của ví (core-wallet) rồi quay lại Liên kết",
+   "return": "Xong eKYC quay lại link-banks-default"
+  }
+ ],
+ "cases": [
+  {
+   "id": "link-entry-home",
+   "group": "happy",
+   "stage": "entry",
+   "title": "Home · CTA Liên kết ngân hàng",
+   "source": "PRD+Figma",
+   "prd_quote": "Trang chủ VSP CTA “Liên kết ngân hàng”. Hoặc màn hình Nạp tiền khi chưa có ngân hàng liên kết.",
+   "figma_node": "40020704:68328",
+   "pattern": "Home (driver-home) → màn Chọn ngân hàng",
+   "props": {
+    "from": "home"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-default",
+    "state": "F26-S01",
+    "chart_case": "LK-banks-default"
+   },
+   "chart_label": "Bấm Liên kết ngân hàng · mở danh sách NH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-entry-account",
+   "group": "happy",
+   "stage": "entry",
+   "title": "Quản lý tài khoản · Tài khoản / thẻ liên kết",
+   "source": "PRD+Figma",
+   "prd_quote": "Vào “Quản lý thanh toán”.",
+   "figma_node": "40020704:68326",
+   "pattern": "registry/features/utilities/account (ItemListItem 'Tài khoản / thẻ liên kết')",
+   "props": {
+    "from": "account"
+   },
+   "chart_label": "Bấm Tài khoản/thẻ liên kết · mở Quản lý",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "manage-list",
+    "state": "F26-S49",
+    "chart_case": "LK-manage-list"
+   }
+  },
+  {
+   "id": "link-entry-deposit-no-source",
+   "group": "source",
+   "stage": "entry",
+   "title": "Nạp/Rút · chưa có nguồn → Notice Liên kết ngân hàng",
+   "source": "PRD+Figma",
+   "prd_quote": "Khi người dùng thực hiện nạp/rút mà chưa có tài khoản/thẻ liên kết: hiển thị Call To Action liên kết.",
+   "figma_node": "40020704:68332",
+   "pattern": "Notice (flows/_ui.tsx) trên MoneyScreen",
+   "props": {
+    "overlay": "link-required",
+    "action": "Thêm ngân hàng",
+    "secondary": "Để sau"
+   },
+   "catalog": {
+    "flow": "F01",
+    "view": "amount",
+    "variant": "no-linked"
+   },
+   "chart_label": "Chưa có nguồn · Thêm ngân hàng → Liên kết · Để sau → đóng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-entry-source-add",
+   "group": "source",
+   "stage": "entry",
+   "title": "Sheet nguồn · Thêm ngân hàng liên kết",
+   "source": "PRD",
+   "prd_quote": "Ưu tiên hiển thị ngân hàng vừa liên kết thành công nhằm tối ưu thao tác sử dụng tiếp theo của người dùng (US_1.2)",
+   "figma_node": null,
+   "pattern": "SourcePicker → AddLinkedBankRow",
+   "props": {
+    "purpose": "topup|withdraw"
+   },
+   "catalog": {
+    "flow": "F19",
+    "view": "sources",
+    "variant": "default"
+   },
+   "chart_label": "Xem tất cả · Thêm NH liên kết → danh sách NH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-entry-ekyc-required",
+   "group": "permission",
+   "stage": "entry",
+   "title": "Chưa eKYC → dialog xác thực trước",
+   "source": "PRD+Figma",
+   "prd_quote": "Hiển thị popup thông báo người dùng cần xác thực eKYC khi nhấn vào nút Nạp/Rút",
+   "figma_node": "40020704:68333",
+   "pattern": "Notice (flows/_ui.tsx)",
+   "props": {
+    "overlay": "kyc-required",
+    "action": "Xác thực ngay"
+   },
+   "catalog": {
+    "flow": "F01",
+    "view": "amount",
+    "variant": "kyc-required (customerLevel=1)"
+   },
+   "chart_label": "Chưa eKYC · Xác thực ngay → eKYC → quay lại liên kết",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-default",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Chọn ngân hàng · danh sách + Thẻ nội địa Napas",
+   "source": "PRD+Figma",
+   "prd_quote": "Hệ thống hiển thị danh sách ngân hàng, user chọn Techcombank.",
+   "figma_node": "40021533:62599",
+   "pattern": "BankPicker (flows/_recipient-screens.tsx) — cần mở rộng, xem new_patterns",
+   "props": {
+    "mode": "link",
+    "napasRow": true
+   },
+   "chart_label": "Danh sách NH · bấm NH → màn liên kết",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-default",
+    "state": "F26-S01",
+    "chart_case": "LK-banks-default"
+   }
+  },
+  {
+   "id": "link-banks-popular",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Chọn ngân hàng · nhóm NH phổ biến (config số lượng)",
+   "source": "PRD+Figma",
+   "prd_quote": "Sắp xếp ngân hàng phổ biến lên đầu",
+   "figma_node": "40021533:23078",
+   "pattern": "BankPicker (mở rộng: section Phổ biến)",
+   "props": {
+    "popular": "config 4|8"
+   },
+   "catalog": null,
+   "chart_label": "Để sau MVP · chưa có nhóm NH phổ biến",
+   "status": "deferred",
+   "scope": "deferred"
+  },
+  {
+   "id": "link-banks-search-focus",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Tìm ngân hàng · focus ô tìm",
+   "source": "PRD+Figma",
+   "prd_quote": "Có ô tìm kiếm",
+   "figma_node": "40021533:23008",
+   "pattern": "BankPicker",
+   "props": {
+    "variant": "focus"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-focus",
+    "state": "F26-S02",
+    "chart_case": "LK-banks-focus"
+   },
+   "chart_label": "Chạm ô tìm · bàn phím mở",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-search-loading",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Tìm ngân hàng · đang tải",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40021533:23007",
+   "pattern": "BankPicker",
+   "props": {
+    "loading": true
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-loading",
+    "state": "F26-S03",
+    "chart_case": "LK-banks-loading"
+   },
+   "chart_label": "Đang tìm · skeleton danh sách",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-search-results",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Tìm ngân hàng · có kết quả",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40021533:22958",
+   "pattern": "BankPicker",
+   "props": {
+    "query": "viet"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-results",
+    "state": "F26-S04",
+    "chart_case": "LK-banks-results"
+   },
+   "chart_label": "Gõ tên NH · lọc kết quả",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-search-empty",
+   "group": "error",
+   "stage": "bank-pick",
+   "title": "Tìm ngân hàng · không có kết quả",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40021533:22951",
+   "pattern": "BankPicker → EmptyState",
+   "props": {
+    "query": "xyz"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-empty",
+    "state": "F26-S05",
+    "chart_case": "LK-banks-empty"
+   },
+   "chart_label": "Không thấy NH · gợi ý từ khoá khác",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-maintenance",
+   "group": "error",
+   "stage": "bank-pick",
+   "title": "Ngân hàng đang bảo trì",
+   "source": "PRD+Figma",
+   "prd_quote": "Hiển thị cảnh báo bảo trì/quá tải của ngân hàng liên kết nhằm minh bạch trạng thái hệ thống",
+   "figma_node": "40021533:23027",
+   "pattern": "BankPicker (mục disabled + nhãn trạng thái như SourcePicker 'Đang bảo trì')",
+   "props": {
+    "status": "maintenance"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-maintenance",
+    "state": "F26-S06",
+    "chart_case": "LK-banks-maintenance"
+   },
+   "chart_label": "NH bảo trì · xám, không bấm được",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-load-error",
+   "group": "error",
+   "stage": "bank-pick",
+   "title": "Không tải được danh sách ngân hàng",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40029373:200162 (file VinPay onboarding)",
+   "pattern": "FeedbackState + Thử lại",
+   "props": {
+    "state": "error"
+   },
+   "chart_label": "Lỗi tải · bấm Thử lại",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-error",
+    "state": "F26-S07",
+    "chart_case": "LK-banks-error"
+   }
+  },
+  {
+   "id": "link-banks-open-account",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Chưa có tài khoản NH · lối Mở tài khoản ngân hàng",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40021533:23094",
+   "pattern": "BankPicker (khối cuối danh sách)",
+   "props": {
+    "footer": "open-account"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-open-account",
+    "state": "F26-S08",
+    "chart_case": "LK-banks-open-account"
+   },
+   "chart_label": "Chưa có TK NH · bấm Mở tài khoản",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-hide-linked",
+   "group": "happy",
+   "stage": "bank-pick",
+   "title": "Ẩn NH tài khoản đã liên kết (TCB), Napas vẫn hiện",
+   "source": "PRD",
+   "prd_quote": "Khi liên kết Techcombank thành công, hệ thống phải ẩn Techcombank khỏi danh sách ngân hàng trong mục Liên kết ngân hàng.",
+   "figma_node": null,
+   "pattern": "BankPicker",
+   "props": {
+    "linked": [
+     "Techcombank"
+    ]
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-hide-linked",
+    "state": "F26-S09",
+    "chart_case": "LK-banks-hide-linked"
+   },
+   "chart_label": "Đã liên kết TCB · TCB ẩn khỏi danh sách",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-banks-pending-block",
+   "group": "error",
+   "stage": "bank-pick",
+   "title": "NH đang có yêu cầu liên kết chờ xử lý",
+   "source": "PRD",
+   "prd_quote": "Nếu liên kết trước đó đang ở pending thì cũng không được yêu cầu liên kết tiếp",
+   "figma_node": null,
+   "pattern": "Notice",
+   "props": {
+    "iconType": "warning"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-pending",
+    "state": "F26-S10",
+    "chart_case": "LK-banks-pending"
+   },
+   "chart_label": "Đang chờ kết quả lần trước · chặn liên kết lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-form-no-stk",
+   "group": "happy",
+   "stage": "input",
+   "title": "Liên kết không cần STK · thông tin định danh",
+   "source": "PRD+Figma",
+   "prd_quote": "user không cần nhập thông tin gì nên không có data fields.",
+   "figma_node": "40020704:67549",
+   "pattern": "LinkForm (new_patterns)",
+   "props": {
+    "showAccount": false,
+    "cta": "Tiếp tục"
+   },
+   "chart_label": "Không cần STK · tick đồng ý → Tiếp tục",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-tcb",
+    "state": "F26-S11",
+    "chart_case": "LK-form-tcb"
+   }
+  },
+  {
+   "id": "link-form-stk-empty",
+   "group": "happy",
+   "stage": "input",
+   "title": "Nhập STK · chưa nhập",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67572",
+   "pattern": "LinkForm + TextField + SourceKeyboard",
+   "props": {
+    "showAccount": true,
+    "value": ""
+   },
+   "chart_label": "Chưa nhập STK · nút Xác nhận tắt",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-empty",
+    "state": "F26-S13",
+    "chart_case": "LK-form-empty"
+   }
+  },
+  {
+   "id": "link-form-stk-typing",
+   "group": "happy",
+   "stage": "input",
+   "title": "Nhập STK · bàn phím mở",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67576",
+   "pattern": "LinkForm + SourceKeyboard",
+   "props": {
+    "keyboard": true
+   },
+   "chart_label": "Đang gõ STK · bàn phím sát đáy",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-typing",
+    "state": "F26-S14",
+    "chart_case": "LK-form-typing"
+   }
+  },
+  {
+   "id": "link-form-stk-valid",
+   "group": "happy",
+   "stage": "input",
+   "title": "STK hợp lệ · đã đồng ý",
+   "source": "PRD+Figma",
+   "prd_quote": "Nhập số tài khoản → xác thực OTP → liên kết thành công",
+   "figma_node": "40020704:67580",
+   "pattern": "LinkForm",
+   "props": {
+    "value": "valid",
+    "checked": true,
+    "cta": "Tiếp tục"
+   },
+   "chart_label": "STK đủ + tick đồng ý · Xác nhận bật",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-valid",
+    "state": "F26-S16",
+    "chart_case": "LK-form-valid"
+   }
+  },
+  {
+   "id": "link-form-stk-invalid",
+   "group": "error",
+   "stage": "input",
+   "title": "STK không hợp lệ",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67577",
+   "pattern": "LinkForm (TextField error)",
+   "props": {
+    "error": true
+   },
+   "chart_label": "STK sai định dạng · lỗi đỏ dưới ô",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-invalid",
+    "state": "F26-S17",
+    "chart_case": "LK-form-invalid"
+   }
+  },
+  {
+   "id": "link-form-mismatch",
+   "group": "error",
+   "stage": "input",
+   "title": "Thông tin chưa trùng khớp (CCCD/tên)",
+   "source": "PRD+Figma",
+   "prd_quote": "Vpay trả dữ liệu để TCB đối chiếu, CCCD bắt buộc trùng.",
+   "figma_node": "40020704:67569",
+   "pattern": "BottomSheet 2 cách xử lý (Sheet DLS)",
+   "props": {
+    "kind": "mismatch"
+   },
+   "chart_label": "Không khớp CCCD · sheet 2 cách: liên hệ NH / NH khác",
+   "status": "built",
+   "scope": "in",
+   "note": "Chỉ nhánh STK/SMS/OTP qua NH (PRD không nói màn); Napas sai tên → link-result-name-mismatch theo PRD.",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-mismatch",
+    "state": "F26-S18",
+    "chart_case": "LK-form-mismatch"
+   }
+  },
+  {
+   "id": "link-form-exit",
+   "group": "happy",
+   "stage": "input",
+   "title": "Thoát giữa chừng · dialog xác nhận",
+   "source": "PRD+Figma",
+   "prd_quote": "Nội dung: “Bạn có muốn thoát?”",
+   "figma_node": "40029373:235196 (file VinPay onboarding)",
+   "pattern": "Dialog DLS",
+   "props": {
+    "primary": "Thoát",
+    "secondary": "Huỷ"
+   },
+   "chart_label": "Bấm back · hỏi thoát, không lưu tiến trình",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-exit",
+    "state": "F26-S19",
+    "chart_case": "LK-form-exit"
+   }
+  },
+  {
+   "id": "link-consent-default",
+   "group": "permission",
+   "stage": "consent",
+   "title": "Consent chung · chưa tick",
+   "source": "PRD+Figma",
+   "prd_quote": "Checkbox ở trạng thái chưa chọn. Nút Tiếp tục ở trạng thái không bấm được.",
+   "figma_node": "40020751:155352",
+   "pattern": "LinkForm → Checkbox DLS (Inverse) + FixedBottom",
+   "props": {
+    "checked": [
+     false,
+     false
+    ],
+    "cta": "Tiếp tục"
+   },
+   "chart_label": "Chưa tick · nút tắt",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-consent",
+    "state": "F26-S15",
+    "chart_case": "LK-form-consent"
+   }
+  },
+  {
+   "id": "link-consent-checked",
+   "group": "permission",
+   "stage": "consent",
+   "title": "Consent chung · đã tick đủ",
+   "source": "PRD+Figma",
+   "prd_quote": "Khi người dùng chọn checkbox: nút Tiếp tục chuyển sang trạng thái bấm được.",
+   "figma_node": "40020751:155355",
+   "pattern": "LinkForm → Checkbox DLS",
+   "props": {
+    "checked": [
+     true,
+     true
+    ],
+    "cta": "Tiếp tục"
+   },
+   "chart_label": "Tick đủ · nút bật; bỏ tick → tắt lại",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-valid",
+    "state": "F26-S16",
+    "chart_case": "LK-form-valid"
+   }
+  },
+  {
+   "id": "link-consent-resume",
+   "group": "permission",
+   "stage": "consent",
+   "title": "Mở lại từ background · giữ trạng thái tick",
+   "source": "PRD",
+   "prd_quote": "Mở app lại từ background: hệ thống giữ lại trạng thái checkbox lần cuối.",
+   "figma_node": null,
+   "pattern": "LinkForm",
+   "props": {
+    "restore": true
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-valid",
+    "state": "F26-S16",
+    "chart_case": "LK-form-valid"
+   },
+   "chart_label": "Quay lại app · giữ tick lần cuối",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-consent-terms",
+   "group": "permission",
+   "stage": "consent",
+   "title": "Xem điều khoản NH (webview)",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40029373:213752 (file VinPay onboarding)",
+   "pattern": "HelpScreen webview (flows/_auth-screens.tsx)",
+   "props": {
+    "variant": "terms"
+   },
+   "chart_label": "Bấm Xem thêm · mở điều khoản NH",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-terms",
+    "state": "F26-S21",
+    "chart_case": "LK-form-terms"
+   }
+  },
+  {
+   "id": "link-auth-deeplink",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Deeplink sang app NH xác thực (TCB)",
+   "source": "PRD+Figma",
+   "prd_quote": "Vpay mở deeplink dẫn đến App hoặc Web Techcombank để tiếp tục quy trình.",
+   "figma_node": "40020704:67547",
+   "pattern": "BankHandoffScreen (flows/_auth-screens.tsx, như F02 bank-handoff:countdown)",
+   "props": {
+    "purpose": "link"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-deeplink",
+    "state": "F26-S22",
+    "chart_case": "LK-auth-deeplink"
+   },
+   "chart_label": "Mở app NH · duyệt liên kết ở NH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-auth-deeplink-return",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Tự quay lại ví khi chờ kết quả",
+   "source": "PRD",
+   "prd_quote": "Đối với trường hợp user manually quay lại app trong lúc đợi kết quả liên kết sẽ quay về màn hình này.",
+   "figma_node": null,
+   "pattern": "BankHandoffScreen",
+   "props": {
+    "variant": "waiting"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-deeplink-wait",
+    "state": "F26-S23",
+    "chart_case": "LK-auth-deeplink-wait"
+   },
+   "chart_label": "Quay lại ví sớm · ở màn chờ kết quả",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-auth-sms-empty",
+   "group": "auth",
+   "stage": "auth",
+   "title": "SMS OTP 8 số · chưa nhập",
+   "source": "PRD+Figma",
+   "prd_quote": "Đối với SMS OTP, người dùng nhập OTP tại ứng dụng ví.",
+   "figma_node": "40020704:67617",
+   "pattern": "OtpScreen (flows/_auth-screens.tsx, otp:eight)",
+   "props": {
+    "length": 8,
+    "variant": "empty"
+   },
+   "chart_label": "Chờ SMS · mã gửi tới SĐT che",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-sms",
+    "state": "F26-S24",
+    "chart_case": "LK-auth-sms"
+   }
+  },
+  {
+   "id": "link-auth-sms-partial",
+   "group": "auth",
+   "stage": "auth",
+   "title": "SMS OTP · nhập một phần",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67619",
+   "pattern": "OtpScreen",
+   "props": {
+    "variant": "partial"
+   },
+   "chart_label": "Đang gõ mã · chưa đủ 8 số",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-sms-partial",
+    "state": "F26-S25",
+    "chart_case": "LK-auth-sms-partial"
+   }
+  },
+  {
+   "id": "link-auth-sms-filled",
+   "group": "auth",
+   "stage": "auth",
+   "title": "SMS OTP · nhập đủ → tự gửi",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67620",
+   "pattern": "OtpScreen",
+   "props": {
+    "variant": "filled"
+   },
+   "chart_label": "Đủ 8 số · tự kiểm tra mã",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-sms-filled",
+    "state": "F26-S26",
+    "chart_case": "LK-auth-sms-filled"
+   }
+  },
+  {
+   "id": "link-auth-sms-error",
+   "group": "error",
+   "stage": "auth",
+   "title": "SMS OTP · sai mã",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67633",
+   "pattern": "OtpScreen (otp:eight-error)",
+   "props": {
+    "variant": "error"
+   },
+   "chart_label": "Sai mã · xoá ô, báo lỗi đỏ",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-sms-error",
+    "state": "F26-S27",
+    "chart_case": "LK-auth-sms-error"
+   }
+  },
+  {
+   "id": "link-auth-sms-resend",
+   "group": "auth",
+   "stage": "auth",
+   "title": "SMS OTP · gửi lại mã",
+   "source": "PRD+Figma",
+   "prd_quote": "Nhập OTP ngay trên màn hình ứng dụng VSP và có hướng dẫn người dùng nhận OTP qua số điện thoại.",
+   "figma_node": "40020704:67634",
+   "pattern": "OtpScreen",
+   "props": {
+    "variant": "resend"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-sms-resend",
+    "state": "F26-S28",
+    "chart_case": "LK-auth-sms-resend"
+   },
+   "chart_label": "Hết đếm ngược · bấm Gửi lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-auth-bank-otp-guide",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Qua app NH lấy OTP · hướng dẫn + sheet mở app",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020942:58504",
+   "pattern": "BankHandoffScreen code/sheet + HelpScreen (F03 bank-handoff:code, bank-handoff:sheet, help:bank)",
+   "props": {
+    "purpose": "link"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-bank-otp",
+    "state": "F26-S29",
+    "chart_case": "LK-auth-bank-otp"
+   },
+   "chart_label": "Mở app NH lấy mã · đếm ngược rồi chuyển app",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-auth-bank-otp-autofill",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Qua app NH · deeplink trả mã tự điền",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67684",
+   "pattern": "OtpScreen (F03 otp:filled)",
+   "props": {
+    "variant": "autofill"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-bank-otp-autofill",
+    "state": "F26-S30",
+    "chart_case": "LK-auth-bank-otp-autofill"
+   },
+   "chart_label": "Quay về từ NH · mã tự điền",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-auth-bank-otp-manual",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Qua app NH · nhập mã thủ công 8 số",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67694",
+   "pattern": "OtpScreen (F03 otp:partial / otp:compact 800px)",
+   "props": {
+    "variant": "manual"
+   },
+   "chart_label": "Tự nhập mã 8 số · màn 800px giữ ô trên bàn phím",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-bank-otp-manual",
+    "state": "F26-S31",
+    "chart_case": "LK-auth-bank-otp-manual"
+   }
+  },
+  {
+   "id": "link-auth-bank-otp-error",
+   "group": "error",
+   "stage": "auth",
+   "title": "Qua app NH · sai mã",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020704:67733",
+   "pattern": "OtpScreen (F03 otp:error)",
+   "props": {
+    "variant": "error"
+   },
+   "chart_label": "Sai mã · xoá ô, nhập lại",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-bank-otp-error",
+    "state": "F26-S32",
+    "chart_case": "LK-auth-bank-otp-error"
+   }
+  },
+  {
+   "id": "link-auth-napas-form",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Thẻ Napas · hosted form (webview)",
+   "source": "PRD",
+   "prd_quote": "Ứng dụng redirect người dùng đến Hosted Form của Napas (dưới dạng iframe).",
+   "figma_node": null,
+   "pattern": "Fidelity napas (S19) / HelpScreen webview",
+   "props": {
+    "session": "30 phút",
+    "verify": "10.000đ"
+   },
+   "chart_label": "Nhập thẻ ở Napas (phiên 30 phút) · trừ xác minh 10.000đ",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-napas",
+    "state": "F26-S33",
+    "chart_case": "LK-auth-napas"
+   }
+  },
+  {
+   "id": "link-auth-napas-exit",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Thẻ Napas · back → popup thoát",
+   "source": "PRD",
+   "prd_quote": "Khi ấn vào nút quay lại (trên giao diện và nút back vật lý của thiết bị Android), hiển thị popup xác nhận",
+   "figma_node": null,
+   "pattern": "Dialog DLS",
+   "props": {
+    "title": "Bạn có muốn thoát?",
+    "primary": "Thoát"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-napas-exit",
+    "state": "F26-S34",
+    "chart_case": "LK-auth-napas-exit"
+   },
+   "chart_label": "Back trên form Napas · hỏi thoát",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-result-success",
+   "group": "result",
+   "stage": "result",
+   "title": "Liên kết thành công · CTA Nạp tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "Liên kết ngân hàng thành công!",
+   "figma_node": "40020751:135032",
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "purpose": "link",
+    "state": "success",
+    "title": "Liên kết [NH] thành công",
+    "body": "Từ giờ, bạn có thể dùng tài khoản ngân hàng này để nạp, rút tiền và thanh toán trên VinPay",
+    "primary": "Nạp tiền vào ví",
+    "secondary": "Về trang chủ"
+   },
+   "chart_label": "Thành công · Nạp tiền ngay / Đóng",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-success",
+    "state": "F26-S38",
+    "chart_case": "LK-result-success"
+   },
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-result-pending",
+   "group": "result",
+   "stage": "result",
+   "title": "Đang xử lý (chờ callback NH/Napas)",
+   "source": "PRD+Figma",
+   "prd_quote": "PENDING: điều hướng người dùng đến màn hình Yêu cầu liên kết ngân hàng đang được xử lý",
+   "figma_node": "40020751:143711",
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "state": "pending",
+    "branches": [
+     "deeplink TCB",
+     "SMS OTP",
+     "OTP qua NH",
+     "Napas"
+    ],
+    "poll": "TCB 1-3-10 phút · Napas 10 lần/30 phút · PRD 8: 30s→60s→120s",
+    "added_screen": "viền xanh lá cho nhánh Figma chưa vẽ"
+   },
+   "chart_label": "Chờ NH phản hồi · tự kiểm tra lại, mọi nhánh",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-pending",
+    "state": "F26-S39",
+    "chart_case": "LK-result-pending"
+   },
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033. Figma không có hình đang xử lý: tạm dùng hình NH 3D tx-bank.png của repo (màn tự thêm, viền xanh)."
+  },
+  {
+   "id": "link-result-failed",
+   "group": "result",
+   "stage": "result",
+   "title": "Liên kết thất bại · Thử lại",
+   "source": "PRD+Figma",
+   "prd_quote": "Rất tiếc, quá trình liên kết ngân hàng chưa thành công. Vui lòng kiểm tra thông tin và thử lại.",
+   "figma_node": "40020751:135033",
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "state": "failed",
+    "title": "Liên kết [NH] thất bại",
+    "body": "Bạn có thể kiểm tra lại thông tin tài khoản và thực hiện lại",
+    "primary": "Thực hiện lại",
+    "secondary": "Về trang chủ"
+   },
+   "chart_label": "Thất bại · Thực hiện lại / Đóng",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-failed",
+    "state": "F26-S40",
+    "chart_case": "LK-result-failed"
+   },
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-result-token-existed",
+   "group": "result",
+   "stage": "result",
+   "title": "Thẻ đã được liên kết (TOKEN_EXISTED)",
+   "source": "PRD",
+   "prd_quote": "TOKEN_EXISTED (khi người dùng nhập thông tin của thẻ đã được liên kết trước đó): điều hướng người dùng đến màn hình Liên kết ngân hàng thất bại",
+   "figma_node": "40029373:237123 (file VinPay onboarding)",
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "reason": "token-existed"
+   },
+   "chart_label": "Thẻ đã liên kết · dùng thẻ khác",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-token-existed",
+    "state": "F26-S41",
+    "chart_case": "LK-result-token-existed"
+   },
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-result-name-mismatch",
+   "group": "result",
+   "stage": "result",
+   "title": "Napas · tên chủ thẻ không khớp KYC",
+   "source": "PRD",
+   "prd_quote": "Nếu KYC Name và Cardholder Name không khớp: Liên kết thất bại, trạng thái cuối cùng là FAILED",
+   "figma_node": null,
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "reason": "name-mismatch",
+    "refund": "10.000đ",
+    "title": "Liên kết ngân hàng không thành công!"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-name-mismatch",
+    "state": "F26-S42",
+    "chart_case": "LK-result-name-mismatch"
+   },
+   "chart_label": "Tên thẻ ≠ KYC · thất bại, hoàn 10.000đ",
+   "status": "built",
+   "scope": "in",
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-result-locked",
+   "group": "result",
+   "stage": "result",
+   "title": "Tài khoản ví đang bị khoá",
+   "source": "PRD",
+   "prd_quote": "Điều hướng người dùng về màn hình Liên kết ngân hàng thất bại!",
+   "figma_node": null,
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "reason": "locked"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "result-locked",
+    "state": "F26-S43",
+    "chart_case": "LK-result-locked"
+   },
+   "chart_label": "Ví khoá · về màn thất bại",
+   "status": "built",
+   "scope": "in",
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-onetap-consent-sheet",
+   "group": "permission",
+   "stage": "one-tap",
+   "title": "Liên kết 1 chạm (VPBank) · sheet nhiều consent",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020715:107126",
+   "pattern": "Sheet (flows/_ui.tsx) + Checkbox DLS",
+   "props": {
+    "bank": "VPBank",
+    "consents": 2
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "onetap-consent",
+    "state": "F26-S44",
+    "chart_case": "LK-onetap-consent"
+   },
+   "chart_label": "Chọn VPBank · tick đủ consent trong sheet",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-onetap-otp",
+   "group": "auth",
+   "stage": "one-tap",
+   "title": "Liên kết 1 chạm · OTP 8 số",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020715:107378",
+   "pattern": "OtpScreen (otp:eight)",
+   "props": {
+    "length": 8
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "onetap-otp",
+    "state": "F26-S45",
+    "chart_case": "LK-onetap-otp"
+   },
+   "chart_label": "Nhập OTP 8 số · tự gửi",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-onetap-result",
+   "group": "result",
+   "stage": "one-tap",
+   "title": "Liên kết 1 chạm · kết quả",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020736:126460",
+   "pattern": "[VSP] Status Screen (Phone statusOnly + FeedbackState status + asset Figma public/core-wallet/link) — không dùng khung Kết quả thanh toán",
+   "props": {
+    "state": "success|failed"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "onetap-result",
+    "state": "F26-S46",
+    "chart_case": "LK-onetap-result"
+   },
+   "chart_label": "Thành công / thất bại sau OTP",
+   "status": "built",
+   "scope": "in",
+   "note": "Đổi 2026-11-19 theo chủ dự án: màn trạng thái trắng theo Figma 40020751:135032/135033."
+  },
+  {
+   "id": "link-onetap-change-account",
+   "group": "happy",
+   "stage": "one-tap",
+   "title": "Đổi tài khoản liên kết (1 chạm)",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020715:107498",
+   "pattern": "Kết quả dùng chung + PaymentMethodDetail (new_patterns) + Toast",
+   "props": {
+    "from": "****45",
+    "to": "****798"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "onetap-change",
+    "state": "F26-S47",
+    "chart_case": "LK-onetap-change"
+   },
+   "chart_label": "Đổi TK · về Chi tiết thanh toán + toast thành công",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-manage-list",
+   "group": "happy",
+   "stage": "manage",
+   "title": "Quản lý tài khoản · danh sách đã liên kết",
+   "source": "PRD+Figma",
+   "prd_quote": "Hệ thống hiển thị danh sách thẻ/tài khoản đã liên kết qua Napas.",
+   "figma_node": "40020777:156006",
+   "pattern": "LinkedAccounts (new_patterns) — card 'Payment method card'",
+   "props": {
+    "items": "ví + NH + thẻ"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "manage-list",
+    "state": "F26-S49",
+    "chart_case": "LK-manage-list"
+   },
+   "chart_label": "Danh sách nguồn đã liên kết · bấm mở chi tiết",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-manage-list-variants",
+   "group": "happy",
+   "stage": "manage",
+   "title": "Quản lý tài khoản · biến thể (1 nguồn / nhiều / có thẻ)",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020777:156009",
+   "pattern": "LinkedAccounts",
+   "props": {
+    "variant": "156009 / 156011"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "manage-single",
+    "state": "F26-S50",
+    "chart_case": "LK-manage-single"
+   },
+   "chart_label": "1 nguồn · nhiều nguồn · có thẻ Napas",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-manage-account",
+   "group": "happy",
+   "stage": "manage",
+   "title": "Màn Account (tài khoản ví)",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020777:156044",
+   "pattern": "LinkedAccounts",
+   "props": {
+    "variant": "account"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "manage-wallet",
+    "state": "F26-S53",
+    "chart_case": "LK-manage-wallet"
+   },
+   "chart_label": "Thông tin tài khoản ví",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-manage-detail",
+   "group": "happy",
+   "stage": "manage",
+   "title": "Chi tiết thanh toán · tên NH, 4 số cuối, hạn mức, phí",
+   "source": "PRD+Figma",
+   "prd_quote": "Màn hình “Thông tin thanh toán” hiển thị:",
+   "figma_node": "40020777:156042",
+   "pattern": "PaymentMethodDetail (new_patterns) + DetailsRows (flows/_ui.tsx)",
+   "props": {
+    "rows": [
+     "Ngân hàng",
+     "Số cuối",
+     "Hạn mức",
+     "Phí"
+    ]
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "manage-detail",
+    "state": "F26-S54",
+    "chart_case": "LK-manage-detail"
+   },
+   "chart_label": "Chi tiết nguồn · hạn mức + phí · Huỷ liên kết",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-sheet",
+   "group": "happy",
+   "stage": "unlink",
+   "title": "Huỷ liên kết · bottom sheet tuỳ chọn",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020777:156024",
+   "pattern": "Sheet (flows/_ui.tsx)",
+   "props": {
+    "trigger": "icon X (MOM 14/08, thay '...')",
+    "action": "Huỷ liên kết"
+   },
+   "catalog": null,
+   "chart_label": "Bấm X trên Chi tiết · mở xác nhận huỷ",
+   "status": "hỏi",
+   "scope": "in",
+   "note": "MOM bỏ menu \"...\" nên không còn sheet tuỳ chọn: nút Hủy liên kết ở đáy Chi tiết mở thẳng dialog xác nhận. Cần chủ dự án xác nhận."
+  },
+  {
+   "id": "link-unlink-confirm",
+   "group": "happy",
+   "stage": "unlink",
+   "title": "Huỷ liên kết · dialog cảnh báo",
+   "source": "PRD+Figma",
+   "prd_quote": "Giải thích việc hủy liên kết đồng nghĩa không thể nạp, rút, thanh toán bằng thẻ này.",
+   "figma_node": "40020777:156030",
+   "pattern": "Notice / Dialog DLS",
+   "props": {
+    "title": "Huỷ liên kết",
+    "primary": "Hủy liên kết",
+    "secondary": "Bỏ qua",
+    "next": "Napas: gọi API xoá token · TCB: deeplink app TCB"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-confirm",
+    "state": "F26-S55",
+    "chart_case": "LK-unlink-confirm"
+   },
+   "chart_label": "Cảnh báo mất nạp/rút/thanh toán · Hủy liên kết → gửi yêu cầu / Bỏ qua",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-last-source",
+   "group": "limit",
+   "stage": "unlink",
+   "title": "Huỷ nguồn cuối cùng · cảnh báo mức cao",
+   "source": "PRD+Figma",
+   "prd_quote": "Nếu đây là thẻ Napas cuối cùng , hệ thống hiển thị pop-up cảnh báo mức cao:",
+   "figma_node": "40020777:156031",
+   "pattern": "Notice / Dialog DLS",
+   "props": {
+    "level": "high",
+    "cite": "Thông tư"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-last",
+    "state": "F26-S56",
+    "chart_case": "LK-unlink-last"
+   },
+   "chart_label": "Nguồn cuối · cảnh báo mất VA + trích Thông tư",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-pending-txn",
+   "group": "limit",
+   "stage": "unlink",
+   "title": "Huỷ khi có giao dịch đang xử lý",
+   "source": "PRD+Figma",
+   "prd_quote": "Cảnh báo có giao dịch pending khi người dùng hủy liên kết.",
+   "figma_node": "40020777:156037",
+   "pattern": "Notice / Dialog DLS",
+   "props": {
+    "reason": "pending-txn"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-pending-txn",
+    "state": "F26-S57",
+    "chart_case": "LK-unlink-pending-txn"
+   },
+   "chart_label": "Còn GD chờ · cảnh báo trước khi huỷ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-faceid",
+   "group": "auth",
+   "stage": "unlink",
+   "title": "Huỷ liên kết · xác thực Face ID",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020777:156033",
+   "pattern": "BiometricScreen (flows/_auth-screens.tsx, overlay Face ID)",
+   "props": {
+    "variant": "waiting"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-faceid",
+    "state": "F26-S58",
+    "chart_case": "LK-unlink-faceid"
+   },
+   "chart_label": "Huỷ liên kết · Face ID / Passcode (xác thực thiết bị, D032)",
+   "status": "built",
+   "note": "Theo PRD Soft OTP 07/2026 (D032)",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-tcb-deeplink",
+   "group": "auth",
+   "stage": "unlink",
+   "title": "Huỷ TCB · deeplink sang app TCB duyệt",
+   "source": "PRD",
+   "prd_quote": "Vpay tạo yêu cầu hủy liên kết và mở deeplink sang App Techcombank để xác thực.",
+   "figma_node": null,
+   "pattern": "BankHandoffScreen (purpose unlink)",
+   "props": {
+    "bank": "Techcombank"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-tcb",
+    "state": "F26-S59",
+    "chart_case": "LK-unlink-tcb"
+   },
+   "chart_label": "Huỷ TCB · mở app TCB duyệt, chờ callback 1-3-10 phút",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-success",
+   "group": "result",
+   "stage": "unlink",
+   "title": "Huỷ thành công · về Quản lý + toast",
+   "source": "PRD+Figma",
+   "prd_quote": "Hiển thị banner “Hủy liên kết thành công”.",
+   "figma_node": "40020777:156021",
+   "pattern": "LinkedAccounts + InformMessage banner",
+   "props": {
+    "banner": "success",
+    "title": "Hủy liên kết ngân hàng thành công!",
+    "body": "Tài khoản ngân hàng đã được gỡ khỏi ví."
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-success",
+    "state": "F26-S60",
+    "chart_case": "LK-unlink-success"
+   },
+   "chart_label": "Huỷ xong · về danh sách, banner thành công, nguồn biến mất",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-failed",
+   "group": "result",
+   "stage": "unlink",
+   "title": "Huỷ thất bại · toast lỗi nhẹ",
+   "source": "PRD+Figma",
+   "prd_quote": "Hiển thị thông báo lỗi nhẹ để người dùng thao tác lại sau.",
+   "figma_node": "40020777:156022",
+   "pattern": "LinkedAccounts + InformMessage banner",
+   "props": {
+    "banner": "error",
+    "title": "Hủy liên kết ngân hàng không thành công!",
+    "body": "Rất tiếc, chúng tôi không thể hủy liên kết ở thời điểm này. Vui lòng thử lại sau hoặc kiểm tra kết nối của bạn."
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-failed",
+    "state": "F26-S61",
+    "chart_case": "LK-unlink-failed"
+   },
+   "chart_label": "Huỷ lỗi · banner lỗi nhẹ, nguồn giữ nguyên",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-pending",
+   "group": "limit",
+   "stage": "unlink",
+   "title": "Đang chờ huỷ (pending unlink) · chặn huỷ lặp",
+   "source": "PRD",
+   "prd_quote": "Thẻ không nằm trong trạng thái pending unlink (để tránh trùng yêu cầu).",
+   "figma_node": "40020777:156023",
+   "pattern": "PaymentMethodDetail (nhãn trạng thái)",
+   "props": {
+    "state": "pending-unlink"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "unlink-pending",
+    "state": "F26-S62",
+    "chart_case": "LK-unlink-pending"
+   },
+   "chart_label": "Đang huỷ · ẩn nút Huỷ liên kết",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-unlink-relist",
+   "group": "happy",
+   "stage": "unlink",
+   "title": "Sau huỷ · NH hiện lại trong danh sách liên kết",
+   "source": "PRD",
+   "prd_quote": "Sau khi hủy, Techcombankđược hiển thị lại trong danh sách có thể liên kết",
+   "figma_node": null,
+   "pattern": "BankPicker",
+   "props": {
+    "linked": []
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "banks-default",
+    "state": "F26-S01",
+    "chart_case": "LK-banks-default"
+   },
+   "chart_label": "Huỷ TCB xong · TCB hiện lại ở danh sách NH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-custom-tcb-consent",
+   "group": "permission",
+   "stage": "custom",
+   "title": "Techcombank · consent riêng (chia sẻ dữ liệu)",
+   "source": "PRD+Figma",
+   "prd_quote": "Thêm checkbox Đồng ý chia sẻ dữ liệu với Techcombank (có lưu consent của khách hàng)",
+   "figma_node": "40020751:143766",
+   "pattern": "LinkForm (terms theo config bank)",
+   "props": {
+    "bank": "Techcombank",
+    "consents": "theo 143783",
+    "cta": "Tiếp tục"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-tcb",
+    "state": "F26-S11",
+    "chart_case": "LK-form-tcb"
+   },
+   "chart_label": "TCB · tick chia sẻ dữ liệu mới bật nút",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-custom-tcb-consent-checked",
+   "group": "permission",
+   "stage": "custom",
+   "title": "Techcombank · consent đã tick",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020751:143783",
+   "pattern": "LinkForm",
+   "props": {
+    "bank": "Techcombank",
+    "checked": true,
+    "cta": "Tiếp tục"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-tcb-checked",
+    "state": "F26-S12",
+    "chart_case": "LK-form-tcb-checked"
+   },
+   "chart_label": "TCB tick đủ · Tiếp tục → deeplink TCB",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-custom-lpbank-consent",
+   "group": "permission",
+   "stage": "custom",
+   "title": "LPBank / VPBank · consent theo bank",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020751:143770",
+   "pattern": "LinkForm (terms theo config bank)",
+   "props": {
+    "bank": "LPBank|VPBank",
+    "cta": "Tiếp tục"
+   },
+   "chart_label": "Consent đúng tên NH · số ô tick theo NH",
+   "status": "built",
+   "scope": "in",
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "form-lpbank",
+    "state": "F26-S20",
+    "chart_case": "LK-form-lpbank"
+   }
+  },
+  {
+   "id": "link-custom-sacombank-bank-otp",
+   "group": "auth",
+   "stage": "custom",
+   "title": "Sacombank · lấy OTP qua app NH",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020751:150717",
+   "pattern": "BankHandoffScreen + OtpScreen (như link-auth-bank-otp-*)",
+   "props": {
+    "bank": "Sacombank"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-stb-bank-otp",
+    "state": "F26-S35",
+    "chart_case": "LK-auth-stb-bank-otp"
+   },
+   "chart_label": "Sacombank · mở app lấy mã → nhập 8 số",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-custom-sacombank-sms",
+   "group": "auth",
+   "stage": "custom",
+   "title": "Sacombank · SMS OTP 8 số",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020751:144271",
+   "pattern": "OtpScreen (otp:eight)",
+   "props": {
+    "bank": "Sacombank"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-stb-sms",
+    "state": "F26-S36",
+    "chart_case": "LK-auth-stb-sms"
+   },
+   "chart_label": "Sacombank · SMS 8 số → kết quả",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "link-custom-sacombank-otp-limit",
+   "group": "limit",
+   "stage": "custom",
+   "title": "Sacombank · hết lượt nhận OTP",
+   "source": "Figma",
+   "prd_quote": null,
+   "figma_node": "40020751:144347",
+   "pattern": "FeedbackState / Notice → về Home",
+   "props": {
+    "bank": "Sacombank"
+   },
+   "catalog": {
+    "flow": "F26",
+    "view": "link",
+    "variant": "auth-otp-limit",
+    "state": "F26-S37",
+    "chart_case": "LK-auth-otp-limit"
+   },
+   "chart_label": "Hết lượt gửi OTP · về Home, thử lại sau",
+   "status": "built",
+   "scope": "in"
+  }
+ ],
+ "new_patterns": [
+  {
+   "name": "BankPicker mode=link",
+   "why": "BankPicker F07 chỉ có danh sách + tìm; liên kết cần nhóm NH phổ biến (config số ô), mục Thẻ nội địa Napas, NH bảo trì (disabled + nhãn), ẩn NH đã liên kết, khối Mở tài khoản NH. Mở rộng prop, không dựng màn mới.",
+   "owner": "payment-core"
+  },
+  {
+   "name": "LinkForm",
+   "why": "Màn liên kết (logo ví ↔ NH, STK tuỳ NH, thông tin định danh, consent theo config NH, sheet chưa khớp, dialog thoát) chưa có trong core-wallet; dựng mới bằng mảnh dùng chung.",
+   "owner": "payment-core"
+  },
+  {
+   "name": "LinkedAccounts + PaymentMethodDetail",
+   "why": "Chưa có màn Quản lý tài khoản liên kết và Chi tiết thanh toán (hạn mức, phí, Huỷ liên kết) trong prototype; SourceCards là ô chọn nguồn, không phải màn quản lý.",
+   "owner": "payment-core"
+  },
+  {
+   "name": "Kết quả dùng chung · purpose=link / unlink",
+   "why": "Màn kết quả F20 chỉ có loại giao dịch tiền; cần biến thể liên kết (thành công / đang xử lý / thất bại + lý do) không có số tiền, CTA Nạp tiền.",
+   "owner": "payment-core"
+  }
+ ],
+ "open_questions": [
+  {
+   "q": "PRD v13 chỉ có Techcombank (deeplink) + Napas; Figma vẽ LPBank, VPBank, Sacombank, Vietcombank, VietinBank, Agribank với SMS OTP / OTP qua app NH. Danh sách NH cho prototype?",
+   "options": [
+    "Theo Figma: đủ 3 cách xác thực (deeplink · SMS OTP · OTP qua app NH) + Custom TCB/Sacombank",
+    "Theo PRD v13: chỉ TCB deeplink + Napas, các NH khác để sau"
+   ],
+   "answer": "Theo PRD: TCB deeplink + Napas (PRD 10) và SMS OTP / App-to-App (PRD 8); NH chỉ có ở Figma (LPBank, VPBank, Sacombank…) giữ, ghi source Figma",
+   "by": "D029"
+  },
+  {
+   "q": "PRD 8 ghi 'Sắp xếp ngân hàng phổ biến' là Medium, không nằm trong MVP; Figma có Search 10+ NH + Config bank phổ biến.",
+   "options": [
+    "Dựng đủ nhóm phổ biến + tìm kiếm như Figma",
+    "Chỉ danh sách + tìm kiếm, bỏ nhóm phổ biến"
+   ],
+   "answer": "Chỉ danh sách + tìm kiếm, bỏ nhóm phổ biến",
+   "by": "D029"
+  },
+  {
+   "q": "Thẻ Napas: PRD có hosted form + popup 'Bạn có muốn thoát?' + trừ 10.000đ, nhưng file Figma DaYKEo không có frame Napas (chỉ có ở file VinPay onboarding 40029373).",
+   "options": [
+    "Dựng màn Napas mới bằng mảnh core-wallet",
+    "Chờ PD vẽ Napas trong file DaYKEo"
+   ],
+   "answer": "Napas: dựng mới bằng mảnh core-wallet (không dùng trang Driver Care)",
+   "by": "chủ dự án 2026-11-19"
+  },
+  {
+   "q": "Huỷ liên kết: Figma xác thực bằng Face ID (156033) rồi toast; PRD TCB bắt mở deeplink sang app TCB để duyệt huỷ, PRD Napas không có bước xác thực.",
+   "options": [
+    "Theo Figma: Face ID cho mọi NH, TCB huỷ ngầm qua API",
+    "Theo PRD: TCB → deeplink app TCB; Napas → chỉ dialog xác nhận, không Face ID"
+   ],
+   "answer": "Huỷ liên kết: dialog xác nhận → Face ID / Passcode (xác thực thiết bị) → kết quả",
+   "by": "D032"
+  },
+  {
+   "q": "Kết quả huỷ: PRD Napas ghi 'banner Hủy liên kết thành công' + thông báo; Figma dùng Toast trên màn Quản lý tài khoản (156021–156023).",
+   "options": [
+    "Toast DLS (sonner) như Figma",
+    "Banner InformMessage cố định trên danh sách"
+   ],
+   "answer": "Banner InformMessage cố định trên danh sách",
+   "by": "D029"
+  },
+  {
+   "q": "MOM 14/08: đổi icon '...' thành 'x' trong flow huỷ liên kết; Figma 1 chạm vẫn dùng iconSwapS/moreVertical.",
+   "options": [
+    "Theo MOM: nút X đóng, bỏ menu '...'",
+    "Giữ '...' mở sheet tuỳ chọn như Figma"
+   ],
+   "answer": "Theo MOM: nút X đóng, bỏ menu '...'",
+   "by": "D029"
+  },
+  {
+   "q": "MOM 14/08: sửa icon màn kết quả 'đang xử lý'. Figma Status Screen chưa rõ đã sửa; D017 dùng ảnh glass theo brand cho màn Kết quả.",
+   "options": [
+    "Dùng art glass 3D Kết quả dùng chung (D017) cho cả liên kết",
+    "Giữ icon trong Figma Status Screen"
+   ],
+   "answer": "Dùng art glass 3D Kết quả dùng chung (D017) cho cả liên kết",
+   "by": "D017"
+  },
+  {
+   "q": "Checkbox consent trong Figma dùng màu brand; D012 bắt mọi ô chọn dùng Inverse (đen). Đã theo D012 — xác nhận áp cả consent liên kết?",
+   "options": [
+    "Có, consent dùng Checkbox DLS Inverse",
+    "Ngoại lệ: consent giữ màu brand"
+   ],
+   "answer": "Dựng lại trong core-wallet/flows bằng mảnh dùng chung",
+   "by": "chủ dự án 2026-11-19"
+  },
+  {
+   "q": "Nhãn nút chính màn liên kết: PRD ghi 'Tiếp tục', Figma ghi 'Xác nhận liên kết'; D013 yêu cầu nhãn đúng loại thao tác.",
+   "options": [
+    "'Liên kết' (đúng loại thao tác, ngắn)",
+    "'Tiếp tục' theo PRD"
+   ],
+   "answer": "Dựng lại trong core-wallet/flows bằng mảnh dùng chung",
+   "by": "chủ dự án 2026-11-19"
+  },
+  {
+   "q": "Màn kết quả liên kết: Figma dùng [VSP] Status Screen nền trắng; D014/D017 cho Kết quả thanh toán dùng header Payment (shader) + art glass.",
+   "options": [
+    "Dùng Kết quả dùng chung có header Payment như thanh toán",
+    "Giữ Status Screen trắng riêng cho liên kết (không phải giao dịch tiền)"
+   ],
+   "answer": "Dùng Kết quả dùng chung có header Payment như thanh toán",
+   "by": "D014"
+  },
+  {
+   "q": "Nhánh SMS OTP và Qua bank lấy OTP trong Figma đều có frame 'Thông tin chưa trùng khớp'; PRD chỉ nói CCCD phải trùng (TCB) và tên chủ thẻ (Napas, ra màn thất bại).",
+   "options": [
+    "Chưa khớp = bottom sheet 2 cách xử lý trên màn liên kết (Figma)",
+    "Chưa khớp = màn Kết quả thất bại (PRD Napas)"
+   ],
+   "answer": "Napas sai tên → màn Kết quả thất bại (PRD); nhánh STK/SMS/OTP qua NH PRD không nói → giữ bottom sheet Figma",
+   "by": "D029"
+  },
+  {
+   "q": "Figma có 'Đổi tài khoản liên kết' (1 chạm VPBank) và 'Card / Liên kết tự động'; PRD liên kết không có hai mục này.",
+   "options": [
+    "Dựng luôn trong flow link (nguồn Figma)",
+    "Để ngoài phạm vi, chờ PRD Thanh toán nhanh"
+   ],
+   "answer": "Giữ: dựng luôn trong flow này (nguồn Figma)",
+   "by": "chủ dự án 2026-11-19"
+  },
+  {
+   "q": "Dựng màn Liên kết ở đâu?",
+   "options": [
+    "Dựng mới trong core-wallet/flows bằng mảnh dùng chung",
+    "—"
+   ],
+   "answer": "Dựng lại trong core-wallet/flows bằng mảnh dùng chung",
+   "by": "chủ dự án 2026-11-19"
+  },
+  {
+   "q": "Figma không thấy màn 'Đang xử lý' riêng cho mọi nhánh (Status Screen 251px label chỉ ở nhánh OTP); PRD yêu cầu PENDING cho cả TCB và Napas.",
+   "options": [
+    "Thêm màn Đang xử lý cho mọi nhánh (màn tự thêm, viền xanh lá)",
+    "Chỉ nhánh có trong Figma"
+   ],
+   "answer": "Thêm màn Đang xử lý cho mọi nhánh (màn tự thêm, viền xanh lá)",
+   "by": "D029"
+  }
+ ],
+ "_d029": "D029 (chủ dự án 2026-11-19): PRD ↔ Figma lệch thì bám PRD; decisions.json vẫn cao nhất. Case chỉ có ở Figma, PRD không nói → giữ, source Figma. scope: in | deferred (PRD để sau MVP) | dropped (trái PRD).",
+ "scope_note": "Driver Care (/driver-care/*) nằm ngoài phạm vi: không dùng, không tham chiếu, không sửa. Mọi màn Liên kết dựng mới trong core-wallet/flows bằng mảnh dùng chung (chủ dự án 2026-11-19).",
+ "status": "approved 2026-11-19"
+}

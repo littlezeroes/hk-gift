@@ -1,0 +1,23 @@
+{
+ "id": "final-apps-vinclub-home-kit-react-tokens-css-4",
+ "title": "DLS final: apps/vinclub/home-kit/react/tokens.css part 4",
+ "prompt": "DLS packet final-apps-vinclub-home-kit-react-tokens-css-4. In `apps/vinclub/home-kit/react/tokens.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 813 [color]: `--vsp-v15-material-b8f16102: rgba(255, 255, 255, .24);`\n- 814 [color]: `--vsp-v15-material-f92139fc: rgba(255, 255, 255, .6);`\n- 815 [color]: `--vsp-v15-material-rgba-31-26-24-point-02: rgba(31, 26, 24, .02);`\n- 816 [color]: `--vsp-v15-material-a559b70e: rgba(255, 255, 255, .36);`\n- 817 [color]: `--vsp-v15-material-e6d2b4: #e6d2b4;`\n- 818 [color]: `--vsp-v15-material-e4b5a3: #e4b5a3;`\n- 819 [color]: `--vsp-v15-material-c8d9e4: #c8d9e4;`\n- 820 [color]: `--vsp-v15-material-1f2f4d: #1f2f4d;`\n- 821 [color]: `--vsp-v15-material-1c4a3c: #1c4a3c;`\n- 822 [color]: `--vsp-v15-material-efedea: #efedea;`\n- 823 [color]: `--vsp-v15-material-2a2a2b: #2a2a2b;`\n- 824 [color]: `--vsp-v15-material-18181a: #18181a;`\n- 1096 [color]: `--vsp-v15-material-222: #222;`\n- 1097 [color]: `--vsp-v15-material-efefef: #efefef;`\n- 1098 [color]: `--vsp-v15-material-282828: #282828;`\n- 1099 [color]: `--vsp-v15-material-888: #888;`\n- 1100 [color]: `--vsp-v15-material-e2c489: #e2c489;`\n- 1101 [color]: `--vsp-v15-material-191919: #191919;`\n- 1102 [color]: `--vsp-v15-material-666: #666;`\n- 1194 [color]: `--vsp-v15-material-c4cc19b9: rgba(209, 212, 219, .92);`\n- 1247 [color]: `--vsp-v15-material-ffd33f: #ffd33f;`\n- 1248 [color]: `--vsp-v15-material-fff0a6: #fff0a6;`\n- 1249 [color]: `--vsp-v15-material-ee91cc: #ee91cc;`\n- 1250 [color]: `--vsp-v15-material-a293ee: #a293ee;`\n- 1251 [color]: `--vsp-v15-material-73ddcd: #73ddcd;`\n- 1252 [color]: `--vsp-v15-material-efd79d: #efd79d;`\n- 1253 [color]: `--vsp-v15-material-f17d8c: #f17d8c;`\n- 1254 [color]: `--vsp-v15-material-f3ad71: #f3ad71;`\n- 1255 [color]: `--vsp-v15-material-f2de8c: #f2de8c;`\n- 1256 [color]: `--vsp-v15-material-86d8b8: #86d8b8;`\n- 1257 [color]: `--vsp-v15-material-7abfe9: #7abfe9;`\n- 1258 [color]: `--vsp-v15-material-9c9ee4: #9c9ee4;`\n- 1259 [color]: `--vsp-v15-material-d59bdf: #d59bdf;`\n- 1301 [spacing]: `--vsp-v15-banner-safe-gap: 8px;`\n- 1302 [spacing]: `--vsp-v15-banner-safe-gap-compact: 6px;`\n- 1310 [spacing]: `--vsp-v15-wallet-picker-gap: 12px;`\n- 1329 [color]: `--vsp-v15-material-20201e: #20201e;`\n- 1330 [color]: `--vsp-v15-material-4c4b47: #4c4b47;`\n- 1331 [color]: `--vsp-v15-material-d2cec0: #d2cec0;`\n- 1332 [color]: `--vsp-v15-material-55534d: #55534d;`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Spacing (padding/margin/gap/inset, Tailwind p-/m-/gap-[Npx]) → --vp-space-* by role (inline/stack/section/screen-inset). Snap to the nearest token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-apps-vinclub-home-kit-react-tokens-css-4.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "apps/vinclub/home-kit/react/tokens.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "apps/vinclub/home-kit/react/tokens.css"
+ ]
+}

@@ -1,0 +1,101 @@
+/* Nền header Home theo hạng (?tierBg=1..5): shader mesh đơn giản, màu lấy từ thẻ hạng.
+   Bảng màu ở vinpay-header-backdrop.tsx → tierShader(). Chỉ áp ở theme Sáng. */
+
+/* Premium/vàng nâu: bỏ filter sepia khi nền theo hạng, để giữ đúng màu hạng */
+.vk-page.dark .vk-vinpay-header-backdrop[data-background=tier-shader]{filter:none!important}
+/* Shader tối → chữ header trắng */
+.vk-page .vk-phone[data-tab=home]:has(.vk-vinpay-header-backdrop[data-tone=dark]) :is(.vk-status,.ma-profile){color:var(--color-grey-00)!important}
+
+/* Ô màu trong menu: xem trước bằng tông Vàng (ground #6f5221 · metal #c9a560 · shine #f5e7c4) */
+.vk-tier-bg-dock [data-tier-bg-option="0"] i{background:var(--color-grey-00)}
+.vk-tier-bg-dock [data-tier-bg-option="1"] i{background:linear-gradient(135deg,var(--color-grey-00),#f5e7c4)}
+.vk-tier-bg-dock [data-tier-bg-option="2"] i{background:linear-gradient(135deg,#f5e7c4,#c9a560)}
+.vk-tier-bg-dock [data-tier-bg-option="3"] i{background:linear-gradient(135deg,#6f5221,#c9a560)}
+.vk-tier-bg-dock [data-tier-bg-option="4"] i{background:linear-gradient(135deg,#6f5221,#f5e7c4)}
+.vk-tier-bg-dock [data-tier-bg-option="5"] i{background:linear-gradient(135deg,var(--color-grey-00) 50%,#c9a560)}
+
+/* Home: reuse Vingroup hôm nay's burgundy polka ground and champagne gold sweep. */
+.vk-page .vk-phone[data-tab=home] .vk-vinpay-header-backdrop[data-background="vingroup-red-gold"] {
+  --home-burgundy: color-mix(in srgb, var(--color-red-700) 84%, var(--color-grey-950));
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-red-950) 30%, transparent) 1.4px, transparent 1.8px) 0 0 / 15px 15px, radial-gradient(ellipse at 12% 10%, color-mix(in srgb, var(--color-red-500) 20%, transparent), transparent 70%), var(--home-burgundy) !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+.vk-home-gold-ribbon { position:absolute;left:-35%;top:260px;width:170%;height:165px;border-radius:50%;transform:rotate(-25deg);background:linear-gradient(180deg,var(--color-yellow-100),color-mix(in srgb,var(--color-orange-300) 40%,var(--vinpay-champagne)) 42%,var(--vinpay-champagne) 75%,var(--color-yellow-100));box-shadow:0 10px 22px color-mix(in srgb,var(--color-red-950) 35%,transparent); }
+.vk-home-gold-ribbon-back {top:350px;left:12%;width:130%;height:70px;transform:rotate(-25deg);opacity:.5}
+.vk-page:has(.vk-phone[data-tab=home] .vk-vinpay-header-backdrop[data-background="vingroup-red-gold"]) .vk-phone[data-tab=home] :is(.vk-status,.ma-profile,.ma-profile small,.ma-profile strong) {color:var(--color-grey-00)!important}
+.vk-page:has(.vk-phone[data-tab=home] .vk-vinpay-header-backdrop[data-background="vingroup-red-gold"]) .vk-phone[data-tab=home] :is(.ma-noti,.ma-vpoint-compact,.ma-header-balance){background:color-mix(in srgb,var(--color-grey-00) 92%,transparent);color:var(--color-grey-1000)}
+
+/* Continuous shader surface, in both themes and every card tier. */
+/* Lớp nền phủ cả trang bằng màu phẳng; shader chỉ vẽ trong 520px đầu (canvas cao bằng cả trang → mesh bị dàn mỏng, nhìn phẳng) */
+.vk-page .vk-phone .vk-vinpay-header-backdrop[data-background="tier-shader"]{inset:-54px 0 0;height:calc(100% + 54px)!important;mask-image:none!important;-webkit-mask-image:none!important;background:var(--tier-ground)}
+.vk-page .vk-phone .vk-vinpay-header-backdrop[data-background="tier-shader"]:has(.vk-tier-shader-canvas){background:none}
+.vk-tier-shader-canvas{position:absolute;inset:0 0 auto;height:520px;background:var(--tier-ground);mask-image:linear-gradient(var(--color-grey-1000) 62%,transparent);-webkit-mask-image:linear-gradient(var(--color-grey-1000) 62%,transparent)}
+.vk-tier-shader-canvas::after{content:"";position:absolute;inset:0}
+.vk-page .vk-phone[data-tab=home] :is(.vk-scroll,.vr-stack,.vl-tab-surface,.vl-tab-surface>.vr-sheet,.vr-stack>.vr-sheet){background:transparent!important;box-shadow:none}
+.vk-page .vk-phone[data-tab=home] .vk-status{background:transparent!important;color:var(--foreground)!important}
+.vk-page .vk-phone[data-tab=home] .vk-bar-fade{background:transparent}
+
+/* User direction: black backdrop; utilities iframe keeps its service theme. */
+.vk-page.vk-home-brand-black .vk-phone:is([data-tab=home],[data-tab=offers],[data-tab=events]){--bg:var(--brand-vinclub-key-black);--ink:var(--color-grey-00);--sub:var(--color-grey-300);background:var(--bg)!important}
+.vk-page.vk-home-brand-black .vk-phone:is([data-tab=home],[data-tab=offers],[data-tab=events]) .vk-scroll{background:var(--brand-vinclub-key-black)!important}
+.vk-page.vk-home-brand-black .vk-phone:is([data-tab=home],[data-tab=offers],[data-tab=events]) .vk-vinpay-header-backdrop{display:none!important}
+.vk-page.vk-home-brand-black .vk-phone:is([data-tab=home],[data-tab=offers],[data-tab=events]) .vk-status:not(.vk-utilities-status){color:var(--color-grey-00)!important}
+.vk-page.vk-home-brand-black .vk-phone .ma-area .ma-account{--header-control-glass:color-mix(in srgb,var(--color-grey-1000) 78%,transparent);--header-control-rim:color-mix(in srgb,var(--color-grey-00) 28%,transparent)}
+
+/* Member: Wine Red background; preserve the existing black card materials. */
+.vk-page.vk-home-brand-black[data-tier="Thành viên"]{--brand-vinclub-wine-red:#9e0025}
+.vk-page.vk-home-brand-black[data-tier="Thành viên"] .vk-phone[data-tab=home]{--bg:var(--brand-vinclub-wine-red);background:var(--brand-vinclub-wine-red)!important}
+.vk-page.vk-home-brand-black[data-tier="Thành viên"] .vk-phone[data-tab=home] .vk-scroll[data-keep-home]{background:var(--brand-vinclub-wine-red)!important}
+
+/* Animated shader keeps the approved background hue for each tier. */
+.vk-page.vk-home-brand-black .vk-phone:is([data-tab=home],[data-tab=offers],[data-tab=events]) .vk-vinpay-header-backdrop[data-background="tier-shader"]{display:block!important;background:transparent!important;pointer-events:none}
+.vk-page.vk-home-brand-black .vk-phone .vk-vinpay-header-backdrop[data-background="tier-shader"] .vk-tier-shader-canvas{height:100%;mask-image:none;-webkit-mask-image:none}
+
+/* Light content sheets own their semantic palette, independently of the brand header. */
+.vk-page[data-mode=light] .vk-phone:is([data-tab=events],[data-tab=offers]) .vo-sheet{
+  --background:var(--color-grey-50);
+  --foreground:var(--color-grey-1000);
+  --foreground-secondary:var(--color-grey-700);
+  --secondary:var(--color-grey-150);
+  --secondary-foreground:var(--foreground);
+  --btn-secondary-bg:color-mix(in srgb,var(--foreground) 5%,transparent);
+  --bg:var(--background);
+  --ink:var(--foreground);
+  --sub:var(--foreground-secondary);
+  --surface:var(--secondary);
+  --line:var(--btn-secondary-bg);
+  color:var(--foreground);
+  background:var(--background);
+}
+/* VinCare header sits on the dark brand surface in light mode too. */
+.vk-page[data-mode] .vk-phone[data-tab=offers] .vo-head{
+  --foreground:var(--color-grey-00);
+  --foreground-secondary:var(--color-grey-300);
+  --btn-secondary-bg:color-mix(in srgb,var(--color-grey-00) 12%,transparent);
+  color:var(--foreground);
+}
+.vk-page[data-mode] .vk-phone[data-tab=offers] .vo-head h1{color:var(--foreground)}
+
+/* Home shader fills the layer behind the membership card, including tierBg=0. */
+.vk-page.vk-home-brand-black .vk-phone[data-tab=home] .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"]{inset:-54px 0 0!important;height:calc(100% + 54px)!important;mask-image:none!important;-webkit-mask-image:none!important;z-index:-1}
+.vk-page.vk-home-brand-black .vk-phone[data-tab=home] .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"] .vk-tier-shader-canvas{height:100%!important}
+
+/* Keep the shader above the opaque scroll ground and below Home content. */
+#vinclub-home .vk-phone[data-tab=home] .vr-stack{position:relative;isolation:isolate}
+#vinclub-home .vk-phone[data-tab=home] .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"]{z-index:0!important}
+#vinclub-home .vk-phone[data-tab=home] .vr-stack>:not(.vk-vinpay-header-backdrop){position:relative;z-index:1}
+
+/* Match Utilities viewport proportions rather than stretching the mesh over scroll content. */
+#vinclub-home .vk-phone[data-tab=home] .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"] .vk-tier-shader-canvas{height:440px!important;mask-image:linear-gradient(var(--color-grey-1000) 80%,transparent);-webkit-mask-image:linear-gradient(var(--color-grey-1000) 80%,transparent)}
+
+/* Experience: dark blue; VinCare: dark Primary Gold. */
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vr-stack{position:relative;isolation:isolate;background:transparent!important}
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"]{display:block!important;inset:-54px 0 auto!important;height:520px!important;mask-image:none!important;-webkit-mask-image:none!important;z-index:0!important}
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vr-stack>.vk-vinpay-header-backdrop[data-background="tier-shader"] .vk-tier-shader-canvas{height:520px!important}
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vr-stack>:not(.vk-vinpay-header-backdrop){position:relative;z-index:1}
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vo-head{color:var(--color-grey-00);--foreground:var(--color-grey-00);--foreground-secondary:var(--color-grey-300)}
+#vinclub-home .vk-phone:is([data-tab=events],[data-tab=offers]) .vo-head h1{color:var(--color-grey-00)}
+
+/* Guest greeting and supporting copy stay white over dark brand shaders. */
+#vinclub-home .vk-phone[data-tab=home] .vc-inactive-header :is(h1,p){color:var(--color-grey-00)!important}

@@ -1,0 +1,16 @@
+/* Kết quả giao dịch chung (ReceiptResultScreen) trong khung VinClub: theme Tailwind VinClub không có vài utility ngữ nghĩa của Core,
+   ánh xạ về đúng token DLS như bill-pay.css (.bp-root). Phủ kín khung màn hình. */
+.o2o-receipt{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;overflow:hidden}
+.o2o-receipt>[data-core-phone]{height:100%}
+.o2o-receipt .bg-info-subtle{background-color:var(--vsp-dls-color-background-contextual-info-subtle)}
+.o2o-receipt .bg-danger-subtle{background-color:var(--vsp-dls-color-background-contextual-danger-subtle)}
+.o2o-receipt .text-foreground-danger{color:var(--vsp-dls-color-foreground-danger)}
+.o2o-receipt .text-foreground-success{color:var(--vsp-dls-color-foreground-success)}
+.o2o-receipt .text-foreground-tertiary{color:var(--vsp-dls-color-foreground-tertiary)}
+.o2o-receipt .text-foreground-white{color:var(--vsp-dls-color-foreground-white)}
+.o2o-receipt .\[\&\>svg\]\:text-foreground-info>svg{color:var(--vsp-dls-color-foreground-info)}
+
+
+/* Đầu màn Kết quả giao dịch: khung VinClub không nạp globals của Core → mang các biến nền header ví (cùng token) và luật logo VinPay theo brand vào phạm vi màn này. */
+.o2o-receipt{--brand-yellow: var(--vp-color-background-brand);--btn-primary-fg: var(--vp-color-foreground-on-brand);--wallet-earn-shader-a: var(--vp-color-extra-background-wallet-earn-shader-a);--wallet-earn-shader-b: var(--vp-color-extra-background-wallet-earn-shader-b);--wallet-earn-shader-c: var(--vp-color-extra-background-wallet-earn-shader-c);--wallet-earn-shader-d: var(--vp-color-extra-background-wallet-earn-shader-d);--wallet-noir-shader-a: var(--vp-color-component-header-payment-shader-a);--pay-header-surface:linear-gradient(180deg,var(--wallet-noir-shader-a) 0px,var(--wallet-noir-base) 220px)}
+.o2o-receipt .vinpay-mark-mono{display:none}

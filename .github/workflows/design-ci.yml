@@ -1,0 +1,39 @@
+# Design CI (user 26/11/2026): screens check on every push/PR to main. Deploy itself is Vercel's git
+# integration; its build runs the same token audit (vercel.json), so a failing audit never goes live.
+name: Design audit + deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: design-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm i --no-save playwright pngjs
+      - name: Tokens + DLS contract (ds:check)
+        run: |
+          npm run tokens:publish && npm run ds:ontology
+          git diff --exit-code -- packages/tokens/generated packages/design-system/generated || { echo "Generated token/DLS files are stale - run tokens:publish + ds:ontology and commit"; exit 1; }
+      - run: npm run ds:check
+      - name: Token coverage + TypeScript must not get worse (docs/ui/ci-baseline.json)
+        run: node scripts/dls/ci-audit.mjs
+      - name: Build
+        run: NODE_OPTIONS=--max-old-space-size=7168 npx next build --webpack
+      - name: Screens render (29 Design Engine routes x 2 brands, no broken layout)
+        run: |
+          npx next start -p 3366 & npx wait-on -t 120000 http://localhost:3366
+          ROUTES=$(paste -sd, docs/ui/scope-routes.txt) CONC=4 node scripts/dls/route-shots.mjs shots | tee shots.log
+          ! grep -E "^BROKEN|failed [1-9]" shots.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screens, path: shots, retention-days: 7 }

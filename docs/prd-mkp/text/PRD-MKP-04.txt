@@ -1,0 +1,665 @@
+
+## 0. Document Setting
+Product Name | VinClub Mua sắm: Dự án BĐS - Đặt lịch xem nhà mẫu
+Version | v0.3
+Author(s) | Khue Tran
+Last Updated | 2026-11-11
+Status | BẢN NHÁP
+Bộ tài liệu | VCL-WS3-Marketplace · PRD-MKP-01 đến PRD-MKP-07. PRD này mô tả hành trình của khách hàng trên App (UF_MBDS): giai đoạn 1 là gửi yêu cầu đăng ký xem nhà mẫu qua form thu lead (Loyalty VX PRD_Form_thu_lead); giai đoạn sau là đặt lịch theo mô hình "Lịch hẹn" dùng chung với PRD-MKP-05. Lối vào thuộc PRD-MKP-01; vận hành yêu cầu đăng ký thuộc PRD-MKP-06; việc Vinhomes xử lý lịch hẹn thuộc PRD-MKP-07 (giai đoạn sau).
+### Table of Contents
+[TOC]
+## 1. Executive Summary
+Từ tab Mua sắm, khách hàng gửi yêu cầu đăng ký xem nhà mẫu của dự án bất động sản Vinhomes. Trong giai đoạn 1 (hạn 31/12/2026), khách hàng gửi yêu cầu qua form "Đăng ký xem nhà mẫu", là form thu lead của Loyalty VX. Nhân sự vận hành VinClub tiếp nhận và xử lý yêu cầu trên Admin Portal, liên hệ khách hàng, và chuyển yêu cầu cho Vinhomes theo cách thủ công.
+Sau khi gửi, khách hàng chỉ thấy màn hình gửi thành công. Màn hình Dự án BĐS (thông tin dự án, nhà mẫu), mô hình "Lịch hẹn" của v0.2 và việc chuyển lead tự động sang hệ thống của Vinhomes qua webhook thuộc giai đoạn sau (mục 5.2). Những chính sách Vinhomes chưa cung cấp được đánh dấu [TBU].
+### Phạm vi sản phẩm (Product Scope)
+  - Giai đoạn 1, lối vào (EP_BDIS.US01): dòng "Đăng ký xem nhà mẫu" trong khối "Trải nghiệm trước khi mua", ô "Dự án BĐS" và các thẻ gợi ý đều mở thẳng form "Đăng ký xem nhà mẫu".
+  - Giai đoạn 1, đăng ký qua form (EP_BREG): khách hàng đăng nhập, mở form "Đăng ký xem nhà mẫu", đồng ý Chính sách quyền riêng tư của VinClub, gửi yêu cầu và thấy màn hình gửi thành công.
+  - Giai đoạn sau (Post-MVP): màn hình Dự án BĐS với thông tin dự án, nhà mẫu (EP_BDIS.US02); đặt lịch theo khung giờ (EP_BBOK); theo dõi, đổi, hủy lịch hẹn, nhắc lịch và thông báo (EP_BMNG); sa bàn ảo, nút đặt lịch trên Sa bàn và lưu căn ưng ý (EP_BSAB); chọn tư vấn viên và xem quyền lợi khi đến (EP_BADV).
+### Ngoài phạm vi (Out of Scope)
+  - Bố cục hub, ô Gian hàng, khối "Trải nghiệm trước khi mua", "VinClub chọn cho bạn", danh sách thông báo: PRD-MKP-01 (EP_MSTO, EP_MEXP, EP_MPIK, EP_MNTF).
+  - Màn hình form và màn hình gửi thành công (US_FRM_03); việc tạo, bật form và xử lý yêu cầu đăng ký trên Admin Portal (PRD-MKP-06 EP_ALED): chỉ tham chiếu Loyalty VX PRD_Form_thu_lead.
+  - Giai đoạn sau: cấu hình dịch vụ đặt lịch và quy tắc chung, duyệt điểm hẹn: PRD-MKP-06 EP_ABKG. Nhân sự Vinhomes tạo điểm hẹn (dự án, nhà mẫu) ở EP_PBKG (PRD-MKP-07), khai báo khung giờ, xác nhận và xử lý lịch hẹn: PRD-MKP-07 EP_PBKG.
+  - Nội dung sa bàn 3D (Vinhomes cung cấp); lái thử VinFast (PRD-MKP-05); giữ chỗ, đặt cọc, thanh toán, hợp đồng mua bán.
+  - Cơ chế quản lý consent, hồ sơ khách và mẫu thông báo của Loyalty VX (chỉ tham chiếu); chuyển lịch hẹn tự động sang CRM Vinhomes (Post-MVP, Loyalty VX PRD06 EP_MWHK).
+### Mục tiêu sản phẩm (Product Goals)
+  - Giai đoạn 1: khách hàng gửi được yêu cầu đăng ký xem nhà mẫu ngay trong App, và chỉ gửi được sau khi đã đánh dấu đồng ý Chính sách quyền riêng tư của VinClub.
+  - Giai đoạn sau: khách gửi được lịch hẹn và luôn phân biệt được Chờ xác nhận với Đã xác nhận; khách tự đổi hoặc hủy trong hạn và được báo khi Vinhomes thay đổi lịch; không có lịch hẹn trùng.
+### Mục tiêu kinh doanh (Business Goals)
+  - Đưa hội viên quan tâm dự án từ App tới nhà mẫu. Giai đoạn 1: nhân sự vận hành VinClub nhận yêu cầu đăng ký và chuyển cho Vinhomes. Giai đoạn sau: hệ thống ghi nhận nguồn dẫn đến lịch hẹn; Vinhomes nhận lịch hẹn có đủ thông tin liên hệ và nguồn của lịch hẹn; VinClub lưu bản ghi đồng ý chia sẻ thông tin của khách (cần Pháp chế xác nhận).
+  - Đáp ứng hạng mục B3 2.2.1 "Sa bàn, đặt lịch".
+## 2. The Customer Problem
+### 2.1 Problem Statement
+Khách quan tâm một dự án Vinhomes muốn xem nhà mẫu nhưng chưa có cách hẹn ngay trong VinClub. Trên prototype, khách gửi xong chỉ thấy "Đã hẹn" và không biết điều gì xảy ra tiếp theo.
+  - Trước khi hẹn: khách cần biết nhà mẫu nào nhận lịch, địa chỉ ở đâu và cần chuẩn bị gì.
+  - Khi hẹn: khách cần biết khung giờ nào còn chỗ và thông tin nào của mình được gửi cho Vinhomes.
+  - Sau khi gửi: khách cần biết lịch hẹn đã được xác nhận chưa, ai sẽ gọi và gọi vào số nào.
+  - Khi kế hoạch thay đổi: khách cần biết cách đổi hoặc hủy lịch; nếu Vinhomes không giữ được khung giờ, khách cần được báo trước khi đến.
+### 2.2 Customer Evidence
+Căn cứ hiện có là prototype tab Mua sắm (nhánh mua-sam-review), REWORK-PLAN.md §13, §25 và IA.md. Chưa có nghiên cứu trên khách thật và chưa có số liệu của Vinhomes.
+  - Ô "Dự án BĐS" và dòng "Đặt lịch xem nhà mẫu" mở sheet "Xem nhà mẫu Đảo Ngọc" với bốn khung giờ cuối tuần mẫu và nút "Gửi lịch hẹn"; sau khi gửi, hub hiện badge "Đã hẹn" và câu "Vinhomes sẽ gọi xác nhận".
+  - Sa bàn mở ở chế độ toàn màn hình, chỉ có nút đóng, chưa có nút đặt lịch; nội dung nhúng là bản 3D minh họa.
+  - Prototype chưa có thông tin liên hệ, consent, trạng thái sau khi gửi, đổi, hủy, nhắc lịch và trường hợp Vinhomes thay đổi lịch.
+Insight: Gửi lịch hẹn mới là bước đầu; khách cần một buổi hẹn được Vinhomes xác nhận. Mỗi màn hình phải cho biết lịch hẹn đang ở bước nào và bước tiếp theo do ai thực hiện.
+## 3. Target Customers
+### 3.1 Primary Persona
+Các chân dung dưới đây minh họa nhu cầu sử dụng, chưa phải kết quả nghiên cứu trên khách hàng thật.
+Name & Role | Hội viên VinClub đang tìm hiểu mua nhà
+Goals | Xem trước dự án trên sa bàn, hẹn một buổi xem nhà mẫu vào cuối tuần, biết chắc buổi hẹn đã được xác nhận và đổi được khi bận.
+Frustrations | Để lại số điện thoại rồi không biết ai gọi, khi nào gọi; đến nơi mới biết lịch đã đổi; phải gọi điện để đổi lịch.
+Tech Savviness | Trung bình đến cao; quen đặt lịch trên ứng dụng di động.
+### 3.2 Customer Journey
+#### UF_MBDS: Đặt lịch xem nhà mẫu
+Giai đoạn 1: khách hàng mở form "Đăng ký xem nhà mẫu" từ dòng "Đăng ký xem nhà mẫu", ô "Dự án BĐS" hoặc một thẻ gợi ý trên hub, gửi yêu cầu đăng ký và thấy màn hình gửi thành công. Các bước dưới đây áp dụng từ giai đoạn sau.
+  - Khách vào từ ô "Dự án BĐS", khối "Trải nghiệm trước khi mua", sa bàn hoặc một gợi ý; xem thông tin nhà mẫu đang nhận lịch.
+  - Khách chọn khung giờ, kiểm tra số điện thoại nhận cuộc gọi, đồng ý chia sẻ dữ liệu với Vinhomes và gửi; lịch hẹn ở trạng thái Chờ xác nhận.
+  - Vinhomes gọi và xác nhận trên Merchant Portal; khách thấy Đã xác nhận và được nhắc trước giờ hẹn.
+  - Khách đến xem (Hoàn tất), hoặc đổi, hủy trước hạn. Vinhomes đổi hoặc hủy thì khách được báo.
+## 4. Solution Overview
+### 4.1 Product Vision
+Giai đoạn 1: khách hàng gửi yêu cầu đăng ký xem nhà mẫu trong tab Mua sắm; nhân sự vận hành VinClub xử lý yêu cầu và chuyển cho Vinhomes. Giai đoạn sau: khách hẹn xem nhà mẫu trong tab Mua sắm và luôn biết hẹn ở đâu, Vinhomes đã xác nhận chưa và mình còn thay đổi được gì. VinClub quản lý lịch hẹn và trạng thái; Vinhomes quản lý khung giờ, gọi xác nhận và đón khách.
+### 4.2 Key Benefits (Customer Value)
+  - Hẹn ngay khi đang quan tâm: khách hàng gửi yêu cầu đăng ký ngay từ hub mà không cần rời App.
+  - Rõ trạng thái (giai đoạn sau): "đã gửi" và "đã xác nhận" là hai trạng thái khác nhau trên mọi màn.
+  - Kiểm soát dữ liệu: khách biết dữ liệu nào được chia sẻ với Vinhomes; dữ liệu chỉ được gửi sau khi khách đồng ý.
+  - Chủ động thay đổi (giai đoạn sau): khách tự đổi, hủy trong hạn; khi Vinhomes thay đổi lịch, khách được thông báo kèm lý do.
+## 5. User Stories & Requirements
+### 5.1 Must-Have (MVP)
+Quy tắc của giai đoạn 1 (theo Quy ước chung (PRD-MKP-00) mục 4.4; PRD-MKP-05 dùng cùng nội dung):
+  - Khách hàng gửi yêu cầu đăng ký xem nhà mẫu qua form thu lead của Loyalty VX (Loyalty VX PRD_Form_thu_lead). Dịch vụ Xem nhà mẫu có một form cố định là "Đăng ký xem nhà mẫu". Nhân sự vận hành VinClub tiếp nhận và xử lý yêu cầu trên Admin Portal (Quản lý Form), liên hệ khách hàng, và chuyển yêu cầu cho Vinhomes theo cách thủ công (PRD-MKP-06 EP_ALED).
+  - Trong giai đoạn 1, App không có khung giờ có sức chứa, không có trạng thái Chờ xác nhận hoặc Đã xác nhận, không cho khách hàng xem lại, đổi hoặc hủy yêu cầu, và không gửi thông báo về yêu cầu. Sau khi gửi, khách hàng chỉ thấy màn hình gửi thành công.
+  - Ở giai đoạn 1, dòng trên hub, ô "Dự án BĐS" và thẻ gợi ý của dịch vụ Xem nhà mẫu đều mở thẳng form "Đăng ký xem nhà mẫu". Màn hình Dự án BĐS (thông tin dự án, nhà mẫu) thuộc giai đoạn sau. Danh sách dự án mà khách hàng chọn nằm trong form và do nhân sự vận hành nhập.
+  - Nút đặt lịch trên Sa bàn bị ẩn cho tới khi có PRD Sa bàn.
+#### 5.1.1 Epic 1 - Lối vào và thông tin dự án/nhà mẫu
+Khách hàng đi từ hub tới form "Đăng ký xem nhà mẫu". Story EP_BDIS.US01 thuộc giai đoạn 1; phần được ghi "Giai đoạn sau" trong từng AC chưa áp dụng trong giai đoạn 1. Story EP_BDIS.US02 (màn hình Dự án BĐS) thuộc giai đoạn sau và nằm ở mục 5.2.
+Mã Epic: UF_MBDS.EP_BDIS
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BDIS.US01 | Là khách hàng, tôi muốn đi tới đăng ký xem nhà mẫu (giai đoạn 1) hoặc đặt lịch xem nhà mẫu (giai đoạn sau) từ ô Gian hàng, khối "Trải nghiệm trước khi mua" hoặc một gợi ý để không phải tìm dự án ở nơi khác. | P0 | S
+#### US Detail
+##### EP_BDIS.US01 - Vào đăng ký hoặc đặt lịch xem nhà mẫu từ tab Mua sắm
+Mục | Nội dung
+Mã US | EP_BDIS.US01
+Tên US | Vào đăng ký hoặc đặt lịch xem nhà mẫu từ tab Mua sắm
+Mục tiêu của User | Là khách hàng, tôi muốn đi tới đăng ký xem nhà mẫu (giai đoạn 1) hoặc đặt lịch xem nhà mẫu (giai đoạn sau) từ ô Gian hàng, khối "Trải nghiệm trước khi mua" hoặc một gợi ý để không phải tìm dự án ở nơi khác.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › hub.
+  - Ô "Dự án BĐS" đang Hoạt động (EP_MSTO); khối "Trải nghiệm trước khi mua" đang bật (EP_MEXP). Giai đoạn 1: form "Đăng ký xem nhà mẫu" đang hoạt động (PRD-MKP-06 EP_ALED). Giai đoạn sau: có ít nhất một điểm hẹn đang nhận lịch (EP_ABKG).
+Post-condition | 
+  - Giai đoạn 1: khách hàng được đưa đến form "Đăng ký xem nhà mẫu". Giai đoạn sau: khách được đưa đến màn Dự án BĐS, thông tin điểm hẹn hoặc chi tiết lịch hẹn; hệ thống ghi nhận nguồn truy cập.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm ô "Dự án BĐS", dòng "Đăng ký xem nhà mẫu" (nhãn của giai đoạn 1; từ giai đoạn sau là "Đặt lịch xem nhà mẫu") hoặc một gợi ý gắn với dự án.
+  - Giai đoạn sau: hệ thống kiểm tra lịch hẹn đang mở của khách và các điểm hẹn đang nhận lịch.
+  - Giai đoạn 1: App mở form "Đăng ký xem nhà mẫu". Giai đoạn sau: App mở màn tương ứng.
+Design/Mockup | Prototype tab Mua sắm › hub: Gian hàng, "VinClub chọn cho bạn", "Trải nghiệm trước khi mua" (experience/hub.tsx; goStore, PICKS trong events.tsx). Màn Dự án BĐS (giai đoạn sau) chưa có trên prototype.
+Acceptance Criteria | AC 01: Giai đoạn 1: khi khách hàng chạm ô "Dự án BĐS", App mở thẳng form "Đăng ký xem nhà mẫu" (EP_BREG.US01). Giai đoạn sau: khi khách chạm ô "Dự án BĐS", App luôn mở màn Dự án BĐS (EP_BDIS.US02); nếu khách có lịch hẹn đang mở, khối "Lịch hẹn của tôi" nằm ở trên cùng màn này và lịch hẹn thứ hai được đặt từ màn này. [Giả định] Nếu chỉ có một điểm hẹn đang nhận lịch, App mở thẳng màn thông tin điểm hẹn đó; khi đó khối lịch hẹn xuất hiện trên màn thông tin điểm hẹn. Prototype đang mở thẳng sheet chọn giờ "Xem nhà mẫu Đảo Ngọc".
+    AC 02: Giai đoạn 1: dòng của dịch vụ Xem nhà mẫu trong khối "Trải nghiệm trước khi mua" mang nhãn "Đăng ký xem nhà mẫu"; dòng mô tả không nêu việc Vinhomes gọi xác nhận lịch hẹn (câu chữ [TBU - Design]). Khi khách hàng chạm dòng này, App mở thẳng form "Đăng ký xem nhà mẫu" (EP_BREG.US01). Giai đoạn sau: khách chưa có lịch hẹn đang mở: dòng "Đặt lịch xem nhà mẫu" trong khối "Trải nghiệm trước khi mua" có dòng mô tả "Vinhomes gọi xác nhận"; khi khách chạm vào, App mở phần đặt lịch cho điểm hẹn mà vận hành gắn với khối (PRD-MKP-06). Nếu điểm hẹn gắn với dòng bị tạm dừng nhận lịch trong khi điểm hẹn khác còn nhận lịch, portal đánh dấu đích không hợp lệ (EP_AHUB.US01) và dòng mở màn Dự án BĐS.
+    AC 03: Giai đoạn sau: khách có một lịch hẹn đang mở: dòng này hiện khung giờ và nhãn trạng thái, khi Chờ xác nhận có thêm "Vinhomes sẽ gọi xác nhận"; khi khách chạm vào, App mở chi tiết lịch hẹn (EP_BMNG.US01), không mở lại bước chọn giờ. Khách có nhiều lịch hẹn đang mở: dòng hiển thị lịch hẹn có giờ hẹn sắp tới gần nhất kèm số lịch hẹn còn lại; khi khách chạm vào, App mở màn Dự án BĐS tại khối "Lịch hẹn của tôi". Nội dung dòng trên hub chỉ quy định ở AC này; EP_BBOK.US03 AC 04 dẫn tới đây.
+    AC 04: Đích của thẻ gợi ý trong "VinClub chọn cho bạn" (EP_MPIK) theo loại thẻ: thẻ sa bàn mở sa bàn (EP_BSAB.US01); giai đoạn 1, thẻ dự án BĐS mở thẳng form "Đăng ký xem nhà mẫu" (EP_BREG.US01); giai đoạn sau, thẻ dự án BĐS mở màn Dự án BĐS (EP_BDIS.US02) và khối lịch hẹn nằm ở trên cùng nếu khách có lịch hẹn đang mở. Prototype: thẻ "Biệt thự Đảo Ngọc" là thẻ sa bàn.
+    AC 05: Giai đoạn sau: hệ thống ghi đúng một nguồn cho mỗi lịch hẹn (ô Gian hàng, khối Trải nghiệm, sa bàn, gợi ý, khác; giá trị theo mục 5.2), theo lối vào gần nhất trước bước chọn giờ.
+    AC 06: Giai đoạn sau: khách chưa đăng nhập hoặc hết phiên phải đăng nhập trước bước chọn giờ; sau khi đăng nhập, khách quay lại đúng điểm hẹn đang xem.
+    AC 07: Giai đoạn sau: khi dịch vụ Xem nhà mẫu bị tắt hoặc không còn điểm hẹn nào nhận lịch: dòng "Đặt lịch xem nhà mẫu" ẩn, trừ khi khách có lịch hẹn đang mở; khi đó dòng chỉ hiển thị trạng thái và mở chi tiết lịch hẹn, nơi khách vẫn đổi và hủy được trong hạn. Thẻ gợi ý của dịch vụ rời khỏi rail "VinClub chọn cho bạn". Ô "Dự án BĐS" giữ trạng thái do vận hành đặt thủ công (EP_ASTO) và mở màn hình "Dịch vụ tạm ngừng nhận lịch". Khách vào từ liên kết cũ thấy "Hiện chưa có nhà mẫu nhận lịch", không có nút đặt lịch.
+    AC 08: Giai đoạn sau: lỗi tải trạng thái lịch hẹn không làm trống các phần khác của hub. Dòng đặt lịch không hiện nhãn trạng thái; khi khách chạm, App tải lại rồi mới mở đặt lịch hoặc chi tiết lịch hẹn. Nếu lần tải lại cũng lỗi, App hiển thị thông báo lỗi kèm "Thử lại" và giữ nguyên hub; dòng vẫn mở được (PRD-MKP-01 EP_MEXP.US01 AC 07) và việc chặn tạo lịch hẹn trùng do EP_BBOK.US03 AC 07 đảm nhiệm.
+Logic xử lý | 
+  - Giai đoạn 1: dòng của dịch vụ Xem nhà mẫu mở form có Form ID mà nhân sự vận hành đã gắn với dòng (PRD-MKP-06 EP_AHUB); ô "Dự án BĐS" và thẻ gợi ý dự án BĐS mở cùng form đó. Việc đăng nhập, form không khả dụng và trạng thái sau khi gửi theo EP_BREG.US01. Màn hình Dự án BĐS và nội dung về lịch hẹn ở các dòng khác của US này áp dụng từ giai đoạn sau.
+  - Dòng trong khối "Trải nghiệm trước khi mua": nếu khách có một lịch hẹn đang mở, dòng mở chi tiết lịch hẹn; nếu có nhiều lịch hẹn đang mở, dòng mở màn Dự án BĐS tại khối "Lịch hẹn của tôi"; nếu không có, dòng mở phần đặt lịch cho điểm hẹn gắn với dòng.
+  - Ô Gian hàng, thẻ gợi ý và các lối vào khác luôn mở màn dịch vụ (màn Dự án BĐS, hoặc màn thông tin điểm hẹn khi màn Dự án BĐS bị bỏ qua) với khối lịch hẹn ở trên cùng; lịch hẹn thứ hai được đặt từ màn này.
+  - Lối vào chỉ dẫn tới điểm hẹn đang nhận lịch. Vị trí, hình thức và việc bật, tắt lối vào thuộc PRD-MKP-01.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã khách, nguồn, mã dự án hoặc điểm hẹn gắn với lối vào.
+  - Đầu ra: điểm hẹn đang nhận lịch; lịch hẹn đang mở của khách (mã, khung giờ, trạng thái).
+Corner Cases | 
+  - Khách có lịch hẹn đang mở ở điểm hẹn A, chạm lối vào gắn điểm hẹn B → mở thông tin B; vẫn đặt được cho B vì giới hạn tính theo từng điểm hẹn.
+  - Vận hành tắt dịch vụ khi khách đang ở hub → lần chạm kế tiếp xử lý theo AC 07.
+#### 5.1.2 Epic 2 - Đăng ký xem nhà mẫu qua form
+Màn hình form, việc kiểm tra dữ liệu và màn hình gửi thành công thuộc Loyalty VX PRD_Form_thu_lead (US_FRM_03); Epic này chỉ nêu phần riêng của dịch vụ Xem nhà mẫu trong giai đoạn 1.
+Mã Epic: UF_MBDS.EP_BREG
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BREG.US01 | Là khách hàng, tôi muốn gửi yêu cầu đăng ký xem nhà mẫu qua một form ngay trong App để được liên hệ và sắp xếp buổi xem nhà mẫu. | P0 | M
+#### US Detail
+##### EP_BREG.US01 - Gửi yêu cầu đăng ký xem nhà mẫu qua form
+Mục | Nội dung
+Mã US | EP_BREG.US01
+Tên US | Gửi yêu cầu đăng ký xem nhà mẫu qua form
+Mục tiêu của User | Là khách hàng, tôi muốn gửi yêu cầu đăng ký xem nhà mẫu qua một form ngay trong App để được liên hệ và sắp xếp buổi xem nhà mẫu.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › hub, form "Đăng ký xem nhà mẫu".
+  - Nhân sự vận hành đã tạo và bật form, đã nhập danh sách dự án vào form, và đã gắn Form ID của form vào dòng tương ứng của khối "Trải nghiệm trước khi mua" (PRD-MKP-06 EP_ALED, EP_AHUB).
+Post-condition | 
+  - Khi gửi thành công, Loyalty VX lưu một yêu cầu đăng ký (lead) ở trạng thái "Gửi yêu cầu" và "Chưa tiếp nhận"; khách hàng thấy màn hình gửi thành công.
+  - Khi gửi thất bại, Loyalty VX không lưu yêu cầu; App giữ nội dung khách hàng đã nhập.
+User Flow (Steps) | Actor: Khách hàng (RL_CUS) · App · Loyalty VX.
+  - Khách hàng chạm một lối vào ở AC 01 và đăng nhập nếu chưa đăng nhập.
+  - App mở form và điền sẵn thông tin từ hồ sơ VinClub.
+  - Khách hàng điền các trường, đánh dấu đồng ý và chạm "Gửi"; App hiển thị màn hình gửi thành công.
+Design/Mockup | Chưa có trên prototype; màn hình form theo US_FRM_03. Sheet chọn giờ trên prototype (events.tsx) thuộc giai đoạn sau.
+Acceptance Criteria | AC 01: Form "Đăng ký xem nhà mẫu" được mở thẳng từ ba lối vào trên hub: dòng "Đăng ký xem nhà mẫu" trong khối "Trải nghiệm trước khi mua", ô "Dự án BĐS" và thẻ gợi ý dự án BĐS (EP_BDIS.US01). Mọi lối vào mở cùng một form. Màn hình Dự án BĐS (EP_BDIS.US02) thuộc giai đoạn sau và không phải là lối vào của giai đoạn 1.
+    AC 02: Khách hàng phải đăng nhập để mở và gửi form. Nếu khách hàng chưa đăng nhập hoặc phiên đăng nhập đã hết hạn, App yêu cầu đăng nhập trước khi tải form.
+    AC 03: App điền sẵn họ tên, số điện thoại, email từ hồ sơ VinClub khi form có trường tương ứng; khách hàng sửa được.
+    AC 04: [Giả định] Các trường của form "Đăng ký xem nhà mẫu" gồm: họ và tên, số điện thoại, email, dự án quan tâm, ngày xem mong muốn, ghi chú. Danh sách dự án mà khách hàng chọn nằm trong form và do nhân sự vận hành nhập (PRD-MKP-06 EP_ALED). [TBU - Product Loyalty VX] Form có nhận được giá trị chọn sẵn (dự án) từ lối vào hay không, ví dụ từ thẻ gợi ý của một dự án; nếu không, khách hàng tự chọn trong form.
+    AC 05: Nút "Gửi" chỉ bật khi khách hàng đã đánh dấu đồng ý Chính sách quyền riêng tư của VinClub. Nội dung đồng ý phải bao gồm việc chia sẻ thông tin liên hệ với Vinhomes: [TBU - Pháp chế].
+    AC 06: Khi form ở trạng thái Ngừng hoạt động hoặc không tồn tại, App báo form không khả dụng và không hiển thị nút "Gửi".
+    AC 07: Sau khi gửi, khách hàng chỉ thấy màn hình gửi thành công; App không cho khách hàng xem lại, đổi hoặc hủy yêu cầu, và không gửi thông báo về yêu cầu. [Giả định] Sau khi gửi, dòng của dịch vụ trên hub không đổi; hub không hiển thị trạng thái của yêu cầu.
+    AC 08: Cho tới khi Loyalty VX xử lý D-02 của PRD_Form_thu_lead, một khách hàng có thể tạo hai yêu cầu; nhân sự vận hành gộp khi liên hệ.
+Logic xử lý | 
+  - Loyalty VX hiển thị form, kiểm tra dữ liệu, lưu lead và hiển thị màn hình gửi thành công theo US_FRM_03; PRD này không mô tả lại.
+  - Phụ thuộc Loyalty VX trước go-live giai đoạn 1: D-01 (máy chủ từ chối lead thiếu đồng ý), D-02 (chống gửi trùng từ App), D-03 (thời gian lưu lead), nút "Xuất dữ liệu" của US_FRM_07.
+  - API: theo US_FRM_03.
+Data requirement | 
+  - Đầu vào: Form ID; thông tin từ hồ sơ VinClub; nội dung khách hàng nhập; dấu đồng ý Chính sách quyền riêng tư.
+  - Đầu ra: một yêu cầu đăng ký (lead) trong Loyalty VX.
+Corner Cases | 
+  - Form bị chuyển sang Ngừng hoạt động khi khách hàng đang điền → Loyalty VX từ chối lượt gửi; App báo form không khả dụng.
+  - Khách hàng mất mạng sau khi chạm "Gửi" rồi gửi lại → Loyalty VX có thể lưu hai yêu cầu (AC 08).
+### 5.2 Nice-to-Have (Post-MVP)
+Giai đoạn sau, làm cùng lúc: (a) lead được chuyển tự động sang hệ thống của Vinhomes qua webhook của Loyalty VX (US_FRM_08 đến US_FRM_10); (b) mô hình "Lịch hẹn" của v0.2 dưới đây. Chữ "MVP" trong các quy tắc và trong các Epic 3, 4, 5, 8 chỉ phạm vi MVP của v0.2.
+Mô hình "Lịch hẹn" và quy tắc đặt lịch dùng chung (theo Quy ước chung (PRD-MKP-00) mục 4.4; PRD-MKP-05 dùng cùng nội dung). Trong PRD này: điểm hẹn là một nhà mẫu của một dự án; đơn vị tiếp nhận là Vinhomes; "lịch hẹn đang mở" là lịch hẹn Chờ xác nhận hoặc Đã xác nhận và chưa qua giờ hẹn (quy tắc 9).
+  - Trường: mã lịch hẹn, dịch vụ (Xem nhà mẫu hoặc Lái thử), điểm hẹn (nhà mẫu hoặc showroom), mẫu xe (chỉ với Lái thử), khung giờ, thông tin liên hệ, ghi chú, nguồn. Giá trị của trường nguồn gồm: ô Gian hàng, khối Trải nghiệm, sa bàn, gợi ý, khác (lịch hẹn không bắt đầu từ một lối vào trên hub); [Giả định] giá trị "Trang chủ" (PRD-MKP-05 Q16). Nguồn của lịch hẹn là lối vào gần nhất trước bước chọn giờ.
+  - Trạng thái: Chờ xác nhận (khách vừa gửi; prototype hiện badge "Đã hẹn" và câu "<Đơn vị> sẽ gọi xác nhận") → Đã xác nhận → Hoàn tất (khách đã đến) / Khách không đến / Đã hủy (do khách, đơn vị, VinClub hoặc hệ thống, có lý do). Đổi lịch giữ nguyên mã lịch hẹn. Khách thấy đúng bên đã thực hiện thay đổi trên lịch hẹn; bên thực hiện gồm bốn giá trị: khách, đơn vị (hiển thị bằng tên đơn vị), VinClub, hệ thống (thao tác tự động). Thao tác của VinClub và thao tác tự động của hệ thống không được hiển thị như thao tác của đơn vị.
+  - Đơn vị (Vinhomes, VinFast) gọi xác nhận; "đã gửi" không được trình bày như "đã xác nhận": lịch hẹn mà đơn vị chưa xác nhận hiển thị "Chờ xác nhận" ở mọi nơi, không dùng "Đã hẹn".
+Quy tắc đặt lịch dùng chung (các AC dẫn theo số thứ tự, ví dụ "quy tắc 3"):
+  - Khách đã đăng nhập. Thông tin liên hệ lấy từ hồ sơ VinClub; khách sửa được số điện thoại nhận cuộc gọi cho riêng lịch hẹn này.
+  - Trước khi gửi, khách phải đồng ý chia sẻ thông tin liên hệ với đơn vị tiếp nhận (văn bản consent theo Loyalty VX PRD01 EP_ICNS và PRD04 EP_ACNS). Không đồng ý thì không gửi lịch hẹn.
+  - Khung giờ hết chỗ không chọn được. Hai khách gửi cùng lúc cho chỗ cuối cùng: người gửi sau được báo và chọn lại.
+  - [Giả định] Mỗi khách có tối đa một lịch hẹn đang mở (Chờ xác nhận hoặc Đã xác nhận) cho mỗi điểm hẹn.
+  - Gửi lại do mất mạng không tạo lịch hẹn thứ hai.
+  - Khách đổi hoặc hủy được tới trước giờ hẹn một khoảng [TBU]; sau mốc đó liên hệ đơn vị.
+  - Nhắc lịch trước giờ hẹn; thời điểm nhắc [TBU].
+  - [Giả định] MVP: nhân sự đơn vị nhận và xử lý lịch hẹn trên Merchant Portal (PRD-MKP-07 EP_PBKG); đẩy tự động sang CRM của đơn vị là Post-MVP.
+  - Lịch hẹn đã qua giờ hẹn mà chưa có kết quả không được coi là lịch hẹn đang mở ở bất kỳ nơi nào (quy tắc 4, dòng trên hub, nút "Xem lịch hẹn"). Lịch hẹn này vẫn nằm trong danh sách lịch hẹn, kèm dòng trạng thái "Đã qua giờ hẹn"; nút "Đặt lịch khác" thay cho "Đổi lịch" và "Hủy lịch", và mở lại màn hình đặt lịch. Đơn vị vẫn được ghi kết quả hoặc hủy lịch hẹn này, nhưng không được đổi giờ.
+  - Khi hết khung giờ hẹn mà lịch hẹn vẫn ở Chờ xác nhận, hệ thống tự động hủy lịch hẹn. Cho tới lúc đó, đơn vị được ghi Hoàn tất trực tiếp từ Chờ xác nhận; trong trường hợp này hệ thống không gửi thông báo xác nhận. Quy tắc này có thể thay đổi, tùy theo API của Vinhomes và VinFast.
+  - Hệ thống tạo thông báo cho khách khi: khách gửi lịch hẹn thành công, đơn vị xác nhận, bất kỳ bên nào đổi giờ, bất kỳ bên nào hủy (kể cả khi hệ thống tự động hủy), tới thời điểm nhắc lịch, và khi đơn vị ghi Khách không đến. Hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất.
+#### 5.2.1 Epic 3 - Đặt lịch xem nhà mẫu
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách chọn khung giờ, xác nhận thông tin liên hệ, đồng ý chia sẻ dữ liệu và gửi lịch hẹn.
+Mã Epic: UF_MBDS.EP_BBOK
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BBOK.US01 | Là khách đã đăng nhập, tôi muốn chọn một khung giờ còn chỗ để đặt lịch vào thời gian tôi có thể đến. | P0 | M
+EP_BBOK.US02 | Là khách đã đăng nhập, tôi muốn kiểm tra số điện thoại Vinhomes sẽ gọi và biết dữ liệu nào được chia sẻ để nhận cuộc gọi qua đúng số điện thoại và kiểm soát thông tin của mình. | P0 | M
+EP_BBOK.US03 | Là khách đã đăng nhập, tôi muốn gửi lịch hẹn và thấy ngay trạng thái của lịch hẹn để biết bước tiếp theo là gì. | P0 | L
+#### US Detail
+##### EP_BBOK.US01 - Chọn khung giờ xem nhà mẫu
+Mục | Nội dung
+Mã US | EP_BBOK.US01
+Tên US | Chọn khung giờ xem nhà mẫu
+Mục tiêu của User | Là khách đã đăng nhập, tôi muốn chọn một khung giờ còn chỗ để đặt lịch vào thời gian tôi có thể đến.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › sheet "Xem nhà mẫu", bước chọn giờ.
+  - Điểm hẹn đang nhận lịch; khách chưa có lịch hẹn đang mở ở điểm hẹn này.
+Post-condition | 
+  - Khung giờ khách đã chọn được chuyển sang bước thông tin liên hệ; hệ thống chưa giữ chỗ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App mở sheet với tên điểm hẹn và câu "Chọn giờ, Vinhomes sẽ gọi để xác nhận."
+  - Hệ thống trả về các khung giờ trong khoảng thời gian cho phép đặt trước, kèm tình trạng còn chỗ hay hết chỗ.
+  - Khách chọn một khung giờ rồi tiếp tục.
+Design/Mockup | Prototype tab Mua sắm › sheet "Xem nhà mẫu Đảo Ngọc" (events.tsx: BOOKING, hubSlots).
+Acceptance Criteria | AC 01: Sheet có tiêu đề "Xem nhà mẫu" kèm tên điểm hẹn. Mỗi khung giờ hiển thị thứ, ngày và giờ bắt đầu theo giờ Việt Nam (prototype: "Thứ Bảy dd/mm · 09:00").
+    AC 02: Khách chỉ được chọn một khung giờ; khi chọn khung giờ khác, khung giờ trước bị bỏ chọn. Nút tiếp tục chỉ bấm được khi khách đã chọn khung giờ.
+    AC 03: App chỉ hiện khung giờ trong khoảng thời gian cho phép đặt trước: sớm nhất cách hiện tại [TBU - Vinhomes], xa nhất [TBU - Vinhomes] ngày. Bốn khung giờ cuối tuần trên prototype là giá trị prototype, cần chốt.
+    AC 04: Khung giờ hết chỗ không chọn được (quy tắc 3) và ghi "Hết chỗ". Sức chứa của mỗi khung giờ được cấu hình với giá trị [TBU - Vinhomes]. [Giả định] App không hiện số chỗ còn lại.
+    AC 05: [Giả định] Chọn khung giờ chưa giữ chỗ; hệ thống chỉ ghi nhận chỗ khi gửi lịch hẹn thành công (EP_BBOK.US03).
+    AC 06: App tải lại danh sách mỗi lần mở sheet và khi khách quay lại từ bước sau. Nếu khung giờ đã chọn hết chỗ, App bỏ chọn khung giờ đó và thông báo cho khách.
+    AC 07: Khi không còn khung giờ nào, App hiện "Hiện chưa có khung giờ trống" và hotline nếu có; không có nút tiếp tục.
+    AC 08: App hiển thị trạng thái đang tải khi tải danh sách. Nếu tải lỗi, App có nút "Thử lại"; danh sách cũ không được hiển thị như thể các khung giờ vẫn còn chỗ.
+Logic xử lý | 
+  - Khung giờ và sức chứa do Vinhomes khai báo trên Merchant Portal (EP_PBKG), trong khuôn khổ dịch vụ do vận hành cấu hình (EP_ABKG).
+  - Số chỗ đã dùng trong một khung giờ bằng tổng số lịch hẹn Chờ xác nhận và Đã xác nhận ở khung giờ đó.
+  - [Giả định] Một lịch hẹn chiếm một chỗ, không phụ thuộc số người đi cùng; số người đi cùng tối đa [TBU - Vinhomes].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã điểm hẹn, thời điểm hiện tại.
+  - Đầu ra: khung giờ (mã, ngày, giờ bắt đầu, thời lượng, còn chỗ hay hết chỗ).
+Corner Cases | 
+  - Vinhomes đóng một khung giờ khi khách đang chọn → khung giờ đó không còn trong danh sách ở lần tải lại; nếu khách đã chọn thì xử lý như AC 06.
+  - Khách chọn khung sát mốc đặt trước tối thiểu rồi để lâu mới gửi → hệ thống từ chối khi gửi; khách chọn lại.
+##### EP_BBOK.US02 - Xác nhận thông tin liên hệ và đồng ý chia sẻ dữ liệu
+Mục | Nội dung
+Mã US | EP_BBOK.US02
+Tên US | Xác nhận thông tin liên hệ và đồng ý chia sẻ dữ liệu
+Mục tiêu của User | Là khách đã đăng nhập, tôi muốn kiểm tra số điện thoại Vinhomes sẽ gọi và biết dữ liệu nào được chia sẻ để nhận cuộc gọi qua đúng số điện thoại và kiểm soát thông tin của mình.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › sheet "Xem nhà mẫu", bước thông tin liên hệ.
+  - Khách đã chọn khung giờ; văn bản consent chia sẻ dữ liệu với Vinhomes đã được Pháp chế duyệt và đang có hiệu lực (Loyalty VX PRD04 EP_ACNS).
+Post-condition | 
+  - Thông tin liên hệ hợp lệ và khách đã đồng ý chia sẻ dữ liệu; chưa có dữ liệu nào được gửi tới Vinhomes.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - App hiện khung giờ đã chọn, họ tên và số điện thoại từ hồ sơ VinClub.
+  - Khách sửa số điện thoại nhận cuộc gọi, nhập ghi chú nếu cần.
+  - Khách đọc nội dung chia sẻ dữ liệu và đánh dấu đồng ý; nút "Gửi lịch hẹn" bấm được.
+Design/Mockup | Chưa có trên prototype, cần thiết kế mới. Sheet trên prototype (events.tsx) chỉ có bước chọn giờ và nút "Gửi lịch hẹn".
+Acceptance Criteria | AC 01: Thông tin liên hệ lấy từ hồ sơ VinClub; khách sửa được số điện thoại nhận cuộc gọi cho riêng lịch hẹn này (quy tắc 1). Số điện thoại đã sửa không ghi đè số trong hồ sơ.
+    AC 02: Số điện thoại trống hoặc sai định dạng thì chưa gửi được và App chỉ rõ trường cần sửa. Việc có cần OTP khi số điện thoại khác với số trong hồ sơ hay không còn chờ xác nhận [TBU - Product, Bảo mật].
+    AC 03: Ghi chú không bắt buộc; độ dài tối đa [TBU - Product].
+    AC 04: Trước nút gửi, App nêu: bên nhận là Vinhomes; dữ liệu chia sẻ gồm họ tên, số điện thoại nhận cuộc gọi, điểm hẹn, khung giờ và ghi chú; mục đích là liên hệ xác nhận và đón tiếp buổi xem. Khách mở được toàn bộ văn bản đang có hiệu lực.
+    AC 05: Ô đồng ý không đánh dấu sẵn. Không đồng ý thì không gửi lịch hẹn (quy tắc 2) và không có dữ liệu nào được chuyển.
+    AC 06: Bản ghi đồng ý chia sẻ thông tin (khách, bên nhận, phạm vi, thời điểm, phiên bản văn bản; Loyalty VX PRD01 EP_ICNS.US01) được ghi cùng bước với lịch hẹn và mang mã lịch hẹn (EP_BBOK.US03); việc đánh dấu ô đồng ý chưa ghi nhận gì. Việc khách đã liên kết tài khoản Vinhomes với VinClub không thay thế cho sự đồng ý này. [Giả định] MVP xin đồng ý ở mỗi lần gửi lịch hẹn mới.
+    AC 07: Không xác định được trạng thái consent, hoặc chưa có văn bản có hiệu lực cho ngôn ngữ đang dùng: App chặn gửi và báo "Chưa thể gửi lịch hẹn lúc này"; không lấy văn bản của ngôn ngữ khác để thay.
+    AC 08: Chỉ các trường ở AC 04 và nguồn của lịch hẹn được gửi tới Vinhomes; hạng, VPoint và lịch sử giao dịch của khách không đi kèm (EP_ICNS.US02). VinClub lưu bản ghi đồng ý chia sẻ thông tin; Vinhomes không nhận bản ghi này. Cần Pháp chế xác nhận [TBU - Pháp chế].
+Logic xử lý | 
+  - [Giả định] Lịch hẹn là đối tượng riêng, không được xử lý qua Form Marketing (Loyalty VX PRD06 EP_MFRM), nhưng vẫn tuân theo các nguyên tắc áp dụng cho dữ liệu khách gửi: xác nhận chính sách trước khi gửi; thiếu trường bắt buộc thì không ghi nhận; lưu người gửi, thời điểm và trạng thái.
+  - Văn bản và phiên bản do Admin quản lý (EP_ACNS); mỗi loại văn bản ở mỗi ngôn ngữ có đúng một bản có hiệu lực.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: họ tên, số điện thoại hồ sơ, số điện thoại nhận cuộc gọi, ghi chú, lựa chọn đồng ý, phiên bản văn bản.
+  - Đầu ra: bản ghi consent (khách, bên nhận, phạm vi, thời điểm, phiên bản, trạng thái).
+Corner Cases | 
+  - Hồ sơ chưa có số điện thoại (khách đăng ký bằng email) → khách nhập số trước khi gửi.
+  - Văn bản consent có phiên bản mới khi khách đang ở bước này → khách đọc và đồng ý với bản mới trước khi gửi.
+  - Khách thu hồi consent ở mục Quyền riêng tư (EP_ICNS.US01) khi còn lịch hẹn đang mở → không chia sẻ thêm dữ liệu; lịch hẹn có bị hủy hay không [TBU - Pháp chế, Vinhomes].
+##### EP_BBOK.US03 - Gửi lịch hẹn và xem kết quả
+Mục | Nội dung
+Mã US | EP_BBOK.US03
+Tên US | Gửi lịch hẹn và xem kết quả
+Mục tiêu của User | Là khách đã đăng nhập, tôi muốn gửi lịch hẹn và thấy ngay trạng thái của lịch hẹn để biết bước tiếp theo là gì.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › sheet "Xem nhà mẫu" (bước gửi), hub.
+  - Khách đã chọn khung giờ, cung cấp thông tin liên hệ hợp lệ và đồng ý chia sẻ dữ liệu.
+Post-condition | 
+  - Khi gửi thành công, hệ thống tạo một lịch hẹn có mã và trạng thái Chờ xác nhận, hiển thị trên hub, trong "Lịch hẹn của tôi" và trên Merchant Portal của Vinhomes.
+  - Khi gửi thất bại, hệ thống không tạo lịch hẹn; App giữ dữ liệu khách đã nhập.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm "Gửi lịch hẹn".
+  - Hệ thống kiểm tra, tạo lịch hẹn Chờ xác nhận và chuyển cho Vinhomes.
+  - App hiện kết quả; hub cập nhật dòng "Đặt lịch xem nhà mẫu".
+Design/Mockup | Prototype tab Mua sắm › nút "Gửi lịch hẹn" (events.tsx: booked) và dòng "Đã hẹn … · Vinhomes sẽ gọi xác nhận" trên hub (experience/hub.tsx). Màn kết quả chưa có.
+Acceptance Criteria | AC 01: Sau khi chạm "Gửi lịch hẹn", nút ở trạng thái đang gửi và không nhận lần chạm thứ hai. App chỉ báo đã gửi sau khi hệ thống ghi nhận lịch hẹn.
+    AC 02: Khi gửi thành công, hệ thống tạo một lịch hẹn ở trạng thái Chờ xác nhận và một thông báo "Lịch hẹn đã gửi" (mục 5.4). Màn kết quả hiện mã lịch hẹn, điểm hẹn, khung giờ, số điện thoại nhận cuộc gọi, nhãn "Chờ xác nhận" và câu "Vinhomes sẽ gọi xác nhận".
+    AC 03: Trạng thái Chờ xác nhận không dùng chữ hoặc màu của trạng thái thành công, vì "đã gửi" không được trình bày như "đã xác nhận". Prototype đang dùng badge "Đã hẹn" màu thành công; App không dùng "Đã hẹn" cho lịch hẹn chưa được xác nhận (Q10, đã chốt).
+    AC 04: Sau khi gửi, dòng "Đặt lịch xem nhà mẫu" trên hub hiển thị lịch hẹn theo quy tắc ở EP_BDIS.US01 AC 03. Thông tin còn nguyên khi khách mở lại App hoặc đăng nhập ở thiết bị khác.
+    AC 05: Hai khách gửi cùng lúc cho chỗ cuối cùng: người gửi sau được báo và chọn lại (quy tắc 3); App quay về bước chọn giờ với danh sách mới, giữ số điện thoại và ghi chú đã nhập.
+    AC 06: Gửi lại do mất mạng không tạo lịch hẹn thứ hai (quy tắc 5). Khi chưa rõ kết quả, App hiện "Đang kiểm tra lịch hẹn" và kiểm tra lại kết quả trước khi cho khách gửi tiếp.
+    AC 07: Khách đã có lịch hẹn đang mở ở điểm hẹn này (ví dụ vừa gửi trên thiết bị khác): không tạo lịch hẹn mới, App mở lịch hẹn hiện có (quy tắc 4). Lịch hẹn đã qua giờ hẹn mà chưa có kết quả không tính là đang mở (quy tắc 9).
+    AC 08: Khi lỗi hệ thống hoặc hết phiên được trả về trước khi lịch hẹn được ghi nhận, hệ thống không tạo lịch hẹn; App giữ khung giờ và thông tin đã nhập (trường hợp chưa rõ kết quả theo AC 06). Sau khi đăng nhập lại, khách tự chạm gửi; App không tự gửi thay.
+Logic xử lý | 
+  - Thứ tự kiểm tra khi gửi: phiên → consent → điểm hẹn còn nhận lịch → giới hạn lịch hẹn đang mở → khung giờ còn trong khoảng thời gian cho phép đặt trước và còn chỗ. Nếu không đáp ứng điều kiện ở bước nào, hệ thống trả về lý do ở bước đó. Hệ thống không kiểm tra điều kiện tham gia của khách (EP_BDIS.US02 AC 05).
+  - Bản ghi đồng ý chia sẻ thông tin được ghi cùng bước với lịch hẹn và mang mã lịch hẹn (EP_BBOK.US02 AC 06).
+  - Lịch hẹn mới hiện ngay trên Merchant Portal để nhân sự Vinhomes gọi xác nhận (EP_PBKG, quy tắc 8); thời hạn gọi [TBU - Vinhomes].
+  - Mỗi lần khách xác nhận gửi được gắn một mã chống gửi trùng; các lần gửi lại dùng cùng mã.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã khách, mã điểm hẹn, mã khung giờ, số điện thoại nhận cuộc gọi, ghi chú, nguồn, bản ghi consent, mã chống gửi trùng.
+  - Đầu ra: mã lịch hẹn, trạng thái, thời điểm tạo; bản ghi đồng ý chia sẻ thông tin mang mã lịch hẹn; thông báo "Lịch hẹn đã gửi".
+Corner Cases | 
+  - Điểm hẹn bị tạm dừng giữa lúc gửi → không tạo lịch hẹn; khách thấy "Nhà mẫu tạm ngừng nhận lịch".
+  - Khách đóng App ngay sau khi chạm gửi → lần mở sau hub hiện đúng kết quả cuối: có lịch hẹn hoặc chưa có.
+#### 5.2.2 Epic 4 - Theo dõi, đổi và hủy lịch hẹn
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách theo dõi trạng thái, tự đổi hoặc hủy và nhận thông báo khi lịch thay đổi.
+Mã Epic: UF_MBDS.EP_BMNG
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BMNG.US01 | Là khách đã gửi lịch hẹn, tôi muốn xem lịch hẹn và trạng thái hiện tại để biết Vinhomes đã xác nhận chưa và tôi cần làm gì. | P0 | M
+EP_BMNG.US02 | Là khách có lịch hẹn đang mở, tôi muốn tự đổi khung giờ hoặc hủy để không phải gọi điện khi kế hoạch thay đổi. | P0 | M
+EP_BMNG.US03 | Là khách có lịch hẹn, tôi muốn được báo khi Vinhomes xác nhận, đổi hoặc hủy và được nhắc trước giờ hẹn để không lỡ buổi xem, không đến khi lịch đã đổi. | P0 | M
+#### US Detail
+##### EP_BMNG.US01 - Xem lịch hẹn và trạng thái
+Mục | Nội dung
+Mã US | EP_BMNG.US01
+Tên US | Xem lịch hẹn và trạng thái
+Mục tiêu của User | Là khách đã gửi lịch hẹn, tôi muốn xem lịch hẹn và trạng thái hiện tại để biết Vinhomes đã xác nhận chưa và tôi cần làm gì.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết lịch hẹn; khối "Lịch hẹn của tôi" trên màn Dự án BĐS, hoặc trên màn thông tin điểm hẹn khi màn Dự án BĐS bị bỏ qua (EP_BDIS.US01 AC 01).
+  - Khách đã đăng nhập.
+Post-condition | 
+  - Khách thấy trạng thái mới nhất và các thao tác còn được phép thực hiện.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở lịch hẹn từ dòng "Đặt lịch xem nhà mẫu" trên hub, khối "Lịch hẹn của tôi" hoặc một thông báo (EP_MNTF).
+  - Hệ thống trả về trạng thái mới nhất; App hiển thị chi tiết lịch hẹn và các thao tác hợp lệ.
+Design/Mockup | Chưa có trên prototype, cần thiết kế mới. Prototype tab Mua sắm › hub chỉ có dòng mô tả "Đã hẹn … · Vinhomes sẽ gọi xác nhận" (experience/hub.tsx).
+Acceptance Criteria | AC 01: Chi tiết lịch hẹn hiện mã lịch hẹn, dịch vụ "Xem nhà mẫu", dự án và nhà mẫu, địa chỉ kèm chỉ đường, khung giờ, số điện thoại nhận cuộc gọi, ghi chú, trạng thái, thời điểm cập nhật và hotline.
+    AC 02: Chờ xác nhận: hiện "Vinhomes sẽ gọi xác nhận" kèm số điện thoại nhận cuộc gọi; App không trình bày lịch hẹn như một buổi hẹn đã chốt.
+    AC 03: Đã xác nhận: hiện nhãn "Đã xác nhận", thời điểm xác nhận và lưu ý khi đến. Tên và số điện thoại người đón tiếp chỉ hiện khi Vinhomes bật "Hiện cho khách" trên lịch hẹn Đã xác nhận (PRD-MKP-07 EP_PBKG.US04 AC 03).
+    AC 04: Hoàn tất, Khách không đến và Đã hủy là các trạng thái kết thúc; khách chỉ có thể xem lịch hẹn; màn này có nút "Đặt lịch mới" (như PRD-MKP-05 EP_CMNG.US01 AC 05). Đã hủy hiện bên hủy (khách, Vinhomes, VinClub hoặc hệ thống khi tự động hủy) và lý do; thao tác của VinClub và thao tác tự động của hệ thống không được hiển thị như thao tác của Vinhomes.
+    AC 05: Khách không đến: hiện "Vinhomes ghi nhận bạn chưa đến buổi hẹn". Nếu khách cho rằng ghi nhận chưa đúng, khách có thể gọi Vinhomes (hotline) và gửi yêu cầu hỗ trợ (Loyalty VX PRD01 EP_HSUP); khách không tự sửa trạng thái. Vinhomes được sửa kết quả đã ghi một lần cho mỗi lịch hẹn, trong thời hạn [TBU]; sau đó kết quả là cuối cùng trong MVP. Chính sách với khách không đến nhiều lần [TBU - Vinhomes]; MVP không tự hạn chế khách đặt lại.
+    AC 06: Trạng thái do Vinhomes cập nhật trên Merchant Portal (EP_PBKG) hiện ở App khi khách mở hoặc tải lại màn.
+    AC 07: Khối "Lịch hẹn của tôi" chia thành "Đang mở" (Chờ xác nhận, Đã xác nhận) và "Lịch sử" (Hoàn tất, Khách không đến, Đã hủy), sắp theo giờ hẹn (như PRD-MKP-05 EP_CMNG.US01 AC 01); lịch hẹn đã qua giờ hẹn mà chưa có kết quả hiển thị theo AC 09. Không có lịch hẹn thì ẩn khối; lỗi tải thì có "Thử lại", không hiện như chưa có lịch hẹn.
+    AC 08: [Giả định] MVP chưa có danh sách chung cho lịch hẹn xem nhà mẫu và lịch hẹn lái thử; mỗi dịch vụ hiện lịch hẹn ở màn của mình. Với Xem nhà mẫu, danh sách lịch hẹn là khối "Lịch hẹn của tôi" (AC 07); dòng trên hub mở khối này khi khách có nhiều lịch hẹn đang mở (EP_BDIS.US01 AC 03).
+    AC 09: Lịch hẹn đã qua giờ hẹn mà Vinhomes chưa ghi kết quả không được coi là lịch hẹn đang mở ở bất kỳ nơi nào (quy tắc 9): không tính vào quy tắc 4, không hiện trên dòng của hub và không làm nút chính của màn thông tin điểm hẹn thành "Xem lịch hẹn". Lịch hẹn này vẫn nằm trong khối "Lịch hẹn của tôi" ([Giả định] trong nhóm "Lịch sử", như PRD-MKP-05 EP_CMNG.US01 AC 01) kèm dòng trạng thái "Đã qua giờ hẹn"; nút "Đặt lịch khác" thay cho "Đổi lịch" và "Hủy lịch", và mở lại màn hình đặt lịch (bước chọn giờ, EP_BBOK.US01). Vinhomes vẫn được ghi kết quả hoặc hủy lịch hẹn này, nhưng không được đổi giờ.
+Logic xử lý | 
+  - Lịch hẹn chuyển trạng thái theo mô hình "Lịch hẹn". Nhân sự Vinhomes ghi nhận việc xác nhận lịch hẹn và các trạng thái Hoàn tất, Khách không đến (EP_PBKG).
+  - Khi hết khung giờ hẹn mà lịch hẹn vẫn ở Chờ xác nhận, hệ thống tự động hủy lịch hẹn (quy tắc 10); khách nhận thông báo "Lịch hẹn bị hủy" với bên thực hiện là hệ thống. Cho tới lúc đó, Vinhomes được ghi Hoàn tất trực tiếp từ Chờ xác nhận; trong trường hợp này hệ thống không gửi thông báo xác nhận. Quy tắc này có thể thay đổi, tùy theo API của Vinhomes và VinFast (Q5). Thời gian lưu lịch hẹn đã kết thúc [TBU - Product].
+  - CSKH (RL_SUP) tra cứu lịch hẹn trên Admin Portal (EP_ABKG).
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã khách, mã lịch hẹn.
+  - Đầu ra: các trường lịch hẹn, trạng thái, bên hủy và lý do, lịch sử thay đổi (thời điểm, bên thực hiện theo bốn giá trị: khách, Vinhomes, VinClub, hệ thống), thao tác còn hợp lệ.
+Corner Cases | 
+  - Khách mở chi tiết từ một thông báo cũ → thấy trạng thái hiện tại, không phải trạng thái lúc thông báo được gửi.
+  - Điểm hẹn tạm dừng nhận lịch khi khách còn lịch hẹn đang mở → lịch hẹn vẫn xem được; khách hủy được nhưng không đổi được sang khung giờ khác; Vinhomes hoặc VinClub đổi giờ hoặc hủy, và khách được báo (EP_BMNG.US03).
+##### EP_BMNG.US02 - Đổi hoặc hủy lịch hẹn
+Mục | Nội dung
+Mã US | EP_BMNG.US02
+Tên US | Đổi hoặc hủy lịch hẹn
+Mục tiêu của User | Là khách có lịch hẹn đang mở, tôi muốn tự đổi khung giờ hoặc hủy để không phải gọi điện khi kế hoạch thay đổi.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › chi tiết lịch hẹn.
+  - Lịch hẹn ở trạng thái Chờ xác nhận hoặc Đã xác nhận và còn trong hạn đổi, hủy.
+Post-condition | 
+  - Khi đổi lịch, lịch hẹn giữ nguyên mã và chuyển sang khung giờ mới. Khi hủy, lịch hẹn chuyển sang trạng thái Đã hủy (do khách). Chỗ ở khung giờ cũ được trả lại; Vinhomes thấy thay đổi trên Merchant Portal.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm "Đổi lịch" hoặc "Hủy lịch".
+  - Đổi: khách chọn khung giờ mới của cùng điểm hẹn và xác nhận. Hủy: khách chọn lý do rồi xác nhận.
+  - Hệ thống kiểm tra hạn và trạng thái hiện tại, ghi thay đổi; khách thấy kết quả và nhận thông báo.
+Design/Mockup | Chưa có trên prototype, cần thiết kế mới. Sheet trên prototype (events.tsx) cho phép khách mở lại và ghi đè khung giờ nhưng chưa có thao tác hủy.
+Acceptance Criteria | AC 01: Khách đổi hoặc hủy được tới trước giờ hẹn một khoảng [TBU - Vinhomes]; sau mốc đó liên hệ đơn vị (quy tắc 6): App ẩn hai nút, hiển thị hotline của Vinhomes và câu giải thích (như PRD-MKP-05 EP_CMNG.US02 AC 01). Lịch hẹn đã qua giờ hẹn mà chưa có kết quả hiển thị nút "Đặt lịch khác" thay cho hai nút (EP_BMNG.US01 AC 09).
+    AC 02: Đổi lịch dùng danh sách khung giờ và quy tắc của EP_BBOK.US01; khung giờ hiện tại được đánh dấu. Đổi lịch giữ nguyên mã lịch hẹn.
+    AC 03: [Giả định] Sau khi khách đổi khung giờ, lịch hẹn về Chờ xác nhận để Vinhomes xác nhận khung mới; App nêu điều này trước khi khách xác nhận đổi.
+    AC 04: Nếu khung giờ mới hết chỗ lúc xác nhận đổi, lịch hẹn giữ khung giờ cũ và khách chọn lại. Khách không bị mất cả hai khung giờ ở bất kỳ thời điểm nào.
+    AC 05: Khi hủy lịch, khách phải qua bước xác nhận có nêu rõ khung giờ sẽ bị hủy. Khách chọn lý do hủy từ danh sách cấu hình ở EP_ABKG (PRD-MKP-06), có mục "Khác"; danh sách [TBU - Product]. Hủy xong khách đặt được lịch hẹn mới ngay.
+    AC 06: Yêu cầu đổi hoặc hủy gửi lặp do mất mạng chỉ được ghi một lần; khi chưa rõ kết quả, App tra lại trạng thái trước khi cho thao tác tiếp.
+    AC 07: Nếu Vinhomes, VinClub hoặc hệ thống vừa chuyển lịch hẹn sang trạng thái kết thúc (Đã hủy, Hoàn tất, Khách không đến) hoặc vừa đổi khung giờ trong lúc khách thao tác, hệ thống từ chối thay đổi của khách và App hiện trạng thái mới. Việc Vinhomes vừa xác nhận không chặn thao tác đổi hoặc hủy của khách.
+    AC 08: Số lần đổi tối đa của một lịch hẹn [TBU - Vinhomes]. Khi đạt giới hạn, nút "Đổi lịch" không bấm được và App nêu lý do.
+Logic xử lý | 
+  - Thao tác đổi lịch chỉ thay đổi khung giờ; nếu muốn đổi sang nhà mẫu khác, khách phải hủy lịch hẹn rồi đặt mới. Đổi số điện thoại nhận cuộc gọi của lịch hẹn đang mở [TBU - Product].
+  - [Giả định] Đổi và hủy không xin đồng ý chia sẻ thông tin lại, dù do bên nào thực hiện, vì bên nhận và phạm vi dữ liệu không đổi.
+  - Với mỗi thay đổi, hệ thống ghi thời điểm và bên thực hiện vào lịch sử lịch hẹn.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã lịch hẹn, thao tác, mã khung giờ mới, lý do hủy, mã chống gửi trùng.
+  - Đầu ra: lịch hẹn sau thay đổi, trạng thái, lịch sử.
+Corner Cases | 
+  - Khách hủy rồi đặt lại đúng khung vừa trả → được, nếu khung còn chỗ và còn trong khoảng thời gian cho phép đặt trước.
+  - Khi khung giờ thay đổi (do bất kỳ bên nào), lời nhắc của khung giờ cũ bị hủy và thời điểm nhắc được đặt lại cho khung giờ mới khi lịch hẹn ở Đã xác nhận.
+  - Điểm hẹn tạm dừng nhận lịch khi lịch hẹn còn mở → App ẩn "Đổi lịch", giữ "Hủy lịch"; Vinhomes hoặc VinClub đổi giờ hoặc hủy.
+##### EP_BMNG.US03 - Nhận nhắc lịch và thông báo thay đổi từ Vinhomes
+Mục | Nội dung
+Mã US | EP_BMNG.US03
+Tên US | Nhận nhắc lịch và thông báo thay đổi từ Vinhomes
+Mục tiêu của User | Là khách có lịch hẹn, tôi muốn được báo khi Vinhomes xác nhận, đổi hoặc hủy và được nhắc trước giờ hẹn để không lỡ buổi xem, không đến khi lịch đã đổi.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › danh sách thông báo (EP_MNTF), chi tiết lịch hẹn.
+  - Khách có lịch hẹn; mẫu thông báo đã được soạn (Loyalty VX PRD06 EP_MTPL).
+Post-condition | 
+  - Mỗi thay đổi thuộc danh sách ở Logic xử lý tạo đúng một thông báo; khi khách mở thông báo, App hiển thị chi tiết lịch hẹn với trạng thái hiện tại.
+User Flow (Steps) | Actor: Nhân sự Vinhomes (RL_MER) · Nhân sự vận hành VinClub (RL_OPS) · Hệ thống VinClub · Khách (RL_CUS).
+  - Nhân sự Vinhomes xác nhận, đổi khung giờ, hủy hoặc ghi kết quả buổi hẹn trên Merchant Portal (EP_PBKG); nhân sự vận hành VinClub đổi khung giờ hoặc hủy trên Admin Portal (EP_ABKG); hệ thống tự động hủy (quy tắc 10); hoặc tới thời điểm nhắc.
+  - Hệ thống cập nhật lịch hẹn và tạo thông báo.
+  - Khách mở thông báo và xem chi tiết lịch hẹn.
+Design/Mockup | Prototype tab Mua sắm › màn Thông báo (experience/tickets.tsx, mô tả "Vé, lịch hẹn và hàng đợi."). Prototype chưa tạo thông báo nào cho lịch hẹn.
+Acceptance Criteria | AC 01: Vinhomes xác nhận: khách nhận thông báo "Đã xác nhận" kèm khung giờ và nhà mẫu; lịch hẹn chuyển Đã xác nhận.
+    AC 02: Nhắc lịch trước giờ hẹn; thời điểm nhắc [TBU - Vinhomes, Product] (quy tắc 7). [Giả định] Chỉ lịch hẹn Đã xác nhận được nhắc. Nội dung nhắc lịch có khung giờ, địa chỉ và lối vào để đổi, hủy lịch hẹn nếu còn hạn.
+    AC 03: Vinhomes không giữ được khung giờ và đã thống nhất khung khác với khách qua điện thoại: nhân sự Vinhomes đổi khung giờ trên Merchant Portal (EP_PBKG), mã lịch hẹn giữ nguyên, khách nhận thông báo "Đổi khung giờ" nêu khung cũ, khung mới và bên thực hiện. Sau khi Vinhomes đổi giờ, lịch hẹn ở Đã xác nhận; sau khi nhân sự vận hành VinClub đổi giờ, trạng thái của lịch hẹn không đổi. Trong cả hai trường hợp, khách vẫn đổi hoặc hủy được trong hạn.
+    AC 04: Vinhomes, VinClub hoặc hệ thống hủy lịch hẹn: khách nhận thông báo "Lịch hẹn bị hủy" nêu bên thực hiện và lý do; thông báo mở chi tiết lịch hẹn, nơi có nút "Đặt lịch khác" mở màn thông tin điểm hẹn. Lý do lấy từ danh mục hiển thị cho khách [TBU - Vinhomes]; ghi chú nội bộ của Vinhomes không hiện cho khách.
+    AC 05: Vinhomes không liên hệ được khách sau số lần gọi [TBU - Vinhomes]: nhân sự Vinhomes quyết định giữ hay hủy lịch hẹn trên Merchant Portal; nếu hủy, khách nhận thông báo như AC 04.
+    AC 06: Thông báo trong tab Mua sắm (EP_MNTF) là kênh bắt buộc; push, SMS hoặc kênh khác [TBU - Product], theo lựa chọn nhận liên lạc của khách.
+    AC 07: Mỗi thay đổi thuộc danh sách ở Logic xử lý tạo đúng một thông báo. Khi một thao tác đổi cả khung giờ và trạng thái, hệ thống gửi một thông báo "Đổi khung giờ" nêu trạng thái mới. Khi lịch hẹn đã hủy hoặc đã đổi khung giờ, hệ thống không gửi nhắc lịch cho khung giờ cũ.
+    AC 08: Lỗi gửi thông báo không chặn việc cập nhật lịch hẹn; khách vẫn thấy trạng thái đúng ở chi tiết lịch hẹn và trên hub.
+Logic xử lý | 
+  - Hệ thống tạo thông báo khi (quy tắc 11): khách gửi lịch hẹn thành công; Vinhomes xác nhận; bất kỳ bên nào đổi giờ (khách, Vinhomes, VinClub); bất kỳ bên nào hủy, kể cả khi hệ thống tự động hủy; tới thời điểm nhắc lịch; Vinhomes ghi Khách không đến. Hệ thống không tạo thông báo khi lịch hẹn được ghi Hoàn tất. Thông báo đổi giờ và hủy nêu bên thực hiện; thao tác của VinClub và thao tác tự động của hệ thống không được hiển thị như thao tác của Vinhomes.
+  - Vinhomes được sửa kết quả đã ghi (Hoàn tất, Khách không đến) một lần cho mỗi lịch hẹn, trong thời hạn [TBU]; mỗi lần sửa gửi cho khách một thông báo.
+  - Mỗi thông báo mang màn hình đích riêng của nó (bảng ở mục 5.4); loại thông báo ("lịch hẹn" hoặc "nhắc nhở") chỉ quyết định biểu tượng. Cách hiển thị và trạng thái đã đọc thuộc EP_MNTF.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã lịch hẹn, loại thay đổi, bên thực hiện, khung cũ và mới, lý do.
+  - Đầu ra: thông báo (loại, nội dung, thời điểm, đích mở); lịch nhắc.
+Corner Cases | 
+  - Nếu Vinhomes xác nhận sau thời điểm nhắc, khách chỉ nhận thông báo xác nhận, không nhận thêm thông báo nhắc lịch.
+  - Nếu Vinhomes xác nhận rồi hủy trước khi khách mở App, khách nhận hai thông báo theo đúng thứ tự; chi tiết lịch hẹn hiển thị trạng thái Đã hủy.
+#### 5.2.3 Epic 5 - Từ Sa bàn ảo tới đặt lịch (phần lối vào)
+Epic này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Khách mở sa bàn, quay lại được và đi tới đặt lịch với đúng dự án đang xem. PRD Sa bàn (sẽ viết sau) sẽ thay thế hoặc làm rõ Epic này.
+Mã Epic: UF_MBDS.EP_BSAB
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BSAB.US01 | Là khách hàng, tôi muốn xem sa bàn của dự án rồi hẹn xem nhà mẫu ngay từ đó để không phải quay lại hub tìm nút đặt lịch. | P0 | M
+#### US Detail
+##### EP_BSAB.US01 - Mở sa bàn và đi tới đặt lịch xem nhà mẫu
+Mục | Nội dung
+Mã US | EP_BSAB.US01
+Tên US | Mở sa bàn và đi tới đặt lịch xem nhà mẫu
+Mục tiêu của User | Là khách hàng, tôi muốn xem sa bàn của dự án rồi hẹn xem nhà mẫu ngay từ đó để không phải quay lại hub tìm nút đặt lịch.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn hình Sa bàn.
+  - Vinhomes đã cung cấp sa bàn của dự án; dự án được gắn với điểm hẹn (EP_ABKG). Bên nhập liên kết và nội dung sa bàn thuộc PRD Sa bàn (sẽ viết sau).
+Post-condition | 
+  - Khách quay về đúng màn trước đó hoặc chuyển sang bước chọn giờ tại điểm hẹn của dự án; nguồn được ghi là "sa bàn".
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chạm ô "Sa bàn ảo", poster "SA BÀN ẢO" ở Nổi bật, poster trong khối "Trải nghiệm trước khi mua", một gợi ý hoặc "Khám phá Sa Bàn" ở màn thông tin điểm hẹn.
+  - App mở sa bàn của dự án ở chế độ toàn màn hình để khách xem.
+  - Khách chạm "Đặt lịch xem nhà mẫu" hoặc nút quay lại.
+Design/Mockup | Prototype tab Mua sắm › màn hình "Sa Bàn Đảo Ngọc" (events.tsx, trang nhúng /vinclub/world-3d). Prototype chỉ có nút đóng; nội dung nhúng là bản 3D minh họa, chưa phải sa bàn dự án. Nút đặt lịch cần thiết kế mới.
+Acceptance Criteria | AC 01: Từ mọi lối vào ở bước 1, App mở sa bàn của đúng dự án được gắn ở chế độ toàn màn hình trong tab Mua sắm; khách không rời App.
+    AC 02: Nút quay lại luôn hiện, kể cả khi nội dung chưa tải xong; khi chạm nút, khách quay về đúng màn và vị trí cuộn trước đó.
+    AC 03: [Giả định] Nút "Đặt lịch xem nhà mẫu" thuộc phần giao diện của VinClub, ngoài nội dung 3D, hiện khi dự án có điểm hẹn đang nhận lịch. Khi khách chạm nút, App mở bước chọn giờ (EP_BBOK.US01) với điểm hẹn của dự án; nguồn ghi "sa bàn".
+    AC 04: Dự án có nhiều nhà mẫu nhận lịch thì khách chọn nhà mẫu trước khi chọn giờ; nhà mẫu mà khách đang có lịch hẹn đang mở hiển thị "Xem lịch hẹn" theo AC 07.
+    AC 05: Khách đóng bước đặt lịch mà không gửi thì quay lại sa bàn; gửi xong thì thấy kết quả (EP_BBOK.US03) và có thể quay lại sa bàn.
+    AC 06: App hiển thị trạng thái đang tải trong khi tải sa bàn. Nếu tải lỗi hoặc quá thời gian chờ [TBU - Tech Lead] thì hiện thông báo và "Thử lại"; nút đặt lịch vẫn dùng được vì đặt lịch không phụ thuộc sa bàn.
+    AC 07: Dự án không còn điểm hẹn nhận lịch thì ẩn nút đặt lịch. Nút "Xem lịch hẹn" trên sa bàn áp dụng theo từng nhà mẫu, theo quy tắc ở EP_BDIS.US02 AC 07; nhà mẫu khác của dự án vẫn đặt lịch được (AC 04).
+Logic xử lý | 
+  - MVP có một sa bàn; ô "Sa bàn ảo" mở thẳng sa bàn đó. Việc chọn dự án khi có từ hai dự án có sa bàn trở lên là Post-MVP (EP_BSAB.US02 AC 05).
+  - VinClub chỉ truyền mã dự án cho sa bàn. [Giả định] Không truyền thông tin định danh của khách vào nội dung do Vinhomes cung cấp.
+  - Thao tác bên trong sa bàn (xoay, phóng to, chọn phân khu) thuộc nội dung của Vinhomes, ngoài phạm vi.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã dự án, nguồn.
+  - Đầu ra: địa chỉ nội dung sa bàn; điểm hẹn đang nhận lịch của dự án; lịch hẹn đang mở của khách.
+Corner Cases | 
+  - Thiết bị không hiển thị được nội dung 3D → xử lý như AC 06.
+  - Hết phiên khi đang xem sa bàn → chỉ yêu cầu đăng nhập khi khách chạm nút đặt lịch.
+#### 5.2.4 Epic 6 - Từ Sa bàn ảo tới đặt lịch (phần lưu căn)
+Khách lưu căn ưng ý trên sa bàn và gửi kèm lịch hẹn. PRD Sa bàn (sẽ viết sau) sẽ thay thế hoặc làm rõ Epic này.
+Mã Epic: UF_MBDS.EP_BSAB
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BSAB.US02 | Là khách đang xem sa bàn, tôi muốn lưu căn ưng ý và gửi kèm lịch hẹn để buổi xem tập trung vào căn tôi quan tâm. | P2 | L
+#### US Detail
+##### EP_BSAB.US02 - Lưu căn ưng ý trên sa bàn và mang vào lịch hẹn
+Mục | Nội dung
+Mã US | EP_BSAB.US02
+Tên US | Lưu căn ưng ý trên sa bàn và mang vào lịch hẹn
+Mục tiêu của User | Là khách đang xem sa bàn, tôi muốn lưu căn ưng ý và gửi kèm lịch hẹn để buổi xem tập trung vào căn tôi quan tâm.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn hình Sa bàn, sheet "Xem nhà mẫu".
+  - Sa bàn của Vinhomes có thể trả về cho VinClub mã căn hoặc mẫu căn mà khách chọn [TBU - Vinhomes].
+Post-condition | 
+  - Căn đã lưu được gắn với khách; lịch hẹn được gửi kèm các căn khách chọn.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách chọn một căn trên sa bàn và lưu.
+  - Ở bước thông tin liên hệ, khách chọn căn đã lưu để gửi kèm.
+  - Vinhomes thấy căn gửi kèm trên lịch hẹn.
+Design/Mockup | Chưa có trên prototype. Khối "Trải nghiệm trước khi mua" (experience/hub.tsx) đã viết "lưu căn ưng ý" nhưng sa bàn chưa có thao tác lưu căn.
+Acceptance Criteria | AC 01: Khách lưu và bỏ lưu được căn; danh sách căn đã lưu còn nguyên ở lần mở sau.
+    AC 02: Ở bước thông tin liên hệ, khách chọn căn đã lưu để gửi kèm; không chọn vẫn gửi được lịch hẹn.
+    AC 03: Căn gửi kèm thuộc phạm vi dữ liệu chia sẻ và được nêu trong nội dung consent trước khi gửi.
+    AC 04: Căn không còn trong dữ liệu của Vinhomes thì ghi "không còn khả dụng" và không gửi kèm được.
+    AC 05: Khi có từ hai dự án có sa bàn trở lên, khách chọn dự án trước khi App mở sa bàn (chuyển từ MVP sang Post-MVP; MVP có một sa bàn).
+Logic xử lý | 
+  - Vinhomes là nguồn gốc của danh sách và tình trạng căn; VinClub chỉ lưu mã tham chiếu. Số căn lưu tối đa [TBU - Product].
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã dự án, mã căn hoặc mẫu căn từ sa bàn.
+  - Đầu ra: căn đã lưu; căn gửi kèm lịch hẹn.
+Corner Cases | 
+  - Sa bàn không trả được mã căn → không hiện thao tác lưu; đặt lịch vẫn như MVP.
+#### 5.2.5 Epic 7 - Chọn tư vấn viên và quyền lợi khi đến xem
+Khách chọn người tư vấn và biết quyền lợi của buổi xem.
+Mã Epic: UF_MBDS.EP_BADV
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BADV.US01 | Là khách đặt lịch, tôi muốn chọn tư vấn viên và biết quyền lợi khi đến xem để được đón tiếp đúng mong đợi. | P2 | M
+#### US Detail
+##### EP_BADV.US01 - Chọn tư vấn viên và xem quyền lợi khi đến xem
+Mục | Nội dung
+Mã US | EP_BADV.US01
+Tên US | Chọn tư vấn viên và xem quyền lợi khi đến xem
+Mục tiêu của User | Là khách đặt lịch, tôi muốn chọn tư vấn viên và biết quyền lợi khi đến xem để được đón tiếp đúng mong đợi.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › sheet "Xem nhà mẫu", chi tiết lịch hẹn.
+  - Vinhomes cung cấp danh sách tư vấn viên theo điểm hẹn và chính sách quyền lợi [TBU - Vinhomes].
+Post-condition | 
+  - Lịch hẹn ghi nhận tư vấn viên khách chọn (nếu có) và quyền lợi áp dụng.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Ở bước thông tin liên hệ, khách chọn một tư vấn viên hoặc để Vinhomes sắp xếp.
+  - App hiện quyền lợi áp dụng cho khách.
+  - Vinhomes xác nhận lịch hẹn kèm tư vấn viên.
+Design/Mockup | Chưa có trên prototype.
+Acceptance Criteria | AC 01: Khách không bắt buộc phải chọn tư vấn viên; mặc định là "Vinhomes sắp xếp".
+    AC 02: Nếu tư vấn viên khách chọn không thể nhận lịch ở khung giờ đó, Vinhomes đổi người khi xác nhận và khách được báo.
+    AC 03: Quyền lợi khi đến xem (theo hạng thành viên hoặc chương trình) chỉ hiện khi Vinhomes đã công bố; App không hiện quyền lợi chưa được duyệt.
+Logic xử lý | 
+  - Quy tắc phân công tư vấn viên và quy trình bán hàng sau buổi xem thuộc Vinhomes [TBU - Vinhomes]. Chia sẻ hạng thành viên cho Vinhomes phải được nêu trong consent.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã điểm hẹn, khung giờ, hạng của khách.
+  - Đầu ra: tư vấn viên nhận lịch; quyền lợi áp dụng.
+Corner Cases | 
+  - Tư vấn viên không còn làm việc tại điểm hẹn → lịch hẹn giữ nguyên, Vinhomes phân công người khác.
+#### 5.2.6 Epic 8 - Lối vào và thông tin dự án/nhà mẫu (phần màn hình Dự án BĐS)
+Story này thuộc giai đoạn sau (quyết định ngày 11/11/2026); nội dung giữ nguyên như v0.2.
+Mã Epic: UF_MBDS.EP_BDIS
+#### US List
+US_ID | User Story | Priority | Effort
+EP_BDIS.US02 | Là khách hàng, tôi muốn xem nhà mẫu nào đang nhận lịch và những điều cần biết trước khi hẹn để quyết định có đặt lịch hay không. | P0 | M
+#### US Detail
+##### EP_BDIS.US02 - Xem dự án và nhà mẫu đang nhận lịch
+Mục | Nội dung
+Mã US | EP_BDIS.US02
+Tên US | Xem dự án và nhà mẫu đang nhận lịch
+Mục tiêu của User | Là khách hàng, tôi muốn xem nhà mẫu nào đang nhận lịch và những điều cần biết trước khi hẹn để quyết định có đặt lịch hay không.
+Pre-condition | 
+  - Platform: App VinClub, tab Mua sắm › màn Dự án BĐS, màn thông tin điểm hẹn.
+  - Điểm hẹn do Vinhomes tạo ở EP_PBKG (PRD-MKP-07) và được duyệt ở EP_ABKG (PRD-MKP-06); nội dung do Vinhomes cung cấp.
+Post-condition | 
+  - Khách biết địa điểm, điều kiện và bước tiếp theo; có thể mở sa bàn hoặc sang bước chọn giờ.
+User Flow (Steps) | Actor: Khách (RL_CUS) · Hệ thống VinClub.
+  - Khách mở màn Dự án BĐS; hệ thống trả các điểm hẹn đang nhận lịch.
+  - Khách chọn một điểm hẹn và xem thông tin.
+  - Khách chạm "Đặt lịch xem" hoặc "Khám phá Sa Bàn".
+Design/Mockup | Chưa có trên prototype, cần thiết kế mới. Prototype tab Mua sắm › khối "Trải nghiệm trước khi mua" chỉ có thẻ mẫu "Vinhomes Ocean Park 3 · Đảo Ngọc" (experience/hub.tsx).
+Acceptance Criteria | AC 01: Màn Dự án BĐS chỉ liệt kê điểm hẹn đang nhận lịch. Mỗi dòng có ảnh, tên dự án, tên nhà mẫu, khu vực và "Còn khung giờ" hoặc "Hết khung giờ". Thứ tự do vận hành đặt. Khi khách có lịch hẹn đang mở, khối "Lịch hẹn của tôi" (EP_BMNG.US01 AC 07) nằm ở trên cùng màn này.
+    AC 02: Màn thông tin điểm hẹn có tên dự án, tên nhà mẫu, địa chỉ kèm chỉ đường, giờ đón khách, thời lượng buổi xem, lưu ý khi đến và hotline; nội dung [TBU - Vinhomes].
+    AC 03: Mục chưa có dữ liệu thì ẩn cả dòng. App không hiện giá bán, số căn còn lại hay ưu đãi nếu Vinhomes không cung cấp.
+    AC 04: Câu "Vinhomes sẽ gọi để xác nhận" hiện trước nút "Đặt lịch xem". [Giả định] MVP không thu phí hay đặt cọc trên App cho lịch hẹn; chính sách đặt cọc của Vinhomes, nếu có, [TBU - Vinhomes].
+    AC 05: Điều kiện tham gia là một nội dung văn bản do nhân sự vận hành nhập cho dịch vụ Xem nhà mẫu ở EP_ABKG (PRD-MKP-06, tab "Quy tắc"), theo nội dung Vinhomes cung cấp [TBU - Vinhomes]. App chỉ hiển thị nội dung này trên màn thông tin điểm hẹn; App không kiểm tra điều kiện của khách.
+    AC 06: Dự án có sa bàn thì có nút "Khám phá Sa Bàn" (EP_BSAB.US01); không có thì ẩn nút.
+    AC 07: Điểm hẹn hết khung giờ vẫn xem được thông tin; nút đặt lịch không bấm được và ghi "Hiện đã hết khung giờ". Khách có lịch hẹn đang mở tại đây thì nút chính là "Xem lịch hẹn" kèm nhãn trạng thái; quy tắc này chỉ quy định ở AC này và áp dụng theo từng nhà mẫu (EP_BSAB.US01 AC 07 dẫn tới đây). Khi màn Dự án BĐS bị bỏ qua (EP_BDIS.US01 AC 01), khối "Lịch hẹn của tôi" cũng xuất hiện trên màn thông tin điểm hẹn.
+    AC 08: Màn hình phân biệt rõ các trường hợp: đang tải, không có điểm hẹn nào ("Hiện chưa có nhà mẫu nhận lịch") và lỗi tải (có "Thử lại").
+Logic xử lý | 
+  - "Đang nhận lịch": dịch vụ Xem nhà mẫu đang bật, điểm hẹn đã duyệt và không tạm dừng (EP_ABKG). "Còn khung giờ": có ít nhất một khung giờ còn chỗ trong khoảng thời gian cho phép đặt trước.
+  - API: [TBU - thiết kế kỹ thuật]
+Data requirement | 
+  - Đầu vào: mã điểm hẹn.
+  - Đầu ra: dự án, nhà mẫu, địa chỉ, tọa độ, ảnh, giờ đón khách, thời lượng, điều kiện, lưu ý, hotline, có sa bàn hay không, tình trạng khung giờ.
+Corner Cases | 
+  - Nếu điểm hẹn bị tạm dừng khi khách đang xem, khi chạm "Đặt lịch xem", khách nhận thông báo "Nhà mẫu tạm ngừng nhận lịch" và quay về danh sách.
+  - Địa chỉ hoặc lưu ý được sửa sau khi khách đã gửi lịch hẹn → chi tiết lịch hẹn hiện nội dung mới; có báo khách hay không [TBU - Product].
+### 5.3 Error & Handling
+Giai đoạn 1: lỗi khi tải và gửi form được xử lý theo US_FRM_03 và EP_BREG.US01 (AC 02, AC 06, AC 08). Bảng dưới đây áp dụng từ giai đoạn sau.
+Trường hợp | Hành động hệ thống | Khách tiếp tục thế nào
+Chưa đăng nhập hoặc hết phiên | Yêu cầu đăng nhập; giữ điểm hẹn, khung giờ, thông tin đã nhập; không tự gửi. | Đăng nhập rồi tự chạm "Gửi lịch hẹn".
+Lỗi tải điểm hẹn hoặc khung giờ | Báo lỗi tải; không hiện dữ liệu cũ như còn chỗ. | Chạm "Thử lại".
+Khung giờ hết chỗ lúc gửi hoặc lúc đổi | Hệ thống không tạo mới hoặc đổi lịch hẹn; App tải lại danh sách. | Chọn khung khác; lịch hẹn đang đổi giữ khung cũ.
+Mất mạng khi gửi, đổi hoặc hủy | Hiện "Đang kiểm tra lịch hẹn"; tra lại theo mã chống gửi trùng. | Chờ kết quả; gửi lại không tạo lịch hẹn thứ hai.
+Đã có lịch hẹn đang mở ở điểm hẹn | Không tạo lịch hẹn mới; mở lịch hẹn hiện có. | Đổi hoặc hủy lịch hẹn hiện có.
+Không xác định được consent hoặc thiếu văn bản hiệu lực | Chặn gửi; không chuyển dữ liệu cho Vinhomes. | Thử lại sau hoặc liên hệ hỗ trợ.
+Quá hạn đổi, hủy | Ẩn hai nút đổi, hủy; hiện hotline của Vinhomes và câu giải thích. | Gọi Vinhomes.
+Vinhomes, VinClub hoặc hệ thống chuyển lịch hẹn sang trạng thái kết thúc hoặc đổi giờ cùng lúc khách thao tác | Từ chối thao tác của khách; hiện trạng thái mới. Việc Vinhomes vừa xác nhận không chặn thao tác của khách. | Xem lại lịch hẹn rồi quyết định.
+Điểm hẹn tạm ngừng nhận lịch | Không nhận lịch hẹn mới; lịch hẹn đang mở giữ nguyên, khách hủy được nhưng không đổi được sang khung giờ khác. | Chọn nhà mẫu khác hoặc quay lại sau; với lịch hẹn đang mở, chờ Vinhomes hoặc VinClub đổi giờ hoặc hủy.
+Sa bàn không tải được | Báo lỗi, có "Thử lại"; nút quay lại và nút đặt lịch vẫn dùng được. | Thử lại hoặc đặt lịch ngay.
+### 5.4 Engagement & Message Delivery
+Giai đoạn 1 không gửi thông báo về yêu cầu đăng ký. Các thông báo dưới đây áp dụng từ giai đoạn sau. Mỗi thông báo mang màn hình đích riêng, ghi ở cột "Điểm đến"; loại thông báo (lịch hẹn, nhắc nhở) chỉ quyết định biểu tượng (PRD-MKP-01 EP_MNTF). Thông báo đổi giờ và hủy nêu bên thực hiện.
+Nhóm thông tin | Điều kiện phát sinh | Nội dung cần thấy | Điểm đến
+Lịch hẹn đã gửi | Gửi thành công | Mã lịch hẹn, nhà mẫu, khung giờ, "Chờ xác nhận", "Vinhomes sẽ gọi xác nhận" | Chi tiết lịch hẹn
+Đã xác nhận | Vinhomes xác nhận | Khung giờ, nhà mẫu, địa chỉ, lưu ý khi đến | Chi tiết lịch hẹn
+Nhắc lịch | Tới thời điểm nhắc [TBU] | Khung giờ, địa chỉ, nút đổi hoặc hủy nếu còn hạn | Chi tiết lịch hẹn
+Đổi khung giờ | Bất kỳ bên nào đổi giờ: khách, Vinhomes (sau khi thống nhất với khách), VinClub | Khung cũ, khung mới, bên thực hiện, trạng thái sau khi đổi (Chờ xác nhận khi khách đổi; Đã xác nhận khi Vinhomes đổi; không đổi khi VinClub đổi) | Chi tiết lịch hẹn
+Lịch hẹn bị hủy | Bất kỳ bên nào hủy (khách, Vinhomes, VinClub), kể cả khi hệ thống tự động hủy theo quy tắc 10 | Bên thực hiện, lý do hiển thị cho khách; nút "Đặt lịch khác" trên chi tiết lịch hẹn mở màn thông tin điểm hẹn | Chi tiết lịch hẹn
+Khách không đến | Vinhomes ghi Khách không đến (hệ thống không tạo thông báo khi ghi Hoàn tất) | Trạng thái Khách không đến, liên kết hỗ trợ (EP_BMNG.US01 AC 05) | Chi tiết lịch hẹn
+Kết quả buổi hẹn được sửa | Vinhomes sửa kết quả đã ghi (một lần cho mỗi lịch hẹn, trong thời hạn [TBU]) | Trạng thái mới của lịch hẹn | Chi tiết lịch hẹn
+## 6. Success Metrics
+### 6.1 Customer Success Metrics
+Metric | Current | Target
+Giai đoạn 1: tỷ lệ gửi yêu cầu = số yêu cầu đăng ký gửi thành công / số lượt mở form. Các dòng dưới áp dụng từ giai đoạn sau. | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ gửi lịch hẹn = số lịch hẹn gửi thành công / số lượt mở bước chọn giờ | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ được xác nhận = số lịch hẹn Đã xác nhận / số lịch hẹn đã gửi | Chưa có số liệu ban đầu | [TBU]
+Thời gian từ lúc gửi đến khi lịch hẹn chuyển sang Đã xác nhận (trung vị) | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ đến xem = số lịch hẹn Hoàn tất / số lịch hẹn Đã xác nhận | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ lịch hẹn ở trạng thái Khách không đến trên số lịch hẹn Đã xác nhận | Chưa có số liệu ban đầu | [TBU]
+Tỷ lệ lịch hẹn bị Vinhomes hủy hoặc đổi khung giờ | Chưa có số liệu ban đầu | [TBU]
+Tỷ trọng lịch hẹn theo nguồn (ô Gian hàng, khối Trải nghiệm, sa bàn, gợi ý, khác) | Chưa có số liệu ban đầu | [TBU]
+### 6.2 How We'll Measure
+  - Giai đoạn 1: App ghi nhận sự kiện mở form và gửi form thành công. Hai dòng dưới đây áp dụng từ giai đoạn sau.
+  - Phía App ghi nhận các sự kiện: chạm lối vào (kèm nguồn), mở sa bàn, mở bước chọn giờ, đồng ý chia sẻ dữ liệu, gửi lịch hẹn và kết quả gửi, đổi, hủy lịch hẹn, mở thông báo.
+  - Phía hệ thống ghi nhận mọi lần chuyển trạng thái lịch hẹn, kèm thời điểm và bên thực hiện. Báo cáo tổng hợp thuộc PRD-MKP-06 EP_ARPT (Post-MVP).
+## 7. Risks & Assumptions
+### 7.1 Key Assumptions We're Making
+  - EP_BREG.US01 (giai đoạn 1): form "Đăng ký xem nhà mẫu" gồm các trường họ và tên, số điện thoại, email, dự án quan tâm, ngày xem mong muốn, ghi chú; sau khi gửi, dòng của dịch vụ trên hub không đổi và hub không hiển thị trạng thái của yêu cầu.
+  - Các giả định dưới đây áp dụng từ giai đoạn sau; chữ "MVP" trong đó chỉ phạm vi MVP của v0.2.
+  - Theo Quy ước chung (PRD-MKP-00), áp dụng cho cả PRD-MKP-05: mỗi khách có tối đa một lịch hẹn đang mở cho mỗi điểm hẹn; MVP nhân sự Vinhomes xử lý lịch hẹn trên Merchant Portal, chuyển tự động sang CRM là Post-MVP; trường nguồn có giá trị "Trang chủ" (PRD-MKP-05 Q16).
+  - EP_BDIS: chỉ có một điểm hẹn đang nhận lịch thì ô "Dự án BĐS" mở thẳng màn thông tin điểm hẹn đó, kèm khối lịch hẹn trên màn này; MVP không thu phí hay đặt cọc trên App.
+  - EP_BSAB.US01: nút "Đặt lịch xem nhà mẫu" trên sa bàn thuộc phần giao diện của VinClub, ngoài nội dung 3D; không truyền thông tin định danh của khách vào sa bàn.
+  - EP_BBOK.US01: App không hiện số chỗ còn lại; chọn khung giờ chưa giữ chỗ; một lịch hẹn chiếm một chỗ.
+  - EP_BBOK.US02: xin đồng ý chia sẻ dữ liệu ở mỗi lần gửi lịch hẹn mới; lịch hẹn không đi qua Form Marketing EP_MFRM.
+  - EP_BMNG: MVP chưa có danh sách lịch hẹn chung với lái thử; khách đổi khung giờ thì lịch hẹn về Chờ xác nhận; đổi, hủy không xin đồng ý chia sẻ thông tin lại, dù do bên nào thực hiện; chỉ lịch hẹn Đã xác nhận được nhắc.
+  - [Giả định] Lịch hẹn đã qua giờ hẹn mà chưa có kết quả nằm trong nhóm "Lịch sử" của khối "Lịch hẹn của tôi", như PRD-MKP-05 (EP_BMNG.US01 AC 09).
+### 7.2 Risks & Mitigation
+Risk | Impact | Mitigation
+Giai đoạn 1: Loyalty VX chưa xử lý xong D-01, D-02, D-03 và nút "Xuất dữ liệu" của US_FRM_07 trước go-live. | High | Theo dõi cùng Product Loyalty VX trước hạn 31/12/2026; cho tới khi D-02 được xử lý, nhân sự vận hành gộp yêu cầu trùng khi liên hệ. Các dòng dưới thuộc mô hình "Lịch hẹn" của giai đoạn sau.
+Vinhomes gọi xác nhận chậm hoặc không gọi; lịch hẹn của khách vẫn ở trạng thái Chờ xác nhận. | High | Chốt thời hạn xác nhận (Q5); hiện hotline ở chi tiết lịch hẹn; đo thời gian xác nhận; hiển thị danh sách việc cần xử lý trên Merchant Portal (EP_PBKG).
+Khung giờ trên VinClub lệch với lịch thực tế vì nhà mẫu còn nhận khách qua kênh khác. | High | Vinhomes cập nhật khung giờ trên Merchant Portal; mọi lần Vinhomes đổi, hủy đều báo khách.
+Văn bản consent chưa được duyệt kịp; Loyalty VX PRD01 ghi API chia sẻ dữ liệu với PnL hiện là bản mô phỏng (EP_ICNS.US02). | High | Chốt văn bản và phạm vi các trường dữ liệu trước khi phát triển (Q8); chặn gửi khi chưa có văn bản hiệu lực.
+Sa bàn của Vinhomes chưa sẵn sàng hoặc không đặt được nút của VinClub lên trên. | Medium | Đặt lịch không phụ thuộc sa bàn; lối vào từ ô "Dự án BĐS" và khối Trải nghiệm đủ cho MVP (Q11).
+Chưa có hạn của giai đoạn sau và chính sách của Vinhomes nên phạm vi có thể đổi. | Medium | Các giá trị được lưu dưới dạng tham số cấu hình; theo dõi mục 7.3.
+Khách đặt rồi không đến. | Medium | Nhắc lịch; đổi, hủy trong vài thao tác; chính sách với khách không đến nhiều lần do Vinhomes quyết định (Q6).
+### 7.3 Open Questions
+# | Câu hỏi cần chốt | Ai trả lời | Ảnh hưởng tới
+Q1 | Đã chốt ngày 11/11/2026: giai đoạn 1 (đăng ký xem nhà mẫu qua form) có hạn 31/12/2026. Hạn của giai đoạn sau: [TBU - chủ sản phẩm]. | Product Owner | Toàn bộ PRD
+Q2 | Nhà mẫu nào nhận lịch qua VinClub ở MVP? "Đảo Ngọc · Vinhomes Ocean Park 3" trên prototype là dữ liệu mẫu hay phạm vi thật? | Vinhomes | EP_BDIS.US02
+Q3 | Ai được đặt lịch; có phí hoặc đặt cọc không; tối đa bao nhiêu người đi cùng? | Vinhomes | EP_BDIS.US02, EP_BBOK.US01
+Q4 | Giờ đón khách, độ dài và sức chứa mỗi khung giờ, đặt trước sớm nhất và xa nhất bao lâu? | Vinhomes | EP_BBOK.US01
+Q5 | Thời hạn và số lần gọi xác nhận? Không liên hệ được khách thì xử lý thế nào? (Đã chốt ngày 11/11/2026: khi hết khung giờ hẹn mà lịch hẹn vẫn Chờ xác nhận, hệ thống tự động hủy; tới lúc đó Vinhomes được ghi Hoàn tất trực tiếp; quy tắc này có thể thay đổi theo API của Vinhomes và VinFast.) | Vinhomes | EP_BBOK.US03, EP_BMNG.US01, EP_BMNG.US03
+Q6 | Hạn đổi, hủy trước giờ hẹn; số lần đổi tối đa; hệ quả khi khách không đến nhiều lần? | Vinhomes | EP_BMNG.US01, EP_BMNG.US02
+Q7 | Thời điểm nhắc lịch; kênh ngoài thông báo trong tab? (Đã chốt ngày 11/11/2026: khách nhận thông báo khi Vinhomes ghi Khách không đến; hệ thống không tạo thông báo khi ghi Hoàn tất.) | Product Owner, Vinhomes | EP_BMNG.US03
+Q8 | Văn bản consent với Vinhomes: phạm vi trường, xin theo từng lịch hẹn hay một lần, thời hạn Vinhomes lưu dữ liệu, thu hồi consent có hủy lịch hẹn đang mở không? Quản lý ở EP_ACNS (PRD04) hay ở nội dung Consent của thương hiệu EP_CTPB.US02 (PRD06)? | Pháp chế, Product Loyalty VX | EP_BBOK.US02
+Q9 | Số điện thoại khác số hồ sơ có cần OTP không? Có cho đổi số của lịch hẹn đang mở không? | Product Owner, Bảo mật | EP_BBOK.US02, EP_BMNG.US02
+Q10 | Đã chốt ngày 11/11/2026: nhãn khách thấy ngay sau khi gửi là "Chờ xác nhận" ở mọi nơi; không dùng "Đã hẹn" cho lịch hẹn chưa được xác nhận. | Product Owner, Design | EP_BBOK.US03
+Q11 | Sa bàn: dự án nào có, nhúng bằng cách nào, VinClub có đặt được nút đặt lịch lên trên không, có trả được mã căn khách chọn không? (Đã chốt ngày 11/11/2026: Sa bàn sẽ có PRD riêng, sẽ viết sau; PRD đó trả lời các câu hỏi này và thay thế hoặc làm rõ EP_BSAB. Nút đặt lịch trên Sa bàn bị ẩn cho tới khi có PRD Sa bàn.) | Vinhomes, Tech Lead | EP_BSAB.US01, EP_BSAB.US02
+Q12 | Khối "Trải nghiệm trước khi mua" đang viết "lưu căn ưng ý" trong khi lưu căn là Post-MVP. Có sửa câu chữ cho MVP không? | Product Owner (EP_MEXP) | EP_BSAB.US02
+Q13 | Đã chốt ngày 11/11/2026: giai đoạn 1 dùng form thu lead của Loyalty VX và nhân sự vận hành VinClub chuyển yêu cầu cho Vinhomes theo cách thủ công; giai đoạn sau làm cùng lúc webhook (US_FRM_08 đến US_FRM_10) và mô hình "Lịch hẹn". | Tech Lead, Vinhomes | EP_BREG.US01, EP_BBOK.US02, EP_BBOK.US03
+Q14 | Có cần danh sách lịch hẹn chung với lái thử không? Lịch hẹn đã kết thúc lưu bao lâu? | Product Owner | EP_BMNG.US01
+Q15 | Nội dung đồng ý Chính sách quyền riêng tư của VinClub trên form có bao gồm việc chia sẻ thông tin liên hệ với Vinhomes không? | Pháp chế | EP_BREG.US01
+Q16 | Form có nhận được giá trị chọn sẵn (dự án) từ lối vào hay không? | Product Loyalty VX | EP_BREG.US01
+## 8. Timeline & Milestones
+Đã chốt ngày 11/11/2026: giai đoạn 1 (đăng ký xem nhà mẫu qua form) có hạn 31/12/2026, cùng hạn với dịch vụ lái thử (PRD-MKP-05). Giai đoạn sau chưa có hạn: [TBU - chủ sản phẩm].
+Milestone | Key Deliverables | Target Date
+Chốt phạm vi giai đoạn 1 | Trả lời Q15, Q16 (Q1 đã chốt) | [TBU]
+Giai đoạn sau: chốt chính sách và consent | Vinhomes trả lời Q2 đến Q7, Q11; Pháp chế duyệt văn bản consent (Q8) | [TBU]
+Thiết kế | Giai đoạn 1: lối vào form trên hub. Giai đoạn sau: màn Dự án BĐS, màn thông tin điểm hẹn, thông tin liên hệ, kết quả, chi tiết lịch hẹn, đổi, hủy, nút đặt lịch trên sa bàn | [TBU]
+Portal sẵn sàng | Giai đoạn 1: form "Đăng ký xem nhà mẫu" được tạo, có danh sách dự án, được bật và gắn vào hub (PRD-MKP-06 EP_ALED, EP_AHUB). Giai đoạn sau: phần đặt lịch của PRD-MKP-06 EP_ABKG và PRD-MKP-07 EP_PBKG | [TBU]
+Go-live giai đoạn 1 (MVP) | Hai story ở mục 5.1: EP_BDIS.US01, EP_BREG.US01 | 31/12/2026
+Giai đoạn sau (Post-MVP) | Các Epic ở mục 5.2; chuyển lead tự động qua webhook (US_FRM_08 đến US_FRM_10) | [TBU - chủ sản phẩm]
+## 9. Stakeholders & Team
+Role | Name | Responsibility
+Product Owner tab Mua sắm | Khue Tran | Chốt phạm vi, hạn, ưu tiên và các câu hỏi mở.
+Đầu mối kinh doanh Vinhomes | [TBU] | Giải đáp các câu hỏi về chính sách đặt lịch; cung cấp thông tin nhà mẫu, khung giờ và sa bàn; tổ chức việc xác nhận lịch hẹn.
+Pháp chế / Privacy | [TBU] | Duyệt văn bản consent và phạm vi dữ liệu chia sẻ với Vinhomes.
+Product Loyalty VX | [TBU] | Xác nhận cách dùng EP_ICNS, EP_ACNS, EP_MFRM, EP_MWHK, EP_MTPL.
+Design, Tech Lead, QA | [TBU] | Thiết kế các màn chưa có trên prototype; thiết kế kỹ thuật; kiểm thử theo AC.
+Vận hành VinClub, CSKH | [TBU] | Cấu hình dịch vụ trên Admin Portal; hỗ trợ khách về lịch hẹn.
+## 10. PRD Quality Checklist
+  -  Mỗi User Story có mục tiêu, điều kiện, luồng, AC, logic, dữ liệu và tình huống cần xử lý.
+  -  Quy tắc của giai đoạn 1 và mô hình "Lịch hẹn" của giai đoạn sau theo Quy ước chung (PRD-MKP-00) mục 4.4, thống nhất với PRD-MKP-05.
+  -  Mọi chính sách của Vinhomes chưa có đều ghi [TBU] và có trong mục 7.3; mọi [Giả định] ở mục 5 có trong mục 7.1.
+  -  Giai đoạn 1: không màn hình nào gọi yêu cầu đăng ký là lịch hẹn. Giai đoạn sau: không màn nào trình bày lịch hẹn Chờ xác nhận như Đã xác nhận.
+  -  Số liệu lấy từ prototype đều ghi là giá trị prototype, cần chốt.
+## A. Competitive Analysis & UX Benchmark
+### A.1 Key Competitors
+Chưa có nghiên cứu đối thủ đã xác nhận. Nhóm sản phẩm nên khảo sát: kênh đặt lịch xem nhà mẫu của các chủ đầu tư, nền tảng môi giới bất động sản có đặt lịch xem nhà.
+### A.2 User Journey Comparison
+Step | Hiện tại | Tab Mua sắm | Điều cần kiểm chứng
+Tìm nhà mẫu, hẹn giờ | Chưa có trong VinClub; cách khách đang hẹn với Vinhomes [TBU - Vinhomes] | Màn Dự án BĐS, sa bàn, chọn khung giờ còn chỗ | Khung giờ cố định có khớp cách nhà mẫu đón khách không
+Xác nhận, đổi, hủy | [TBU - Vinhomes] | Vinhomes gọi; trạng thái hiện trên App; khách tự đổi, hủy trong hạn | Thời gian chờ xác nhận và hạn đổi, hủy khách chấp nhận được
+### A.3 UX/UI Benchmark
+Chưa thực hiện. Khi khảo sát cần xem cách thể hiện trạng thái chờ xác nhận, cách xin đồng ý chia sẻ dữ liệu và cách báo thay đổi lịch.
+### A.4 Opportunity & Differentiation
+  - Khách đã có tài khoản VinClub nên không phải nhập lại thông tin liên hệ.
+  - Sa bàn, đặt lịch, trạng thái lịch hẹn và thông báo nằm cùng một tab với vé và ưu đãi của khách.
+## B. Evidences & Ref
+  - Quy ước chung (PRD-MKP-00) dùng chung của bộ PRD tab Mua sắm (10/11/2026): ranh giới, mã Epic, mô hình "Lịch hẹn", quy tắc đặt lịch dùng chung.
+  - Prototype, nhánh mua-sam-review: app/(vinclub)/vinclub-home/events.tsx (EventsPage, BOOKING, hubSlots, booked, goStore, PICKS, màn hình sa bàn); app/(vinclub)/vinclub-home/experience/hub.tsx; trang nhúng app/(vinpay)/vinclub/world-3d.
+  - REWORK-PLAN.md §13, §25; app/(vinclub)/vinclub-home/IA.md mục 4 và mục 7 (B3 2.2.1 "Sa bàn, đặt lịch", 31/12/2026).
+  - Loyalty VX: PRD_Form_thu_lead (US_FRM_01 đến US_FRM_10); PRD01 EP_ICNS; PRD04 EP_ACNS; PRD06 EP_MFRM, EP_MWHK, EP_MTPL, EP_CTPB.
+  - Trong bộ: PRD-MKP-01 (EP_MSTO, EP_MEXP, EP_MPIK, EP_MNTF), PRD-MKP-05, PRD-MKP-06 (EP_ABKG), PRD-MKP-07 (EP_PBKG). Project Charter VCL-WS3-Marketplace.
+

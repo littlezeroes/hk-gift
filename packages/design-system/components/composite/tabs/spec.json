@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "tabs",
+  "name": "Tabs",
+  "tier": "composite",
+  "purpose": "Compose the existing Radix tabs and list variants.",
+  "props": {
+    "className": {
+      "type": "string",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing native/primitive compatibility where supported; use the semantic defaults in new callers."
+    },
+    "orientation": {
+      "type": "enum",
+      "enum": ["horizontal", "vertical"],
+      "default": "horizontal"
+    },
+    "variant": {
+      "type": "enum",
+      "enum": ["default", "line"],
+      "default": "default",
+      "description": "TabsList only."
+    }
+  },
+  "states": [
+    "horizontal",
+    "vertical",
+    "default",
+    "line",
+    "active",
+    "inactive",
+    "disabled",
+    "focus-visible"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-border-focus-ring": "color-border-focus-ring",
+    "color-border-primary": "color-border-primary",
+    "color-component-input-shadow-soft": "color-component-input-shadow-soft",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "motion-control-duration": "motion-control-duration",
+    "motion-control-easing": "motion-control-easing",
+    "radius-input-corner": "radius-input-corner",
+    "radius-input-key": "radius-input-key",
+    "size-inputs-control": "size-inputs-control",
+    "size-inputs-focus-halo": "size-inputs-focus-halo",
+    "size-inputs-focus-stroke": "size-inputs-focus-stroke",
+    "size-inputs-icon": "size-inputs-icon",
+    "size-inputs-stroke": "size-inputs-stroke",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-stack-sm": "space-stack-sm",
+    "type-control-label-weight": "type-control-label-weight",
+    "type-input-text-line-height": "type-input-text-line-height",
+    "type-input-text-size": "type-input-text-size"
+  },
+  "spacing": [
+    {
+      "relation": "inline sm within tabs",
+      "level": 1,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "inline xs within tabs",
+      "level": 1,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "stack sm within tabs",
+      "level": 1,
+      "token": "space-stack-sm"
+    }
+  ],
+  "rules": ["R-no-hardcode", "R-tier-dependency", "R-touch-target"],
+  "decisions": ["DS-20261123-01", "DS-20261123-06"],
+  "a11y": {
+    "minTouchTarget": "size-touch-target",
+    "labels": "Preserve existing accessible names, roles, invalid/disabled attributes, keyboard navigation and focus behavior. Native date picker and Radix/DayPicker own their existing interactions.",
+    "compactControls": "Compact intrinsic controls retain their dimensions; callers own adequate touch areas where no enlarged target exists.",
+    "compatibility": "Inherited class/style, rendering, locale, offsets, delays and custom slot APIs remain supported where declared by the original TSX signatures."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "list",
+      "required": false
+    },
+    {
+      "slot": "trigger",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    }
+  ]
+}

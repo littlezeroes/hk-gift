@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "chart",
+  "name": "ChartContainer",
+  "tier": "composite",
+  "purpose": "Render the existing Recharts container, configured colors, tooltip and legend.",
+  "props": {
+    "config": {
+      "type": "object",
+      "description": "Existing TypeScript signature: ChartConfig."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing TypeScript signature: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>[\"children\"]."
+    },
+    "initialDimension": {
+      "type": "object",
+      "description": "Existing TypeScript signature: {\n    width: number;\n    height: number;\n  }.",
+      "default": {
+        "width": 320,
+        "height": 200
+      }
+    },
+    "hideLabel": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideIndicator": {
+      "type": "boolean",
+      "default": false
+    },
+    "indicator": {
+      "type": "enum",
+      "enum": [
+        "line",
+        "dot",
+        "dashed"
+      ],
+      "default": "dot"
+    },
+    "nameKey": {
+      "type": "string"
+    },
+    "labelKey": {
+      "type": "string"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": [
+    "no-color-config",
+    "color-config",
+    "tooltip-inactive",
+    "tooltip-empty",
+    "tooltip-active",
+    "dot",
+    "line",
+    "dashed",
+    "label-hidden",
+    "indicator-hidden",
+    "legend-empty",
+    "legend-top",
+    "legend-bottom"
+  ],
+  "tokens": {
+    "color-background-surface-primary": "color-background-surface-primary",
+    "color-background-surface-secondary": "color-background-surface-secondary",
+    "color-border-primary": "color-border-primary",
+    "color-component-rest-shadow": "color-component-rest-shadow",
+    "color-foreground-primary": "color-foreground-primary",
+    "color-foreground-tertiary": "color-foreground-tertiary",
+    "radius-checkbox": "radius-checkbox",
+    "radius-label": "radius-label",
+    "size-avatar-badge-md": "size-avatar-badge-md",
+    "size-badge-dot": "size-badge-dot",
+    "size-badge-indicator-dot": "size-badge-indicator-dot",
+    "size-button-stroke": "size-button-stroke",
+    "size-focus-offset": "size-focus-offset",
+    "size-home-indicator-height": "size-home-indicator-height",
+    "size-icon-md": "size-icon-md",
+    "size-inputs-menu-minimum": "size-inputs-menu-minimum",
+    "size-rest-chart-initial-height": "size-rest-chart-initial-height",
+    "size-rest-chart-initial-width": "size-rest-chart-initial-width",
+    "size-status-battery-cap-width": "size-status-battery-cap-width",
+    "size-status-glyph-height": "size-status-glyph-height",
+    "size-surface-shadow-extent": "size-surface-shadow-extent",
+    "space-button-press-block": "space-button-press-block",
+    "space-card-padding": "space-card-padding",
+    "space-header-trailing-offset": "space-header-trailing-offset",
+    "space-inline-sm": "space-inline-sm",
+    "space-inline-xs": "space-inline-xs",
+    "space-screen-top": "space-screen-top",
+    "space-section-title": "space-section-title",
+    "type-body-xs": "type-body-xs",
+    "type-caption-2xs": "type-caption-2xs",
+    "type-rest-chart-mono": "type-rest-chart-mono",
+    "type-title-m-subtle": "type-title-m-subtle"
+  },
+  "spacing": [
+    {
+      "relation": "Existing button press block",
+      "level": 2,
+      "token": "space-button-press-block"
+    },
+    {
+      "relation": "Existing card padding",
+      "level": 2,
+      "token": "space-card-padding"
+    },
+    {
+      "relation": "Existing header trailing offset",
+      "level": 2,
+      "token": "space-header-trailing-offset"
+    },
+    {
+      "relation": "Existing inline sm",
+      "level": 2,
+      "token": "space-inline-sm"
+    },
+    {
+      "relation": "Existing inline xs",
+      "level": 2,
+      "token": "space-inline-xs"
+    },
+    {
+      "relation": "Existing screen top",
+      "level": 2,
+      "token": "space-screen-top"
+    },
+    {
+      "relation": "Existing section title",
+      "level": 2,
+      "token": "space-section-title"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "div-2",
+      "required": false
+    },
+    {
+      "slot": "div-3",
+      "required": false
+    },
+    {
+      "slot": "div-4",
+      "required": false
+    },
+    {
+      "slot": "div-5",
+      "required": false
+    },
+    {
+      "slot": "div-6",
+      "required": false
+    },
+    {
+      "slot": "itemConfig.icon-7",
+      "required": false
+    },
+    {
+      "slot": "div-8",
+      "required": false
+    },
+    {
+      "slot": "div-9",
+      "required": false
+    },
+    {
+      "slot": "div-10",
+      "required": false
+    },
+    {
+      "slot": "span-11",
+      "required": false
+    },
+    {
+      "slot": "span-12",
+      "required": false
+    },
+    {
+      "slot": "div-13",
+      "required": false
+    },
+    {
+      "slot": "div-14",
+      "required": false
+    },
+    {
+      "slot": "itemConfig.icon-15",
+      "required": false
+    },
+    {
+      "slot": "div-16",
+      "required": false
+    }
+  ]
+}

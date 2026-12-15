@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "qr-graphic",
+  "name": "QRGraphic",
+  "tier": "composite",
+  "purpose": "Render a supplied QR payload or the shipped camera finder and its labelled controls.",
+  "props": {
+    "payload": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string"
+    },
+    "corners": {
+      "type": "string"
+    },
+    "infoLabel": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "uploadLabel": {
+      "type": "string"
+    },
+    "infoGlyph": {
+      "type": "object"
+    },
+    "uploadGlyph": {
+      "type": "object"
+    },
+    "onShowInfo": {
+      "type": "object"
+    },
+    "onUpload": {
+      "type": "object"
+    }
+  },
+  "states": [
+    "before-effect",
+    "generated",
+    "theme-regeneration"
+  ],
+  "tokens": {
+    "root.fill": "color-foreground-white",
+    "root.text-color": "color-foreground-black",
+    "root.size": "size-rest-qr-export",
+    "window.size": "x-qr-graphic-scanner-window",
+    "window.radius": "x-qr-graphic-scanner-window-radius",
+    "window.fill": "color-background-contextual-overlay",
+    "window.gap": "space-section-gap",
+    "window.gap@optical": "space-detail-gap",
+    "controls.width": "x-qr-graphic-scanner-controls-width",
+    "info.gap": "space-inline-sm",
+    "info.height": "size-chip-md",
+    "info.padding-inline": "space-inline-lg",
+    "info.padding-inline@leading": "space-card-padding",
+    "info.radius": "radius-media-round",
+    "info.text-color": "color-foreground-white",
+    "info.stroke": "color-component-surface-highlight-pigment",
+    "info.gap@optical": "space-detail-stack",
+    "instructions.gap": "space-stack-md",
+    "upload.radius": "radius-chip",
+    "upload.padding-block": "space-stack-md",
+    "upload.padding-inline": "space-section-gap",
+    "root.text-color@fallback": "color-foreground-primary"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve shipped labels, roles, keyboard behavior and caller native props. Decorative artwork keeps existing aria-hidden; caller-provided labels remain caller-owned."
+  },
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "window",
+      "required": false
+    },
+    {
+      "slot": "corners",
+      "required": false
+    },
+    {
+      "slot": "controls",
+      "required": false
+    },
+    {
+      "slot": "info",
+      "required": false
+    },
+    {
+      "slot": "instructions",
+      "required": false
+    },
+    {
+      "slot": "upload",
+      "required": false
+    }
+  ]
+}

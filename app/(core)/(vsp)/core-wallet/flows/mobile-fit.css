@@ -1,0 +1,6 @@
+/* R6: keep the DLS status bar at the same position on touch devices and desktop previews.
+ * The embedding host may explicitly own it via hostStatus=1; Phone never guesses by pointer type. */
+@media (max-width: 500px) and (pointer: coarse) {
+  [data-core-phone], :is([class*="flows-module"],[class*="flows_"])[class*="phone"], :is([class*="payment-journey-module"],[class*="payment-journey_"]), :is([class*="history-module"],[class*="history_"])[class*="phone"], main.max-w-\[390px\]:is([class*="flows-module"],[class*="flows_"]) { max-width: none !important; width: 100% !important; }
+  .w-\[139px\].h-\[5px\], [data-slot="screen-system-home-bar"] { display: none !important; }
+}

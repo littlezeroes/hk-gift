@@ -1,0 +1,4 @@
+/* Keep the safe area inside the white content sheet at the end of scroll. */
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .d20-content{padding-bottom:0;min-height:100%}
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .s20-scene{padding-bottom:0;flex:1}
+html:is([data-v10="V11"],[data-v10="V12"],[data-v10="V13"]) .home-copy .d20-phone .s20-content-sheet{margin-bottom:0;flex:1;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}

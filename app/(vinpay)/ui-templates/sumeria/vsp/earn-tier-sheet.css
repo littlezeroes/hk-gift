@@ -1,0 +1,50 @@
+/* Sheet Lợi suất Sinh lời (TI-earn-sheet). User Huy 01/12: "tài xế cần clear rõ hạng + lãi của tôi, lãi cao nhất, cần làm gì cho từng hạng";
+   01/12 chiều: "chưa ok, cần clean hơn" — thẻ Lãi của bạn có shadow; các hạng chia tab, mặc định mở hạng tiếp theo; vòng 3: tab = 4 ô SelectBox có ảnh hạng, bỏ chữ "Lãi của bạn", điều kiện 1 dòng + check tròn đặc.
+   Khung = BottomSheet + SheetHeader + SelectBox + Badge + Button của DLS; file này chỉ dàn nội dung trong thân sheet, không chạm style component. */
+/* Huy 03/12 "chuyển qua fullscreen là okie": màn full phủ Ví (cùng lớp với Chi tiết giao dịch .wd-detail), thân cuộn, lề màn. */
+.ets-screen{position:absolute;inset:0;z-index:1100;display:flex;flex-direction:column;background:var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-primary)}
+.ets-screen>.ets-body{flex:1;min-height:0;overflow-y:auto;padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) var(--vp-space-section-gap)}
+
+/* user 02/12 "quá rối ren": bố cục phẳng — tên hạng + lợi suất · danh sách mức lãi · tab hạng tiếp theo · điều kiện từng dòng · inform. */
+.ets .ets-title{margin:0 0 var(--vp-space-8);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+.ets .ets-tier{display:flex;flex-direction:column;gap:var(--vp-space-8);padding:0 0 var(--vp-space-24)}
+.ets .ets-tier-head{display:flex;align-items:center;gap:var(--vp-space-12)}
+.ets .ets-tier-head>span{display:flex;flex-direction:column;gap:var(--vp-space-2)}
+.ets .ets-tier-head b{font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+.ets .ets-tier-head small{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);color:var(--vp-color-foreground-secondary)}
+.ets .ets-conds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--vp-space-8)}
+.ets .ets-conds>li{display:flex;align-items:center;gap:var(--vp-space-8);font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);color:var(--vp-color-foreground-primary)}
+.ets .ets-conds>li>svg{flex:none;color:var(--vp-color-border-bold-primary)}
+.ets .ets-conds>li:not([data-met])>span{color:var(--vp-color-foreground-secondary)}
+.ets .ets-conds>li[data-met]>svg{color:var(--vp-color-foreground-success)}
+
+/* user 02/12 "cái này là card": thẻ hạng của bạn — cùng nền xanh lục đậm thẻ Sinh lời (quiet luxury), chữ trắng. */
+.ets .ets-mine{display:flex;align-items:center;gap:var(--vp-space-12);margin:var(--vp-space-4) 0 var(--vp-space-24);padding:var(--vp-space-16);border-radius:var(--vp-radius-12);color:var(--vp-color-foreground-white);background:linear-gradient(112deg,transparent 18%,rgb(from var(--vp-color-component-wallet-earn-emerald-highlight) r g b / .18) 41%,rgb(from var(--vp-color-component-wallet-earn-emerald-highlight) r g b / .03) 49%,transparent 60%),radial-gradient(130% 100% at 0% 110%,var(--vp-color-background-contextual-black),transparent 65%),url("/vinclub-design/cards/machined/greenblack-field.webp") center/140% no-repeat,var(--vp-color-component-wallet-earn-emerald-shade);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) color-mix(in srgb,var(--vp-color-component-wallet-earn-emerald-highlight) 35%,transparent),inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .15);box-shadow:inset 0 0 0 1px var(--vp-color-component-wallet-glass-edge)}
+.ets .ets-mine>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-2)}
+.ets .ets-mine small{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);color:color-mix(in srgb,var(--vp-color-foreground-white) 72%,transparent)}
+.ets .ets-mine strong{font-family:var(--vp-type-title-l-family);font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);font-weight:var(--vp-type-title-l-weight);font-variant-numeric:tabular-nums}
+.ets .ets-mine strong em{font-style:normal;font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);font-weight:400;color:color-mix(in srgb,var(--vp-color-foreground-white) 72%,transparent);margin-left:var(--vp-space-2)}
+/* tab hạng: logo trên tên, %/năm nhỏ dưới; tab chọn đậm + gạch chân, tab khác mờ. */
+.ets .ets-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 var(--vp-space-16);box-shadow:inset 0 -1px 0 var(--vp-color-border-primary)}
+.ets .ets-tabs>button{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-2);padding:var(--vp-space-4) 0 var(--vp-space-12);background:none;border:0;cursor:pointer;font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);color:var(--vp-color-foreground-secondary)}
+.ets .ets-tabs>button>span{font-weight:var(--vp-type-title-s-weight)}
+.ets .ets-tabs>button>small{font-size:var(--vp-type-caption-m-size);color:var(--vp-color-foreground-tertiary);font-variant-numeric:tabular-nums}
+.ets .ets-tabs>button:not([aria-selected=true]) .earn-tier-art{opacity:.55}
+.ets .ets-tabs>button[aria-selected=true]{color:var(--vp-color-foreground-primary)}
+.ets .ets-tabs>button[aria-selected=true]::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:2px;border-radius:2px;background:var(--vp-color-foreground-primary)}
+.ets .ets-tabs>button:focus-visible{outline:2px solid var(--vp-color-foreground-info);outline-offset:-2px;border-radius:var(--vp-radius-8)}
+/* Huy 10/12 "cái này cần thưa hơn" (sheet Lợi suất Sinh lời): nới nhịp dọc — thẻ hạng → tiêu đề, tiêu đề → tab, tab → điều kiện, giữa các điều kiện. */
+.ets .ets-mine{margin-bottom:var(--vp-space-32)}
+.ets .ets-title{margin-bottom:var(--vp-space-16)}
+.ets .ets-tabs{margin-bottom:var(--vp-space-24)}
+.ets .ets-tabs>button{gap:var(--vp-space-4);padding-bottom:var(--vp-space-16)}
+.ets .ets-tier{gap:var(--vp-space-16);padding-bottom:var(--vp-space-32)}
+.ets .ets-conds{gap:var(--vp-space-16)}
+/* Huy 15/12 "Hạng Cơ bản · 5,0%/năm … cái này phải to hơn": thẻ hạng hiện tại to như mặt thẻ (tỉ lệ thẻ ví), số lãi cỡ title-xl, huy hiệu 112. */
+.ets .ets-mine.ets-mine{aspect-ratio:1.9;padding:var(--vp-space-20) var(--vp-space-20);border-radius:var(--vp-radius-card-medium);align-items:center}
+.ets .ets-mine.ets-mine>span{gap:var(--vp-space-8)}
+.ets .ets-mine.ets-mine strong{font-family:var(--vp-type-title-xl-family);font-size:var(--vp-type-title-xl-size);line-height:var(--vp-type-title-xl-line-height);font-weight:var(--vp-type-title-xl-weight)}
+/* Huy 15/12 "cái này ko cần card xanh card xám chữ đen là dc": thẻ hạng hiện tại nền xám, chữ đen. */
+.ets .ets-mine.ets-mine.ets-mine{background:var(--vp-color-background-surface-secondary)!important;color:var(--vp-color-foreground-primary)!important;box-shadow:none!important}
+.ets .ets-mine.ets-mine.ets-mine small,.ets .ets-mine.ets-mine.ets-mine strong em{color:var(--vp-color-foreground-secondary)!important}
+.ets .ets-mine.ets-mine.ets-mine::before,.ets .ets-mine.ets-mine.ets-mine::after{display:none!important}

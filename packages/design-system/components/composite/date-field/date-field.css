@@ -1,0 +1,38 @@
+/* Date picker trigger slots and states; contract: ./spec.json (ARCHITECTURE §4). */
+@layer utilities {
+.vp-date-field { width: 100%; }
+.vp-date-field-container {
+  width: 100%; min-height: var(--vp-x-date-field-field-height); border-radius: var(--vp-radius-field);
+  border: var(--vp-x-date-field-stroke) solid var(--vp-color-border-primary);
+  display: flex; align-items: center; gap: var(--vp-space-stack-lg);
+  padding-inline: var(--vp-space-input-inline-inset); padding-block: var(--vp-space-input-block-inset);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(--vp-motion-control-easing); transition-duration: var(--vp-motion-input-control-duration); cursor: pointer;
+}
+.vp-date-field-content { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: var(--vp-space-input-label-gap); }
+.vp-date-field-label {
+  font-size: var(--vp-type-input-helper-size); line-height: var(--vp-type-input-helper-line-height);
+  font-weight: var(--vp-type-input-helper-weight); flex-shrink: 0; color: var(--vp-color-foreground-secondary);
+}
+.vp-date-field-value {
+  font-size: var(--vp-type-control-label-size); line-height: var(--vp-type-control-label-line-height);
+  font-weight: var(--vp-type-control-label-weight); color: var(--vp-color-foreground-primary);
+}
+.vp-date-field-input {
+  position: absolute; width: var(--vp-x-date-field-stroke); height: var(--vp-x-date-field-stroke); padding: 0;
+  margin: calc(-1 * var(--vp-space-inline-xs) / 4); overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;
+}
+.vp-date-field-calendar { width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); flex-shrink: 0; color: var(--vp-color-foreground-secondary); }
+.vp-date-field-help {
+  margin-top: var(--vp-space-inline-xs); padding-inline: calc(var(--vp-space-input-inline-inset) + var(--vp-x-date-field-stroke));
+  font-size: var(--vp-type-input-helper-size); line-height: var(--vp-type-input-helper-line-height);
+  font-weight: var(--vp-type-input-helper-weight); color: var(--vp-color-foreground-secondary);
+}
+.vp-date-field[data-disabled] .vp-date-field-container { cursor: not-allowed; }
+.vp-date-field[data-disabled]:not([data-error]):not([data-focused]) .vp-date-field-container { border-color: var(--vp-color-disabled-border); background: var(--vp-color-background-surface-secondary); }
+.vp-date-field[data-placeholder] .vp-date-field-value { color: var(--vp-color-foreground-placeholder); }
+.vp-date-field[data-disabled] :is(.vp-date-field-label,.vp-date-field-value,.vp-date-field-calendar) { color: var(--vp-color-disabled-foreground); }
+.vp-date-field[data-focused] .vp-date-field-container { border-color: var(--vp-color-border-focus-ring); box-shadow: inset 0 0 0 var(--vp-x-date-field-stroke) var(--vp-color-border-focus-ring); }
+.vp-date-field[data-error] .vp-date-field-container { border-color: var(--vp-color-background-contextual-danger); box-shadow: none; }
+.vp-date-field[data-error] :is(.vp-date-field-label,.vp-date-field-help) { color: var(--vp-color-background-contextual-danger); }
+}

@@ -1,0 +1,1 @@
+app/(core)/(vsp)/core-wallet/flows/_title-choice.tsx:15 — ảnh dấu trong tiêu đề — ImageFrame thêm phần tử bao, làm mất selector ảnh con trực tiếp dùng cho view transition; giữ ảnh hiện tại để bảo toàn hiệu ứng.

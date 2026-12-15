@@ -1,0 +1,141 @@
+/* A finish on the original component library, scoped to this clone only.
+   Structural layout, original navigation, assets, shader and motion stay owned
+   by ../page. Materials derive from its semantic/brand token palette. */
+.nc-premium {
+  --nc-metal-light: var(--color-grey-00);
+  --nc-metal-dark: var(--color-grey-1000);
+  --nc-champagne: var(--brand-vinclub-gold, var(--color-orange-200));
+  --nc-wine: var(--brand-vinclub-primary-red, var(--color-red-800));
+}
+
+/* Membership stays black anodized metal, with the real tier emblem and chip.
+   Tilt belongs only to the Home face, never the animated shared-element shell. */
+.nc-premium #vinclub-home .vk-phone .vl-tier-panel[data-metal] {
+  border-radius: var(--radius-14);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--nc-metal-light) 28%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--nc-metal-dark) 65%, transparent),
+    inset 1px 0 0 color-mix(in srgb, var(--nc-champagne) 14%, transparent),
+    0 14px 30px color-mix(in srgb, var(--nc-metal-dark) 22%, transparent);
+}
+.nc-premium #vinclub-home .vk-phone .vl-balance-top .vl-tier-face {
+  transform: perspective(700px) rotateX(var(--nc-rx, 0deg)) rotateY(var(--nc-ry, 0deg));
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.nc-premium #vinclub-home .vk-phone .vl-tier-panel[data-metal]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--nc-light-x, 85%) var(--nc-light-y, 5%), color-mix(in srgb, var(--nc-metal-light) 18%, transparent), transparent 56%),
+    linear-gradient(115deg,
+      transparent calc(var(--nc-light-x, 85%) - 30%),
+      color-mix(in srgb, var(--nc-champagne) 8%, transparent) calc(var(--nc-light-x, 85%) - 12%),
+      color-mix(in srgb, var(--nc-metal-light) 18%, transparent) var(--nc-light-x, 85%),
+      transparent calc(var(--nc-light-x, 85%) + 30%));
+  opacity: .32;
+  mix-blend-mode: screen;
+  transition: opacity 220ms ease;
+}
+.nc-premium #vinclub-home .vk-phone .vl-tier-panel[data-premium-engaged]::before { opacity: .9; }
+.nc-premium #vinclub-home .vk-phone .vl-tier-panel[data-metal] .vl-tier-holder {
+  letter-spacing: 1.4px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* A clear material boundary, rather than another decoration competing with
+   the existing moving backdrop. The sheet keeps the source's dimensions. */
+.nc-premium #vinclub-home .vk-phone .vl-tab-surface {
+  box-shadow: 0 -6px 22px color-mix(in srgb, var(--nc-metal-dark) 8%, transparent);
+}
+.nc-premium #vinclub-home .vk-phone .ma-account :is(.ma-avatar, .ma-notification, .ma-asset-card) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--nc-metal-light) 24%, transparent),
+    inset 0 0 0 .5px color-mix(in srgb, var(--nc-metal-light) 14%, transparent),
+    0 4px 14px color-mix(in srgb, var(--nc-metal-dark) 12%, transparent);
+}
+
+/* Photography is the second visual family: larger readable light-on-image
+   type, a dark edge above it, and a restrained wine-glass branded footer. */
+.nc-premium #vinclub-home .vk-phone .vt-apple-card {
+  border-radius: var(--radius-28);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--nc-metal-dark) 12%, transparent);
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-card .vt-apple-copy {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--nc-metal-dark) 72%, transparent),
+    color-mix(in srgb, var(--nc-metal-dark) 36%, transparent) 35%,
+    transparent 72%);
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-copy strong {
+  font-size: 25px;
+  line-height: 29px;
+  font-weight: 650;
+  letter-spacing: -.55px;
+  text-wrap: balance;
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-copy small {
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 1.25px;
+  opacity: 1;
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-card .vt-apple-footer {
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--nc-wine) 22%, var(--nc-metal-dark)),
+    var(--nc-metal-dark));
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-brand small { opacity: .92; }
+.nc-premium #vinclub-home .vk-phone .vt-apple-open {
+  min-height: 44px;
+  height: 44px;
+  padding-inline: 10px;
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-open>span[aria-hidden] {
+  background: color-mix(in srgb, var(--nc-metal-light) 13%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nc-metal-light) 14%, transparent);
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-story img {
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  .nc-premium #vinclub-home .vk-phone .vt-apple-story:hover img { transform: scale(1.035); }
+}
+.nc-premium #vinclub-home .vk-phone .vt-apple-story:active img { transform: scale(1.015); }
+
+/* Keep search's original morph, rainbow edge and all intermediate states;
+   ground its resting shadow in the same material language as the header. */
+.nc-premium #vinclub-home .vk-phone .ss-root.ss-light[data-state=idle] .ss-shell {
+  box-shadow:
+    inset 0 1px 0 var(--background),
+    inset 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent),
+    0 4px 14px color-mix(in srgb, var(--nc-wine) 8%, transparent);
+}
+.nc-premium #vinclub-home .vk-phone :is(.ma-profile,.ma-notification,.vt-apple-story,.vt-apple-open):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+.nc-premium #vinclub-home .vk-phone .td-back { min-width:44px; width:44px; min-height:44px; height:44px; }
+
+@media(prefers-reduced-motion:reduce) {
+  .nc-premium #vinclub-home .vk-phone .vl-balance-top .vl-tier-face { transform:none; }
+  .nc-premium #vinclub-home .vk-phone .vl-tier-panel[data-metal]::before { transition:none; opacity:.32; }
+  .nc-premium #vinclub-home .vk-phone .vt-apple-story img { transition:none; transform:none; }
+}
+
+/* Keep the price treatment compact while its real button stays 44px tall. */
+.nc-premium #vinclub-home .vk-phone .vt-apple-open>span[aria-hidden] {
+  top:6px; bottom:6px;
+  background:color-mix(in srgb,var(--nc-metal-light) 11%,transparent);
+}
+.nc-premium #vinclub-home .vk-phone .ma-asset-card .ma-wallet-row strong {
+  font-size:14px; line-height:18px; letter-spacing:.1px;
+}
+.nc-premium #vinclub-home .vk-phone .ma-asset-card .ma-asset-seg+.ma-asset-seg .ma-wallet-row strong {
+  font-size:11px; line-height:16px; opacity:.92;
+}

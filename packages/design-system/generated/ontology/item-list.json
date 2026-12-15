@@ -1,0 +1,216 @@
+/* GENERATED — do not edit */
+{
+  "id": "item-list",
+  "name": "ItemList",
+  "tier": "composite",
+  "purpose": "Present labeled rows with optional prefixes, metadata and trailing actions.",
+  "componentRules": {
+    "ghep": [
+      {
+        "code": "item-list.ghep-c23943",
+        "rule": "Chọn một trong nhiều thì nút radio nằm cuối dòng; radio không đứng ngoài dòng, mỗi lúc chỉ chọn một.",
+        "related": [
+          "radio"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "item-list.ghep-592e02",
+        "rule": "Thao tác riêng của một dòng là nút phụ cỡ nhỏ ở cuối dòng.",
+        "related": [
+          "button"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "item-list.ghep-c9750d",
+        "rule": "Các dòng cùng danh sách có cùng bố cục; hình đặt ở đầu dòng, không canh giữa.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "item-list.trang-thai-8d8245",
+        "rule": "Dòng bấm vào để mở màn khác thì có mũi tên phải và bấm được cả dòng.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "item-list.trang-thai-b831e2",
+        "rule": "Lựa chọn không dùng được vẫn nằm trong danh sách, bị mờ, bỏ radio và ghi lý do.",
+        "related": [
+          "radio",
+          "badge"
+        ],
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "item-list.trang-thai-4490c7",
+        "rule": "Bấm vào đâu trên dòng cũng thực hiện việc của dòng; trạng thái chọn áp cho cả dòng.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      },
+      {
+        "code": "item-list.trang-thai-830121",
+        "rule": "Dòng chọn người nhận hay ngân hàng rồi đi tiếp luôn thì bấm được nhưng không có mũi tên.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ],
+    "noi-dung": [
+      {
+        "code": "item-list.noi-dung-912639",
+        "rule": "Chữ trong dòng ngắn gọn, không nhiều đoạn, viết hoa đầu câu.",
+        "strength": "manh",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-spacing-proximity",
+      "description": "Within a group ≤ between groups; block padding ≥ child gap"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "composition",
+        "to": "button",
+        "rule": "item-list.ghep-592e02"
+      },
+      {
+        "relation": "composition",
+        "to": "radio",
+        "rule": "item-list.ghep-c23943"
+      },
+      {
+        "relation": "related-to",
+        "to": "badge",
+        "rule": "item-list.trang-thai-b831e2"
+      },
+      {
+        "relation": "related-to",
+        "to": "radio",
+        "rule": "item-list.trang-thai-b831e2"
+      }
+    ],
+    "in": [
+      {
+        "relation": "composition",
+        "from": "button",
+        "rule": "button.ghep-3feae4"
+      },
+      {
+        "relation": "composition",
+        "from": "checkbox",
+        "rule": "checkbox.ghep-371f20"
+      },
+      {
+        "relation": "related-to",
+        "from": "divider",
+        "rule": "divider.khi-dung-4b3322"
+      },
+      {
+        "relation": "related-to",
+        "from": "divider",
+        "rule": "divider.khi-dung-8d7faa"
+      },
+      {
+        "relation": "composition",
+        "from": "icon-button",
+        "rule": "icon-button.ghep-43eb09"
+      },
+      {
+        "relation": "composition",
+        "from": "template-result",
+        "rule": "template-result.ghep-79fcd4"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-background-surface-secondary",
+    "color-border-primary",
+    "color-component-surface-ring",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "color-foreground-tertiary",
+    "color-foreground-warning",
+    "color-foreground-white",
+    "motion-button-press-duration",
+    "motion-control-easing",
+    "radius-chip",
+    "radius-surface-corner-small",
+    "size-avatar",
+    "size-icon-lg",
+    "size-surface-connector-offset",
+    "size-surface-focus-stroke",
+    "size-surface-key-inset",
+    "size-surface-leading-icon",
+    "size-surface-stroke",
+    "space-card-padding",
+    "space-inline-lg",
+    "space-inline-md",
+    "space-inline-xs",
+    "space-stack-md",
+    "space-surface-block-inset",
+    "type-body-m",
+    "type-body-s",
+    "type-body-xs",
+    "type-button-s",
+    "type-title-s",
+    "type-title-xs",
+    "x-item-list-press-duration",
+    "x-item-list-recipient-detail-line",
+    "x-item-list-recipient-detail-size",
+    "x-item-list-recipient-label-line",
+    "x-item-list-recipient-label-size"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    },
+    {
+      "id": "DS-20261123-06",
+      "decision": "Colour source of truth = component colours in the DLS (web.generated / dls-bridge), not Figma. 16 status/subtle colours differ from Figma on purpose (success #296b4d, danger #9b231b, warning #77520e/#f59e0b, info #1e3a8a, border bold #a1a1a1…), plus DLS-only roles (button primary #edbb62 / #2b2118). Grouping still follows Figma (DS-20261123-05); Figma values are reference only and should be updated later."
+    }
+  ]
+}

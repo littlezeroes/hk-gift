@@ -1,0 +1,71 @@
+@import "../../../../tokens/generated/number.css";
+
+/* ImageFrame paint, loading and ratio contract: spec.json. */
+@layer utilities {
+  :where(.vp-image-frame) {
+    border-radius: var(--vp-radius-list-group);
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--vp-color-background-surface-secondary);
+  }
+  [data-slot="image-frame-loading"] {
+    position: absolute;
+    inset: 0;
+    background-color: var(--vp-color-background-surface-secondary);
+    animation: vp-image-frame-pulse var(--vp-motion-skeleton-duration) var(--vp-motion-skeleton-easing) infinite;
+  }
+  [data-slot="image-frame-error"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vp-space-stack-sm);
+  }
+  [data-slot="image-frame-error-icon"] {
+    width: var(--vp-size-icon-lg);
+    height: var(--vp-size-icon-lg);
+    color: var(--vp-color-foreground-secondary);
+  }
+  [data-slot="image-frame-error-label"] {
+    font-size: var(--vp-type-input-caption-size);
+    line-height: var(--vp-type-input-caption-line-height);
+    font-weight: var(--vp-type-input-caption-weight);
+    color: var(--vp-color-foreground-secondary);
+  }
+  [data-slot="image-frame-image"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--vp-x-image-frame-loaded-opacity);
+  }
+  :where(.vp-image-frame[data-ratio="square"]) {
+    aspect-ratio: 1 / 1;
+  }
+  :where(.vp-image-frame[data-ratio="wide"]) {
+    aspect-ratio: 16 / 9;
+  }
+  :where(.vp-image-frame[data-ratio="tall"]) {
+    aspect-ratio: 3 / 4;
+  }
+  .vp-image-frame[data-status="loading"] > [data-slot="image-frame-image"] {
+    opacity: var(--vp-x-image-frame-loading-opacity);
+  }
+}
+@keyframes vp-image-frame-pulse {
+  50% {
+    opacity: var(--vp-x-image-frame-pulse-opacity);
+  }
+}
+
+[data-slot="image-frame-hotspot"] {
+  position: absolute; padding: 0; border: 0; background: transparent;
+}
+[data-slot="image-frame-hotspot"][data-focus="ring"]:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-decor-foreground-blue);
+  outline-offset: calc(-1 * var(--vp-size-focus-ring));
+}

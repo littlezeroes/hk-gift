@@ -1,0 +1,181 @@
+/* VSP adaptations: shared semantic colours; each reference owns its geometry.
+   Source links and snapshot notes: design/home-concepts.md. */
+.screen {
+  --concept-accent: var(--brand-secondary);
+  --concept-soft: color-mix(in srgb, var(--concept-accent) 9%, var(--background));
+  --concept-card: var(--card);
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+}
+.screen :global([data-slot="header"]) { background: transparent; }
+.content { position: relative; padding-bottom: calc(var(--vp-layout-clearance-glass-navigation) + var(--vp-space-stack-lg)); }
+.brandIdentity { display: flex; align-items: center; gap: var(--vp-space-inline-md); min-width: 0; }
+.wordmark { font-family: var(--font-title-family); font-size: 20px; line-height: 28px; font-weight: 650; letter-spacing: -.5px; }
+.back[class] { width: 32px; height: 40px; padding: 0; }
+.back > span:first-child { background: transparent; }
+.notification[class] { width: 40px; height: 40px; padding: 0; }
+.notice { margin: var(--vp-space-stack-sm) var(--vp-space-item-gap); padding: var(--vp-space-card-padding); border-radius: var(--app-radius-card); background: var(--secondary); }
+.accountWrap { padding: var(--vp-space-stack-lg) var(--vp-space-card-padding) 0; }
+.account { position: relative; border-radius: var(--app-radius-card); padding: var(--vp-space-section-gap) var(--vp-space-card-padding); }
+.balanceLabel { display: flex; align-items: center; gap: var(--vp-space-inline-md); color: var(--foreground-secondary); font-size: 14px; line-height: 20px; }
+.eye[class] { width: 28px; height: 28px; padding: 0; color: inherit; }
+.eye > span:first-child { background: transparent; }
+.amount { font-family: var(--font-heading-family); font-size: clamp(34px, 10vw, 44px); font-weight: 650; line-height: 1.18; letter-spacing: -1.8px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.amount > span { font-size: .56em; font-weight: 450; letter-spacing: -.5px; margin-left: var(--vp-space-inline-xs); }
+.accountIdentity { display: flex; align-items: center; gap: var(--vp-space-inline-md); margin-bottom: var(--vp-space-section-gap); }
+.logoTile { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--app-radius-small); background: var(--concept-soft); }
+.accountBrand { margin-left: auto; opacity: .8; font-size: 12px; }
+.actionsWrap { padding: var(--vp-space-section-gap) var(--vp-space-card-padding) 0; }
+.actions { display: flex; align-items: flex-start; gap: var(--vp-space-inline-md); }
+.action { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-stack-sm); }
+.action > span { white-space: nowrap; font-size: 13px; }
+.actionButton[class] { width: 48px; height: 48px; padding: 0; }
+.reminderSection { padding: var(--vp-space-section-group-gap) var(--vp-space-card-padding) 0; }
+.reminder { padding: var(--vp-space-stack-xs) var(--vp-space-inline-lg); border-radius: var(--app-radius-card); background: var(--concept-soft); }
+.reminder :global([data-slot]) { min-width: 0; }
+.reminder :global(.typo-title-s) { font-size: 14px; line-height: 20px; }
+.reminder :global(.typo-body-s) { font-size: 12px; line-height: 18px; }
+.sectionHeading { padding: var(--vp-space-section-gap) var(--vp-space-card-padding) var(--vp-space-stack-md); display: flex; align-items: baseline; justify-content: space-between; gap: var(--vp-space-inline-md); }
+.services { padding-top: var(--vp-space-stack-sm); }
+.services :global(.bg-background) {
+  background: var(--concept-card);
+  box-shadow: none;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.services :global(.grid-cols-4), .services :global(.grid-cols-3) { gap: var(--vp-space-stack-xl) var(--vp-space-inline-md); }
+.services :global(.grid-cols-4) :global(.typo-body-s) { font-size: 12px; line-height: 18px; }
+.offers { padding-top: var(--vp-space-stack-sm); }
+.offerGrid { display: grid; gap: var(--vp-space-inline-lg); padding-inline: var(--vp-space-card-padding); }
+.offer { position: relative; display: flex; overflow: hidden; min-height: 180px; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); border-radius: var(--app-radius-card); background: var(--concept-soft); isolation: isolate; }
+.offer:nth-child(2) { background: color-mix(in srgb, var(--decor-purple) 10%, var(--background)); }
+.offerCopy { position: relative; z-index: 1; width: 66%; display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.offerCopy > span:first-child { color: var(--foreground-secondary); font-size: 10px; letter-spacing: 1.2px; }
+.offer h3 { font-family: var(--font-title-family); font-size: 22px; line-height: 28px; font-weight: 550; letter-spacing: -.6px; }
+.offer p { color: var(--foreground-secondary); }
+.discover { display: inline-flex; align-items: center; gap: var(--vp-space-inline-sm); margin-top: var(--vp-space-stack-sm); font-size: 12px; font-weight: 600; }
+.offerArt { position: absolute; z-index: 0; right: -20px; bottom: -12px; width: 160px; height: 150px; object-fit: contain; }
+.protection { display: flex; align-items: center; justify-content: center; gap: var(--vp-space-inline-sm); padding: var(--vp-space-section-group-gap) var(--vp-space-card-padding) 0; color: var(--foreground-secondary); }
+.fixedBottom { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; width: 100%; max-width: 390px; margin-inline: auto; pointer-events: none; padding-inline: var(--vp-space-card-padding); }
+.fixedBottom > * { pointer-events: auto; }
+.tabBar[class] { bottom: var(--vp-space-section-group-gap); width: calc(100% - 32px); max-width: 358px; background: color-mix(in srgb, var(--background) 90%, transparent); box-shadow: 0 4px 24px color-mix(in srgb, var(--surface-black) 10%, transparent); }
+.moneyButtons { display: flex; gap: var(--vp-space-inline-lg); margin-top: var(--vp-space-section-group-gap); }
+.moneyButtons > button { flex: 1; }
+.accountLinks { display: flex; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-md); margin-top: var(--vp-space-section-gap); }
+.cashBackdrop, .introduction, .overview { display: none; }
+
+/* 01 N26: account selector, compact account card and separated actions. */
+.n26 .account { background: var(--background); box-shadow: 0 0 0 1px var(--border-secondary), 0 4px 12px color-mix(in srgb, var(--surface-black) 3%, transparent); padding-top: var(--vp-space-stack-lg); }
+.n26 .accountIdentity { margin-bottom: var(--vp-space-stack-lg); }
+.n26 .balanceLabel { font-size: 12px; }
+.n26 .amount { font-size: 34px; letter-spacing: -1px; }
+.n26 .actionButton { --btn-primary-bg: var(--concept-accent); --btn-primary-fg: var(--wallet-accent-foreground); }
+.n26 .reminder { background: color-mix(in srgb, var(--concept-accent) 15%, var(--background)); }
+.n26 .offer { min-height: 168px; background: var(--sub-primary); }
+
+/* 02 Cash App: branded backdrop, raised money surface and big modules. */
+.cashapp { background: var(--sub-primary); }
+.cashapp .cashBackdrop { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 184px; padding: var(--vp-space-section-gap) var(--vp-space-card-padding) var(--vp-space-section-display-gap); background: var(--concept-accent); color: var(--wallet-accent-foreground); }
+.cashMark { opacity: .45; }
+.cashMark > svg { color: var(--wallet-accent-foreground); }
+.cashapp .accountWrap { margin-top: calc(-1 * var(--vp-space-section-break-spacious)); padding-top: 0; }
+.cashapp .account { background: var(--background); padding-top: var(--vp-space-section-heading-inset); padding-bottom: var(--vp-space-stack-xl); border-radius: var(--app-radius-sheet); }
+.cashapp .amount { font-size: 48px; margin-top: var(--vp-space-stack-sm); }
+.cashapp .actionsWrap { padding-top: var(--vp-space-stack-xl); }
+.cashapp .actionButton[class] { width: 40px; height: 40px; background: none; }
+.cashapp .actionButton > span:first-child { background: var(--background); }
+.cashapp .actionButton { color: var(--foreground); }
+.cashapp .reminder { background: var(--background); }
+.cashapp .offer { background: var(--background); min-height: 244px; }
+.cashapp .offer h3 { font-size: 28px; line-height: 32px; letter-spacing: -1px; }
+.cashapp .offerArt { width: 200px; height: 180px; bottom: -24px; right: -16px; }
+.cashapp .services :global(.bg-background) { background: var(--background); }
+
+/* 03 Wealthsimple: editorial rhythm, open balance and quiet illustration. */
+.wealthsimple .introduction { display: block; padding: var(--vp-space-section-group-gap) var(--vp-space-card-padding) 0; font-family: var(--font-title-family); font-size: 30px; line-height: 38px; font-weight: 450; letter-spacing: -1px; }
+.wealthsimple .accountWrap { padding-top: var(--vp-space-section-group-gap); }
+.wealthsimple .account { padding: 0; }
+.wealthsimple .amount { margin-top: var(--vp-space-stack-sm); font-size: 46px; font-weight: 500; }
+.wealthsimple .protection { justify-content: flex-start; padding-top: var(--vp-space-stack-lg); }
+.wealthsimple .actionsWrap { padding-top: var(--vp-space-section-group-gap); }
+.wealthsimple .actionButton[class] { width: 56px; height: 44px; }
+.wealthsimple .reminder { padding: 0; background: transparent; }
+.wealthsimple .services { padding-top: var(--vp-space-stack-lg); }
+.wealthsimple .services :global(.grid-cols-2) { grid-template-columns: 1fr; gap: var(--vp-space-inline-lg); }
+.wealthsimple .services :global(.bg-background) { flex-direction: row; align-items: center; gap: var(--vp-space-item-gap); background: var(--sub-primary); padding: var(--vp-space-card-padding); }
+.wealthsimple .services :global(.bg-background) > span:last-child { flex: 1; }
+.wealthsimple .offer { min-height: 280px; background: color-mix(in srgb, var(--decor-lime) 12%, var(--background)); padding-top: var(--vp-space-section-gap); }
+.wealthsimple .offerCopy { width: 78%; }
+.wealthsimple .offer h3 { font-size: 28px; line-height: 34px; font-weight: 450; }
+.wealthsimple .offerArt { width: 210px; height: 190px; bottom: -12px; }
+
+/* 04 Wise: dense enough for utility, without a tall hero. */
+.wise .accountWrap { padding-top: var(--vp-space-stack-sm); }
+.wise .account { padding: 0; }
+.wise .amount { font-size: 36px; letter-spacing: -1px; }
+.wise .actionsWrap { padding-top: var(--vp-space-stack-lg); }
+.wise .actions { justify-content: flex-start; gap: var(--vp-space-inline-lg); }
+.wise .action { flex: 0 1 auto; flex-direction: row; gap: var(--vp-space-inline-xs); padding: var(--vp-space-stack-xs) var(--vp-space-inline-md) var(--vp-space-stack-xs) var(--vp-space-inline-xs); background: var(--secondary); border-radius: var(--app-radius-pill); }
+.wise .action:first-child { background: var(--concept-accent); color: var(--wallet-accent-foreground); }
+.wise .actionButton[class] { width: 24px; height: 24px; color: inherit; }
+.wise .actionButton > span:first-child { background: transparent; }
+.wise .actionButton svg { width: 16px; height: 16px; }
+.wise .action > span { font-size: 11px; }
+.wise .services { padding-top: var(--vp-space-stack-lg); }
+.wise .services :global(.bg-background) { min-height: 160px; background: var(--secondary); }
+.wise .reminderSection { padding-top: var(--vp-space-section-gap); }
+.wise .reminder { background: transparent; padding: 0; }
+.wise .offer { min-height: 160px; }
+
+/* 05 Monzo: stacked account identity and autonomous content modules. */
+.monzo { background: linear-gradient(155deg, color-mix(in srgb, var(--concept-accent) 20%, var(--background)), var(--background) 520px); }
+.monzo .accountWrap { padding-top: var(--vp-space-section-heading-inset); }
+.monzo .account { background: var(--concept-accent); color: var(--wallet-accent-foreground); box-shadow: 0 -10px 0 -2px color-mix(in srgb, var(--concept-accent) 24%, var(--background)), 0 -20px 0 -4px var(--background); }
+.monzo .accountIdentity { margin-bottom: var(--vp-space-section-heading-inset); }
+.monzo .balanceLabel { color: inherit; opacity: .8; }
+.monzo .accountIdentity svg { color: inherit; }
+.monzo .amount { font-size: 38px; }
+.monzo .accountLinks button { --btn-secondary-bg: color-mix(in srgb, var(--surface-black) 12%, transparent); color: inherit; }
+.monzo .reminder { background: var(--background); }
+.monzo .reminderSection .sectionHeading { padding-top: 0; padding-inline: 0; }
+.monzo .services { margin: var(--vp-space-section-gap) var(--vp-space-item-gap) 0; padding: 0 0 var(--vp-space-stack-lg); border-radius: var(--app-radius-card); background: var(--background); }
+.monzo .services :global(.bg-background) { background: var(--sub-primary); }
+.monzo .offer { min-height: 180px; background: var(--background); }
+
+/* 06 Mercury: restrained overview, metrics and compact service rows. */
+.mercury .wordmark { font-size: 16px; letter-spacing: 0; }
+.mercury .accountWrap { padding-top: var(--vp-space-section-gap); }
+.mercury .account { padding: 0; }
+.mercury .amount { font-size: 38px; font-weight: 500; letter-spacing: -1.2px; }
+.mercury .actionsWrap { padding-top: var(--vp-space-section-gap); }
+.mercury .actionButton[class] { width: 100%; height: 44px; }
+.mercury .overview { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vp-space-item-gap); margin: var(--vp-space-section-group-gap) var(--vp-space-item-gap) 0; padding: var(--vp-space-stack-xl) var(--vp-space-card-padding); background: var(--concept-soft); border-radius: var(--app-radius-card); }
+.mercury .overview > div { display: flex; flex-direction: column; gap: var(--vp-space-stack-sm); }
+.mercury .overview p { font-size: 14px; }
+.mercury .reminder { background: transparent; padding-inline: 0; }
+.mercury .services :global(.grid-cols-2) { grid-template-columns: 1fr; gap: var(--vp-space-inline-xs); }
+.mercury .services :global(.bg-background) { flex-direction: row; align-items: center; background: transparent; gap: var(--vp-space-item-gap); padding: var(--vp-space-stack-md) 0; }
+.mercury .services :global(.bg-background) > span:last-child { flex: 1; }
+.mercury .offer { min-height: 148px; background: var(--sub-primary); }
+.mercury .offer h3 { font-size: 19px; line-height: 25px; }
+.mercury .offerArt { width: 132px; height: 120px; }
+
+@media (max-width: 359px) {
+  .amount, .cashapp .amount, .wealthsimple .amount { font-size: 36px; }
+  .wise .actions { flex-wrap: wrap; }
+  .services :global(.grid-cols-4) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offer h3 { font-size: 22px; line-height: 28px; }
+}
+
+/* Offer surfaces and text follow the active theme in every Home concept. */
+.screen .offers .offer {
+  background: var(--card);
+  color: var(--foreground);
+}

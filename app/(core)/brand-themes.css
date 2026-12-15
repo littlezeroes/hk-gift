@@ -1,0 +1,498 @@
+/* Vingroup ecosystem UI adaptations. Sources/review status: design/brand-styles.json.
+ * These are VSP component presets, not official brand design systems.
+ * VSP and GreenSM remain defined by the Figma-backed tokens in globals.css. */
+
+/* Legacy VSP Home keeps its grey canvas behind white offer cards. */
+:root:is(:not([data-brand]), [data-brand="vsp"]) {
+  --wallet-home-content-surface: var(--vp-color-background-surface-sub-primary);
+  --wallet-home-page-background: var(--vp-color-background-surface-primary-muted);
+}
+:root.dark:is(:not([data-brand]), [data-brand="vsp"]) {
+  --wallet-home-content-surface: var(--vp-color-background-surface-sub-primary);
+  --wallet-home-page-background: var(--vp-color-background-surface-primary-muted);
+}
+
+/* VSP dark = blue-dark tone: the neutral Grey dark ramp re-tinted to navy (same steps, same contrast roles). */
+:root.dark:is(:not([data-brand]), [data-brand="vsp"]) {
+  --navy-1000: var(--vp-color-extra-background-driver-hero-night-start);
+  --navy-950: var(--vp-color-extra-background-driver-hero-night-center);
+  --navy-800: var(--vp-color-extra-background-driver-hero-night-end);
+  --background: var(--vp-color-background-surface-primary-muted); --background-muted: var(--vp-color-background-surface-primary-muted);
+  --card: var(--vp-color-background-surface-primary); --popover: var(--vp-color-background-surface-primary-elevated); --sub-primary: var(--vp-color-background-surface-sub-primary);
+  --island: var(--vp-color-background-surface-primary-elevated); --search: var(--vp-color-background-surface-secondary); --sidebar: var(--vp-color-background-surface-primary); --background-evaluated: var(--vp-color-background-surface-primary-elevated);
+  --secondary: var(--vp-color-background-surface-secondary); --muted: var(--vp-color-background-surface-secondary); --accent: var(--vp-color-background-surface-secondary); --toast: var(--vp-color-background-surface-primary-elevated);
+  --sidebar-accent: var(--vp-color-background-surface-secondary); --sidebar-border: var(--vp-color-border-primary);
+  --border: var(--vp-color-border-primary); --input: var(--vp-color-border-primary); --border-bold: var(--vp-color-border-bold-primary);
+  --border-secondary: var(--vp-color-border-secondary); --border-tertiary: var(--vp-color-border-tertiary); --border-brand: var(--vp-color-border-brand-secondary);
+  --tertiary: var(--vp-color-background-surface-tertiary); --disabled-border: var(--vp-color-disabled-border); --disabled-bg: var(--vp-color-disabled-background);
+  --disabled-fg: var(--vp-color-disabled-foreground); --muted-foreground: var(--vp-color-foreground-tertiary);
+  --surface-black: var(--vp-color-background-contextual-black); --masker-bottom: var(--vp-color-background-contextual-black);
+  --overlay-evaluated: var(--vp-color-component-wallet-vp-night-overlay-evaluated);
+  --overlay: var(--vp-color-component-wallet-vp-night-overlay); --overlay-strong: var(--vp-color-component-wallet-vp-night-overlay-strong);
+  --hero-base: linear-gradient(162deg, var(--navy-1000) 0%, var(--navy-950) 40%, var(--navy-800) 70%);
+}
+
+/* New brand, Option 1: blue background and yellow CTA. */
+:root[data-wallet-preview="true"][data-brand="new-brand-1"] {
+  --wallet-home-content-surface: var(--vp-color-background-surface-primary);
+  --wallet-vsmart-blue: var(--vp-color-component-identity-new-brand-1-wallet-vsmart-blue);
+  --wallet-background-accent: var(--wallet-vsmart-blue);
+  --wallet-vsmart-yellow: var(--vp-color-component-identity-new-brand-1-wallet-vsmart-yellow);
+  --wallet-vsmart-yellow-hover: var(--vp-color-component-identity-new-brand-1-wallet-vsmart-yellow-hover);
+  --wallet-home-page-background: var(--vp-color-extra-background-wallet-preview-page);
+  --wallet-canvas-shade: 20%;
+  --foreground: var(--vp-color-component-identity-new-brand-1-foreground);
+  --foreground-secondary: var(--vp-color-component-identity-new-brand-1-foreground-secondary);
+  --foreground-tertiary: var(--vp-color-component-identity-new-brand-1-foreground-tertiary);
+  --secondary: var(--vp-color-background-surface-secondary);
+  --brand: var(--wallet-vsmart-yellow);
+  --brand-foreground: var(--vp-color-foreground-black);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--wallet-vsmart-yellow-hover);
+  --brand-secondary: var(--wallet-vsmart-yellow);
+  --foreground-brand-secondary: var(--vp-color-foreground-primary);
+  --btn-primary-bg: var(--wallet-vsmart-yellow);
+  --btn-primary-fg: var(--vp-color-foreground-black);
+  --wallet-header-color: var(--wallet-background-accent);
+  --wallet-selection: var(--vp-color-foreground-primary);
+  --ring: var(--vp-color-foreground-primary);
+  --wallet-deposit-neon: var(--wallet-vsmart-yellow);
+  --wallet-deposit-glass-ink: var(--vp-color-foreground-primary);
+}
+:root.dark[data-wallet-preview="true"][data-brand="new-brand-1"] {
+  --wallet-home-page-background: var(--vp-color-background-surface-primary);
+  --foreground: var(--vp-color-component-identity-new-brand-1-foreground-new-brand-1-dark);
+  --foreground-secondary: var(--vp-color-component-identity-new-brand-1-foreground-secondary-new-brand-1-dark);
+  --secondary: var(--vp-color-component-identity-new-brand-1-secondary);
+}
+
+:root[data-brand="vingroup"] {
+  /* Vingroup: proposal. Source: https://vingroup.net */
+  --brand: var(--vp-color-component-identity-vingroup-brand);
+  --brand-foreground: var(--vp-color-foreground-white);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-background-inverse-strong);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-background-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-background-inverse-strong-pressed);
+  --border-brand: var(--vp-color-background-inverse-strong);
+  --ring: var(--vp-color-background-inverse-strong);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinfast"] {
+  /* VinFast: proposal. Source: https://vinfastauto.com/vn_vi */
+  --brand: var(--vp-color-component-identity-vinfast-brand);
+  --brand-foreground: var(--foreground-white);
+  --brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));
+  --brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinhomes"] {
+  /* Vinhomes: proposal. Source: https://vinhomes.vn/vi */
+  --brand: var(--vp-color-component-identity-vinhomes-brand);
+  --brand-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinpearl"] {
+  /* Vinpearl: proposal. Source: https://vinpearl.com/vi */
+  --brand: var(--vp-color-component-identity-vinpearl-brand);
+  --brand-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinwonders"] {
+  /* VinWonders: proposal. Source: https://vinwonders.com/vi/ */
+  --brand: var(--vp-color-component-identity-vinwonders-brand);
+  --brand-foreground: var(--foreground-white);
+  --brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));
+  --brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));
+  --brand-secondary: var(--brand);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --foreground-brand: var(--brand);
+  --foreground-brand-secondary: var(--brand-pressed);
+  --background-brand-secondary: var(--brand);
+  --border-brand: var(--brand);
+  --ring: var(--brand);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--brand);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--brand);
+}
+
+:root[data-brand="vincom"] {
+  /* Vincom: proposal. Source: https://vincom.com.vn */
+  --brand: var(--vp-color-component-identity-vincom-brand);
+  --brand-foreground: var(--foreground-white);
+  --brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));
+  --brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));
+  --brand-secondary: var(--brand);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --foreground-brand: var(--brand);
+  --foreground-brand-secondary: var(--brand-pressed);
+  --background-brand-secondary: var(--brand);
+  --border-brand: var(--brand);
+  --ring: var(--brand);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--brand);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--brand);
+}
+
+:root[data-brand="vinmec"] {
+  /* Vinmec: proposal. Source: https://www.vinmec.com/vie/ */
+  --brand: var(--vp-color-component-identity-vinmec-brand);
+  --brand-foreground: var(--foreground-white);
+  --brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));
+  --brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));
+  --brand-secondary: var(--brand);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --foreground-brand: var(--brand);
+  --foreground-brand-secondary: var(--brand-pressed);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinschool"] {
+  /* Vinschool: proposal. Source: https://vinschool.edu.vn */
+  --brand: var(--vp-color-component-identity-vinschool-brand);
+  --brand-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinuni"] {
+  /* VinUni: proposal. Source: https://vinuni.edu.vn */
+  --brand: var(--vp-color-component-identity-vinuni-brand);
+  --brand-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--vp-color-background-inverse-strong);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--vp-color-background-inverse-strong);
+}
+
+:root[data-brand="vinbus"] {
+  /* VinBus: website-adaptation. Source: https://vinbus.vn */
+  --brand: var(--vp-color-component-identity-vinbus-brand);
+  --brand-foreground: var(--foreground-white);
+  --brand-pressed: color-mix(in srgb, var(--brand) 84%, var(--surface-black));
+  --brand-subtle: color-mix(in srgb, var(--brand) 9%, var(--background));
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--brand);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--brand);
+}
+
+:root[data-brand="vinclub"] {
+  /* VinClub: official Wine Red (Hướng dẫn nhận diện VinClub 18/07/2024; app guide public/brand + Downloads PDF 17/11/2026). Was #762338 from vinclub.vn. */
+  --brand: var(--vp-color-background-inverse-strong);
+  --brand-foreground: var(--vp-color-foreground-on-brand);
+  --brand-pressed: var(--vp-color-background-inverse-strong-pressed);
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+  --brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --primary: var(--vp-color-background-inverse-strong);
+  --primary-foreground: var(--vp-color-foreground-on-brand);
+  --foreground-brand: var(--vp-color-foreground-inverse-strong);
+  --foreground-brand-secondary: var(--vp-color-foreground-brand-secondary);
+  --border-brand: var(--vp-color-border-inverse-strong);
+  --ring: var(--vp-color-border-focus-ring);
+  --btn-border-color: transparent;
+  --wallet-header-color: var(--brand);
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--brand);
+}
+
+:root[data-brand="gsm"] {
+  /* GSM intentionally uses the same primary and header secondary color. */
+  --wallet-header-color: var(--brand);
+  --wallet-header-opacity: 35%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), transparent);
+  --wallet-selection: var(--foreground-brand-secondary);
+}
+
+/* Wallet explorer dark previews. GSM dark is a proposal scoped to this preview;
+ * the Figma-backed GreenSM light theme elsewhere remains unchanged. */
+:root.dark[data-wallet-preview="true"] {
+  color-scheme: dark;
+  --wallet-header-opacity: 24%;
+  --wallet-header-start: color-mix(in srgb, var(--wallet-header-color) var(--wallet-header-opacity), var(--background));
+  --brand-subtle: var(--vp-color-background-contextual-brand-subtle-alt);
+}
+:root.dark[data-wallet-preview="true"][data-brand="gsm"] {
+  --background: var(--vp-color-background-surface-primary);
+  --sub-primary: var(--vp-color-background-surface-sub-primary);
+  --card: var(--sub-primary);
+  --card-foreground: var(--vp-color-foreground-primary);
+  --popover: var(--sub-primary);
+  --popover-foreground: var(--vp-color-foreground-primary);
+  --secondary: var(--vp-color-background-surface-secondary);
+  --secondary-foreground: var(--vp-color-foreground-primary);
+  --foreground: var(--vp-color-foreground-primary);
+  --foreground-secondary: var(--vp-color-foreground-secondary);
+  --foreground-tertiary: var(--color-grey-400);
+  --border: var(--color-grey-800);
+  --border-bold: var(--color-grey-700);
+  --border-secondary: var(--sub-primary);
+  --input: var(--secondary);
+  --disabled-bg: var(--color-grey-600);
+  --disabled-fg: var(--color-grey-400);
+  --background-evaluated: var(--sub-primary);
+  --background-muted: var(--background);
+  --inverse: var(--color-grey-00);
+  --inverse-foreground: var(--color-grey-1000);
+  --foreground-brand-secondary: var(--brand);
+  --overlay-evaluated: color-mix(in srgb, var(--secondary) 72%, transparent);
+  --btn-secondary-bg: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --overlay-btn: var(--btn-secondary-bg);
+  --brand-foreground: var(--color-grey-1000);
+  --primary-foreground: var(--brand-foreground);
+}
+/* Brighten foreground accents independently of the brand button fill. */
+:root.dark[data-wallet-preview="true"][data-brand] {
+  --foreground-brand: color-mix(in srgb, var(--brand) 60%, var(--foreground));
+  --wallet-selection: var(--foreground-brand);
+}
+
+/* Red-brand primary actions stay black; accents keep their brand colour. */
+:root:is([data-brand="vingroup"], [data-brand="vincom"], [data-brand="vinschool"], [data-brand="vinuni"], [data-brand="vinclub"]) {
+  --btn-primary-bg: var(--foreground-black);
+  --btn-primary-fg: var(--foreground-white);
+}
+
+/* Revolut-style depth with colours derived from the selected brand tokens. */
+:root {
+  --wallet-accent-foreground: var(--brand-foreground);
+}
+:root:is(:not([data-brand]), [data-brand="vsp"]) {
+  --wallet-accent-foreground: var(--foreground-black);
+}
+
+:root {
+  --wallet-background-accent: var(--brand-secondary);
+  --wallet-home-light-base: var(--background);
+  --wallet-home-accent: var(--wallet-background-accent, var(--brand-secondary));
+  --wallet-home-crest: color-mix(in srgb, var(--wallet-home-accent) 72%, var(--surface-black));
+  /* Keep the neutral hero high and fade into the actual content surface. */
+  --wallet-home-light-gradient:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--surface-black) var(--wallet-canvas-shade, 40%), transparent) 0%,
+      transparent 28%),
+    linear-gradient(180deg in oklab,
+      var(--wallet-home-crest) 0%,
+      var(--wallet-home-crest) 22%,
+      color-mix(in oklab, var(--wallet-home-crest) 85%, transparent) 30%,
+      color-mix(in oklab, var(--wallet-home-crest) 50%, transparent) 38%,
+      color-mix(in oklab, var(--wallet-home-crest) 15%, transparent) 46%,
+      transparent 55%, transparent 100%);
+  --wallet-home-base: var(--background);
+  --wallet-home-surface: var(--card);
+  --wallet-home-text: var(--color-grey-25);
+  --wallet-home-text-secondary: var(--color-grey-300);
+  --wallet-home-gradient: linear-gradient(180deg,
+    color-mix(in srgb, var(--wallet-home-accent) 72%, var(--surface-black)) 0%,
+    color-mix(in srgb, var(--wallet-home-accent) 66%, var(--surface-black)) 6.34%,
+    color-mix(in srgb, var(--wallet-home-accent) 58%, var(--surface-black)) 17.61%,
+    color-mix(in srgb, var(--wallet-home-accent) 42%, var(--surface-black)) 29.34%,
+    color-mix(in srgb, var(--wallet-home-accent) 30%, var(--surface-black)) 35.21%,
+    color-mix(in srgb, var(--wallet-home-accent) 20%, var(--surface-black)) 46.95%,
+    color-mix(in srgb, var(--wallet-home-accent) 12%, var(--surface-black)) 58.69%,
+    var(--wallet-home-base) 70%, var(--wallet-home-base) 100%);
+}
+
+
+/* Shared Home / Core Payment surfaces. Keep layout and effects mode-independent. */
+:root {
+  --wallet-canvas-gradient: var(--wallet-home-light-gradient);
+  --wallet-canvas-gradient-size: 100% 844px;
+  --wallet-hero-effect-height: 400px;
+  --wallet-glass-background: linear-gradient(135deg,
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 88%, transparent),
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 78%, transparent));
+  --wallet-glass-button-background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --wallet-reminder-glass: linear-gradient(135deg,
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 55%, transparent),
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 30%, transparent));
+  --wallet-shader-a: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 12%, var(--surface-black));
+  --wallet-shader-b: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 24%, var(--surface-black));
+  --wallet-shader-c: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 64%, var(--surface-black));
+  --wallet-shader-d: color-mix(in srgb, var(--wallet-background-accent, var(--brand-secondary)) 80%, var(--vp-color-background-contextual-white));
+}
+:root.dark {
+  --wallet-reminder-glass: linear-gradient(135deg,
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 10%, transparent),
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 4%, transparent));
+  --wallet-glass-background: linear-gradient(135deg,
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 10%, transparent),
+    color-mix(in srgb, var(--vp-color-background-contextual-white) 4%, transparent));
+  --wallet-glass-button-background: color-mix(in srgb, var(--vp-color-foreground-primary) 16%, transparent);
+}
+
+/* Shared funding material across every Home layout and brand. */
+:root {
+  --wallet-deposit-glass-fill: linear-gradient(135deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 40%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-white) 20%, transparent));
+  --wallet-deposit-neon: var(--vp-color-foreground-brand-secondary);
+}
+
+:root {
+  --wallet-balance-card-ink: var(--vp-color-foreground-primary);
+  --wallet-balance-card-secondary: var(--vp-color-foreground-secondary);
+}
+
+:root {
+  --wallet-identity-card: linear-gradient(120deg,
+    color-mix(in srgb, var(--wallet-home-accent) 88%, var(--vp-color-background-contextual-black)),
+    color-mix(in srgb, var(--wallet-home-accent) 58%, var(--vp-color-background-contextual-black)));
+  --wallet-identity-pattern: color-mix(in srgb, var(--vp-color-background-contextual-white) 55%, transparent);
+}
+
+:root {
+  --wallet-black-card-surface: linear-gradient(120deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 7%, var(--vp-color-background-contextual-black)), var(--vp-color-background-contextual-black));
+  --wallet-guilloche-ink: color-mix(in srgb, var(--vp-color-foreground-primary) 28%, transparent);
+}
+
+/* Sheet studies: coordinated canvas, raised surfaces, and mode-aware text. */
+:root {
+  --wallet-sheet-graphite: var(--vp-color-component-wallet-vp-night-wallet-sheet-graphite);
+  --wallet-sheet-graphite-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-graphite-card);
+  --wallet-sheet-fog: var(--vp-color-component-wallet-vp-night-wallet-sheet-fog);
+  --wallet-sheet-fog-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-fog-card);
+  --wallet-sheet-ivory: var(--vp-color-component-wallet-vp-night-wallet-sheet-ivory);
+  --wallet-sheet-ivory-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-ivory-card);
+  --wallet-sheet-sage: var(--vp-color-component-wallet-vp-night-wallet-sheet-sage);
+  --wallet-sheet-sage-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-sage-card);
+  --wallet-sheet-ice: var(--vp-color-component-wallet-vp-night-wallet-sheet-ice);
+  --wallet-sheet-ice-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-ice-card);
+  --wallet-sheet-ink: var(--vp-color-foreground-primary);
+  --wallet-sheet-secondary: var(--vp-color-foreground-secondary);
+}
+:root.dark {
+  --wallet-sheet-graphite: var(--vp-color-component-wallet-vp-night-wallet-sheet-graphite-dark);
+  --wallet-sheet-graphite-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-graphite-card-dark);
+  --wallet-sheet-fog: var(--vp-color-component-wallet-vp-night-wallet-sheet-fog-dark);
+  --wallet-sheet-fog-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-fog-card-dark);
+  --wallet-sheet-ivory: var(--vp-color-component-wallet-vp-night-wallet-sheet-ivory-dark);
+  --wallet-sheet-ivory-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-ivory-card-dark);
+  --wallet-sheet-sage: var(--vp-color-component-wallet-vp-night-wallet-sheet-sage-dark);
+  --wallet-sheet-sage-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-sage-card-dark);
+  --wallet-sheet-ice: var(--vp-color-component-wallet-vp-night-wallet-sheet-ice-dark);
+  --wallet-sheet-ice-card: var(--vp-color-component-wallet-vp-night-wallet-sheet-ice-card-dark);
+}
+
+:root {
+  --wallet-ugly-canvas: var(--vp-color-extra-background-wallet-study-canvas-light);
+}
+:root.dark { --wallet-ugly-canvas: var(--vp-color-background-surface-primary-muted); }
+
+:root {
+  --wallet-quiet-reminder-glass: linear-gradient(135deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 28%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-white) 16%, transparent));
+}
+:root.dark {
+  --wallet-quiet-reminder-glass: linear-gradient(135deg, color-mix(in srgb, var(--vp-color-background-contextual-white) 8%, transparent), color-mix(in srgb, var(--vp-color-background-contextual-white) 3%, transparent));
+}
+
+/* Monochrome background option; brand actions and artwork keep their accents. */
+:root {
+  --wallet-mono-crest: #e5e5e5;
+  --wallet-mono-shader-a: #e5e5e5;
+  --wallet-mono-shader-b: #f5f5f5;
+  --wallet-mono-shader-c: #d4d4d4;
+  --wallet-mono-shader-d: var(--vp-color-background-contextual-white);
+}
+:root.dark {
+  --wallet-mono-crest: #171717;
+  --wallet-mono-shader-a: #121212;
+  --wallet-mono-shader-b: #171717;
+  --wallet-mono-shader-c: #262626;
+  --wallet-mono-shader-d: #404040;
+}
+
+/* Single product accent for the layout study. */
+:root { --wallet-earning-surface: #e5e5e5; }
+:root.dark { --wallet-earning-surface: #262626; }

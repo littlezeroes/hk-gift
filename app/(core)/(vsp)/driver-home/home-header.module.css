@@ -1,0 +1,26 @@
+/* Header-only options on Home · Mới nhất. Colours follow the hero foreground set by uglycash-home. */
+.root { position: relative; color: var(--foreground); }
+.row { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: var(--vp-space-inline-lg); padding-inline: var(--vp-space-card-padding); }
+.lead { display: flex; min-width: 0; align-items: center; gap: var(--vp-space-inline-md); }
+.copy { display: flex; min-width: 0; flex-direction: column; gap: 0; }
+.copy > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { display: flex; flex-shrink: 0; align-items: center; gap: var(--vp-space-inline-md); }
+
+.iconButton[class] { flex-shrink: 0; }
+.avatar[class] > span:first-child { background: color-mix(in srgb, var(--foreground) 10%, transparent); box-shadow: none; }
+
+.search[class] { flex: 1; min-width: 0; height: 36px; justify-content: flex-start; padding-inline: var(--vp-space-inline-lg); color: var(--foreground-secondary); }
+.search[class] > span:last-child { display: flex; min-width: 0; align-items: center; gap: var(--vp-space-inline-md); font-weight: 400; }
+.search[class] > span:last-child > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.centerRow { position: relative; }
+.centerTitle { position: absolute; left: 50%; display: flex; align-items: center; gap: var(--vp-space-inline-sm); transform: translateX(-50%); }
+
+.accountPill[class] { height: 36px; padding-inline: var(--vp-space-inline-lg) var(--vp-space-surface-block-inset); }
+.accountPill[class] > span:last-child { display: flex; align-items: center; gap: var(--vp-space-inline-sm); }
+
+.largeTitle { padding: 0 var(--vp-space-card-padding) var(--vp-space-stack-sm); }
+
+.logoTitle { display: flex; align-items: center; gap: var(--vp-space-inline-md); }
+.logoMark { display: grid; width: 32px; height: 32px; place-items: center; border-radius: var(--vp-radius-surface-compact); background: var(--brand); --foreground: var(--foreground-white); }
+.logoMark > svg { color: var(--foreground-white); }

@@ -1,0 +1,138 @@
+/* GENERATED — do not edit */
+{
+  "id": "amount-option",
+  "name": "AmountOption",
+  "tier": "composite",
+  "purpose": "Pick one fixed denomination or package from a grid; selected = strong blue outline and corner check, distinct from the black-outlined payment source card.",
+  "componentRules": {
+    "khi-dung": [
+      {
+        "code": "amount-option.khi-dung-luoi-menh-gia",
+        "rule": "Lưới chọn mệnh giá hoặc gói cố định (nạp tiền điện thoại, mua mã thẻ, mua data) dùng ô chọn mệnh giá, không dùng ô chọn dạng thẻ.",
+        "related": [
+          "select-box"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-12-01",
+          "quote": "cái này nên define component khác"
+        }
+      }
+    ],
+    "phan-biet": [
+      {
+        "code": "amount-option.trang-thai-chon-vien-xanh",
+        "rule": "Ô đang chọn chỉ đổi màu viền và dấu check góc sang xanh dương đậm; nền và chữ giữ như thường. Khác thẻ nguồn tiền đang chọn (viền và check đen).",
+        "related": [
+          "select-box"
+        ],
+        "strength": "vua",
+        "source": {
+          "type": "owner",
+          "ref": "CLAUDE.md",
+          "date": "2026-12-01",
+          "quote": "sai rồi ý tao là chỉ đổi màu cái border và check thôi"
+        }
+      }
+    ],
+    "ghep": [
+      {
+        "code": "amount-option.khong-to-nen",
+        "rule": "Ô đang chọn không tô nền màu, không đổi chữ sang trắng.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261201-02"
+        }
+      }
+    ],
+    "trang-thai": [
+      {
+        "code": "amount-option.trang-thai-tam-ngung",
+        "rule": "Mệnh giá hoặc gói tạm không bán được thì hiện mờ, không ẩn đi.",
+        "strength": "vua",
+        "source": {
+          "type": "decision",
+          "ref": "DS-20261124-04"
+        }
+      }
+    ]
+  },
+  "sharedRules": [
+    {
+      "code": "R-no-hardcode",
+      "description": "All spacing, colour, type, radius and shadow are tokens"
+    },
+    {
+      "code": "R-tier-dependency",
+      "description": "Depend only downwards; no tier-1 tokens inside components"
+    },
+    {
+      "code": "R-touch-target",
+      "description": "Touch target ≥ `size-touch-target` (44)"
+    }
+  ],
+  "relations": {
+    "out": [
+      {
+        "relation": "confused-with",
+        "to": "select-box",
+        "rule": "amount-option.trang-thai-chon-vien-xanh"
+      },
+      {
+        "relation": "related-to",
+        "to": "select-box",
+        "rule": "amount-option.khi-dung-luoi-menh-gia"
+      }
+    ],
+    "in": [
+      {
+        "relation": "use-instead",
+        "from": "select-box",
+        "rule": "select-box.khi-dung-compact"
+      }
+    ]
+  },
+  "tokens": [
+    "color-background-surface-primary",
+    "color-background-surface-primary-muted",
+    "color-border-focus-ring",
+    "color-border-primary",
+    "color-border-selection-strong",
+    "color-disabled-background",
+    "color-disabled-border",
+    "color-disabled-foreground",
+    "color-foreground-primary",
+    "color-foreground-secondary",
+    "elevation-subtle",
+    "motion-control-duration",
+    "motion-control-easing",
+    "radius-field",
+    "radius-input-key",
+    "size-focus-ring",
+    "size-icon-md",
+    "size-icon-sm",
+    "size-selection-stroke",
+    "size-touch-target",
+    "space-stack-lg",
+    "space-stack-xs",
+    "type-body-xs",
+    "type-title-m"
+  ],
+  "decisions": [
+    {
+      "id": "DS-20261201-02",
+      "decision": "AmountOption selected state is redone: no filled background and no white text. The selected cell keeps the SelectBox compact look (Background/Surface-primary fill, normal text colours) and only the outline (1.5x selection stroke) and the corner check tab change colour to Border/Selection-strong (blue-925 in vp-light and gsm, blue-800 in vp-dark; renamed from Background/Selection-strong because it now colours a stroke and a check, not a fill). A light Elevation/Subtle shadow stays from the earlier request (\"có shadow để primary hơn\"); it only lifts the cell and adds no colour. The black outline + check of SelectBox / Nguồn tiền cards is unchanged, so the two choices differ by colour only."
+    },
+    {
+      "id": "DS-20261201-01",
+      "decision": "Option grids of fixed denominations or packages (Nạp tiền điện thoại, Mua mã thẻ, Mua data) use the new composite AmountOption instead of SelectBox density=compact. Selected = filled Background/Selection-strong (new semantic: blue-925 in vp-light and gsm, blue-800 in vp-dark) with white text on every line and Elevation/Card shadow; no corner check, because the filled background already marks the choice and a check would repeat it. Resting and disabled keep the SelectBox look. SelectBox (and the Nguồn tiền cards) keep the black outline + corner check, so the amount choice reads as more primary than the source choice."
+    },
+    {
+      "id": "DS-20261123-01",
+      "decision": "Spacing uses even numbers only, with 22 as the screen-inset exception; tier-1 names use px"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+.stack{position:relative;aspect-ratio:1024/1280;container-type:size;pointer-events:none}
+.layer{position:absolute;height:auto;animation:explode 7s cubic-bezier(.65,0,.35,1) infinite}
+.layer[data-l="1"]{--c:33.9cqh}
+.layer[data-l="2"]{--c:14.45cqh}
+.layer[data-l="3"]{--c:-0.94cqh} /* Huy 15/12 "lệch lệch": ghép lại thì kính xanh lá khớp đúng mép kính trong (l2 dừng ở 44,37% chiều cao) */
+.layer[data-l="4"]{--c:-16.56cqh}
+@keyframes explode{0%,12%,100%{transform:translateY(var(--c))}45%,82%{transform:translateY(0)}}
+/* Ghép một lần: tách sẵn → khớp lại, giữ nguyên khối. */
+.stack[data-mode="assemble"] .layer{animation:assemble 1.4s cubic-bezier(.65,0,.35,1) .3s both}
+@keyframes assemble{from{transform:translateY(0)}to{transform:translateY(var(--c))}}
+@media (prefers-reduced-motion:reduce){.layer{animation:none}.stack[data-mode="assemble"] .layer{animation:none;transform:translateY(var(--c))}}
+/* Huy 10/12 "cái xanh lá bị méo": khi ghép lại, 2 tấm kính (khác phối cảnh với khối vàng) lòi ra mép → ẩn lúc ghép, hiện khi tách. */
+.layer[data-l="2"],.layer[data-l="3"]{animation-name:explodeGlass}
+@keyframes explodeGlass{0%,12%,100%{transform:translateY(var(--c));opacity:0}28%,90%{opacity:1}45%,82%{transform:translateY(0)}}
+.stack[data-mode="assemble"] .layer[data-l="2"],.stack[data-mode="assemble"] .layer[data-l="3"]{animation-name:assembleGlass}
+@keyframes assembleGlass{0%{transform:translateY(0);opacity:1}70%{opacity:1}100%{transform:translateY(var(--c));opacity:0}}
+@media (prefers-reduced-motion:reduce){.layer[data-l="2"],.layer[data-l="3"]{opacity:0}}
+/* GSM: tấm đế teal phát sáng (l4gsm) cùng vị trí, cùng nhịp tách/ghép với tấm đế vàng. */
+.layer[data-l="4gsm"]{--c:-16.56cqh;filter:drop-shadow(0 0 var(--vp-size-16) color-mix(in srgb,var(--vp-palette-teal-300) 60%,transparent))}
+/* GSM (Huy 15/12 "mấy cái icon bay xung quanh và nhập vào", "nó ko mượt rồi cụt quá", "icon và các layer nhìn ko hợp lý"):
+   6 icon dịch vụ chạy đều thành vòng quanh TẤM ĐẾ GSM phát sáng (quỹ đạo elip cùng mặt phẳng phối cảnh với tấm, rx : ry ≈ 2,6 : 1) — như vệ tinh của nền tảng; khi khối ghép thì nhập vào chip.
+   Nửa sau (phía trên elip) đi KHUẤT sau các tấm, nhỏ và mờ hơn; nửa trước đi lên trước, to hơn → đọc ra chiều sâu, không đè lên tấm.
+   Góc quay tuyến tính cả chu kỳ (không dừng); bán kính nở khi khối tách, thu về tâm khi khối ghép (cùng easing/nhịp 7s với .layer). */
+@property --orbit-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --orbit-k{syntax:"<number>";inherits:false;initial-value:0}
+.orbit{position:absolute;left:50%;top:var(--orbit-cy,80%);width:16%;height:auto;margin:-8% 0 0 -8%;pointer-events:none;--rx:54cqw;--ry:21cqw;
+ transform:translate(calc(cos(var(--orbit-ang)) * var(--rx) * var(--orbit-k)),calc(sin(var(--orbit-ang)) * var(--ry) * var(--orbit-k) + (1 - var(--orbit-k)) * -16.56cqh)) scale(calc((.35 + .65 * var(--orbit-k)) * (.82 + .18 * sin(var(--orbit-ang)))));
+ opacity:calc(var(--orbit-k) * (.78 + .22 * sin(var(--orbit-ang))));
+ animation:orbitSpin 7s linear infinite,orbitOut 7s cubic-bezier(.65,0,.35,1) infinite;animation-delay:var(--d),0s;will-change:transform,opacity}
+.orbit[data-o="0"]{--d:0s}
+.orbit[data-o="1"]{--d:-1.1667s}
+.orbit[data-o="2"]{--d:-2.3333s}
+.orbit[data-o="3"]{--d:-3.5s}
+.orbit[data-o="4"]{--d:-4.6667s}
+.orbit[data-o="5"]{--d:-5.8333s}
+/* 0°→180°: nửa trước (sin>0, phía dưới elip) → nổi trên các tấm, dưới nhãn kính; 180°→360°: nửa sau → khuất sau mọi tấm. */
+@keyframes orbitSpin{0%{--orbit-ang:0deg;z-index:5}49.99%{z-index:5}50%{--orbit-ang:180deg;z-index:0}99.99%{z-index:0}100%{--orbit-ang:360deg;z-index:5}}
+@keyframes orbitOut{0%,12%,100%{--orbit-k:0}45%,82%{--orbit-k:1}} /* cùng mốc với explode: tâm vòng bám tấm đế (ghép lại thì tấm đế lên 16,56cqh) */
+.stack[data-mode="assemble"] .orbit{display:none}
+@media (prefers-reduced-motion:reduce){.orbit{display:none}}

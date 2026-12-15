@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinclub-globals-css-3",
+ "title": "DLS final: app/(vinclub)/globals.css part 3",
+ "prompt": "DLS packet final-app-vinclub-globals-css-3. In `app/(vinclub)/globals.css` replace EVERY literal on these lines (2 uses) with DLS tokens:\n- 559 [color]: `--mask-top: linear-gradient(to bottom, var(--background) 0%, transparent 100%);`\n- 690 [typography]: `@utility typo-title-xs-subtle {`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Typography → the DLS text style (--vp-type-<style>-*) for the text role, all its properties; snap near values to the closest style.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinclub-globals-css-3.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/globals.css"
+ ],
+ "uses": 2,
+ "minDrop": 2,
+ "allowedPaths": [
+  "app/(vinclub)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/globals.css"
+ ]
+}

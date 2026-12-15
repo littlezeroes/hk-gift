@@ -1,0 +1,25 @@
+.icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Original Figma SVGs, masked with the semantic foreground color.
+   Preserve each exported element's bounds inside the 24px icon slot. */
+.icon::before {
+  content: "";
+  position: absolute;
+  inset: 1.25px;
+  background: currentColor;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+
+.home { --nav-icon: url('/driver-care/icons/figma-nav/home-stroke.svg'); }
+.homeSolid { --nav-icon: url('/driver-care/icons/figma-nav/home-solid.svg'); }
+.diamond { --nav-icon: url('/driver-care/icons/figma-nav/diamond-stroke.svg'); }
+.diamondSolid { --nav-icon: url('/driver-care/icons/figma-nav/diamond-solid.svg'); }
+.user { --nav-icon: url('/driver-care/icons/figma-nav/user-stroke.svg'); }
+.userSolid { --nav-icon: url('/driver-care/icons/figma-nav/user-solid.svg'); }
+.diamond::before, .diamondSolid::before { inset: 2.25px 1.25px; }
+.user::before, .userSolid::before { inset: 1.25px 2.25px; }

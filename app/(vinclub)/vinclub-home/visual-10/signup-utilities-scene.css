@@ -1,0 +1,19 @@
+.v15ob-services-stage{position:absolute;left:50%;top:57%;translate:-50% -50%;width:350px;max-width:calc(100% - 28px);height:332px;z-index:2;pointer-events:none;animation:signup-copy-in 480ms ease-out both}
+.signup-utilities-scene{position:relative;width:100%;height:100%;isolation:isolate}
+.signup-utilities-ring{position:absolute;left:13%;right:13%;top:11.5%;bottom:11.5%;border:1px solid var(--dls-borderBoldPrimary);border-radius:50%;opacity:.4}
+.signup-utilities-logo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:220px;height:220px;display:grid;place-items:center;background:var(--dls-backgroundSurfacePrimary);border-radius:50%;overflow:hidden;z-index:1}
+.signup-utilities-logo img{width:200px;height:200px;max-width:none;object-fit:contain;mix-blend-mode:lighten}
+.signup-utilities-service{position:absolute;left:50%;top:50%;translate:-50% -50%;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;will-change:transform}
+.signup-utilities-service img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 8px 12px color-mix(in srgb,var(--vsp-colors-backgroundContextualBlack) 27%,transparent))}
+.signup-utilities-service span{font-family:inherit;font-size:var(--dls-bodyXs-fontSize);line-height:var(--dls-bodyXs-lineHeight);font-weight:var(--dls-titleXs-fontWeight);color:var(--dls-foregroundSecondary);white-space:nowrap}
+@media(max-height:740px){.v15ob-services-stage{top:57%;height:282px;width:310px}.signup-utilities-logo{width:168px;height:168px}.signup-utilities-logo img{width:168px;height:168px}.signup-utilities-service img{width:46px;height:46px}.signup-utilities-service{width:78px}}
+@media(prefers-reduced-motion:reduce){.v15ob-services-stage{animation:none}.signup-utilities-service{will-change:auto}}
+
+.signup-utilities-logo :is(img,video){position:absolute;left:50%;top:50%;translate:-50% -50%;width:260px;height:260px;max-width:none;object-fit:contain;mix-blend-mode:lighten}
+.signup-utilities-logo video{opacity:0}.signup-utilities-logo[data-video-ready] video{opacity:1}.signup-utilities-logo[data-video-ready] img{opacity:0}
+@media(max-height:740px){.signup-utilities-logo :is(img,video){width:215px;height:215px}}
+
+/* Preserve the approved Option2 material and background, without blending away its glass. */
+.signup-utilities-logo :is(img,video){mix-blend-mode:normal;width:220px;height:220px;border-radius:24%}
+.signup-utilities-logo{border-radius:24%;background:transparent;overflow:hidden}
+@media(max-height:740px){.signup-utilities-logo :is(img,video){width:168px;height:168px}}

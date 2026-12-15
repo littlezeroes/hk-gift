@@ -1,0 +1,412 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "bottom-sheet",
+  "name": "BottomSheet",
+  "tier": "composite",
+  "purpose": "Present bottom-anchored modal content with optional header, footer and home indicator.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "overlay",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "grabber",
+      "required": false
+    },
+    {
+      "slot": "handle",
+      "required": false
+    },
+    {
+      "slot": "header",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "footer",
+      "required": false
+    },
+    {
+      "slot": "home",
+      "required": false
+    },
+    {
+      "slot": "home-bar",
+      "required": false
+    },
+    {
+      "slot": "wallet-panel",
+      "required": false
+    },
+    {
+      "slot": "wallet-overlay",
+      "required": false
+    },
+    {
+      "slot": "wallet-inline-content",
+      "required": false
+    },
+    {
+      "slot": "wallet-home",
+      "required": false
+    },
+    {
+      "slot": "wallet-home-bar",
+      "required": false
+    },
+    {
+      "slot": "wallet-header",
+      "required": false
+    },
+    {
+      "slot": "wallet-header-row",
+      "required": false
+    },
+    {
+      "slot": "wallet-back",
+      "required": false
+    },
+    {
+      "slot": "wallet-trailing",
+      "required": false
+    },
+    {
+      "slot": "wallet-heading",
+      "required": false
+    },
+    {
+      "slot": "wallet-content",
+      "required": false
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Controls whether the modal sheet is open."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Called when the modal requests dismissal."
+    },
+    "children": {
+      "type": "object",
+      "description": "Scrollable sheet content."
+    },
+    "className": {
+      "type": "string",
+      "description": "Compatibility classes for the panel."
+    },
+    "header": {
+      "type": "object",
+      "description": "Optional fixed header content."
+    },
+    "footer": {
+      "type": "object",
+      "description": "Optional fixed footer content."
+    },
+    "contentClassName": {
+      "type": "string",
+      "description": "Compatibility classes for the scrollable content slot."
+    },
+    "layer": {
+      "type": "number",
+      "default": 50,
+      "description": "Stacking layer shared by overlay and panel."
+    },
+    "showGrabber": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the grabber region when true."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Accessible sheet title."
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "WalletBottomSheet only. Compose inside the host frame."
+    },
+    "showHomeIndicator": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visibility in the inline wallet presentation."
+    },
+    "height": {
+      "type": "enum",
+      "enum": [
+        "hug",
+        "max"
+      ],
+      "default": "hug",
+      "description": "Max fills the viewport below a touch-target-height backdrop strip. Hug caps content height at the same limit."
+    },
+    "slotLayout": {
+      "type": "enum",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    "title": {
+      "type": "object",
+      "description": "Wallet sheet heading; omit to show the grabber."
+    },
+    "onBack": {
+      "type": "object",
+      "description": "Action in the leading header slot."
+    },
+    "closeIcon": {
+      "type": "enum",
+      "enum": [
+        "chevron",
+        "x"
+      ],
+      "default": "chevron"
+    },
+    "headerRight": {
+      "type": "object",
+      "description": "Trailing action in the wallet header."
+    }
+  },
+  "states": [
+    "closed",
+    "open",
+    "read-only-preview",
+    "grabber-hidden",
+    "header",
+    "footer",
+    "wallet-inline",
+    "wallet-modal"
+  ],
+  "tokens": {
+    "root.height": "x-bottom-sheet-maximum-height",
+    "root.fill": "color-background-surface-primary",
+    "root.radius": "radius-card",
+    "overlay.fill": "color-background-contextual-overlay",
+    "title.size": "size-surface-stroke",
+    "grabber.padding-block": "space-stack-sm",
+    "handle.width": "size-surface-dialog-icon",
+    "handle.height": "size-surface-grabber-height",
+    "handle.radius": "radius-indicator-round",
+    "handle.fill": "color-background-surface-tertiary",
+    "content.padding-inline": "space-screen-inset",
+    "content.padding-block": "space-stack-lg",
+    "home.height": "size-surface-home-area",
+    "home.padding-block": "space-inline-xs",
+    "home-bar.width": "size-home-indicator-width",
+    "home-bar.height": "size-home-indicator-height",
+    "home-bar.radius": "radius-indicator-round",
+    "home-bar.fill": "color-foreground-primary",
+    "wallet-panel.fill": "color-background-surface-primary-muted",
+    "wallet-panel.radius": "radius-card",
+    "wallet-header-row.height": "layout-nav-bar",
+    "wallet-header-row.padding-block": "space-surface-block-inset",
+    "wallet-header-row.padding-inline": "space-screen-inset",
+    "wallet-heading.text": "type-title-m",
+    "wallet-heading.text-color": "color-foreground-primary",
+    "wallet-back.size": "size-icon-lg",
+    "wallet-overlay.shadow": "size-surface-overlay-blur",
+    "wallet-panel.height@max": "size-touch-target"
+  },
+  "spacing": [
+    {
+      "relation": "grabber frame ↔ handle",
+      "level": 1,
+      "token": "space-stack-sm"
+    },
+    {
+      "relation": "screen edge ↔ content",
+      "level": "frame",
+      "token": "space-screen-inset"
+    },
+    {
+      "relation": "content ↔ bottom",
+      "level": 3,
+      "token": "space-stack-lg"
+    },
+    {
+      "relation": "indicator frame ↔ bar",
+      "level": 1,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "bottom-sheet.trang-thai-85391b",
+      "rule": "Sheet mở đầu tiên có nút X; chỉ sheet mở tiếp bên trong sheet khác mới có mũi tên quay lại.",
+      "type": "trang-thai",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 7/9 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F10,F13,F26"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.ghep-4ba71b",
+      "rule": "Sheet có nhiều nhất một nút chính, rộng hết sheet, đặt cuối nội dung, dùng cụm nút chuẩn.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "button-group"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 22/22 · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F10,F13,F20,F21,F26"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.khi-dung-2509ae",
+      "rule": "Trên điện thoại, menu và danh sách chọn dài dùng bottom sheet, không dùng popover hay sheet trượt cạnh.",
+      "type": "khi-dung",
+      "related": [
+        "popover",
+        "dropdown-menu",
+        "sheet"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/bottom-sheets/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/menus/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.ghep-506d74",
+      "rule": "Sheet danh sách hay thông tin có tiêu đề ở header; sheet xác nhận để header trống, tiêu đề nằm trong nội dung.",
+      "type": "ghep",
+      "related": [
+        "header"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 18/26 titled, 8/26 untitled · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F10,F13,F26"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.trang-thai-18da92",
+      "rule": "Sheet luôn có cách đóng rõ ràng, không bắt làm xong mới thoát được.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/modality"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/bottom-sheets/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.ghep-283f14",
+      "rule": "Sheet đổi được chiều cao thì có thanh kéo ở trên; chạm thanh kéo để đổi chiều cao.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/bottom-sheets/accessibility"
+        }
+      ]
+    },
+    {
+      "code": "bottom-sheet.trang-thai-5f707a",
+      "rule": "Chạm một dòng radio trong sheet chọn một là chọn luôn và đóng sheet, không cần nút xác nhận.",
+      "type": "trang-thai",
+      "related": [
+        "radio"
+      ],
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 2/3 · F19,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype retains inline, hug/max, horizontal slots, full headers and drag dismissal. It remains a separate implementation because its behavior differs from the Radix package sheet.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement.",
+    "focus": "Preserve modal/trigger focus and close callbacks, including existing read-only preview exceptions."
+  }
+}

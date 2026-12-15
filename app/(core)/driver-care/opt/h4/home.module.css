@@ -1,0 +1,309 @@
+.rotatingCopy {
+  position: relative;
+  height: 32px;
+  overflow: hidden;
+}
+.rotatingCopy p {
+  position: absolute;
+  inset: 0;
+  animation: rotate-description 4s ease-in-out;
+}
+@keyframes rotate-description {
+  0% { opacity: 0; transform: translateY(4px); }
+  8%, 92% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotatingCopy p { animation: none; transform: none; }
+}
+
+.rankReveal {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.rankReveal[data-ready="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rankReveal { transition: none; }
+}
+
+.ticketTear {
+  position: relative;
+  display: block;
+  width: 16px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.voucherArt {
+  position: relative;
+  overflow: hidden;
+}
+
+.homeVoucherArt {
+  background: var(--brand-subtle);
+}
+.homeVoucherArt[data-art-id="ra-mat"],
+.homeVoucherArt[data-art-id="bua-an"] {
+  background: var(--danger-subtle);
+}
+.homeVoucherArt[data-art-id="bao-duong"],
+.homeVoucherArt[data-art-id="data"] {
+  background: var(--info-subtle);
+}
+.homeVoucherArt[data-art-id="mua-sam"],
+.homeVoucherArt[data-art-id="nghi-duong"] {
+  background: var(--warning-subtle);
+}
+.homeVoucherArt[data-art-id="suc-khoe"] {
+  background: var(--success-subtle);
+}
+
+.ticketTear::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 7px;
+  border-left: 1px dashed var(--border);
+}
+.ticketTear::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0, var(--offers-surface) 8px, transparent 8.5px),
+    radial-gradient(circle at 50% 100%, var(--offers-surface) 8px, transparent 8.5px);
+}
+/* Mép răng cưa 2 cạnh trái/phải của vé (bán nguyệt lặp lại theo chiều dọc) */
+.ticketEdge::before,
+.ticketEdge::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  pointer-events: none;
+  background-size: 5px 10px;
+  background-repeat: repeat-y;
+}
+.ticketEdge::before { left: 0; background-image: radial-gradient(circle at 0 50%, var(--offers-surface) 3px, transparent 3.5px); }
+.ticketEdge::after { right: 0; background-image: radial-gradient(circle at 100% 50%, var(--offers-surface) 3px, transparent 3.5px); }
+
+/* Horizontal tear for vertical voucher cards: dashed line + side notches. */
+.ticketTearH {
+  position: relative;
+  display: block;
+  height: 16px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.ticketTearH::before {
+  content: "";
+  position: absolute;
+  inset: 7px 12px auto 12px;
+  border-top: 1px dashed var(--border);
+}
+.ticketTearH::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0 50%, var(--offers-surface) 6px, transparent 6.5px),
+    radial-gradient(circle at 100% 50%, var(--offers-surface) 6px, transparent 6.5px);
+}
+
+/* Thẻ s (w-160) có đường xé: KHOÉT lỗ thật 2 bên (mask) thay vì tô màu → đúng trên nền gradient.
+ * Tâm khía = 8px đệm + ảnh 4:3 (144×108) + 8px nửa dải xé = 124px */
+.tearCut {
+  --offers-surface: transparent;
+  -webkit-mask: radial-gradient(circle 6px at 0 124px, transparent 98%, var(--vp-color-component-mask-opaque)) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 124px, transparent 98%, var(--vp-color-component-mask-opaque)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 6px at 0 124px, transparent 98%, var(--vp-color-component-mask-opaque)) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 124px, transparent 98%, var(--vp-color-component-mask-opaque)) right / 51% 100% no-repeat;
+}
+
+/* Dải nền Ưu đãi: gradient brand nhạt → nền trang, mép trên răng cưa. */
+.offersSurface {
+  /* 1. Ưu đãi độc quyền Vingroup (20/10): mép trên răng cưa · gradient trắng → 0% ở đáy */
+  --offers-surface: color-mix(in srgb, var(--background) 50%, var(--sub-primary));
+  background: linear-gradient(180deg, var(--background) 0%, transparent 100%);
+}
+.offersSurface::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 0, var(--sub-primary) 8px, transparent 8.5px) 0 0 / 24px 12px repeat-x;
+}
+
+/* Gentle entrance on Home; keep the badge at its original proportions. */
+.homeBadgeEnter { animation: homeBadgeEnter 220ms ease-out both; }
+@keyframes homeBadgeEnter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homeBadgeEnter { animation: none; }
+}
+
+.homeRankNameEnter { animation: homeRankNameEnter 220ms ease-out 140ms both; }
+@keyframes homeRankNameEnter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homeRankNameEnter { animation: none; }
+}
+
+/* Chữ vàng ánh kim chạy sáng — khuyến mãi Vay nhanh (Vay 3tr lãi 0%) */
+.goldText {
+  background: linear-gradient(100deg, var(--color-yellow-700) 0%, var(--color-yellow-600) 35%, var(--color-yellow-400) 50%, var(--color-yellow-600) 65%, var(--color-yellow-700) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shine 2.4s linear infinite;
+}
+@keyframes gold-shine { from { background-position: 100% 0 } to { background-position: -100% 0 } }
+@media (prefers-reduced-motion: reduce) { .goldText { animation: none } }
+
+/* Vé răng cưa dọc (Đặc quyền offline, 20/10): cuống icon | đường xé đứt nét + 2 vết khuyết tròn trên/dưới.
+ * Vết khuyết lấy màu nền trang (--offers-surface) để trông như bị khoét. */
+.ticketList { --offers-surface: var(--sub-primary); }
+.ticketTearV {
+  position: relative;
+  width: 12px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+.ticketTearV::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 5px;
+  border-left: 1.5px dashed var(--foreground-tertiary);
+  opacity: 0.5;
+}
+.ticketTearV::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0, var(--offers-surface) 8px, transparent 8.5px),
+    radial-gradient(circle at 50% 100%, var(--offers-surface) 8px, transparent 8.5px);
+}
+/* Mép răng cưa 2 cạnh trái/phải của vé (bán nguyệt lặp lại theo chiều dọc) */
+.ticketEdge::before,
+.ticketEdge::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  pointer-events: none;
+  background-size: 5px 10px;
+  background-repeat: repeat-y;
+}
+.ticketEdge::before { left: 0; background-image: radial-gradient(circle at 0 50%, var(--offers-surface) 3px, transparent 3.5px); }
+.ticketEdge::after { right: 0; background-image: radial-gradient(circle at 100% 50%, var(--offers-surface) 3px, transparent 3.5px); }
+
+/* Bo góc Driver Care (20/10): giảm nhẹ so với mặc định DS, chỉ trong Trang chủ + trang chi tiết.
+ * Ghi đè biến token trong phạm vi → vẫn dùng class rounded-28 / rounded-14. */
+.dcRadius { --radius-28: var(--vp-radius-card-medium); --radius-14: var(--radius-12); }
+
+/* Viền gradient theo hạng (thẻ Quyền lợi hệ sinh thái, 20/10): nền thẻ ở padding-box, gradient màu hạng ở border-box */
+.rankBorder {
+  border: 1px solid transparent;
+  /* Chéo 135°: màu hạng 100% ở góc trên trái → 0% ở giữa → 100% ở góc dưới phải */
+  background: linear-gradient(var(--background), var(--background)) padding-box,
+              linear-gradient(135deg, var(--rk-b, var(--border)) 0%, transparent 50%, var(--rk-b, var(--border)) 100%) border-box;
+}
+.rankBorder[data-tier="1"] { --rk-a: var(--color-orange-300); --rk-b: var(--color-orange-500); }
+.rankBorder[data-tier="2"] { --rk-a: var(--color-yellow-300); --rk-b: var(--color-yellow-600); }
+.rankBorder[data-tier="3"] { --rk-a: var(--color-green-300); --rk-b: var(--color-green-600); }
+.rankBorder[data-tier="4"] { --rk-a: var(--color-teal-300); --rk-b: var(--color-teal-600); }
+
+/* Vé đặt trên nền brand-subtle (đầu tab Ưu đãi): vết khuyết lấy màu nền brand */
+.ticketOnBrand { --offers-surface: var(--brand-subtle); }
+
+/* Nhãn số lượt trên thẻ voucher: hình vé — khuyết nửa tròn 2 bên */
+.ticketTag {
+  -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 98%, var(--vp-color-component-mask-opaque)) left / 51% 100% no-repeat, radial-gradient(circle 4px at 100% 50%, transparent 98%, var(--vp-color-component-mask-opaque)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 4px at 0 50%, transparent 98%, var(--vp-color-component-mask-opaque)) left / 51% 100% no-repeat, radial-gradient(circle 4px at 100% 50%, transparent 98%, var(--vp-color-component-mask-opaque)) right / 51% 100% no-repeat;
+}
+
+/* 2. Ưu đãi đối tác (20/10): không răng cưa mép section · gradient màu brand (token, GreenSM) → 0% ở đáy · không minh hoạ */
+.partnerSurface {
+  --offers-surface: color-mix(in srgb, var(--brand) 3%, var(--sub-primary));
+  /* nền = bản đồ mờ (PartnerMapBg, SVG token) */
+}
+/* Nền thành phố mờ (gen 20/10) phía sau tiêu đề + thẻ, mờ dần về 0% */
+
+
+
+
+/* NOXH (20/10): icon 3D chuyển động TỪNG KHUNG HÌNH — sprite 4 khung ngang (chìa xoay · cửa mở · lấp lánh) */
+.noxhSprite {
+  display: block;
+  width: 39px;
+  height: 52px;
+  background: url("/driver-care/visuals/gsm-ecosystem/noxh-sprite.webp") 0 0 / 400% 100% no-repeat;
+  animation: noxhSprite 2s step-end infinite;
+}
+/* 4 khung rời (step-end, không nội suy): đóng → hé → mở → mở + lấp lánh, giữ khung cuối rồi lặp */
+@keyframes noxhSprite {
+  0% { background-position: 0% 0; }
+  15% { background-position: 33.3333% 0; }
+  30% { background-position: 66.6667% 0; }
+  45%, 100% { background-position: 100% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .noxhSprite { animation: none; background-position: 100% 0; } }
+
+/* Thẻ ngang Ưu đãi đối tác (22/10): khuyết thật trên/dưới tại đường xé dọc (x = pad 8 + ảnh 80 + 8 = 96px) */
+.tearCutV {
+  --offers-surface: transparent;
+  -webkit-mask: radial-gradient(circle 6px at 96px 0, transparent 98%, var(--vp-color-component-mask-opaque)) top / 100% 51% no-repeat, radial-gradient(circle 6px at 96px 100%, transparent 98%, var(--vp-color-component-mask-opaque)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 6px at 96px 0, transparent 98%, var(--vp-color-component-mask-opaque)) top / 100% 51% no-repeat, radial-gradient(circle 6px at 96px 100%, transparent 98%, var(--vp-color-component-mask-opaque)) bottom / 100% 51% no-repeat;
+}
+
+/* Badge kính (Figma VSP x GSM 40056522:33982 "Trip status", 22/10): nền gradient 245° sáng → đậm → sáng (40%),
+ * viền trắng 2px, blur 4.5px, bóng màu nhiều lớp, bo 8 trừ góc dưới phải; chữ Caption/S màu đậm cùng tông. Đổi màu qua --gb-* */
+.glassBadge {
+  --gb-light: var(--color-cyan-100);
+  --gb-mid: var(--color-cyan-400);
+  --gb-ink: var(--color-cyan-900);
+  background-image: linear-gradient(245.5deg,
+    color-mix(in srgb, var(--gb-light) 40%, transparent) 10%,
+    color-mix(in srgb, var(--gb-mid) 40%, transparent) 60%,
+    color-mix(in srgb, var(--gb-light) 40%, transparent) 103%);
+  border-radius: var(--vp-radius-surface-compact) var(--vp-radius-surface-compact) 0 var(--vp-radius-surface-compact);
+  backdrop-filter: blur(4.5px);
+  -webkit-backdrop-filter: blur(4.5px);
+  color: var(--gb-ink);
+  filter:
+    drop-shadow(0 4px 3px color-mix(in srgb, var(--gb-mid) 6%, transparent))
+    drop-shadow(0 1.5px 1.5px color-mix(in srgb, var(--gb-mid) 10%, transparent));
+}
+/* Viền kính gradient (đo pixel Figma): trắng sáng ở mép trên/dưới, mờ ở giữa cạnh trái, ánh màu (--gb-mid) ở cạnh phải.
+ * Badge phải có position (relative/absolute) — đặt ở component, không đặt ở đây để không đè class absolute */
+.glassBadge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--vp-space-detail-gap);
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent 50%, var(--gb-mid) 100%),
+    linear-gradient(180deg,
+    color-mix(in srgb, var(--color-grey-00) 85%, transparent) 0%,
+    color-mix(in srgb, var(--color-grey-00) 25%, transparent) 50%,
+    color-mix(in srgb, var(--color-grey-00) 85%, transparent) 100%);
+  -webkit-mask: linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box, linear-gradient(var(--vp-color-component-mask-opaque) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box exclude, linear-gradient(var(--vp-color-component-mask-opaque) 0 0);
+  pointer-events: none;
+}
+.glassGold { --gb-light: var(--color-yellow-100); --gb-mid: var(--color-yellow-400); --gb-ink: var(--color-yellow-900); }
+.glassGreen { --gb-light: var(--color-green-100); --gb-mid: var(--color-green-400); --gb-ink: var(--color-green-900); }
+.glassOrange { --gb-light: var(--color-orange-100); --gb-mid: var(--color-orange-400); --gb-ink: var(--color-orange-900); }

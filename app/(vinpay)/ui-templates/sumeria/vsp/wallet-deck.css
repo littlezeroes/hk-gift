@@ -1,0 +1,878 @@
+/* Wallet deck screen "Ví của bạn" (see wallet-deck.tsx). UI = VSP DLS: Header, WalletAssetCard, ServiceItem, FixedBottom/Button.
+   Every colour, space, radius and type value is a DLS token (--vsp-dls-color-*, --vsp-v15-*). The only --wd-* hooks left are
+   the card-face materials (artwork, set per wallet scheme) and an optional page/ink override for the dark wallet. */
+.wd-root{/* Page, text and panel colours are DLS tokens only (no host --wd-paper/--wd-ink overrides). */--wd-surface:var(--vsp-dls-color-background-surface-secondary);--wd-fg:var(--vsp-dls-color-foreground-primary);--wd-fg2:var(--vsp-dls-color-foreground-tertiary);--wd-card-surface:var(--vsp-dls-color-background-surface-primary);
+ position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;background:transparent;isolation:isolate;contain:layout paint;color:var(--wd-fg);overflow:hidden;font-family:inherit /* Huy 15/12 "đồng bộ content 2 cái card": cùng font trang như chồng ví Tiện ích, không dùng "VSP UI" */}
+.wd-scrim{position:absolute;inset:0;z-index:-1;background:var(--wd-surface);pointer-events:none}
+.wd-root[data-animating] :is(.wd-scrim,.wd-card,.wd-body>*,.wd-head,.wd-dots,.wd-foot){will-change:transform,opacity}
+[data-deck-hidden]{visibility:hidden!important}
+
+/* DLS Header: transparent, close icon, left title at x52. Top inset = status bar. */
+.wd-head{flex-shrink:0}
+.wd-root .wd-head header{color:var(--wd-fg)}
+.wd-scroll{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--vp-space-section-gap)}
+
+/* Card rail. Bottom padding leaves room for the card shadows (the scroller clips them); the negative margin keeps the spacing. */
+.wd-track{display:flex;gap:var(--vp-space-inline-lg);padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) var(--vp-space-section-group-gap);margin-bottom:calc(-1 * var(--vp-space-section-heading-inset));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex-shrink:0}
+.wd-track::-webkit-scrollbar{display:none}
+.wd-slide{flex:0 0 calc(100% - 2 * var(--vsp-v15-space-22px));scroll-snap-align:center}
+.wd-root .wd-card{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;width:100%!important;aspect-ratio:1.586!important;padding:var(--vp-space-card-padding) var(--vp-space-card-padding-spacious)!important;border:0!important;border-radius:var(--wd-card-r,var(--vp-radius-list-group))!important;font:inherit;text-align:left!important;overflow:hidden!important;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 18px 36px -18px var(--vsp-dls-color-background-contextual-overlay),inset 0 .5px 0 var(--vp-color-component-wallet-glass-edge)!important}
+.wd-root .wd-card[data-kind=balance]{background:var(--wd-balance-bg,var(--vsp-colors-backgroundContextualBlack) url("/vinclub-materials/option2/black-pearl.webp") center/cover)!important;color:var(--wd-balance-ink,var(--vsp-dls-color-foreground-white))!important}
+.wd-root .wd-card[data-kind=earn]{background:var(--wd-earn-bg,linear-gradient(130deg,var(--vp-color-component-wallet-earning-champagne-edge),var(--vp-color-component-wallet-earning-champagne-shade) 36%,var(--vp-color-component-wallet-earning-champagne-glint) 52%,var(--vp-color-component-wallet-earning-champagne-body) 80%,var(--vp-color-component-wallet-earning-champagne-rim)))!important;color:var(--wd-earn-ink,var(--vsp-dls-color-foreground-primary))!important} /* dls-allow: hex-color — artwork: earn card material gradient (fallback) */
+.wd-root .wd-card[data-kind=vpoint]{background:var(--wd-vpoint-bg,linear-gradient(165deg,color-mix(in srgb,var(--vsp-colors-backgroundContextualWhite) 10%,transparent),transparent 35%,transparent 60%,color-mix(in srgb,var(--vsp-colors-backgroundContextualBlack) 22%,transparent)),url("/vinclub-design/cards/machined/gold-field.webp") center/cover)!important;color:var(--wd-vpoint-ink,var(--vsp-dls-color-foreground-primary))!important}
+.wd-card-top{display:flex;align-items:center;justify-content:space-between;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-500)}
+.wd-card-top em{font-style:normal;font-size:var(--vsp-v15-type-size-12px);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.wd-card strong{margin-top:auto;font-size:var(--vsp-v15-type-size-30px);line-height:var(--vsp-v15-type-leading-36px);font-weight:var(--vsp-v15-font-weight-600);letter-spacing:-.02em}
+.wd-card small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);opacity:.7}
+.wd-slide:not([data-active]) .wd-card{transform:scale(.94);opacity:.7}
+.wd-slide .wd-card{transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .3s}
+
+.wd-dots{display:flex;justify-content:center;gap:var(--vp-space-inline-sm);padding:var(--vp-space-stack-md) 0 var(--vp-space-stack-xs)}
+.wd-dots i{width:var(--vsp-v15-dimension-6px,6px);height:var(--vsp-v15-dimension-6px,6px);border-radius:var(--vp-radius-indicator-round);background:var(--vsp-dls-color-border-primary);transition:width .25s cubic-bezier(.32,.72,0,1),background .25s}
+.wd-dots i[data-on]{width:var(--vsp-v15-dimension-18px,18px);background:var(--wd-fg)}
+
+.wd-body{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-stack-md) var(--vp-space-screen-inset) 0;animation:wd-swap .28s cubic-bezier(.32,.72,0,1)}
+@keyframes wd-swap{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.wd-body{animation:none}.wd-slide .wd-card,.wd-dots i{transition:none}}
+
+/* DLS ServiceItem tiles (icon over label) on a DLS surface card. */
+/* Main actions: DLS Button (secondary, size48) made round, label under it. One row; the set changes with the active card. */
+.wd-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--vp-space-inline-md);padding:var(--vp-space-stack-xs) 0 var(--vp-space-stack-sm)}
+.wd-action{display:flex;flex-direction:column;align-items:center;gap:var(--vp-space-stack-sm);min-width:0}
+.wd-root .wd-actions .wd-round{width:var(--vsp-v15-dimension-56px,56px);height:var(--vsp-v15-dimension-56px,56px);padding:0;border-radius:var(--vp-radius-action-pill)}
+.wd-root .wd-actions .wd-round svg{width:var(--vsp-v15-dimension-24px,24px);height:var(--vsp-v15-dimension-24px,24px)}
+.wd-action small{max-width:100%;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-500);color:var(--wd-fg);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.wd-stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--vp-space-inline-md)}
+.wd-stats>div{display:flex;flex-direction:column;gap:var(--vp-space-stack-xs);padding:var(--vp-space-surface-inline-inset) var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.wd-stats small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--wd-fg2)}
+.wd-stats b{font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px);font-weight:var(--vsp-v15-font-weight-600)}
+.wd-root [data-positive]{color:var(--vsp-dls-color-foreground-success)}
+
+/* "Hoạt động gần đây" = the history group/row of "Lịch sử giao dịch" (DLS styles/utilities/vpoint.css). */
+/* Recent activity sits in a DLS surface card. */
+.wd-rows{display:grid;grid-template-columns:minmax(0,1fr);padding:var(--vp-space-stack-lg) var(--vp-space-card-padding) var(--vp-space-stack-xs);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.wd-rows .vh-history-group h2{color:var(--wd-fg);font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px)}
+.wd-rows .vh-history-group ul{background:var(--wd-card-surface)}
+
+/* DLS FixedBottom (primary Button size48), above the home indicator. The host tab bar is hidden while the deck is open. */
+.wd-foot{flex-shrink:0}
+.wd-foot footer{padding-bottom:max(var(--vp-space-card-padding),env(safe-area-inset-bottom))}
+/* The page's global reset (.vh-page button{font:inherit;padding:0}) is unlayered and beats Tailwind's layered utilities:
+   roll those two properties back so the DLS Button keeps its own size48 padding and Title type. */
+.wd-root .wd-foot footer button{padding:revert-layer;font:revert-layer}
+
+/* While the deck opens, the wallet underneath drops its live blur layers (the scrim is covering it). Not on close:
+   turning the blur back on at landing would repaint right under the arriving card. */
+:is(.vh-phone,.wi-mini):has(.wd-root[data-opening]) .lw :is(.lw-back,.lw-pocket-blur,.lw-tab>*){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Sinh lời: con heo xanh trên thẻ, và các khối của trang Sinh lời (dưới nút Nạp / Rút) trong màn Ví. */
+.wd-root .wd-card[data-art]{overflow:hidden!important}
+.wd-card-art{position:absolute;right:var(--vsp-v15-space-14px,14px);top:var(--vsp-v15-space-34px);width:33%;max-width:120px;height:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgb(from var(--vp-color-component-reference-sumeria-wallet-card-art-shadow-blue) r g b / 0.35))} /* dls-allow: hex-color — artwork: card art drop-shadow tint */
+.wd-card[data-art] strong,.wd-card[data-art] small{position:relative;z-index:1}
+.wd-earn-rate{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--vp-space-inline-md);padding:var(--vp-space-card-padding-compact);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.wd-earn-rate>span{display:flex;flex-direction:column;white-space:nowrap}
+.wd-earn-rate small,.wd-earn-split small{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);color:var(--wd-fg)}
+.wd-earn-rate b,.wd-earn-split b{font-size:var(--vsp-v15-type-size-18px,18px);line-height:var(--vsp-v15-type-leading-24px,24px);font-weight:var(--vsp-v15-font-weight-600);letter-spacing:-.01em}
+.wd-earn-chip{display:inline-flex;align-items:center;gap:var(--vp-space-inline-xs);height:28px;padding:0 var(--vp-space-inline-md);border:0;border-radius:var(--vp-radius-chip);background:var(--vsp-dls-color-background-surface-secondary);color:var(--wd-fg);font:inherit;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-500);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--vsp-dls-color-border-secondary)}
+.wd-earn-chip svg:first-child{color:var(--vsp-dls-color-foreground-success)}
+.wd-earn-chip svg:last-child{color:var(--wd-fg2)}
+.wd-earn-card{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-card-padding-compact);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.wd-earn-card h3{margin:0;font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px);font-weight:var(--vsp-v15-font-weight-600);color:var(--wd-fg)}
+.wd-earn-head{display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.wd-earn-head button{border:0;background:none;padding:0;font:inherit;font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px);font-weight:var(--vsp-v15-font-weight-600);color:var(--wd-fg)}
+.wd-earn-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-inline-lg)}
+.wd-earn-split>div{display:flex;flex-direction:column;gap:var(--vp-space-stack-xs);min-width:0;padding:var(--vp-space-card-padding-compact);border-radius:var(--vp-radius-card-compact);background:var(--vsp-dls-color-background-surface-secondary)}
+.wd-earn-split small{display:flex;align-items:center;gap:var(--vp-space-inline-xs);white-space:nowrap}
+.wd-earn-split small svg{flex-shrink:0;color:var(--wd-fg2)}
+.wd-earn-streak{display:flex;gap:var(--vp-space-inline-xs);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--vp-space-stack-md));padding:0 var(--vp-space-inline-lg) var(--vp-space-stack-xs)}
+.wd-earn-streak::-webkit-scrollbar{display:none}
+.wd-earn-streak span{flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-stack-sm);width:60px;height:72px;border-radius:var(--vp-radius-surface-compact);background:var(--vsp-dls-color-background-surface-secondary);font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);font-weight:var(--vsp-v15-font-weight-600)}
+.wd-earn-streak span[data-today]{background:var(--wd-card-surface);box-shadow:inset 0 0 0 1.5px var(--wd-fg)}
+.wd-earn-streak img{width:24px;height:24px;object-fit:contain}
+.wd-earn-link{display:flex;align-items:center;gap:var(--vp-space-inline-lg);width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--wd-fg);font:inherit;font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);text-align:left}
+.wd-earn-link span{flex:1;min-width:0}
+.wd-earn-link svg{color:var(--wd-fg2)}
+.wd-earn-link+.wd-earn-link{border-top:1px dashed var(--vsp-dls-color-border-secondary)}
+.wd-earn-note{display:flex;flex-direction:column;gap:var(--vp-space-stack-md);padding:var(--vp-space-card-padding-compact);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+.wd-earn-note p{margin:0;font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);color:var(--wd-fg2)}
+.wd-earn-note div{display:flex;align-items:center;justify-content:center;gap:var(--vp-space-item-gap)}
+
+/* Round actions take the active card's colour (Option 1 palette or scheme), so they match the card above. */
+.wd-body[data-kind=balance] .wd-actions .wd-round{--wd-act-bg:var(--wd-act-balance-bg,var(--wd-act-bg-all,var(--wd-balance-bg,var(--vsp-dls-color-foreground-primary))));--wd-act-ink:var(--wd-act-balance-ink,var(--wd-act-ink-all,var(--wd-balance-ink,var(--vsp-dls-color-foreground-white))))}
+.wd-body[data-kind=earn] .wd-actions .wd-round{--wd-act-bg:var(--wd-act-earn-bg,var(--wd-act-bg-all,var(--wd-earn-bg,var(--vsp-dls-color-foreground-primary))));--wd-act-ink:var(--wd-act-earn-ink,var(--wd-act-ink-all,var(--wd-earn-ink,var(--vsp-dls-color-foreground-white))))}
+/* VPoint: black buttons with white icons (user, 2026-11-10), not the gold card material. */
+.wd-body[data-kind=vpoint] .wd-actions .wd-round{--wd-act-bg:var(--wd-act-vpoint-bg,var(--wd-act-bg-all,var(--vsp-dls-color-foreground-primary)));--wd-act-ink:var(--wd-act-vpoint-ink,var(--wd-act-ink-all,var(--vsp-dls-color-foreground-white)))}
+
+/* The DLS Button paints its fill on an inner layer that a layered !important rule pins to black; paint the button itself and hide that layer. */
+/* Beats the page-wide primary CTA rule (.vh-page .vh-phone button[data-variant=primary] … !important). */
+.vh-page .wd-root .wd-actions .wd-round.wd-round[data-variant]{background:var(--wd-act-bg)!important;color:var(--wd-act-ink)!important;box-shadow:inset 0 0 0 1px var(--vp-color-component-wallet-glass-edge)!important;transition:transform .15s}
+.wd-root .wd-actions .wd-round{background:var(--wd-act-bg);color:var(--wd-act-ink)}
+.wd-root .wd-actions .wd-round>span:first-child{opacity:0}
+.wd-root .wd-actions .wd-round:active{transform:scale(.95)}
+
+/* Hologram rim (same recipe as the wallet's action bar), on when the host sets --wd-act-holo. */
+.wd-root .wd-actions .wd-round::after{content:"";position:absolute;inset:0;border-radius:50%;padding:calc(var(--vp-size-surface-stroke) * 3 / 2);pointer-events:none;opacity:var(--wd-act-holo,0);
+ background:linear-gradient(100deg,var(--vp-color-component-wallet-hologram-rose),var(--vp-color-component-wallet-hologram-gold) 25%,var(--vp-color-component-wallet-hologram-mint) 50%,var(--vp-color-component-wallet-hologram-blue) 75%,var(--vp-color-component-wallet-hologram-violet)); /* dls-allow: hex-color — artwork: hologram iridescent rim */
+ -webkit-mask:linear-gradient(to top,var(--vp-color-component-mask-opaque),rgb(from var(--vp-color-component-mask-opaque) r g b / 0.35) 55%,transparent 90%),linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);-webkit-mask-composite:source-in,xor; /* dls-allow: hex-color — artwork: mask alpha shape, not a colour */
+ mask:linear-gradient(to top,var(--vp-color-component-mask-opaque),rgb(from var(--vp-color-component-mask-opaque) r g b / 0.35) 55%,transparent 90%),linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);mask-composite:intersect,exclude} /* dls-allow: hex-color — artwork: mask alpha shape, not a colour */
+/* Black round actions (current / Option 2): icon with a touch of brand gold, like the dark wallet bar. */
+.vh-page .wd-root .wd-actions .wd-round.wd-round[data-variant]{color:var(--wd-act-icon,var(--wd-act-ink))!important}
+
+/* Deck CTA (FixedBottom) uses the same colour as the round actions of the active card, never the page CTA theme. */
+.wd-foot[data-kind=balance]{--wd-cta-bg:var(--wd-act-balance-bg,var(--wd-act-bg-all,var(--vsp-dls-color-foreground-primary)));--wd-cta-ink:var(--wd-act-balance-ink,var(--wd-act-ink-all,var(--vsp-dls-color-foreground-white)))}
+.wd-foot[data-kind=earn]{--wd-cta-bg:var(--wd-act-earn-bg,var(--wd-act-bg-all,var(--vsp-dls-color-foreground-primary)));--wd-cta-ink:var(--wd-act-earn-ink,var(--wd-act-ink-all,var(--vsp-dls-color-foreground-white)))}
+.wd-foot[data-kind=vpoint]{--wd-cta-bg:var(--wd-act-vpoint-bg,var(--wd-act-bg-all,var(--vsp-dls-color-foreground-primary)));--wd-cta-ink:var(--wd-act-vpoint-ink,var(--wd-act-ink-all,var(--vsp-dls-color-foreground-white)))}
+.vh-page .wd-root .wd-foot footer button[data-variant].wd-foot-cta,.vh-page .wd-root .wd-foot footer button[data-variant][data-variant]{background:var(--wd-cta-bg)!important;color:var(--wd-cta-ink)!important;box-shadow:none!important}
+.vh-page .wd-root .wd-foot footer button[data-variant]>span:first-child{opacity:0}
+
+/* Sinh lời piggy (green) + a coin dropping into its slot. */
+.wd-card-art-wrap{position:absolute;right:var(--vsp-v15-space-14px,14px);top:var(--vsp-v15-space-34px);width:33%;max-width:120px;pointer-events:none}
+.wd-card-art-wrap .wd-card-art{position:relative;right:auto;top:auto;display:block;width:100%;max-width:none;filter:drop-shadow(0 10px 14px rgb(from var(--vp-color-component-reference-sumeria-wallet-card-art-shadow-teal) r g b / 0.4))} /* dls-allow: hex-color — artwork: card art drop-shadow tint */
+.wd-coin{position:absolute;left:36%;top:-34%;width:24%;height:auto;opacity:0;filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--vp-color-background-contextual-black) 30%,transparent));animation:wd-coin-drop 6s linear 1.2s infinite}
+/* One coin every 6s: appears, arcs in with gravity (ease-in), spins edge-on as it enters the slot, then a long rest. */
+@keyframes wd-coin-drop{0%{opacity:0;transform:translate(-14px,-16px) rotate(-25deg) scaleX(1);animation-timing-function:ease-out}5%{opacity:1;transform:translate(-6px,-22px) rotate(-12deg) scaleX(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}14%{opacity:1;transform:translate(0,40px) rotate(0) scaleX(.3)}17%,100%{opacity:0;transform:translate(0,46px) scaleX(.2)}}
+.wd-card-art-wrap:has(.wd-coin) .wd-card-art{animation:wd-pig-bump 6s ease-out 1.2s infinite}
+@keyframes wd-pig-bump{0%,13%{transform:none}16%{transform:translateY(2px) scale(1.03,.97)}21%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wd-coin{animation:none;display:none}.wd-card-art-wrap .wd-card-art{animation:none}}
+/* Sinh lời / VPoint cards with their own button tint use their own icon ink (Option 2/3). */
+.wd-body[data-kind=earn] .wd-actions .wd-round{--wd-act-icon:var(--wd-act-earn-ink,var(--wd-act-ink))}
+.wd-body[data-kind=vpoint] .wd-actions .wd-round{--wd-act-icon:var(--wd-act-vpoint-ink,var(--wd-act-ink))}
+
+/* A few coins per round: three drop one after another (slight offsets), the piggy bumps on each, then a short rest. */
+.wd-coin{left:calc(36% + (var(--i) - 1) * 7%);animation:wd-coins 4.2s linear calc(.8s + var(--i) * .38s) infinite}
+@keyframes wd-coins{0%{opacity:0;transform:translate(-12px,-18px) rotate(-30deg) scaleX(1);animation-timing-function:ease-out}6%{opacity:1;transform:translate(-5px,-24px) rotate(-14deg) scaleX(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}19%{opacity:1;transform:translate(0,40px) rotate(0) scaleX(.3)}23%,100%{opacity:0;transform:translate(0,46px) scaleX(.2)}}
+.wd-card-art-wrap:has(.wd-coin) .wd-card-art{animation:wd-pig-bumps 4.2s ease-out 1.6s infinite}
+@keyframes wd-pig-bumps{0%{transform:none}4%{transform:translateY(2px) scale(1.025,.975)}9%{transform:none}13%{transform:translateY(2px) scale(1.025,.975)}18%{transform:none}22%{transform:translateY(2px) scale(1.03,.97)}28%,100%{transform:none}}
+
+/* Sinh lời page in the deck: main funding source card, streak with empty days, compact info tiles, tighter spacing. */
+.wd-body[data-kind=earn]{gap:var(--vp-space-inline-lg)}
+.wd-earn-card{gap:var(--vp-space-inline-lg);padding:var(--vp-space-card-padding)}
+.wd-earn-card h3{font-size:var(--vsp-v15-type-size-16px);line-height:var(--vsp-v15-type-leading-22px)}
+.wd-earn-source{display:flex;align-items:center;gap:var(--vp-space-inline-lg);padding:var(--vp-space-stack-md) var(--vp-space-inline-lg) var(--vp-space-stack-md) var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:linear-gradient(135deg,var(--vp-color-component-wallet-pocket-navy-body),var(--vp-color-component-wallet-pocket-navy-highlight));color:var(--vp-color-foreground-white)} /* dls-allow: hex-color — artwork: earn source card navy material */
+.wd-earn-source img{flex:none;width:36px;height:36px;filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--vp-color-background-contextual-black) 30%,transparent))}
+.wd-earn-source span{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.wd-earn-source b{font-size:var(--vsp-v15-type-size-14px);line-height:var(--vsp-v15-type-leading-20px);font-weight:var(--vsp-v15-font-weight-600)}
+.wd-earn-source small{font-size:var(--vsp-v15-type-size-12px);line-height:var(--vsp-v15-type-leading-16px);opacity:.8}
+.wd-root .wd-earn-source button{flex:none;height:32px;padding:0 var(--vp-space-button-padding-md-inline);border:0;border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-contextual-white);color:var(--vp-color-foreground-success);font:inherit;font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);font-weight:var(--vp-type-title-xs-weight);cursor:pointer}
+.wd-root .wd-earn-source button[aria-pressed=true]{background:color-mix(in srgb,var(--vp-color-background-contextual-white) 18%,transparent);color:var(--vp-color-foreground-white)}
+.wd-earn-streak{gap:var(--vp-space-inline-sm);margin:0;padding:0}
+.wd-earn-streak span{flex:1;width:auto;min-width:40px;height:64px;gap:var(--vp-space-inline-sm);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-body-xs-weight);color:var(--wd-fg2)}
+.wd-earn-streak img{width:26px;height:26px;filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--vp-color-background-contextual-black) 25%,transparent))}
+.wd-earn-streak span[data-empty] i{display:block;width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--vsp-dls-color-border-primary)}
+.wd-earn-streak span[data-today]{color:var(--wd-fg);font-weight:var(--vp-type-caption-m-weight)}
+.wd-earn-tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-inline-md)}
+.wd-root .wd-earn-tiles button{display:flex;align-items:center;gap:var(--vp-space-inline-md);min-height:48px;padding:var(--vp-space-surface-block-inset) var(--vp-space-button-padding-sm-inline);border:0;border-radius:var(--vp-radius-surface-inset);background:var(--vsp-dls-color-background-surface-secondary);color:var(--wd-fg);font:inherit;font-size:var(--vp-type-caption-m-size);line-height:var(--vp-type-caption-m-line-height);font-weight:var(--vp-type-caption-m-weight);text-align:left;cursor:pointer}
+.wd-root .wd-earn-tiles button svg{flex:none;color:var(--vp-color-foreground-success)}
+.wd-earn-streak span{white-space:nowrap}
+.wd-earn-streak span{white-space:nowrap}
+/* Inline CTA under the card: no fixed-bottom surface or safe-area padding. */
+.wd-foot-inline{padding:var(--vp-space-stack-xs) var(--vp-space-screen-inset) 0}
+.wd-foot-inline footer{padding:0!important;background:none!important}
+
+/* Spacing rhythm for "Ví của bạn": card → dots 12, dots → CTA/actions 16, block gap 16, 22px side gutter. */
+.wd-track{padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) var(--vp-space-section-heading-inset);margin-bottom:calc(-1 * var(--vp-space-section-heading-inset) + var(--vp-space-stack-md))}
+.wd-dots{padding:0}
+.wd-foot-inline{padding:var(--vp-space-stack-lg) var(--vp-space-screen-inset) 0}
+.wd-body{gap:var(--vp-space-item-gap);padding:var(--vp-space-stack-lg) var(--vp-space-screen-inset) 0}
+.wd-body[data-kind=earn]{gap:var(--vp-space-item-gap)}
+.wd-actions{padding:0}
+.wd-scroll{padding-bottom:var(--vp-space-section-group-gap)}
+/* Recent activity rows align with the card title (the DLS row's own side padding removed). */
+.wd-rows [class*="row"]{padding-inline:0!important;margin-inline:0!important}
+.wd-rows{padding:var(--vp-space-stack-lg) var(--vp-space-card-padding) var(--vp-space-stack-sm)}
+.wd-earn-streak span[data-empty] img{filter:none;opacity:.9}
+
+/* Lịch sử giao dịch (Tiện ích): white DLS page, months sit straight on the page (no card), everything on the 22px margin. */
+.vh-page .vh-history[data-theme=dls]{background:var(--vsp-dls-color-background-surface-primary)!important;color:var(--vsp-dls-color-foreground-primary)}
+.vh-history[data-theme=dls] .vh-history-head{padding-left:var(--vp-space-inline-xs)}
+.vh-history[data-theme=dls] .vh-history-list{gap:var(--vp-space-item-gap);padding:var(--vp-space-stack-lg) var(--vp-space-screen-inset) var(--vp-space-section-group-gap)}
+.vh-history[data-theme=dls] .vh-history-card{padding:0;border-radius:0;background:none}
+.vh-history[data-theme=dls] .vh-history-card [class*="row"]{padding-inline:0!important;margin-inline:0!important}
+/* Ví của bạn on the dark wallet: the single CTA (Kích hoạt ngay · Nạp ngay · Bật sinh lời) is the same white button as on the wallet front. */
+.vh-page[data-wallet-design=noir] .wd-root .wd-foot[data-kind]{--wd-cta-bg:var(--vsp-dls-color-foreground-white);--wd-cta-ink:var(--vsp-dls-color-foreground-black)}
+/* Last card lands in the same spot as the others (track needs trailing room). */
+.wd-track::after{content:"";flex:0 0 10px}
+/* Ví của bạn: every round action is black with a white icon, on every card. */
+.wd-root .wd-body .wd-actions .wd-round{--wd-act-bg:var(--vsp-colors-backgroundContextualBlack)!important;--wd-act-ink:var(--vsp-colors-foregroundWhite)!important;background:var(--vp-color-background-contextual-black)!important;color:var(--vp-color-foreground-white)!important}
+.wd-root .wd-body .wd-actions .wd-round :is(svg,svg *){color:var(--vp-color-foreground-white)!important;stroke:currentColor}
+
+.wd-sheet{display:contents}
+/* Bigger cards: 16px gutters like the rest of Tiện ích. */
+.wd-root .wd-track{padding-left:var(--vp-space-card-padding)!important;padding-right:var(--vp-space-card-padding)!important;gap:var(--vp-space-item-gap-compact)!important}
+.wd-root .wd-slide{flex:0 0 calc(100% - 2 * var(--vp-space-card-padding))!important}
+
+/* Earn card: name and visibility, balance, then yield and assurance. */
+.wd-root .wd-card[data-kind=earn]{cursor:default!important}
+.wd-card[data-kind=earn] .wd-card-top{position:relative;z-index:2;width:100%;justify-content:flex-start;gap:var(--vp-space-inline-md)}
+.wd-root .wd-card-eye{display:grid;place-items:center;width:32px;height:32px;margin:calc(-1 * var(--vp-space-stack-xs)) 0;padding:0;border:0;border-radius:var(--vp-radius-action-pill);background:transparent;color:inherit;cursor:pointer;opacity:.8}
+.wd-card-eye:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Sinh lời: amount and note at the bottom, same place as Tài khoản chính and VPoint. */
+.wd-card[data-kind=earn] .wd-card-art-wrap{width:76px;top:50px;right:14px}
+.wd-card-earn-footer{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--vp-space-inline-md);width:100%;margin-top:var(--vp-space-stack-lg)}
+.wd-card-yield{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.wd-card-yield b{font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight);letter-spacing:-.2px}
+.wd-card-assurance{display:flex;align-items:center;gap:var(--vp-space-inline-xs);font-size:var(--vp-type-caption-s-caps-size);line-height:var(--vp-type-caption-s-caps-line-height);font-weight:var(--vp-type-caption-s-caps-weight);white-space:nowrap;opacity:.85;padding-bottom:var(--vp-space-detail-gap)}
+.wd-card-assurance svg{flex:none}
+/* Ví của bạn: balance sits on top under the name (with the eye), the note stays at the bottom. */
+.wd-root .wd-card .wd-card-top{width:100%;justify-content:flex-start;gap:var(--vp-space-inline-md);position:relative;z-index:2}
+.wd-root .wd-card.wd-card>strong{margin-top:var(--vp-space-stack-sm);margin-bottom:auto;max-width:calc(100% - 74px);white-space:nowrap}
+
+/* Ví của bạn: black top (head, cards, dots, glass actions), light sheet from under the actions down. */
+/* user 2026-11-26 "nền opacity 80% blur": nền tối của Ví của tôi là lớp đen 80% làm mờ màn Tiện ích phía sau */
+.wd-root.wd-root .wd-scrim{background:rgb(from var(--vp-color-background-contextual-black) r g b / .8);-webkit-backdrop-filter:blur(var(--vp-size-24));backdrop-filter:blur(var(--vp-size-24))}
+.wd-root.wd-root .wd-head :is(button,svg){color:var(--vp-color-foreground-white)}
+.wd-root.wd-root .wd-dots i{background:color-mix(in srgb,var(--vp-color-background-contextual-white) 28%,transparent)}
+.wd-root.wd-root .wd-dots i[data-on]{background:var(--vp-color-background-contextual-white)}
+.wd-root.wd-root .wd-body{flex:1;padding-bottom:0}
+.wd-root.wd-root .wd-actions .wd-action>small{color:var(--vp-color-foreground-white)}
+.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{--wd-act-bg:color-mix(in srgb,var(--vsp-colors-backgroundContextualWhite) 12%,transparent);--wd-act-ink:var(--vsp-colors-foregroundWhite);background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--vp-color-background-contextual-white) 22%,transparent),transparent 60%),color-mix(in srgb,var(--vp-color-background-contextual-white) 10%,transparent)!important;color:var(--vp-color-foreground-white)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 35%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 16%,transparent),0 6px 14px -6px color-mix(in srgb,var(--vp-color-background-contextual-black) 50%,transparent)!important;border:0!important}
+.wd-root.wd-root .wd-sheet{display:flex;flex-direction:column;gap:var(--vp-space-stack-lg);flex:1;margin:var(--vp-space-stack-sm) calc(-1*var(--vp-space-screen-inset)) 0;padding:var(--vp-space-stack-xl) var(--vp-space-screen-inset) var(--vp-space-section-group-gap);background:var(--vp-color-background-surface-secondary);border-radius:var(--vp-radius-card) var(--vp-radius-card) 0 0;color:var(--vsp-dls-color-foreground-primary)}
+.wd-root.wd-root .wd-scroll{padding-bottom:0}
+/* Glass round actions: lighter frosted fill, no hologram rim. */
+.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--vp-color-background-contextual-white) 38%,transparent),transparent 62%),color-mix(in srgb,var(--vp-color-background-contextual-white) 18%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 55%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 22%,transparent),0 8px 18px -8px color-mix(in srgb,var(--vp-color-background-contextual-black) 60%,transparent)!important}
+.wd-root.wd-root .wd-body .wd-actions .wd-round::before,.wd-root.wd-root .wd-body .wd-actions .wd-round::after{display:none!important}
+/* Liquid-glass round actions on the black top: see-through body, gradient rim, top highlight, bottom inner glow. */
+.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--vp-color-background-contextual-white) 22%,transparent) 0%,color-mix(in srgb,var(--vp-color-background-contextual-white) 6%,transparent) 45%,color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent) 100%)!important;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1.5px 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 55%,transparent),inset 0 -2px 6px color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent),inset 0 0 0 .5px color-mix(in srgb,var(--vp-color-background-contextual-white) 35%,transparent),0 10px 24px -10px color-mix(in srgb,var(--vp-color-background-contextual-black) 80%,transparent)!important}
+.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:var(--vp-size-surface-stroke);background:linear-gradient(140deg,color-mix(in srgb,var(--vp-color-background-contextual-white) 75%,transparent),color-mix(in srgb,var(--vp-color-background-contextual-white) 8%,transparent) 40%,transparent 60%,color-mix(in srgb,var(--vp-color-background-contextual-white) 30%,transparent));-webkit-mask:linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::after{content:""!important;display:block!important;position:absolute;left:18%;right:18%;top:6%;height:38%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--vp-color-background-contextual-white) 35%,transparent),transparent);pointer-events:none;z-index:-1}
+.wd-root.wd-root .wd-body .wd-actions .wd-round svg{position:relative;z-index:2}
+
+/* user 2026-11-17 "Lịch sử thiếu tab": .vh-page button{padding:0} wiped the DLS tab padding inside the history panel. */
+.vh-page .vh-history [role=tab]{padding:0 var(--vp-space-button-padding-md-inline)}
+
+/* ?sheet=recent: sheet chỉ còn card "Giao dịch gần đây" (5 giao dịch) */
+.vh-sheet[data-recent-only]>:not(.vh-recent):not(.vh-history):not(.lw-home-slider):not(.lw-otp-reminder):not(.fw-grid[data-bill-only]):not(.fw-services){display:none!important} /* user 01/12: GSM vẫn hiện ô Hóa đơn chưa kiểm tra */
+.vh-recent{margin:var(--vp-space-16);padding:var(--vp-space-16);border-radius:var(--vp-radius-20);background:var(--vp-color-background-contextual-white)}
+.vh-recent [class*="row"]{padding-inline:0!important;margin-inline:0!important}
+
+/* ?wn=N: chỉ hiện N ô đầu của lưới widget (thứ tự Hóa đơn, Quỹ dự phòng, Bảo hiểm, Vé tàu, VinFast, Vinpearl); mặc định 4 */
+.fw-grid[data-count="1"]>.fw:nth-child(n+2),.fw-grid[data-count="2"]>.fw:nth-child(n+3),.fw-grid[data-count="3"]>.fw:nth-child(n+4),.fw-grid[data-count="4"]>.fw:nth-child(n+5),.fw-grid[data-count="5"]>.fw:nth-child(n+6){display:none}
+/* user 2026-11-25: 1 widget thì ô kéo rộng hết hàng; 3 (và 5) widget thì không kéo dài */
+.fw-grid[data-count="1"]>.fw:nth-child(1){grid-column:1/-1}
+/* ?nav=1: thanh dưới Home · Quét QR · Profile hiện cả khi chạy trong tab VinClub (data-host-tab ẩn .vh-bar) */
+.vh-page.vh-page[data-host-tab] .vh-bar.vh-bar-host{display:flex!important}
+/* GreenSM island bar → gsm-island-bar.module.css (GsmIslandBar). */
+/* Huy 15/12 "chiều cao ko đồng bộ với VCL": bỏ rule 25/11 đẩy ví GSM xuống 12px — ví GSM cùng vị trí VinClub. */
+/* user 2026-11-26 "chỉ có btn trắng": CTA của Ví của tôi (Kích hoạt ngay, Bật sinh lời) luôn nút trắng chữ đen trên nền tối —
+   thắng luật chung .vh-page button[data-variant=primary] (màu CTA của host: vàng VinClub, cyan GreenSM). */
+.vh-page.vh-page.vh-page .wd-root.wd-root .wd-foot-inline.wd-foot-inline button[data-surface="light"][data-variant][data-variant]{background:var(--vp-color-background-contextual-white)!important;color:var(--vp-color-foreground-black)!important;box-shadow:none!important}
+.vh-page.vh-page.vh-page .wd-root.wd-root .wd-foot-inline.wd-foot-inline button[data-surface="light"] .vsp-button-bg.vsp-button-bg{background:var(--vp-color-background-contextual-white)!important}
+/* "Kích hoạt ngay" bị dẹt + viền (reset .vh-page button{padding:0;font:inherit}): trả đúng Button size 48. */
+.vh-page.vh-page.vh-page .wd-root.wd-root .wd-foot-inline.wd-foot-inline button[data-surface="light"]{min-height:var(--vp-size-48);padding:var(--vp-space-button-padding-lg-block) var(--vp-space-button-padding-lg-inline);border:0!important;font-family:var(--vp-type-button-s-family);font-size:var(--vp-type-button-s-size);font-weight:var(--vp-type-button-s-weight);line-height:var(--vp-type-button-s-line-height);letter-spacing:var(--vp-type-button-s-letter-spacing)}
+.vh-page.vh-page.vh-page .wd-root.wd-root .wd-foot-inline.wd-foot-inline button[data-surface="light"] .vsp-button-bg.vsp-button-bg{border:0!important}
+/* Lịch sử (màn dùng chung) trong tab của host: host đã vẽ status bar 9:41 → ẩn status bar của màn (giữ chỗ), tránh 2 status bar chồng nhau. */
+.vh-page[data-host-tab] .vh-history [data-slot="header-status-bar"]{visibility:hidden}
+
+/* Standalone review supplies the status bar that the VinClub host normally draws. */
+.vh-page[data-preview-host-bar] .vh-status{visibility:visible!important;height:var(--vp-layout-status-bar)!important;padding:0!important;overflow:visible!important}
+.vh-page[data-preview-host-bar] .vh-history [data-slot="header-status-bar"]{visibility:visible}
+
+.vh-page[data-preview-host-bar] [data-slot="header-status-bar"],
+html[data-mobile-viewport][data-mobile-viewport] body .vh-page[data-preview-host-bar] [data-slot="header-status-bar"] {height:var(--vp-layout-status-bar)!important;visibility:visible!important;overflow:visible!important;padding-inline:var(--vp-space-stack-lg)!important}
+.vh-page[data-preview-host-bar] [data-slot="header-status-bar"] *,
+html[data-mobile-viewport][data-mobile-viewport] body .vh-page[data-preview-host-bar] [data-slot="header-status-bar"] * {visibility:visible!important}
+html[data-mobile-viewport][data-mobile-viewport] body .vh-page[data-preview-host-bar] .vh-status {height:var(--vp-layout-status-bar)!important;visibility:visible!important;overflow:visible!important}
+/* user 27/11: Ví của tôi — 1–2 action là nút CTA pill (trắng chính · kính phụ), chưa nạp có tia laze. */
+.wd-actions.wd-actions-cta.wd-actions-cta{display:flex!important;gap:var(--vp-space-8);width:100%!important;max-width:none!important;box-sizing:border-box;padding-inline:0!important;justify-content:stretch!important;grid-template-columns:none!important}
+.wd-actions-cta .wd-cta{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:var(--vp-space-8);height:var(--vp-size-48);border:0;border-radius:var(--vp-radius-indicator-round);cursor:pointer;font-family:var(--vp-type-button-s-family);font-size:var(--vp-type-button-s-size);line-height:var(--vp-type-button-s-line-height);font-weight:var(--vp-type-button-s-weight);position:relative;isolation:isolate}
+.wd-actions-cta .wd-cta[data-cta=primary]{background:var(--vp-color-background-contextual-white);color:var(--vp-color-foreground-black)}
+.wd-actions-cta .wd-cta[data-cta=secondary]{background:rgb(from var(--vp-color-background-contextual-white) r g b / .14);color:var(--vp-color-foreground-white);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) rgb(from var(--vp-color-background-contextual-white) r g b / .2)}
+.wd-actions-cta .wd-cta svg{width:var(--vp-size-20);height:var(--vp-size-20)}
+.wd-foot [data-glow]{position:relative;isolation:isolate}
+.wd-actions-cta .wd-cta[data-glow]::before,.wd-foot [data-glow]::before{content:"";position:absolute;inset:calc(-1 * var(--vp-size-surface-stroke) * 2);border-radius:inherit;padding:calc(var(--vp-size-surface-stroke) * 2);background:conic-gradient(from var(--lw-ring),transparent 0deg,var(--vp-color-component-wallet-funding-ring-mint) 60deg,var(--vp-color-background-contextual-white) 105deg,transparent 160deg,transparent 360deg);-webkit-mask:linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 calc(var(--vp-size-surface-stroke) * 3) var(--vp-color-background-contextual-white));animation:lw-ring-spin 2.4s linear infinite;pointer-events:none;z-index:1}
+.wd-foot [data-glow],.lw .lw-pocket-cta .lw-cta[data-glow]{overflow:visible!important}
+@media (prefers-reduced-motion:reduce){.wd-actions-cta .wd-cta[data-glow]::before,.wd-foot [data-glow]::before{animation:none}}
+.wd-root .wd-head header :is(h1,h2,[data-slot=header-title]){color:var(--vp-color-foreground-white)}
+/* user 27/11 "thiếu status bar": Ví của tôi luôn có status bar của Header (trắng trên nền tối). */
+html body .wd-root .wd-head [data-slot="header-status-bar"]{visibility:visible!important;height:var(--vp-layout-status-bar)!important;overflow:visible!important}
+html body .wd-root .wd-head [data-slot="header-status-bar"] *{visibility:visible!important}
+html body .wd-root .wd-head [data-slot="header-status-bar"],html body .wd-root .wd-head [data-slot="header-title"]{color:var(--vp-color-foreground-white)}
+html body .wd-root .wd-head [data-slot="header-status-bar"] svg{color:var(--vp-color-foreground-white);fill:currentColor}
+/* user 27/11 "card overlay opacity blur như Revolut": Ví của tôi — sheet trong suốt, card Giao dịch gần đây là kính mờ tối (theme dark của DLS cho chữ/icon). */
+/* user 27/11 "cái sheet đâu": giữ sheet sáng như cũ */
+/* user 27/11 chọn B: sheet đặc màu nền sáng như cũ, card trắng đặc, không opacity/blur. */
+/* user 27/11 "check padding 2 bên, ko đồng bộ home": Ví của tôi dùng cùng lề 16 như Tiện ích (Home). */
+html body .wd-root{--vp-space-screen-inset:var(--vp-space-16)}
+/* user 27/11 "alignment sai": số tiền thẳng dòng tên giao dịch như màn Lịch sử (widget Giao dịch gần đây · Ví của tôi lệch 4). */
+/* user 27/11 "alignment sai": số tiền thẳng dòng tên giao dịch (cộng 4 vào khoảng đệm 20 sẵn của DLS). */
+html body :is(.wd-rows,.vh-recent) [data-slot="item-list-metadata-group"]{margin-top:var(--vp-space-8)}
+/* user 27/11: thẻ Ví của tôi gọn — hình 3D góc dưới phải (logo kính vàng ở Tài khoản chính, heo ở Sinh lời). */
+.wd-root .wd-card{position:relative}
+.wd-root .wd-card .wd-card-mark{position:absolute;right:var(--vp-space-16);bottom:var(--vp-space-16);width:var(--vp-size-60);height:auto;pointer-events:none;filter:drop-shadow(0 var(--vp-space-4) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .45));animation:wd-mark-float 4s ease-in-out infinite}
+@keyframes wd-mark-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(-1 * var(--vp-space-4))) rotate(-3deg)}}
+.wd-root .wd-card[data-kind=earn] .wd-card-art-wrap{right:var(--vp-space-8)!important;bottom:var(--vp-space-8)!important;top:auto!important;left:auto!important}
+@media (prefers-reduced-motion:reduce){.wd-root .wd-card .wd-card-mark{animation:none}}
+/* lợi suất trên thẻ Sinh lời: một dòng nhỏ dưới số dư */
+/* user 27/11 "nhỏ quá → 1 card có logo icon title": card kính nhỏ trong thẻ, huy hiệu hạng + tên hạng + lợi suất + mũi tên */
+.wd-root .wd-card .wd-card-rate{position:absolute;left:var(--vp-space-16);bottom:var(--vp-space-16);display:flex;align-items:center;gap:var(--vp-space-8);padding:var(--vp-space-8) var(--vp-space-12) var(--vp-space-8) var(--vp-space-8);border:var(--vp-size-surface-stroke) solid rgb(from var(--vp-color-background-contextual-white) r g b / .18);border-radius:var(--vp-radius-card-compact);background:rgb(from var(--vp-color-background-contextual-black) r g b / .25);-webkit-backdrop-filter:blur(var(--vp-size-24));backdrop-filter:blur(var(--vp-size-24));color:inherit;cursor:pointer;text-align:left}
+.wd-root .wd-card .wd-card-rate>span{display:flex;flex-direction:column}
+.wd-root .wd-card .wd-card-rate b{font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-card .wd-card-rate small{opacity:.8;font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-body-xs-weight)}
+.wd-root .wd-card .wd-card-mark[data-tone=white]{display:none}
+.vh-page[data-brand-theme=gsm] .wd-root .wd-card .wd-card-mark[data-tone=gold]{display:none}
+.vh-page[data-brand-theme=gsm] .wd-root .wd-card .wd-card-mark[data-tone=white]{display:block}
+.wd-root .wd-card .wd-card-mark{width:calc(var(--vp-size-60) + var(--vp-space-24) + var(--vp-space-12))}/* user 27/11 "to lên" */
+/* user 27/11 "làm thành 2 item list": Công thức tính / Thời điểm nhận lợi nhuận = 2 dòng ItemList trong một card trắng */
+html body .wd-root .wd-earn-tiles{display:flex!important;flex-direction:column;gap:0;padding-inline:var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary)}
+html body .wd-root .wd-earn-tiles button{min-height:var(--vp-size-56,56px);padding:var(--vp-space-stack-lg) 0!important;border-radius:0!important;background:transparent!important}
+html body .wd-root .wd-earn-tiles button+button{border-top:var(--vp-size-surface-stroke) solid var(--vp-color-border-primary)!important}
+/* card hạng: dòng 3 là action "Xem tiến độ" */
+.wd-root .wd-card .wd-card-rate em{font-style:normal;color:var(--vp-color-extra-foreground-wallet-earn-gain-highlight);font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-title-xs-weight)}
+/* user 27/11 "ko alignment": 2 dòng item list thẳng lề tiêu đề card; icon màu chữ mặc định */
+html body .wd-root .wd-earn-tiles{padding-inline:0!important;background:transparent!important}
+html body .wd-root .wd-earn-tiles button svg{color:var(--vp-color-foreground-primary)!important}
+/* user 27/11 "nhỏ quá nhìn ko biết là swipe": ô chuỗi to hơn, ô cuối lấp ló mép phải + mờ dần */
+html body .wd-root .wd-earn-streak{gap:var(--vp-space-8)!important;-webkit-mask-image:linear-gradient(to left,var(--vp-color-component-mask-opaque) 85%,transparent);mask-image:linear-gradient(to left,var(--vp-color-component-mask-opaque) 85%,transparent)}
+html body .wd-root .wd-earn-streak span{width:calc(var(--vp-size-60) + var(--vp-space-16));height:calc(var(--vp-size-60) + var(--vp-space-32,32px));font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+html body .wd-root .wd-earn-streak img{width:var(--vp-size-32);height:var(--vp-size-32)}
+/* user 27/11 "phải có effect flash qua cái logo": vệt sáng lướt qua logo V (mask theo hình logo) */
+.wd-root .wd-card .wd-card-mark-flash{position:absolute;right:var(--vp-space-16);bottom:var(--vp-space-16);width:calc(var(--vp-size-60) + var(--vp-space-24) + var(--vp-space-12));aspect-ratio:132/69;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgb(from var(--vp-color-background-contextual-white) r g b / .85) 50%,transparent 65%) no-repeat;background-size:250% 100%;-webkit-mask:url(/ui-templates/sumeria/vsp/wallet/vinpay-mark-gold.png) center/contain no-repeat;mask:url(/ui-templates/sumeria/vsp/wallet/vinpay-mark-gold.png) center/contain no-repeat;animation:wd-mark-flash 3.2s ease-in-out infinite}
+@keyframes wd-mark-flash{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.wd-root .wd-card .wd-card-mark,.wd-root .wd-card .wd-card-mark-flash{animation-name:wd-mark-flash}
+.wd-root .wd-card .wd-card-mark{animation:none!important}
+@media (prefers-reduced-motion:reduce){.wd-root .wd-card .wd-card-mark-flash{animation:none;display:none}}
+/* user 27/11 "border nhìn thô quá bỏ đi": card hạng không viền */
+.wd-root .wd-card .wd-card-rate{border:0!important}
+/* user 27/11 "tăng chiều ngang, nhỏ quá": ô chuỗi sinh lời rộng cố định (rule cũ đặt flex:1 1 0 làm co lại 40px) */
+html body .wd-root .wd-earn-streak span{flex:0 0 auto!important;width:calc(var(--vp-size-60) + var(--vp-space-12))!important;min-width:0!important}
+/* user 27/11 "to quá rồi, màu ko giống GSM — xem lại token": ô chuỗi 56; ô hôm nay ở GSM dùng token accent GreenSM (component-vinclub-partner-accent-greensm) */
+html body .wd-root .wd-earn-streak span{width:calc(var(--vp-size-48) + var(--vp-space-8))!important}
+html body .vh-page[data-brand-theme=gsm] .wd-root .wd-earn-streak span[data-today]{box-shadow:inset 0 0 0 calc(var(--vp-size-surface-stroke) * 1.5) var(--vp-color-component-vinclub-partner-accent-greensm)!important;color:var(--vp-color-component-vinclub-partner-accent-greensm)!important}
+/* user 27/11 "card bé quá, cần to như card ngoài Home; vẫn thấy card bên kia": thẻ 345 (lề 24 như Home), thẻ kế lấp ló 16 */
+html body .wd-root .wd-track{padding-left:var(--vp-space-24)!important;padding-right:0!important;gap:var(--vp-space-8)!important;scroll-padding-inline:var(--vp-space-24)}
+html body .wd-root .wd-slide{flex:0 0 calc(100% - var(--vp-space-24))!important;scroll-snap-align:start!important}
+/* user 27/11 gọn như crypto: dòng lời dưới số dư trên thẻ Sinh lời */
+.wd-root .wd-card .wd-card-gain{display:block;margin-top:var(--vp-space-4);color:var(--vp-color-extra-foreground-wallet-earn-gain-highlight);font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);font-weight:var(--vp-type-title-xs-weight)}
+/* dòng quyền lợi + câu hỏi thường gặp: card trắng như các khối sheet */
+.wd-root .wd-tier-row,.wd-root .wd-earn-faq{padding-inline:var(--vp-space-card-padding);border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface)}
+/* thẻ to như Home (345, lề 24), thẻ kế lấp ló 16 */
+html body .wd-root .wd-track{padding-left:var(--vp-space-24)!important;padding-right:0!important;gap:var(--vp-space-8)!important;scroll-padding-inline:var(--vp-space-24)}
+html body .wd-root .wd-slide{flex:0 0 calc(100% - var(--vp-space-24))!important;scroll-snap-align:start!important}
+html body .wd-root.wd-root .wd-card.wd-card:has(.wd-card-gain){justify-content:flex-start!important}
+/* user 27/11 "to rõ như crypto": lời hôm nay to, xanh; tổng lời dòng nhỏ */
+html body .wd-root .wd-card .wd-card-gain{display:flex;flex-direction:column;gap:var(--vp-space-4);margin-top:var(--vp-space-8);color:inherit;font-size:inherit}
+.wd-root .wd-card .wd-card-gain b{display:inline-flex;align-items:baseline;gap:var(--vp-space-8);color:var(--vp-color-extra-foreground-wallet-earn-gain-highlight);font-family:var(--vp-type-title-m-family);font-size:var(--vp-type-title-m-size);line-height:var(--vp-type-title-m-line-height);font-weight:var(--vp-type-title-m-weight)}
+.wd-root .wd-card .wd-card-gain b small,.wd-root .wd-card .wd-card-gain>small{color:rgb(from var(--vp-color-background-contextual-white) r g b / .75);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-body-xs-weight)}
+/* 2 widget vuông */
+.wd-root .wd-earn-widgets{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-item-gap-compact)}
+.wd-root .wd-earn-widget{aspect-ratio:1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--vp-space-4);padding:var(--vp-space-card-padding);border:0;border-radius:var(--vp-radius-card-compact);background:var(--wd-card-surface);color:var(--wd-fg);text-align:left;cursor:pointer}
+.wd-root .wd-earn-widget>b{font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-widget>strong{margin-top:auto;font-family:var(--vp-type-title-l-family);font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);font-weight:var(--vp-type-title-l-weight)}
+.wd-root .wd-earn-widget>strong small{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);font-weight:var(--vp-type-body-s-weight);color:var(--vp-color-foreground-secondary)}
+.wd-root .wd-earn-widget>em{font-style:normal;color:var(--vp-color-foreground-info);font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-dots{display:flex;gap:var(--vp-space-4)}
+.wd-root .wd-earn-dots img{width:var(--vp-size-16,16px);height:var(--vp-size-16,16px)}
+.wd-root .wd-earn-dots img[data-today]{outline:var(--vp-size-surface-stroke) solid var(--wd-fg);outline-offset:var(--vp-size-surface-stroke);border-radius:var(--vp-radius-indicator-round)}
+/* dòng lời nằm ngay dưới số tiền: số tiền không giãn */
+html body .wd-root .wd-card:has(.wd-card-gain)>strong{flex:none!important;height:auto!important;margin-bottom:0!important}
+/* user 27/11 "chuỗi làm sao cho hấp dẫn lên": nền ánh vàng nhạt, đồng xu lớn góc phải, xu 7 ngày to, hôm nay nổi */
+.wd-root .wd-earn-widget{position:relative;overflow:hidden}
+.wd-root .wd-earn-widget:first-child{background:linear-gradient(160deg,var(--vp-color-background-contextual-warning-subtle) 0%,var(--wd-card-surface) 70%)}
+.wd-root .wd-earn-widget .wd-earn-widget-art{position:absolute;top:var(--vp-space-12);right:var(--vp-space-12);width:var(--vp-size-44,44px);height:auto;filter:drop-shadow(0 var(--vp-space-4) var(--vp-space-8) rgb(from var(--vp-color-background-contextual-black) r g b / .18));animation:wd-coin-bob 2.6s ease-in-out infinite}
+@keyframes wd-coin-bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(calc(-1 * var(--vp-space-4))) rotate(6deg)}}
+.wd-root .wd-earn-widget:first-child>strong{color:var(--vp-color-foreground-warning)}
+.wd-root .wd-earn-dots{gap:var(--vp-space-2)}
+.wd-root .wd-earn-dots img{width:var(--vp-size-20,20px)!important;height:var(--vp-size-20,20px)!important}
+.wd-root .wd-earn-dots img[data-today]{transform:scale(1.15);outline-color:var(--vp-color-foreground-warning)}
+@media (prefers-reduced-motion:reduce){.wd-root .wd-earn-widget .wd-earn-widget-art{animation:none}}
+/* hũ kính tiền (Chuỗi sinh lời) */
+.wd-root .wd-jar{position:absolute;right:var(--vp-space-16);top:var(--vp-space-16);width:calc(var(--vp-size-48) + var(--vp-space-12));height:calc(var(--vp-size-60) + var(--vp-space-8));border-radius:var(--vp-space-12) var(--vp-space-12) var(--vp-space-16) var(--vp-space-16);background:linear-gradient(100deg,rgb(from var(--vp-color-background-contextual-white) r g b / .55),rgb(from var(--vp-color-background-contextual-white) r g b / .15) 45%,rgb(from var(--vp-color-background-contextual-white) r g b / .5));box-shadow:inset 0 0 0 calc(var(--vp-size-surface-stroke) * 1.5) rgb(from var(--vp-color-foreground-primary) r g b / .12),0 var(--vp-space-4) var(--vp-space-12) rgb(from var(--vp-color-background-contextual-black) r g b / .08);overflow:hidden}
+.wd-root .wd-jar::before{content:"";position:absolute;left:18%;right:18%;top:0;height:var(--vp-space-8);border-radius:0 0 var(--vp-space-4) var(--vp-space-4);background:rgb(from var(--vp-color-foreground-primary) r g b / .1)}
+.wd-root .wd-jar-coin{position:absolute;width:var(--vp-size-20,20px);height:auto;bottom:calc(var(--vp-space-4) + var(--i) * var(--vp-space-8));left:calc(50% - var(--vp-space-12) + (var(--i) - 3) * 1.5px);transform:rotate(calc(var(--i) * 23deg - 40deg))}
+.wd-root .wd-jar-coin:nth-child(even){left:calc(50% - var(--vp-space-4))}
+.wd-root .wd-jar-drop{position:absolute;left:calc(50% - var(--vp-space-8));top:0;width:var(--vp-size-20,20px);height:auto;animation:wd-jar-drop 2.4s cubic-bezier(.5,0,.75,0) infinite}
+@keyframes wd-jar-drop{0%{transform:translateY(calc(-1 * var(--vp-space-24))) rotate(0);opacity:0}15%{opacity:1}70%{transform:translateY(calc(var(--vp-size-60) - var(--vp-space-24))) rotate(220deg);opacity:1}85%,100%{transform:translateY(calc(var(--vp-size-60) - var(--vp-space-24))) rotate(240deg);opacity:0}}
+.wd-root .wd-jar[data-empty] .wd-jar-coin{display:none}
+@media (prefers-reduced-motion:reduce){.wd-root .wd-jar-drop{animation:none;display:none}}
+/* dòng lợi nhuận trên thẻ: nhãn trước, tiền sau; xanh = token success-on-inverse chỉ khi dương */
+html body .wd-root .wd-card .wd-card-gain{flex-direction:column;gap:var(--vp-space-2)}
+.wd-root .wd-card .wd-card-gain>span{display:flex;align-items:baseline;gap:var(--vp-space-8)}
+.wd-root .wd-card .wd-card-gain>span small{color:rgb(from var(--vp-color-background-contextual-white) r g b / .75)!important;font-family:var(--vp-type-body-s-family)!important;font-size:var(--vp-type-body-s-size)!important;line-height:var(--vp-type-body-s-line-height)!important;font-weight:var(--vp-type-body-s-weight)!important}
+html body .wd-root .wd-card .wd-card-gain>span b{display:inline;color:var(--vp-color-foreground-white);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+html body .wd-root .wd-card .wd-card-gain>span b[data-positive]{color:var(--vp-color-foreground-success-on-inverse)}
+.wd-root .wd-card .wd-card-trust{position:absolute;left:var(--vp-space-card-padding);bottom:var(--vp-space-16)}
+/* "An toàn và đảm bảo" = DLS Button size 32 secondary tone white (mở sheet thông tin); file này chỉ đặt vị trí. */
+/* user 27/11 "2 widget đồng bộ: text · icon · illus · action": cùng khung — tiêu đề trái trên, minh hoạ phải trên, số lớn, action chữ xanh dương dưới cùng */
+.wd-root .wd-earn-widget{justify-content:flex-end}
+.wd-root .wd-earn-widget>b{position:absolute;left:var(--vp-space-card-padding);top:var(--vp-space-card-padding);right:calc(var(--vp-size-60) + var(--vp-space-16) + var(--vp-space-4))}
+.wd-root .wd-earn-widget>strong{margin-top:0!important}
+html body .wd-root .wd-earn-widget>em{color:var(--vp-color-foreground-info)!important;font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-widget>.wd-earn-widget-art,.wd-root .wd-earn-widget>.wd-jar{position:absolute;top:var(--vp-space-12);right:var(--vp-space-12)}
+.wd-root .wd-earn-widget:first-child>strong{color:inherit}
+/* user 27/11 "màu xanh dương của GSM cho đồng bộ VCL luôn": action chữ xanh dương dùng cùng blue-600 như GSM ở mọi brand */
+/* hũ kính gen + animation xu rơi */
+.wd-root .wd-earn-widget>.wd-jar2{position:absolute;top:var(--vp-space-8);right:var(--vp-space-8);width:var(--vp-size-60);height:var(--vp-size-60);transform-origin:50% 100%;animation:wd-jar2-bump 2.4s ease-out infinite}
+.wd-root .wd-jar2>img{position:absolute;inset:0;width:100%;height:100%}
+.wd-root .wd-jar2>.wd-jar2-fill{clip-path:inset(calc(20% + (1 - var(--fill)) * 70%) 0 0 0);transition:clip-path .6s}
+.wd-root .wd-jar2>.wd-jar2-drop{inset:auto;left:calc(50% - var(--vp-space-8));top:0;width:var(--vp-size-16,16px);height:auto;animation:wd-jar2-drop 2.4s cubic-bezier(.55,0,.85,.35) infinite}
+@keyframes wd-jar2-drop{0%{transform:translateY(calc(-1 * var(--vp-space-24))) rotate(0);opacity:0}12%{opacity:1}55%{transform:translateY(var(--vp-space-24)) rotate(200deg);opacity:1}62%,100%{transform:translateY(var(--vp-space-24)) rotate(220deg);opacity:0}}
+@keyframes wd-jar2-bump{0%,52%,100%{transform:scale(1,1)}58%{transform:scale(1.06,.94)}66%{transform:scale(.97,1.03)}74%{transform:scale(1,1)}}
+.wd-root .wd-jar2[data-empty]{animation:none}
+.wd-root .wd-jar2[data-empty]>.wd-jar2-fill{display:none}
+@media (prefers-reduced-motion:reduce){.wd-root .wd-jar2,.wd-root .wd-jar2>.wd-jar2-drop{animation:none}}
+/* hạng kế tiếp: dòng nhỏ + thanh tiến độ */
+.wd-root .wd-earn-next{display:flex;flex-direction:column;gap:var(--vp-space-4);width:100%;margin-block:var(--vp-space-4)}
+.wd-root .wd-earn-next small{color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height)}
+.wd-root .wd-earn-next small b{color:var(--vp-color-foreground-success);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-next i{display:block;height:var(--vp-space-4);border-radius:var(--vp-radius-indicator-round);background:linear-gradient(90deg,var(--vp-color-foreground-info) calc(var(--p) * 100%),var(--vp-color-background-surface-secondary) 0)}
+/* user 27/11 "check spacing": thẻ → chấm = chấm → hàng nút = 16 */
+html body .wd-root .wd-track{padding-bottom:var(--vp-space-16)!important;margin-bottom:0!important}
+html body .wd-root .wd-dots{margin-top:0!important;margin-bottom:0!important}/* phần thân đã có padding-top 16 */
+/* widget: cao theo nội dung (tối thiểu vuông), minh hoạ nhỏ để tiêu đề 1 dòng */
+.wd-root .wd-earn-widget{aspect-ratio:auto!important;min-height:calc(var(--vp-size-60) * 2 + var(--vp-space-48,48px));padding-top:calc(var(--vp-space-card-padding) + var(--vp-size-48) + var(--vp-space-4))!important}
+.wd-root .wd-earn-widget>b{right:var(--vp-space-card-padding)!important}
+.wd-root .wd-earn-widget>.wd-jar2,.wd-root .wd-earn-widget>.wd-earn-widget-art{top:auto!important;bottom:auto!important}
+.wd-root .wd-earn-widget>.wd-jar2{top:calc(var(--vp-space-card-padding) + var(--vp-space-20,20px))!important;left:var(--vp-space-12);right:auto!important;width:var(--vp-size-48);height:var(--vp-size-48)}
+.wd-root .wd-earn-widget>.wd-earn-widget-art{top:calc(var(--vp-space-card-padding) + var(--vp-space-24))!important;left:var(--vp-space-card-padding);right:auto!important}
+html body .wd-root .wd-dots+.wd-body .wd-actions,html body .wd-root .wd-body>.wd-actions:first-child{margin-top:0!important;padding-top:0!important}
+.wd-root .wd-earn-widget>strong.wd-earn-rate{display:inline-flex;align-items:center;gap:var(--vp-space-8)}
+/* user 27/11 "Quyền lợi Sinh lời rối — user chỉ cần biết hạng gì, hạng tiếp theo, cách tăng hạng": ẩn thang 4 hạng, câu dẫn, mục Cách phân loại và ghi chú; giữ Hạng hiện tại + Mức tiếp theo (điều kiện, tiến độ). Không sửa component gốc (DS-LOCK). */
+.wd-benefits-sheet .earn-benefits-ranking,.wd-benefits-sheet .earn-benefits-disclosure,.wd-benefits-sheet .earn-benefits-note,.wd-benefits-sheet [data-slot="earn-benefits-p-17"]{display:none!important}
+.wd-benefits-sheet .earn-benefits-next{border-top:0!important;margin-top:var(--vp-space-16)!important;padding-top:0!important}
+/* hũ to làm visual chính của widget Chuỗi */
+html body .wd-root .wd-earn-streak-widget>.wd-jar2{top:auto!important;bottom:var(--vp-space-8)!important;right:var(--vp-space-4)!important;left:auto!important;width:calc(var(--vp-size-60) * 1.6)!important;height:calc(var(--vp-size-60) * 1.6)!important}
+html body .wd-root .wd-earn-streak-widget{cursor:default;padding-top:var(--vp-space-card-padding)!important;justify-content:flex-end}
+html body .wd-root .wd-earn-streak-widget>strong{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+/* user 27/11 "cho cùng màu đi, trắng hết": 2 widget cùng nền trắng */
+html body .wd-root .wd-earn-widget,html body .wd-root .wd-earn-widget:first-child{background:var(--wd-card-surface)!important}
+/* "ko alignment": huy hiệu thẳng lề chữ (bù viền trong suốt của ảnh) */
+.wd-root .wd-earn-widget>strong.wd-earn-rate>:first-child{margin-left:calc(-1 * var(--vp-space-4))}
+html body .wd-root .wd-earn-widget>strong.wd-earn-rate>:first-child{margin-left:calc(-1 * var(--vp-space-12))!important}
+html body .wd-root .wd-earn-streak-widget>strong{max-width:50%}
+/* user 27/11 spec widget Lợi suất: icon · tên hạng · đến X%/năm · thanh tiến độ hạng tiếp theo · Xem chi tiết (xếp dọc, bắt đầu từ trên) */
+html body .wd-root .wd-earn-tier-widget{justify-content:flex-start!important;padding-top:var(--vp-space-card-padding)!important;gap:var(--vp-space-4)}
+html body .wd-root .wd-earn-tier-widget>b{position:static!important;margin-top:var(--vp-space-8)}
+.wd-root .wd-earn-tier-widget>.wd-earn-tier-rate{color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+html body .wd-root .wd-earn-tier-widget>.wd-earn-next{margin-top:auto}
+/* spec widget Chuỗi: tiêu đề · số ngày (trái), hũ to góc phải dưới */
+html body .wd-root .wd-earn-streak-widget{justify-content:flex-start!important}
+html body .wd-root .wd-earn-streak-widget>b{position:static!important}
+html body .wd-root .wd-earn-streak-widget>strong{margin-top:var(--vp-space-8)!important;max-width:55%}
+html body .wd-root .wd-earn-streak-widget>.wd-jar2{width:calc(var(--vp-size-60) * 1.75)!important;height:calc(var(--vp-size-60) * 1.75)!important;right:calc(-1 * var(--vp-space-4))!important;bottom:calc(-1 * var(--vp-space-4))!important}
+.wd-root .wd-earn-tier-widget>b{margin-top:0!important}
+.wd-root .wd-earn-tier-row{display:flex;align-items:center;gap:var(--vp-space-8);margin-top:var(--vp-space-8)}
+.wd-root .wd-earn-tier-row>span{display:flex;flex-direction:column}
+.wd-root .wd-earn-tier-row strong{font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+.wd-root .wd-earn-tier-row small{color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+/* "2 ngày liên tiếp" một dòng */
+html body .wd-root .wd-earn-streak-widget>strong{flex-direction:row!important;align-items:baseline!important;gap:var(--vp-space-4);white-space:nowrap;max-width:none!important}
+/* thanh hạng kế: dày, gradient, huy hiệu hạng kế ở đầu */
+.wd-root .wd-earn-next>small{display:flex;align-items:baseline;gap:var(--vp-space-4);flex-wrap:wrap}
+.wd-root .wd-earn-next>small b{color:var(--vp-color-foreground-primary);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-next>small span{margin-left:auto;color:var(--vp-color-foreground-info);font-weight:var(--vp-type-title-xs-weight)}
+.wd-root .wd-earn-next-track{position:relative;display:flex;align-items:center;width:100%;height:var(--vp-size-24)}
+html body .wd-root .wd-earn-next-track>i{flex:1;height:var(--vp-space-8);margin-right:calc(-1 * var(--vp-space-8));border-radius:var(--vp-radius-indicator-round);background:linear-gradient(90deg,var(--vp-color-foreground-info),var(--vp-color-extra-background-wallet-earn-progress-highlight) calc(var(--p) * 100%),var(--vp-color-background-surface-secondary) calc(var(--p) * 100%))}
+.wd-root .wd-earn-next-track>:last-child{position:relative;flex:none;filter:drop-shadow(0 var(--vp-space-2) var(--vp-space-4) rgb(from var(--vp-color-background-contextual-black) r g b / .2))}
+/* user 27/11 "con heo trên thẻ ko cần xu" (xu rơi đã có ở hũ widget Chuỗi) */
+.wd-root .wd-card .wd-coin{display:none!important}
+.wd-root .wd-earn-tier-row small,.wd-root .wd-earn-next>small{white-space:nowrap}
+.wd-root .wd-earn-next>small{flex-wrap:nowrap!important}
+.wd-root .wd-earn-seg{display:flex;gap:var(--vp-space-4);width:100%}
+.wd-root .wd-earn-seg>i{flex:1;height:var(--vp-space-8);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-surface-secondary)}
+.wd-root .wd-earn-seg>i[data-met]{background:var(--vp-color-foreground-info)}
+/* user 27/11 chọn "Teal đậm GSM (cyan-650)" cho action chữ + thanh điều kiện, cả 2 brand */
+html body .wd-root .wd-earn-widget>em{color:var(--vp-color-extra-foreground-wallet-earn-tier-accent)!important}
+html body .wd-root .wd-earn-seg>i[data-met]{background:var(--vp-color-extra-background-wallet-earn-tier-progress)}
+/* user 27/11 "thẻ bị méo": thẻ cuối dính mép phải → lề 24 cả 2 bên, thẻ 345, dừng ở giữa; thẻ kế vẫn lấp ló */
+html body .wd-root .wd-track{padding-left:var(--vp-space-24)!important;padding-right:var(--vp-space-24)!important;scroll-padding-inline:var(--vp-space-24)}
+html body .wd-root .wd-slide{flex:0 0 100%!important;scroll-snap-align:center!important}
+/* widget Lợi suất: 2 dòng hạng (hiện tại · tiếp theo) */
+html body .wd-root .wd-earn-tier-row{margin-top:var(--vp-space-8)}
+html body .wd-root .wd-earn-tier-row strong{display:inline-flex;align-items:baseline;gap:var(--vp-space-2);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+html body .wd-root .wd-earn-tier-row strong small,html body .wd-root .wd-earn-tier-row>span>small{white-space:nowrap;color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height);font-weight:var(--vp-type-body-xs-weight)}
+html body .wd-root .wd-earn-tier-row[data-next] strong{color:var(--vp-color-extra-foreground-wallet-earn-tier-accent)}
+html body .wd-root .wd-earn-tier-widget>em{margin-top:auto}
+/* user 27/11 "xu ko thấy rơi xuống dưới hũ": xu rơi theo % chiều cao hũ — từ trên miệng xuống tới đống xu, nảy nhẹ rồi tan */
+html body .wd-root .wd-jar2>.wd-jar2-drop{left:calc(50% - var(--vp-space-12))!important;top:-20%;width:28%!important;height:auto;animation:wd-jar2-fall 2.4s cubic-bezier(.5,0,.8,.4) infinite!important}
+@keyframes wd-jar2-fall{0%{top:-25%;transform:rotate(0);opacity:0}10%{opacity:1}58%{top:58%;transform:rotate(260deg);opacity:1}66%{top:54%;transform:rotate(280deg)}74%{top:58%;transform:rotate(290deg);opacity:1}90%,100%{top:58%;opacity:0}}
+html body .wd-root .wd-jar2{overflow:visible}
+html body .wd-root .wd-earn-tier-row>span>small,html body .wd-root .wd-earn-tier-row strong small{white-space:normal}
+html body .wd-root .wd-jar2>img.wd-jar2-drop{bottom:auto!important;right:auto!important;height:auto!important;z-index:1}
+/* user 27/11 sheet Quyền lợi "layout lại rõ ràng; có bao nhiêu hạng, user xem từng hạng và rõ lãi suất mỗi hạng":
+   1) Thang 4 hạng (icon · tên · lãi), hạng hiện tại nổi khối + bóng + nhãn "Hiện tại"  2) Mức tiếp theo + thanh đứt khúc + điều kiện. Ẩn khối "Mức hiện tại" (trùng thang). */
+html body .wd-benefits-sheet .earn-benefits-current{display:none!important}
+html body .wd-benefits-sheet .earn-benefits-ranking{display:block!important;order:-1;margin:0 0 var(--vp-space-24)}
+html body .wd-benefits-sheet .earn-benefits-ranking>h3{margin:0 0 var(--vp-space-12);font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);line-height:var(--vp-type-title-s-line-height);font-weight:var(--vp-type-title-s-weight)}
+html body .wd-benefits-sheet .earn-benefits-ranking ol{display:flex!important;flex-direction:column;gap:var(--vp-space-8);margin:0;padding:0;list-style:none}
+html body .wd-benefits-sheet .earn-benefits-ranking li{display:flex!important;align-items:center;gap:var(--vp-space-12);padding:var(--vp-space-12) var(--vp-space-16);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-secondary);position:relative}
+html body .wd-benefits-sheet .earn-benefits-ranking li>b{flex:1;font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);font-weight:var(--vp-type-title-xs-weight);color:var(--vp-color-foreground-primary)}
+html body .wd-benefits-sheet .earn-benefits-ranking li>span{font-family:var(--vp-type-title-s-family);font-size:var(--vp-type-title-s-size);font-weight:var(--vp-type-title-s-weight);color:var(--vp-color-foreground-primary)}
+html body .wd-benefits-sheet .earn-benefits-ranking li>span::before{content:"Đến ";font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);font-weight:normal;color:var(--vp-color-foreground-secondary)}
+html body .wd-benefits-sheet .earn-benefits-ranking li>span::after{content:"/năm";font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);font-weight:normal;color:var(--vp-color-foreground-secondary)}
+html body .wd-benefits-sheet .earn-benefits-ranking li[aria-current]{background:var(--vp-color-background-surface-primary);box-shadow:0 0 0 1.5px var(--vp-color-extra-border-wallet-earn-tier-selected),0 var(--vp-space-4) var(--vp-space-16) rgb(from var(--vp-color-extra-border-wallet-earn-tier-selected) r g b / .22)}
+html body .wd-benefits-sheet .earn-benefits-ranking li>small{position:absolute;top:calc(-1 * var(--vp-space-8));left:var(--vp-space-16);padding:0 var(--vp-space-8);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-extra-background-wallet-earn-tier-progress);color:var(--vp-color-foreground-white);font-family:var(--vp-type-body-xs-family);font-size:var(--vp-type-body-xs-size);line-height:var(--vp-type-body-xs-line-height)}
+html body .wd-benefits-sheet .earn-benefits-ranking li:not([data-reached]){opacity:.72}
+html body .wd-benefits-sheet .earn-benefits-ranking li[aria-current]+li{opacity:1}
+html body .wd-benefits-sheet .earn-benefits-scroll{display:flex;flex-direction:column}
+html body .wd-benefits-sheet .earn-benefits-next progress{display:none}
+/* widget Lợi suất: thang hạng dọc cuộn được, đường nối giữa huy hiệu */
+html body .wd-root .wd-earn-ladder{display:flex;flex-direction:column;gap:var(--vp-space-12);margin-top:var(--vp-space-8);max-height:calc(var(--vp-size-60) * 1.75);overflow-y:auto;scrollbar-width:none;scroll-snap-type:y proximity}
+html body .wd-root .wd-earn-ladder::-webkit-scrollbar{display:none}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row{margin-top:0!important;position:relative;scroll-snap-align:start}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row:not(:last-child)::after{content:"";position:absolute;left:calc(var(--vp-space-16) - 1.5px);top:calc(var(--vp-space-32) + var(--vp-space-2));height:calc(100% - var(--vp-space-32) + var(--vp-space-12) - var(--vp-space-4));width:3px;border-radius:var(--vp-radius-indicator-round);background:linear-gradient(var(--vp-color-extra-background-wallet-earn-tier-progress) calc(var(--p,0) * 100%),var(--vp-color-background-surface-secondary) calc(var(--p,0) * 100%))}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row[data-next]{opacity:.55}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row[data-next]:nth-child(2){opacity:.85}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row[data-next] strong{color:var(--vp-color-foreground-primary)!important}
+html body .wd-root .wd-earn-ladder>.wd-earn-tier-row:nth-child(2) strong{color:var(--vp-color-extra-foreground-wallet-earn-tier-accent)!important}
+/* widget Lợi suất (out-the-box): hạng nhỏ · số lãi to · thanh 4 hạng · hạng kế */
+html body .wd-root .wd-tier-now{display:flex;align-items:center;gap:var(--vp-space-4);margin-top:var(--vp-space-8);color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+html body .wd-root .wd-earn-tier-widget>strong.wd-tier-rate{display:flex;align-items:baseline;gap:var(--vp-space-2);font-family:var(--vp-type-title-l-family);font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);font-weight:var(--vp-type-title-l-weight);color:var(--vp-color-foreground-primary)}
+html body .wd-root .wd-tier-rate small{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);font-weight:normal;color:var(--vp-color-foreground-secondary)}
+html body .wd-root .wd-tier-track{display:flex;gap:var(--vp-space-4);width:100%;margin-top:auto}
+html body .wd-root .wd-tier-track>i{flex:1;height:var(--vp-space-6,6px);border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-surface-secondary)}
+html body .wd-root .wd-tier-track>i[data-on]{background:var(--vp-color-extra-background-wallet-earn-tier-progress)}
+html body .wd-root .wd-tier-track>i[data-next]{background:linear-gradient(90deg,rgb(from var(--vp-color-extra-background-wallet-earn-tier-progress) r g b / .45) calc(var(--p,0) * 100%),var(--vp-color-background-surface-secondary) calc(var(--p,0) * 100%))}
+html body .wd-root .wd-tier-next{margin-top:var(--vp-space-4);white-space:nowrap;color:var(--vp-color-foreground-secondary);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+html body .wd-root .wd-tier-next b{color:var(--vp-color-extra-foreground-wallet-earn-tier-accent);font-weight:var(--vp-type-title-xs-weight)}
+html body .wd-root .wd-earn-tier-widget>em{margin-top:var(--vp-space-8)!important}
+/* user 27/11 "progress bar user có cần ko vì khó hiểu" → bỏ thanh ở widget */
+html body .wd-root .wd-tier-track{display:none}
+html body .wd-root .wd-tier-next{margin-top:auto}
+/* user 27/11 "gen hình khác base trên thẻ xanh — xanh lá nhiều dạng, đổi vật liệu/gradient": Cơ bản emerald phay (giữ) · Đồng hành ngọc bích · Ưu tiên kính xanh · Đặc quyền malachite + chỉ vàng (docs/imagegen/earn-card-tiers-green-v1.md). Chữ trắng cả 4. */
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=companion]{background:linear-gradient(rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .38),rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .38)),url("/ui-templates/sumeria/vsp/earn/card-companion.webp") center/cover no-repeat!important}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=priority]{background:linear-gradient(rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .55),rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .55)),url("/ui-templates/sumeria/vsp/earn/card-priority.webp") center/cover no-repeat!important}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=privilege]{background:url("/ui-templates/sumeria/vsp/earn/card-privilege.webp") center/cover no-repeat!important}
+/* user 27/11 "icon tròn đồng bộ bên ngoài glass": nút tròn deck = đúng nút tròn ví ngoài Tiện ích (đo computed): 44px, trắng 14%, highlight trên + viền trong trắng 18%, bóng dưới, icon 20 */
+html body .wd-root.wd-root .wd-body .wd-actions .wd-round{width:var(--vp-size-44,44px)!important;height:var(--vp-size-44,44px)!important;background:color-mix(in srgb,var(--vp-color-background-contextual-white) 14%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--vp-color-background-contextual-white) 35%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--vp-color-background-contextual-white) 18%,transparent),0 6px 14px -6px color-mix(in srgb,var(--vp-color-background-contextual-black) 40%,transparent)!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .wd-root.wd-root .wd-body .wd-actions .wd-round::before,html body .wd-root.wd-root .wd-body .wd-actions .wd-round::after{display:none!important}
+html body .wd-root.wd-root .wd-body .wd-actions .wd-round svg{width:20px!important;height:20px!important}
+html body .wd-root .wd-earn-tier-widget>em{margin-top:auto!important;white-space:nowrap}
+html body .wd-root .wd-earn-tier-widget>em{white-space:normal!important;max-width:100%}
+/* user 27/11 "càng premium càng tối": lớp tối tăng dần Đồng hành .38 → Ưu tiên .55 → Đặc quyền (nền tối riêng) */
+/* user 27/11 "hũ tiền bé lại tí" */
+html body .wd-root .wd-earn-streak-widget>.wd-jar2{width:calc(var(--vp-size-60) * 1.4)!important;height:calc(var(--vp-size-60) * 1.4)!important;right:0!important;bottom:0!important}
+html body .wd-root .wd-earn-tier-widget>em{display:inline-flex!important;align-items:center;gap:var(--vp-space-2)}
+/* user 27/11 "ko để rớt dòng btn text" */
+html body .wd-root .wd-earn-tier-widget>em{white-space:nowrap!important;justify-content:flex-start!important;width:auto!important;align-self:flex-start;font-size:var(--vp-type-body-m-size)!important}
+html body .wd-root .wd-earn-streak-widget>strong{align-items:baseline!important;gap:var(--vp-space-4)!important}
+html body .wd-root .wd-earn-streak-widget>strong>.count-up{font-family:var(--vp-type-title-xl-family,var(--vp-type-title-l-family));font-size:var(--vp-type-title-xl-size,var(--vp-type-title-l-size));line-height:1;font-weight:var(--vp-type-title-l-weight);color:var(--vp-color-foreground-primary)}
+html body .wd-root .wd-earn-streak-widget>strong>small{font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);font-weight:normal;color:var(--vp-color-foreground-secondary)}
+/* user 27/11 "thiếu pattern" + "tối quá rồi, card 2 đang đẹp mà": Đồng hành giữ như cũ (.38); Ưu tiên tối .3 + vân phay; Đặc quyền chỉ thêm vân phay */
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=priority]{background:url("/vinclub-design/cards/machined/emerald-field.webp") center/cover no-repeat,linear-gradient(rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .3),rgb(from var(--vp-color-extra-background-wallet-earn-card-artwork-overlay) r g b / .3)),url("/ui-templates/sumeria/vsp/earn/card-priority.webp") center/cover no-repeat!important;background-blend-mode:overlay,normal,normal!important}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=privilege]{background:url("/vinclub-design/cards/machined/emerald-field.webp") center/cover no-repeat,url("/ui-templates/sumeria/vsp/earn/card-privilege.webp") center/cover no-repeat!important;background-blend-mode:overlay,normal!important}
+/* user 27/11 "card Đồng hành đẹp, dựa vào đó hạng 2 trở đi đậm dần; Ưu tiên ánh vàng trên sóng; Đặc quyền đậm hơn ánh kim cương" — ảnh nguyên bản, không lớp phủ; áp cả deck lẫn ví ngoài home */
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=companion],html body .vh-page[data-earn-rank=companion] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn]{background:url("/ui-templates/sumeria/vsp/earn/card-companion.webp?v=h22") center/cover no-repeat!important;background-blend-mode:normal!important}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=priority],html body .vh-page[data-earn-rank=priority] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn]{background:url("/ui-templates/sumeria/vsp/earn/card-priority.webp?v=h22") center/cover no-repeat!important;background-blend-mode:normal!important}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn][data-rank=privilege],html body .vh-page[data-earn-rank=privilege] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn]{background:url("/ui-templates/sumeria/vsp/earn/card-privilege.webp?v=h22") center/cover no-repeat!important;background-blend-mode:normal!important}
+/* user 27/11 "tăng size icon circle, đồng bộ icon ngoài; có lớp gì bên trong ko clean": nút tròn ví ngoài + deck = 48px, trắng 14% phẳng, KHÔNG highlight/viền trong/bóng, icon 22 */
+html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span,html body .wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{width:var(--vp-size-48,48px)!important;height:var(--vp-size-48,48px)!important;min-width:var(--vp-size-48,48px)!important;background:color-mix(in srgb,var(--vp-color-background-contextual-white) 14%,transparent)!important;box-shadow:none!important;border:0!important;outline:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-image:none!important}
+html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span::before,html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span::after{display:none!important}
+html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span svg,html body .wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round svg{width:22px!important;height:22px!important}
+html body .vh-page.vh-page.vh-page[data-wallet-design=noir] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-pocket-actions button>span{box-shadow:none!important;background:color-mix(in srgb,var(--vp-color-background-contextual-white) 14%,transparent)!important;width:var(--vp-size-48,48px)!important;height:var(--vp-size-48,48px)!important}
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{width:var(--vp-size-48,48px)!important;height:var(--vp-size-48,48px)!important;background:color-mix(in srgb,var(--vp-color-background-contextual-white) 14%,transparent)!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::before,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::after{display:none!important}
+/* user 27/11 "dùng glass có sẵn viền đó, không phải viền glass": glass gốc của nút deck (gradient + blur + viền gradient ::before), bỏ đốm sáng trong (::after) cho clean; 52px, icon 24; ví ngoài + deck */
+html body .vh-page.vh-page.vh-page[data-wallet-design=noir] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-pocket-actions button>span,html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{position:relative!important;isolation:isolate;overflow:hidden;width:var(--vp-size-52,52px)!important;height:var(--vp-size-52,52px)!important;min-width:var(--vp-size-52,52px)!important;border:0!important;background:linear-gradient(160deg,color-mix(in srgb,var(--vp-color-background-contextual-white) 22%,transparent) 0%,color-mix(in srgb,var(--vp-color-background-contextual-white) 6%,transparent) 45%,color-mix(in srgb,var(--vp-color-background-contextual-white) 12%,transparent) 100%)!important;-webkit-backdrop-filter:blur(18px) saturate(1.8)!important;backdrop-filter:blur(18px) saturate(1.8)!important;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--vp-color-background-contextual-black) 80%,transparent)!important}
+html body .vh-page.vh-page.vh-page[data-wallet-design=noir] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-pocket-actions button>span::before,html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span::before,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:var(--vp-size-surface-stroke);background:linear-gradient(140deg,color-mix(in srgb,var(--vp-color-background-contextual-white) 75%,transparent),color-mix(in srgb,var(--vp-color-background-contextual-white) 8%,transparent) 40%,transparent 60%,color-mix(in srgb,var(--vp-color-background-contextual-white) 30%,transparent));-webkit-mask:linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+html body .vh-page.vh-page.vh-page[data-wallet-design=noir] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-pocket-actions button>span::after,html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span::after,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::after{display:none!important}
+html body .lw.lw.lw.lw.lw.lw.lw.lw .lw-round-actions button>span svg,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round svg{width:24px!important;height:24px!important;position:relative;z-index:2}
+
+/* Chưa bật Sinh lời: tăng độ đậm của lớp phủ ví. */
+.wd-root.wd-root[data-earn-disabled] .wd-scrim{background:rgb(from var(--vp-color-background-contextual-black) r g b / .94)}
+
+.vh-notification-glyph { position: relative; display: inline-flex; }
+.vh-notification-glyph .vh-notification-badge { position: absolute; top: calc(-1 * var(--vp-space-stack-xs)); right: calc(-1 * var(--vp-space-stack-sm)); }
+/* review 01/12 v.huykm TI-acts-2: chuông GSM là nút tròn 44px như Home — mép nút thẳng mép thẻ ví (16px), badge ôm góc trên phải của nút tròn. */
+.vh-gsm-header .vh-header-actions { margin-inline-end: calc(var(--vp-space-inline-md) + var(--vp-space-2)); }
+.vh-gsm-header .vh-notification-glyph .vh-notification-badge { top: 0; right: 0; }
+
+/* Chi tiết giao dịch nằm trên Ví của bạn; quay lại giữ nguyên thẻ và vị trí ví. */
+.wd-root .wd-detail{position:absolute;inset:0;z-index:1100;background:var(--vp-color-background-surface-primary)}
+/* user 02/12 "border xung quanh không đều, chỉ có trên dưới không có 2 bên": viền mảnh đều 4 cạnh cho mọi thẻ trong ví (vẽ ở lớp phủ, không đụng nền/bóng riêng từng thẻ). */
+.wd-root .wd-card::before{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-component-wallet-glass-edge)}
+/* user 02/12 "card simple và premium hơn, quiet luxury" → "màu card phải đồng bộ với hạng, vẫn ánh xanh lá và có pattern":
+   nền xanh lục đậm chung + ánh kim theo hạng (Cơ bản ngọc · Đồng hành bạc · Ưu tiên vàng · Đặc quyền bạch kim, token earn-tier-*-accent)
+   + vân emerald-field mờ dưới lớp xanh; logo V theo hạng nhỏ góc phải. Dùng chung cho thẻ ví, thẻ xếp chồng Tiện ích, thẻ trong sheet Lợi suất. */
+.wd-root .wd-card[data-kind=earn],.vh-page .lw .lw-card[data-kind=earn],.ets .ets-mine{--earn-accent:var(--vp-color-component-wallet-earn-emerald-highlight)}
+.wd-root .wd-card[data-kind=earn][data-rank=companion],.vh-page[data-earn-rank=companion] .lw .lw-card[data-kind=earn],.ets .ets-mine[data-rank=companion]{--earn-accent:var(--vp-color-component-earn-tier-silver-accent)}
+.wd-root .wd-card[data-kind=earn][data-rank=priority],.vh-page[data-earn-rank=priority] .lw .lw-card[data-kind=earn],.ets .ets-mine[data-rank=priority]{--earn-accent:var(--vp-color-component-earn-tier-gold-accent)}
+.wd-root .wd-card[data-kind=earn][data-rank=privilege],.vh-page[data-earn-rank=privilege] .lw .lw-card[data-kind=earn],.ets .ets-mine[data-rank=privilege]{--earn-accent:var(--vp-color-component-earn-tier-platinum-accent)}
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn],
+html body .vh-page .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn]{
+  /* user 02/12 "metal ok đó": vật liệu kim loại lục đen — vân chìm, một vệt ánh xiên, viền mảnh lục; không vàng (user: "vàng với xanh lá ko liên quan") (Revolut/N26 Metal) */
+  background:linear-gradient(112deg,transparent 18%,rgb(from var(--vp-color-component-wallet-earn-emerald-highlight) r g b / .18) 41%,rgb(from var(--vp-color-component-wallet-earn-emerald-highlight) r g b / .03) 49%,transparent 60%),radial-gradient(130% 100% at 0% 110%,var(--vp-color-background-contextual-black),transparent 65%),url("/vinclub-design/cards/machined/greenblack-field.webp") center/140% no-repeat,var(--vp-color-component-wallet-earn-emerald-shade)!important;box-shadow:inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .15),0 20px 44px -20px var(--vp-color-background-contextual-black)!important}
+/* Huy 15/12 "cái thẻ xanh phải dark và clean hơn": thẻ Sinh lời (cả 2 brand) — phủ lớp lục đen 80% lên vân máy để vân chìm, chỉ còn một vệt ánh mềm chéo; viền mảnh lục. */
+html body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn],
+html body .vh-page .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn]{
+  background:linear-gradient(120deg,transparent 35%,rgb(from var(--vp-color-component-wallet-earn-emerald-highlight) r g b / .1) 50%,transparent 65%),
+    linear-gradient(160deg,rgb(from var(--vp-color-component-wallet-earn-emerald-shade) r g b / .78) 0%,rgb(from var(--vp-color-background-contextual-black) r g b / .82) 100%),
+    url("/vinclub-design/cards/machined/greenblack-field.webp") center/140% no-repeat,var(--vp-color-component-wallet-earn-emerald-shade)!important}
+/* Huy 15/12 "cái thẻ vàng ko liên quan gì page này": GSM thẻ V-Smart Earn về xanh lá kim loại như VinClub (rule chung bên trên). */
+html body .wd-root .wd-card.wd-card.wd-card[data-kind=earn]::after,html body .vh-page .lw.lw.lw .lw-card[data-kind=earn]::after{display:none!important}
+html body .wd-root .wd-card.wd-card.wd-card[data-kind=earn]::before,html body .vh-page .lw.lw.lw .lw-card[data-kind=earn]::before{box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) color-mix(in srgb,var(--vp-color-component-wallet-earn-emerald-highlight) 35%,transparent)!important}
+html body .wd-root .wd-card[data-kind=earn] .wd-card-art-wrap{width:52px!important;height:52px!important;top:var(--vp-space-16)!important;right:var(--vp-space-16)!important;bottom:auto!important;left:auto!important}
+html body .wd-root .wd-card[data-kind=earn] .wd-card-art{width:52px!important;height:52px!important;object-fit:contain}
+
+/* user 03/12 "bỏ background đen, dùng background trắng; icon, circle icon dùng màu theo màu của thẻ — Ví của tôi đen, Sinh lời xanh lá":
+   Ví của tôi nền trắng đặc (không lớp đen mờ); chữ, header, status bar màu chữ chính; nút tròn + nút CTA tô màu của thẻ đang xem, icon trắng.
+   --wd-tone: Tài khoản chính / VPoint = đen, Sinh lời = foreground-success (xanh lá theo brand). */
+.wd-root{--wd-tone:var(--vp-color-background-contextual-black);--wd-tone-ink:var(--vp-color-foreground-white)}
+/* user 04/12 "xanh đen giống màu card": Sinh lời = lục đen của thẻ; "VPoint action vàng": VPoint = vàng (foreground-warning, cùng màu icon VPoint). */
+.wd-root[data-active-kind=earn]{--wd-accent:var(--vp-color-component-wallet-earn-emerald-highlight)}/* 04/12 "bớt xấu": emerald-shade gần như đen → highlight, vẫn lục đậm cùng họ màu thẻ */
+.wd-root[data-active-kind=vpoint]{--wd-accent:var(--vp-color-foreground-warning)}
+/* user 04/12 "các CTA chuyển màu đen trong ví của tôi": nút tròn, CTA, nút Bật ở mọi thẻ = đen (--wd-tone cố định); màu thẻ (--wd-accent) chỉ còn ở chấm trang. */
+/* user 04/12 "background đen -> xám opacity blur", "chưa thấy opacity blur giống Revolut": lớp nền trắng trong 55% + blur 48 + saturate — thấy rõ màn Tiện ích mờ phía sau (thay lớp đen 80%). */
+html body .wd-root.wd-root.wd-root .wd-scrim,html body .wd-root.wd-root.wd-root[data-earn-disabled] .wd-scrim{background:rgb(from var(--vp-color-background-surface-secondary) r g b / .9)!important;-webkit-backdrop-filter:blur(var(--vp-size-48))!important;backdrop-filter:blur(var(--vp-size-48))!important}/* user 04/12 "làm sao cho bớt xấu": màu Tiện ích phía sau loang vàng/xám đục → xám nhạt 90% gần đồng màu, vẫn blur */
+html body .wd-root.wd-root.wd-root .wd-head :is(button,svg,h1,h2,[data-slot=header-title],[data-slot=header-status-bar]){color:var(--vp-color-foreground-primary)!important}
+html body .wd-root.wd-root.wd-root .wd-head [data-slot=header-status-bar] svg{fill:currentColor}
+html body .wd-root.wd-root.wd-root .wd-dots i{background:var(--vp-color-border-primary)}
+html body .wd-root.wd-root.wd-root .wd-dots i[data-on]{background:var(--wd-accent,var(--wd-tone))}
+html body .wd-root.wd-root.wd-root .wd-actions .wd-action>small{color:var(--vp-color-foreground-primary)}
+/* Circle icon: nền màu thẻ, icon trắng, phẳng (bỏ kính trắng 14% chỉ hợp nền đen). */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round{background:var(--wd-tone)!important;background-image:none!important;color:var(--wd-tone-ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::before,html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round::after{display:none!important}
+html body .wd-root.wd-root.wd-root.wd-root .wd-body .wd-actions .wd-round :is(svg,svg *){color:var(--wd-tone-ink)!important}
+/* CTA pill (1–2 action, Kích hoạt ngay, Bật sinh lời): chính = nền màu thẻ chữ trắng; phụ = viền + chữ màu thẻ. */
+html body .wd-root.wd-root.wd-root .wd-actions-cta .wd-cta[data-cta=primary],html body .vh-page.vh-page.vh-page .wd-root.wd-root.wd-root .wd-foot-inline.wd-foot-inline button[data-variant][data-variant][data-variant]{background:var(--wd-tone)!important;color:var(--wd-tone-ink)!important;box-shadow:none!important}
+html body .vh-page.vh-page.vh-page .wd-root.wd-root.wd-root .wd-foot-inline.wd-foot-inline button .vsp-button-bg.vsp-button-bg{background:var(--wd-tone)!important}
+html body .wd-root.wd-root.wd-root .wd-actions-cta .wd-cta[data-cta=secondary]{background:var(--vp-color-background-surface-primary)!important;color:var(--wd-tone)!important;box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--wd-tone)!important}
+html body .wd-root.wd-root.wd-root .wd-actions-cta .wd-cta :is(svg,svg *){color:currentColor}
+/* user 04/12 "bỏ sheet xám": không còn sheet riêng dưới các nút — các khối nằm thẳng trên nền xám mờ, không bo góc trên. */
+html body .wd-root.wd-root.wd-root .wd-sheet{background:transparent;border-radius:0;margin-top:0;padding-top:0;gap:var(--vp-space-item-gap)}/* user 04/12 "check lại spacing giữa các phần": bỏ đệm trên của sheet cũ (44 → 16) — mọi phần cách nhau đều 16 */
+/* user 04/12 "nó bị cắt": bóng thẻ cũ (ló 36px) bị vùng cuộn ngang (đệm 16px) cắt thành vệt ngang → bóng elevation-card (ló ~12px) nằm gọn trong đệm. */
+html body .wd-root.wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind]{box-shadow:var(--vp-elevation-card)!important}
+/* user 04/12 "bỏ dòng cơ bản": widget Lợi suất = tiêu đề (Lợi suất cơ bản) · icon hạng + lãi/năm cùng một dòng · CTA. */
+html body .wd-root .wd-earn-tier-widget>strong.wd-tier-rate>span{display:inline-flex;align-items:baseline;gap:var(--vp-space-2)}
+html body .wd-root .wd-earn-tier-widget>.wd-tier-icon{display:flex;margin-top:auto}
+html body .wd-root .wd-earn-tier-widget>.wd-tier-icon+em{margin-top:var(--vp-space-4)!important}
+/* user 04/12 "card reminder -> trắng có shadow smooth": card nhắc Chi tiêu bằng Sinh lời = nền trắng, bóng mềm elevation-card, chữ màu chính; nút Bật theo màu thẻ đang xem. */
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind{background:var(--vp-color-background-surface-primary)!important;background-image:none!important;color:var(--vp-color-foreground-primary)!important;box-shadow:var(--vp-elevation-card)!important;border:0!important}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind :is(b,span){color:var(--vp-color-foreground-primary)}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind small{color:var(--vp-color-foreground-secondary);opacity:1}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind small em{color:var(--vp-color-foreground-success)}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind button:not([data-button-surface],.vsp-button){background:var(--wd-tone)!important;color:var(--wd-tone-ink)!important}
+/* user 04/12 thẻ nhắc trong Ví của tôi: bo góc theo các thẻ cùng mặt (Giao dịch gần đây, widget = card-compact); kiểu chung ở leather-wallet.css. */
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-source.wd-remind{border-radius:var(--vp-radius-card-compact)!important;box-shadow:var(--vp-elevation-subtle)!important}
+/* user 04/12 "button glass ok nhưng phải mờ border hơn": nút tròn thẻ ví (WalletRoundAction glass) = chất liệu DLS (wallet-actions.css); gỡ luật cũ 27/11
+   (gradient + blur 18 + viền ::before, !important) cho riêng nút có glass. Túi ví giữ bản cũ. Giữ cỡ 52px, icon 24. */
+html body .vh-page.vh-page.vh-page .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw [data-slot=wallet-actions-pocket-button][data-slot]>span[data-glass]{--glass-surface:var(--vp-color-component-glass-surface);background:color-mix(in srgb,var(--glass-surface) 18%,transparent)!important;background-image:none!important;-webkit-backdrop-filter:blur(var(--vp-size-surface-key-inset)) saturate(1.4)!important;backdrop-filter:blur(var(--vp-size-surface-key-inset)) saturate(1.4)!important;box-shadow:inset 0 0 0 calc(var(--vp-size-surface-glass-edge) / 2) color-mix(in srgb,var(--glass-surface) 10%,transparent),0 var(--vp-size-surface-key-gap) var(--vp-size-surface-pin-dot) calc(-1 * var(--vp-size-surface-key-inset)) color-mix(in srgb,var(--vp-color-component-glass-ink) 18%,transparent)!important}
+html body .vh-page.vh-page.vh-page .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw [data-slot=wallet-actions-pocket-button][data-slot]>span[data-glass=refraction]{background:color-mix(in srgb,var(--glass-surface) 12%,transparent)!important;-webkit-backdrop-filter:var(--glass-lens)!important;backdrop-filter:var(--glass-lens)!important}
+html body .vh-page.vh-page.vh-page .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw [data-slot=wallet-actions-pocket-button][data-slot]>span[data-glass]::before{display:none!important}
+/* user 04/12 "ko alignment và xấu nhìn loạn" (Chuỗi sinh lời / Lợi suất cơ bản): hai widget cùng một lưới như ô Tiện ích (kiểu Greenlight):
+   tên (title-xs) trên cùng → số chính ngay dưới, cùng cỡ title-l, đơn vị (ngày, /năm) body-s xám cùng đường chân chữ → dòng phụ ở đáy trái;
+   hình (hũ xu, logo hạng) cùng cỡ, cùng góc phải dưới. Gỡ các định vị tuyệt đối cũ chồng nhau. */
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget{position:relative;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:var(--vp-space-detail-gap);padding:var(--vp-space-card-padding);text-align:left;color:var(--vp-color-foreground-primary)}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>b{position:static;color:var(--vp-color-foreground-primary);font-family:var(--vp-type-title-xs-family);font-size:var(--vp-type-title-xs-size);line-height:var(--vp-type-title-xs-line-height);font-weight:var(--vp-type-title-xs-weight)}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>strong{position:static;margin:0!important;display:flex;align-items:baseline;gap:var(--vp-space-detail-gap);color:var(--vp-color-foreground-primary)!important;font-family:var(--vp-type-title-l-family);font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);font-weight:var(--vp-type-title-l-weight);letter-spacing:var(--vp-type-title-l-letter-spacing)}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>strong>span{display:flex;align-items:baseline;gap:var(--vp-space-detail-gap);font:inherit;color:inherit}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>strong small{color:var(--vp-color-foreground-secondary)!important;font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height);font-weight:var(--vp-type-body-s-weight);letter-spacing:0}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>em{position:static!important;margin-top:auto!important;display:inline-flex;align-items:center;gap:var(--vp-space-detail-gap);color:var(--vp-color-foreground-secondary)!important;font-style:normal;font-family:var(--vp-type-body-xs-family)!important;font-size:var(--vp-type-body-xs-size)!important;line-height:var(--vp-type-body-xs-line-height)!important;font-weight:var(--vp-type-body-xs-weight)!important;max-width:calc(100% - var(--vp-size-60))}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>:is(.wd-jar2,.wd-tier-icon){position:absolute!important;top:auto!important;left:auto!important;right:var(--vp-space-card-padding)!important;bottom:var(--vp-space-card-padding)!important;width:var(--vp-size-60)!important;height:var(--vp-size-60)!important;margin:0!important;transform:none!important;display:grid;place-items:end}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>:is(.wd-jar2,.wd-tier-icon)>img:first-child{width:100%!important;height:100%!important;object-fit:contain}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>:is(.wd-jar2,.wd-tier-icon) img{max-width:100%!important;max-height:100%!important;object-fit:contain}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>em{max-width:calc(100% - var(--vp-size-60) - var(--vp-space-inline-md))!important;white-space:normal}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>em{display:block!important;width:calc(100% - var(--vp-size-60) - var(--vp-space-inline-md))!important;white-space:normal!important}
+html body .vh-page .wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-widget>em svg{display:inline-block;vertical-align:middle}
+/* user 04/12 "cái này cần clean hơn": hũ xu Chuỗi sinh lời gọn — bỏ đồng xu rơi trang trí. */
+html body .vh-page .wd-root .wd-earn-widget .wd-jar2-drop{display:none!important}
+/* user 04/12 "sao background ko dùng white và blur opacity": nền Ví của tôi = trắng (surface-primary) trong 72% + blur 48 + saturate, thay xám 90%. */
+html body .wd-root.wd-root.wd-root.wd-root .wd-scrim,html body .wd-root.wd-root.wd-root.wd-root[data-earn-disabled] .wd-scrim{background:rgb(from var(--vp-color-background-surface-primary) r g b / .72)!important;-webkit-backdrop-filter:blur(var(--vp-size-48)) saturate(1.4)!important;backdrop-filter:blur(var(--vp-size-48)) saturate(1.4)!important}
+/* user 06/12 "logo phải ở giữa": logo giữa thẻ, nhỏ và nhạt, nằm dưới chữ */
+.wd-card .wd-card-logo{position:absolute;left:50%;top:50%;width:22%;height:auto;translate:-50% -50%;opacity:1;filter:drop-shadow(0 var(--vp-size-2) var(--vp-size-4) color-mix(in srgb,var(--vp-color-background-contextual-black) 35%,transparent));pointer-events:none;z-index:-1} /* user 06/12 "thẻ dơ dơ ko giống ở home": logo đặc, sắc như thẻ VinClub ở Home (không pha trong suốt vào vân thẻ), bóng nhẹ cho nổi khối */
+.wd-card .wd-card-logo[data-kind=earn]{opacity:1} /* logo hạng có màu → nhạt hơn để không lấn chữ lợi nhuận */
+.wd-card:has(.wd-card-logo){isolation:isolate}
+/* user 06/12 "ước tính move xuống, an toàn đảm bảo để ở góc": hai dòng Ước tính tháng này / Tổng lợi nhuận xuống đáy thẻ, chip An toàn và đảm bảo lên góc phải trên (ngang dòng tên thẻ) — logo hạng ở giữa không còn đè chữ. */
+html body .wd-root.wd-root .wd-card .wd-card-gain{margin-top:auto}
+html body .wd-root.wd-root .wd-card .wd-card-trust{left:auto;bottom:auto;right:var(--vp-space-card-padding);top:var(--vp-space-card-padding)}
+/* user 06/12 "2 cái thẻ ko đồng bộ" (thẻ VinClub hạng Vàng ở Home): biểu tượng VPoint vàng vân kim cương, đặc, to như thẻ Home (~1/3 bề ngang), dập nổi bằng bóng nhẹ */
+.wd-card .wd-card-logo[data-kind=vpoint]{width:32%}
+
+/* user 06/12: thẻ VPoint = mặt thẻ Hạng Vàng ở Home (cùng chất liệu, biểu tượng, chữ VINCLUB, Hạng Vàng); nhãn và số VPoint nằm trên. */
+.wd-root .wd-card[data-kind=vpoint]{background:none!important;isolation:isolate}
+.wd-card .wd-card-member{position:absolute;inset:0;z-index:0;pointer-events:none}
+.wd-card .wd-card-member>.gold-machined{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;box-shadow:none}
+.wd-card[data-kind=vpoint]>:not(.wd-card-member){position:relative;z-index:1}
+/* Chữ "Hạng Vàng" như thẻ ở Home (gold-classic-balance): title-s-subtle, thẳng mép trái với nhãn VPoint. */
+.wd-card .wd-card-member .gold-machined-block{left:var(--vp-space-card-padding-spacious);bottom:var(--vp-space-card-padding)}
+.wd-card .wd-card-member .gold-machined-tier{width:max-content;justify-content:flex-start;font:var(--text-title-s-subtle);letter-spacing:var(--text-title-s-subtle-tracking)}
+/* Khu Dịch vụ gom nhóm (Trâm 17/11 mục 2): Section DLS bọc lưới widget. Sheet đã trả lề màn (screen-inset) cho mọi con → trong sheet,
+   lề màn của Section là 0 (đặt lại token ngữ cảnh, không ghi đè padding/margin của Section). QA 08/12 RE-02: nếu DS thêm Section không lề
+   (inset={false}) thì bỏ dòng này. */
+.vh-sheet>.fw-services{--vp-space-screen-inset:0}
+/* user 04/12 "dùng design system button": 1–2 action = DLS Button (size 48, primary · secondary, leftIcon, motion glow) chia đều hàng;
+   chỉ đổi màu theo thẻ qua biến --vp-color-button-* đặt trên hàng nút (container, theo Button usage), không đặt trên nút: primary nền --wd-tone chữ trắng, secondary viền + chữ --wd-tone. */
+html body .wd-root .wd-actions-cta .wd-act-btn{flex:1 1 0;min-width:0}
+html body .vh-page .wd-root.wd-root.wd-root .wd-actions-cta{--vp-color-button-primary-background:var(--wd-tone);--vp-color-button-primary-border-color:var(--wd-tone);--vp-color-button-primary-foreground:var(--wd-tone-ink);--vp-color-button-secondary-background:var(--vp-color-background-surface-primary);--vp-color-button-secondary-outline:var(--wd-tone);--vp-color-button-secondary-foreground:var(--wd-tone)}
+/* Huy 09/12 thẻ ví trong deck — bản gọn (mặc định; ?deckLook=v1 giữ bản cũ):
+   1) logo V giữa thẻ chìm như watermark: nhạt, đơn sắc, không bóng đổ khối 3D;
+   2) chip "An toàn và đảm bảo" xuống đáy thẻ, dưới hai dòng Ước tính tháng này / Tổng lợi nhuận;
+   3) ít lớp: bỏ vân sóng, vệt sáng chéo, viền kính; chỉ còn một nét viền mảnh;
+   4) nền trơn theo token: Tài khoản chính đen (VinClub) / xanh GSM, Sinh lời xanh lục đậm — chỉ chuyển sắc rất nhẹ. */
+
+/* Huy 10/12 "an toàn đảm bảo làm bớt nổi, nằm trên top · logo mờ quá · thẻ sai chất liệu": thẻ Tài khoản chính / Sinh lời về lại chất liệu thẻ gốc
+   (vân, vệt sáng, viền kính như Home), logo V hiện rõ như cũ (không xám, không mờ 10%); "An toàn và đảm bảo" = TextButton DLS nhỏ ở góc phải trên, chữ trắng nhạt. */
+html body .wd-root.wd-root.wd-root .wd-card .wd-card-trust{position:absolute;left:auto;bottom:auto;top:var(--vp-space-card-padding);right:var(--vp-space-card-padding);margin:0;color:rgb(from var(--vp-color-foreground-white) r g b / .72);font:var(--text-body-xs);letter-spacing:var(--text-body-xs-tracking)}
+html body .wd-root.wd-root.wd-root .wd-card .wd-card-trust:hover{color:var(--vp-color-foreground-white)}html body .wd-root.wd-root.wd-root .wd-card .wd-card-trust{--vp-color-foreground-primary:rgb(from var(--vp-color-foreground-white) r g b / .72)}
+html body .wd-root.wd-root.wd-root .wd-card .wd-card-trust:hover{--vp-color-foreground-primary:var(--vp-color-foreground-white)}
+/* Huy 10/12 linh vật Chuỗi sinh lời (Figma Streak State, ảnh 782×500): ảnh ngang thay hũ vuông, neo góc phải dưới ô. */
+html body .vh-page .wd-root .wd-earn-streak-widget .wd-mascot>img{width:var(--vp-size-128);height:auto;max-width:none;animation:none}
+/* Huy 10/12: linh vật VinClub vuông (không xu) — nhỏ hơn ảnh ngang GSM; dòng An toàn và đảm bảo = thẻ trắng như các ô widget. */
+/* Dòng An toàn và đảm bảo = cùng mẫu "Gửi yêu cầu hỗ trợ" ở Tiện ích (.fw-support): thẻ trắng, đệm card-padding-compact; trả lại padding của ItemList bị reset nút chung của .vh-page xoá. */
+html body .vh-page .wd-root .wd-earn-trust-row{flex:0 0 auto;padding:var(--vp-space-stack-xs) var(--vp-space-card-padding-compact);background:var(--vp-color-background-surface-primary);border-radius:var(--vp-radius-card-medium);overflow:hidden}
+html body .vh-page .wd-root .wd-earn-trust-row [data-slot=item-list-item]{padding-block:var(--vp-space-stack-md)}
+/* Huy 10/12 "cái này kì quá": dòng "Đến 5,75% ›" một dòng ở đáy ô, bên trái icon hạng (icon góc phải dưới như linh vật ô Chuỗi). */
+html body .vh-page .wd-root.wd-root .wd-earn-tier-widget>.wd-tier-icon+em{margin-top:auto!important;white-space:nowrap!important}
+html body .vh-page .wd-root.wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-tier-widget>em{display:inline-flex!important;align-items:center;width:auto!important;max-width:none!important;white-space:nowrap!important}
+/* Huy 10/12 "con linh vật nhỏ quá": khung linh vật VinClub (ngồi trên đống xu) 60 → 96, sát góc hơn; ảnh đã cắt sát viền. Huy 10/12 "linh vật nằm sát cạnh tí": ảnh vòng 5 neo góc phải dưới khung. */
+html body .vh-page .wd-root.wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-streak-widget>.wd-mascot:has(img[data-square]){width:var(--vp-size-128)!important;height:var(--vp-size-128)!important;right:var(--vp-space-8)!important;bottom:var(--vp-space-8)!important;overflow:visible}
+/* Sheet An toàn và đảm bảo portal vào khung Ví: phủ trong khung, trên mọi lớp của Ví. */
+html body .wd-root>[data-slot=bottom-sheet-wallet-overlay]{position:absolute;z-index:1200}
+/* Huy 10/12 "con linh vật quá quá bé", "tiền rơi xuống": linh vật VinClub 128, ba xu lần lượt rơi vào đống. */
+html body .vh-page .wd-root .wd-earn-streak-widget .wd-mascot>img[data-square]{width:100%!important;height:100%!important}
+html body .vh-page .wd-root .wd-earn-streak-widget .wd-mascot>img.wd-mascot-coin{position:absolute;top:0;left:calc(30% + var(--n) * 18%);width:var(--vp-size-20)!important;height:var(--vp-size-20)!important;opacity:0;animation:wd-mascot-coin 2.4s cubic-bezier(.5,0,.8,.4) calc(var(--n) * .8s) infinite}
+@keyframes wd-mascot-coin{0%{transform:translateY(-40%) rotate(0);opacity:0}15%{opacity:1}70%{transform:translateY(450%) rotate(220deg);opacity:1}85%,100%{transform:translateY(480%) rotate(240deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body .vh-page .wd-root .wd-earn-streak-widget .wd-mascot>img.wd-mascot-coin{animation:none;display:none}}
+/* Huy 15/12 "làm cho nó hologram giống thẻ ở home", "thẻ thô thô ko sang": chữ V trên thẻ ví chính phủ dải hologram
+   (cùng token wallet-hologram như viền thanh ví Home), trôi chậm; thẻ có viền hologram mảnh sáng dần về mép dưới. */
+@property --wd-holo-x{syntax:"<percentage>";initial-value:0%;inherits:false}
+.wd-card .wd-card-holo{display:block;aspect-ratio:1}
+.wd-card .wd-card-holo>img{display:block;width:100%;height:auto;filter:grayscale(1) brightness(1.15) contrast(.9)}
+.wd-card .wd-card-holo::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:.85;
+ background:linear-gradient(115deg,var(--vp-color-component-wallet-hologram-rose),var(--vp-color-component-wallet-hologram-gold) 20%,var(--vp-color-component-wallet-hologram-mint) 40%,var(--vp-color-component-wallet-hologram-blue) 60%,var(--vp-color-component-wallet-hologram-violet) 80%,var(--vp-color-component-wallet-hologram-rose));background-size:300% 100%;background-position:var(--wd-holo-x) 0;
+ -webkit-mask:var(--wd-holo-mask) center/contain no-repeat;mask:var(--wd-holo-mask) center/contain no-repeat;animation:wd-holo-drift 9s linear infinite}
+.wd-card .wd-card-holo::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+ background:linear-gradient(115deg,transparent 35%,var(--vp-color-background-contextual-white) 50%,transparent 65%);background-size:250% 100%;background-position:var(--wd-holo-x) 0;
+ -webkit-mask:var(--wd-holo-mask) center/contain no-repeat;mask:var(--wd-holo-mask) center/contain no-repeat;animation:wd-holo-drift 9s linear infinite;z-index:1}
+@keyframes wd-holo-drift{to{--wd-holo-x:100%}}
+.wd-card[data-kind=balance]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--vp-size-surface-stroke);pointer-events:none;opacity:.55;z-index:2;
+ background:linear-gradient(100deg,var(--vp-color-component-wallet-hologram-rose),var(--vp-color-component-wallet-hologram-gold) 25%,var(--vp-color-component-wallet-hologram-mint) 50%,var(--vp-color-component-wallet-hologram-blue) 75%,var(--vp-color-component-wallet-hologram-violet));
+ -webkit-mask:linear-gradient(to top,var(--vp-color-component-mask-opaque),rgb(from var(--vp-color-component-mask-opaque) r g b / 0.2) 60%,transparent 90%),linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);-webkit-mask-composite:source-in,xor;
+ mask:linear-gradient(to top,var(--vp-color-component-mask-opaque),rgb(from var(--vp-color-component-mask-opaque) r g b / 0.2) 60%,transparent 90%),linear-gradient(var(--vp-color-component-mask-opaque) 0 0) content-box,linear-gradient(var(--vp-color-component-mask-opaque) 0 0);mask-composite:intersect,exclude}
+@media (prefers-reduced-motion:reduce){.wd-card .wd-card-holo::before,.wd-card .wd-card-holo::after{animation:none}}
+/* Huy 15/12 "số tiền ở thẻ phải gần cái label hơn và size ok hơn": số dư sát nhãn (stack-xs) và cùng cỡ title-l như thẻ chính ở chồng ví Tiện ích. */
+.wd-root .wd-card.wd-card.wd-card>strong{margin-top:var(--vp-space-stack-xs);font-family:var(--vp-type-title-l-family);font-size:var(--vp-type-title-l-size);line-height:var(--vp-type-title-l-line-height);letter-spacing:var(--vp-type-title-l-letter-spacing)}
+/* Huy 15/12: tiêu đề ô Lợi suất kèm mũi tên › (cả ô bấm được, không còn link xanh) */
+html body .wd-root .wd-earn-tier-widget>b.wd-tier-title{display:inline-flex;align-items:center;gap:var(--vp-space-2)}
+html body .wd-root .wd-earn-tier-widget>b.wd-tier-title svg{flex:none;color:var(--vp-color-foreground-tertiary)}
+/* Huy 15/12: dấu V vàng kính (icon app) trên thẻ đen — nền đen của ảnh hoà vào thẻ (lighten), mép mờ dần. */
+html body .wd-card .wd-card-logo.wd-card-mark-glass{--vp-metal-badge-size:var(--vp-size-56);width:var(--vp-size-56);height:var(--vp-size-56);/* "logo trong ví của tôi nhỏ hơn", "trong ví của tôi phải center" */mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none} /* Huy 15/12 "circle và logo đen bên trong": huy hiệu kim loại lỏng */
+/* Huy 15/12 "2 cái này cần đẹp hơn", "những background phải theo kiểu này" (ảnh Cal.com): ô Chuỗi sinh lời / Lợi suất — nền gradient trời mờ (Codex): trên sáng nhạt cho chữ, giữa quầng sương, đáy dải màu đậm.
+   Chuỗi = kem đào → hổ phách; Lợi suất = xanh trời → bạc hà → teal sâu. "logo của Lợi suất … phải là logo VCL": huy hiệu vàng dấu V đen góc phải dưới. */
+html body .wd-root .wd-earn-widget .wd-earn-widget-badge{position:absolute;right:var(--vp-space-16);bottom:var(--vp-space-16);--vp-metal-badge-size:var(--vp-size-48)}
+/* Huy 15/12 "2 cái này phải có số và số màu xanh lá": 2 số Ước tính tháng này / Tổng lợi nhuận trên thẻ Sinh lời luôn xanh lá. */
+html body .wd-root .wd-card .wd-card-gain>span b{color:var(--vp-color-foreground-success-on-inverse)!important}
+/* Huy 15/12 "background xám opacity phải là light opacity", "xám blur opacity": nền màn Ví xám sáng mờ + blur. .wd-root có isolation nên blur ở .wd-scrim không thấy trang phía sau → blur đặt trên .wd-root. */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root .wd-scrim{background:rgb(from var(--vp-color-background-surface-secondary) r g b / .9)!important} /* "xám blur tăng opacity" */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root{-webkit-backdrop-filter:blur(var(--vp-size-24));backdrop-filter:blur(var(--vp-size-24))}
+/* Huy 15/12 "cái gradient khác đi … bị đen ở cuối": 2 ô dùng dải pastel token (đào → hồng; xanh trời → bạc hà → chanh), không còn đáy đậm. */
+html body .wd-root.wd-root .wd-earn-widget .wd-earn-widget-badge{right:calc(var(--vp-space-24) * -1);bottom:calc(var(--vp-space-24) * -1);--vp-metal-badge-size:var(--vp-size-112)}
+html body .wd-root.wd-root.wd-root .wd-earn-widget .wd-earn-widget-badge{right:calc(var(--vp-space-16) * -1);bottom:calc(var(--vp-space-16) * -1);--vp-metal-badge-size:var(--vp-size-80)}
+html body .wd-root.wd-root.wd-root .wd-earn-widget img.wd-earn-widget-badge{width:var(--vp-size-112)!important;height:var(--vp-size-112)!important;right:calc(var(--vp-space-16) * -1);bottom:calc(var(--vp-space-16) * -1)}
+/* "Cách tăng hạng" nút chữ DLS, đáy trái ô Lợi suất, trên huy hiệu. */
+html body .wd-root .wd-earn-tier-widget .wd-tier-howto{margin-top:auto;position:relative;z-index:1}
+html body .wd-root .wd-earn-tier-widget .wd-tier-howto.wd-tier-howto{align-self:flex-start!important;justify-content:flex-start!important;margin-left:0!important;padding-left:0!important;text-align:left} /* "cách tăng hạng align left" */
+/* "badge phải bỏ vào widget": huy hiệu tuyệt đối góc phải dưới (lệch ra cho mép cắt), nút Lên hạng ngay bên trái không đè. */
+html body .wd-root.wd-root.wd-root.wd-root .wd-earn-tier-widget img.wd-earn-widget-badge{position:absolute!important;width:var(--vp-size-96)!important;height:var(--vp-size-96)!important;right:calc(var(--vp-space-12) * -1)!important;bottom:calc(var(--vp-space-12) * -1)!important;top:auto!important;left:auto!important;z-index:0}
+/* Huy 15/12 "graident cũng ko đồng bộ", "khác khác màu đi": 2 ô cùng cấu trúc dải (trắng → 25 → 100 ở đáy), khác màu — Chuỗi xanh lá (lá linh vật), Lợi suất xanh dương. */
+html body .wd-root .wd-earn-widgets .wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-streak-widget,html[data-brand=gsm] body .wd-root .wd-earn-widgets .wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-streak-widget{background:linear-gradient(180deg,var(--vp-color-background-surface-primary) 0%,var(--vp-color-extra-background-wallet-earn-streak-gradient-mid) 45%,var(--vp-color-extra-background-wallet-earn-streak-gradient-end) 100%)!important}
+html body .wd-root .wd-earn-widgets .wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-widget.wd-earn-tier-widget{background:linear-gradient(180deg,var(--vp-color-background-surface-primary) 0%,var(--vp-color-extra-background-wallet-earn-tier-gradient-mid) 45%,var(--vp-color-extra-background-wallet-earn-tier-gradient-end) 100%)!important}
+/* Huy 15/12 "tương tự thẻ trong ví của tôi cũng dài ra chút": thẻ màn Ví cách mép 16 như ví ở trang (trước 24). */
+html body .wd-root.wd-root .wd-track{padding-left:var(--vp-space-16)!important;scroll-padding-inline:var(--vp-space-16)!important}
+html body .wd-root.wd-root .wd-slide{flex:0 0 calc(100% - 2 * var(--vp-space-16))!important}
+/* "no thẻ phải center": thẻ màn Ví nằm giữa, mỗi bên cách 16, snap giữa. */
+html body .wd-root.wd-root.wd-root .wd-track{padding-left:var(--vp-space-16)!important;padding-right:var(--vp-space-16)!important;scroll-padding-inline:var(--vp-space-16)!important}
+html body .wd-root.wd-root.wd-root .wd-slide{scroll-snap-align:center!important}
+/* Huy 15/12 "con linh vật nằm dưới góc che": linh vật ở góc phải dưới, mép ô che bớt. */
+html body .vh-page .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-earn-widgets .wd-earn-streak-widget>.wd-mascot:has(img[data-square]){width:var(--vp-size-128)!important;height:var(--vp-size-128)!important;right:calc(var(--vp-space-20) * -1)!important;bottom:calc(var(--vp-space-24) * -1)!important;top:auto!important;left:auto!important}
+/* "mấy cái thẻ phải center và tăng chiều dài": khung trượt đã có lề 16 hai bên → thẻ rộng 100% khung (16 → 374), nằm giữa. */
+html body .wd-root.wd-root.wd-root.wd-root .wd-slide{flex:0 0 100%!important}
+/* Huy 15/12 "phải hiện 1 tí thẻ để biết scroll": thẻ nằm giữa, hai bên lộ mép thẻ trước/sau (~20). */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root .wd-slide{flex:0 0 calc(100% - var(--vp-space-24))!important;scroll-snap-align:center!important}
+/* "thẻ ko sao ko center": lề khung trượt 28 hai bên, thẻ rộng 100% phần còn lại → thẻ đầu/cuối cũng nằm giữa; thẻ bên cạnh lộ ~20. */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-track{padding-left:var(--vp-space-28)!important;padding-right:var(--vp-space-28)!important;scroll-padding-inline:var(--vp-space-28)!important}
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-slide{flex:0 0 100%!important;scroll-snap-align:center!important}
+/* Huy 15/12 "cheveron xa cái lên hạng quá": mũi tên sát chữ. */
+html body .wd-root .wd-earn-tier-widget .wd-tier-howto.wd-tier-howto{gap:var(--vp-space-2)!important;width:auto!important}
+/* Huy 15/12 "padding 2 bên 22 button thẻ alignment": thẻ cách mép 22 hai bên; nút thao tác và các khối bên dưới cùng lề 22 (khung đã có lề 16, thêm 6), thẳng mép thẻ. */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root.wd-root.wd-root .wd-track{padding-left:var(--vp-space-22)!important;padding-right:var(--vp-space-22)!important;scroll-padding-inline:var(--vp-space-22)!important}
+html body .wd-root.wd-root.wd-root.wd-root .wd-body>.wd-actions,html body .wd-root.wd-root.wd-root.wd-root .wd-sheet>*,html body .wd-root.wd-root.wd-root.wd-root .wd-foot-inline>.wd-actions{margin-inline:calc(var(--vp-space-22) - var(--vp-space-16))!important;width:auto!important;max-width:none!important}
+/* Ô hẹp hơn 12 sau khi lề 22: huy hiệu lùi thêm sang phải để không chạm mũi tên Lên hạng. */
+html body .wd-root.wd-root.wd-root.wd-root.wd-root .wd-earn-tier-widget img.wd-earn-widget-badge{right:calc(var(--vp-space-20) * -1)!important}
+
+/* Huy 15/12 "logo như home": dấu V kim loại cùng tông thẻ, không đĩa — cỡ 64 giữa thẻ */
+html body .wd-card .wd-card-logo.wd-card-mark-metal{width:var(--vp-size-64);height:var(--vp-size-64);object-fit:contain}
+html body .wd-card .wd-card-logo.wd-card-badge{--vp-metal-badge-size:var(--vp-size-64)} /* Huy 15/12 thẻ Sinh lời = huy hiệu tròn */
+html body .wd-card .wd-card-logo.wd-card-app-mark{width:var(--vp-size-64);height:var(--vp-size-64);object-fit:contain;mix-blend-mode:normal;filter:none;-webkit-mask:none;mask:none}
+/* Huy 15/12 "nhìn bug nhỉ" (Số dư ví ··· mắt cách xa): nút mắt sát nhãn — bù phần đệm 6px của vùng bấm 32 quanh icon 20 */
+html body .wd-card .wd-card-eye{margin-left:calc(-1 * var(--vp-space-4))}
+/* Huy 15/12 "VinPay này logo text giống logo": logo chữ VinPay thay tiêu đề, cao bằng một dòng tiêu đề header. */
+.vh-gsm-header .vh-gsm-header-logo { display: block; height: var(--vp-size-16); width: auto; } /* Huy 15/12 "chỉ text thôi … phải alignment": chữ VINPAY cao 16, căn giữa đúng trục nút back / chuông */
+/* Huy 15/12 "ẩn hiện để lên cạnh noti": nút mắt + chuông cùng hàng, cách đều. */
+.vh-gsm-header .vh-header-actions { display: flex; align-items: center; gap: var(--vp-space-inline-sm); }
+/* Huy 15/12 "2 số dư = nhau", "số tiền bé quá … text có thể bé hơn nhưng số tiền = nhau": GSM — số dư ví và số dư sinh lời cùng cỡ 20 (title-m-subtle; Huy "số tiền to ra" sau 18, 24 thì to quá); nhãn giữ nhỏ. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card[data-kind=balance] .lw-card-row .lw-card-value:not([data-text]) { font-family: var(--vp-type-title-l-family); font-size: var(--vp-font-size-24); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); } /* Huy 15/12 "số dư ví to hơn chút": số dư ví 24, số dư sinh lời 20 */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card[data-kind=earn] .lw-card-row > b:not(.lw-invite-rate) /* Huy 15/12 "lợi suất đến là text bé": dòng lợi suất giữ chữ nhỏ */ { font-family: var(--vp-type-title-l-family); font-size: var(--vp-font-size-20); line-height: var(--vp-type-title-l-line-height); font-weight: var(--vp-type-title-l-weight); letter-spacing: var(--vp-type-title-l-letter-spacing); } /* Huy 15/12 "số tiền thì cần to hơn" → 24, rồi "số dư sinh lời bé hơn tí — số tiền ấy" → 20 */
+/* Huy 15/12 "2 cái này to quá": nút mắt + chuông ở header GSM nhỏ lại (36px, icon 20). */
+html body .vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-brand-theme=gsm] .vh-phone .vh-gsm-header .vh-header-actions .vh-host-tab-settings.vh-host-tab-settings, html body .vh-page[data-brand-theme=gsm] .vh-gsm-header .vh-header-actions .vh-host-tab-settings.vh-host-tab-settings { width: var(--vp-size-36) !important; height: var(--vp-size-36) !important; min-width: var(--vp-size-36) !important; min-height: var(--vp-size-36) !important; max-width: var(--vp-size-36) !important; padding: 0 !important; } /* option2-material.css ép 44px bằng .vh-page×11 → cần .vh-page×12 */
+html body .vh-page[data-brand-theme=gsm] .vh-gsm-header .vh-header-actions .vh-host-tab-settings svg { width: var(--vp-size-20); height: var(--vp-size-20); }
+/* Huy 15/12 "và cần glass": nút mắt + chuông = kính trong (nền contextual-glass, viền border-glass, làm mờ nền phía sau, vệt sáng mép trên). */
+html body .vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page.vh-page[data-brand-theme=gsm] .vh-phone .vh-gsm-header .vh-header-actions .vh-host-tab-settings.vh-host-tab-settings, html body .vh-page[data-brand-theme=gsm] .vh-gsm-header .vh-header-actions .vh-host-tab-settings.vh-host-tab-settings { background: var(--vp-color-background-contextual-glass) !important; box-shadow: inset 0 0 0 1px var(--vp-color-border-glass), inset 0 1px 0 var(--vp-color-border-glass); -webkit-backdrop-filter: blur(var(--vp-size-12)) saturate(1.4); backdrop-filter: blur(var(--vp-size-12)) saturate(1.4); }
+/* Huy 15/12 "thẻ số dư sinh lời màu xanh GSM": thẻ Sinh lời GSM = teal GSM (đậm cyan-850 → cyan-650, vệt sáng mép), không xanh lá. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn],
+html[data-brand="gsm"] body .wd-root .wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card.wd-card[data-kind=earn] {
+  background: linear-gradient(120deg, transparent 35%, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .14) 50%, transparent 65%),
+    linear-gradient(160deg, rgb(from var(--vp-color-extra-background-gsm-aurora-glow) r g b / .82) 0%, rgb(from var(--vp-color-extra-background-gsm-aurora-top) r g b / .9) 55%, rgb(from var(--vp-color-extra-background-gsm-aurora-bottom) r g b / .9) 100%),
+    url("/vinclub-design/cards/machined/greenblack-field.webp") center/140% no-repeat, var(--vp-color-extra-background-gsm-aurora-top) !important; }
+/* Huy 15/12 "số tiền to, text lên đến thì bé": dòng lợi suất GSM — "Lợi suất đến" body nhỏ, "5,75%/năm" cùng cỡ số tiền (title-m). */
+html body .vh-page[data-brand-theme=gsm] .lw .lw-invite-rate { display: inline-flex; align-items: baseline; gap: var(--vp-space-inline-xs); }
+html body .vh-page[data-brand-theme=gsm] .lw .lw-invite-rate .lw-invite-rate-lead { font-family: var(--vp-type-title-m-subtle-family); font-size: var(--vp-type-title-m-subtle-size); line-height: var(--vp-type-title-m-subtle-line-height); font-weight: var(--vp-type-title-m-weight); } /* Huy 15/12 "đến 5.75 = size" */
+html body .vh-page[data-brand-theme=gsm] .lw .lw-invite-rate .lw-invite-rate-value { font-family: var(--vp-type-title-m-subtle-family); font-size: var(--vp-type-title-m-subtle-size); line-height: var(--vp-type-title-m-subtle-line-height); font-weight: var(--vp-type-title-m-weight); }
+/* Huy 15/12 "màu của background gen hình khác GreenSM hoàn toàn ko có xanh lá", "đã nói là gen hình background khác": nền GSM = ảnh gen (Codex) chỉ teal/cyan GSM trên đen, thay lớp aurora vẽ bằng gradient (có xanh lá). Bản tối (Huy "sáng quá", "gen hình khác ko opacity"): "background ko đẹp" → E = lụa teal. */
+html body .vh-page[data-brand-theme=gsm] .vh-gsm-aurora { inset: 0 0 auto !important; width: 100% !important; height: auto !important; aspect-ratio: 786 / 1308; background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg-aurora.webp") /* Huy 15/12 "A Aurora mềm gen tối hơn còn lại bỏ hết": nền GSM duy nhất = Aurora mềm (hai tia teal chéo từ góc trên trái) gen lại tối hơn bằng Codex rồi trộn với bản gốc (Huy 15/12 "ở dưới bị đen quá, ở trên thì tối quá mức": trên sáng vừa, dưới teal sâu thay đen); các nền thử khác và ?gsmBg đã bỏ */ center top / 100% auto no-repeat; }
+html body .vh-page[data-brand-theme=gsm] .vh-gsm-aurora::before, html body .vh-page[data-brand-theme=gsm] .vh-gsm-aurora::after { content: none !important; }
+/* Huy 15/12 "logo VCL thì to chút", "chỉ cần logo thôi bỏ vòng tròn": dấu V vàng trên thẻ Số dư ví to hơn (56px), không khung/vòng. */
+html body .vh-page .lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=balance] .lw-card-metal-badge.lw-card-app-mark { width: var(--vp-size-56) !important; height: var(--vp-size-56) !important; padding: 0 !important; object-fit: contain; background: none !important; box-shadow: none !important; border-radius: 0; }
+/* Huy 15/12 "đến 5.75%/năm thôi ko cần text trước": GSM bỏ chữ "Lợi suất", còn "đến" nhỏ + con số to. */
+html body .vh-page[data-brand-theme=gsm] .lw .lw-invite-rate .lw-invite-rate-pre { display: none; }
+/* Huy 15/12 "animation blur ánh sáng xanh dưới cái thẻ sinh lời": GSM — quầng teal mờ sau thẻ Sinh lời, thở chậm 4s. */
+@keyframes gsm-earn-glow { 0%, 100% { box-shadow: 0 calc(-1 * var(--vp-size-4)) var(--vp-size-24) 0 rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .28); } 50% { box-shadow: 0 calc(-1 * var(--vp-size-8)) var(--vp-size-40) var(--vp-size-4) rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .55); } }
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn] { animation: none; } /* Huy 15/12 "cái thẻ xanh ko cần animation đâu": bỏ quầng thở */
+@media (prefers-reduced-motion: reduce) { html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn] { animation: none; } }
+/* Huy 15/12 "cái này cần gradient để 2 cái thẻ nó tách nhau": thẻ Sinh lời GSM gradient dọc teal sáng mép trên → tối dần chỗ chạm thẻ ví; thẻ Số dư ví đổ bóng ngược lên + viền sáng mảnh mép trên. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn] {
+  background: linear-gradient(180deg, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .35) 0%, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .15) 50%, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .5) 100%), /* "thẻ màu tối quá": bỏ lớp đen mép trên, phủ teal sáng */ /* "hay ngược lại: thẻ đen còn lượt dưới sáng": tối mép trên → sáng teal mép dưới chạm thẻ đen */
+    linear-gradient(160deg, rgb(from var(--vp-color-extra-background-gsm-aurora-glow) r g b / .82) 0%, rgb(from var(--vp-color-extra-background-gsm-aurora-top) r g b / .9) 55%, rgb(from var(--vp-color-extra-background-gsm-aurora-bottom) r g b / .9) 100%),
+    url("/vinclub-design/cards/machined/greenblack-field.webp") center/140% no-repeat, var(--vp-color-extra-background-gsm-aurora-top) !important; }
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=balance] { box-shadow: inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .28), inset 0 calc(-1 * var(--vp-size-48)) var(--vp-size-48) calc(-1 * var(--vp-size-16)) rgb(from var(--vp-color-background-contextual-white) r g b / .16), inset 0 0 0 100vmax rgb(from var(--vp-color-background-contextual-white) r g b / .07) /* Huy 15/12 "thẻ đen cũng cần gradient xuống để rõ với cái ví" */, 0 calc(-1 * var(--vp-size-4)) var(--vp-size-12) rgb(from var(--vp-color-background-contextual-black) r g b / .4) !important; } /* tách 2 thẻ: viền sáng mép trên thẻ đen + bóng ngắn hắt lên mép dưới sáng của thẻ Sinh lời */ /* "bị đen quá": giảm tối */
+/* Huy 15/12 "đến 5.75% nhỏ = cái số dư sinh lời": cả dòng lợi suất cùng cỡ nhãn thẻ (14), không phóng to. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw .lw-invite-rate :is(.lw-invite-rate-lead, .lw-invite-rate-value) { font: inherit; }
+/* Huy 15/12 "cần rõ ràng giữa ví thẻ và 2 card": túi ví GSM có viền sáng mảnh theo mép cong + bóng hắt lên thẻ — thẻ nằm sau túi đọc rõ là 3 lớp. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-pocket-wrap { filter: drop-shadow(0 -1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .12)) drop-shadow(0 calc(-1 * var(--vp-size-4)) var(--vp-size-10) rgb(from var(--vp-color-background-contextual-black) r g b / .45)) /* "ví border đậm quá" */; }
+/* Huy 15/12 "cho thẻ đen sáng lên tí để đỡ đen" */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card[data-kind=balance] { filter: none; } /* "cái logo ko ok logo gold": filter làm bạc logo vàng → làm sáng bằng lớp phủ nền (box-shadow inset) bên dưới */
+/* Huy 15/12 "ko alignment chevron": mũi tên > căn giữa theo chiều dọc với số tiền 24px ở cả 2 dòng. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card .lw-card-row { align-items: baseline; } /* "alignment số tiền": nhãn 14 và số tiền 24 cùng chân chữ */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card :is(.lw-card-value, .lw-card-row > b, .lw-invite-rate):has(.lw-chev) { display: inline-flex; align-items: center; }
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-card .lw-chev { align-self: center; display: block; }
+/* Huy 15/12 "teal + đen vàng như VCL": mặc định — thẻ ví đen viền vàng kim + vệt ánh vàng mảnh như thẻ noir VinClub. Huy 15/12 "Thẻ chốt 1 còn lại bỏ hết": kiểu thẻ duy nhất của GSM (:not([data-gsm-card]) giữ lại chỉ để giữ độ ưu tiên bộ chọn). */
+html body .vh-page[data-brand-theme=gsm]:not([data-gsm-card]) .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=balance] { background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-component-wallet-earning-noir-gold-edge) r g b / .16) 48%, transparent 66%), linear-gradient(180deg, color-mix(in srgb, var(--vp-color-background-contextual-black) 95%, var(--vp-color-background-contextual-white)) 0%, var(--vp-color-background-contextual-black) 100%) !important; /* "thẻ đen cần đen hơn" */ box-shadow: inset 0 0 0 1px rgb(from var(--vp-color-component-wallet-earning-noir-gold-edge) r g b / .55), inset 0 1px 0 rgb(from var(--vp-color-component-wallet-earning-noir-gold-edge) r g b / .8), inset 0 calc(-1 * var(--vp-size-48)) var(--vp-size-48) calc(-1 * var(--vp-size-16)) rgb(from var(--vp-color-component-wallet-earning-noir-gold-edge) r g b / .1), 0 calc(-1 * var(--vp-size-4)) var(--vp-size-12) rgb(from var(--vp-color-background-contextual-black) r g b / .4) !important; }
+/* Huy 15/12 "logo dark hơn tí": dấu V vàng trên thẻ ví GSM tối đi một chút. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=balance] .lw-card-app-mark { filter: brightness(.9) contrast(1.25) saturate(1.3); } /* "logo màu xỉn quá xem lại": bớt tối, tăng tương phản + độ rực vàng */
+/* Huy 15/12 "cái miếng nhựa thấp xuống chút ko che logo": túi ví GSM hạ mép trên 20px (giữ mép dưới), logo V lộ trọn. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw .lw-pocket-wrap { top: calc(146px + var(--vp-size-20)) !important; clip-path: inset(calc(-1 * var(--vp-size-16)) 0 var(--vp-size-20) 0 round 0 0 22.5px 22.5px); } /* "bug bị vuông": giữ cao 128 (clip-path túi vẽ cho 128), cắt phần thừa đáy kèm bo góc như khung ví */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw .lw-pocket { background-image: none !important; } /* Huy 15/12 "bị sáng 2 bên", "2 bên dư 1 mép": ảnh vân túi vẽ cho túi 128px, túi dài thêm (2 nút) kéo giãn vệt sáng mép — GSM dùng nền tối trơn */
+/* Huy 15/12 "phải hologram flash qua dc ko": lớp holo phủ đúng dấu V (mask cùng ảnh, cùng vị trí/cỡ 56px giữa thẻ), dải cầu vồng teal–vàng–hồng lướt chéo mỗi 4s. */
+.lw .lw-card .lw-card-app-holo { display: none; }
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=balance] .lw-card-app-holo { display: block; position: absolute; top: 60px; left: 50%; width: var(--vp-size-56); height: var(--vp-size-56); translate: -50% 0; pointer-events: none; z-index: 2;
+  -webkit-mask: url("/brand/vinpay-2026/mark-gold-glass.webp") center / contain no-repeat; mask: url("/brand/vinpay-2026/mark-gold-glass.webp") center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 0 38%, rgb(from var(--vp-color-background-contextual-white) r g b / .7) 50%, transparent 62% 100%) 0 0 / 300% 100% no-repeat; /* "flash qua bình thường ko cần holo": vệt sáng trắng, không cầu vồng */
+  mix-blend-mode: plus-lighter; animation: gsm-holo 4s ease-in-out infinite; }
+@keyframes gsm-holo { 0% { background-position: 110% 0; } 45%, 100% { background-position: -10% 0; } }
+@media (prefers-reduced-motion: reduce) { html body .vh-page[data-brand-theme=gsm] .lw .lw-card .lw-card-app-holo { animation: none; opacity: 0; } }
+/* Huy 15/12 "chất liệu thẻ số dư sinh lời ko consistent", thẻ Sinh lời GSM (mặc định) cùng cấu trúc thẻ ví vàng: teal trơn + vệt ánh 115° + viền mảnh; bỏ vân lục cũ. */
+html body .vh-page[data-brand-theme=gsm]:not([data-gsm-card]) .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw.lw .lw-card[data-kind=earn] { background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-background-contextual-white) r g b / .14) 48%, transparent 66%), linear-gradient(180deg, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .18), transparent 60%), linear-gradient(160deg, var(--vp-color-extra-background-gsm-aurora-glow) 0%, var(--vp-color-extra-background-gsm-aurora-top) 70%) !important; box-shadow: inset 0 0 0 1px rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .55), inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .6) !important; }
+/* Huy 15/12 "text vinpay nằm dưới": chữ VINPAY thấp hơn tâm nút ~1px → đẩy lên. */
+html body .vh-page[data-brand-theme=gsm] .vh-gsm-header .vh-gsm-header-logo { translate: 0 -1px; }
+/* Huy 15/12 "lụa cao 1 tí, dưới dark, trên ko sáng và rối": HA lụa cao rộng, HB lụa cao mảnh. */
+/* Huy 15/12 "tăng spacing từ text xuống thẻ đen": thẻ Số dư ví GSM hạ 8px (chỉ khi Sinh lời đã bật — thẻ mời bật đã tự nâng, Huy "giảm spacing giữa text và thẻ đen") để dòng Số dư sinh lời có khoảng thở; dấu V lên lại 8px để giữ khoảng cách với túi ví. */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw:not(:has(.lw-card[data-kind=earn][data-invite])) .lw-card[data-kind=balance] { translate: 0 var(--vp-size-8); }
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw.lw.lw.lw.lw:not(:has(.lw-card[data-kind=earn][data-invite])) .lw-card[data-kind=balance] :is(.lw-card-app-mark, .lw-card-app-holo) { margin-top: calc(-1 * var(--vp-size-8)); }
+/* Huy 15/12 trang Ví Sinh lời GSM: "bỏ logo", "số tiền màu trắng" (Ước tính tháng này / Tổng lợi nhuận), "bỏ lên hạng",
+   "icon chỗ đó gen chung chung là lãi suất ko cần chi tiết", "nút rút sinh lời button theo màu sinh lời". */
+html[data-brand=gsm] body .wd-root .wd-card img.wd-card-logo[src*="vinpay-v-"] { display: none !important; }
+html[data-brand=gsm] body .wd-root.wd-root .wd-card .wd-card-gain b { color: var(--vp-color-background-contextual-white) !important; }
+html[data-brand=gsm] body .wd-root .wd-earn-tier-widget .wd-tier-howto { display: none !important; }
+html[data-brand=gsm] body .wd-root .wd-earn-tier-widget .wd-earn-widget-badge { display: none !important; }
+html[data-brand=gsm] body .wd-root .wd-earn-tier-widget::after { content: ""; position: absolute; right: calc(-1 * var(--vp-space-8)); bottom: calc(-1 * var(--vp-space-8)); width: var(--vp-size-96); height: var(--vp-size-96); background: url("/ui-templates/sumeria/vsp/earn/rate-generic.webp") center / contain no-repeat; pointer-events: none; }
+html[data-brand=gsm] body .wd-root .wd-body[data-kind=earn] .wd-act-btn[data-cta=primary] { background: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 70%, var(--vp-color-background-contextual-black)) !important; color: var(--vp-color-background-contextual-white) !important; }

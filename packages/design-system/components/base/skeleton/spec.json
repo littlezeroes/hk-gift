@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "skeleton",
+  "name": "Skeleton",
+  "tier": "base",
+  "purpose": "Represent content that is still loading.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "enum": [
+        "shape",
+        "text",
+        "circle",
+        "rect",
+        "card"
+      ],
+      "default": "text",
+      "description": "Selects text, circle, rectangle or card shape."
+    },
+    "width": {
+      "type": "string",
+      "description": "Legacy CSS string or number dimension; keep only for compatibility."
+    },
+    "height": {
+      "type": "string",
+      "description": "Legacy CSS string or number dimension; keep only for compatibility."
+    },
+    "still": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the pulse animation."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing React/DOM compatibility; do not use to override the semantic contract in new callers."
+    },
+    "surface": {
+      "type": "enum",
+      "enum": [
+        "wallet",
+        "native"
+      ],
+      "description": "Selects the host presentation for the loading placeholder."
+    }
+  },
+  "states": [
+    "text",
+    "circle",
+    "rect",
+    "card",
+    "animated",
+    "still",
+    "reduced-motion",
+    "native-text",
+    "native-rect",
+    "native-card"
+  ],
+  "tokens": {
+    "root.fill": "color-background-surface-secondary",
+    "root.height@text": "size-skeleton-text",
+    "root.radius@text": "radius-skeleton-text",
+    "root.radius@circle": "radius-indicator-round",
+    "root.radius@rect": "radius-skeleton-rect",
+    "root.radius@card": "radius-skeleton-card",
+    "root.motion@animated": "motion-skeleton-duration",
+    "root.motion": "motion-skeleton-easing",
+    "root.opacity@animated": "x-skeleton-pulse-dim",
+    "root.opacity@still": "x-skeleton-visible",
+    "root.height@native-text": "size-icon-sm",
+    "root.radius@native-text": "radius-surface-compact",
+    "root.radius@native-rect": "radius-list-group",
+    "root.radius@native-card": "radius-card"
+  },
+  "spacing": [],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency"
+  ],
+  "componentRules": [
+    {
+      "code": "skeleton.khi-dung-b71a9b",
+      "rule": "Đang tải thì hiện khung chờ đúng chỗ và gần đúng hình nội dung, không dùng vòng xoay cho cả màn.",
+      "type": "khi-dung",
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 8/9 loading sites read · F01,F02,F03,F04,F05,F06,F07,F11,F12,F15,F16,F17,F18,F19,F07,F08,F22,F23,F24,F26"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/loading"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/inline-loading/guidelines"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/spinner.mdx"
+        }
+      ]
+    },
+    {
+      "code": "skeleton.ghep-af8ef4",
+      "rule": "Khung chờ bắt chước bố cục sắp hiện, số dòng khớp với nội dung, rồi được thay dần bằng nội dung thật.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/skeleton-page.mdx"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/feedback-indicators/skeleton-body-text.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/loading"
+        }
+      ]
+    },
+    {
+      "code": "skeleton.trang-thai-5394e5",
+      "rule": "Khung chờ chỉ nên hiện vài giây; chờ lâu hoặc bị kẹt thì phải báo tiến độ hay lý do.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/loading"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+        }
+      ]
+    },
+    {
+      "code": "skeleton.ghep-1d9c70",
+      "rule": "Không hiện nhiều chỉ báo tải cùng lúc; nhiều thứ tải chung dùng một chỉ báo.",
+      "type": "ghep",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/loading/guidelines"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/progress-indicators/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "skeleton.trang-thai-31e24c",
+      "rule": "Cùng một kiểu chờ thì dùng cùng một cách báo tải, ở cùng một chỗ trong app.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/progress-indicators/guidelines"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "labels": "The prototype maps shape and null to text and preserves existing caller-owned width/height classes. Circle derives width from explicit height. Reduced Motion keeps the skeleton still; the existing still prop remains DLS-only.",
+    "compatibility": "Existing DOM/Radix/Hugeicons props, callbacks, refs and render behavior are retained. The contract lists owned variants; inherited primitive props remain supported."
+  }
+}

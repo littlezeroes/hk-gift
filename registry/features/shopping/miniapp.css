@@ -1,0 +1,103 @@
+/* Mini app (Figma VCL ⭐️ Mini App ⭐️) — chỉ token DLS. */
+.sm-mini{position:relative;min-height:100dvh;background:var(--vp-color-background-surface-primary);display:flex;flex-direction:column}
+.sm-mini-capsule{position:absolute;z-index:20;top:calc(var(--app-safe-top, 0px) + var(--vp-space-48) + var(--vp-space-4));right:var(--vp-space-12);display:flex;align-items:center;gap:var(--vp-space-2);padding:var(--vp-space-2);border-radius:var(--vp-radius-indicator-round);background:rgb(from var(--vp-color-background-contextual-black) r g b / .5);color:var(--vp-color-foreground-white)}
+
+.sm-mini-loading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-8)}
+.sm-mini-logo{display:grid;place-items:center;width:var(--vp-space-48);height:var(--vp-space-48);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-surface-primary);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-border-primary);overflow:hidden;flex:none}
+.sm-mini-logo img{width:80%;height:80%;object-fit:contain}
+.sm-mini-spinner{width:var(--vp-space-20);height:var(--vp-space-20);border-radius:var(--vp-radius-indicator-round);border:2px solid var(--vp-color-border-primary);border-top-color:var(--vp-color-foreground-primary);animation:sm-mini-spin .8s linear infinite}
+@keyframes sm-mini-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sm-mini-spinner{animation:none}}
+.sm-mini-muted{color:var(--vp-color-foreground-secondary)}
+.sm-mini-sheet .sm-mini-ask,.sm-mini-info,.sm-mini-manage,.sm-mini-contact,.sm-mini-done{display:flex;flex-direction:column;gap:var(--vp-space-12);padding:var(--vp-space-16)}
+.sm-mini-ask{align-items:stretch;text-align:center}
+.sm-mini-ask>.sm-mini-logo{align-self:center}
+.sm-mini-perm-list{display:flex;flex-direction:column;text-align:left}
+.sm-mini-consent{display:flex;align-items:flex-start;gap:var(--vp-space-8);text-align:left;cursor:pointer}
+.sm-mini-consent>:first-child{flex:none;margin-top:var(--vp-space-2)}
+.sm-mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-8)}
+.sm-mini-info-head{display:flex;align-items:center;gap:var(--vp-space-12)}
+.sm-mini-info-head>span:last-child{display:flex;flex-direction:column}
+.sm-mini-toast{position:fixed;z-index:60;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:var(--vp-space-8);padding:var(--vp-space-12) var(--vp-space-16);border-radius:var(--vp-radius-card-compact);background:var(--vp-color-background-contextual-black);color:var(--vp-color-foreground-white);font-family:var(--vp-type-body-s-family);font-size:var(--vp-type-body-s-size);line-height:var(--vp-type-body-s-line-height)}
+/* Ô tô / Xe máy (Figma 27777:22684): banner 244 · thân trắng bo 16 đè banner · lưới 2 cột card 132 · đáy 2 nút */
+.sm-mini-banner{position:relative;height:calc(5 * var(--vp-space-48) + var(--vp-space-4));overflow:hidden;flex:none}
+.sm-mini-banner img{width:100%;height:100%;object-fit:cover}
+.sm-mini-dots{position:absolute;left:50%;bottom:var(--vp-space-20);translate:-50% 0;display:flex;gap:var(--vp-space-4)}
+.sm-mini-dots i{width:var(--vp-space-4);height:var(--vp-space-4);border-radius:var(--vp-radius-indicator-round);background:rgb(from var(--vp-color-foreground-white) r g b / .5)}
+.sm-mini-dots i[data-on]{width:var(--vp-space-12);background:var(--vp-color-foreground-white)}
+.sm-mini-body{position:relative;margin-top:calc(-1 * var(--vp-space-12));flex:1;padding:var(--vp-space-16) var(--vp-space-16) calc(2 * var(--vp-space-48));border-radius:var(--vp-radius-card-compact) var(--vp-radius-card-compact) 0 0;background:var(--vp-color-background-surface-primary)}
+.sm-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-12)}
+.sm-mini-model{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;height:calc(2 * var(--vp-space-48) + var(--vp-space-32) + var(--vp-space-4));padding:var(--vp-space-12);border-radius:var(--vp-radius-surface-compact);background:var(--vp-color-background-surface-secondary);overflow:hidden}
+.sm-mini-model img{position:absolute;right:calc(-1 * var(--vp-space-12));bottom:calc(-1 * var(--vp-space-4));width:78%;aspect-ratio:3/2;object-fit:contain}
+.sm-mini-footer{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:var(--vp-space-8);padding:var(--vp-space-16) var(--vp-space-16) var(--vp-space-32);border-top:var(--vp-size-surface-stroke) solid var(--vp-color-border-primary);background:var(--vp-color-background-surface-primary)}
+.sm-mini-card{display:flex;flex-direction:column;gap:var(--vp-space-8);padding:var(--vp-space-12);border-radius:var(--vp-radius-surface-compact);box-shadow:inset 0 0 0 var(--vp-size-surface-stroke) var(--vp-color-border-primary)}
+.sm-mini-card-row{flex-direction:row;align-items:center;justify-content:space-between}
+.sm-mini-card-row>span{display:flex;flex-direction:column}
+.sm-mini-card-end{display:flex;justify-content:flex-end}
+.sm-mini-done{align-items:center;text-align:center}
+.sm-mini-done-icon{display:grid;place-items:center;width:calc(var(--vp-space-48) + var(--vp-space-16));height:calc(var(--vp-space-48) + var(--vp-space-16));border-radius:var(--vp-radius-indicator-round);background:var(--vp-color-background-contextual-success-subtle);color:var(--vp-color-foreground-success)}
+.sm-mini-done>button{align-self:stretch}
+/* Sắp ra mắt */
+.sm-mini-soon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-8);padding:calc(2 * var(--vp-space-48)) var(--vp-space-32) var(--vp-space-48);text-align:center;background:var(--vp-color-background-surface-secondary)}
+.sm-mini-soon img{width:calc(4 * var(--vp-space-48));margin-top:var(--vp-space-16)}
+/* Figma: dòng quyền / menu thông tin = chữ thường (body-m) */
+.sm-mini-sheet [data-slot="item-list-label"]{font-family:var(--vp-type-body-m-family);font-size:var(--vp-type-body-m-size);line-height:var(--vp-type-body-m-line-height);font-weight:var(--vp-type-body-m-weight)}
+
+/* user 01/12 "giống cũ": trang con trong mini app VinFast (form Tư vấn mua xe, trang V-App) */
+.sm-mini-page{display:flex;flex-direction:column;min-height:100%;background:var(--vp-color-background-surface-primary)}
+.sm-mini-page-head{display:flex;align-items:center;padding:var(--vp-space-8) var(--vp-space-12);padding-top:calc(var(--vp-space-48) + var(--vp-space-8))}
+.sm-mini-form{flex:1;display:flex;flex-direction:column;gap:var(--vp-space-16);padding:0 var(--vp-space-screen-inset) var(--vp-space-24)}
+.sm-mini-form-banner{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--vp-radius-14)}
+.sm-mini-radios{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--vp-space-12)}
+.sm-mini-radios legend{margin-bottom:var(--vp-space-8)}
+.sm-mini-radio{display:flex;align-items:center;gap:var(--vp-space-12)}
+.sm-mini-vapp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-8);text-align:center;padding:0 var(--vp-space-screen-inset)}
+.sm-mini-vapp-logo{display:grid;place-items:center;width:calc(var(--vp-space-48) + var(--vp-space-16));height:calc(var(--vp-space-48) + var(--vp-space-16));border-radius:var(--vp-radius-14);background:var(--vp-color-background-brand);color:var(--vp-color-foreground-white)}
+.sm-mini-page .sm-mini-footer{grid-template-columns:1fr}.sm-mini-page .sm-mini-footer>*{width:100%}
+
+.sm-mini-homes .sm-mini-home{display:block;padding:0;border:0;background:none;border-radius:var(--vp-radius-14);overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+.sm-mini-homes .sm-mini-home img{width:100%;height:100%;object-fit:cover;display:block}
+.sm-mini-perks{list-style:disc;margin:0;padding-left:var(--vp-space-20);display:flex;flex-direction:column;gap:var(--vp-space-8)}
+.sm-mini-copyright{text-align:center}
+
+/* Loading mở mini app (user 02/12, theo mvu2501/loading-demo HANDOFF.md) — Loading 1 (VinClub) và Loading 2 (mini app) chung bố cục */
+.sm-launch{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vp-space-20);padding-bottom:var(--vp-space-40);background:var(--vp-color-background-surface-primary)}
+.sm-launch[data-stage="1"]{position:fixed;z-index:2147483000;animation:sm-launch-fade .22s ease-out both}
+.sm-launch-ico{position:relative;width:128px;height:128px;display:grid;place-items:center}
+.sm-launch-ico img{width:128px;height:128px;object-fit:contain}
+.sm-launch-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgb(255 255 255 / .75) 50%,transparent 62%) 100% 0/250% 100% no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:sm-launch-fade .2s ease-out both,sm-launch-shine 1.2s ease-in-out infinite}
+.sm-launch-txt{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sm-launch-name{font-size:20px;font-weight:700}
+.sm-launch[data-stage="1"] .sm-launch-txt{animation:sm-launch-rise .24s .08s cubic-bezier(.2,.8,.2,1) both}
+.sm-launch-track{position:relative;width:64px;height:3px;margin-top:calc(-1 * var(--vp-space-4))}
+.sm-launch-bar{display:block;width:64px;height:3px;border-radius:2px;background:var(--vp-color-background-surface-secondary);overflow:hidden;animation:sm-launch-fade .2s ease-out both}
+.sm-launch-bar i{display:block;width:40%;height:3px;border-radius:2px;background:var(--vp-color-background-brand);animation:sm-launch-slide .8s ease-in-out infinite}
+@keyframes sm-launch-fade{from{opacity:0}}
+@keyframes sm-launch-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes sm-launch-slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes sm-launch-shine{0%{background-position:100% 0}66%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.sm-launch-bar i{animation-duration:3s}}
+
+/* Huy 07/12 (O2O BĐS): mini app VinEarn, tiền đặt chỗ đang sinh lời */
+.ve-body{display:flex;flex:1;flex-direction:column;gap:var(--vp-space-section-gap);padding-bottom:var(--vp-space-section-gap)}
+.ve-body>:not([data-slot="section"]){margin-inline:var(--vp-space-screen-inset)}
+.ve-hero{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap);padding-top:calc(var(--vp-space-48) + var(--vp-space-24))}
+.ve-panel{display:flex;flex-direction:column}
+.sm-mini-page .ve-foot{grid-template-columns:1fr 1fr}
+.ve-result{position:relative}
+
+/* Mini app Mua nhà Vinhomes kiểu Airbnb (Huy 07/12) */
+.vh-title{display:flex;align-items:center;min-height:var(--vp-space-48);padding:var(--vp-space-4) calc(var(--vp-space-48) * 2) 0 var(--vp-space-screen-inset)}
+.vh-top{padding:var(--vp-space-stack-sm) var(--vp-space-screen-inset) 0}
+.vh-chips{display:flex;gap:var(--vp-space-stack-sm);padding:var(--vp-space-stack-md) var(--vp-space-screen-inset);border-bottom:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary);flex:none;overflow-x:auto;scrollbar-width:none}
+.vh-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--vp-space-section-gap);padding:var(--vp-space-section-gap) var(--vp-space-screen-inset)}
+.vh-card{display:flex;flex-direction:column;gap:var(--vp-space-stack-sm);padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.vh-photo{position:relative;display:block;border-radius:var(--vp-radius-12);overflow:hidden}
+.vh-badge{position:absolute;top:var(--vp-space-stack-md);left:var(--vp-space-stack-md)}
+.vh-text{display:flex;flex-direction:column;gap:var(--vp-space-detail-gap)}
+.vh-empty{padding:var(--vp-space-section-gap) 0;text-align:center}
+
+/* Huy 07/12 "dùng màu trắng, border nhỏ lại": mini app nền trắng (Vinhomes) → cụm [··· | ✕] trắng viền mảnh */
+.sm-mini[data-app="vinhomes"] .sm-mini-capsule{background:var(--vp-color-background-surface-primary);color:var(--vp-color-foreground-primary);border:var(--vp-size-divider-stroke) solid var(--vp-color-border-primary)}
+/* Huy 07/12 "các border smooth 60%" */
+.vh-list .vp-image-frame, .vh-list img { corner-shape: superellipse(1.6); }

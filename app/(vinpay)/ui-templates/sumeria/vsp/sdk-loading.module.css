@@ -1,0 +1,40 @@
+/* Màn chờ mở SDK ví (GSM) — Huy 15/12 "background xanh đen rồi gold logo ở giữa": nền gần đen, ánh teal hắt từ góc trên trái như nút quét GSM (Huy 15/12 "cái này nó GSM hơn"), dấu VinPay kính vàng 3D, quầng vàng thở, vệt sáng kim loại. */
+.root{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;transition:opacity var(--vp-duration-500) var(--vp-easing-ease-out)}
+.bg{position:absolute;inset:0;transition:opacity var(--vp-duration-500) var(--vp-easing-ease-out);background:radial-gradient(90% 55% at 0% 0%,color-mix(in srgb,var(--vp-palette-teal-700) 55%,transparent) 0%,color-mix(in srgb,var(--vp-palette-teal-900) 35%,transparent) 45%,transparent 75%),var(--vp-palette-grey-1000)}
+.root[data-phase="out"]{opacity:0;pointer-events:none}
+/* Huy 15/12 "xong nhập vào cái thẻ" → "logo animation vào vẫn ko hợp lý": màn chờ thu lại thành chính cái thẻ ví đen —
+   nền tối co về đúng khung thẻ (clip-path), dấu cùng lúc thu nhỏ đáp vào dấu trên thẻ; tới nơi thì cả lớp tan nhanh vào thẻ thật bên dưới. */
+.root:is([data-phase="fly"],[data-phase="landed"]){pointer-events:none}
+.root:is([data-phase="fly"],[data-phase="landed"]) .glow{opacity:0;animation:none}
+.root:is([data-phase="fly"],[data-phase="landed"]) .bg{clip-path:var(--sdk-clip,inset(0));transition:clip-path var(--vp-duration-700) var(--vp-easing-sheet-snap)}
+.bg{clip-path:inset(0 round 0)}
+.root:is([data-phase="fly"],[data-phase="landed"]) .mark{transform:translate(var(--sdk-dx,0),var(--sdk-dy,0)) scale(var(--sdk-scale,1));transition:transform var(--vp-duration-700) var(--vp-easing-sheet-snap)}
+.root:is([data-phase="fly"],[data-phase="landed"]) .sheen{animation:none;opacity:0}
+/* tan bắt đầu trước khi dấu dừng hẳn (FLY_MS − 140) và kéo dài hơn để không "bụp" */
+.root[data-phase="landed"]{opacity:0;transition:opacity var(--vp-duration-320) var(--vp-easing-ease-in-out)}
+.root:is([data-phase="on"],[data-phase="fly"]) :is(.mark,.bg){will-change:transform,clip-path}
+html:not([data-brand="gsm"]) .root{display:none}
+/* ?sdkLoading=0 (prototype đổi cấu hình): không hiện màn chờ, kể cả bản vẽ sẵn trước hydrate — cờ gắn ở layout vinclub */
+:global(html[data-sdk-skip]) .root{display:none}
+.glow{position:absolute;transition:opacity var(--vp-duration-300) var(--vp-easing-ease-out);left:50%;top:50%;width:var(--vp-size-280,280px);aspect-ratio:1;translate:-50% -50%;border-radius:var(--vp-radius-full);background:radial-gradient(closest-side,color-mix(in srgb,var(--vp-palette-gold-300) 16%,transparent),transparent);animation:sdkGlow var(--vp-duration-3000) var(--vp-easing-ease-in-out) infinite alternate;pointer-events:none}
+.mark{position:relative;display:block;width:var(--vp-size-120);aspect-ratio:1;transform-origin:center}
+.markIn{position:relative;display:block;width:100%;height:100%;-webkit-mask:url(/brand/vinpay-2026/mark-gold-glass.webp) center/contain no-repeat;mask:url(/brand/vinpay-2026/mark-gold-glass.webp) center/contain no-repeat;animation:sdkIn var(--vp-duration-1000) var(--vp-easing-ease-out) both}
+.logo{display:block;width:100%;height:auto}
+.sheen{position:absolute;inset:-10%;background:linear-gradient(110deg,transparent 38%,rgb(255 255 255 / .9) 50%,transparent 62%);transform:translateX(-130%);animation:sdkSheen var(--vp-duration-2200) var(--vp-easing-ease-in-out) var(--vp-duration-700) infinite}
+@keyframes sdkIn{from{opacity:0;transform:scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sdkGlow{from{opacity:.55;scale:.9}to{opacity:1;scale:1.06}}
+@keyframes sdkSheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){.glow,.markIn,.sheen,.wordmark{animation:none}}
+/* vệt sáng lướt ngang thẻ Sinh lời khi thẻ nâng lên (gắn tạm bằng JS trong sdk-loading.tsx) */
+.earnShine{position:absolute;inset:0;z-index:3;border-radius:inherit;overflow:hidden;pointer-events:none}
+.earnShine>i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255 / .45) 50%,transparent 70%);transform:translateX(-110%);animation:sdkEarnShine var(--vp-duration-1000) var(--vp-easing-ease-in-out) var(--vp-duration-300) both}
+@keyframes sdkEarnShine{to{transform:translateX(110%)}}
+@media (prefers-reduced-motion:reduce){.earnShine{display:none}}
+/* nút trắng nhỏ (Huy 15/12 "nút trắng bé thôi") lộ ra ở dải thẻ Sinh lời khi nâng: nằm giữa dải lộ (top = phần thẻ vốn lộ, cao = độ nâng), canh lề phải theo lề thẻ (Huy 15/12 "button bên kia mà") */
+/* Huy 15/12 "xem chi tiết to quá, ko alignment text với text", "hơi dính": chữ thường (không viên trắng), mép phải chữ thẳng mép phải chữ số dư phía trên, nằm giữa dải lộ khi nâng */
+.earnCta{position:absolute;z-index:4;right:var(--vp-space-card-padding);top:calc(var(--sdk-cta-top) + (var(--sdk-cta-band) - var(--vp-size-20)) / 2);display:inline-flex;align-items:center;gap:var(--vp-space-2);height:var(--vp-size-20);color:var(--vp-color-background-contextual-white);pointer-events:none;opacity:0;animation:sdkCtaIn var(--vp-duration-3300) var(--vp-easing-ease-out) var(--vp-duration-300) both}
+@keyframes sdkCtaIn{0%{opacity:0;transform:translateY(4px)}8%,90%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* logo chữ VinPay dưới dấu, ánh vàng kim như dấu (Huy 15/12 "chữ vinpay màu giống gold bên dưới"): nằm ngay dưới tâm (dấu giữ đúng giữa màn), vào sau dấu một nhịp; mờ ngay khi dấu bay */
+.wordmark{position:absolute;left:50%;top:calc(50% + var(--vp-size-120) / 2 + var(--vp-space-stack-md));width:var(--vp-size-96);aspect-ratio:3513/708;translate:-50% 0;background:linear-gradient(100deg,var(--vp-palette-gold-600) 0%,var(--vp-palette-gold-200) 45%,var(--vp-palette-gold-400) 60%,var(--vp-palette-gold-700) 100%);-webkit-mask:url(/brand/vinpay-2026/vinpay-wordmark-white.svg) center/contain no-repeat;mask:url(/brand/vinpay-2026/vinpay-wordmark-white.svg) center/contain no-repeat;animation:sdkWordIn var(--vp-duration-1000) var(--vp-easing-ease-out) var(--vp-duration-300) both;transition:opacity var(--vp-duration-200) var(--vp-easing-ease-out)}
+.root:is([data-phase="fly"],[data-phase="landed"]) .wordmark{opacity:0;animation:none}
+@keyframes sdkWordIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

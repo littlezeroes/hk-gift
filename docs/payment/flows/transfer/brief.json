@@ -1,0 +1,2364 @@
+{
+ "_doc": "Phiếu flow Chuyển tiền (intake 2026-11-19). Thứ tự ưu tiên: decisions.json > PRD (bản mới hơn thắng, D033) > Figma (D029).",
+ "flow": "transfer",
+ "title": "Chuyển tiền đến Ví · đến Ngân hàng (+ Đồng bộ danh bạ)",
+ "owner": "payment-owner:transfer",
+ "inputs": {
+  "prd": [
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_VPAY_1_1_6_1_PRD_Chuye_n_tie_n_giu_a_ngu_o_i_du_ng_VPay.txt",
+    "date": "2026-05-14",
+    "version": "v13",
+    "sections": [
+     "Chuyển tiền P2P",
+     "Xác thực",
+     "Trạng thái",
+     "Hạn mức",
+     "Khiếu nại"
+    ]
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_9_VPAY_1_1_6_2_PRD_Chuye_n_tie_n_tu_VPay_đe_n_Ta_i_khoa_n_nga_n_ha_ng.txt",
+    "date": "2026-05-29",
+    "version": "v10",
+    "sections": [
+     "Chuyển tiền đến TK ngân hàng",
+     "Xác thực",
+     "Trạng thái",
+     "Hạn mức",
+     "Khiếu nại"
+    ]
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_1_1_6_1_PRD_Chuye_n_tie_n_giu_a_ngu_o_i_du_ng_VPay.txt",
+    "date": "2025-11-19",
+    "role": "bản module V-App cũ — chỉ dùng khi bản mới thiếu (không cần dùng: nội dung là tập con)"
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_10_1_1_6_2_PRD_Chuye_n_tie_n_tu_VPay_đe_n_Ta_i_khoa_n_nga_n_ha_ng.txt",
+    "date": "2025-11-19",
+    "role": "bản cũ — tập con"
+   },
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_8_10_04_2025_PRD_review_To_i_u_u_chuye_n_tie_n_qua_QR_Lie_n_ke_t_va_thanh_toa_n_nhanh_part_2_.txt",
+    "role": "tham khảo: hết số dư → gợi ý nạp (đã có Nạp thêm)"
+   }
+  ],
+  "out_of_scope": [
+   {
+    "file": "/Users/huykieu/Documents/PRD/_text/VSP_PRD_7_PRD_Internal_transfer.txt",
+    "note": "Ví tổ chức — ngoài phạm vi, chỉ ghi chú"
+   }
+  ],
+  "figma": [
+   {
+    "fileKey": "k8O71GbRiiWsL0xG0f1qSh",
+    "node": "40027148:47347",
+    "name": "Chuyển đến Ví (hub; section 40027148:47099)"
+   },
+   {
+    "fileKey": "k8O71GbRiiWsL0xG0f1qSh",
+    "node": "40027734:172403",
+    "name": "Chuyển đến Ngân hàng (section 40027734:172125)"
+   },
+   {
+    "fileKey": "k8O71GbRiiWsL0xG0f1qSh",
+    "node": "40027148:47362",
+    "name": "Đồng bộ danh bạ (section 40027148:47345)"
+   }
+  ]
+ },
+ "decisions_applied": [
+  "D001",
+  "D002",
+  "D005",
+  "D009",
+  "D010",
+  "D011",
+  "D012",
+  "D013",
+  "D028",
+  "D029",
+  "D031",
+  "D033",
+  "D038",
+  "D039"
+ ],
+ "depends_on": [
+  {
+   "flow": "shared-auth",
+   "point": "Bước xác thực: Face ID trên màn Chuyển tiền → Smart OTP (DC-smart-otp) · chưa kích hoạt → DC-sotp-activate",
+   "return": "link chart draft-scanqr-xac-thuc"
+  },
+  {
+   "flow": "shared-result",
+   "point": "Kết quả P2P (DC-result-p2p-*) · Ví & NH khác (DC-result-vi-ngan-hang-*) + chi tiết",
+   "return": "link module kết quả"
+  },
+  {
+   "flow": "deposit",
+   "point": "Số dư không đủ → Nạp thêm (CD-amount-funding)",
+   "return": "Nạp xong quay lại màn Chuyển tiền"
+  },
+  {
+   "flow": "qr",
+   "point": "Quét QR chuyển tiền",
+   "return": "chart draft-scanqr-qr-transfer"
+  }
+ ],
+ "cases": [
+  {
+   "id": "transfer-hub-recent-problem",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Tab Giao dịch gần đây (có ghi chú vấn đề)",
+   "source": "PRD+Figma",
+   "prd_quote": "W/B: Tìm kiếm tài khoản người nhận có giao dịch chuyển tiền gần đây",
+   "figma_node": "40028800:77671",
+   "pattern": "QuickTransfer hub",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=recent"
+   },
+   "catalog": {
+    "screen": "transfer-hub",
+    "state": "QT:recent",
+    "chart_case": "CD-hub-recent-problem",
+    "charts": [
+     "draft-transfer-wallet",
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Tab Gần đây · người đã chuyển (ví + ngân hàng)",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-hub-saved",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Chuyển tiền đến · lưới VinPay + ngân hàng · tab Đã lưu (mặc định)",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Tìm kiếm tài khoản người nhận đã lưu",
+   "figma_node": "40027148:47347",
+   "pattern": "QuickTransfer hub",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=saved"
+   },
+   "catalog": {
+    "screen": "transfer-hub",
+    "state": "QT:saved",
+    "chart_case": "CD-hub-saved",
+    "charts": [
+     "draft-transfer-wallet",
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Chuyển tiền đến · chạm VinPay (tab Đã lưu mặc định)",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-hub-search-phone",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Ô tìm · SĐT mới · Chuyển tới số điện thoại này",
+   "source": "PRD",
+   "prd_quote": "W: Truy vấn số điện thoại tài khoản ví của người nhận",
+   "figma_node": null,
+   "pattern": "QuickTransfer hub",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=search-phone"
+   },
+   "catalog": {
+    "screen": "transfer-hub",
+    "state": "QT:search-phone",
+    "chart_case": "CD-hub-search-phone",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Gõ SĐT mới trên ô tìm · Chuyển tới số điện thoại này",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-hub-search-account",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Ô tìm · STK mới · Chọn ngân hàng để chuyển",
+   "source": "PRD",
+   "prd_quote": "B: Truy vấn số tài khoản người nhận",
+   "figma_node": null,
+   "pattern": "QuickTransfer hub",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=search-account"
+   },
+   "catalog": {
+    "screen": "transfer-hub",
+    "state": "QT:search-account",
+    "chart_case": "CD-hub-search-account",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Gõ STK trên ô tìm · Chọn ngân hàng để chuyển",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-hub-search-bank",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Ô tìm · tên ngân hàng · chạm → Thông tin người nhận",
+   "source": "PRD",
+   "prd_quote": "B: Tìm kiếm ngân hàng trong danh sách",
+   "figma_node": null,
+   "pattern": "QuickTransfer hub",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=search-bank"
+   },
+   "catalog": {
+    "screen": "transfer-hub",
+    "state": "QT:search-bank",
+    "chart_case": "CD-hub-search-bank",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Gõ tên ngân hàng · chạm → Thông tin người nhận",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-ios-system",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Hộp thoại iOS xin truy cập danh bạ (Từ chối / Tiếp tục)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40028800:83824",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S04&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S04",
+    "chart_case": "CD-permission-ios-system",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Hộp thoại iOS · Từ chối / Tiếp tục",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-ios-share",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "iOS 18: chia sẻ các liên hệ như thế nào? (Chọn các liên hệ / Chia sẻ tất cả)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47369",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S04&step=ios-share&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S04?step=ios-share",
+    "chart_case": "CD-permission-ios-share",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "iOS 18 · Chia sẻ tất cả / Chọn các liên hệ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-android-system",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Android: hộp thoại hệ thống Allow / Don't allow",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47349",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S02&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S02",
+    "chart_case": "CD-permission-android-system",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Hộp thoại Android · Allow / Don’t allow",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-limited-picker",
+   "group": "limit",
+   "stage": "contacts",
+   "title": "iOS: chọn từng liên hệ để chia sẻ",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47460",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S07&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S07",
+    "chart_case": "CD-permission-limited-picker",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Chọn từng liên hệ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-limited-confirm",
+   "group": "limit",
+   "stage": "contacts",
+   "title": "iOS: 'Cho phép truy cập vào 1 liên hệ?' (Cho phép liên hệ được chọn / Để sau)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47466",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S07&step=picker-confirm&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S07?step=picker-confirm",
+    "chart_case": "CD-permission-limited-confirm",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Cho phép truy cập liên hệ đã chọn?",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-denied-explain",
+   "group": "error",
+   "stage": "contacts",
+   "title": "Dialog yêu cầu cấp lại quyền (Hủy / Mở cài đặt)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47480",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S10&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S10",
+    "chart_case": "CD-permission-denied-explain",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Chạm banner · dialog cấp lại quyền · Mở cài đặt",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-denied-explain-android",
+   "group": "error",
+   "stage": "contacts",
+   "title": "Android: dialog yêu cầu cấp lại quyền (không hình)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47481",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S10&os=android&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S10?os=android",
+    "chart_case": "CD-permission-denied-explain-android",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Android · dialog cấp lại quyền (không hình)",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-settings",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Cài đặt iOS › V-Smart Pay (Danh bạ: Không có)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47487",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S15&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S15",
+    "chart_case": "CD-permission-settings",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Cài đặt › VinPay",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-settings-contacts",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Cài đặt iOS › Danh bạ: Không có / Truy cập giới hạn / Truy cập đầy đủ",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47483",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S16&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S16",
+    "chart_case": "CD-permission-settings-contacts",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Cài đặt › Danh bạ · chọn lại rồi về app",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-limited-list",
+   "group": "limit",
+   "stage": "recipient",
+   "title": "Quyền giới hạn: Danh bạ chỉ liên hệ đã chọn + banner 'Cho phép truy cập danh bạ'",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47477",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S08&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S08",
+    "chart_case": "CD-recipient-limited-list",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Quyền giới hạn · chỉ liên hệ đã chọn + banner",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-limited-later",
+   "group": "limit",
+   "stage": "recipient",
+   "title": "Để sau / Chọn liên hệ vào lúc khác: Danh bạ rỗng + banner 'Cho phép truy cập danh bạ'",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:115126",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S08&contacts=later&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S08?contacts=later",
+    "chart_case": "CD-recipient-limited-later",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Để sau · Danh bạ rỗng + banner",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-denied-banner",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Từ chối / Bỏ qua: Người nhận + banner 'Đồng bộ danh bạ điện thoại'",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47479",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S09&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "contacts-permission",
+    "state": "F08-S09",
+    "chart_case": "CD-recipient-denied-banner",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Bỏ qua · Người nhận + banner Đồng bộ danh bạ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-synced-contacts",
+   "group": "permission",
+   "stage": "recipient",
+   "title": "Sau cấp quyền: gần đây + Danh bạ A–Z",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Tìm kiếm người nhận (có tài khoản VPay) trong danh bạ - nếu user cấp quyền truy cập danh bạ cho ví",
+   "figma_node": "40028800:81927",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S05&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S05",
+    "chart_case": "CD-recipient-synced-contacts",
+    "charts": [
+     "draft-transfer-wallet",
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Đã cấp quyền · gần đây + Danh bạ A–Z",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-second-time",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Lần 2: ô tìm tự focus, bàn phím mở, ô trống",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40028800:80570",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S11&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S11",
+    "chart_case": "CD-recipient-second-time",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Lần 2 trở đi · ô tìm tự focus, bàn phím mở",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-search-loading",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Đang tìm 'an', skeleton",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40028800:83871",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S05&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S05",
+    "chart_case": "CD-recipient-search-loading",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Đang tìm · skeleton",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-search-number-result",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Tìm theo số, có 1 kết quả",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Truy vấn số điện thoại tài khoản ví của người nhận",
+   "figma_node": "40028800:83857",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S03&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S03",
+    "chart_case": "CD-recipient-search-number-result",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Gõ SĐT ví · tra ra người nhận · chạm → Số tiền",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-contacts-empty",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Danh bạ không có ai dùng V-Smart",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47375",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S14&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S14",
+    "chart_case": "CD-recipient-contacts-empty",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Danh bạ chưa ai dùng VinPay · Mời bạn bè",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-sync-error",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Danh bạ lỗi đồng bộ, nút Thử lại",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47376",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S13&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S13",
+    "chart_case": "CD-recipient-sync-error",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Để sau · Danh bạ lỗi + Thử lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-recent-default",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Mặc định tối đa 4 người nhận gần đây",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Lưu và đề xuất người nhận được chọn/tìm kiếm thành công gần đây",
+   "figma_node": "40027148:47667",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S07&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S07",
+    "chart_case": "CD-recipient-recent-default",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Người nhận gần đây · tối đa 4",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-recent-expanded",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Xem thêm: tối đa 10 người nhận gần đây",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Lưu và đề xuất người nhận được chọn/tìm kiếm thành công gần đây",
+   "figma_node": "40027148:47669",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S08&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S08",
+    "chart_case": "CD-recipient-recent-expanded",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Xem thêm · tối đa 10",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-no-recent",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Không có người nhận gần đây",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47668",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S09&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S09",
+    "chart_case": "CD-recipient-no-recent",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Chưa có người nhận gần đây",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-paste",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Focus ô tìm + Dán thay giá trị đang có",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47107",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S06&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S06",
+    "chart_case": "CD-recipient-paste",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Dán · thay giá trị ô tìm",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-search-name-result",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Tìm theo tên, chỉ người dùng VSP",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47204",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S02&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S02",
+    "chart_case": "CD-recipient-search-name-result",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Tìm theo tên · chỉ người dùng VinPay, tô phần khớp",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-search-empty",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Không tìm thấy người nhận",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47220",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S04&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S04",
+    "chart_case": "CD-recipient-search-empty",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Không tìm thấy (gồm SĐT của chính mình · mặc định, chờ PO)",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-recipient-scroll-sticky",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Cuộn: header tìm kiếm dính trên",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47108",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F06&state=F06-S18&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F06-S18",
+    "chart_case": "CD-recipient-scroll-sticky",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Cuộn · thanh tìm dính trên",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-explain",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Giải thích đồng bộ danh bạ (Bỏ qua / Tiếp tục)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40028800:78595",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S01&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S01",
+    "chart_case": "CD-permission-explain",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Lần đầu chạm VinPay · dialog Đồng bộ danh bạ · Bỏ qua / Tiếp tục",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-syncing",
+   "group": "permission",
+   "stage": "contacts",
+   "title": "Đang đồng bộ danh bạ (spinner)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47446",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S06&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S06",
+    "chart_case": "CD-permission-syncing",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Đang đồng bộ danh bạ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-permission-sync-failed-dialog",
+   "group": "error",
+   "stage": "contacts",
+   "title": "Dialog 'Chưa thể đồng bộ danh bạ' (Để sau / Thử lại)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47443",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F08&state=F08-S12&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "wallet-recipient",
+    "state": "F08-S12",
+    "chart_case": "CD-permission-sync-failed-dialog",
+    "charts": [
+     "draft-transfer-contacts"
+    ]
+   },
+   "chart_label": "Chưa thể đồng bộ · Để sau / Thử lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-invite-list",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Danh bạ có người chưa dùng V-Smart (nút Mời)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47582",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F09&state=F09-S01&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "invite",
+    "state": "F09-S01",
+    "chart_case": "CD-invite-list",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Danh bạ chưa dùng VinPay · nút Mời",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-invite-share",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Share sheet hệ thống mời bạn",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027148:47578",
+   "pattern": "RecipientScreen/ContactsScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F09&state=F09-S02&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "invite",
+    "state": "F09-S02",
+    "chart_case": "CD-invite-share",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Mời · share sheet hệ thống",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-bank-list",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Danh sách ngân hàng",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Tìm kiếm ngân hàng trong danh sách",
+   "figma_node": "40027734:172403",
+   "pattern": "BankScreen/BankPicker",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=banks"
+   },
+   "catalog": {
+    "screen": "bank-picker",
+    "state": "QT:banks",
+    "chart_case": "CD-bank-list",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Bấm Khác · danh sách ngân hàng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-bank-search-loading",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Tìm ngân hàng: skeleton",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:212399",
+   "pattern": "BankScreen/BankPicker",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S04&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-picker",
+    "state": "F07-S04",
+    "chart_case": "CD-bank-search-loading",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Tìm ngân hàng · skeleton",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-bank-search-result",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Tìm ngân hàng có kết quả",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Tìm kiếm ngân hàng trong danh sách",
+   "figma_node": "40027734:212742",
+   "pattern": "BankScreen/BankPicker",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S02&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-picker",
+    "state": "F07-S02",
+    "chart_case": "CD-bank-search-result",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Tìm ngân hàng · có kết quả",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-bank-search-empty",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Không tìm thấy ngân hàng",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:213072",
+   "pattern": "BankScreen/BankPicker",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S03&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-picker",
+    "state": "F07-S03",
+    "chart_case": "CD-bank-search-empty",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Không tìm thấy ngân hàng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-bank-maintenance",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Chọn ngân hàng · NH bảo trì (xám, nhãn Bảo trì)",
+   "source": "PRD",
+   "prd_quote": "B: Tìm kiếm ngân hàng trong danh sách (NH gián đoạn — mặc định theo danh sách Liên kết, chờ PO)",
+   "figma_node": null,
+   "pattern": "BankScreen/BankPicker",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S15&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-picker",
+    "state": "F07-S15",
+    "chart_case": "CD-bank-maintenance",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "NH bảo trì · xám + nhãn Bảo trì, không bấm được",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-account-empty",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Chưa nhập số tài khoản, bàn phím số",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:172580",
+   "pattern": "AccountScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S05&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-account",
+    "state": "F07-S05",
+    "chart_case": "CD-account-empty",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Thông tin người nhận · nhập STK, bàn phím số",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-account-valid",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Có tên người nhận, Tiếp tục",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Truy vấn số tài khoản người nhận",
+   "figma_node": "40027734:195117",
+   "pattern": "AccountScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S06&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "bank-account",
+    "state": "F07-S06",
+    "chart_case": "CD-account-valid",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Đủ số · tra ra tên người nhận · Tiếp tục",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-account-short",
+   "group": "error",
+   "stage": "recipient",
+   "title": "STK chưa đủ 8 số · chưa tra tên, Tiếp tục khoá",
+   "source": "PRD",
+   "prd_quote": "B: Truy vấn số tài khoản người nhận",
+   "figma_node": null,
+   "pattern": "AccountScreen",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=dest-bank-short"
+   },
+   "catalog": {
+    "screen": "bank-account",
+    "state": "QT:dest-bank-short",
+    "chart_case": "CD-account-short",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "STK chưa đủ 8 số · chưa tra tên, Tiếp tục khoá",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-account-invalid",
+   "group": "error",
+   "stage": "recipient",
+   "title": "Số tài khoản không hợp lệ",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Truy vấn số tài khoản người nhận",
+   "figma_node": "40027734:195267",
+   "pattern": "AccountScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S08&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "recipient-info",
+    "state": "F07-S08",
+    "chart_case": "CD-account-invalid",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "STK không tồn tại · lỗi đỏ dưới ô",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-account-save",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Bật Lưu thông tin người nhận",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Lưu thông tin tài khoản người nhận",
+   "figma_node": "40027734:214093",
+   "pattern": "AccountScreen",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S07&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "recipient-info",
+    "state": "F07-S07",
+    "chart_case": "CD-account-save",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Bật Lưu thông tin người nhận → tab Đã lưu",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-empty-wallet",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ví: chưa nhập số tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Điền sẵn nội dung chuyển tiền mặc định · Mặc định nguồn tiền: Ví VPay · Hiển thị số dư khả dụng Ví trước giao dịch",
+   "figma_node": "40030242:247421",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount",
+    "chart_case": "CD-amount-empty-wallet",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Chưa nhập · nội dung mặc định + bút · nút Chuyển tiền khoá",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-ready-wallet",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ví: đã nhập tiền, miễn phí",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030242:247420",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-ready"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-ready",
+    "chart_case": "CD-amount-ready-wallet",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Phí Miễn phí + Tổng · nút Chuyển tiền bật",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-empty-bank",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ngân hàng: chưa nhập số tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Điền sẵn nội dung chuyển tiền mặc định · Mặc định nguồn tiền: Ví VPay",
+   "figma_node": "40030242:243639",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-empty"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-empty",
+    "chart_case": "CD-amount-empty-bank",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Chưa nhập · nội dung mặc định không dấu + bút",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-ready-bank-free",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ngân hàng: đã nhập tiền, KHÔNG phí",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030173:239903",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-free"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-free",
+    "chart_case": "CD-amount-ready-bank-free",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Ngừng gõ 0,9s · skeleton · Phí Miễn phí + Tổng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-ready-bank-fee",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ngân hàng: đã nhập tiền, CÓ phí",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40032883:147856",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank",
+    "chart_case": "CD-amount-ready-bank-fee",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Ngân hàng thu phí · dòng Phí + Tổng gồm phí",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-fee-loading",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Đang tải phí",
+   "source": "PRD",
+   "prd_quote": "(PRD không nói chi tiết — mặc định, chờ PO)",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-loading"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-loading",
+    "chart_case": "CD-amount-fee-loading",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Ngừng gõ 0,9s · skeleton 0,6s · đang tính phí",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-min",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ví: dưới hạn mức tối thiểu (inline đỏ, CTA tắt)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030242:246273",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-min"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-min",
+    "chart_case": "CD-amount-min",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Dưới 10.000đ · gợi ý xám khi gõ · ngừng 2s → dòng đỏ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-max",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ví: vượt hạn mức tối đa/giao dịch",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030242:246274",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-max"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-max",
+    "chart_case": "CD-amount-max",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Vượt tối đa / giao dịch · dòng đỏ ngay · nút khoá",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-daily",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ví: vượt hạn mức trong ngày (dialog)",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Cảnh báo và chặn giao dịch vượt hạn mức ngày/tháng trước khi xác nhận giao dịch. Hiển thị hạn mức còn lại trong ngày/tháng.",
+   "figma_node": "40027734:253572",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-day"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-day",
+    "chart_case": "CD-amount-daily",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Vượt hạn mức ngày · dòng đỏ kèm hạn mức còn lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-monthly",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ví: vượt hạn mức trong tháng (dialog)",
+   "source": "PRD+Figma",
+   "prd_quote": "W: ≤100 triệu/tháng cho ví cá nhân · hiển thị hạn mức còn lại",
+   "figma_node": "40027734:253573",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-month"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-month",
+    "chart_case": "CD-amount-monthly",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Vượt hạn mức tháng · dòng đỏ kèm hạn mức còn lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-ineligible",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ví người nhận không đủ điều kiện (Lỗi khác)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:253570",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-ineligible"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-ineligible",
+    "chart_case": "CD-amount-ineligible",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Ví người nhận khoá / không đủ điều kiện · dialog Đóng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-insufficient",
+   "group": "source",
+   "stage": "amount",
+   "title": "Ví: số dư V-Smart không đủ (Nạp thêm / Quay lại)",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Hiển thị số dư khả dụng Ví trước giao dịch",
+   "figma_node": "40027734:255712",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-insufficient"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-insufficient",
+    "chart_case": "CD-amount-insufficient",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Số dư ví không đủ · Nạp thêm / chọn nguồn khác",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-min",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ngân hàng: dưới hạn mức tối thiểu",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030242:244565",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-min"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-min",
+    "chart_case": "CD-amount-bank-min",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Dưới 10.000đ · gợi ý xám · ngừng 2s → dòng đỏ",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-max",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ngân hàng: vượt hạn mức tối đa",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40030242:245686",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-max"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-max",
+    "chart_case": "CD-amount-bank-max",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Vượt tối đa / giao dịch · dòng đỏ ngay",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-daily",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ngân hàng: vượt hạn mức ngày",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Cảnh báo và chặn giao dịch vượt hạn mức ngày/tháng trước khi xác nhận giao dịch.",
+   "figma_node": "40027734:248374",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S10&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "F07-S10",
+    "chart_case": "CD-amount-bank-daily",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Vượt hạn mức ngày · dòng đỏ kèm hạn mức còn lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-monthly",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ngân hàng: vượt hạn mức tháng",
+   "source": "PRD+Figma",
+   "prd_quote": "B: ≤100 triệu/tháng",
+   "figma_node": "40027734:248375",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S13&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "F07-S13",
+    "chart_case": "CD-amount-bank-monthly",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Vượt hạn mức tháng · dòng đỏ kèm hạn mức còn lại",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-other-error",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Ngân hàng: lỗi khác (người nhận không đủ điều kiện)",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:248372",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/flows?embedded=1&fit=viewport&flow=F07&state=F07-S14&hostCanvas=sumeria&canvas=host"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "F07-S14",
+    "chart_case": "CD-amount-bank-other-error",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "TK người nhận khoá / không đủ điều kiện · dialog Đóng",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-insufficient",
+   "group": "source",
+   "stage": "amount",
+   "title": "Ngân hàng: số dư không đủ",
+   "source": "Figma",
+   "prd_quote": "",
+   "figma_node": "40027734:249652",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-insufficient"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-insufficient",
+    "chart_case": "CD-amount-bank-insufficient",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Số dư không đủ · Nạp thêm / chọn nguồn khác",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-fido",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Ví: Face ID nổi trên màn Chuyển tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Xác thực giao dịch theo đúng quy định (D031 Smart OTP)",
+   "figma_node": "40030242:249782",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-fido"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-fido",
+    "chart_case": "CD-amount-fido",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Face ID nổi trên màn Chuyển tiền → mã Smart OTP",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-fido-retry",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Face ID sai lần 1 · Thử lại",
+   "source": "PRD",
+   "prd_quote": "D031: Face ID sai → thử lại",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-fido-retry"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-fido-retry",
+    "chart_case": "CD-amount-fido-retry",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Face ID sai lần 1 · Thử lại",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-fido-failed",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Face ID sai lần 2 → Nhập mã PIN Smart OTP",
+   "source": "PRD",
+   "prd_quote": "D031: Face ID sai 2 lần → PIN Smart OTP",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-fido-failed"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-fido-failed",
+    "chart_case": "CD-amount-fido-failed",
+    "charts": [
+     "draft-transfer-wallet",
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Sai lần 2 → Nhập mã PIN Smart OTP",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-pin",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Chưa bật sinh trắc · sheet Nhập mã PIN Smart OTP",
+   "source": "PRD",
+   "prd_quote": "D031: chưa bật sinh trắc → PIN Smart OTP",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-pin"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-pin",
+    "chart_case": "CD-amount-pin",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Chưa bật sinh trắc · sheet PIN Smart OTP",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-fido",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Ngân hàng: Face ID nổi trên màn Chuyển tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Xác thực theo đúng quy định (D031 Smart OTP)",
+   "figma_node": "40027734:248474",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-fido"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-fido",
+    "chart_case": "CD-amount-bank-fido",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Face ID nổi trên màn Chuyển tiền → mã Smart OTP",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-note-edit",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Sửa nội dung chuyển tiền (sheet)",
+   "source": "PRD+Figma",
+   "prd_quote": "W/B: Điền sẵn nội dung chuyển tiền mặc định (cho chỉnh sửa)",
+   "figma_node": "40030173:238077",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-note-edit"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-note-edit",
+    "chart_case": "CD-amount-note-edit",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Bấm bút · sheet sửa nội dung (tối đa 160 ký tự)",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-note-empty",
+   "group": "error",
+   "stage": "amount",
+   "title": "Xoá hết nội dung · bắt buộc",
+   "source": "PRD",
+   "prd_quote": "W/B: Điền sẵn nội dung chuyển tiền mặc định",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-note-empty"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-note-empty",
+    "chart_case": "CD-amount-note-empty",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Xoá hết nội dung · bắt buộc, nút khoá",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-note",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Ngân hàng: nội dung không dấu, tối đa 70 ký tự",
+   "source": "PRD",
+   "prd_quote": "B: Tự động điền nội dung chuyển tiền (cho chỉnh sửa)",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-note"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-note",
+    "chart_case": "CD-amount-bank-note",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Sửa nội dung · không dấu, tối đa 70 ký tự",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-source-sheet",
+   "group": "source",
+   "stage": "amount",
+   "title": "Xem tất cả · sheet nguồn thanh toán",
+   "source": "PRD",
+   "prd_quote": "B: Thay đổi nguồn tiền (từ tài khoản ngân hàng liên kết)",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-source-sheet"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-source-sheet",
+    "chart_case": "CD-amount-source-sheet",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Xem tất cả · sheet nguồn (ví · ngân hàng liên kết)",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-bank-source-linked",
+   "group": "source",
+   "stage": "amount",
+   "title": "Ngân hàng: nguồn = tài khoản ngân hàng liên kết",
+   "source": "PRD",
+   "prd_quote": "B: Thay đổi nguồn tiền (từ tài khoản ngân hàng liên kết)",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-bank-source-linked"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-bank-source-linked",
+    "chart_case": "CD-amount-bank-source-linked",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Đổi nguồn · tài khoản ngân hàng liên kết",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-limit-left",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Hiển thị hạn mức còn lại trong ngày",
+   "source": "PRD",
+   "prd_quote": "W/B: Hiển thị hạn mức còn lại trong ngày/tháng.",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-limit-left"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-limit-left",
+    "chart_case": "CD-amount-limit-left",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Gần chạm hạn mức · dòng xám “Hạn mức còn lại hôm nay”",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-recipient-capacity",
+   "group": "limit",
+   "stage": "amount",
+   "title": "Người nhận vượt hạn mức số dư ví (dialog)",
+   "source": "PRD",
+   "prd_quote": "PRD 9 Edge case P2P (đã dùng ở QR P2P F11/F12-S30)",
+   "figma_node": null,
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=amount-recipient-capacity"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:amount-recipient-capacity",
+    "chart_case": "CD-amount-recipient-capacity",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Người nhận vượt hạn mức số dư ví · dialog",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-amount-funding",
+   "group": "source",
+   "stage": "amount",
+   "title": "Số dư không đủ · Nạp thêm → màn Nạp tiền",
+   "source": "Figma",
+   "prd_quote": "Figma 40027734:255713 Nạp thêm → flow Nạp tiền",
+   "figma_node": "40027734:255713",
+   "pattern": "MoneyScreen (transfer) + SourceCards/NoteButton/PayBill",
+   "props": {
+    "url": "/core-wallet/transfer?embedded=1&fit=viewport&state=funding"
+   },
+   "catalog": {
+    "screen": "amount",
+    "state": "QT:funding",
+    "chart_case": "CD-amount-funding",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Nạp thêm → màn Nạp tiền · xong quay lại Chuyển tiền",
+   "status": "built",
+   "added": "2026-11-19",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-sotp-activate",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Chưa kích hoạt Smart OTP · Kích hoạt ngay",
+   "source": "PRD+Figma",
+   "prd_quote": "D031",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-sotp-activate",
+    "charts": [
+     "draft-transfer-wallet",
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Chưa kích hoạt Smart OTP · Kích hoạt ngay",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-smart-otp",
+   "group": "auth",
+   "stage": "auth",
+   "title": "Mã Smart OTP 6 số + đếm ngược · Xác nhận (module dùng chung)",
+   "source": "PRD+Figma",
+   "prd_quote": "D031",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-smart-otp",
+    "charts": []
+   },
+   "chart_label": "Mã Smart OTP 6 số + đếm ngược · Xác nhận (module dùng chung)",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-p2p-success",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả Ví · thành công",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Nhận kết quả giao dịch tức thời · SLA ≤5 giây",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-p2p-success",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Thành công · tức thời (≤5s) · push + lịch sử",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-p2p-pending",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả Ví · đang xử lý + CSKH",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Hiển thị thông báo hướng dẫn liên hệ CSKH (trường hợp giao dịch chưa có kết quả tức thời - đang xử lý)",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-p2p-pending",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Đang xử lý · hướng dẫn liên hệ CSKH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-p2p-failed",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả Ví · thất bại",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Hiển thị trạng thái “Thất bại”",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-p2p-failed",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Thất bại · không trừ tiền",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-vi-ngan-hang-success",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả NH · thành công",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Nhận kết quả giao dịch tức thời",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-vi-ngan-hang-success",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Thành công · push + lịch sử",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-vi-ngan-hang-pending",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả NH · đang xử lý + CSKH",
+   "source": "PRD+Figma",
+   "prd_quote": "B: hướng dẫn liên hệ CSKH khi đang xử lý",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-vi-ngan-hang-pending",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Đang xử lý · chờ ngân hàng, hướng dẫn CSKH",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-result-vi-ngan-hang-failed",
+   "group": "result",
+   "stage": "result",
+   "title": "Kết quả NH · thất bại",
+   "source": "PRD+Figma",
+   "prd_quote": "B: “Thất bại”",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-result-vi-ngan-hang-failed",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Thất bại · hoàn tiền về nguồn",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-detail-p2p-success",
+   "group": "result",
+   "stage": "result",
+   "title": "Chi tiết giao dịch Ví",
+   "source": "PRD+Figma",
+   "prd_quote": "W: Push notification, lịch sử giao dịch chi tiết",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-detail-p2p-success",
+    "charts": [
+     "draft-transfer-wallet"
+    ]
+   },
+   "chart_label": "Chi tiết giao dịch",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-detail-vi-ngan-hang-success",
+   "group": "result",
+   "stage": "result",
+   "title": "Chi tiết giao dịch NH",
+   "source": "PRD+Figma",
+   "prd_quote": "B: Push notification, lịch sử giao dịch chi tiết",
+   "figma_node": null,
+   "pattern": "module dùng chung (draft-shared)",
+   "props": {},
+   "catalog": {
+    "chart_case": "DC-detail-vi-ngan-hang-success",
+    "charts": [
+     "draft-transfer-bank"
+    ]
+   },
+   "chart_label": "Chi tiết · STK che còn 4 số cuối",
+   "status": "built",
+   "scope": "in"
+  },
+  {
+   "id": "transfer-exit-reminder",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Thoát giữa chừng · lần sau mở lại nhắc hoàn tất giao dịch",
+   "source": "PRD",
+   "prd_quote": "B: Lưu lại bước khi user thoát tính năng và nhắc nhở hoàn tất giao dịch",
+   "figma_node": null,
+   "pattern": null,
+   "props": {},
+   "catalog": null,
+   "chart_label": "Thoát giữa chừng · lần sau mở lại nhắc hoàn tất giao dịch",
+   "status": "todo",
+   "scope": "in",
+   "note": "Chưa có UI; chart để ô gap. Cần PO chốt hình thức nhắc (dialog / banner hub / push)."
+  },
+  {
+   "id": "transfer-amount-suggest",
+   "group": "happy",
+   "stage": "amount",
+   "title": "Đề xuất số tiền khi nhập",
+   "source": "PRD",
+   "prd_quote": "W/B: Đề xuất số tiền khi nhập số tiền",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Đề xuất số tiền khi nhập",
+   "status": "dropped",
+   "scope": "dropped",
+   "note": "D038 (chủ dự án): không có hàng gợi ý số tiền — quyết định thắng PRD."
+  },
+  {
+   "id": "transfer-template",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Lưu và dùng lại mẫu chuyển tiền",
+   "source": "PRD",
+   "prd_quote": "B: Lưu và cho phép sử dụng lại mẫu chuyển tiền.",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Lưu và dùng lại mẫu chuyển tiền",
+   "status": "built",
+   "scope": "in",
+   "note": "Mặc định, chờ PO: mẫu = người nhận đã lưu (tab Đã lưu, CD-hub-saved); chưa lưu số tiền/nội dung."
+  },
+  {
+   "id": "transfer-self",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Chuyển cho chính mình",
+   "source": "PRD",
+   "prd_quote": "(PRD không nói)",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Chuyển cho chính mình",
+   "status": "built",
+   "scope": "in",
+   "note": "Mặc định, chờ PO: ví → chính ví mình không cho, tìm SĐT của mình ra “Không tìm thấy người nhận” (CD-recipient-search-empty); NH → tài khoản của chính mình vẫn cho chuyển."
+  },
+  {
+   "id": "transfer-card-number",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Chuyển đến số thẻ ngân hàng",
+   "source": "PRD",
+   "prd_quote": "(PRD chỉ nói “số tài khoản”)",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Chuyển đến số thẻ ngân hàng",
+   "status": "deferred",
+   "scope": "deferred",
+   "note": "Mặc định, chờ PO: chỉ STK 8–16 số; số thẻ chưa dựng."
+  },
+  {
+   "id": "transfer-recipient-locked",
+   "group": "happy",
+   "stage": "limit",
+   "title": "Người nhận khoá / NH người nhận bảo trì lúc tra tên",
+   "source": "PRD",
+   "prd_quote": "(PRD không nói)",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Người nhận khoá / NH người nhận bảo trì lúc tra tên",
+   "status": "built",
+   "scope": "in",
+   "note": "Mặc định, chờ PO: dùng dialog “Lỗi khác” của Figma (CD-amount-ineligible / CD-amount-bank-other-error) + NH bảo trì ở danh sách (CD-bank-maintenance)."
+  },
+  {
+   "id": "transfer-qr-entry",
+   "group": "happy",
+   "stage": "recipient",
+   "title": "Quét QR → chuyển tiền",
+   "source": "PRD+Figma",
+   "prd_quote": "PRD QR P2P / VietQR",
+   "figma_node": null,
+   "pattern": "màn có sẵn",
+   "props": {},
+   "catalog": null,
+   "chart_label": "Quét QR → chuyển tiền",
+   "status": "built",
+   "scope": "in",
+   "note": "Link card sang chart draft-scanqr-qr-transfer (không lặp màn)."
+  }
+ ],
+ "new_patterns": [],
+ "shared_edits": [
+  {
+   "file": "app/(core)/(vsp)/core-wallet/flows/_recipient-screens.tsx",
+   "change": "BankScreen variant \"maintenance\" → truyền maintenance=[BIDV, Sacombank] cho BankPicker (prop sẵn có từ Liên kết); mặc định tắt, không đổi Liên kết/QR/Nạp/Rút."
+  },
+  {
+   "file": "app/(core)/(vsp)/core-wallet/flows/_catalog.ts",
+   "change": "Thêm cuối F07-S15 banks:maintenance."
+  }
+ ],
+ "open_questions": [
+  {
+   "q": "PRD (v13/v10) có \"Đề xuất số tiền khi nhập\"; D038 bỏ hàng gợi ý số tiền.",
+   "options": [
+    "Bỏ (D038)",
+    "Thêm cho Chuyển tiền"
+   ],
+   "answer": "Bỏ — D038, chủ dự án nhắc lại cho Chuyển tiền",
+   "by": "D038"
+  },
+  {
+   "q": "Vượt hạn mức ngày/tháng: Figma vẽ dialog “Thông báo” khi bấm CTA; PRD “cảnh báo và chặn trước khi xác nhận + hiển thị hạn mức còn lại”.",
+   "options": [
+    "Dòng đỏ dưới số tiền kèm hạn mức còn lại, nút khoá (PRD + D009)",
+    "Dialog như Figma"
+   ],
+   "answer": "Dòng đỏ kèm hạn mức còn lại (PRD + D009)",
+   "by": "D029, D009"
+  },
+  {
+   "q": "Xác thực: Figma Face ID → Smart OTP; PRD “xác thực theo quy định”.",
+   "options": [
+    "D031: Face ID → Smart OTP, sai 2 lần → PIN, chưa kích hoạt → kích hoạt"
+   ],
+   "answer": "D031",
+   "by": "D031"
+  },
+  {
+   "q": "Lưu bước khi thoát + nhắc hoàn tất giao dịch (PRD NH, MVP) — chưa có Figma: nhắc bằng gì, khi nào?",
+   "options": [
+    "Dialog khi mở lại Chuyển tiền",
+    "Banner trên hub",
+    "Push"
+   ],
+   "answer": null,
+   "default": "Chưa dựng (gap trên chart) — chờ PO"
+  },
+  {
+   "q": "“Lưu và dùng lại mẫu chuyển tiền” (PRD NH): mẫu gồm người nhận hay cả số tiền + nội dung?",
+   "options": [
+    "Chỉ người nhận (tab Đã lưu)",
+    "Người nhận + số tiền + nội dung"
+   ],
+   "answer": null,
+   "default": "Chỉ người nhận (tab Đã lưu) — mặc định, chờ PO"
+  },
+  {
+   "q": "Chuyển cho chính mình (ví → ví của mình) — PRD không nói.",
+   "options": [
+    "Chặn",
+    "Cho phép"
+   ],
+   "answer": null,
+   "default": "Chặn: tìm SĐT của mình → Không tìm thấy người nhận — mặc định, chờ PO"
+  },
+  {
+   "q": "Chuyển tới số thẻ (16–19 số) — PRD chỉ nói số tài khoản.",
+   "options": [
+    "Chỉ STK",
+    "Thêm số thẻ"
+   ],
+   "answer": null,
+   "default": "Chỉ STK 8–16 số — mặc định, chờ PO"
+  },
+  {
+   "q": "Người nhận bị khoá / NH người nhận bảo trì khi tra tên — PRD không nói.",
+   "options": [
+    "Dialog “Lỗi khác” (Figma) ở bước số tiền",
+    "Lỗi dưới ô STK"
+   ],
+   "answer": null,
+   "default": "Dialog “Lỗi khác” + NH bảo trì xám trong danh sách — mặc định, chờ PO"
+  },
+  {
+   "q": "Hạn mức số: PRD chỉ nói ≤100 triệu/tháng; prototype dùng fixture tối thiểu 10.000đ, tối đa 50.000.000đ/giao dịch, còn lại ngày 200.000đ / tháng 300.000đ.",
+   "options": [
+    "Giữ fixture",
+    "PO cung cấp bảng hạn mức"
+   ],
+   "answer": null,
+   "default": "Giữ fixture — mặc định, chờ PO"
+  }
+ ],
+ "status": "draft 2026-11-19 · chờ duyệt"
+}

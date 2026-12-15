@@ -1,0 +1,23 @@
+{
+ "id": "final-registry-blocks-phone-frame-history-module-css-1",
+ "title": "DLS final: registry/blocks/phone-frame/history.module.css part 1",
+ "prompt": "DLS packet final-registry-blocks-phone-frame-history-module-css-1. In `registry/blocks/phone-frame/history.module.css` replace EVERY literal on these lines (9 uses) with DLS tokens:\n- 62 [radius]: `.homeBar { margin: var(--vp-space-stack-sm) auto; width: 140px; height: 5px; background: var(--vp-color-foreground-primary); border-radius: var(--radius-btn); }`\n- 114 [radius]: `.detailInform { margin-top: var(--vp-space-stack-lg); border-radius: var(--radius-14); padding: var(--vp-space-card-padding-compact); display: flex; align-items`\n- 174 [color]: `.resultVpoint{display:flex;align-items:center;justify-content:space-between;gap:var(--vp-space-inline-lg);min-height:48px;padding:var(--vp-space-stack-md) var(-`\nRules:\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-registry-blocks-phone-frame-history-module-css-1.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "registry/blocks/phone-frame/history.module.css"
+ ],
+ "uses": 9,
+ "minDrop": 8,
+ "allowedPaths": [
+  "registry/blocks/phone-frame/history.module.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "registry/blocks/phone-frame/history.module.css"
+ ]
+}

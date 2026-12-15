@@ -1,0 +1,8 @@
+export const directions = [
+  { id: "gusto-by-smith-diction", route: "gusto", number: "01", name: "Niềm vui kết nối", source: "Gusto / Smith & Diction", kind: "Ấm áp · Minh họa · Kinetic type", summary: "Nét vẽ có cảm xúc, những mảng màu tươi và niềm vui lan tỏa. Hướng gần gũi nhất cho các quyền lợi hàng ngày." },
+  { id: "machinex-by-koto", route: "machinex", number: "02", name: "Thế giới đặc quyền", source: "MachineX / Koto", kind: "Tương lai · 3D · Cơ khí", summary: "Một thế giới ba chiều có cảm giác chạm. Những cánh cổng, vật thể và bộ đếm mở ra các trải nghiệm mới." },
+  { id: "wise-by-ragged-edge", route: "wise", number: "03", name: "Giá trị vươn xa", source: "Wise / Ragged Edge", kind: "Chữ mạnh · Chất liệu · Quốc tế", summary: "Một tinh thần rộng mở, trực diện và tự tin. Typography lớn, nhịp chữ dứt khoát và những vật thể mang giá trị đi xa." },
+  { id: "shop-by-porto-rocha", route: "shop", number: "04", name: "Mọi điều bạn thích", source: "Shop / Porto Rocha", kind: "Bézier · Modular · Digital", summary: "Linh hoạt như chính sở thích của bạn. Đường cong, danh mục và những chuyển động có nhịp làm sống động thế giới ưu đãi." },
+  { id: "anthropic-by-geist", route: "anthropic", number: "05", name: "Giá trị từ kết nối", source: "Anthropic / Geist", kind: "Editorial · Nét vẽ · Ấm áp", summary: "Sự tinh tế đến từ những điều có ý nghĩa. Nhịp đọc chậm, nét vẽ con người và khoảng thở dành cho từng trải nghiệm." },
+  { id: "rivian-by-pentagram", route: "rivian", number: "06", name: "Chạm những chân trời", source: "Rivian / Pentagram", kind: "Cinematic · Kỹ thuật · Khám phá", summary: "Một lời mời bước ra trải nghiệm. Hình ảnh điện ảnh, khung nhìn mở rộng và chi tiết kỹ thuật chính xác, tiết chế." },
+] as const

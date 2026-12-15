@@ -1,0 +1,16 @@
+/* GreenSM island bar (Figma Home 2.0): GlassBar DS (CenterGlassBar ghép từ gốc) — QR giữa = khối 46 bo 14, nền shader dark
+   FluidSurface (Key Black, ánh cyan tối GreenSM) + GIF QR Figma; bo góc mượt (corner-shape superellipse 1.6 như utility-widgets DLS).
+   Moved from wallet-deck.css (.vh-gsm-bar, user 2026-11-25) so every GreenSM host (Tiện ích, VinClub Home on brand gsm) uses one bar. */
+.bar{--gsm-qr-glint:#0e5a5e} /* dls-allow: hex-color — artwork: GreenSM dark cyan shader glint */
+.bar :global(.cgb-center){position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+.bar :global(.cgb-main){appearance:none;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;width:46px;height:46px;border-radius:14px;corner-shape:superellipse(1.6);display:grid;place-items:center;background:var(--color-grey-1000);--qr-key-black:var(--color-grey-1000);--qr-black-gold:var(--gsm-qr-glint)}
+.bar :global(.cgb-main):focus-visible{outline:2px solid var(--glass-foreground);outline-offset:2px}
+.bar :global(.cgb-main-bg),.bar :global(.cgb-main-bg .ruby-fluid),.bar :global(.cgb-main-bg .ruby-fluid>*){position:absolute!important;inset:0;display:block;width:100%!important;height:100%!important}
+.bar :global(.cgb-main-icon){position:relative;display:grid;place-items:center}
+.bar :global(.cgb-main-icon>img){width:42px;height:42px;display:block}
+/* user 2026-11-25 "ngắn thôi, ko fill width": thanh ôm nội dung, căn giữa; mỗi ô 72px (thumb vẫn = 1/số ô) */
+.bar :global([data-center-glass-bar] div:has(>[role=tablist])){justify-content:center}
+.bar :global([data-center-glass-bar] [role=tablist]){flex:none;width:auto}
+.bar :global([data-center-glass-bar] [role=tablist]>:is([role=tab],.cgb-center)){flex:none;width:72px}
+/* user 14/12 "profile phải còn bottom bar": thanh island nằm trên lớp Profile (gold-gsm-profile z 40) — wrapper tạo lớp xếp chồng z 41. */
+.bar{position:relative;z-index:41}

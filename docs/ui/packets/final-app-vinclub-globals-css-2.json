@@ -1,0 +1,23 @@
+{
+ "id": "final-app-vinclub-globals-css-2",
+ "title": "DLS final: app/(vinclub)/globals.css part 2",
+ "prompt": "DLS packet final-app-vinclub-globals-css-2. In `app/(vinclub)/globals.css` replace EVERY literal on these lines (40 uses) with DLS tokens:\n- 111 [color]: `--color-rose-50:  var(--vp-palette-rose-50);`\n- 112 [color]: `--color-rose-100: var(--vp-palette-rose-100);`\n- 113 [color]: `--color-rose-200: var(--vp-palette-rose-200);`\n- 114 [color]: `--color-rose-300: var(--vp-palette-rose-300);`\n- 115 [color]: `--color-rose-400: var(--vp-palette-rose-400);`\n- 116 [color]: `--color-rose-500: var(--vp-palette-rose-500);`\n- 117 [color]: `--color-rose-600: var(--vp-palette-rose-600);`\n- 118 [color]: `--color-rose-700: var(--vp-palette-rose-700);`\n- 127 [color]: `--color-orange-700: var(--vp-palette-orange-700);`\n- 132 [color]: `--color-lime-50:  var(--vp-palette-lime-50);`\n- 133 [color]: `--color-lime-200: var(--vp-palette-lime-200);`\n- 134 [color]: `--color-lime-300: var(--vp-palette-lime-300);`\n- 138 [color]: `--color-teal-200: var(--vp-palette-teal-200);`\n- 145 [color]: `--color-cyan-200: var(--vp-palette-cyan-200);`\n- 146 [color]: `--color-cyan-300: var(--vp-palette-cyan-300);`\n- 154 [color]: `--color-purple-100: var(--vp-palette-purple-100);`\n- 156 [color]: `--color-purple-300: var(--vp-palette-purple-300);`\n- 157 [color]: `--color-purple-400: var(--vp-palette-purple-400);`\n- 159 [color]: `--color-purple-600: var(--vp-palette-purple-600);`\n- 318 [radius]: `.rounded-8,`\n- 319 [radius]: `.rounded-14,`\n- 320 [radius]: `.rounded-28,`\n- 322 [radius]: `[class*=\"rounded-[20px]\"],`\n- 323 [radius]: `[class*=\"rounded-[28px]\"] {`\n- 330 [radius]: `:is(.rounded-8, .rounded-14, .rounded-28, .rounded-36,`\n- 331 [radius]: `.rounded-t-28, .rounded-b-28, .rounded-t-14, .rounded-b-14):not(:where(.ss-error-dialog, .ss-error-dialog *, .gp-ds-screen, .gp-ds-screen *)) {`\n- 468 [color]: `--decor-sand-subtle: color-mix(in srgb, var(--decor-sand) 16%, var(--background));`\n- 469 [color]: `--decor-clay-subtle: color-mix(in srgb, var(--decor-clay) 16%, var(--background));`\n- 470 [color]: `--decor-butter-subtle: color-mix(in srgb, var(--decor-butter) 16%, var(--background));`\n- 471 [color]: `--decor-sage-subtle: color-mix(in srgb, var(--decor-sage) 16%, var(--background));`\n- 472 [color]: `--decor-lagoon-subtle: color-mix(in srgb, var(--decor-lagoon) 16%, var(--background));`\n- 473 [color]: `--decor-denim-subtle: color-mix(in srgb, var(--decor-denim) 16%, var(--background));`\n- 474 [color]: `--decor-lilac-subtle: color-mix(in srgb, var(--decor-lilac) 16%, var(--background));`\n- 475 [color]: `--decor-rose-subtle: color-mix(in srgb, var(--decor-rose) 16%, var(--background));`\nRules:\n- Colour → a Semantic --vp-color-* token of the same ROLE (foreground for text/icon, background for fills, border for strokes) or, when no Semantic role fits, a color.extra token (packages/tokens/source/color.tokens.json, group color.extra.{foreground|background|border}.{purpose}, per-mode palette refs vp-light/vp-dark/gsm, $description; reuse existing). Theme files: legacy variables become aliases of those tokens; delete variables nobody uses (grep app/ apps/ registry/ packages/). Gradient/shadow stops: token per stop when the role is clear.\n- Radius → --vp-radius-* (packages/tokens/source/radius.tokens.json). Snap to the nearest radius token; full pill = the pill/full token.\n- Token/role correctness beats pixel identity; small shifts are accepted, layout must not break (no overflow, overlap, truncation).\n- This is a theme file: never change what a variable resolves to unless snapping to a token.\n- Never invent a value outside the token files. If nothing fits, add the token to the right token source with $description, or note it in docs/ui/token-questions/final-app-vinclub-globals-css-2.md.\nRun npm run tokens:publish && npm run ds:ontology && npm run ds:check && npx tsc --noEmit -p . at the end.",
+ "components": [],
+ "mustDelete": [],
+ "playbookPages": [],
+ "literalFiles": [
+  "app/(vinclub)/globals.css"
+ ],
+ "uses": 40,
+ "minDrop": 32,
+ "allowedPaths": [
+  "app/(vinclub)/globals.css",
+  "packages/tokens/",
+  "packages/design-system/generated/",
+  "docs/ui/",
+  "docs/dls/"
+ ],
+ "affectedFiles": [
+  "app/(vinclub)/globals.css"
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "draft": "draft-vas",
+ "at": "2026-11-16T05:37:17.320Z",
+ "errors": [
+  "Vẽ \"1. Kiểm tra hóa đơn đã lưu + thanh toán\": 13 đường cắt qua node",
+  "Vẽ \"2. Số điện thoại đã lưu + thanh toán\": 2 đường cắt qua node",
+  "Vẽ \"9. Thêm hóa đơn khoản vay\": 2 đường cắt qua node",
+  "Vẽ \"▢ Module · Xác thực Smart OTP\": 2 đường cắt qua node",
+  "Vẽ \"▢ Module · Tra cứu và thanh toán · bill\": 2 đường cắt qua node",
+  "Vẽ \"▢ Module · Tra cứu và thanh toán · water\": 2 đường cắt qua node",
+  "Vẽ \"▢ Module · Tra cứu và thanh toán · internet\": 2 đường cắt qua node",
+  "Vẽ \"▢ Module · Tra cứu và thanh toán · loan\": 2 đường cắt qua node"
+ ],
+ "warns": [
+  "Flow \"Kiểm tra hóa đơn đã lưu + thanh toán\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Số điện thoại đã lưu + thanh toán\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Nạp tiền điện thoại\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Mua data\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Mua mã thẻ\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Thêm hóa đơn điện\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Thêm hóa đơn nước\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Thêm hóa đơn Internet\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)",
+  "Flow \"Thêm hóa đơn khoản vay\": chưa thấy đủ 3 kết quả (Thành công / Đang xử lý / Thất bại)"
+ ],
+ "render": [
+  {
+   "id": "dg-r19-vas-bill-check-saved-bill-pay",
+   "title": "1. Kiểm tra hóa đơn đã lưu + thanh toán",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 13,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-phone-saved-phone-topup",
+   "title": "2. Số điện thoại đã lưu + thanh toán",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-topup-main",
+   "title": "3. Nạp tiền điện thoại",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-data-main",
+   "title": "4. Mua data",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-card-main",
+   "title": "5. Mua mã thẻ",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-addbill-electric",
+   "title": "6. Thêm hóa đơn điện",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-addbill-water",
+   "title": "7. Thêm hóa đơn nước",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-addbill-internet",
+   "title": "8. Thêm hóa đơn Internet",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-r19-vas-loan-add-bill",
+   "title": "9. Thêm hóa đơn khoản vay",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-result",
+   "title": "▢ Module · Kết quả và chi tiết giao dịch",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-save-bill",
+   "title": "▢ Module · Lưu thông tin · bill",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-save-topup",
+   "title": "▢ Module · Lưu thông tin · topup",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-save-data",
+   "title": "▢ Module · Lưu thông tin · data",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-save-loan",
+   "title": "▢ Module · Lưu thông tin · loan",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-vas-auth",
+   "title": "▢ Module · Xác thực Smart OTP",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-vas-sotp",
+   "title": "▢ Module · Kích hoạt Smart OTP",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-bill",
+   "title": "▢ Module · Xác nhận thanh toán · Hóa đơn",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-topup",
+   "title": "▢ Module · Xác nhận thanh toán · Nạp điện thoại",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-data",
+   "title": "▢ Module · Xác nhận thanh toán · Mua data",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-card",
+   "title": "▢ Module · Xác nhận thanh toán · Mua mã thẻ",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-water",
+   "title": "▢ Module · Xác nhận thanh toán · Hóa đơn nước",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-internet",
+   "title": "▢ Module · Xác nhận thanh toán · Hóa đơn Internet",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pay-loan",
+   "title": "▢ Module · Xác nhận thanh toán · Khoản vay",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-fees",
+   "title": "▢ Module · Các loại phí",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-bill-nickname",
+   "title": "▢ Module · Hóa đơn · Thêm sửa tên gợi nhớ",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-bill-delete-bill",
+   "title": "▢ Module · Hóa đơn · Xóa hóa đơn",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-phone-saved-phone-nickname",
+   "title": "▢ Module · SĐT · Thêm sửa tên gợi nhớ",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-phone-saved-phone-delete",
+   "title": "▢ Module · SĐT · Xóa số điện thoại",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-inquiry-bill",
+   "title": "▢ Module · Tra cứu và thanh toán · bill",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-inquiry-water",
+   "title": "▢ Module · Tra cứu và thanh toán · water",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-inquiry-internet",
+   "title": "▢ Module · Tra cứu và thanh toán · internet",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-inquiry-loan",
+   "title": "▢ Module · Tra cứu và thanh toán · loan",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 2,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-biofail",
+   "title": "▢ Module · Sinh trắc thất bại",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  },
+  {
+   "id": "dg-pin",
+   "title": "▢ Module · Nhập mã PIN",
+   "sectionOverlap": 0,
+   "nodeOverlap": 0,
+   "crossings": 0,
+   "arrowsOffTarget": 0
+  }
+ ],
+ "questions": [
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-detail-due-nickname",
+   "title": "Chi tiết hóa đơn · Có nợ · có tên gợi nhớ · CTA Thanh toán",
+   "figma": "1:36791",
+   "ask": "State \"Chi tiết hóa đơn · Có nợ · có tên gợi nhớ · CTA Thanh toán\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-confirm-faceid",
+   "title": "Chi tiết hóa đơn · Sheet xác nhận thanh toán · Face ID đang quét trên sheet Confirm",
+   "figma": "40018622:28181",
+   "ask": "State \"Chi tiết hóa đơn · Sheet xác nhận thanh toán · Face ID đang quét trên sheet Confirm\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-data-processing",
+   "title": "Kết quả giao dịch · Mua data · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Mua data · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-data-failed",
+   "title": "Kết quả giao dịch · Mua data · Thất bại",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Mua data · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-card-success",
+   "title": "Kết quả giao dịch · Mua mã thẻ · Thành công",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Mua mã thẻ · Thành công\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-card-processing",
+   "title": "Kết quả giao dịch · Mua mã thẻ · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Mua mã thẻ · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-card-failed",
+   "title": "Kết quả giao dịch · Mua mã thẻ · Thất bại",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Mua mã thẻ · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-loan-processing",
+   "title": "Kết quả giao dịch · Thanh toán khoản vay · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Thanh toán khoản vay · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-result-loan-failed",
+   "title": "Kết quả giao dịch · Thanh toán khoản vay · Thất bại",
+   "figma": "",
+   "ask": "State \"Kết quả giao dịch · Thanh toán khoản vay · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-data-success",
+   "title": "Chi tiết giao dịch · Mua data · Thành công",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua data · Thành công\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-data-processing",
+   "title": "Chi tiết giao dịch · Mua data · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua data · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-data-failed",
+   "title": "Chi tiết giao dịch · Mua data · Thất bại",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua data · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-card-success",
+   "title": "Chi tiết giao dịch · Mua mã thẻ · Thành công",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua mã thẻ · Thành công\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-card-processing",
+   "title": "Chi tiết giao dịch · Mua mã thẻ · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua mã thẻ · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-card-failed",
+   "title": "Chi tiết giao dịch · Mua mã thẻ · Thất bại",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Mua mã thẻ · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-loan-success",
+   "title": "Chi tiết giao dịch · Thanh toán khoản vay · Thành công",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Thanh toán khoản vay · Thành công\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-loan-processing",
+   "title": "Chi tiết giao dịch · Thanh toán khoản vay · Đang xử lý",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Thanh toán khoản vay · Đang xử lý\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-tx-detail-loan-failed",
+   "title": "Chi tiết giao dịch · Thanh toán khoản vay · Thất bại",
+   "figma": "",
+   "ask": "State \"Chi tiết giao dịch · Thanh toán khoản vay · Thất bại\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-provider-focus-list",
+   "title": "Chọn nhà cung cấp / tổ chức · Focus + bàn phím · placeholder 'nhà cung cấp nào?' · danh sách NCC (Nước: Nước Đà Nẵng / Nước Hồ Chí Minh / Nước Hà Nội, nhóm Miền Nam: Cấp nước Đồng Nai…; Internet: FPT Telecom / Viettel Telecom / VNPT)",
+   "figma": "40018622:29771",
+   "ask": "State \"Chọn nhà cung cấp / tổ chức · Focus + bàn phím · placeholder 'nhà cung cấp nào?' · danh sách NCC (Nước: Nước Đà Nẵng / Nước Hồ Chí Minh / Nước Hà Nội, nhóm Miền Nam: Cấp nước Đồng Nai…; Internet: FPT Telecom / Viettel Telecom / VNPT)\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-provider-no-result",
+   "title": "Chọn nhà cung cấp / tổ chức · Không có kết quả · gõ 'hihihaha' · minh họa kính lúp + 'Không tìm thấy nhà cung cấp' · 'Có thể bạn vừa nhập từ khoá chưa chính xác. Thử tìm lại với từ khoá khác nhé!'",
+   "figma": "40018622:29785",
+   "ask": "State \"Chọn nhà cung cấp / tổ chức · Không có kết quả · gõ 'hihihaha' · minh họa kính lúp + 'Không tìm thấy nhà cung cấp' · 'Có thể bạn vừa nhập từ khoá chưa chính xác. Thử tìm lại với từ khoá khác nhé!'\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  },
+  {
+   "type": "state-chua-co-trong-flow",
+   "state": "VS-provider-has-result",
+   "title": "Chọn nhà cung cấp / tổ chức · Có kết quả · gõ 'hồ' → 1 dòng 'Nước Hồ Chí Minh' (Internet: gõ 'viet' → 'Viettel Telecom')",
+   "figma": "40018622:29780",
+   "ask": "State \"Chọn nhà cung cấp / tổ chức · Có kết quả · gõ 'hồ' → 1 dòng 'Nước Hồ Chí Minh' (Internet: gõ 'viet' → 'Viettel Telecom')\" có trong catalog nhưng không nằm trong flow nào. Thuộc nhánh nào (vẽ thêm) hay bỏ?"
+  }
+ ]
+}

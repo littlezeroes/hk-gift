@@ -1,0 +1,114 @@
+/* icon-button styles; see ./spec.json (ARCHITECTURE §4). */
+.vsp-icon-button {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--vp-size-touch-target);
+  height: var(--vp-size-touch-target);
+  padding: var(--vp-space-icon-button-block) var(--vp-space-icon-button-trailing)
+    var(--vp-space-icon-button-block) var(--vp-space-icon-button-leading);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-slot="icon-button-glyph"]:not([data-custom-size]) {
+  width: var(--vp-size-icon-lg);
+  height: var(--vp-size-icon-lg);
+}
+.vsp-icon-button[data-tone='default'] {
+  color: var(--vp-color-foreground-primary);
+}
+.vsp-icon-button[data-tone='white'] {
+  color: var(--vp-color-foreground-white);
+}
+.vsp-icon-button[data-shape='circle'] {
+  padding: var(--vp-space-icon-button-circle);
+  border-radius: var(--vp-radius-control-round);
+  background: var(--vp-color-background-surface-primary);
+  color: var(--vp-color-foreground-primary);
+}
+.vsp-icon-button[data-shape='circle'][data-tone='inverse'] {
+  background: var(--vp-color-background-contextual-inverse);
+  border-color: var(--vp-color-background-contextual-inverse);
+  color: var(--vp-color-foreground-white);
+}
+.vsp-icon-button[data-shape='circle'][data-tone='inverse']:disabled {
+  background: var(--vp-color-disabled-background);
+  border-color: var(--vp-color-disabled-border);
+  color: var(--vp-color-disabled-foreground);
+}
+.vsp-icon-button[data-size='24'] {
+  width: var(--vp-size-icon-lg);
+  height: var(--vp-size-icon-lg);
+  padding: 0;
+}
+.vsp-icon-button:disabled {
+  color: var(--vp-color-disabled-foreground);
+  cursor: default;
+}
+.vsp-icon-button:focus-visible {
+  outline: var(--vp-size-focus-ring) solid var(--vp-color-foreground-info);
+  outline-offset: var(--vp-size-icon-button-focus-offset);
+}
+
+.vsp-back-gsm {
+  display: none;
+  width: var(--vp-size-icon-lg);
+  height: var(--vp-size-icon-lg);
+  background: currentColor;
+  mask: url('../../ui/assets/gsm-nav-back.svg') center/contain no-repeat;
+}
+html:is([data-theme='gsm'], [data-brand='gsm']) .vsp-icon-button[data-nav-back] > .vsp-back-gsm {
+  display: block;
+}
+html:is([data-theme='gsm'], [data-brand='gsm']) .vsp-icon-button[data-nav-back] > svg {
+  display: none;
+}
+
+/* user 2026-11-23: back = Hugeicons ArrowLeft02 (ink x≈4) ⇒ pl 12 / pr 8 để ink rơi đúng 22px khi row pl 6 */
+.vsp-icon-button[data-nav-back][data-size='44'] {
+  padding: var(--vp-space-icon-button-block) var(--vp-space-icon-button-leading)
+    var(--vp-space-icon-button-block) var(--vp-space-icon-button-trailing);
+}
+
+@layer components {
+  [data-slot="icon-button"][data-surface-shape] {
+    display: flex; align-items: center; justify-content: center;
+    width: var(--vp-size-touch-target); height: var(--vp-size-touch-target);
+  }
+  [data-slot="icon-button"][data-surface-shape="round"],
+  [data-slot="icon-button"][data-surface-shape="surface"] { border-radius: var(--vp-radius-control-round); }
+  [data-slot="icon-button"][data-surface-shape="surface"] {
+    width: var(--vp-size-control-md); height: var(--vp-size-control-md);
+    background: var(--vp-color-background-surface-secondary);
+  }
+  [data-slot="icon-button"][data-surface-shape][data-tone="default"] { color: var(--vp-color-foreground-primary); }
+  [data-slot="icon-button"][data-glyph-size="small"] > svg { width: var(--vp-size-icon-sm); height: var(--vp-size-icon-sm); }
+  [data-slot="icon-button"][data-glyph-size="compact"] > svg { width: var(--vp-x-icon-button-compact-artwork); height: var(--vp-x-icon-button-compact-artwork); }
+  [data-slot="icon-button"][data-glyph-size="medium"] > svg { width: var(--vp-size-icon-md); height: var(--vp-size-icon-md); }
+  [data-slot="icon-button"][data-glyph-size="regular"] > svg { width: var(--vp-x-icon-button-regular-artwork); height: var(--vp-x-icon-button-regular-artwork); }
+  [data-slot="icon-button"][data-glyph-size="large"] > svg { width: var(--vp-size-icon-lg); height: var(--vp-size-icon-lg); }
+}
+
+/* The wallet history toolbar supplies its host ink through the foreground role. */
+[data-slot="icon-button"][data-surface-shape="history-back"],
+.vh-page .vh-phone [data-slot="icon-button"][data-surface-shape="history-back"] {
+  display: grid;
+  place-items: center;
+  justify-content: normal;
+  width: var(--vp-size-touch-target);
+  height: var(--vp-size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--vp-radius-action-panel);
+  background: none;
+  color: var(--vp-color-foreground-primary);
+  cursor: pointer;
+}
+[data-slot="icon-button"][data-surface-shape="history-back"] > svg {
+  width: var(--vp-x-icon-button-wallet-history-glyph);
+  height: var(--vp-x-icon-button-wallet-history-glyph);
+}

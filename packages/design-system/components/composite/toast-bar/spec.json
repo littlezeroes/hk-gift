@@ -1,0 +1,418 @@
+{
+  "$schema": "../../../schema/component.schema.json",
+  "id": "toast-bar",
+  "name": "ToastBar",
+  "tier": "composite",
+  "purpose": "Present a compact status message with optional action and dismiss control.",
+  "anatomy": [
+    {
+      "slot": "root",
+      "required": true
+    },
+    {
+      "slot": "icon-frame",
+      "required": false
+    },
+    {
+      "slot": "icon",
+      "required": false
+    },
+    {
+      "slot": "content",
+      "required": false
+    },
+    {
+      "slot": "title",
+      "required": false
+    },
+    {
+      "slot": "body",
+      "required": false
+    },
+    {
+      "slot": "action",
+      "required": false
+    },
+    {
+      "slot": "close",
+      "required": false
+    },
+    {
+      "slot": "close-glyph",
+      "required": false
+    }
+  ],
+  "props": {
+    "icon": {
+      "type": "object",
+      "description": "Defaults to the Hugeicons glyph for the status. Pass null to omit."
+    },
+    "title": {
+      "type": "string",
+      "description": "Optional status heading."
+    },
+    "body": {
+      "type": "string",
+      "description": "Optional message copy."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Shows an inline action with this label."
+    },
+    "onAction": {
+      "type": "object",
+      "description": "Called when the inline action is activated."
+    },
+    "onClose": {
+      "type": "object",
+      "description": "Shows the dismiss button and handles activation."
+    },
+    "className": {
+      "type": "string",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "style": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "children": {
+      "type": "object",
+      "description": "Existing HTML/primitive compatibility where supported by the exported TS signature."
+    },
+    "type": {
+      "type": "enum",
+      "enum": [
+        "default",
+        "error",
+        "success"
+      ],
+      "default": "default",
+      "description": "Default, error or success presentation."
+    }
+  },
+  "states": [
+    "default",
+    "error",
+    "success",
+    "action",
+    "dismissible"
+  ],
+  "tokens": {
+    "root.gap": "space-stack-md",
+    "root.radius": "radius-input",
+    "root.padding-inline": "space-surface-inline-inset",
+    "root.padding-block": "space-surface-inline-inset",
+    "root.fill": "color-foreground-secondary",
+    "root.text-color": "color-foreground-inverse",
+    "icon.size": "size-icon-md",
+    "content.gap": "space-inline-xs",
+    "title.text": "type-title-xs",
+    "body.text": "type-body-s",
+    "close.radius": "radius-surface-corner-small",
+    "close-glyph.size": "size-icon-sm",
+    "root.fill@error": "color-decor-background-rose-subtle",
+    "root.fill@success": "color-decor-background-green-subtle",
+    "root.text-color@error": "color-foreground-primary",
+    "root.text-color@success": "color-foreground-primary",
+    "close.stroke-width@focus-visible": "size-surface-stroke",
+    "close.stroke@focus-visible": "color-component-surface-ring",
+    "icon.icon-color": "color-background-surface-primary",
+    "icon.icon-color@error": "color-foreground-danger",
+    "icon.icon-color@success": "color-foreground-success",
+    "body.text-color@success": "color-foreground-secondary",
+    "body.text-color@error": "color-foreground-secondary",
+    "close.padding-block": "space-button-press-block"
+  },
+  "spacing": [
+    {
+      "relation": "toast edge ↔ content",
+      "level": 3,
+      "token": "space-surface-inline-inset"
+    },
+    {
+      "relation": "icon ↔ content ↔ action ↔ close",
+      "level": 2,
+      "token": "space-stack-md"
+    },
+    {
+      "relation": "title ↔ body",
+      "level": 1,
+      "token": "space-inline-xs"
+    }
+  ],
+  "rules": [
+    "R-no-hardcode",
+    "R-tier-dependency",
+    "R-spacing-proximity"
+  ],
+  "componentRules": [
+    {
+      "code": "toast-bar.khi-dung-6cc46d",
+      "rule": "Toast báo kết quả việc vừa xảy ra trên màn (đổi tài khoản, đã lưu ảnh); không dùng để hỏi quyết định.",
+      "type": "khi-dung",
+      "related": [
+        "dialog"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/76292"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/53848"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/129930"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F06,F13,F25,F26"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/toast.mdx"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/dialogs/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.ghep-19c5f9",
+      "rule": "Toast không có nút hành động.",
+      "type": "ghep",
+      "related": [
+        "button",
+        "text-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 5/5 · F06,F13,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.trang-thai-14612d",
+      "rule": "Toast tự ẩn sau vài giây và người dùng đóng được.",
+      "type": "trang-thai",
+      "related": [
+        "icon-button"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/96029"
+        },
+        {
+          "from": "Core payment",
+          "ref": "holds 4/5 dismissible · F06,F13,F25,F26"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.thay-bang-0a7efc",
+      "rule": "Lỗi quan trọng, cần xử lý ngay hoặc kéo dài thì không dùng toast.",
+      "type": "thay-bang",
+      "related": [
+        "dialog",
+        "inform-message"
+      ],
+      "strength": "manh",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/76292"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/129930"
+        },
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/144707"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/toast.mdx"
+        },
+        {
+          "from": "Apple HIG",
+          "ref": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.trang-thai-c5ebcb",
+      "rule": "Toast báo lỗi dùng kiểu lỗi, báo thành công dùng kiểu thành công.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 4/5 · F06,F13,F25,F26"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.trang-thai-5dabe3",
+      "rule": "Mỗi lúc chỉ hiện một toast; nhiều tin thì gộp lại hoặc chỉ hiện tin quan trọng nhất.",
+      "type": "trang-thai",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/guidelines"
+        },
+        {
+          "from": "GOV.UK",
+          "ref": "https://design-system.service.gov.uk/components/notification-banner/"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.noi-dung-49817b",
+      "rule": "Nội dung toast ngắn, một hai câu, không quá 3 dòng, không lặp lại tiêu đề.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "UX Stack Exchange",
+          "ref": "https://ux.stackexchange.com/a/85898"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications"
+        },
+        {
+          "from": "Polaris",
+          "ref": "https://github.com/Shopify/polaris-react-archive/blob/main/polaris.shopify.com/content/components/deprecated/toast.mdx"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.truy-cap-f66fa7",
+      "rule": "Thông tin trong toast phải tìm lại được ở chỗ khác, vì toast tự ẩn.",
+      "type": "truy-cap",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/accessibility"
+        },
+        {
+          "from": "Material 3",
+          "ref": "https://m3.material.io/components/snackbar/guidelines"
+        },
+        {
+          "from": "Carbon",
+          "ref": "https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines"
+        }
+      ]
+    },
+    {
+      "code": "toast-bar.noi-dung-5fb3c1",
+      "rule": "Câu thông báo luôn đặt cùng một chỗ trong toast, không lúc tiêu đề lúc nội dung.",
+      "type": "noi-dung",
+      "strength": "vua",
+      "source": {
+        "type": "decision",
+        "ref": "DS-20261124-04"
+      },
+      "evidence": [
+        {
+          "from": "Core payment",
+          "ref": "holds 3 use body, 2 use title · F06,F13,F25,F26"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "DS-20261123-01",
+    "DS-20261123-06"
+  ],
+  "a11y": {
+    "semantics": "Preserve existing roles, labels, focus behavior, disabled/selected states and keyboard interactions; native/Radix/Sonner responsibilities stay with those primitives.",
+    "compatibility": "The prototype supplies its existing default glyphs and role=status. Passing icon=null hides its glyph.",
+    "minTouchTarget": "size-touch-target",
+    "compactControls": "Existing compact intrinsic targets retain their sizes. Caller owns sufficient touch area where the existing control has no enlargement."
+  },
+  "hierarchy": [
+    [
+      "title ↔ body",
+      "<=",
+      "icon ↔ content ↔ action ↔ close"
+    ],
+    [
+      "icon ↔ content ↔ action ↔ close",
+      "<=",
+      "toast edge ↔ content"
+    ]
+  ]
+}

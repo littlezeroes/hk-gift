@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "screenId": "core-payment:topup-amount",
+  "status": "mapped",
+  "flowId": "F01",
+  "entry": {
+    "route": "/core-wallet/flows",
+    "query": {
+      "flow": "F01",
+      "state": "F01-S02"
+    }
+  },
+  "source": {
+    "entry": "app/(core)/(vsp)/core-wallet/flows/page.tsx",
+    "controller": "app/(core)/(vsp)/core-wallet/flows/_app.tsx",
+    "composition": "app/(core)/(vsp)/core-wallet/flows/_money-screens.tsx#MoneyScreen",
+    "baselineRevision": "301ef814277e00b26a0b1fc71e9b6a0792f61c1a",
+    "cloudParity": "not-verified; Engine product data requires authenticated access; local checkout is not asserted to be deployed revision"
+  },
+  "brands": [
+    "vsp",
+    "gsm"
+  ],
+  "theme": "light",
+  "stateRefs": [
+    {
+      "caseId": "F01-S01",
+      "presentation": "amount:empty"
+    },
+    {
+      "caseId": "F01-S02",
+      "presentation": "amount:ready"
+    },
+    {
+      "caseId": "F01-S13",
+      "presentation": "amount:min"
+    },
+    {
+      "caseId": "F01-S14",
+      "presentation": "amount:max"
+    },
+    {
+      "caseId": "F01-S15",
+      "presentation": "amount:daily"
+    },
+    {
+      "caseId": "F01-S16",
+      "presentation": "amount:monthly"
+    },
+    {
+      "caseId": "F01-S17",
+      "presentation": "amount:source-error"
+    }
+  ],
+  "overlayRefs": [
+    {
+      "id": "source-sheet",
+      "trigger": "Xem tất cả",
+      "baseCaseId": "F01-S02"
+    },
+    {
+      "id": "earn-sheet",
+      "trigger": "Chi tiết",
+      "baseCaseId": "F01-S02"
+    }
+  ],
+  "regions": [
+    {
+      "id": "header",
+      "layout": {
+        "position": "top",
+        "scroll": false
+      },
+      "source": "Phone → Header with centerControl + WalletIconButton + funding Tab",
+      "components": [
+        {
+          "id": "header",
+          "contract": "packages/design-system/components/composite/header/spec.json",
+          "props": {
+            "hostTypography": true,
+            "textTheme": "white",
+            "background": false,
+            "centerControl": "funding Tab"
+          }
+        },
+        {
+          "id": "icon-button",
+          "contract": "packages/design-system/components/base/icon-button/spec.json",
+          "exportName": "WalletIconButton",
+          "props": {
+            "icon": "back",
+            "tone": "white"
+          }
+        },
+        {
+          "id": "tab",
+          "contract": "packages/design-system/components/composite/tab/spec.json",
+          "props": {
+            "variant": "funding",
+            "size": "32"
+          },
+          "bindings": {
+            "activeTab": "draft.purpose",
+            "onTabChange": "F01 or F05"
+          }
+        }
+      ],
+      "status": "mapped"
+    },
+    {
+      "id": "content",
+      "layout": {
+        "direction": "column",
+        "alignment": "start",
+        "fill": "remaining-height",
+        "scroll": true,
+        "insetOwner": "individual screen-owned regions; do not add another full-content inset"
+      },
+      "parts": [
+        {
+          "id": "amount",
+          "source": "packages/design-system/components/composite/payment-amount/payment-amount.tsx#AmountInput",
+          "status": "verified",
+          "components": [
+            {
+              "id": "payment-amount",
+              "contract": "packages/design-system/components/composite/payment-amount/spec.json",
+              "props": {
+                "inlineLabel": true,
+                "amountSize": "total",
+                "unit": "đ"
+              },
+              "bindings": {
+                "label": "amountLabel",
+                "value": "formatted draft.amount",
+                "invalid": "amountError",
+                "describedBy": "payment-amount-error when invalid",
+                "onChange": "changeAmount"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fee-note",
+          "source": "Miễn phí giao dịch / Skeleton",
+          "status": "mapped",
+          "note": "The ready label uses type-body-s and color-foreground-success.",
+          "components": [
+            {
+              "id": "skeleton",
+              "contract": "packages/design-system/components/base/skeleton/spec.json",
+              "bindings": {
+                "width": "size-product-fee-placeholder-width",
+                "height": "size-product-fee-placeholder-height"
+              }
+            }
+          ]
+        },
+        {
+          "id": "balance-summary",
+          "source": "packages/design-system/components/composite/funding-summary/funding-summary.tsx",
+          "status": "mapped",
+          "components": [
+            {
+              "id": "funding-summary",
+              "contract": "packages/design-system/components/composite/funding-summary/spec.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "layout": {
+        "position": "after-scroll",
+        "scroll": false,
+        "safeAreaOwner": "PayHomeBar; avoid adding a second indicator"
+      },
+      "parts": [
+        {
+          "id": "sources",
+          "source": "packages/design-system/components/composite/payment-sources/payment-sources.tsx",
+          "status": "mapped",
+          "components": [
+            {
+              "id": "payment-sources",
+              "contract": "packages/design-system/components/composite/payment-sources/spec.json"
+            }
+          ]
+        },
+        {
+          "id": "primary-action",
+          "source": "packages/design-system/components/composite/fixed-bottom/fixed-bottom.tsx",
+          "components": [
+            {
+              "id": "button",
+              "props": {
+                "size": "48",
+                "variant": "primary"
+              },
+              "bindings": {
+                "children": "ctaLabel",
+                "disabled": "existing MoneyScreen predicate",
+                "isLoading": "isLoading || (billValid && bill !== shown)",
+                "onClick": "continuePayment"
+              }
+            }
+          ],
+          "status": "mapped"
+        },
+        {
+          "id": "keypad",
+          "source": "packages/design-system/components/composite/keyboard/keyboard.tsx",
+          "status": "mapped",
+          "components": [
+            {
+              "id": "keyboard",
+              "contract": "packages/design-system/components/composite/keyboard/spec.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "layout": {
+        "position": "over-current-screen",
+        "underlayInteraction": "inert",
+        "focus": "usePhoneOverlayFocus"
+      },
+      "source": "SourcePicker / EarnFundingSheet",
+      "status": "mapped",
+      "parts": [
+        {
+          "id": "source-sheet",
+          "components": [
+            {
+              "id": "bottom-sheet",
+              "contract": "packages/design-system/components/composite/bottom-sheet/spec.json",
+              "exportName": "WalletBottomSheet"
+            },
+            {
+              "id": "item-list",
+              "contract": "packages/design-system/components/composite/item-list/spec.json"
+            },
+            {
+              "id": "bank-logo",
+              "contract": "packages/design-system/components/composite/bank-logo/spec.json",
+              "props": {
+                "fit": "intrinsic",
+                "fallbackTone": "muted"
+              }
+            },
+            {
+              "id": "radio",
+              "contract": "packages/design-system/components/base/radio/spec.json",
+              "bindings": {
+                "checked": "draft.source === source.id",
+                "onPress": "select source.id and close, including a repeated selection"
+              }
+            },
+            {
+              "id": "button",
+              "contract": "packages/design-system/components/base/button/spec.json"
+            }
+          ]
+        },
+        {
+          "id": "earn-sheet",
+          "components": [
+            {
+              "id": "bottom-sheet",
+              "contract": "packages/design-system/components/composite/bottom-sheet/spec.json",
+              "exportName": "WalletBottomSheet"
+            },
+            {
+              "id": "funding-summary",
+              "contract": "packages/design-system/components/composite/funding-summary/spec.json",
+              "exportName": "FundingDetails",
+              "bindings": {
+                "rate": "EARN_RATE",
+                "background": "EarnShader",
+                "onClose": "dismiss sheet"
+              }
+            },
+            {
+              "id": "button",
+              "contract": "packages/design-system/components/base/button/spec.json"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layoutTokens": {
+    "screenInset": "space-screen-inset",
+    "amountSectionBottom": "space-stack-lg",
+    "amountErrorTop": "space-stack-xs",
+    "amountErrorInlineGap": "space-stack-sm",
+    "feeNoteTop": "space-stack-xs",
+    "summaryTop": "space-stack-lg",
+    "summaryPadding": "space-stack-md",
+    "summaryInnerGap": "space-stack-sm",
+    "summaryOutdent": "space-stack-md"
+  },
+  "interaction": [
+    {
+      "event": "amount input / paste / keypad",
+      "handler": "changeAmount / key",
+      "preserve": "Digit filtering and amount update remain in existing controller; do not move validation into a style wrapper"
+    },
+    {
+      "event": "pause after input",
+      "handler": "usePaymentAmountFeedback",
+      "preserve": "Existing 0.9s settle + 0.6s loading; below-minimum validation delay follows existing hook"
+    },
+    {
+      "event": "Xem tất cả",
+      "handler": "setOverlay(source)",
+      "preserve": "Source picker retains selected source; choosing an available source updates draft and closes sheet"
+    },
+    {
+      "event": "toggle Nạp vào Sinh lời",
+      "handler": "update({viaEarn: next})",
+      "preserve": "Balance text, estimated daily gain and header palette follow draft"
+    },
+    {
+      "event": "Chi tiết",
+      "handler": "setOverlay(earn-info)",
+      "preserve": "Open existing earnings information; close returns to unchanged draft"
+    },
+    {
+      "event": "primary CTA",
+      "handler": "continuePayment",
+      "preserve": "Existing authentication branch and disabled/loading behavior; destination screens are not certified by this pilot"
+    }
+  ],
+  "flutter": {
+    "componentAuthority": "docs/dls/handoff-flutter/README.md and each referenced spec.json",
+    "layout": "Translate direction/alignment/fill/scroll structurally; use Semantic token names via generated Flutter mapping",
+    "restriction": "Resolve tokens for the selected brand and preserve native focus, scroll and safe area semantics."
+  },
+  "evidence": {
+    "baselineRevision": "301ef814277e00b26a0b1fc71e9b6a0792f61c1a",
+    "interaction": "node scripts/verify-topup-pilot.mjs <report.json>",
+    "sourceBinding": "regions",
+    "report": "REPORT.md"
+  }
+}
