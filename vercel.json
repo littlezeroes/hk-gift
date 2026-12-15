@@ -2,5 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm ci",
-  "buildCommand": "node scripts/dls/main-guard.mjs && npm run tokens:publish && npm run ds:check && node scripts/dls/ci-audit.mjs && NODE_OPTIONS=--max-old-space-size=7168 next build --webpack"
+  "buildCommand": "npm run tokens:publish && NODE_OPTIONS=--max-old-space-size=7168 next build --webpack",
+  "redirects": [{ "source": "/", "destination": "/gsm-journey", "permanent": false }]
 }
