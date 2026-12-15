@@ -209,9 +209,10 @@ export function VinClubActivation({step,shared}:{step:string;shared:React.ReactN
  }
  const continueExisting=()=>{if(initial==='reconsent'&&!share){setSheet('reconsent');return}const next=nextRequiredStep(level,need);if(next==='complete')finish(level);else if(next==='intro')setSheet('terms');else go(next)}
  const createWallet=()=>{if(busy||!terms.every(Boolean)||(!share&&!sharingChecked))return;setBusy(true);setError('');timer.current=setTimeout(()=>{
-  setBusy(false);if(fixture==='create-error'){setError('Chưa mở được ví. Vui lòng thử lại.');return}
-  if(createSys&&!sysRetried.current){setSysErr(createSys);return}
-  setSheet(null);const external=query.get('externalLevel');if(external==='2'||external==='3')go('existing-face',{facePurpose:'link',shareConsent:'current'});else if(external==='4')go('verification',{walletLevel:'4',shareConsent:'current'})/* user 27/11: ví có sẵn Lv4 — đồng ý xong vào thẳng Bạn cần xác thực lại tài khoản */;else{/* user 2026-11-25 IA: còn bước thì đi thẳng, không chèn màn "Đã mở ví" — màn Mở ví đã liệt kê các bước */const nx=nextRequiredStep(0,need);go(nx==='complete'?'opened':nx,{walletLevel:'0',shareConsent:'current'})}
+  if(fixture==='create-error'){setBusy(false);setError('Chưa mở được ví. Vui lòng thử lại.');return}
+  if(createSys&&!sysRetried.current){setBusy(false);setSysErr(createSys);return}
+  /* Huy 15/12 "flow click smooth": giữ sheet + nút đang tải tới khi màn kế hiện; trước đóng sheet trước → lộ lại màn giới thiệu ~1s (minh hoạ chạy lại) rồi mới sang bước sau */
+  const external=query.get('externalLevel');if(external==='2'||external==='3')go('existing-face',{facePurpose:'link',shareConsent:'current'});else if(external==='4')go('verification',{walletLevel:'4',shareConsent:'current'})/* user 27/11: ví có sẵn Lv4 — đồng ý xong vào thẳng Bạn cần xác thực lại tài khoản */;else{/* user 2026-11-25 IA: còn bước thì đi thẳng, không chèn màn "Đã mở ví" — màn Mở ví đã liệt kê các bước */const nx=nextRequiredStep(0,need);go(nx==='complete'?'opened':nx,{walletLevel:'0',shareConsent:'current'})}
  },500)}
  React.useEffect(()=>{if(step!=='identity-check'||fixture==='checking'||sysErr)return;const t=setTimeout(()=>go(fixture==='fail'?'failed':fixture==='pending'?'pending':'verified',{walletLevel:query.get('linkedBank')==='1'?'3':'2'}),3000 /* Huy 10/12 "chạy chưa hết" rồi "nhanh hơn": đủ một vòng face scan (CYCLE 2,6s) rồi mới sang bước sau */);return()=>clearTimeout(t)},[step,go,fixture,query,sysErr])
  // PRD US04-AC03/AC04: ví đã có thì vào thẳng bước còn thiếu (hoặc mở tính năng), không qua màn giới thiệu.

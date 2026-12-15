@@ -18,7 +18,7 @@
  *   &mark=1                tô vị trí thêm mới (chỉ dùng cho review)
  * Bật → Face ID (đổi nơi tiền chuyển đến sẽ vào) · Tắt → không xác thực.
  */
-import { earnHome } from "../earn-home"
+import { goEarnHome } from "../earn-home"
 import * as React from "react"
 import { useRouter, useSearchParams } from "@registry/lib/preview-navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -74,7 +74,7 @@ function ThongTin() {
 
   return (
     <div className={`relative w-full max-w-[390px] min-h-dvh mx-auto overflow-x-clip bg-background text-foreground pb-[var(--vp-layout-clearance-action)]`}>
-      <Header hostTypography title="Thông tin" leading={<SurfaceIconButton aria-label="Quay lại" onClick={() => router.push(earnHome())}><HugeiconsIcon icon={ArrowLeft02Icon} size={24} /></SurfaceIconButton>} />
+      <Header hostTypography title="Thông tin" leading={<SurfaceIconButton aria-label="Quay lại" onClick={() => goEarnHome(router.push)}><HugeiconsIcon icon={ArrowLeft02Icon} size={24} /></SurfaceIconButton>} />
 
       <div className="px-[var(--vp-space-screen-inset)]">
         <ItemList>

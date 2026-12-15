@@ -1,6 +1,7 @@
 "use client"
 
-import { earnHome } from "../earn-home"
+import { goEarnHome } from "../earn-home"
+import { returnToWallet } from "../host-return"
 import { illustrationVisualUrl, gsmIllustrationVisualUrl } from "@vsp/design-system/components/composite/service-artwork/service-visual"
 import { useEffect, useState } from "react"
 
@@ -107,12 +108,12 @@ export default function ResultActivatePage() {
               <Button variant="primary" className="w-full h-[48px]" onClick={() => go("/sinhloi/deposit-withdraw")}>
                 Nạp tiền ngay
               </Button>
-              <Button variant="secondary" className="w-full h-[48px]" onClick={() => go(earnHome())}>
+              <Button variant="secondary" className="w-full h-[48px]" onClick={() => goEarnHome(go)}>
                 Xem chi tiết {earn}
               </Button>
             </>
           ) : (
-            <Button variant="primary" className="w-full h-[48px]" onClick={() => go("/sinhloi/entry/home")}>
+            <Button variant="primary" className="w-full h-[48px]" onClick={() => returnToWallet(false) || go("/sinhloi/entry/home")}>
               Về trang chủ
             </Button>
           )}

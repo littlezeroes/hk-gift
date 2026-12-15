@@ -240,7 +240,7 @@ function ActivationScreen(p: ScreenProps) {
   const leave = () => {
     const target = new URLSearchParams(window.location.search).get("returnTo")
     const safe = target && target.startsWith("/") && !target.startsWith("//") && !target.includes("\\") ? target : null
-    if (window.parent !== window) window.parent.postMessage({ type: "vsp-activation-complete", level: 3, smartOtp: true }, window.location.origin)
+    if (window.parent !== window) window.parent.postMessage({ type: "vsp-activation-complete", level: 3, smartOtp: step === "done" /* chỉ báo đã bật khi xong; quay lại giữa chừng thì ví giữ thẻ nhắc */ }, window.location.origin)
     if (safe) window.location.assign(safe); else p.home()
   }
   const sysCopy = systemError ? SYSTEM_ERRORS[systemError] : null

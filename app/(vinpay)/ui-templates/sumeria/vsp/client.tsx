@@ -1007,7 +1007,7 @@ export default function VspHome() {
     if (window.parent === window) return
     window.parent.postMessage({ type: "vinpay:flow", open: miniFlowOpen || ((isV15 || stackMode === "32") && stackOpen) || overlayOpenRef.current || historyOpen !== null }, window.location.origin)
   }, [miniFlowOpen, stackOpen, stackMode, historyOpen])
-  const [coreView, setCoreView] = useState<"flow" | "account" | "earn" | "bills" | "transfer" | "insurance" | "loan" | "vpoint" | "voucher">("flow")
+  const [coreView, setCoreView] = useState<"flow" | "account" | "earn" | "earnIntro" | "bills" | "transfer" | "insurance" | "loan" | "vpoint" | "voucher">("flow")
   /* Tiện ích › VPoint flows (/core-wallet/vpoint): Nạp · Chuyển · Lịch sử · Điều khoản · Cách tích · Chính sách. */
   const [vpointFlow, setVpointFlow] = useState<VPointFlow>("topup")
   const showVPoint = (flow: VPointFlow) => { setVpointFlow(flow); setCoreView("vpoint"); setMiniFlowOpen(true) }
@@ -1021,6 +1021,8 @@ export default function VspHome() {
   const deepLinkEntry = useRef(false)
   const closeCore = (done?: unknown) => {
     const finish=()=>{setMiniFlowOpen(false);setVasPath("/vas/home");setActiveTab(TABS[0].title);setTransferReady(false);setTransferClosing(false);transferCloseTimer.current=null;if(deepLinkEntry.current&&window.parent!==window){deepLinkEntry.current=false;window.parent.postMessage({type:"mini-app:close"},window.location.origin)}}
+    /* Giới thiệu Sinh lời GSM: mờ dần 220ms rồi đóng; các phần ví chạy ngược về (effect earnExit) */
+    if(coreView==="earnIntro"&&earnIntroSection.current&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{const back=earnExit.current;earnExit.current=[];back.forEach(a=>{a.updatePlaybackRate(1.25);a.reverse();a.finished.then(()=>a.cancel(),()=>{})})}earnIntroSection.current.animate([{opacity:1},{opacity:0}],{duration:220,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished.then(a=>{finish();requestAnimationFrame(()=>a.cancel())},()=>finish());return}
     if(coreView!=="transfer"||matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return}
     if(transferCloseTimer.current)return
     setTransferClosing(done===true?"done":"back");transferCloseTimer.current=setTimeout(finish,done===true?360:420)
@@ -1186,10 +1188,33 @@ export default function VspHome() {
       for (let el: Element = earnCard; el.parentElement && el !== stop; el = el.parentElement) for (const sib of el.parentElement.children) if (sib !== el && !sib.matches("[class*=aurora],[class*=shader],[class*=backdrop],.vh-mini-flow,.vh-flow-warm,style,script")) out.push(sib)
       out.push(...document.querySelectorAll(".vh-gsm-header-logo, .vh-gsm-header [aria-label='Ẩn số dư'], .vh-gsm-header [aria-label^='Thông báo']"))
       earnExit.current.forEach(a => a.cancel())
-      earnExit.current = out.filter(el => !el.contains(earnCard)).map(el => el.animate([{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: "0 40px" }], { duration: 240, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }))
+      earnExit.current = [
+        ...out.filter(el => !el.contains(earnCard)).map(el => el.animate([{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: "0 40px" }], { duration: 220, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })),
+        /* chữ trên thẻ Sinh lời của ví cũng mờ đi → thẻ trống một nhịp rồi chữ của Giới thiệu hiện vào, không chồng hai lớp chữ */
+        ...[...earnCard.querySelectorAll(".lw-card-row")].map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" })),
+      ]
+    }
+    /* GSM Giới thiệu: dùng khung Giới thiệu đã tải sẵn (ẩn) → hiện ngay, không tải trang (dev tải mới mất 2–4s, lộ ví trống). Vị trí thẻ gửi qua postMessage. */
+    if (earnCard && r && earnIntroFrame.current?.contentWindow && earnIntroReady.current) {
+      /* chỉ hiện sau khi trang đã vẽ thẻ đúng chỗ (vsp:earn-peek-applied) — không thấy khung thẻ ở chỗ mặc định rồi nhảy; quá 300ms thì hiện luôn */
+      const win = earnIntroFrame.current.contentWindow
+      /* hiện lớp Giới thiệu khi ví đã dọn gần xong (≥180ms sau khi bấm) — không chồng hai màn lên nhau */
+      const t0 = performance.now()
+      let shown = false; const show = () => { if (shown) return; shown = true; window.removeEventListener("message", ack); window.setTimeout(() => { setEarnPath(path); setCoreView("earnIntro"); setMiniFlowOpen(true) }, Math.max(0, 180 - (performance.now() - t0))) }
+      const ack = (e: MessageEvent) => { if (e.source === win && e.data?.type === "vsp:earn-peek-applied") show() }
+      window.addEventListener("message", ack); window.setTimeout(show, 300)
+      win.postMessage({ type: "vsp:earn-peek", peek: [Math.round(r.left), Math.round(r.top), Math.round(r.width), parseFloat(getComputedStyle(earnCard).borderTopLeftRadius) || 0, Math.round(r.height)] }, window.location.origin)
+      return
     }
     setEarnPath(path); setCoreView("earn"); setMiniFlowOpen(true) }
   const [earnPeek, setEarnPeek] = useState("")
+  const earnIntroFrame = useRef<HTMLIFrameElement>(null), earnIntroReady = useRef(false), earnIntroSection = useRef<HTMLElement>(null)
+  /* mở: lớp Giới thiệu hiện dần 260ms đè lên ví đang trượt đi (thẻ Sinh lời cùng chỗ cả hai bên nên đứng yên) — Huy 15/12: màn này không bay sheet */
+  useLayoutEffect(() => { if (miniFlowOpen && coreView === "earnIntro" && !matchMedia("(prefers-reduced-motion: reduce)").matches) earnIntroSection.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" }) }, [miniFlowOpen, coreView])
+  const [earnIntroKey, setEarnIntroKey] = useState(0)
+  /* khung Giới thiệu đã dùng (có thể đã sang bước Đăng ký) → đóng xong nạp lại trang Giới thiệu cho lần sau */
+  useEffect(() => { if (miniFlowOpen || coreView !== "earnIntro") return; const t = window.setTimeout(() => { earnIntroReady.current = false; setEarnIntroKey(k => k + 1); setCoreView("flow") }, 450); return () => window.clearTimeout(t) }, [miniFlowOpen, coreView])
+  useEffect(() => { const on = (e: MessageEvent) => { if (e.data?.type === "vsp:earn-intro-ready" && e.source === earnIntroFrame.current?.contentWindow) earnIntroReady.current = true }; window.addEventListener("message", on); return () => window.removeEventListener("message", on) }, [])
   const earnExit = useRef<Animation[]>([])
   /* đóng lớp Giới thiệu → các phần ví đã trượt đi chạy ngược về chỗ */
   useEffect(() => { if (miniFlowOpen || !earnExit.current.length) return; const list = earnExit.current; earnExit.current = []; list.forEach(a => { a.updatePlaybackRate(1.25); a.reverse(); a.finished.then(() => a.cancel(), () => {}) }) }, [miniFlowOpen])
@@ -1442,7 +1467,7 @@ export default function VspHome() {
   useEffect(() => {
     if (!miniFlowOpen) return
     const receive = (event: MessageEvent) => {
-      if (event.origin !== new URL(CORE_PAYMENT).origin || event.source !== miniFlowFrame.current?.contentWindow) return
+      if (event.origin !== new URL(CORE_PAYMENT).origin || (event.source !== miniFlowFrame.current?.contentWindow && !(coreView === "earnIntro" && event.source === earnIntroFrame.current?.contentWindow))) return
       if (event.data?.type === "vsp:transfer-ready") {setTransferReady(true);return}
       if (event.data?.type === "vsp:status-ink") {setFlowStatusLight(Boolean(event.data.light));return}
       if (event.data?.type === "vsp:earn-balance") {
@@ -1468,7 +1493,7 @@ export default function VspHome() {
     }
     window.addEventListener("message", receive)
     return () => window.removeEventListener("message", receive)
-  }, [miniFlowOpen, isMiniApp])
+  }, [miniFlowOpen, isMiniApp, coreView])
   const latestDeposit = useRef(playDeposit)
   latestDeposit.current = playDeposit
   useEffect(() => {
@@ -1966,7 +1991,8 @@ export default function VspHome() {
       </div>}
     {/* Huy 15/12 "click vào mọi thứ ra màn trắng quá nhiều nhất là nạp rút chuyển tiền": nguyên nhân — luồng mở trong iframe chỉ được tạo lúc bấm, trang con phải tải (và ở dev phải biên dịch) từ đầu nên trắng 1–3 giây. Tải ngầm sẵn các trang Nạp / Rút, Chuyển tiền, Sinh lời sau khi Tiện ích hiện xong để lần bấm đầu đã có sẵn mã. */}
     {flowWarm && <div className="vh-flow-warm" aria-hidden="true">{[`${new URL("/core-wallet/transfer", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&canvas=native&fit=viewport&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}`, `${new URL("/sinhloi/deposit-withdraw", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&from=vinpay&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}`, `${new URL("/sinhloi/intro", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&from=vinpay&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}` /* tải sẵn Giới thiệu Sinh lời: bấm thẻ/nút Kích hoạt Sinh lời vẽ nhanh */, `${CORE_PAYMENT}?flow=F01&state=F01-S01&embedded=1&hostCanvas=sumeria&canvas=host&fit=viewport&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}`].map(src => <iframe key={src} src={src} tabIndex={-1} title="" loading="eager" />)}</div>}
-    {miniFlowOpen && <section className="vh-mini-flow" data-core-view={coreView} style={coreView === "earn" && earnPath === "intro" && earnPeek ? { background: "transparent" } : undefined /* Huy 15/12 "thẻ kết nối với onboarding": lớp phủ trong suốt lúc trang Giới thiệu đang tải → ví vẫn hiện, không chớp trắng; trang tự vẽ nền ví + thẻ đúng chỗ */} data-transfer-ready={transferReady||undefined} data-transfer-closing={transferClosing||undefined} role="dialog" aria-modal="true" aria-label={coreView === "bills" ? "Hóa đơn" : coreView === "earn" ? "Sinh lời tự động" : coreView === "account" ? "Tài khoản VinPay" : coreView === "vpoint" ? "VPoint" : coreView === "voucher" ? "Đổi ưu đãi" : activeFlow.title}>
+    {gsmTheme && <section ref={earnIntroSection} className="vh-mini-flow" data-core-view="earn" aria-hidden={!(miniFlowOpen && coreView === "earnIntro")} inert={!(miniFlowOpen && coreView === "earnIntro")} style={miniFlowOpen && coreView === "earnIntro" ? { background: "transparent" } : { background: "transparent", opacity: 0, pointerEvents: "none" } /* Giới thiệu Sinh lời GSM tải sẵn, ẩn; mở = hiện ngay */}><iframe ref={earnIntroFrame} key={earnIntroKey} src={`${new URL("/sinhloi/intro", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&from=vinpay&brand=gsm&theme=${viewMode}&earnBalance=${earnOn ? earnAmount : 0}&walletBalance=${fresh ? 0 : balance}${tierEarn ? `&earnTier=${encodeURIComponent(query.get("earnTier") ?? "base")}` : ""}&peekWait=1${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}`} title="VinPay · Sinh lời tự động" /></section>}
+    {miniFlowOpen && coreView !== "earnIntro" && <section className="vh-mini-flow" data-core-view={coreView} style={coreView === "earn" && earnPath === "intro" && earnPeek ? { background: "transparent" } : undefined /* Huy 15/12 "thẻ kết nối với onboarding": lớp phủ trong suốt lúc trang Giới thiệu đang tải → ví vẫn hiện, không chớp trắng; trang tự vẽ nền ví + thẻ đúng chỗ */} data-transfer-ready={transferReady||undefined} data-transfer-closing={transferClosing||undefined} role="dialog" aria-modal="true" aria-label={coreView === "bills" ? "Hóa đơn" : coreView === "earn" ? "Sinh lời tự động" : coreView === "account" ? "Tài khoản VinPay" : coreView === "vpoint" ? "VPoint" : coreView === "voucher" ? "Đổi ưu đãi" : activeFlow.title}>
       {!isV15 && (photoBackdrop ?? shader(true))}
       {coreView==="bills"&&paymentEntry!=="qr"?/* Hóa đơn = VAS mới (/vas/home, UI Chuyển tiền); luồng BillPayFlow cũ đã gỡ. VAS "Quay lại" gửi vsp:home → closeCore. */<iframe ref={miniFlowFrame} key="vas" src={`${CORE_APP_ORIGIN}${vasPath}${vasPath.includes("?") ? "&" : "?"}live=1&embedded=1&hostCanvas=sumeria&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}`} title="VinPay · Thanh toán hóa đơn" />:coreView==="bills"?<PaymentsFlow entry={paymentEntry} onReceive={paymentEntry==="qr"?()=>showFlow(ACTION_FLOW["Nhận tiền"]):undefined} initialBillType={billService} initialCustomer={billCustomer} onClose={closeCore}/>:(<iframe ref={miniFlowFrame} key={`${coreView}-${flowId}-${earnPath}-${vpointFlow}`} src={coreView === "loan" ? `${new URL("/cash-loan/external/onboarding-intro", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}` : coreView === "insurance" ? `${new URL("/insurance", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}` /* user 30/11 "lỗi header": như Vay — khung Prototype không vẽ status bar cho iframe, trang tự chừa */ : coreView === "transfer" ? `${new URL("/core-wallet/transfer", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&canvas=native&fit=viewport&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}&walletBalance=${transferBalances.wallet}&earnBalance=${transferBalances.earn}` : coreView === "earn" ? `${new URL(earnPath === "intro" ? "/sinhloi/intro" : earnPath === "settings" ? "/sinhloi/thong-tin" : earnPath === "history" ? "/sinhloi/history" : "/sinhloi/deposit-withdraw", CORE_PAYMENT)}?embedded=1${earnPath === "withdraw" ? "&tab=withdraw" : "" /* Huy 15/12 "onboarding ko ok bỏ đi, onboarding sinh lời thay thành cái hiện tại": bỏ màn chào động (welcome=1), vào thẳng Giới thiệu Sinh lời */}&hostCanvas=sumeria&from=vinpay&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}&earnBalance=${earnOn ? earnAmount : 0}&walletBalance=${fresh ? 0 : balance}${tierEarn ? `&earnTier=${encodeURIComponent(query.get("earnTier") ?? "base")}` : ""}${earnPath === "intro" ? earnPeek : ""}${query.get("hostTab") === "1" ? "&hostStatus=1" /* Huy 15/12: Sinh lời trong khung Home host bị hai status bar chồng (9:41 đôi) */ : ""}` : coreView === "vpoint" ? `${new URL("/core-wallet/vpoint", CORE_PAYMENT)}?flow=${vpointFlow}&embedded=1&hostCanvas=sumeria&canvas=host&fit=viewport&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}` : coreView === "voucher" ? `${new URL("/core-wallet/voucher", CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&canvas=host&fit=viewport&brand=${gsmTheme ? "gsm" : "vsp"}&theme=${viewMode}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}` : coreView === "account" ? `${new URL(accountPath.startsWith("/core-wallet/") ? accountPath : "/core-wallet/account" + accountPath, CORE_PAYMENT)}?embedded=1&hostCanvas=sumeria&brand=${gsmTheme ? "gsm" : host === "vinclub" ? "vsp" : host || "vsp"}&theme=${viewMode}${accountPath === "/core-wallet/services" ? `&services=${servicesCount ?? 2}${tilesCase === "soon" ? "&soon=train" : ""}` : ""}` : `${CORE_PAYMENT}?flow=${activeFlow.id}&state=${flowId}&embedded=1&hostCanvas=sumeria&canvas=host&fit=viewport&brand=${gsmTheme ? "gsm" : host === "vinclub" ? "vsp" : host || "vsp"}&theme=${viewMode}&accent=${flowAccent}${earnOn ? "" : "&earn=off" /* chưa đăng ký Sinh lời → Nạp tiền không có dòng Nạp vào Sinh lời / Nhận thêm (PO 745ca069) */}${tierEarn ? `&earnTier=${encodeURIComponent(query.get("earnTier") ?? "base")}` : ""}${query.get("hostTab") === "1" ? "&hostStatus=1" : ""}`} title={coreView === "transfer" ? "VinPay · Chuyển tiền" : coreView === "earn" ? "VinPay · Sinh lời tự động" : coreView === "account" ? "VinPay · Tài khoản" : coreView === "vpoint" ? "VinClub · VPoint" : coreView === "voucher" ? "VinClub · Đổi ưu đãi" : `VinPay · ${activeFlow.title}`} />)}
     </section>}

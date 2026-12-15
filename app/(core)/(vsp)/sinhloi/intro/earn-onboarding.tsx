@@ -8,7 +8,7 @@
  */
 
 import { returnToWallet } from "../host-return"
-import { useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import "@vsp/design-system/components/ui/earn-onboarding.css"
 import { useRouter, useSearchParams } from "@registry/lib/preview-navigation"
 import { driverAsset } from "@core-app/driver-care/optimized-assets"
@@ -59,6 +59,30 @@ export function EarnOnboarding({ product = "earn" }: { product?: keyof typeof PR
   /* ?welcome=1 (Ví mở Sinh lời khi chưa bật): màn chào động trước; Bật Sinh lời → trang Giới thiệu này (đọc lợi suất, điều khoản rồi Tiếp tục đăng ký), X → về Ví. */
   const [welcome, setWelcome] = useState(product === "earn" && sp.get("welcome") === "1")
   const [brand] = useBrand()
+  /* GSM: phần đầu nền teal tối → xin khung host (Home) status bar chữ trắng khi màn này hiện (cùng cách màn quét QR). */
+  const gsmEarn = brand === "gsm" && product === "earn"
+  /* ?peek=x,y,w,r: vị trí thẻ Sinh lời trên ví lúc bấm (ví GSM gửi) → thẻ đầu màn đặt đúng chỗ đó (CSS globals, chỉ GSM). */
+  /* ?peekWait=1: khung tải sẵn trong ví GSM (ẩn) — báo sẵn sàng, nhận vị trí thẻ qua postMessage lúc mở (không tải lại trang) */
+  const [peekMsg, setPeekMsg] = useState<number[] | null>(null)
+  useEffect(() => {
+    if (sp.get("peekWait") !== "1" || window.parent === window) return
+    const target = document.referrer ? new URL(document.referrer).origin : window.location.origin
+    const on = (e: MessageEvent) => { if (e.source === window.parent && e.data?.type === "vsp:earn-peek" && Array.isArray(e.data.peek)) { setPeekMsg(e.data.peek.map(Number)); window.parent.postMessage({ type: "vsp:status-ink", light: true }, target) } }
+    window.addEventListener("message", on)
+    window.parent.postMessage({ type: "vsp:earn-intro-ready" }, target)
+    return () => window.removeEventListener("message", on)
+  }, [sp])
+  /* đã vẽ thẻ đúng chỗ → báo ví hiện lớp này (sau 2 khung hình để chắc đã vẽ) */
+  useEffect(() => { if (!peekMsg) return; const target = document.referrer ? new URL(document.referrer).origin : window.location.origin; let f2 = 0; const f1 = requestAnimationFrame(() => { f2 = requestAnimationFrame(() => window.parent.postMessage({ type: "vsp:earn-peek-applied" }, target)) }); return () => { cancelAnimationFrame(f1); cancelAnimationFrame(f2) } }, [peekMsg])
+  const peek = peekMsg ?? (sp.get("peek") ?? "").split(",").map(Number)
+  const peekStyle = peek.length >= 4 && peek.every(Number.isFinite) ? { "--peek-x": `${peek[0]}px`, "--peek-y": `${peek[1]}px`, "--peek-w": `${peek[2]}px`, "--peek-r": `${peek[3]}px`, ...(peek[4] ? { "--earn-peek-h": `${peek[4]}px` } : {}) } as CSSProperties : undefined
+  const darkHead = gsmEarn && !welcome
+  useEffect(() => {
+    if (!darkHead || window.parent === window) return
+    const target = document.referrer ? new URL(document.referrer).origin : window.location.origin
+    window.parent.postMessage({ type: "vsp:status-ink", light: true }, target)
+    return () => window.parent.postMessage({ type: "vsp:status-ink", light: false }, target)
+  }, [darkHead])
 
   /* Sinhloi flow keeps ?brand; Driver Care keeps its own params via useDC().href */
   const go = (path: string) => {
@@ -73,24 +97,28 @@ export function EarnOnboarding({ product = "earn" }: { product?: keyof typeof PR
   if (welcome) return <EarnWelcome copy={WELCOME_COPY} gsm={brand === "gsm"} onStart={() => setWelcome(false)} onClose={back} />
 
   return (
-    <main data-flow-preview-height="1377" data-earn-onboarding data-earn-gsm-card={(brand === "gsm" && product === "earn") || undefined} data-earn-tone={product === "earn" ? "light" : undefined} className="relative isolate mx-auto min-h-dvh w-full max-w-[390px] bg-background pb-[calc(var(--vp-layout-clearance-action-spacious)_+_var(--vp-space-stack-xl))] text-foreground">
+    <main style={peekStyle} data-flow-preview-height="1377" data-earn-onboarding data-earn-tone={product === "earn" ? "light" : undefined} className="relative isolate mx-auto min-h-dvh w-full max-w-[390px] bg-background pb-[calc(var(--vp-layout-clearance-action-spacious)_+_var(--vp-space-stack-xl))] text-foreground">
       {/* BG — Figma 240px gradient */}
-      <div aria-hidden data-earn-hero-bg className="absolute inset-x-0 top-0 -z-10 h-[240px] bg-[linear-gradient(var(--earn-hero-start),var(--earn-hero-middle)_70.865%,transparent)]" />{/* GSM: CSS globals [data-earn-gsm-card] đổi nền đầu thành chất liệu thẻ Sinh lời GSM (Huy 15/12 "trong đây làm sao phù hợp với cái thẻ đi") */}
-      <Header hostTypography background={false} textTheme={brand === "gsm" && product === "earn" ? "white" : "default"} leading={<WalletIconButton icon="back" label="Quay lại" tone={brand === "gsm" && product === "earn" ? "white" : "inherit"} onClick={back} />} />{/* user 03/12 "màn giới thiệu mất status bar": nhánh onBack của Header không vẽ status bar → dùng pattern leading chuẩn */}
+      <div aria-hidden data-earn-hero-bg className="absolute inset-x-0 top-0 -z-10 h-[240px] bg-[linear-gradient(var(--earn-hero-start),var(--earn-hero-middle)_70.865%,transparent)]" />{/* GSM: CSS globals :root[data-brand=gsm] [data-earn-onboarding] đổi nền đầu thành chất liệu thẻ Sinh lời GSM (Huy 15/12 "trong đây làm sao phù hợp với cái thẻ đi") */}
+      <Header hostTypography title={gsmEarn ? "Kích hoạt Sinh lời" /* Huy 15/12 "title là … Kích hoạt Sinh Lời" (GSM) */ : undefined} background={false} textTheme={brand === "gsm" && product === "earn" ? "white" : "default"} leading={<WalletIconButton icon="back" label="Quay lại" tone={brand === "gsm" && product === "earn" ? "white" : "inherit"} onClick={back} />} />{/* user 03/12 "màn giới thiệu mất status bar": nhánh onBack của Header không vẽ status bar → dùng pattern leading chuẩn */}
 
-      <div className="flex flex-col items-center gap-[var(--vp-space-stack-lg)] px-[var(--vp-space-card-padding)] pt-[var(--vp-space-stack-lg)]">
+      <div data-earn-sheet className="flex flex-col items-center gap-[var(--vp-space-stack-lg)] px-[var(--vp-space-card-padding)] pt-[var(--vp-space-stack-lg)]">
+        {/* Brand quyết bằng CSS theo <html data-brand> (gắn trước lần vẽ đầu ở app/(core)/layout.tsx), không theo state React → mở từ ví không chớp bản VinPay rồi mới sang GSM. */}
+        {/* Huy 15/12 "hay làm cái sheet show cái thẻ ở trên … 1 bên, icon 1 bên, cái thẻ với cùng background": GSM — nền ví Aurora phía sau, nội dung là sheet trắng,
+            đầu sheet là thẻ cùng chất liệu thẻ Sinh lời trên ví: chữ bên trái, icon bên phải (CSS globals :root[data-brand=gsm] [data-earn-onboarding]). */}
         {product === "earn" ? <span className="earn-hero-art">{/* user 01/12 (SL-intro) "Con heo đổi thành chart và đồng xu cùng style": biểu đồ kính + đồng xu vàng (cùng bộ 3D kính tx-earn-profit) */}<img data-earn-art="vsp" src={EARN_SERVICE_ICON /* Huy 10/12: VinClub dùng icon dịch vụ Sinh lời mới (xu + mũi tên) như Đăng ký, biên lai, Tiện ích */} alt="" width={96} height={96} /><img data-earn-art="gsm" src={"/vinclub-visual/service-icons-v2/gsm/earn.png" /* Huy 15/12 "nó là của GSM": icon Sinh lời gốc GSM */} alt="" width={96} height={96} /></span> : <img src={P.hero} alt={P.name} width={82} height={82} decoding="async" fetchPriority="high" className="size-[82px] object-cover" />}
 
         {/* Summary */}
         <div className="flex w-[370px] max-w-[calc(100%+20px)] flex-col items-center gap-[var(--vp-space-stack-lg)]">
-          <div className="flex w-full flex-col items-center gap-[var(--vp-space-stack-sm)] px-[var(--vp-space-card-padding-compact)] text-center">
-            {!(brand === "gsm" && product === "earn") && <h2 className={`text-[20px] font-semibold leading-[24px] tracking-[-0.02px] ${INTER}`}>{P.name}</h2>/* Huy 15/12 "bỏ chữ Sinh lời" (GSM) */}
+          <div data-earn-hero-card={product === "earn" || undefined} className="flex w-full flex-col items-center gap-[var(--vp-space-stack-sm)] px-[var(--vp-space-card-padding-compact)] text-center">
+            {<h2 data-earn-name className={`text-[20px] font-semibold leading-[24px] tracking-[-0.02px] ${INTER}`}>{P.name}</h2>/* Huy 15/12 "bỏ chữ Sinh lời" (GSM) */}
             <h1 className="typo-title-l">Cơ hội sinh lời<br /><span data-earn-rate className="text-foreground-success" /* user 02/12: lãi suất màu xanh lá */>đến 5,75%/năm*</span></h1>
             <p className="typo-body-s w-full pb-[var(--vp-space-stack-sm)]">{P.sub}</p>
             <div className="flex items-center gap-[var(--vp-space-inline-md)]">
               <span className="typo-body-xs text-foreground-tertiary">Cung cấp bởi</span>
               <img data-earn-provider src={I + "wealthnet-provider.webp"} alt="WealthNet" width={76} height={20} decoding="async" className="h-[20px] w-[76px]" />
             </div>
+            {product === "earn" && <img data-earn-hero-icon src="/vinclub-visual/service-icons-v2/gsm/earn.png" alt="" width={88} height={88} />}
           </div>
 
           {/* USP card */}

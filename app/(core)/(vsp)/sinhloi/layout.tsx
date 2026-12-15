@@ -10,8 +10,9 @@ const GSM = "[[data-brand=gsm]_&]:[--font-title-family:var(--font-gs-flex)] [[da
 export default function SinhloiLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={
-      <div className="w-full max-w-[390px] min-h-screen bg-background text-foreground flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
+      /* Huy 15/12 "flow click smooth": khung chờ trong suốt (nhúng trong ví: ví vẫn hiện, không chớp trắng), vòng quay chỉ hiện nếu chờ lâu hơn ~0,4s */
+      <div className="w-full max-w-[390px] min-h-screen text-foreground flex items-center justify-center">
+        <div className={s.lateSpinner}><div className="w-6 h-6 border-2 border-foreground border-t-transparent rounded-full animate-spin" /></div>
       </div>
     }>
       <div className={`${s.flow} ${flex.variable} ${GSM}`}><VinPayEarnHost>{children}</VinPayEarnHost></div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { earnHome } from "../../earn-home"
+import { goEarnHome } from "../../earn-home"
 import * as React from "react"
 import { useRouter, useParams, useSearchParams } from "@registry/lib/preview-navigation"
 import { CheckCircle2, AlertCircle, Clock } from "lucide-react"
@@ -65,7 +65,7 @@ function TxReceipt({ deposit }: { deposit: boolean }) {
   const newSinhloiBalance = deposit ? MOCK_BALANCE.balance + amount : MOCK_BALANCE.balance - amount
   const newWalletBalance = deposit ? MOCK_USER.walletBalance - amount : MOCK_USER.walletBalance + amount
 
-  const goDashboard = () => router.push(earnHome())
+  const goDashboard = () => goEarnHome(router.push)
   const goHome = () => router.push("/")
   /* Same labels / routes as the old screen: success → Chi tiết (lịch sử) + Về trang chủ (dashboard); failed → Về trang chủ + Thử lại. */
   const resultActions: ReceiptData["resultActions"] = isSuccess
@@ -198,7 +198,7 @@ function ResultContent() {
 
   /* ── Navigation handlers ──────────────────────────────────────── */
   const goHome = () => router.push("/")
-  const goDashboard = () => router.push(earnHome())
+  const goDashboard = () => goEarnHome(router.push)
 
   const getRetryRoute = () => {
     if (isActivate) return "/sinhloi/activate"

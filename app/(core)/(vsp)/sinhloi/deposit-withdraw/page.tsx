@@ -1,5 +1,5 @@
 "use client"
-import { earnHome } from "../earn-home"
+import { goEarnHome } from "../earn-home"
 import { VINCLUB_APP_ORIGIN, VINPAY_APP_ORIGIN } from "@core/lib/app-origins";
 import { Suspense } from "react"
 import { useRouter, useSearchParams } from "@registry/lib/preview-navigation"
@@ -14,7 +14,7 @@ function EarnFunding() {
         if (window.parent !== window) {
       try { const origin = new URL(document.referrer).origin; if ([VINPAY_APP_ORIGIN, VINCLUB_APP_ORIGIN].includes(origin)) window.parent.postMessage({ type: "vsp:earn-balance", ...getEarnBalances() }, origin) } catch {}
     }
-    router.push(earnHome())
+    goEarnHome(router.push)
   }
   return <div><CorePaymentApp initialFlow={withdrawal ? "F05" : "F01"} initialState={withdrawal ? "F05-S01" : "F01-S01"} initialService="VinPay Earn" initialDraft={{ product: "earn", viaEarn: true, earnBalance: balances.earnBalance, walletBalance: balances.walletBalance, source: "wallet", amount: query.get("amount") ?? "" }} embedded onBalancesChange={setEarnBalances} onExit={exit} /></div>
 }

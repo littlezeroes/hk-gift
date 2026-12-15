@@ -6,3 +6,6 @@
   --wallet-canvas-gradient: linear-gradient(180deg, var(--wallet-home-crest) 0%, var(--wallet-home-crest) 22%, transparent 55%);
 }
 .flow :global(div[aria-hidden="true"].shrink-0.h-\[54px\]) { height: 44px; }
+
+.lateSpinner { opacity: 0; animation: late-show .2s ease .4s forwards; }
+@keyframes late-show { to { opacity: 1; } }

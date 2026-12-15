@@ -1209,13 +1209,70 @@ html[data-status-ink=dark] [data-status-bar] img{filter:brightness(0)}
 
 /* Huy 15/12 "trong đây làm sao phù hợp với cái thẻ đi", "bỏ chữ Sinh lời": Giới thiệu Sinh lời GSM — phần đầu dùng đúng chất liệu thẻ Sinh lời GSM trên ví
    (teal aurora-glow → aurora-top, vệt ánh 115°), phủ tới hết dòng "Cung cấp bởi", mép dưới tan vào nền; chữ phần đầu trắng. */
-[data-earn-onboarding][data-earn-gsm-card] [data-earn-hero-bg] {
-  height: calc(var(--vp-size-280) + var(--vp-size-120));
-  background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-background-contextual-white) r g b / .14) 48%, transparent 66%),
-    linear-gradient(160deg, var(--vp-color-extra-background-gsm-aurora-glow) 0%, var(--vp-color-extra-background-gsm-aurora-top) 70%);
-  -webkit-mask: linear-gradient(black 78%, transparent); mask: linear-gradient(black 78%, transparent);
+/* Huy 15/12 "hình ko liên quan background bên ngoài" → "hay làm cái sheet show cái thẻ ở trên … icon 1 bên thẻ, cái thẻ với cùng background":
+   nền = đúng ảnh nền ví GSM (Aurora, wallet-deck.css .vh-gsm-aurora), nội dung là sheet trắng bo trên ngay dưới header;
+   đầu sheet là thẻ cùng chất liệu thẻ Sinh lời trên ví (wallet-deck.css .lw-card[data-kind=earn]): chữ trái, icon phải. Đổi nền/thẻ ví thì đổi cả ở đây. */
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] { background: var(--vp-color-background-surface-primary); }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-bg] {
+  height: 100dvh;
+  background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg-aurora.webp") center top / 100% auto no-repeat, var(--vp-color-extra-background-gsm-aurora-top);
 }
-[data-earn-onboarding][data-earn-gsm-card] :is(h1, h1 + p, h1 ~ div > span) { color: var(--vp-color-foreground-white); }
-[data-earn-onboarding][data-earn-gsm-card] h1 ~ div > span { opacity: .8; }
-[data-earn-onboarding][data-earn-gsm-card] [data-earn-rate] { color: var(--vp-color-foreground-white); }
-[data-earn-onboarding][data-earn-gsm-card] [data-earn-provider] { box-sizing: content-box; padding: var(--vp-space-2) var(--vp-space-8); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-primary); }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-sheet] {
+  position: relative;
+  min-height: calc(100dvh - var(--vp-size-240));
+  margin-top: var(--earn-peek-room);
+  border-radius: var(--vp-radius-sheet) var(--vp-radius-sheet) 0 0;
+  background: var(--vp-color-background-surface-primary);
+}
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] {
+  display: grid; grid-template-columns: 1fr auto; column-gap: var(--vp-space-inline-md); row-gap: var(--vp-space-stack-xs);
+  align-items: center; justify-items: start; text-align: left;
+  padding: var(--vp-space-card-padding);
+  border-radius: var(--vp-radius-card-medium);
+  background: linear-gradient(115deg, transparent 30%, rgb(from var(--vp-color-background-contextual-white) r g b / .14) 48%, transparent 66%),
+    linear-gradient(180deg, rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .18), transparent 60%),
+    linear-gradient(160deg, var(--vp-color-extra-background-gsm-aurora-glow) 0%, var(--vp-color-extra-background-gsm-aurora-top) 70%);
+  box-shadow: inset 0 0 0 1px rgb(from var(--vp-color-extra-background-gsm-aurora-cyan) r g b / .55), inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .6);
+}
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-sheet] > div { width: 100%; max-width: 100%; } /* khối tóm tắt cũ rộng 370px tràn lề sheet */
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] > :not([data-earn-hero-icon]) { grid-column: 1; }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] > p { padding-bottom: 0; }
+:root:not([data-brand=gsm]) [data-earn-hero-icon], :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] :is([data-earn-name], [data-earn-sheet] > .earn-hero-art) { display: none; }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-icon] { grid-column: 2; grid-row: 1 / span 3; align-self: start; width: var(--vp-size-56); height: var(--vp-size-56); object-fit: contain; }
+/* Huy 15/12 "giảm size icon, tối ưu size text để đẹp hơn": thẻ đầu — dòng phụ "Cơ hội sinh lời" nhỏ, lợi suất là số lớn nhất, mô tả một dòng, nhà cung cấp nhỏ dưới cùng */
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] > h1 { /* Huy 15/12 "Cơ hội sinh lời to ra": body-s 14 → title-m 18 */
+  font: var(--vp-font-weight-medium) var(--vp-type-title-m-size) / var(--vp-type-title-m-line-height) var(--vp-type-title-m-family);
+  color: rgb(from var(--vp-color-foreground-white) r g b / .8);
+}
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] > h1 br { display: none; }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] [data-earn-rate] {
+  display: block; margin-top: var(--vp-space-2);
+  font: var(--vp-font-weight-semibold) var(--vp-type-header-title-l-size) / var(--vp-type-header-title-l-line-height) var(--vp-type-body-s-family);
+  color: var(--vp-color-foreground-white);
+}
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] > p {
+  font-size: var(--vp-type-body-xs-size); line-height: var(--vp-type-body-xs-line-height); color: rgb(from var(--vp-color-foreground-white) r g b / .8);
+}
+/* Huy 15/12 "sai rồi ý là cái thẻ nhú bên trên" → "cần cái thẻ kết nối với lại cái onboarding bên trong": thẻ nằm trên nền ví ĐÚNG chỗ thẻ Sinh lời trên ví
+   (?peek=x,y,w,r → --peek-*; không có thì mặc định khớp ví trong khung Home), nhú khỏi mép trên sheet như thẻ nhú khỏi túi ví — đáy thẻ giấu sau sheet
+   (z-index -1 trong main isolate: trên nền Aurora, dưới nền trắng sheet). Sheet trượt lên khi mở, thẻ đứng yên → liền mạch với ví. */
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] {
+  --earn-peek-tuck: var(--vp-size-24); --earn-peek-h: var(--vp-size-180);
+  --earn-head-h: calc(var(--vp-size-104) + var(--vp-size-6)); /* status 54 + thanh header 56 */
+  /* Huy 15/12 "bug che cái header": thẻ không lên cao hơn mép dưới header (+ khoảng stack-sm), kể cả khi thẻ trên ví nằm cao hơn */
+  --earn-peek-room: calc(max(var(--peek-y, var(--vp-size-80)), var(--earn-head-h) + var(--vp-space-stack-sm)) + var(--earn-peek-h) - var(--earn-peek-tuck) - var(--earn-head-h));
+}
+/* Huy 15/12 "màn kích hoạt sinh lời ko cần animation bay sheet": sheet đứng sẵn, không trượt lên.
+   Sheet là khối chứa của thẻ: thẻ đặt ngay trên mép sheet (đỉnh sheet = peek-y + peek-h − tuck ⇒ thẻ top = peek-y); đáy thẻ cắt phẳng ở mép sheet. */
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-sheet] { position: relative; }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] {
+  position: absolute; z-index: 1; top: calc(var(--earn-peek-tuck) - var(--earn-peek-h)); left: var(--peek-x, var(--vp-space-screen-inset));
+  width: var(--peek-w, calc(100% - 2 * var(--vp-space-screen-inset))); height: var(--earn-peek-h); box-sizing: border-box;
+  border-radius: var(--peek-r, var(--vp-radius-card-medium)); align-content: start;
+  padding-bottom: calc(var(--vp-space-card-padding) + var(--earn-peek-tuck));
+  clip-path: inset(0 0 var(--earn-peek-tuck) 0);
+}
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] :is(h1, h1 + p, h1 ~ div > span) { color: var(--vp-color-foreground-white); }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] h1 ~ div > span { opacity: .8; }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-rate] { color: var(--vp-color-foreground-white); }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-provider] { box-sizing: content-box; padding: var(--vp-space-2) var(--vp-space-8); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-primary); }
