@@ -19,9 +19,23 @@ export function sdkMarkTarget(doc: Document = document): SdkFly | undefined {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.width, card }
 }
 
+/* Huy 16/12 "educate user click vào thẻ, sau 3 lần click thì ko hiện lại": đếm số lần bấm thẻ Sinh lời (localStorage);
+   đủ EDUCATE_MAX lần thì thôi nâng thẻ + nhãn Xem chi tiết sau màn chờ. Trang /gsm-journey/animations xoá khoá này để xem lại. */
+export const EDUCATE_KEY = "vsp-earn-card-clicks"
+export const EDUCATE_MAX = 3
+const educateClicks = () => { try { return Number(localStorage.getItem(EDUCATE_KEY) ?? 0) || 0 } catch { return 0 } }
+
 export function WalletSdkLoading({ minMs = 1400, initialOn = false }: { minMs?: number; initialOn?: boolean }) {
   const [phase, setPhase] = React.useState<"off" | "on" | "out">(initialOn ? "on" : "off")
   const [fly, setFly] = React.useState<SdkFly>()
+  React.useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as Element | null)?.closest?.(".lw .lw-card[data-kind=earn]")) return
+      try { localStorage.setItem(EDUCATE_KEY, String(educateClicks() + 1)) } catch {}
+    }
+    document.addEventListener("click", onClick, true)
+    return () => document.removeEventListener("click", onClick, true)
+  }, [])
   React.useLayoutEffect(() => {
     const q = new URLSearchParams(window.location.search)
     const gsm = q.get("brand") === "gsm" || document.documentElement.dataset.brand === "gsm"
@@ -33,7 +47,7 @@ export function WalletSdkLoading({ minMs = 1400, initialOn = false }: { minMs?: 
     let t2 = 0, t3 = 0, idle = 0
     /* Huy 15/12 "xong cái thẻ sinh lời nó nhún lên": dấu đáp xong thì thẻ Sinh lời phía sau nhún một nhịp lò xo.
        Chạy bằng Web Animations trên `translate` để cộng song song với hiệu ứng sáng (gsm-earn-glow) đang có trên thẻ, không đè. */
-    const land = () => { t3 = window.setTimeout(() => {
+    const land = () => { if (educateClicks() >= EDUCATE_MAX) return; t3 = window.setTimeout(() => {
       const earn = document.querySelector<HTMLElement>(".lw .lw-card[data-kind=earn]")
       if (!earn || matchMedia("(prefers-reduced-motion: reduce)").matches) return
       /* Huy 15/12 "cái thẻ chưa nhún lên để biết là click dc" → "nhúng yếu quá ko premium": thẻ nâng hẳn lên (lộ rõ nội dung) theo nhịp lò xo,
