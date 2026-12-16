@@ -159,7 +159,7 @@ Generated from `packages/tokens/source/*.tokens.json` by `npm run ds:ontology`; 
 
 Not listed: 256 tokens in refactor-batch namespaces (`*-inputs-*`, `*-surface-*`, `*-product-*`, `*-rest-*`) that §3.3 dissolves into roles or component exceptions; and Exception tokens (`exceptions.tokens.json`), which belong to their component's `spec.json`.
 
-#### Color · 813 semantic · 958 primitive
+#### Color · 821 semantic · 958 primitive
 
 **Foreground**
 
@@ -1032,6 +1032,14 @@ Not listed: 256 tokens in refactor-batch namespaces (`*-inputs-*`, `*-surface-*`
 | `color-extra-background-gsm-orb-mid` | `palette.gsm-cyan.250` | `palette.gsm-cyan.250` | `palette.gsm-cyan.250` |
 | `color-extra-background-wallet-gsm-gold-rim` | `palette.gold.300` | `palette.gold.300` | `palette.gold.300` |
 | `color-extra-background-wallet-gsm-gold-glow` | `palette.gold.400` | `palette.gold.400` | `palette.gold.400` |
+| `color-extra-background-wallet-earn-invite-shimmer` | `palette.green.200` | `palette.green.200` | `palette.green.200` |
+| `color-extra-background-wallet-earn-invite-chart` | `palette.green.300` | `palette.green.300` | `palette.green.300` |
+| `color-extra-background-wallet-earn-invite-spark-glow` | `palette.green.500` | `palette.green.500` | `palette.green.500` |
+| `color-extra-background-wallet-cta-glow-gold-light` | `palette.gold.100` | `palette.gold.100` | `palette.gold.100` |
+| `color-extra-background-wallet-cta-secondary-graphite` | `palette.grey.800` | `palette.grey.800` | `palette.grey.800` |
+| `color-extra-background-wallet-home-card-shadow` | `palette.shadow-card` | `palette.shadow-card` | `palette.shadow-card` |
+| `color-extra-background-gsm-earn-deep-ocean` | `palette.wallet-sapphire-backdrop-highlight` | `palette.wallet-sapphire-backdrop-highlight` | `palette.wallet-sapphire-backdrop-highlight` |
+| `color-extra-background-gsm-earn-rate-light` | `palette.blue.200` | `palette.blue.200` | `palette.blue.200` |
 
 **Extra / Border**
 
@@ -1737,7 +1745,7 @@ Base = smallest element with behaviour, built only from tokens. Composite = fixe
 
 | Component | Tier | Purpose | Built from | Used by (components) | Core payment files | Architecture |
 |---|---|---|---|---|---|---|
-| `button` | base | Trigger one user action with consistent intent, size and busy feedback. | — | 8 | 28 | 13/13 |
+| `button` | base | Trigger one user action with consistent intent, size and busy feedback. | — | 8 | 29 | 13/13 |
 | `text-button` | base | Trigger a lightweight inline action. | — | 10 | 21 | 13/13 |
 | `icon-button` | base | Trigger an action represented by one icon. | `button`, `icons-solid` | 1 | 9 | 13/13 |
 | `button-group` | composite | Arrange primary and secondary actions and stack them when labels do not fit. | `button` | 0 | 0 | 13/13 |

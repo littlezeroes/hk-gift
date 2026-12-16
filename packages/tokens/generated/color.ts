@@ -2049,6 +2049,14 @@ export const color = {
     "color-extra-background-gsm-orb-mid": "#8de2e7",
     "color-extra-background-wallet-gsm-gold-rim": "#e3c07c",
     "color-extra-background-wallet-gsm-gold-glow": "#edbb62",
+    "color-extra-background-wallet-earn-invite-shimmer": "#99f1da",
+    "color-extra-background-wallet-earn-invite-chart": "#66ebc8",
+    "color-extra-background-wallet-earn-invite-spark-glow": "#00dda3",
+    "color-extra-background-wallet-cta-glow-gold-light": "#e9dfc5",
+    "color-extra-background-wallet-cta-secondary-graphite": "#262626",
+    "color-extra-background-wallet-home-card-shadow": "#00000033",
+    "color-extra-background-gsm-earn-deep-ocean": "#0a1d36",
+    "color-extra-background-gsm-earn-rate-light": "#bfdbfe",
     "color-extra-border-wallet-earn-tier-selected": "#1d858b",
     "color-extra-border-pin-focus-shadow": "#3a4040",
     "color-extra-border-pin-error-shadow": "#eb002b",
@@ -4145,6 +4153,14 @@ export const color = {
     "color-extra-background-gsm-orb-mid": "#8de2e7",
     "color-extra-background-wallet-gsm-gold-rim": "#e3c07c",
     "color-extra-background-wallet-gsm-gold-glow": "#edbb62",
+    "color-extra-background-wallet-earn-invite-shimmer": "#99f1da",
+    "color-extra-background-wallet-earn-invite-chart": "#66ebc8",
+    "color-extra-background-wallet-earn-invite-spark-glow": "#00dda3",
+    "color-extra-background-wallet-cta-glow-gold-light": "#e9dfc5",
+    "color-extra-background-wallet-cta-secondary-graphite": "#262626",
+    "color-extra-background-wallet-home-card-shadow": "#00000033",
+    "color-extra-background-gsm-earn-deep-ocean": "#0a1d36",
+    "color-extra-background-gsm-earn-rate-light": "#bfdbfe",
     "color-extra-border-wallet-earn-tier-selected": "#1d858b",
     "color-extra-border-pin-focus-shadow": "#3a4040",
     "color-extra-border-pin-error-shadow": "#eb002b",
@@ -6241,6 +6257,14 @@ export const color = {
     "color-extra-background-gsm-orb-mid": "#8de2e7",
     "color-extra-background-wallet-gsm-gold-rim": "#e3c07c",
     "color-extra-background-wallet-gsm-gold-glow": "#edbb62",
+    "color-extra-background-wallet-earn-invite-shimmer": "#99f1da",
+    "color-extra-background-wallet-earn-invite-chart": "#66ebc8",
+    "color-extra-background-wallet-earn-invite-spark-glow": "#00dda3",
+    "color-extra-background-wallet-cta-glow-gold-light": "#e9dfc5",
+    "color-extra-background-wallet-cta-secondary-graphite": "#262626",
+    "color-extra-background-wallet-home-card-shadow": "#00000033",
+    "color-extra-background-gsm-earn-deep-ocean": "#0a1d36",
+    "color-extra-background-gsm-earn-rate-light": "#bfdbfe",
     "color-extra-border-wallet-earn-tier-selected": "#1d858b",
     "color-extra-border-pin-focus-shadow": "#3a4040",
     "color-extra-border-pin-error-shadow": "#eb002b",
@@ -16529,6 +16553,46 @@ export const colorReferences = {
     "vp-light": "{palette.gold.400}",
     "vp-dark": "{palette.gold.400}",
     "gsm": "{palette.gold.400}"
+  },
+  "color-extra-background-wallet-earn-invite-shimmer": {
+    "vp-light": "{palette.green.200}",
+    "vp-dark": "{palette.green.200}",
+    "gsm": "{palette.green.200}"
+  },
+  "color-extra-background-wallet-earn-invite-chart": {
+    "vp-light": "{palette.green.300}",
+    "vp-dark": "{palette.green.300}",
+    "gsm": "{palette.green.300}"
+  },
+  "color-extra-background-wallet-earn-invite-spark-glow": {
+    "vp-light": "{palette.green.500}",
+    "vp-dark": "{palette.green.500}",
+    "gsm": "{palette.green.500}"
+  },
+  "color-extra-background-wallet-cta-glow-gold-light": {
+    "vp-light": "{palette.gold.100}",
+    "vp-dark": "{palette.gold.100}",
+    "gsm": "{palette.gold.100}"
+  },
+  "color-extra-background-wallet-cta-secondary-graphite": {
+    "vp-light": "{palette.grey.800}",
+    "vp-dark": "{palette.grey.800}",
+    "gsm": "{palette.grey.800}"
+  },
+  "color-extra-background-wallet-home-card-shadow": {
+    "vp-light": "{palette.shadow-card}",
+    "vp-dark": "{palette.shadow-card}",
+    "gsm": "{palette.shadow-card}"
+  },
+  "color-extra-background-gsm-earn-deep-ocean": {
+    "vp-light": "{palette.wallet-sapphire-backdrop-highlight}",
+    "vp-dark": "{palette.wallet-sapphire-backdrop-highlight}",
+    "gsm": "{palette.wallet-sapphire-backdrop-highlight}"
+  },
+  "color-extra-background-gsm-earn-rate-light": {
+    "vp-light": "{palette.blue.200}",
+    "vp-dark": "{palette.blue.200}",
+    "gsm": "{palette.blue.200}"
   },
   "color-extra-border-wallet-earn-tier-selected": {
     "vp-light": "{palette.gsm-cyan.650}",

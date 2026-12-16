@@ -22,6 +22,7 @@ const GROUPS: Group[] = [
     { label: "Đã bật · 0đ", short: "0đ", q: "earn=empty" },
     { label: "Đã bật · có tiền", short: "Có tiền", q: "" },
   ] },
+  /* Huy 16/12 "chốt phương án này": bỏ nhóm Nền — nền GSM cố định Foil ánh nhũ (gsm-bg/gsm-bg.webp) */
   /* Huy 15/12 "Thẻ chốt 1 còn lại bỏ hết": bỏ nhóm Thẻ — thẻ GSM chỉ còn Teal + đen vàng */
   /* Huy 15/12 "A Aurora mềm gen tối hơn còn lại bỏ hết": bỏ nhóm Nền — nền GSM chỉ còn một (Aurora tối) */
 ]
@@ -38,7 +39,9 @@ export function GsmPrototype() {
   const config = useMemo(() => { const hasTx = pick.balance === 1 || pick.earn === 2; return [...GROUPS.map(g => g.options[pick[g.id]].q), hasTx ? "" : "history=0", REM_QUERY].filter(Boolean).join("&") }, [pick])
   /* Huy 15/12 "mỗi lần chọn là nó load lại hơi phiền, lúc nào f5 mới load lại đi": màn chờ mở ví chỉ chạy ở lần mở trang đầu (F5);
      đổi cấu hình / bấm Home sau đó thì tải thẳng ví (sdkLoading=0), không chạy lại màn chờ. */
-  const src = flow === "home" ? GSM_HOME_INACTIVE : `${HOST}${config ? "&" + config : ""}${flow ? "&" + flow : ""}${n > 0 ? "&sdkLoading=0" : ""}`
+  /* Huy 16/12 "thêm nút xem loading trên prototype": bấm Xem loading = mở lại ví có màn chờ SDK, hiện ngay (không tải ngầm sau khung cũ). */
+  const [replayLoad, setReplayLoad] = useState(false)
+  const src = flow === "home" ? GSM_HOME_INACTIVE : `${HOST}${config ? "&" + config : ""}${flow ? "&" + flow : ""}${n > 0 && !replayLoad ? "&sdkLoading=0" : ""}`
   const [frames, setFrames] = useState<{ key: number; src: string }[]>([])
   const [live, setLive] = useState(0)
   const loading = frames.some(f => f.key > live)
@@ -55,7 +58,11 @@ export function GsmPrototype() {
     for (const g of GROUPS) { if (pick[g.id] === DEFAULT[g.id]) url.searchParams.delete(g.id); else url.searchParams.set(g.id, String(pick[g.id])) }
     history.replaceState(null, "", url)
   }, [pick, restored])
-  useEffect(() => { if (restored) setFrames(fs => fs.some(f => f.key === n) ? fs : [...fs.filter(f => f.key === live), { key: n, src }]) }, [n, restored]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!restored) return
+    if (replayLoad) { setFrames([{ key: n, src }]); setLive(n); setReplayLoad(false); return }
+    setFrames(fs => fs.some(f => f.key === n) ? fs : [...fs.filter(f => f.key === live), { key: n, src }])
+  }, [n, restored]) // eslint-disable-line react-hooks/exhaustive-deps
   /* Khung mới chỉ lên khi trang bên trong đã vẽ xong ví (Home GSM lồng Tiện ích: tìm .lw-card ở mọi tầng iframe cùng origin), tối đa 8s. */
   const waitReady = (frame: HTMLIFrameElement, key: number) => {
     const t0 = performance.now()
@@ -89,8 +96,20 @@ export function GsmPrototype() {
         <div className={css.dock}>
         <Button size="48" variant={flow === "home" ? "primary" : "surface"} aria-current={flow === "home"} onClick={() => { setFlow("home"); setN(v => v + 1) }}>Kích hoạt</Button>
         <Button size="48" variant={flow === "" ? "primary" : "surface"} aria-current={flow === ""} onClick={() => { setFlow(""); setN(v => v + 1) }}>Home</Button>
+        <Button size="48" variant="surface" disabled={loading} onClick={() => { setFlow(""); setReplayLoad(true); setN(v => v + 1) }}>Xem loading</Button>
         </div>
         <p className={`vp-type-caption-m ${css.dockNote}`}>Kích hoạt ví: các animation chưa làm được, sẽ làm ở phase sau.</p>
+        {/* Huy 16/12 "thêm text btn dưới": các phần Sinh lời sẽ bổ sung */}
+        <div className={css.dockTodo}>
+          <p className="vp-type-caption-m">Sinh lời sẽ bổ sung:</p>
+          <ul className="vp-type-caption-m">
+            <li>Khối Ước tính tháng này (+52.083đ) và Tổng lợi nhuận (+154.110đ)</li>
+            <li>Entry point và màn hình Chi tiết lợi nhuận (theo năm, tháng)</li>
+            <li>Entry point vào xem FAQ, TnC, BCC</li>
+            <li>Home Sinh lời các case: lần đầu vào trang chủ, chưa nạp tiền Sinh lời, đã rút hết tiền khỏi Sinh lời</li>
+            <li>Hình minh hoạ cho trạng thái 0đ</li>
+          </ul>
+        </div>
       </div>
     </div>
   </main>

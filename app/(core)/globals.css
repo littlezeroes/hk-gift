@@ -1215,7 +1215,7 @@ html[data-status-ink=dark] [data-status-bar] img{filter:brightness(0)}
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] { background: var(--vp-color-background-surface-primary); }
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-bg] {
   height: 100dvh;
-  background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg-aurora.webp") center top / 100% auto no-repeat, var(--vp-color-extra-background-gsm-aurora-top);
+  background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg.webp") center top / 100% auto no-repeat, var(--vp-color-extra-background-gsm-aurora-top);
 }
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-sheet] {
   position: relative;
@@ -1276,13 +1276,16 @@ html[data-status-ink=dark] [data-status-bar] img{filter:brightness(0)}
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] h1 ~ div > span { opacity: .8; }
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-rate] { color: var(--vp-color-foreground-white); }
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-provider] { box-sizing: content-box; padding: var(--vp-space-2) var(--vp-space-8); border-radius: var(--vp-radius-full); background: var(--vp-color-background-surface-primary); }
-/* Huy 16/12 "thẻ và background bên trong nữa", "đến… màu xanh nhạt ở thẻ": màn Kích hoạt Sinh lời GSM theo ví — nền gsm-bg-ocean (teal → Deep Ocean VinClub), thẻ đầu sheet xanh Deep Ocean #0A1D36 như thẻ Sinh lời trên ví, chữ trắng, "đến 5,75%/năm" xanh nhạt. */
+/* Huy 16/12 "thẻ và background bên trong nữa", "đến… màu xanh nhạt ở thẻ": màn Kích hoạt Sinh lời GSM theo ví — nền gsm-bg-ocean (teal → Deep Ocean VinClub), thẻ đầu sheet xanh Deep Ocean như thẻ Sinh lời trên ví, chữ trắng, "đến 5,75%/năm" xanh nhạt. */
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-bg] {
-  background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg-ocean.webp") center top / 100% auto no-repeat, var(--vp-color-extra-background-gsm-aurora-top);
+  background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg.webp") center top / 100% auto no-repeat, var(--vp-color-extra-background-gsm-aurora-top);
 }
 :root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] {
   background: linear-gradient(115deg, transparent 35%, rgb(from var(--vp-color-background-contextual-white) r g b / .08) 50%, transparent 65%),
-    linear-gradient(135deg, color-mix(in srgb, rgb(10 29 54) 90%, var(--vp-color-background-contextual-white)) 0%, rgb(10 29 54) 55%, color-mix(in srgb, rgb(10 29 54) 85%, var(--vp-color-background-contextual-black)) 100%);
+    linear-gradient(135deg, color-mix(in srgb, var(--vp-color-extra-background-gsm-earn-deep-ocean) 90%, var(--vp-color-background-contextual-white)) 0%, var(--vp-color-extra-background-gsm-earn-deep-ocean) 55%, color-mix(in srgb, var(--vp-color-extra-background-gsm-earn-deep-ocean) 85%, var(--vp-color-background-contextual-black)) 100%);
   box-shadow: inset 0 0 0 1px rgb(from var(--vp-color-background-contextual-white) r g b / .12), inset 0 1px 0 rgb(from var(--vp-color-background-contextual-white) r g b / .22);
 }
-:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] [data-earn-rate] { color: var(--vp-palette-blue-200); }
+:root[data-brand=gsm] [data-earn-onboarding][data-earn-tone=light] [data-earn-hero-card] [data-earn-rate] { color: var(--vp-color-extra-background-gsm-earn-rate-light); }
+/* Huy 16/12 "bỏ xanh lá đi": màn Kích hoạt Sinh lời GSM — số lợi suất và cột biểu đồ "Đã đăng ký" teal GSM thay xanh lá success. */
+:root[data-brand=gsm] [data-earn-onboarding] section[aria-label="So sánh cơ hội sinh lời"] .text-foreground-success { color: color-mix(in srgb, var(--vp-color-extra-background-gsm-aurora-cyan) 70%, var(--vp-color-background-contextual-black)); }
+:root[data-brand=gsm] [data-earn-onboarding] section[aria-label="So sánh cơ hội sinh lời"] [class*="--foreground-success"] { background: linear-gradient(var(--vp-color-extra-background-gsm-aurora-cyan), transparent); }

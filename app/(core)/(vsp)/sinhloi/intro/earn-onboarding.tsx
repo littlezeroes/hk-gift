@@ -118,7 +118,7 @@ export function EarnOnboarding({ product = "earn" }: { product?: keyof typeof PR
               <span className="typo-body-xs text-foreground-tertiary">Cung cấp bởi</span>
               <img data-earn-provider src={I + "wealthnet-provider.webp"} alt="WealthNet" width={76} height={20} decoding="async" className="h-[20px] w-[76px]" />
             </div>
-            {product === "earn" && <img data-earn-hero-icon src="/vinclub-visual/service-icons-v2/gsm/earn.png" alt="" width={88} height={88} />}
+            {product === "earn" && <img data-earn-hero-icon src="/sinhloi/intro/gsm/hero-earn.webp" /* Huy 16/12 "bỏ xanh lá đi gen lại": chồng xu mũi tên teal */ alt="" width={88} height={88} />}
           </div>
 
           {/* USP card */}
