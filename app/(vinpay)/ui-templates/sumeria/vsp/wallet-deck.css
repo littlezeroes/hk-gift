@@ -904,3 +904,6 @@ html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw[data-tone=dark] .lw-
 /* Huy 16/12 "Chi tiết lợi nhuận là button text nằm dưới 2 cái lãi ở thẻ": TextButton chữ trắng trên thẻ tối, thẳng lề trái với 2 dòng lãi */
 html body .wd-root .wd-card .wd-card-gain .wd-card-gain-detail{align-self:flex-start;margin-top:var(--vp-space-4);padding:0;color:var(--vp-color-foreground-white)!important}
 html body .wd-root .wd-card .wd-card-gain .wd-card-gain-detail [data-slot=text-button-label]{color:inherit}
+/* Huy 16/12 "vẫn còn viền xanh của GSM": ::before thẻ Sinh lời còn viền emerald của thẻ xanh lá VinClub (wallet-earn-emerald-highlight) — GSM thẻ Deep Ocean không có viền màu */
+html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw .lw-card[data-kind=earn]::before,
+html[data-brand=gsm] body .wd-root .wd-card.wd-card.wd-card.wd-card[data-kind=earn]::before { box-shadow: none !important; }
