@@ -900,3 +900,7 @@ html body .vh-page[data-brand-theme=gsm] { --gsm-ink: var(--vp-color-foreground-
 html body .vh-page.vh-page[data-brand-theme=gsm] .vh-gsm-aurora.vh-gsm-aurora { background: url("/ui-templates/sumeria/vsp/gsm-bg/gsm-bg.webp") center top / 100% auto no-repeat, var(--gsm-white) !important; aspect-ratio: 786 / 1060 !important; height: auto !important; }
 /* Huy 16/12 "bị cắt đen kìa": ví 0đ cao hơn → nền 786/1060 phủ tới tấm trắng. "ví nhìn hơi nát": lưng ví GSM là kính đen 55% + blur nên lộ vệt teal nham nhở hai mép → lưng ví đen đặc, viền mảnh sáng nhẹ */
 html body .vh-page[data-brand-theme=gsm] .lw.lw.lw.lw.lw.lw[data-tone=dark] .lw-back { background-color: color-mix(in srgb, var(--vp-color-background-contextual-black) 94%, var(--vp-color-background-contextual-white)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Huy 16/12 "Chi tiết lợi nhuận là button text nằm dưới 2 cái lãi ở thẻ": TextButton chữ trắng trên thẻ tối, thẳng lề trái với 2 dòng lãi */
+html body .wd-root .wd-card .wd-card-gain .wd-card-gain-detail{align-self:flex-start;margin-top:var(--vp-space-4);padding:0;color:var(--vp-color-foreground-white)!important}
+html body .wd-root .wd-card .wd-card-gain .wd-card-gain-detail [data-slot=text-button-label]{color:inherit}

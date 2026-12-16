@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react"
 import { Button } from "@vsp/design-system/components/base/button/button"
 import { SegmentTab } from "@vsp/design-system/components/base/segment-tab/segment-tab"
 import css from "./journey.module.css"
+import { EDUCATE_KEY, EDUCATE_MAX } from "@vinpay-app/ui-templates/sumeria/vsp/sdk-loading"
 
 /* Huy 15/12 "làm thành 1 prototype brand là GSM": một khung máy chạy app thật brand GSM, menu bên trái chọn điểm bắt đầu.
    Huy 15/12 "sai bét rồi mấy cái config on off lịch sử giao dịch…": cấu hình màn ví = các nhóm độc lập, mỗi nhóm chọn 1, ghép lại thành
@@ -29,6 +30,17 @@ const GROUPS: Group[] = [
 /* Mặc định = ví vừa kích hoạt: 0đ, chưa bật Sinh lời, nhắc Smart OTP, chưa có giao dịch (số dư 0đ thì danh sách luôn trống). */
 const DEFAULT: Record<string, number> = { balance: 0, earn: 0 }
 /* Reminder cố định: Smart OTP, Thanh toán tự động. */
+/* Huy 16/12 "page animation click đủ các animation, click vào thì chạy, có 1 button run animation" → "gộp chung, Xem animation ở dưới loading":
+   danh sách animation ngay dưới dock; bấm dòng nào khung máy chạy dòng đó (ví có tiền, Sinh lời có tiền), nút Chạy animation phát lại. */
+type Anim = { id: string; title: string; note: string; q: string; educate?: boolean }
+const ANIMS: Anim[] = [
+  { id: "loading", title: "Loading vào ví", note: "Màn chờ nền tối, logo VinPay và thanh chạy teal; ví sẵn sàng thì logo bay vào thẻ Số dư ví.", q: "" },
+  { id: "educate", title: "Educate thẻ Sinh lời", note: `Sau màn chờ, thẻ Sinh lời nâng lên, hiện “Xem chi tiết” và vệt sáng. Bấm thẻ đủ ${EDUCATE_MAX} lần thì không hiện nữa.`, q: "", educate: true },
+  { id: "welcome", title: "Linh vật Welcome", note: "Chi tiết Sinh lời, chuỗi ngắn: linh vật cười chào.", q: "sdkLoading=0&view=earn&streak=3" },
+  { id: "vui", title: "Linh vật Vui · xu rơi", note: "Chi tiết Sinh lời, có lãi đều: linh vật vui, xu vàng rơi.", q: "sdkLoading=0&view=earn&streak=90" },
+  { id: "buon", title: "Linh vật Buồn", note: "Chi tiết Sinh lời, đứt chuỗi: linh vật khóc, xu không rơi.", q: "sdkLoading=0&view=earn&streak=0" },
+]
+const readClicks = () => { try { return Number(localStorage.getItem(EDUCATE_KEY) ?? 0) || 0 } catch { return 0 } }
 const REM_QUERY = "otpReminder=1&rem=autolink" /* Huy 15/12: reminder chỉ Smart OTP + Thanh toán tự động bằng nguồn tiền liên kết */
 /* Huy 15/12 "bỏ cái menu làm cái config đơn giản thôi": bỏ menu trái (Bắt đầu, preset); chỉ còn khối config 3 nhóm cạnh khung máy + 2 nút nổi Kích hoạt / Home. Reminder cố định nhắc Smart OTP. */
 export function GsmPrototype() {
@@ -41,7 +53,14 @@ export function GsmPrototype() {
      đổi cấu hình / bấm Home sau đó thì tải thẳng ví (sdkLoading=0), không chạy lại màn chờ. */
   /* Huy 16/12 "thêm nút xem loading trên prototype": bấm Xem loading = mở lại ví có màn chờ SDK, hiện ngay (không tải ngầm sau khung cũ). */
   const [replayLoad, setReplayLoad] = useState(false)
-  const src = flow === "home" ? GSM_HOME_INACTIVE : `${HOST}${config ? "&" + config : ""}${flow ? "&" + flow : ""}${n > 0 && !replayLoad ? "&sdkLoading=0" : ""}`
+  const [anim, setAnim] = useState<string | null>(null)
+  const [animPick, setAnimPick] = useState(ANIMS[0].id)
+  const animNow = ANIMS.find(x => x.id === animPick)!
+  const runAnim = (id: string) => { setAnimPick(id); setAnim(id); setFlow(""); setReplayLoad(true); setN(v => v + 1) }
+  const [clicks, setClicks] = useState(0)
+  useEffect(() => { const id = window.setInterval(() => setClicks(readClicks()), 500); return () => window.clearInterval(id) }, [])
+  const animQ = anim ? ANIMS.find(x => x.id === anim)!.q : ""
+  const src = anim ? `${HOST}&${REM_QUERY}${animQ ? "&" + animQ : ""}` : flow === "home" ? GSM_HOME_INACTIVE : `${HOST}${config ? "&" + config : ""}${flow ? "&" + flow : ""}${n > 0 && !replayLoad ? "&sdkLoading=0" : ""}`
   const [frames, setFrames] = useState<{ key: number; src: string }[]>([])
   const [live, setLive] = useState(0)
   const loading = frames.some(f => f.key > live)
@@ -76,40 +95,40 @@ export function GsmPrototype() {
   const [draft, setDraft] = useState(DEFAULT)
   const dirty = GROUPS.some(g => draft[g.id] !== pick[g.id])
   const choose = (id: string, i: number) => setDraft(d => ({ ...d, [id]: i }))
-  const apply = () => { setPick(draft); if (flow === "home") setFlow(""); setN(v => v + 1) }
+  const apply = () => { setAnim(null); setPick(draft); if (flow === "home") setFlow(""); setN(v => v + 1) }
   return <main className={css.page}>
     <div className={css.stage}><div className={css.phone} data-dark={flow !== "home" || undefined}>
       {/* Huy 15/12 "nó load nhiều quá, real time luôn dc ko": đổi cấu hình = tải ngầm khung mới phía sau, khung cũ vẫn hiện tới khi ví mới vẽ xong rồi mới đổi — không còn màn đen chờ. */}
       {frames.map(f => <iframe key={f.key} src={f.src} title="GSM prototype" data-live={f.key === live || undefined} aria-hidden={f.key !== live || undefined} tabIndex={f.key === live ? undefined : -1} onLoad={e => waitReady(e.currentTarget, f.key)} />)}
     </div>
       {/* Huy 15/12 "menu ko ok làm lại đi": khối config = thẻ có tiêu đề, mỗi nhóm một SegmentTab DLS nhãn ngắn (thay hàng chip vỡ dòng) */}
-      <aside className={css.config} aria-label="Cấu hình prototype">
-        <h1 className={`vp-type-title-s ${css.configTitle}`}>Cấu hình ví</h1>
-        {GROUPS.map(g => <section key={g.id} className={css.group}>
-          <h2 className={`vp-type-caption-m ${css.groupTitle}`}>{g.title}</h2>
-          <SegmentTab aria-label={g.title} items={g.options.map((o, i) => ({ value: String(i), label: o.short ?? o.label }))} value={String(draft[g.id])} onChange={v => choose(g.id, Number(v))} />
-        </section>)}
-        <Button size="40" variant="primary" disabled={!dirty || loading} onClick={apply}>{loading ? "Đang tải…" : "Áp dụng"}</Button>
-      </aside>
+      {/* Huy 16/12 "rework lại đi menu lúc trên lúc dưới — Cấu hình ví chỉ khi click vào Home, click qua animation thì cấu hình khác":
+         một bảng duy nhất cạnh khung máy, nội dung theo nút đang chọn ở dock; Kích hoạt không có cấu hình (giữ chỗ để khung máy không xê dịch). */}
+      {anim ? <aside className={css.config} aria-label="Xem animation">
+        <h1 className={`vp-type-title-s ${css.configTitle}`}>Xem animation</h1>
+        <div className={css.animList}>
+          {ANIMS.map(x => <Button key={x.id} size="40" variant={anim === x.id ? "primary" : "surface"} aria-pressed={anim === x.id} onClick={() => runAnim(x.id)}>{x.title}</Button>)}
+        </div>
+        <p className={`vp-type-caption-m ${css.animNote}`}>{animNow.note}{animNow.educate ? ` Đã bấm thẻ ${clicks}/${EDUCATE_MAX} lần.` : ""}</p>
+        <Button size="40" variant="primary" disabled={loading} onClick={() => runAnim(animPick)}>Chạy animation</Button>
+        {animNow.educate && <Button size="40" variant="surface" onClick={() => { try { localStorage.removeItem(EDUCATE_KEY) } catch {} setClicks(0); runAnim("educate") }}>Đặt lại lượt bấm</Button>}
+      </aside> : flow === "home" ? <div className={css.config} data-empty aria-hidden /> : <aside className={css.config} aria-label="Cấu hình prototype">
+          <h1 className={`vp-type-title-s ${css.configTitle}`}>Cấu hình ví</h1>
+          {GROUPS.map(g => <section key={g.id} className={css.group}>
+            <h2 className={`vp-type-caption-m ${css.groupTitle}`}>{g.title}</h2>
+            <SegmentTab aria-label={g.title} items={g.options.map((o, i) => ({ value: String(i), label: o.short ?? o.label }))} value={String(draft[g.id])} onChange={v => choose(g.id, Number(v))} />
+          </section>)}
+          <Button size="40" variant="primary" disabled={!dirty || loading} onClick={apply}>{loading ? "Đang tải…" : "Áp dụng"}</Button>
+        </aside>}
       {/* Huy 15/12 "Kích hoạt, Home cái này to lên", "Cái kích hoạt ví note rõ animation sẽ làm ở phase sau" */}
       <div className={css.dockWrap}>
         <div className={css.dock}>
-        <Button size="48" variant={flow === "home" ? "primary" : "surface"} aria-current={flow === "home"} onClick={() => { setFlow("home"); setN(v => v + 1) }}>Kích hoạt</Button>
-        <Button size="48" variant={flow === "" ? "primary" : "surface"} aria-current={flow === ""} onClick={() => { setFlow(""); setN(v => v + 1) }}>Home</Button>
-        <Button size="48" variant="surface" disabled={loading} onClick={() => { setFlow(""); setReplayLoad(true); setN(v => v + 1) }}>Xem loading</Button>
+        <Button size="48" variant={!anim && flow === "home" ? "primary" : "surface"} aria-current={!anim && flow === "home"} onClick={() => { setAnim(null); setFlow("home"); setN(v => v + 1) }}>Kích hoạt</Button>
+        <Button size="48" variant={!anim && flow === "" ? "primary" : "surface"} aria-current={!anim && flow === ""} onClick={() => { setAnim(null); setFlow(""); setN(v => v + 1) }}>Home</Button>
+        {/* Huy 16/12 "3 cái: Kích hoạt, Home, Xem animation" */}
+        <Button size="48" variant={anim ? "primary" : "surface"} aria-current={!!anim} aria-expanded={!!anim} disabled={loading} onClick={() => runAnim(animPick)}>Xem animation</Button>
         </div>
         <p className={`vp-type-caption-m ${css.dockNote}`}>Kích hoạt ví: các animation chưa làm được, sẽ làm ở phase sau.</p>
-        {/* Huy 16/12 "thêm text btn dưới": các phần Sinh lời sẽ bổ sung */}
-        <div className={css.dockTodo}>
-          <p className="vp-type-caption-m">Sinh lời sẽ bổ sung:</p>
-          <ul className="vp-type-caption-m">
-            <li>Khối Ước tính tháng này (+52.083đ) và Tổng lợi nhuận (+154.110đ)</li>
-            <li>Entry point và màn hình Chi tiết lợi nhuận (theo năm, tháng)</li>
-            <li>Entry point vào xem FAQ, TnC, BCC</li>
-            <li>Home Sinh lời các case: lần đầu vào trang chủ, chưa nạp tiền Sinh lời, đã rút hết tiền khỏi Sinh lời</li>
-            <li>Hình minh hoạ cho trạng thái 0đ</li>
-          </ul>
-        </div>
       </div>
     </div>
   </main>

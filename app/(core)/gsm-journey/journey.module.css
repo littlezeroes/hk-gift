@@ -32,8 +32,11 @@
 .dockWrap { grid-area: dock; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--vp-space-8); }
 .dockWrap .dock { grid-area: auto; padding: var(--vp-space-8); gap: var(--vp-space-8); }
 .dockWrap .dock button { min-width: var(--vp-size-120, 120px); }
-.dockNote { margin: 0; color: var(--vp-color-foreground-secondary); text-align: center; }
-.dockTodo { max-width: var(--vp-size-360); color: var(--vp-color-foreground-secondary); }
-.dockTodo p { margin: 0 0 var(--vp-space-4); color: var(--vp-color-foreground-primary); }
-.dockTodo ul { margin: 0; padding-left: var(--vp-space-16); list-style: disc; display: grid; gap: var(--vp-space-2); }
+/* Huy 16/12 "note animation màu vàng" */
+.dockNote { margin: 0; padding: var(--vp-space-4) var(--vp-space-12); border-radius: var(--vp-radius-full); background: var(--vp-color-background-contextual-warning-subtle); color: var(--vp-color-foreground-warning); text-align: center; }
 /* Huy 16/12 config nền: ảnh nhỏ + tên nền đang chọn */
+/* Huy 16/12 "Xem animation": cùng bảng cạnh khung máy với Cấu hình ví */
+.animList { display: flex; flex-direction: column; gap: var(--vp-space-8); }
+.animList button { width: 100%; }
+.animNote { margin: 0; color: var(--vp-color-foreground-secondary); }
+.config[data-empty] { visibility: hidden; }
