@@ -1703,6 +1703,8 @@ export default function VspHome() {
     paylater: { art: "later", title: "Hóa đơn V-Smart Pay Later", sub: "2.350.000đ · Đến hạn 25/12", cta: "Trả" },
     /* Huy 15/12 "reminder chỉ có smart OTP và thanh toán tự động bằng nguồn tiền liên kết" (chữ chờ ux-writer / PO chốt) */
     autolink: { art: "autopay", src: "/ui-templates/sumeria/vsp/reminders/autopay-glass.webp", title: "Bật thanh toán tự động", sub: "Bằng nguồn tiền đã liên kết", cta: "Bật" },
+    /* Huy 16/12 "icon cho re-ekyc, lên hk-gift reminder": thẻ nhắc xác thực lại giấy tờ (chữ nháp, chờ ux-writer / PO chốt); icon kính cùng bộ Smart OTP / thanh toán tự động */
+    reekyc: { art: "reekyc", src: "/ui-templates/sumeria/vsp/reminders/reekyc-glass.webp", title: "Cập nhật giấy tờ tùy thân", sub: "Xác thực lại để tiếp tục giao dịch", cta: "Cập nhật" },
     earnauto: { art: "earn", src: `/vinclub-visual/service-icons-v2/${gsmTheme ? "gsm" : "vcl"}/earn.png`, title: "Kích hoạt Sinh lời tự động", sub: "Tiền nhàn rỗi tự sinh lời mỗi ngày", cta: "Kích hoạt" },
   }
   /* Huy 15/12 "có nhiều reminder": ?rem=otp,autopay,paylater,earnauto — nhiều thẻ nhắc cùng lúc trong dải trượt ngang. */
@@ -1717,7 +1719,7 @@ export default function VspHome() {
     </section>] : []),
     ...(!inactive ? remItems.map(key => { const remItem = REM_CASES[key]; return <section key={`rem-${key}`} className="lw-home-source" aria-label={remItem.title}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={reminderArt(remItem) ?? ""} alt="" width={key === "autolink" ? 64 : 36} height={key === "autolink" ? 64 : 36} decoding="async" />
+      <img src={reminderArt(remItem) ?? ""} alt="" width={key === "autolink" || key === "reekyc" ? 64 : 36} height={key === "autolink" || key === "reekyc" ? 64 : 36} decoding="async" />
       <span><b>{remItem.title}</b><small>{remItem.sub}</small></span>
       <DlsButton variant="secondary" size="32" motion="none" type="button" onClick={key === "otp" ? openSmartOtp : key === "earnauto" ? () => showEarn("intro") : undefined}>{remItem.cta}</DlsButton>
     </section> }) : []),

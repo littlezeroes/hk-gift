@@ -40,7 +40,7 @@ const ANIMS: Anim[] = [
   { id: "vui", title: "Linh vật Vui · xu rơi", note: "Chi tiết Sinh lời, có lãi đều: linh vật vui, xu vàng rơi.", q: "sdkLoading=0&view=earn&streak=90" },
 ]
 const readClicks = () => { try { return Number(localStorage.getItem(EDUCATE_KEY) ?? 0) || 0 } catch { return 0 } }
-const REM_QUERY = "otpReminder=1&rem=autolink" /* Huy 15/12: reminder chỉ Smart OTP + Thanh toán tự động bằng nguồn tiền liên kết */
+const REM_QUERY = "otpReminder=1&rem=reekyc,autolink" /* Huy 16/12 thêm re-eKYC */ /* Huy 15/12: reminder chỉ Smart OTP + Thanh toán tự động bằng nguồn tiền liên kết */
 /* Huy 15/12 "bỏ cái menu làm cái config đơn giản thôi": bỏ menu trái (Bắt đầu, preset); chỉ còn khối config 3 nhóm cạnh khung máy + 2 nút nổi Kích hoạt / Home. Reminder cố định nhắc Smart OTP. */
 export function GsmPrototype() {
   const [pick, setPick] = useState(DEFAULT)
