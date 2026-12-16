@@ -78,7 +78,7 @@ export function WalletSdkLoading({ minMs = 1400, initialOn = false }: { minMs?: 
       let hostCovers = false
       try { hostCovers = window.parent !== window && Boolean(window.parent.document.querySelector("[data-sdk-host]")) } catch {}
       tell(false, target)
-      void land /* Huy 15/12 "cái thẻ xanh ko cần animation đâu": không nâng thẻ Sinh lời sau màn chờ */
+      if (target) land() /* Huy 16/12 "mất animation rồi, cái xem chi tiết đâu": bật lại cú nâng thẻ Sinh lời + nhãn Xem chi tiết sau màn chờ */
       if (hostCovers) { setPhase("off"); return }
       if (target) { setFly(target); t2 = window.setTimeout(() => setPhase("off"), FLY_MS + 320) }
       else { setPhase("out"); t2 = window.setTimeout(() => setPhase("off"), 520) }
