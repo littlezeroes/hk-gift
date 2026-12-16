@@ -33,12 +33,11 @@ const DEFAULT: Record<string, number> = { balance: 0, earn: 0 }
 /* Huy 16/12 "page animation click đủ các animation, click vào thì chạy, có 1 button run animation" → "gộp chung, Xem animation ở dưới loading":
    danh sách animation ngay dưới dock; bấm dòng nào khung máy chạy dòng đó (ví có tiền, Sinh lời có tiền), nút Chạy animation phát lại. */
 type Anim = { id: string; title: string; note: string; q: string; educate?: boolean }
+/* Huy 16/12 "bỏ linh vật welcome và linh vật buồn" */
 const ANIMS: Anim[] = [
   { id: "loading", title: "Loading vào ví", note: "Màn chờ nền tối, logo VinPay và thanh chạy teal; ví sẵn sàng thì logo bay vào thẻ Số dư ví.", q: "" },
   { id: "educate", title: "Educate thẻ Sinh lời", note: `Sau màn chờ, thẻ Sinh lời nâng lên, hiện “Xem chi tiết” và vệt sáng. Bấm thẻ đủ ${EDUCATE_MAX} lần thì không hiện nữa.`, q: "", educate: true },
-  { id: "welcome", title: "Linh vật Welcome", note: "Chi tiết Sinh lời, chuỗi ngắn: linh vật cười chào.", q: "sdkLoading=0&view=earn&streak=3" },
   { id: "vui", title: "Linh vật Vui · xu rơi", note: "Chi tiết Sinh lời, có lãi đều: linh vật vui, xu vàng rơi.", q: "sdkLoading=0&view=earn&streak=90" },
-  { id: "buon", title: "Linh vật Buồn", note: "Chi tiết Sinh lời, đứt chuỗi: linh vật khóc, xu không rơi.", q: "sdkLoading=0&view=earn&streak=0" },
 ]
 const readClicks = () => { try { return Number(localStorage.getItem(EDUCATE_KEY) ?? 0) || 0 } catch { return 0 } }
 const REM_QUERY = "otpReminder=1&rem=autolink" /* Huy 15/12: reminder chỉ Smart OTP + Thanh toán tự động bằng nguồn tiền liên kết */
@@ -56,7 +55,8 @@ export function GsmPrototype() {
   const [anim, setAnim] = useState<string | null>(null)
   const [animPick, setAnimPick] = useState(ANIMS[0].id)
   const animNow = ANIMS.find(x => x.id === animPick)!
-  const runAnim = (id: string) => { setAnimPick(id); setAnim(id); setFlow(""); setReplayLoad(true); setN(v => v + 1) }
+  /* Huy 16/12 "bỏ Đặt lại lượt bấm": chạy Educate từ đây luôn xoá lượt bấm để animation hiện lại */
+  const runAnim = (id: string) => { if (id === "educate") { try { localStorage.removeItem(EDUCATE_KEY) } catch {} setClicks(0) } setAnimPick(id); setAnim(id); setFlow(""); setReplayLoad(true); setN(v => v + 1) }
   const [clicks, setClicks] = useState(0)
   useEffect(() => { const id = window.setInterval(() => setClicks(readClicks()), 500); return () => window.clearInterval(id) }, [])
   const animQ = anim ? ANIMS.find(x => x.id === anim)!.q : ""
@@ -111,7 +111,6 @@ export function GsmPrototype() {
         </div>
         <p className={`vp-type-caption-m ${css.animNote}`}>{animNow.note}{animNow.educate ? ` Đã bấm thẻ ${clicks}/${EDUCATE_MAX} lần.` : ""}</p>
         <Button size="40" variant="primary" disabled={loading} onClick={() => runAnim(animPick)}>Chạy animation</Button>
-        {animNow.educate && <Button size="40" variant="surface" onClick={() => { try { localStorage.removeItem(EDUCATE_KEY) } catch {} setClicks(0); runAnim("educate") }}>Đặt lại lượt bấm</Button>}
       </aside> : flow === "home" ? <div className={css.config} data-empty aria-hidden /> : <aside className={css.config} aria-label="Cấu hình prototype">
           <h1 className={`vp-type-title-s ${css.configTitle}`}>Cấu hình ví</h1>
           {GROUPS.map(g => <section key={g.id} className={css.group}>
