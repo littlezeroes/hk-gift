@@ -128,7 +128,8 @@ export function GsmPrototype() {
         {/* Huy 16/12 "3 cái: Kích hoạt, Home, Xem animation" */}
         <Button size="48" variant={anim ? "primary" : "surface"} aria-current={!!anim} aria-expanded={!!anim} disabled={loading} onClick={() => runAnim(animPick)}>Xem animation</Button>
         </div>
-        <p className={`vp-type-caption-m ${css.dockNote}`}>Kích hoạt ví: các animation chưa làm được, sẽ làm ở phase sau.</p>
+        {/* Huy 16/12 "khi click vào Kích hoạt ví mới hiện" */}
+        {!anim && flow === "home" && <p className={`vp-type-caption-m ${css.dockNote}`}>Kích hoạt ví: các animation chưa làm được, sẽ làm ở phase sau.</p>}
       </div>
     </div>
   </main>
